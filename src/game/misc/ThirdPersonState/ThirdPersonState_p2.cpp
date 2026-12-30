@@ -338,7 +338,7 @@ ThirdPersonState* ThirdPersonState::Construct(PlayerCamera* camera /* src: GUESS
     *(uint64_t*)&this->targetYaw = 0;
     *(uint64_t*)&this->savedZoomOffset = 0;
     // 0x7F7FFFFF is FLT_MAX bit pattern (sentinel "unset" range values).
-    *(uint64_t*)&this->unk8C = 0x7F7FFFFFULL;
+    *(uint64_t*)&this->zoomTravel = 0x7F7FFFFFULL;
     *(uint64_t*)&this->collisionPos.y = 0;
     *(uint32_t*)&this->collisionPosValid = 0x7F7FFFFFU;
     this->animatedBoneNode = 0;
@@ -346,7 +346,7 @@ ThirdPersonState* ThirdPersonState::Construct(PlayerCamera* camera /* src: GUESS
 
     _mm_storeu_ps((float*)&this->animationRotation, NiQuaternion_IDENTITY);
 
-    *(float*)&this->unkC0 = NiPoint3_ZERO;
+    *(float*)&this->animationTranslationX = NiPoint3_ZERO;
     ((Struct_1408fd210_self*)this)->unkC4 = g_HighProcessData_ctor_float;
     this->animationTranslationZ = g_HighProcessData_ctor_float_2;
 

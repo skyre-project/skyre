@@ -121,16 +121,16 @@ void Actor::VoiceSoundFunctionEx(int* soundHandle /* src: GUESS (medium) */, TES
         this->boolBits &= ~0x80u;
         this->voiceTimer = (float)dur * kFloat_0p001;
     } else if (((this->boolBits >> 7) & 1) != 0) {
-        char* soundPath = (char*)voiceInfo->unk18;  // src: GUESS (medium)
+        char* soundPath = (char*)voiceInfo->voicePath;  // src: GUESS (medium)
         if (soundPath) {
             if (!descPtr) {
                 NiAVObject* node3D = this->Get3D2();  // src: GUESS (medium)
                 descPtr = (Struct_14068ddc0_descPtr*)BGSDefaultObjectManager_GetDefaultObject(node3D ? 0x93 : 0x94);
-                soundPath = (char*)voiceInfo->unk18;
+                soundPath = (char*)voiceInfo->voicePath;
             }
             saved_path = BSResource_PrepareName(dst, 0x104, soundPath, "sound\\");
             BSResource_ID_ctor((long long*)&sh, saved_path);
-            char* soundFile = (char*)voiceInfo->unk18;  // src: GUESS (medium)
+            char* soundFile = (char*)voiceInfo->voicePath;  // src: GUESS (medium)
             BSAudioManager* mgr = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium)
             BSAudioManager_GetSoundHandleByFile(mgr, soundHandle, &sh, 0x10, 0x80, soundFile);
             BSSoundHandle_SetOutputModel(soundHandle, descPtr ? (char*)&descPtr->unk20 : 0);
@@ -157,7 +157,7 @@ void Actor::VoiceSoundFunctionEx(int* soundHandle /* src: GUESS (medium) */, TES
 
     if (!skipNotify) {
         bool flag = (voiceData && ((voiceData->data.flags >> 9) & 1) != 0);  // src: GUESS (low)
-        const char* name = voiceInfo->unk00 ? (const char*)voiceInfo->unk00 : str_Empty_19;  // src: GUESS (low)
+        const char* name = voiceInfo->responseText ? (const char*)voiceInfo->responseText : str_Empty_19;  // src: GUESS (low)
         SubtitleManager_ShowSubtitle(SubtitleManager_pInstance, this, name, flag);
     }
 }

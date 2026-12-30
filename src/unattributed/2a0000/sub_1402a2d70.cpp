@@ -73,16 +73,16 @@ extern "C" void sub_1402a2d70(SynchronizedQueue* self /* src: GUESS (medium) */,
     LockGuard guard((SpinLock*)&self->queueLock);  // src: GUESS (medium)
 
     Struct_14019a5f0* tlsInfo = (Struct_14019a5f0*)self->threadLocalSlots;  // src: GUESS (medium)
-    void* slotValue = TlsGetValue(tlsInfo->unk04);  // src: GUESS (medium)
+    void* slotValue = TlsGetValue(tlsInfo->tlsIndex);  // src: GUESS (medium)
     if (!slotValue) {
         slotValue = nullptr;
-        unsigned int slotIndex = _InterlockedExchangeAdd((volatile long*)&tlsInfo->unk10, 1);  // src: GUESS (medium)
-        if (slotIndex < tlsInfo->unk00) {
+        unsigned int slotIndex = _InterlockedExchangeAdd((volatile long*)&tlsInfo->slotCount, 1);  // src: GUESS (medium)
+        if (slotIndex < tlsInfo->slotCapacity) {
             slotValue = self->AllocateInterface(slotIndex);
-            char* table = (char*)tlsInfo->unk08;  // src: GUESS (medium)
+            char* table = (char*)tlsInfo->slots;  // src: GUESS (medium)
             ((Struct_14019a5f0_unk08_el*)table)[(unsigned long long)slotIndex].unk08 = slotValue;
             *(DWORD*)&((Struct_14019a5f0_unk08_el*)table)[(unsigned long long)slotIndex].unk00 = GetCurrentThreadId();
-            TlsSetValue(tlsInfo->unk04, slotValue);
+            TlsSetValue(tlsInfo->tlsIndex, slotValue);
         }
     }
     sub_14019d530(slotValue, context);

@@ -8,8 +8,8 @@ extern "C" void* DAT_1420c25b0;
 
 extern "C" bool sub_140b21940(hkbCompiledExpressionSet* a1, Struct_140b21150* expression /* src: GUESS (low) */, int index /* src: GUESS (low) */) {
     bool result = false;
-    if (index <= expression->unk08 - 2) {
-        char c = ((char*)expression->unk00)[index];
+    if (index <= expression->textSize - 2) {
+        char c = ((char*)expression->expressionText)[index];
         char buf[2];
         buf[0] = c;
         buf[1] = 0;

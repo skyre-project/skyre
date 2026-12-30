@@ -7,9 +7,9 @@ extern "C" float sub_140e19e20(GFxFontDataCompactedGfx* self /* src: GUESS (high
     if (index == -1)
         return 512.0f;
 
-    const unsigned int offset = self->unk5C + 8u * (unsigned int)index + 2u;
+    const unsigned int offset = self->glyphTableOffset + 8u * (unsigned int)index + 2u;
     const unsigned int hiOffset = offset + 1u;
-    unsigned char* bytes = *(unsigned char**)self->unk50;
+    unsigned char* bytes = *(unsigned char**)self->byteSource;
     const unsigned int lo = bytes[offset];
     const unsigned int hi = bytes[hiOffset];
     // the high byte is shifted in 16 bits and sign-extended, the result is converted as an unsigned 32-bit number

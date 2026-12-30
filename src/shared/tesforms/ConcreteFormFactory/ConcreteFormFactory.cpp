@@ -1622,8 +1622,8 @@ TESForm* ConcreteFormFactory::CreateImpl_TESRegion() {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     slots = (Struct_14024edc0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
     if (slots) {
-        slots->unk00 = 0;
-        slots->unk08 = 0;
+        slots->pointList = 0;
+        slots->next = 0;
     } else {
         slots = 0;
     }

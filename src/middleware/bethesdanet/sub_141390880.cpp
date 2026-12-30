@@ -3,15 +3,15 @@
 #include "types/Struct_141281810.h"
 extern "C" void* sub_141390880(Struct_141281810* self) {
     try {
-        void (*f1)(void*) = *(void (**)(void*))(&self->unk88);
+        void (*f1)(void*) = *(void (**)(void*))(&self->resultDeleter);
         if (f1)
-            f1(self->unk80);
-        self->unk80 = 0;
-        void* (*f2)(void*) = (void* (*)(void*))self->unk10;
-        void* r = self->unk10;
+            f1(self->result);
+        self->result = 0;
+        void* (*f2)(void*) = (void* (*)(void*))self->callableDeleter;
+        void* r = self->callableDeleter;
         if (f2)
-            r = f2(self->unk08);
-        self->unk08 = 0;
+            r = f2(self->callable);
+        self->callable = 0;
         return r;
     } catch (...) {
         throw;

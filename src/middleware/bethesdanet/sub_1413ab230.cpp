@@ -167,11 +167,11 @@ extern "C" void sub_1413ab230(Struct_1413ab230_a1* self /* src: GUESS (medium) *
 
     Struct_1412dd9e0* taskQueues = (Struct_1412dd9e0*)self->taskQueues;
     if (taskQueues) {
-        void* cs1 = &taskQueues->unk10;
+        void* cs1 = &taskQueues->queues;
         LockCS(cs1);
         void* cs2 = &taskQueues->unk50;
         LockCS(cs2);
-        Struct_1413ab230_v10* queueShard = (Struct_1413ab230_v10*)((char*)taskQueues + ((int64_t)taskQueues->unk08 << 6));
+        Struct_1413ab230_v10* queueShard = (Struct_1413ab230_v10*)((char*)taskQueues + ((int64_t)taskQueues->activeQueueIndex << 6));
         LockCS(&queueShard->lock);
         Struct_1413ab230_v11* place = (Struct_1413ab230_v11*)queueShard->place;
         if (queueShard->capacityEnd == (char*)place) {

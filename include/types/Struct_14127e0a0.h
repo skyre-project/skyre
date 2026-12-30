@@ -11,7 +11,7 @@
 
 struct Struct_14127e0a0 {
     unsigned char _pad_0[0x8];
-    char* unk08;                              // 08
+    char* callable;                           // 08  // src: GUESS (confidence: medium) (held callback, cloned into the new callback object)
     unsigned char _pad_10[0x68];
     long long unk78;                          // 78
     unsigned char _pad_80[0x440];
@@ -19,6 +19,6 @@ struct Struct_14127e0a0 {
 };
 
 static_assert(sizeof(Struct_14127e0a0) == 0x4C8, "Struct_14127e0a0 layout");
-static_assert(offsetof(Struct_14127e0a0, unk08) == 0x08, "Struct_14127e0a0 layout");
+static_assert(offsetof(Struct_14127e0a0, callable) == 0x08, "Struct_14127e0a0 layout");
 static_assert(offsetof(Struct_14127e0a0, unk78) == 0x78, "Struct_14127e0a0 layout");
 static_assert(offsetof(Struct_14127e0a0, unk4C0) == 0x4C0, "Struct_14127e0a0 layout");

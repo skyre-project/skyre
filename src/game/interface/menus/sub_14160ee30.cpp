@@ -96,15 +96,15 @@ __forceinline void freevec(char* b, char* e) {
 extern "C" void sub_14160ee30(UI_MarkdownText* self) {
     long long off = 0;  // src: GUESS (medium) (byte offset of current record in the 0x58-byte array)
     unsigned long long n = 0;  // src: GUESS (medium) (count of records visited)
-    char* begin = (char*)self->unk58;
-    char* end = (char*)self->unk60;
+    char* begin = (char*)self->recordsBegin;
+    char* end = (char*)self->recordsEnd;
     if ((end - begin) / 0x58 != 0) {
         u64 k = 1;  // src: GUESS (medium) (index of the record being folded into)
         do {
             if (*(int*)(off + begin) == 0) {
                 for (long long cnt = end - begin; k < (unsigned long long)(cnt / 0x58);  // src: GUESS (medium) (live byte size of the array)
-                     cnt = ((char*)self->unk60) - (char*)self->unk58) {
-                    begin = (char*)self->unk58;
+                     cnt = ((char*)self->recordsEnd) - (char*)self->recordsBegin) {
+                    begin = (char*)self->recordsBegin;
                     int kind2 = *(int*)(off + 0x58 + begin);  // src: GUESS (medium) (kind of the following record)
                     void* str;  // src: GUESS (low) (name string passed to the merge)
                     if (kind2 == 0) {
@@ -119,23 +119,23 @@ extern "C" void sub_14160ee30(UI_MarkdownText* self) {
                         str = desc_141b58020;
                     }
                     sub_14160bdc0(begin + off, str);
-                    char* rowBase = (char*)self->unk58;  // src: GUESS (medium) (array base, reloaded after calls)
+                    char* rowBase = (char*)self->recordsBegin;  // src: GUESS (medium) (array base, reloaded after calls)
                     unsigned long long i = 0;  // src: GUESS (medium) (index into child vector)
                     if (((*(char**)(off + 0x88 + rowBase) - *(char**)(off + 0x80 + rowBase)) >> 3) != 0) {
                         do {
                             void** p = *(void***)(*(char**)(off + 0x80 + rowBase) + i * 8);  // src: GUESS (medium) (child object)
                             if (p) {
                                 ((PolymorphicObject*)p)->DeletingDtor(1);
-                                rowBase = (char*)self->unk58;
+                                rowBase = (char*)self->recordsBegin;
                             }
                             i++;
                         } while (i < (unsigned long long)((*(char**)(off + 0x88 + rowBase) - *(char**)(off + 0x80 + rowBase)) >> 3));
                     }
                     *(char**)(off + 0x88 + rowBase) = *(char**)(off + 0x80 + rowBase);  // clear child vector
-                    char* stop = (char*)self->unk60;  // src: GUESS (medium) (end of live array)
-                    char* src = (char*)((Struct_14160ee30_unk58*)self->unk58)->unkB0 + off;  // src: GUESS (medium) (record after the folded one)
+                    char* stop = (char*)self->recordsEnd;  // src: GUESS (medium) (end of live array)
+                    char* src = (char*)((Struct_14160ee30_unk58*)self->recordsBegin)->unkB0 + off;  // src: GUESS (medium) (record after the folded one)
                     if (src != stop) {
-                        Struct_14160ee30_d* d = (Struct_14160ee30_d*)((char*)((Struct_14160ee30_unk58*)self->unk58)->unk64 + off);  // src: GUESS (medium) (destination record, shift-down)
+                        Struct_14160ee30_d* d = (Struct_14160ee30_d*)((char*)((Struct_14160ee30_unk58*)self->recordsBegin)->unk64 + off);  // src: GUESS (medium) (destination record, shift-down)
                         do {
                             *(unsigned*)((char*)d - 0xc) = *(unsigned*)src;
                             *(unsigned*)((char*)d - 4) = d->unk54;
@@ -170,20 +170,20 @@ extern "C" void sub_14160ee30(UI_MarkdownText* self) {
                             d = (Struct_14160ee30_d*)&d->unk58;
                         } while (src != stop);
                     }
-                    char* endCursor = (char*)self->unk60;  // src: GUESS (medium) (end of array, after shift)
+                    char* endCursor = (char*)self->recordsEnd;  // src: GUESS (medium) (end of array, after shift)
                     Opaque_14160ee30_lb* lb = (Opaque_14160ee30_lb*)*(char**)(endCursor - 0x30);  // src: GUESS (medium) (last record's child vector begin)
                     if (lb != 0) {
                         freevec((char*)lb, *(char**)(endCursor - 0x20));
                         *(long long*)(endCursor - 0x30) = 0;
                         *(long long*)(endCursor - 0x28) = 0;
                         *(long long*)(endCursor - 0x20) = 0;
-                        endCursor = (char*)self->unk60;
+                        endCursor = (char*)self->recordsEnd;
                     }
-                    self->unk60 = endCursor - 0x58;  // erase the last record
+                    self->recordsEnd = endCursor - 0x58;  // erase the last record
                 }
             }
-            begin = (char*)self->unk58;
-            end = (char*)self->unk60;
+            begin = (char*)self->recordsBegin;
+            end = (char*)self->recordsEnd;
             n++;
             k++;
             off += 0x58;

@@ -106,7 +106,7 @@ extern "C" void sub_1405f6f50(Struct_1405f3c30* queue /* src: GUESS (low) */, un
     refs[1] = (long long*)requestObj;
     refs[2] = refs[0];
     refs[3] = (long long*)requestObj;
-    BNETRequester_QueueResponse(&queue->unk48, refs);
+    BNETRequester_QueueResponse(&queue->responseQueue, refs);
 
     if (requestObj != 0) {
         int oldStrong = _InterlockedExchangeAdd((long*)&requestObj->refCount, -1);  // src: GUESS (medium)

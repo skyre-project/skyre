@@ -163,12 +163,12 @@ LABEL_8:
     if ((unsigned)BSFixedString_length((char* const*)ctx->refData) && lookupFlag == 1) {
         target = (Struct_140544ab0*)ctx->results;
         count = g_ShutdownStaticData_BSTArrayBase_2;
-        newCount = target->unk18 + count;
-        cap = target->unk10;
+        newCount = target->count + count;
+        cap = target->capacity;
         if (cap < newCount) {
             argsA[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
             argsA[1] = target;
-            ok = BSTArrayBase_SetAllocSize(&target->unk18, (void***)argsA, cap, newCount, 0xC);
+            ok = BSTArrayBase_SetAllocSize(&target->count, (void***)argsA, cap, newCount, 0xC);
             argsA[0] = BSTArrayBase_IAllocatorFunctor_vftable;
             if (!ok) {
                 found = 0;
@@ -184,7 +184,7 @@ LABEL_8:
                 do {
                     argsB[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                     argsB[1] = target;
-                    dstIdx = BSTArrayBase_AddUninitialized(&target->unk18, (IAllocatorFunctor*)argsB, target->unk10, 0xC);
+                    dstIdx = BSTArrayBase_AddUninitialized(&target->count, (IAllocatorFunctor*)argsB, target->capacity, 0xC);
                     argsB[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                     if (dstIdx != 0xFFFFFFFF) {
                         dstBase = (unsigned*)target->unk08;

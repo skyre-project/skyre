@@ -14,7 +14,7 @@ extern "C" void DeallocateFromScrapHeap(void* self /* src: GUESS (medium) */, vo
 extern "C" long long sub_141498fc0(Struct_141498fc0* self, u64* nodeSlot /* src: GUESS (medium) */, Opaque_141498fc0_ctx* ctx /* src: GUESS (low) */, bool releaseNodes /* src: GUESS (medium) */) {
     Struct_1414c2860* node = (Struct_1414c2860*)(*nodeSlot);  // src: GUESS (high)
     if (node) {
-        int childCount = node->unk68;  // src: GUESS (medium)
+        int childCount = node->keyCount;  // src: GUESS (medium)
         if (childCount) {
             unsigned long long child = (unsigned long long)&node->unk30;  // src: GUESS (medium)
             do {
@@ -27,12 +27,12 @@ extern "C" long long sub_141498fc0(Struct_141498fc0* self, u64* nodeSlot /* src:
         }
         if (releaseNodes) {
             DeallocateFromScrapHeap(self, node);  // retail passes the node in rdx
-            *(int*)&self->unk0C -= 6;
+            *(int*)&self->allocatedSize -= 6;
         } else {
             // push node onto the free list whose head is at self+0x18
-            *(unsigned long long*)&node->unk30 = (unsigned long long)self->unk18;
-            node->unk68 = 0;
-            self->unk18 = node;
+            *(unsigned long long*)&node->unk30 = (unsigned long long)self->freeNodes;
+            node->keyCount = 0;
+            self->freeNodes = node;
         }
         *nodeSlot = 0;
         return 0;

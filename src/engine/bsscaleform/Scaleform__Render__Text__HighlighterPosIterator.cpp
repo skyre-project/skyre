@@ -47,8 +47,8 @@ static_assert(sizeof(Struct_140e770e0_self) == 0x50, "Struct_140e770e0_self layo
 void Scaleform__Render__Text__HighlighterPosIterator::InitCurDesc() {
     SKD_FN(140e770e0);
     Struct_140e75ee0* self /* src: GUESS (low) */ = (Struct_140e75ee0*)this;
-    unsigned long long cur = self->unk08;  // src: GUESS (medium)
-    if (cur < self->unk10) {
+    unsigned long long cur = self->currentPos;  // src: GUESS (medium)
+    if (cur < self->endPos) {
         Struct_140e77090* ranges = (Struct_140e77090*)self->unk00;  // src: GUESS (low)
         unsigned char flags = 0;  // src: GUESS (medium)
         int valA = 0;  // src: GUESS (low)
@@ -89,22 +89,22 @@ void Scaleform__Render__Text__HighlighterPosIterator::InitCurDesc() {
         self->unk18 = 0xFFFFFFFFFFFFFFFFull;
         self->unk20 = 0;
         self->unk28 = 0xFFFFFFFFFFFFFFFFull;
-        self->unk30 = 0;
-        self->unk38 = 0;
+        self->descStartPos = 0;
+        self->descLength = 0;
         *(unsigned int*)&self->unk40 = 0;
         ((Struct_140e770e0_self*)self)->unk44 = valC;
-        *(int*)&self->unk48 = valA;
+        *(int*)&self->textColor = valA;
         ((Struct_140e770e0_self*)self)->unk4C = valB;
-        self->unk50 = flags;
-        self->unk38 = 1;
-        self->unk30 = cur;
+        self->highlightFlags = flags;
+        self->descLength = 1;
+        self->descStartPos = cur;
         *(unsigned int*)&self->unk40 = 0;
     } else {
-        self->unk48 = 0;
+        self->textColor = 0;
         *(unsigned*)&((Struct_140e770e0_self*)self)->unk44 = 0;
-        self->unk50 = 0;
-        self->unk38 = 0;
-        self->unk30 = cur;
+        self->highlightFlags = 0;
+        self->descLength = 0;
+        self->descStartPos = cur;
         *(unsigned int*)&self->unk40 = 0;
     }
 }

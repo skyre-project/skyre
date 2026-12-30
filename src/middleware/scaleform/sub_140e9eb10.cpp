@@ -20,7 +20,7 @@ extern "C" long long GFxGlyphSlotQueue_releaseSlot(char* self, Struct_140ea0ae0*
 
 extern "C" void sub_140e9eb10(GFxGlyphSlotQueue* self /* src: GUESS (medium) */, int textureTag /* src: GUESS (medium) */) {
     Struct_140e9eb10_cur* head = (Struct_140e9eb10_cur*)&self->SlotQueue;
-    Struct_140ea0ae0* cur = (Struct_140ea0ae0*)self->unk50;
+    Struct_140ea0ae0* cur = (Struct_140ea0ae0*)self->slotQueueTail;
     if ((Struct_140e9eb10_cur*)cur != head) {
         do {
             uint16_t tag = cur->textureIndexAndState;

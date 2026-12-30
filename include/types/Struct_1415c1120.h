@@ -10,12 +10,12 @@
 
 
 struct Struct_1415c1120 {
-    void* unk00;                              // 00
-    void* unk08;                              // 08
-    void* unk10;                              // 10
+    void* begin;                              // 00  // src: GUESS (confidence: medium) (start of the vector buffer)
+    void* end;                                // 08  // src: GUESS (confidence: medium) (end of the used part of the vector)
+    void* capacityEnd;                        // 10  // src: GUESS (confidence: medium) (end of the allocated vector buffer)
 };
 
 static_assert(sizeof(Struct_1415c1120) == 0x18, "Struct_1415c1120 layout");
-static_assert(offsetof(Struct_1415c1120, unk00) == 0x00, "Struct_1415c1120 layout");
-static_assert(offsetof(Struct_1415c1120, unk08) == 0x08, "Struct_1415c1120 layout");
-static_assert(offsetof(Struct_1415c1120, unk10) == 0x10, "Struct_1415c1120 layout");
+static_assert(offsetof(Struct_1415c1120, begin) == 0x00, "Struct_1415c1120 layout");
+static_assert(offsetof(Struct_1415c1120, end) == 0x08, "Struct_1415c1120 layout");
+static_assert(offsetof(Struct_1415c1120, capacityEnd) == 0x10, "Struct_1415c1120 layout");

@@ -7,11 +7,11 @@ struct Opaque_140d36c40_a2;
 extern "C" long long GFxMovieRoot_RemovePrePassCharacter(void* a, void* b);  // 140d4ff00
 
 extern "C" long long sub_140d36c40(GFxASCharacter* character /* src: GUESS (medium) */, Opaque_140d36c40_a2* movieRoot /* src: GUESS (medium) */) {
-    unsigned x = character->unkE8;
+    unsigned x = character->stateFlags;
     s64 result = x >> 21;
     if ((unsigned char)(x >> 21) & 1) {
         result = GFxMovieRoot_RemovePrePassCharacter(movieRoot, character);
-        character->unkE8 &= ~0x200000u;
+        character->stateFlags &= ~0x200000u;
     }
     return result;
 }

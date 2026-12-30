@@ -10,17 +10,17 @@
 
 
 struct GMutexImpl {
-    uint64_t unk00;                           // 00
+    uint64_t mutexHandle;                     // 00  // src: GUESS (confidence: medium) (system handle waited on and closed)
     bool unk08;                               // 08
     unsigned char _pad_9[0x3];
-    uint32_t unk0C;                           // 0C
+    uint32_t lockCount;                       // 0C  // src: GUESS (confidence: medium) (raised after every successful wait, zero means unlocked)
     void* unk10;                              // 10
     void* unk18;                              // 18
 };
 
 static_assert(sizeof(GMutexImpl) == 0x20, "GMutexImpl layout");
-static_assert(offsetof(GMutexImpl, unk00) == 0x00, "GMutexImpl layout");
+static_assert(offsetof(GMutexImpl, mutexHandle) == 0x00, "GMutexImpl layout");
 static_assert(offsetof(GMutexImpl, unk08) == 0x08, "GMutexImpl layout");
-static_assert(offsetof(GMutexImpl, unk0C) == 0x0C, "GMutexImpl layout");
+static_assert(offsetof(GMutexImpl, lockCount) == 0x0C, "GMutexImpl layout");
 static_assert(offsetof(GMutexImpl, unk10) == 0x10, "GMutexImpl layout");
 static_assert(offsetof(GMutexImpl, unk18) == 0x18, "GMutexImpl layout");

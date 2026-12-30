@@ -714,11 +714,11 @@ __int64 CombatBehaviorTreeNodeObject::Enter_CombatBehaviorFindWeapon(__int64 sel
             unsigned offset;  // src: GUESS (medium) (added to *self to get sub-object)
         } loc;  // src: GUESS (medium)
         ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)loc.buf, 0x20);
-        Struct_140879280_subObj* subObj = (Struct_140879280_subObj*)((char*)self->unk00 + loc.offset);  // src: GUESS (medium)
+        Struct_140879280_subObj* subObj = (Struct_140879280_subObj*)((char*)self->buffer + loc.offset);  // src: GUESS (medium)
         BSTArrayHeapAllocator_ctor((char*)subObj);
         BSTArrayBase_ctor((char*)&subObj->unk10);
         subObj->unk18 = 0;
-        return CombatBehaviorFindWeapon_Enter((long long)self->unk00 + self->unk120);
+        return CombatBehaviorFindWeapon_Enter((long long)self->buffer + self->currentOffset);
     } catch (...) {
         throw;
     }
@@ -902,14 +902,14 @@ __int64 CombatBehaviorTreeNodeObject::Enter_CombatBehaviorDodgeThreat(__int64 ap
     Struct_14055ebd0* self = (Struct_14055ebd0*)apThread;
     ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)record, 0x30);
     unsigned int recOffset = ((Struct_14055f460_out*)record)->unk08;  // src: GUESS (medium) offset read from record+8
-    Struct_14087f330_dst* dst = (Struct_14087f330_dst*)((char*)self->unk00 + recOffset);  // src: GUESS (medium) target record inside the base block
+    Struct_14087f330_dst* dst = (Struct_14087f330_dst*)((char*)self->buffer + recOffset);  // src: GUESS (medium) target record inside the base block
     dst->unk00 = 0;
     dst->unk08 = 0;
     dst->unk10 = 0;
     dst->unk20 = 0;
     dst->unk18 = 0;
     dst->unk28 = 0;
-    return sub_14087dcb0((char*)self->unk00 + self->unk120);
+    return sub_14087dcb0((char*)self->buffer + self->currentOffset);
 }
 
 // sub_140881360  name: CombatBehaviorTreeNodeObject<CombatBehaviorBash>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorBash>::`scalar deleting destructor', vtable sim 0.74)
@@ -2332,12 +2332,12 @@ void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorWaitBehindCover(void* apT
     unsigned char outBuf[0x18];  // src: GUESS (medium) scratch buffer filled by ReserveAdvance
     ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)outBuf, 0x18);
     unsigned bufOffset = ((Struct_14055f460_out*)outBuf)->unk08;  // src: GUESS (medium) offset read from out struct at +8
-    Struct_140881750_block* zeroBlock = (Struct_140881750_block*)((char*)self->unk00 + bufOffset);  // src: GUESS (medium) target block to clear
+    Struct_140881750_block* zeroBlock = (Struct_140881750_block*)((char*)self->buffer + bufOffset);  // src: GUESS (medium) target block to clear
     zeroBlock->unk00 = 0;
     zeroBlock->unk08 = 0;
     zeroBlock->unk10 = 0;
-    unsigned tailOffset = self->unk120;  // src: GUESS (medium) field_120 offset
-    CombatBehaviorWaitBehindCover_Enter((char*)self->unk00 + tailOffset);
+    unsigned tailOffset = self->currentOffset;  // src: GUESS (medium) field_120 offset
+    CombatBehaviorWaitBehindCover_Enter((char*)self->buffer + tailOffset);
 }
 
 // sub_1408d8570  name: CombatBehaviorTreeNodeObject<CombatBehaviorDrinkPotion>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)

@@ -74,11 +74,11 @@ extern "C" float sub_1408d0fa0(Struct_1408d0fa0_actor* actor /* src: GUESS (low)
     Struct_1408d0fa0_target* target;  // src: GUESS (medium) object whose flags are tested
     unsigned int formHandle;  // src: GUESS (medium) handle taken from ctx
     // Use the direct pointer when set, otherwise fall back to the handle
-    if (ctx->unkC8 != 0) {
-        target = (Struct_1408d0fa0_target*)ctx->unkD0;
+    if (ctx->cacheCount != 0) {
+        target = (Struct_1408d0fa0_target*)ctx->cachedAttacker;
         formHandle = 0;
     } else {
-        formHandle = ctx->unk28;
+        formHandle = ctx->attackerHandle;
         target = nullptr;
     }
 

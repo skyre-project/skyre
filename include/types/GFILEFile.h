@@ -41,11 +41,11 @@ struct GFILEFile {
     uint64_t unk10;                           // 10
     char unk18;                               // 18
     unsigned char _pad_19[0x7];
-    void* unk20;                              // 20
+    void* fileHandle;                         // 20  // src: GUESS (confidence: medium) (C file stream passed to fread, fseek and fclose)
     char unk28;                               // 28
     unsigned char _pad_29[0x3];
-    int32_t unk2C;                            // 2C
-    int32_t unk30;                            // 30
+    int32_t errorCode;                        // 2C  // src: GUESS (confidence: medium) (set from errno after a failed operation)
+    int32_t lastOperation;                    // 30  // src: GUESS (confidence: medium) (read or write, decides whether to flush first)
     unsigned char _pad_34[0x4];
 };
 
@@ -53,7 +53,7 @@ static_assert(sizeof(GFILEFile) == 0x38, "GFILEFile layout");
 static_assert(offsetof(GFILEFile, __vftable) == 0x00, "GFILEFile layout");
 static_assert(offsetof(GFILEFile, unk10) == 0x10, "GFILEFile layout");
 static_assert(offsetof(GFILEFile, unk18) == 0x18, "GFILEFile layout");
-static_assert(offsetof(GFILEFile, unk20) == 0x20, "GFILEFile layout");
+static_assert(offsetof(GFILEFile, fileHandle) == 0x20, "GFILEFile layout");
 static_assert(offsetof(GFILEFile, unk28) == 0x28, "GFILEFile layout");
-static_assert(offsetof(GFILEFile, unk2C) == 0x2C, "GFILEFile layout");
-static_assert(offsetof(GFILEFile, unk30) == 0x30, "GFILEFile layout");
+static_assert(offsetof(GFILEFile, errorCode) == 0x2C, "GFILEFile layout");
+static_assert(offsetof(GFILEFile, lastOperation) == 0x30, "GFILEFile layout");

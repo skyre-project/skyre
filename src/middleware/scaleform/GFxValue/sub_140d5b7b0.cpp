@@ -71,26 +71,26 @@ extern "C" char* sub_140d5b7b0(GFxTimelineSnapshot* self /* src: GUESS (medium) 
     unsigned int unk10;
     int allocInfo;
 
-    unk18 = (Struct_140d5b7b0_v2*)self->unk18;
+    unk18 = (Struct_140d5b7b0_v2*)self->freeElements;
     if (unk18) {
-        self->unk18 = unk18->next;
+        self->freeElements = unk18->next;
     } else {
-        unk10 = self->unk10;
+        unk10 = self->lastBlockUsed;
         if (unk10 >= 0x32) {
             char* unk20 = (char*)self->unk20;
             allocInfo = 2;
             unk18 = (Struct_140d5b7b0_v2*)(*(char* (**)(void*, unsigned int, int*))(*(char**)unk20 + 0x50))(unk20, 0x1458, &allocInfo);
             unk18->nextBlock = 0;
-            Struct_140d5b7b0_v2* unk08 = (Struct_140d5b7b0_v2*)self->unk08;
+            Struct_140d5b7b0_v2* unk08 = (Struct_140d5b7b0_v2*)self->lastBlock;
             if (unk08)
                 unk08->nextBlock = unk18;
             else
                 self->unk00 = unk18;
-            self->unk08 = unk18;
-            self->unk10 = 1;
+            self->lastBlock = unk18;
+            self->lastBlockUsed = 1;
         } else {
-            unk18 = (Struct_140d5b7b0_v2*)((Struct_140d5b7b0_unk08_el*)self->unk08)[(unsigned long long)unk10].snapshotEntry;
-            self->unk10 = unk10 + 1;
+            unk18 = (Struct_140d5b7b0_v2*)((Struct_140d5b7b0_unk08_el*)self->lastBlock)[(unsigned long long)unk10].snapshotEntry;
+            self->lastBlockUsed = unk10 + 1;
         }
     }
     unk18->unk10 = -1;
@@ -104,15 +104,15 @@ extern "C" char* sub_140d5b7b0(GFxTimelineSnapshot* self /* src: GUESS (medium) 
     unk18->unk50 = 0;
     unk18->unk58 = 0;
     unk18->unk60 = 0xFF;
-    unk18->next = self->unk48;
-    unk18->prev = &self->unk48;
-    ((Struct_140d5b7b0_unk48*)self->unk48)->prev = (char*)unk18;
-    self->unk48 = unk18;
+    unk18->next = self->elementListHead;
+    unk18->prev = &self->elementListHead;
+    ((Struct_140d5b7b0_unk48*)self->elementListHead)->prev = (char*)unk18;
+    self->elementListHead = unk18;
     unk18->depth = depth;
 
-    unk30 = self->unk30;
+    unk30 = self->sortedElementCount;
     if (unk30 > 0) {
-        char** data = (char**)self->unk28;
+        char** data = (char**)self->sortedElements;
         do {
             unsigned long long middle = (unsigned long long)(unk30 >> 1) + insertIndex;
             if (depth >= ((Struct_140d5b7b0_middle*)data[middle])->depth) {
@@ -122,15 +122,15 @@ extern "C" char* sub_140d5b7b0(GFxTimelineSnapshot* self /* src: GUESS (medium) 
                 unk30 >>= 1;
             }
         } while (unk30 > 0);
-        unk30 = self->unk30;
+        unk30 = self->sortedElementCount;
     }
 
-    GArrayData_Resize_656a0(&self->unk28, unk30 + 1);
-    entryCount = self->unk30;
+    GArrayData_Resize_656a0(&self->sortedElements, unk30 + 1);
+    entryCount = self->sortedElementCount;
     if (insertIndex < (unsigned long long)(entryCount - 1)) {
-        char* base = (char*)self->unk28;
+        char* base = (char*)self->sortedElements;
         crt_memmove((char*)&((Struct_140d5b7b0_base*)(&((unsigned long long*)base)[insertIndex]))->followingEntry[0], (char*)&((Struct_140d5b7b0_base*)(&((unsigned long long*)base)[insertIndex]))->entry[0], 8 * (unsigned long long)(entryCount - insertIndex) - 8);
     }
-    ((char**)self->unk28)[insertIndex] = (char*)unk18;
+    ((char**)self->sortedElements)[insertIndex] = (char*)unk18;
     return (char*)unk18;
 }

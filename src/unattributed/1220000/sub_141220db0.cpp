@@ -19,16 +19,16 @@ struct Node {
 }
 
 extern "C" long long sub_141220db0(Struct_141220a50* self /* src: GUESS (high) */) {
-    unsigned bucketCount = self->unk04;  // src: GUESS (medium)
-    Node* oldNodes = (Node*)self->unkD8;  // src: GUESS (medium)
+    unsigned bucketCount = self->capacity;  // src: GUESS (medium)
+    Node* oldNodes = (Node*)self->entries;  // src: GUESS (medium)
     long long retVal = (unsigned)(2 * bucketCount);  // src: GUESS (low)
     if (!bucketCount)
         retVal = 8;
-    self->unk04 = retVal;
+    self->capacity = retVal;
     unsigned long long inlineNodes = (unsigned long long)(&self->unk18);  // src: GUESS (medium)
-    self->unk08 = retVal;
-    self->unkD8 = inlineNodes;
-    self->unk0C = retVal;
+    self->freeCount = retVal;
+    self->entries = inlineNodes;
+    self->freeIndex = retVal;
     if (inlineNodes && (unsigned)retVal) {
         // clear the next link of every new bucket
         unsigned long long* zeroCursor = (unsigned long long*)(inlineNodes + 0x10);  // src: GUESS (low)
@@ -44,29 +44,29 @@ extern "C" long long sub_141220db0(Struct_141220a50* self /* src: GUESS (high) *
             if (oldNodes->next) {
                 unsigned hashA;  // src: GUESS (low)
                 BSCRC32_GenerateCRC_e2510(&hashA, (const char*)oldNodes, 1);
-                char* table = (char*)self->unkD8;  // src: GUESS (medium)
+                char* table = (char*)self->entries;  // src: GUESS (medium)
                 if (table) {
-                    unsigned mask = self->unk04 - 1;  // src: GUESS (medium)
+                    unsigned mask = self->capacity - 1;  // src: GUESS (medium)
                     Node* dst = (Node*)(table + 0x18 * (unsigned long long)(hashA & mask));  // src: GUESS (medium)
                     if (dst->next) {
-                        unsigned freeCount = self->unk08;  // src: GUESS (medium)
+                        unsigned freeCount = self->freeCount;  // src: GUESS (medium)
                         Node* freeSlot = 0;  // src: GUESS (medium)
                         if (freeCount) {
-                            unsigned freeIdx = self->unk0C;  // src: GUESS (medium)
+                            unsigned freeIdx = self->freeIndex;  // src: GUESS (medium)
                             Node* candidate;  // src: GUESS (low)
                             do {
                                 freeIdx = (freeIdx - 1) & mask;
-                                self->unk0C = freeIdx;
+                                self->freeIndex = freeIdx;
                                 candidate = (Node*)(table + 0x18 * (unsigned long long)freeIdx);
                                 if (candidate->next)
                                     candidate = freeSlot;
                                 freeSlot = candidate;
                             } while (!candidate);
-                            self->unk08 = freeCount - 1;
+                            self->freeCount = freeCount - 1;
                         }
                         unsigned hashB;  // src: GUESS (low)
                         BSCRC32_GenerateCRC_e2510(&hashB, (const char*)dst, 1);
-                        Node* chainHead = (Node*)(table + 0x18 * (unsigned long long)(hashB & (self->unk04 - 1)));  // src: GUESS (medium)
+                        Node* chainHead = (Node*)(table + 0x18 * (unsigned long long)(hashB & (self->capacity - 1)));  // src: GUESS (medium)
                         if (dst == chainHead) {
                             if (freeSlot) {
                                 *freeSlot = *oldNodes;
@@ -91,14 +91,14 @@ extern "C" long long sub_141220db0(Struct_141220a50* self /* src: GUESS (high) *
                             }
                             chainHead->next = freeSlot;
                             *dst = *oldNodes;
-                            retVal = self->unk10;
+                            retVal = self->sentinel;
                             dst->next = (Node*)retVal;
                         }
                     } else {
                         *dst = *oldNodes;
-                        retVal = self->unk10;
+                        retVal = self->sentinel;
                         dst->next = (Node*)retVal;
-                        --self->unk08;
+                        --self->freeCount;
                     }
                 }
             }

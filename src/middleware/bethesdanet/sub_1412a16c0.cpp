@@ -3,14 +3,14 @@
 #include "types/Struct_141281810.h"
 extern "C" void* sub_1412a16c0(Struct_141281810* self) {
     try {
-        void (*a)(void*) = *(void (**)(void*))(&self->unk88);
+        void (*a)(void*) = *(void (**)(void*))(&self->resultDeleter);
         if (a)
-            a(self->unk80);
-        self->unk80 = 0;
-        void* r = self->unk10;
+            a(self->result);
+        self->result = 0;
+        void* r = self->callableDeleter;
         if (r)
-            r = ((void* (*)(void*))r)(self->unk08);
-        self->unk08 = 0;
+            r = ((void* (*)(void*))r)(self->callable);
+        self->callable = 0;
         return r;
     } catch (...) {
         throw;

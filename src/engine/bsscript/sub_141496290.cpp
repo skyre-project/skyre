@@ -37,10 +37,10 @@ extern "C" void NiPointer_Release_cd250(void* p);  // 1409cd250: refcounted ptr 
 extern "C" Struct_140383dd0* sub_141496290(Struct_140383dd0* self /* src: GUESS (high) */, Struct_140383dd0* src /* src: GUESS (high) */) {
     BSFixedString_ctor_b1040(self, src);
     try {
-        BSFixedString_ctor_b1040(&self->unk08[0], &src->unk08[0]);
+        BSFixedString_ctor_b1040(&self->propName[0], &src->propName[0]);
         try {
-            self->unk10 = src->unk10;
-            self->unk18 = src->unk18;
+            self->propType = src->propType;
+            self->accessFlags = src->accessFlags;
             self->getFunction = src->getFunction;
             // refcount bump on the copied pointer at +0x20
             if (src->getFunction) _InterlockedIncrement((volatile long*)((Struct_141496290_unk20*)src->getFunction)->refCount);
@@ -49,7 +49,7 @@ extern "C" Struct_140383dd0* sub_141496290(Struct_140383dd0* self /* src: GUESS 
                 // refcount bump on the copied pointer at +0x28
                 if (src->setFunction) _InterlockedIncrement((volatile long*)((Struct_141496290_unk20*)src->setFunction)->refCount);
                 try {
-                    self->unk30 = src->unk30;
+                    self->autoVarIndex = src->autoVarIndex;
                     self->unk34 = src->unk34;
                     BSFixedString_ctor_b1040(&((Struct_141496290_self*)self)->unk38, ((Struct_141496290_src*)src)->unk38);
                 } catch (...) {
@@ -61,7 +61,7 @@ extern "C" Struct_140383dd0* sub_141496290(Struct_140383dd0* self /* src: GUESS 
                 throw;
             }
         } catch (...) {
-            BSFixedString_dtor(&self->unk08[0]);
+            BSFixedString_dtor(&self->propName[0]);
             throw;
         }
     } catch (...) {

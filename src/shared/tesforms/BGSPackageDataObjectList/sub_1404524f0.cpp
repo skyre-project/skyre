@@ -40,14 +40,14 @@ extern "C" long long sub_1404524f0(s64 handle /* src: GUESS (low) */) {
     // table holds the handler hash map; its bucket count is at +0xc and bucket array at +0x1820
     Struct_1404524f0* handlerTable = BSTSingletonImplicit_QInstance_50ac0();  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, g_strObjectList);
-    Struct_1404524f0_buckets_el* buckets = (Struct_1404524f0_buckets_el*)handlerTable->unk1820;  // src: GUESS (medium)
+    Struct_1404524f0_buckets_el* buckets = (Struct_1404524f0_buckets_el*)handlerTable->buckets;  // src: GUESS (medium)
     if (buckets) {
-        unsigned long long bucket = hash & (unsigned)((int)handlerTable->unk0C - 1);  // src: GUESS (medium)
+        unsigned long long bucket = hash & (unsigned)((int)handlerTable->bucketCount - 1);  // src: GUESS (medium)
         TblNode* node = (TblNode*)buckets[bucket].unk00;  // src: GUESS (medium)
         if (node->next) {
             while (node->key != g_strObjectList) {
                 node = node->next;
-                if ((char*)node == (char*)handlerTable->unk18)
+                if ((char*)node == (char*)handlerTable->endMarker)
                     goto LABEL_8;
             }
             char* handler = node->obj;  // src: GUESS (medium)

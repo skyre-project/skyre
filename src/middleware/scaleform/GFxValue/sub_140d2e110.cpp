@@ -4,7 +4,7 @@
 extern "C" unsigned char GFxCharacter_GetVersion(void* p);  // 140d35710
 
 extern "C" void sub_140d2e110(GASEnvironment* environment /* src: GUESS (low) */, GFxASCharacter* target /* src: SCALEFORM_SDK (declared GFxASCharacter *) */) {
-    environment->unk186 |= 2;
+    environment->environmentFlags |= 2;
     environment->Target = target;
     environment->StringContext_SWFVersion = GFxCharacter_GetVersion(target);
 }

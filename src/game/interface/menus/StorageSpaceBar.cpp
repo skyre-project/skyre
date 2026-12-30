@@ -226,11 +226,11 @@ void StorageSpaceBar::InitLayout() {
     this->top = 1350.0f;
     this->right = 1915.0f;
     this->bottom = 140.0f;
-    this->unkB0 = 1850.0;
+    this->barWidth = 1850.0;
 
     {
         Struct_1415f3850_tex* tex = (Struct_1415f3850_tex*)FindTex(0xB);  // src: GUESS (medium)
-        Struct_1415f3850_img* img = (Struct_1415f3850_img*)this->unk58;  // src: GUESS (medium)
+        Struct_1415f3850_img* img = (Struct_1415f3850_img*)this->backgroundImage;  // src: GUESS (medium)
         img->texture = tex;
         float w = 50.0f;  // src: GUESS (low)
         float h = 50.0f;  // src: GUESS (low)
@@ -244,7 +244,7 @@ void StorageSpaceBar::InitLayout() {
 
     {
         Struct_1415f3850_tex* tex = (Struct_1415f3850_tex*)FindTex(0x25);  // src: GUESS (medium)
-        UI_image* img = this->unk60;  // src: GUESS (medium)
+        UI_image* img = this->usedBar;  // src: GUESS (medium)
         (*(void**)&img->picture) = tex;
         float w = 50.0f;  // src: GUESS (low)
         float h = 50.0f;  // src: GUESS (low)
@@ -258,7 +258,7 @@ void StorageSpaceBar::InitLayout() {
 
     {
         Struct_1415f3850_tex* tex = (Struct_1415f3850_tex*)FindTex(0x25);  // src: GUESS (medium)
-        UI_image* img = this->unk68;  // src: GUESS (medium)
+        UI_image* img = this->pendingBar;  // src: GUESS (medium)
         (*(void**)&img->picture) = tex;
         float w = 50.0f;  // src: GUESS (low)
         float h = 50.0f;  // src: GUESS (low)
@@ -270,16 +270,16 @@ void StorageSpaceBar::InitLayout() {
         img->vf8(&rect);
     }
 
-    ((Struct_1415f3850_unk58*)this->unk58)->unk59 = 1;
+    ((Struct_1415f3850_unk58*)this->backgroundImage)->unk59 = 1;
     {
-        Struct_1415f3850_img* img = (Struct_1415f3850_img*)this->unk58;  // src: GUESS (medium)
+        Struct_1415f3850_img* img = (Struct_1415f3850_img*)this->backgroundImage;  // src: GUESS (medium)
         img->unk6C = 10.0f;
         img->unk74 = 10.0f;
         img->unk7C = 0;
         img->unk84 = 0;
     }
     {
-        Struct_1415f3850_img* img = (Struct_1415f3850_img*)this->unk58;  // src: GUESS (medium)
+        Struct_1415f3850_img* img = (Struct_1415f3850_img*)this->backgroundImage;  // src: GUESS (medium)
         img->unk70 = 0.25f;
         img->unk78 = 0.25f;
         img->unk80 = 0;
@@ -287,24 +287,24 @@ void StorageSpaceBar::InitLayout() {
     }
 
     this->unk80 = 2;
-    this->unk90 = 1;
-    this->unk88 = 0;
+    this->freeSpace = 1;
+    this->selectedSize = 0;
 
-    float totalW = this->unkB0;  // src: GUESS (medium)
+    float totalW = this->barWidth;  // src: GUESS (medium)
     float innerW = totalW - 4.0f;  // src: GUESS (medium)
 
-    SetImageRect((char*)this->unk58, 0.0f, 80.0f, totalW, 140.0f);
-    SetImageRect((char*)this->unk60, 4.0f, 84.0f, innerW, 136.0f);
-    SetImageRect((char*)this->unk68, 4.0f, 84.0f, innerW, 136.0f);
+    SetImageRect((char*)this->backgroundImage, 0.0f, 80.0f, totalW, 140.0f);
+    SetImageRect((char*)this->usedBar, 4.0f, 84.0f, innerW, 136.0f);
+    SetImageRect((char*)this->pendingBar, 4.0f, 84.0f, innerW, 136.0f);
 
     {
         Rect4 rect = {0.0f, 0.0f, totalW, 80.0f};  // src: GUESS (low)
-        UI_Text3* lbl = this->unk70;  // src: GUESS (medium)
+        UI_Text3* lbl = this->usedLabel;  // src: GUESS (medium)
         lbl->vf8(&rect);
     }
     // Label state resets: when the mode differs, drop the cached text object first.
     {
-        UI_Text3* lbl = this->unk70;  // src: GUESS (medium)
+        UI_Text3* lbl = this->usedLabel;  // src: GUESS (medium)
         if ((lbl->alignment) != 0) {
             if (lbl->debugText) {
                 GRefCountNTSImpl_Release(lbl->debugText);
@@ -314,7 +314,7 @@ void StorageSpaceBar::InitLayout() {
         }
     }
     {
-        UI_Text3* lbl = this->unk70;  // src: GUESS (medium)
+        UI_Text3* lbl = this->usedLabel;  // src: GUESS (medium)
         if (lbl->fontSize != 55.0f) {
             if (lbl->debugText) {
                 GRefCountNTSImpl_Release(lbl->debugText);
@@ -324,7 +324,7 @@ void StorageSpaceBar::InitLayout() {
         }
     }
     {
-        UI_Text3* lbl = this->unk70;  // src: GUESS (medium)
+        UI_Text3* lbl = this->usedLabel;  // src: GUESS (medium)
         if ((lbl->isUpperCase) != 0) {
             if (lbl->debugText) {
                 GRefCountNTSImpl_Release(lbl->debugText);
@@ -336,11 +336,11 @@ void StorageSpaceBar::InitLayout() {
 
     {
         Rect4 rect = {0.0f, 0.0f, totalW, 80.0f};  // src: GUESS (low)
-        UI_Text3* lbl = this->unk78;  // src: GUESS (medium)
+        UI_Text3* lbl = this->freeLabel;  // src: GUESS (medium)
         lbl->vf8(&rect);
     }
     {
-        UI_Text3* lbl = this->unk78;  // src: GUESS (medium)
+        UI_Text3* lbl = this->freeLabel;  // src: GUESS (medium)
         if ((lbl->alignment) != 1) {
             if (lbl->debugText) {
                 GRefCountNTSImpl_Release(lbl->debugText);
@@ -350,7 +350,7 @@ void StorageSpaceBar::InitLayout() {
         }
     }
     {
-        UI_Text3* lbl = this->unk78;  // src: GUESS (medium)
+        UI_Text3* lbl = this->freeLabel;  // src: GUESS (medium)
         if (lbl->fontSize != 55.0f) {
             if (lbl->debugText) {
                 GRefCountNTSImpl_Release(lbl->debugText);
@@ -360,7 +360,7 @@ void StorageSpaceBar::InitLayout() {
         }
     }
     {
-        UI_Text3* lbl = this->unk78;  // src: GUESS (medium)
+        UI_Text3* lbl = this->freeLabel;  // src: GUESS (medium)
         if ((lbl->isUpperCase) != 0) {
             if (lbl->debugText) {
                 GRefCountNTSImpl_Release(lbl->debugText);

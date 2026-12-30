@@ -88,42 +88,42 @@ extern "C" Struct_140b5b4a0* sub_140b7a540(hkpPhysicsSystem* self) {
     hkStringPtr_assign_a7820(((Struct_140b7a540_dst*)dst)->name, &self->name);
     dst->unk58 = self->userData;
     dst->unk60 = (unsigned char)self->active;
-    ReserveExact((char*)&dst->unk10, self->rigidBodies.size);
-    ReserveExact((char*)&dst->unk40, self->phantoms.size);
-    ReserveExact((char*)&dst->unk20, self->constraints.size);
-    ReserveExact((char*)&dst->unk30, self->actions.size);
+    ReserveExact((char*)&dst->rigidBodies, self->rigidBodies.size);
+    ReserveExact((char*)&dst->phantoms, self->phantoms.size);
+    ReserveExact((char*)&dst->constraints, self->constraints.size);
+    ReserveExact((char*)&dst->actions, self->actions.size);
 
     const PtrArray* srcBodies = (const PtrArray*)&self->rigidBodies;
     const PtrArray* srcPhantoms = (const PtrArray*)&self->phantoms;
     for (int i = 0; i < self->rigidBodies.size; ++i) {
-        char** out = (char**)dst->unk10;
+        char** out = (char**)dst->rigidBodies;
         char* b = ((char**)self->rigidBodies.data)[i];
         out[i] = (*(char* (**)(char*))(*(char**)b + 0x38))(b);
     }
     for (int i = 0; i < self->phantoms.size; ++i) {
-        char** out = (char**)dst->unk40;
+        char** out = (char**)dst->phantoms;
         char* p = ((char**)self->phantoms.data)[i];
         out[i] = (*(char* (**)(char*))(*(char**)p + 0x60))(p);
     }
     for (int i = 0; i < self->constraints.size; ++i) {
         Struct_140b7a540_c* c = (Struct_140b7a540_c*)((char**)self->constraints.data)[i];
         long long ia = IndexOf(srcBodies, c->entityA);
-        char* newA = ((char**)dst->unk10)[ia];
+        char* newA = ((char**)dst->rigidBodies)[ia];
         char tmp;
         void* newB;
         if (*sub_140b63a50((char*)c, &tmp)) {
             newB = 0;
         } else {
             long long ib = IndexOf(srcBodies, c->entityB);
-            newB = ((char**)dst->unk10)[ib];
+            newB = ((char**)dst->rigidBodies)[ib];
         }
-        char** out = (char**)dst->unk20;
+        char** out = (char**)dst->constraints;
         out[i] = (char*)hkpConstraintInstance_clone((char*)c, newA, newB, 0);
     }
     for (int i = 0; i < self->actions.size; ++i) {
         char* act = ((char**)self->actions.data)[i];
         if (!act) {
-            ((char**)dst->unk30)[i] = 0;
+            ((char**)dst->actions)[i] = 0;
             continue;
         }
         PtrArray ents = {0, 0, (int)0x80000000};
@@ -134,7 +134,7 @@ extern "C" Struct_140b5b4a0* sub_140b7a540(hkpPhysicsSystem* self) {
             hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &newEnts, ne, 8);
         newEnts.size = ne;
         for (long long k = 0; k < ne; ++k)
-            newEnts.data[k] = ((char**)dst->unk10)[IndexOf(srcBodies, ents.data[k])];
+            newEnts.data[k] = ((char**)dst->rigidBodies)[IndexOf(srcBodies, ents.data[k])];
         PtrArray phs = {0, 0, (int)0x80000000};
         (*(void (**)(char*, PtrArray*))(*(char**)act + 0x28))(act, &phs);
         long long np = phs.size;
@@ -143,8 +143,8 @@ extern "C" Struct_140b5b4a0* sub_140b7a540(hkpPhysicsSystem* self) {
             hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &newPhs, np, 8);
         newPhs.size = np;
         for (long long k = 0; k < np; ++k)
-            newPhs.data[k] = ((char**)dst->unk40)[IndexOf(srcPhantoms, phs.data[k])];
-        char** out = (char**)dst->unk30;
+            newPhs.data[k] = ((char**)dst->phantoms)[IndexOf(srcPhantoms, phs.data[k])];
+        char** out = (char**)dst->actions;
         out[i] = (*(char* (**)(char*, PtrArray*, PtrArray*))(*(char**)act + 0x38))(act, &newEnts, &newPhs);
         FreeTemp(&newPhs);
         FreeTemp(&phs);

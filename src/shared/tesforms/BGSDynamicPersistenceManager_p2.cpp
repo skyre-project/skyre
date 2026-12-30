@@ -298,9 +298,9 @@ void BGSDynamicPersistenceManager::RunQueuedTasks() {
     BSRecursiveLock_Lock(&self->taskArrayLock, 0);
     BSTArray_ctor(&arr, this);
     _mm_lfence();
-    if (self_->unk18 == GetCurrentThreadId()) {
-        if (self_->unk1C == 1) {
-            self_->unk18 = 0;
+    if (self_->lockOwnerThread == GetCurrentThreadId()) {
+        if (self_->lockCount == 1) {
+            self_->lockOwnerThread = 0;
             _mm_mfence();
             _InterlockedCompareExchange((volatile long*)&self->taskArrayLock.lockCount, 0, 1);
         } else {
@@ -319,7 +319,7 @@ void BGSDynamicPersistenceManager::RunQueuedTasks() {
 
     if (_InterlockedExchangeAdd((volatile long*)&self->pauseCount, -1) == 1) {
         BSRecursiveLock_Lock(&self->taskArrayLock, 0);
-        for (unsigned j = 0; j < self_->unk10; ++j) {  // src: GUESS (medium) index over this entries
+        for (unsigned j = 0; j < self_->taskCount; ++j) {  // src: GUESS (medium) index over this entries
             QueuedPromoteLocationReferencesTask* entry = (QueuedPromoteLocationReferencesTask*)((char**)*(char**)self)[j];  // src: GUESS (medium) array entry [retyped entry -> QueuedPromoteLocationReferencesTask: GUESS (confidence: medium), read off the code]
             if (entry)
                 _InterlockedIncrement((volatile long*)&entry->refCount);
@@ -329,9 +329,9 @@ void BGSDynamicPersistenceManager::RunQueuedTasks() {
                 ((void (*)(void*, unsigned))(*(QueuedPromoteLocationReferencesTask_vtbl**)entry)->__vecDelDtor)(entry, 1);
         }
         _mm_lfence();
-        if (self_->unk18 == GetCurrentThreadId()) {
-            if (self_->unk1C == 1) {
-                self_->unk18 = 0;
+        if (self_->lockOwnerThread == GetCurrentThreadId()) {
+            if (self_->lockCount == 1) {
+                self_->lockOwnerThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&self->taskArrayLock.lockCount, 0, 1);
             } else {

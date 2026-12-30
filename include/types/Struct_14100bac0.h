@@ -10,13 +10,13 @@
 
 
 struct Struct_14100bac0 {
-    void* unk00;                              // 00
-    void* unk08;                              // 08
-    uint32_t unk10;                           // 10  std::uint32_t
+    void* buffer;                             // 00  // src: GUESS (confidence: medium) (graphics buffer bound as vertex buffer and released)
+    void* cpuCopy;                            // 08  // src: GUESS (confidence: medium) (allocated memory holding a copy of the buffer contents)
+    uint32_t byteSize;                        // 10  std::uint32_t  // src: GUESS (confidence: medium) (size used for allocating and copying the contents)
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(Struct_14100bac0) == 0x18, "Struct_14100bac0 layout");
-static_assert(offsetof(Struct_14100bac0, unk00) == 0x00, "Struct_14100bac0 layout");
-static_assert(offsetof(Struct_14100bac0, unk08) == 0x08, "Struct_14100bac0 layout");
-static_assert(offsetof(Struct_14100bac0, unk10) == 0x10, "Struct_14100bac0 layout");
+static_assert(offsetof(Struct_14100bac0, buffer) == 0x00, "Struct_14100bac0 layout");
+static_assert(offsetof(Struct_14100bac0, cpuCopy) == 0x08, "Struct_14100bac0 layout");
+static_assert(offsetof(Struct_14100bac0, byteSize) == 0x10, "Struct_14100bac0 layout");

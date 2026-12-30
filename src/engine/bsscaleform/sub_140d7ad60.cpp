@@ -42,7 +42,7 @@ extern "C" unsigned long long GString_BernsteinHashFunctionCIS(const void* data,
 extern "C" int GString_CompareNoCase(const void* a, const void* b);  // 140cfe2f0: _stricmp
 
 extern "C" unsigned long long sub_140d7ad60(Struct_140d5d610* hashSet /* src: GUESS (medium) */, Struct_140d7ad60_keyRef* keyRef /* src: GUESS (medium) */) {
-    if ((unsigned long long)hashSet->unk00 == 0)
+    if ((unsigned long long)hashSet->table == 0)
         return 0xFFFFFFFFFFFFFFFFull;
     else {
         // hash of the key string, masked to a bucket index
@@ -50,9 +50,9 @@ extern "C" unsigned long long sub_140d7ad60(Struct_140d5d610* hashSet /* src: GU
                                         (const void*)((*(unsigned long long*)keyRef->keyString & 0xFFFFFFFFFFFFFFFCull) + 0xC),
                                         *(unsigned long long*)(*(unsigned long long*)keyRef->keyString & 0xFFFFFFFFFFFFFFFCull) & 0x7FFFFFFFFFFFFFFFull,
                                         0x1505) &
-                                    ((Struct_140d7ad60_unk00*)hashSet->unk00)->sizeMask;
+                                    ((Struct_140d7ad60_unk00*)hashSet->table)->sizeMask;
         unsigned long long index = bucket;  // src: GUESS (medium) running index along the collision chain
-        Struct_140d7ad60_entry* entry = (Struct_140d7ad60_entry*)&((Struct_140d7ad60_unk00_el*)hashSet->unk00)[bucket].chainEntry[0];  // src: GUESS (medium) current entry
+        Struct_140d7ad60_entry* entry = (Struct_140d7ad60_entry*)&((Struct_140d7ad60_unk00_el*)hashSet->table)[bucket].chainEntry[0];  // src: GUESS (medium) current entry
         if (entry->index == 0xFFFFFFFFFFFFFFFEull || entry->homeIndex != bucket)
             return 0xFFFFFFFFFFFFFFFFull;
         // walk the chain until a live entry with an equal key is found
@@ -62,7 +62,7 @@ extern "C" unsigned long long sub_140d7ad60(Struct_140d5d610* hashSet /* src: GU
             index = entry->index;
             if (index == 0xFFFFFFFFFFFFFFFFull)
                 return 0xFFFFFFFFFFFFFFFFull;
-            entry = (Struct_140d7ad60_entry*)&((Struct_140d7ad60_unk00_el*)hashSet->unk00)[index].chainEntry[0];
+            entry = (Struct_140d7ad60_entry*)&((Struct_140d7ad60_unk00_el*)hashSet->table)[index].chainEntry[0];
         }
         return index;  // src: GUESS (low)
     }

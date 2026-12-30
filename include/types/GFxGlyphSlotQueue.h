@@ -24,22 +24,22 @@ struct GFxGlyphSlotQueue {
     void* unk28;                              // 28
     uint32_t unk30;                           // 30
     unsigned char _pad_34[0x4];
-    GFxGlyphDynaSlot* unk38;                  // 38
+    GFxGlyphDynaSlot* freeSlots;              // 38  // src: GUESS (confidence: medium) (released slots are pushed onto this chain)
     unsigned char _pad_40[0x8];
     void* SlotQueue;                          // 48  // src: SCALEFORM_SDK +0x48 (old: unk48)
-    void* unk50;                              // 50
+    void* slotQueueTail;                      // 50  // src: GUESS (confidence: medium) (other link of the slot queue head, new slots appended there)
     uint32_t SlotQueueSize;                   // 58  // src: SCALEFORM_SDK +0x58 (old: unk58)
     unsigned char _pad_5C[0x4];
     void* ActiveSlots;                        // 60  // src: SCALEFORM_SDK +0x60 (old: unk60)
     unsigned char _pad_68[0x20];
     void* unk88;                              // 88
-    void* unk90;                              // 90
+    void* activeSlotsTail;                    // 90  // src: GUESS (confidence: medium) (other link of the active slot head, new slots appended there)
     unsigned char _pad_98[0x10];
     void* Glyphs;                             // A8  // src: SCALEFORM_SDK +0xA8 (old: unkA8)
     void* unkB0;                              // B0
     uint32_t unkB8;                           // B8
     unsigned char _pad_BC[0x4];
-    void* unkC0;                              // C0
+    void* freeGlyphs;                         // C0  // src: GUESS (confidence: medium) (released glyph nodes are pushed onto this chain)
     unsigned char _pad_C8[0x8];
     void* Bands;                              // D0  // src: SCALEFORM_SDK +0xD0 (old: unkD0)
     uint64_t Bands_Size;                      // D8  // src: SCALEFORM_SDK +0xD8 (old: unkD8)
@@ -61,17 +61,17 @@ static_assert(offsetof(GFxGlyphSlotQueue, NumBandsInTexture) == 0x18, "GFxGlyphS
 static_assert(offsetof(GFxGlyphSlotQueue, Slots) == 0x20, "GFxGlyphSlotQueue layout");
 static_assert(offsetof(GFxGlyphSlotQueue, unk28) == 0x28, "GFxGlyphSlotQueue layout");
 static_assert(offsetof(GFxGlyphSlotQueue, unk30) == 0x30, "GFxGlyphSlotQueue layout");
-static_assert(offsetof(GFxGlyphSlotQueue, unk38) == 0x38, "GFxGlyphSlotQueue layout");
+static_assert(offsetof(GFxGlyphSlotQueue, freeSlots) == 0x38, "GFxGlyphSlotQueue layout");
 static_assert(offsetof(GFxGlyphSlotQueue, SlotQueue) == 0x48, "GFxGlyphSlotQueue layout");
-static_assert(offsetof(GFxGlyphSlotQueue, unk50) == 0x50, "GFxGlyphSlotQueue layout");
+static_assert(offsetof(GFxGlyphSlotQueue, slotQueueTail) == 0x50, "GFxGlyphSlotQueue layout");
 static_assert(offsetof(GFxGlyphSlotQueue, SlotQueueSize) == 0x58, "GFxGlyphSlotQueue layout");
 static_assert(offsetof(GFxGlyphSlotQueue, ActiveSlots) == 0x60, "GFxGlyphSlotQueue layout");
 static_assert(offsetof(GFxGlyphSlotQueue, unk88) == 0x88, "GFxGlyphSlotQueue layout");
-static_assert(offsetof(GFxGlyphSlotQueue, unk90) == 0x90, "GFxGlyphSlotQueue layout");
+static_assert(offsetof(GFxGlyphSlotQueue, activeSlotsTail) == 0x90, "GFxGlyphSlotQueue layout");
 static_assert(offsetof(GFxGlyphSlotQueue, Glyphs) == 0xA8, "GFxGlyphSlotQueue layout");
 static_assert(offsetof(GFxGlyphSlotQueue, unkB0) == 0xB0, "GFxGlyphSlotQueue layout");
 static_assert(offsetof(GFxGlyphSlotQueue, unkB8) == 0xB8, "GFxGlyphSlotQueue layout");
-static_assert(offsetof(GFxGlyphSlotQueue, unkC0) == 0xC0, "GFxGlyphSlotQueue layout");
+static_assert(offsetof(GFxGlyphSlotQueue, freeGlyphs) == 0xC0, "GFxGlyphSlotQueue layout");
 static_assert(offsetof(GFxGlyphSlotQueue, Bands) == 0xD0, "GFxGlyphSlotQueue layout");
 static_assert(offsetof(GFxGlyphSlotQueue, GlyphHTable) == 0xE8, "GFxGlyphSlotQueue layout");
 static_assert(offsetof(GFxGlyphSlotQueue, NumUsedBands) == 0xF0, "GFxGlyphSlotQueue layout");

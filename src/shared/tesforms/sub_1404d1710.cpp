@@ -24,8 +24,8 @@ extern "C" unsigned sub_1404d1710(clib::BSTArray<void>* array /* src: GUESS (med
         while (index == 0xFFFFFFFFu) {
             unsigned current = pos;  // src: GUESS (medium) (index of entry being compared)
             Struct_1404d1710_entry* entry = &((Struct_1404d1710_entry*)(*(char**)array))[pos];  // src: GUESS (medium) (0x18-byte element)
-            bool matches = entry->primaryKey == (long long)key->unk00 && entry->secondaryKey == (short)key->unk08 &&  // src: GUESS (low)
-                           entry->tertiaryKey == (int)key->unk10;  // src: GUESS (high) (field-wise key compare)
+            bool matches = entry->primaryKey == (long long)key->primaryKey && entry->secondaryKey == (short)key->secondaryKey &&  // src: GUESS (low)
+                           entry->tertiaryKey == (int)key->tertiaryKey;  // src: GUESS (high) (field-wise key compare)
             ++pos;
             index = matches ? current : 0xFFFFFFFFu;
             if (pos >= count)

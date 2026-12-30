@@ -614,10 +614,10 @@ int NiCollisionTraversals::TestPropagateCollisions(float time, void* first__p, v
 unsigned char NiCollisionTraversals::TestCollisions(float timeStep /* src: GUESS (low) */, Struct_140f20b20* refA /* src: GUESS (low) */, Struct_140f20b20* refB /* src: GUESS (low) */) {
     SKD_FN(140f20e00);
     unsigned char hit = 0;  // src: GUESS (medium)
-    Struct_140f20e00_collA* collA = (Struct_140f20e00_collA*)*(char**)&refA->unk10;  // src: GUESS (medium)
+    Struct_140f20e00_collA* collA = (Struct_140f20e00_collA*)*(char**)&refA->collisionTarget;  // src: GUESS (medium)
     Struct_140f20e00* shapeA = (Struct_140f20e00*)collA->shapeA;  // src: GUESS (medium)
     if (shapeA) {
-        Struct_140f20e00_collB* collB = (Struct_140f20e00_collB*)*(char**)&refB->unk10;  // src: GUESS (medium)
+        Struct_140f20e00_collB* collB = (Struct_140f20e00_collB*)*(char**)&refB->collisionTarget;  // src: GUESS (medium)
         Struct_140f20e00* shapeB = (Struct_140f20e00*)collB->shapeB;  // src: GUESS (medium)
         if (shapeB) {
             // shape type 3 short-circuits to a hit without the detailed test
@@ -641,17 +641,17 @@ unsigned char NiCollisionTraversals::TestCollisions(float timeStep /* src: GUESS
 int NiCollisionTraversals::TestCollisions_140f20ec0(float fTime /* src: GUESS (medium) */, Struct_140f20b20* objA /* src: GUESS (medium) */, Struct_140f20b20* objB /* src: GUESS (medium) */, Struct_140f20b20* outFlag /* src: GUESS (medium) */) {
     SKD_FN(140f20ec0);
     // Missing shape on either side: take the fallback path.
-    Struct_140f20e00* shapeA = (Struct_140f20e00*)*(char**)((char*)objA->unk10 + 0x40);  // src: GUESS (medium)
+    Struct_140f20e00* shapeA = (Struct_140f20e00*)*(char**)((char*)objA->collisionTarget + 0x40);  // src: GUESS (medium)
     if (!shapeA)
         return NiCollisionTraversals_TestCollisionDataAndCollisions(fTime, objA, objB, outFlag);
-    Struct_140f20e00* shapeB = (Struct_140f20e00*)*(char**)((char*)objB->unk10 + 0x40);  // src: GUESS (medium)
+    Struct_140f20e00* shapeB = (Struct_140f20e00*)*(char**)((char*)objB->collisionTarget + 0x40);  // src: GUESS (medium)
     if (!shapeB)
         return NiCollisionTraversals_TestCollisionDataAndCollisions(fTime, objA, objB, outFlag);
     int typeA = shapeA->unk34;  // src: GUESS (medium)
     int typeB = shapeB->unk34;  // src: GUESS (medium)
-    outFlag->unk00 = 0;
+    outFlag->hasCollision = 0;
     if (typeA == 3 || typeB == 3) {
-        outFlag->unk00 = 1;
+        outFlag->hasCollision = 1;
         return NiCollisionTraversals_TestPropagateCollisions(fTime, objA, objB, outFlag);
     }
     int result = NiCollision_ProcessCollisionPair(fTime, objA, objB, outFlag);  // src: GUESS (medium)
@@ -679,10 +679,10 @@ __int64 NiCollisionTraversals::FindCollisions(float f, Struct_140f213a0* lhs /* 
     SKD_FN(140f21690);
     unsigned char flag;  // src: GUESS (medium) out-flag passed to sub_140f22a20 / sub_140f213a0
     Blk scratch;  // src: GUESS (medium) 0x58-byte block filled from DAT_ constants
-    CollisionPairContext* lhsContext = (CollisionPairContext*)*(char**)((char*)lhs->unk10 + 0x40);
+    CollisionPairContext* lhsContext = (CollisionPairContext*)*(char**)((char*)lhs->collisionTarget + 0x40);
     if (!lhsContext)
         return NiCollisionTraversals_FindCollisionDataAndCollisions(f, lhs, rhs);
-    CollisionPairContext* rhsContext = (CollisionPairContext*)*(char**)((char*)rhs->unk10 + 0x40);
+    CollisionPairContext* rhsContext = (CollisionPairContext*)*(char**)((char*)rhs->collisionTarget + 0x40);
     if (!rhsContext)
         return NiCollisionTraversals_FindCollisionDataAndCollisions(f, lhs, rhs);
     int type2 = lhsContext->collisionMode;  // src: GUESS (medium) child type code
@@ -719,7 +719,7 @@ __int64 NiCollisionTraversals::FindCollisions(float f, Struct_140f213a0* lhs /* 
 // static
 int NiCollisionTraversals::FindCollisionDataAndCollisions(float f /* src: GUESS (low) */, Struct_140f213a0* ctxA /* src: GUESS (medium) */, Struct_140f213a0* ctxB /* src: GUESS (medium) */) {
     SKD_FN(140f21980);
-    NiCollisionTarget* listA = ctxA->unk10;  // src: GUESS (medium)
+    NiCollisionTarget* listA = ctxA->collisionTarget;  // src: GUESS (medium)
     if (listA->listNode == nullptr &&
         ((void* (*)(void*))(((void**)listA->vtable))[3])(listA) != 0) {
         unsigned countA = listA->childCount;  // src: GUESS (medium)
@@ -742,9 +742,9 @@ int NiCollisionTraversals::FindCollisionDataAndCollisions(float f /* src: GUESS 
                 Ev ev;  // src: GUESS (medium)
                 ev.flag = 0;
                 ev.mode = 2;
-                ev.src = (void*)ctxA->unk08;
+                ev.src = (void*)ctxA->root;
                 ev.item = item;
-                ev.x = ctxA->unk18;
+                ev.x = ctxA->maxDepth;
                 ev.y = ctxA->unk1C;
                 if (((int (*)(float f, Struct_140f213a0* a, Struct_140f213a0* b))NiCollisionTraversals_FindCollisions)(f, (Struct_140f213a0*)(&ev), ctxB) == 1) break;
             }
@@ -754,7 +754,7 @@ int NiCollisionTraversals::FindCollisionDataAndCollisions(float f /* src: GUESS 
     }
 
     // Fallback: same scan over the second list, using ctxB's source and ctxA as the second argument.
-    NiCollisionTarget* listB = ctxB->unk10;  // src: GUESS (medium)
+    NiCollisionTarget* listB = ctxB->collisionTarget;  // src: GUESS (medium)
     if (listB->listNode != nullptr) return 0;
     if (((void* (*)(void*))(((void**)listB->vtable))[3])(listB) == 0) return 0;
     unsigned countB = listB->childCount;  // src: GUESS (medium)
@@ -776,9 +776,9 @@ L21:
             Ev ev;  // src: GUESS (medium)
             ev.flag = 0;
             ev.mode = 2;
-            ev.src = (void*)ctxB->unk08;
+            ev.src = (void*)ctxB->root;
             ev.item = item;
-            ev.x = ctxB->unk18;
+            ev.x = ctxB->maxDepth;
             ev.y = ctxB->unk1C;
             if (((int (*)(float f, Struct_140f213a0* a, Struct_140f213a0* b))NiCollisionTraversals_FindCollisions)(f, ctxA, (Struct_140f213a0*)(&ev)) == 1) return 1;
         }
@@ -791,10 +791,10 @@ L21:
 // static
 int NiCollisionTraversals::TestCollisionDataAndCollisions(float scale /* src: GUESS (low) */, Struct_140f20b20* lhs /* src: GUESS (medium) */, Struct_140f20b20* rhs /* src: GUESS (medium) */, Struct_140f20b20* ctx /* src: GUESS (low) */) {
     SKD_FN(140f21b60);
-    Struct_140f21b60_ownerA* ownerA = (Struct_140f21b60_ownerA*)*(char**)&lhs->unk10;  // src: GUESS (medium)
+    Struct_140f21b60_ownerA* ownerA = (Struct_140f21b60_ownerA*)*(char**)&lhs->collisionTarget;  // src: GUESS (medium)
     if (ownerA->collisionObject != 0 ||
         !(*(long long (**)(void*))(*(char**)ownerA + 0x18))(ownerA)) {
-        Struct_140f21b60_ownerB* ownerB = (Struct_140f21b60_ownerB*)*(char**)&rhs->unk10;  // src: GUESS (medium)
+        Struct_140f21b60_ownerB* ownerB = (Struct_140f21b60_ownerB*)*(char**)&rhs->collisionTarget;  // src: GUESS (medium)
         if (!ownerB->collisionObject &&
             (*(long long (**)(void*))(*(char**)ownerB + 0x18))(ownerB)) {
             unsigned int count = ownerB->count;  // src: GUESS (medium)
@@ -815,7 +815,7 @@ int NiCollisionTraversals::TestCollisionDataAndCollisions(float scale /* src: GU
                     if (child) {
                         Ctx c;  // src: GUESS (medium)
                         c.p = rhs->unk08;
-                        c.x = rhs->unk18;
+                        c.x = rhs->maxDepth;
                         c.y = rhs->unk1C;
                         c.q = (long long)child;
                         c.flag = 0;
@@ -848,7 +848,7 @@ L8:
         if (childA) {
             Ctx c;  // src: GUESS (medium)
             c.p = lhs->unk08;
-            c.x = lhs->unk18;
+            c.x = lhs->maxDepth;
             c.y = lhs->unk1C;
             c.q = (long long)childA;
             c.flag = 0;
@@ -1085,12 +1085,12 @@ __int64 NiCollisionTraversals::HandleCollisions(float value /* src: GUESS (low) 
     SKD_FN(140f22a20);
     Struct_140f22a20_a5* out /* src: GUESS (medium) */ = (Struct_140f22a20_a5*)out__p;
     out->unk00 = 0;
-    NiCollisionTarget* unk10 = pairA->unk10;
-    NiCollisionTarget* collisionTarget = pairB->unk10;
-    collisionContactRecord->rootA = pairA->unk08;
-    collisionContactRecord->objectA = (long long)pairA->unk10;
-    collisionContactRecord->rootB = pairB->unk08;
-    collisionContactRecord->objectB = (long long)pairB->unk10;
+    NiCollisionTarget* unk10 = pairA->collisionTarget;
+    NiCollisionTarget* collisionTarget = pairB->collisionTarget;
+    collisionContactRecord->rootA = pairA->root;
+    collisionContactRecord->objectA = (long long)pairA->collisionTarget;
+    collisionContactRecord->rootB = pairB->root;
+    collisionContactRecord->objectB = (long long)pairB->collisionTarget;
 
     switch (NiCollisionData_GetCollisionTestType(unk10, collisionTarget)) {
     case 0:
@@ -1105,7 +1105,7 @@ __int64 NiCollisionTraversals::HandleCollisions(float value /* src: GUESS (low) 
         ((void (*)(void* a1))NiCollisionData_UpdateWorldVertices)(reloadedListNode);
         ((void (*)(NiCollisionData* a1, unsigned int a2))NiCollisionData_CreateOBB)(listNode, pairA->unk1C);
         ((void (*)(NiCollisionData* a1, unsigned int a2))NiCollisionData_CreateOBB)(reloadedListNode, pairB->unk1C);
-        return NiCollisionData_FindOBBCollisions(listNode, value, reloadedListNode, (NiAVObject*)pairA->unk08, (NiAVObject*)pairB->unk08, (NiAVObject*)pairA->unk10, (NiAVObject*)pairB->unk10, pairA->unk18, pairB->unk18, out);
+        return NiCollisionData_FindOBBCollisions(listNode, value, reloadedListNode, (NiAVObject*)pairA->root, (NiAVObject*)pairB->root, (NiAVObject*)pairA->collisionTarget, (NiAVObject*)pairB->collisionTarget, pairA->maxDepth, pairB->maxDepth, out);
     }
     case 2: {
         NiCollisionData* listNode = (NiCollisionData*)unk10->listNode;
@@ -1116,7 +1116,7 @@ __int64 NiCollisionTraversals::HandleCollisions(float value /* src: GUESS (low) 
                 ((void (*)(void* a1))NiCollisionData_UpdateWorldVertices)(reloadedListNode);
                 ((void (*)(NiCollisionData* a1, unsigned int a2))NiCollisionData_CreateOBB)(listNode, pairA->unk1C);
                 ((void (*)(NiCollisionData* a1, unsigned int a2))NiCollisionData_CreateOBB)(reloadedListNode, pairB->unk1C);
-                return NiCollisionData_FindOBBCollisions(listNode, value, reloadedListNode, (NiAVObject*)pairA->unk08, (NiAVObject*)pairB->unk08, (NiAVObject*)pairA->unk10, (NiAVObject*)pairB->unk10, pairA->unk18, pairB->unk18, out);
+                return NiCollisionData_FindOBBCollisions(listNode, value, reloadedListNode, (NiAVObject*)pairA->root, (NiAVObject*)pairB->root, (NiAVObject*)pairA->collisionTarget, (NiAVObject*)pairB->collisionTarget, pairA->maxDepth, pairB->maxDepth, out);
             }
         }
         return sub_140f24f30(value, unk10, collisionTarget, 1, collisionContactRecord, out);

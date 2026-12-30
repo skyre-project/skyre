@@ -38,12 +38,12 @@ extern "C" __int64 sub_140d5df40(GFxSprite* sprite /* src: GUESS (medium) */) {
         actionRecord.c = 0;
         char* heap = (char*)&sprite->pRoot->ActionQueue;
         Struct_140d5df40* rec = (Struct_140d5df40*)GFxMovieRoot_ActionQueueType_InsertEntry(heap, 5);
-        rec->unk08 = 2;
+        rec->actionType = 2;
         ++*(unsigned int*)&sprite->RefCount;
-        char* old1 = (char*)rec->unk10;
+        char* old1 = (char*)rec->targetCharacter;
         if (old1)
             result = GRefCountNTSImpl_Release(old1);
-        rec->unk10 = sprite;
+        rec->targetCharacter = sprite;
         char* old2 = (char*)rec->unk18;
         if (old2)
             result = GRefCountNTSImpl_Release(old2);

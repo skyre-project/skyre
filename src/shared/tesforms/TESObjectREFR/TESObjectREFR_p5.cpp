@@ -1078,9 +1078,9 @@ void TESObjectREFR::RemoveItemFromExtraList(unsigned int* item /* src: GUESS (me
     if (extra) {
         Struct_14016b900* extraData = (Struct_14016b900*)extra->data;  // src: GUESS (low)
         if (extraData) {
-            BSSimpleList_BSPointerHandle_TESObjectREFR_Remove((LN*)&extraData->unk10, item, 0, 0);
+            BSSimpleList_BSPointerHandle_TESObjectREFR_Remove((LN*)&extraData->linkedRoomHandle, item, 0, 0);
             // list emptied: drop the extra entry
-            if (!extraData->unk18 && !extraData->unk10) {
+            if (!extraData->nextLinkedRoom && !extraData->linkedRoomHandle) {
                 long long* extraAgain = ((long long* (*)(long long param_1, unsigned long long param_2))BaseExtraList_GetExtraByType)((long long)this, 0x77);  // src: GUESS (medium)
                 ExtraDataList_RemoveExtra((char*)this, extraAgain, true);
             }

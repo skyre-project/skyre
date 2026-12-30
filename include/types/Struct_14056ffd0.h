@@ -10,12 +10,12 @@
 
 struct Struct_14056ffd0 {
     unsigned char _pad_0[0x48];
-    void* unk48;                              // 48
+    void* movieView;                          // 48  // src: GUESS (confidence: medium) (movie that makes strings and objects for the menu)
     unsigned char _pad_50[0x18];
-    void* unk68;                              // 68
-    uint32_t unk70;                           // 70
+    void* menuObjectInterface;                // 68  // src: GUESS (confidence: medium) (interface through which the menu script object is called)
+    uint32_t menuObjectType;                  // 70  // src: GUESS (confidence: medium) (type bits of the menu script object)
     unsigned char _pad_74[0x4];
-    void* unk78;                              // 78
+    void* menuObjectData;                     // 78  // src: GUESS (confidence: medium) (data handle of the menu script object)
     unsigned char _pad_80[0x7A];
     uint8_t unkFA;                            // FA
     unsigned char _pad_FB[0x5D];
@@ -24,10 +24,10 @@ struct Struct_14056ffd0 {
 };
 
 static_assert(sizeof(Struct_14056ffd0) == 0x160, "Struct_14056ffd0 layout");
-static_assert(offsetof(Struct_14056ffd0, unk48) == 0x48, "Struct_14056ffd0 layout");
-static_assert(offsetof(Struct_14056ffd0, unk68) == 0x68, "Struct_14056ffd0 layout");
-static_assert(offsetof(Struct_14056ffd0, unk70) == 0x70, "Struct_14056ffd0 layout");
-static_assert(offsetof(Struct_14056ffd0, unk78) == 0x78, "Struct_14056ffd0 layout");
+static_assert(offsetof(Struct_14056ffd0, movieView) == 0x48, "Struct_14056ffd0 layout");
+static_assert(offsetof(Struct_14056ffd0, menuObjectInterface) == 0x68, "Struct_14056ffd0 layout");
+static_assert(offsetof(Struct_14056ffd0, menuObjectType) == 0x70, "Struct_14056ffd0 layout");
+static_assert(offsetof(Struct_14056ffd0, menuObjectData) == 0x78, "Struct_14056ffd0 layout");
 static_assert(offsetof(Struct_14056ffd0, unkFA) == 0xFA, "Struct_14056ffd0 layout");
 static_assert(offsetof(Struct_14056ffd0, unk158) == 0x158, "Struct_14056ffd0 layout");
 static_assert(offsetof(Struct_14056ffd0, unk15C) == 0x15C, "Struct_14056ffd0 layout");

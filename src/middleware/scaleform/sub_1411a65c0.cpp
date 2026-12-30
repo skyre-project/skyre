@@ -30,11 +30,11 @@ extern "C" long long GHeapFreeBin_Push(char* bins, char* blk);  // 1411920a0
 extern "C" long long sub_1411a65c0(unsigned long long* alloc, Struct_141194860* seg) {
     unsigned char sh = alloc[0];
     unsigned long long last = (seg->unk30 >> sh) - 1;
-    seg->unk40 &= 0xFFFFFFFCu;
+    seg->allocationBits &= 0xFFFFFFFCu;
     ((unsigned*)((Struct_1411a65c0_seg_h*)seg)->pageBits)[(last >> 4)] &= ~(3u << ((unsigned char)(last + last) & 0x1E));
     sh = alloc[0];
     unsigned long long n = seg->unk30 >> sh;
-    Struct_1411a65c0_blk* blk = (Struct_1411a65c0_blk*)seg->unk38;
+    Struct_1411a65c0_blk* blk = (Struct_1411a65c0_blk*)seg->blockStart;
     unsigned long long bytes = n << sh;
     if (n >= 0x41) {
         *(unsigned*)((char*)blk + bytes - 4) = 0x41;

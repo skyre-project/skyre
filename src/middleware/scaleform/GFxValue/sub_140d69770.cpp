@@ -25,10 +25,10 @@ extern "C" long long GASFunctionRefBase_ForEachChild_GC_15850(void* pair, long l
 extern "C" long long sub_140d69770(Struct_140d69770* p, long long prcc) {
     GRefCountCollector_323* s = (GRefCountCollector_323*)prcc;
     GASObject_ForEachChild_GC((long long)p, prcc);
-    unsigned long long unk78 = p->unk78;
+    unsigned long long unk78 = p->childValueCount;
     unsigned long long i;
     for (i = 0; i < unk78; ++i) {
-        char* childElement = ((char**)p->unk70)[i];
+        char* childElement = ((char**)p->childValues)[i];
         if (childElement)
             GASValue_ForEachChild_GC_GRefCountBaseGC_323_MarkInCycleFunctor(childElement, prcc);
     }
@@ -43,13 +43,13 @@ extern "C" long long sub_140d69770(Struct_140d69770* p, long long prcc) {
                 result = ((long long*)(*(char**)(p->unkD0)))[index];
                 if (result) {
                     Struct_140d698f0* r = (Struct_140d698f0*)result;
-                    if (((--r->unk10) & 0x8000000u) == 0) {
+                    if (((--r->refCount) & 0x8000000u) == 0) {
                         *(long long*)&r->unk18 = (long long)((GRefCountBaseGC_323*)((char*)s->pLastPtr->pNext))->pPrev;
                         r->unk08 = (char*)s->pLastPtr->pNext;
                         *(long long*)&((GRefCountBaseGC_323*)((char*)s->pLastPtr->pNext))->pPrev = result;
                         *(long long*)(char**)&s->pLastPtr->pNext = result;
                         s->pLastPtr = (GRefCountBaseGC_323*)result;
-                        r->unk10 |= 0x8000000u;
+                        r->refCount |= 0x8000000u;
                     }
                 }
                 ++index;

@@ -80,8 +80,8 @@ extern "C" long long sub_140dd41b0(GFxIMEManager* self, void* string) {
     v16_ff_t& frameBuffer = *reinterpret_cast<v16_ff_t*>(v16_ff + 0x0);
     typedef long long v17_ff_t;
     v17_ff_t& copy = *reinterpret_cast<v17_ff_t*>(v16_ff + 0x8);
-    if (impl->unk00) {
-        char* o = ((Struct_140dd41b0_unk00*)impl->unk00)->mainMovie;
+    if (impl->movieRoot) {
+        char* o = ((Struct_140dd41b0_unk00*)impl->movieRoot)->mainMovie;
         Struct_140dd41b0_v4* environment = (Struct_140dd41b0_v4*)(*(void* (**)(void*))(*(char**)o + 0xe0))(o);
         void* stringNode = GASStringManager_CreateStringNode_09c80(environment->StringContext_pContext->unk4F8, string);
         frameBuffer[0] = 5;
@@ -91,9 +91,9 @@ extern "C" long long sub_140dd41b0(GFxIMEManager* self, void* string) {
         GArrayDataBase_GASValue_ResizeNoConstruct(&vec, &vec, 1);
         GASValue_ctor_0b700((char*)vec.data - 0x20 + (vec.n << 5), frameBuffer);
         GASValue_dtor(frameBuffer);
-        Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry(((Struct_140dd41b0_unk00*)impl->unk00)->ActionQueue, 4);
+        Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry(((Struct_140dd41b0_unk00*)impl->movieRoot)->ActionQueue, 4);
         Struct_140d4aca0* actionData = actionEntry;
-        Struct_140dd41b0_v9* unk58 = (Struct_140dd41b0_v9*)((Struct_140dd41b0_unk00*)impl->unk00)->mainMovie;
+        Struct_140dd41b0_v9* unk58 = (Struct_140dd41b0_v9*)((Struct_140dd41b0_unk00*)impl->movieRoot)->mainMovie;
         actionEntry->actionType = 4;
         if (unk58)
             ++unk58->refCount;

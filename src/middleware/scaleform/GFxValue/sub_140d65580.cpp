@@ -7,25 +7,25 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d65580(Struct_140d65580* self, long long pheapAddr /* src: GUESS (medium) */, unsigned long long newCapacity /* src: GUESS (medium) */) {
-    long long unk00 = (long long)self->unk00;
+    long long unk00 = (long long)self->items;
     unsigned long long roundedCap;
     if (newCapacity == 0) {
         roundedCap = 0;
         if (unk00) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)unk00);
-            self->unk00 = 0;
-            self->unk10 = 0;
+            self->items = 0;
+            self->capacity = 0;
             return;
         }
     } else {
         roundedCap = (newCapacity + 3) & ~3ULL;
         if (unk00) {
-            self->unk00 = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, (void*)unk00, roundedCap);
-            self->unk10 = roundedCap;
+            self->items = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, (void*)unk00, roundedCap);
+            self->capacity = roundedCap;
             return;
         }
         int statId = 2;
-        self->unk00 = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (const void*)pheapAddr, roundedCap, &statId);
+        self->items = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (const void*)pheapAddr, roundedCap, &statId);
     }
-    self->unk10 = roundedCap;
+    self->capacity = roundedCap;
 }

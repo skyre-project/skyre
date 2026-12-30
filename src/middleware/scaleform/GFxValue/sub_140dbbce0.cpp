@@ -37,10 +37,10 @@ extern "C" long long sub_140dbbce0(GASFnCall* self /* src: GUESS (medium) */) {
     if (self->NArgs >= 1) {
         char* argumentSlot = GASFnCall_Arg((void**)self, 0);
         double newSeconds = GASValue_ToNumber((Val*)argumentSlot, (char*)self->Env);
-        int unk70 = date->unk70;
+        int unk70 = date->gmtTimeOfDayMs;
         int timeShift = 0x3E8 * ((int)newSeconds - unk70 % 0xEA60 / 0x3E8);
-        date->unk68 += timeShift;
-        date->unk70 = unk70 + timeShift;
+        date->gmtTimeMs += timeShift;
+        date->gmtTimeOfDayMs = unk70 + timeShift;
         return GASDateObject_UpdateLocal(date);
     }
     return result;

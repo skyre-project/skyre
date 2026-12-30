@@ -12,13 +12,13 @@ struct Struct_1401bb0c0;
 struct Struct_140cf5a40;
 
 struct Struct_140571400 {
-    Struct_140cf5a40* unk00;                  // 00
-    uint32_t unk08;                           // 08  std::uint32_t
+    Struct_140cf5a40* objectInterface;        // 00  // src: GUESS (confidence: medium) (script object interface asked for members, counts references)
+    uint32_t typeFlags;                       // 08  std::uint32_t  // src: GUESS (confidence: medium) (low bits give the value type, bit six means managed)
     unsigned char _pad_C[0x4];
-    Struct_1401bb0c0* unk10;                  // 10
+    Struct_1401bb0c0* payload;                // 10  // src: GUESS (confidence: medium) (script object or string, chosen by the type bits)
 };
 
 static_assert(sizeof(Struct_140571400) == 0x18, "Struct_140571400 layout");
-static_assert(offsetof(Struct_140571400, unk00) == 0x00, "Struct_140571400 layout");
-static_assert(offsetof(Struct_140571400, unk08) == 0x08, "Struct_140571400 layout");
-static_assert(offsetof(Struct_140571400, unk10) == 0x10, "Struct_140571400 layout");
+static_assert(offsetof(Struct_140571400, objectInterface) == 0x00, "Struct_140571400 layout");
+static_assert(offsetof(Struct_140571400, typeFlags) == 0x08, "Struct_140571400 layout");
+static_assert(offsetof(Struct_140571400, payload) == 0x10, "Struct_140571400 layout");

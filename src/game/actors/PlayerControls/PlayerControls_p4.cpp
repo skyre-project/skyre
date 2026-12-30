@@ -367,11 +367,11 @@ struct HAttackBlock : MMBase {
         ((AttackBlockHandler*)raw)->unk68 = 0;
         ((AttackBlockHandler*)raw)->lastMountedAttackTime = 0;
         *(long long*)&((AttackBlockHandler*)raw)->lastShieldGestureTime[0] = 0;
-        *(int*)&((AttackBlockHandler*)raw)->unk7C[4] = 0;
-        *(long long*)&((AttackBlockHandler*)raw)->unk7C[12] = 0;
-        *(long long*)&((AttackBlockHandler*)raw)->unk7C[32] = 0;
-        *(long long*)&((AttackBlockHandler*)raw)->unk7C[44] = 0;
-        *(long long*)&((AttackBlockHandler*)raw)->unk7C[52] = 0;
+        *(int*)&((AttackBlockHandler*)raw)->powerAttackState[4] = 0;
+        *(long long*)&((AttackBlockHandler*)raw)->powerAttackState[12] = 0;
+        *(long long*)&((AttackBlockHandler*)raw)->powerAttackState[32] = 0;
+        *(long long*)&((AttackBlockHandler*)raw)->powerAttackState[44] = 0;
+        *(long long*)&((AttackBlockHandler*)raw)->powerAttackState[52] = 0;
         *(long long*)&((AttackBlockHandler*)raw)->isAwaitingAttackRelease = 0;
     }
 };

@@ -16,10 +16,10 @@ extern "C" void sub_14065fba0(Struct_140222820* array /* src: GUESS (medium) */,
     Functor functor(((long long*)array));  // src: GUESS (medium) comparator/callback context for the grow helper
     unsigned slot;  // src: GUESS (high) index returned by sub_140ce0a20, 0xFFFFFFFF on failure
     try {
-        slot = BSTArrayBase_AddUninitialized(&array->unk10, &functor, (int)(long long)array->unk08, 8);
+        slot = BSTArrayBase_AddUninitialized(&array->count, &functor, (int)(long long)array->unk08, 8);
     } catch (...) { throw; }
     if (slot != 0xFFFFFFFFu) {
-        ((long long*)array->unk00)[slot] = (long long)item;
+        ((long long*)array->items)[slot] = (long long)item;
         if (item != nullptr) _InterlockedIncrement((volatile long*)&item->_refCount);  // AddRef on the stored pointer
     }
 }

@@ -947,7 +947,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
             s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->sound;
             long long arg = (int)*(unsigned*)&msg->tickCount;
             *(char**)&s->destroyCallback = *(char**)&msg->payload;
-            s->unk98 = arg;
+            s->destroyCallbackContext = arg;
         }
         break;
 
@@ -955,8 +955,8 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
         if ((e = Find((char*)this, *(unsigned*)&msg->soundId))) {
             s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->sound;
             long long arg = (int)*(unsigned*)&msg->tickCount;
-            *(char**)&s->unk90 = *(char**)&msg->payload;
-            *(long long*)&s->unkA0 = arg;
+            *(char**)&s->completionCallback = *(char**)&msg->payload;
+            *(long long*)&s->completionCallbackContext = arg;
         }
         break;
 

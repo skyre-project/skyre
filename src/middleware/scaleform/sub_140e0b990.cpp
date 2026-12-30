@@ -48,8 +48,8 @@ extern "C" void* sub_140e0b990(Struct_140e0b990* task /* src: GUESS (medium) */)
         size += 8;
     subObj = (Struct_140d7fde0*)*(char**)&(task->unk38);
     unsigned long long alignedSize = (size + 0x16) & 0xFFFFFFFFFFFFFFF8ull;  // src: GUESS (medium)
-    GFxDataAllocator* arena = (GFxDataAllocator*)&subObj->unk10;  // src: GUESS (medium)
-    unsigned long long arenaRemaining = subObj->unk18;  // src: GUESS (medium)
+    GFxDataAllocator* arena = (GFxDataAllocator*)&subObj->nextFree;  // src: GUESS (medium)
+    unsigned long long arenaRemaining = subObj->freeBytes;  // src: GUESS (medium)
     Struct_140e0b990_record* record;  // src: GUESS (medium)
     if (subObj->unk54 < 6u) {
         if (alignedSize > arenaRemaining) {

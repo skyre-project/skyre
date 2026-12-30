@@ -18,24 +18,24 @@ extern "C" void sub_140d50df0(Struct_140d502e0* self, unsigned long long n) {
     if (n < oldSize) {
         unsigned long long cnt = oldSize - n;
         if (oldSize != n) {
-            char** e = (char**)((char*)self->unk00 + 0x10 * oldSize - 8);
+            char** e = (char**)((char*)self->items + 0x10 * oldSize - 8);
             do {
                 if (*e) GRefCountNTSImpl_Release(*e);
                 e -= 2;
                 --cnt;
             } while (cnt);
         }
-        if (n < ((unsigned long long)self->unk10 >> 1)) {
+        if (n < ((unsigned long long)self->capacity >> 1)) {
             GArrayDataBase_GFxMovieRoot_LevelInfo_Reserve(self, self, n);
         }
-    } else if (n >= (unsigned long long)self->unk10) {
+    } else if (n >= (unsigned long long)self->capacity) {
         GArrayDataBase_GFxMovieRoot_LevelInfo_Reserve(self, self, n + (n >> 2));
     }
     self->unk08 = n;
     if (n > oldSize) {
         unsigned long long c = n - oldSize;
         if (c) {
-            unsigned long long* z = (unsigned long long*)((Struct_140d50df0_unk00_el*)self->unk00)[oldSize].unk08;
+            unsigned long long* z = (unsigned long long*)((Struct_140d50df0_unk00_el*)self->items)[oldSize].unk08;
             do {
                 *z = 0;
                 z += 2;

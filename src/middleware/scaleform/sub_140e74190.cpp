@@ -52,8 +52,8 @@ extern "C" unsigned long long GStringLH_CopyConstructHelper(unsigned long long* 
 
 extern "C" char* sub_140e74190(Struct_140e74190_dst* dst /* src: GUESS (high) */, Struct_140e73fa0* src /* src: GUESS (high) */) {
     Struct_140e74190_srcTail* srcTail = (Struct_140e74190_srcTail*)((Struct_140e74190_src_2*)src)->unk10;  // src: GUESS (medium) (second half of the source record)
-    dst->unk00 = src->unk00;
-    dst->unk08 = src->unk08;
+    dst->unk00 = src->entryCount;
+    dst->unk08 = src->sizeMask;
     GStringLH_CopyConstructHelper(&dst->name, (unsigned long long*)srcTail);  // src: GUESS (low)
     GString_ctor_fc640(&dst->unk18, &srcTail->unk08);  // src: GUESS (low)
     dst->unk20 = srcTail->unk10;

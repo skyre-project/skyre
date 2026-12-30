@@ -19,24 +19,24 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void* sub_140c64040(hkDataWorldNative* self) {
     bool valid;
     (*(void**)self) = hkDataWorldNative_vftable;
-    char* iter = hkCachedHashMap_getIterator_b59a0((char*)&self->unk20);
-    hkCachedHashMap_isValid((char*)&self->unk20, (char*)&valid, iter);
+    char* iter = hkCachedHashMap_getIterator_b59a0((char*)&self->classMap);
+    hkCachedHashMap_isValid((char*)&self->classMap, (char*)&valid, iter);
     while (valid) {
-        char* object = hkCachedHashMap_getValue((char*)&self->unk20, iter);
+        char* object = hkCachedHashMap_getValue((char*)&self->classMap, iter);
         if (object)
             (*(void (**)(void*, int))(*(char**)object))(object, 1);
-        iter = hkCachedHashMap_hkStringMapOperations_getNext((char*)&self->unk20, iter);
-        hkCachedHashMap_isValid((char*)&self->unk20, (char*)&valid, iter);
+        iter = hkCachedHashMap_hkStringMapOperations_getNext((char*)&self->classMap, iter);
+        hkCachedHashMap_isValid((char*)&self->classMap, (char*)&valid, iter);
     }
-    hkCachedHashMap_dtor_b55b0((char*)&self->unk20);
-    char* unk18 = (char*)self->unk18;
+    hkCachedHashMap_dtor_b55b0((char*)&self->classMap);
+    char* unk18 = (char*)self->vtableClassRegistry;
     if (unk18)
         hkReferencedObject_RemoveReference((RefObj*)unk18);
-    self->unk18 = 0;
-    char* unk10 = (char*)self->unk10;
+    self->vtableClassRegistry = 0;
+    char* unk10 = (char*)self->classNameRegistry;
     if (unk10)
         hkReferencedObject_RemoveReference((RefObj*)unk10);
-    self->unk10 = 0;
+    self->classNameRegistry = 0;
     (*(void**)self) = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

@@ -30,7 +30,7 @@ struct NodeInfo {                   // hkbNodeInfo
 static_assert(offsetof(NodeInfo, sharedInfoIndex) == 0x68, "NodeInfo layout");
 static_assert(sizeof(NodeInfo) == 0x90, "NodeInfo layout");
 
-__forceinline NodeInfo* ActiveNodes(const hkbBehaviorGraph& graph) { return (NodeInfo*)graph.activeNodes->unk00; }
+__forceinline NodeInfo* ActiveNodes(const hkbBehaviorGraph& graph) { return (NodeInfo*)graph.activeNodes->nodes; }
 
 // The graph's map has the templates of the nodes as keys.
 __forceinline int ActiveNodeIndex(const hkbBehaviorGraph& graph, const hkbNode* node, int defaultIndex) {

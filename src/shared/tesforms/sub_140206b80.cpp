@@ -45,11 +45,11 @@ extern "C" long long sub_140206b80(Struct_140206b80* self /* src: GUESS (high) *
     int savedTlsTag = *tlsTag;  // src: GUESS (medium) restored at the end
     *tlsTag = 0x22;
     self->grassNode->DetachAllChildren();
-    BSReadWriteLock_LockForWrite(&self->unk38[0]);
-    char* subobject = (char*)&self->unk10[0];  // src: GUESS (medium) passed to sub_14020af60 at the end
-    Struct_140206b80_nodeTable* nodeTable = (Struct_140206b80_nodeTable*)self->unk30;  // src: GUESS (medium) array of node entries
+    BSReadWriteLock_LockForWrite(&self->shapeTableLock[0]);
+    char* subobject = (char*)&self->shapeTable[0];  // src: GUESS (medium) passed to sub_14020af60 at the end
+    Struct_140206b80_nodeTable* nodeTable = (Struct_140206b80_nodeTable*)self->shapeTableEntries;  // src: GUESS (medium) array of node entries
     if (nodeTable) {
-        int remaining = self->unk14;  // src: GUESS (medium) entry count
+        int remaining = self->shapeTableCapacity;  // src: GUESS (medium) entry count
         if (remaining) {
             long long* entry = &nodeTable->unk10;  // src: GUESS (medium) 24-byte entries
             do {
@@ -64,21 +64,21 @@ extern "C" long long sub_140206b80(Struct_140206b80* self /* src: GUESS (high) *
                 }
                 entry += 3;
             } while (remaining);
-            nodeTable = (Struct_140206b80_nodeTable*)self->unk30;
-            subobject = (char*)&self->unk10[0];
+            nodeTable = (Struct_140206b80_nodeTable*)self->shapeTableEntries;
+            subobject = (char*)&self->shapeTable[0];
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(nodeTable, false);
-        self->unk30 = 0;
+        self->shapeTableEntries = 0;
     }
-    self->unk14 = 0;
+    self->shapeTableCapacity = 0;
     self->unk18 = 0;
-    char* lock = (char*)&self->unk38[0];  // src: GUESS (high) guard passed to UnlockForWrite
+    char* lock = (char*)&self->shapeTableLock[0];  // src: GUESS (high) guard passed to UnlockForWrite
     if (lock)
         BSReadWriteLock_UnlockForWrite(lock);
     *tlsTag = 0x22;
-    char* pendingBuf = (char*)self->unk80;  // src: GUESS (medium) freed when non-null
+    char* pendingBuf = (char*)self->instanceBuffer;  // src: GUESS (medium) freed when non-null
     if (pendingBuf) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -88,7 +88,7 @@ extern "C" long long sub_140206b80(Struct_140206b80* self /* src: GUESS (high) *
     NiNode* refObj = self->grassNode;  // src: GUESS (medium) refcounted owner
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
         ((NiRefObject*)refObj)->DeleteThis();
-    BSTArray_dtor_0aaa0(&self->unk48);
+    BSTArray_dtor_0aaa0(&self->attachQueue);
     long long result = ClearHandleEntries_0af60(subobject);  // src: GUESS (medium) return value of the callee
     BGSGrassManager_pInstance = 0;
     return result;

@@ -25,7 +25,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141180870(GVClass_141a9ca20* self) {
-    ScaleformMovieLoadState* unk18 = self->unk18;
+    ScaleformMovieLoadState* unk18 = self->loadState;
     *(void**)self = GFxDrawTextImpl_vftable;
     self->unk10 = GFxDrawTextImpl_vftable_2;
     if (unk18) {
@@ -59,7 +59,7 @@ extern "C" void sub_141180870(GVClass_141a9ca20* self) {
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk18);
     }
     if (self->unk28)
-        (*(void (**)(void*))(*(char**)self->unk20 + 0x40))(self->unk20);
+        (*(void (**)(void*))(*(char**)self->heap + 0x40))(self->heap);
     self->unk10 = GFxStateBag_vftable;
     GRefCountImplCore_dtor_f3100((void**)self);
 }

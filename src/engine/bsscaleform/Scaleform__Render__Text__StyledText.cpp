@@ -311,7 +311,7 @@ long long Scaleform__Render__Text__StyledText::AppendString(unsigned short* text
     if (lastChar == expectedNewline)
         para = (Struct_140e3c730_para*)Scaleform_Render_Text_StyledText_AppendNewParagraph(curDoc, (void*)paraFmt);
     GFxTextParagraph_AppendTermNull(para, curDoc->pTextAllocator, (GFxTextFormat*)format);
-    if (!(format->unk42 & 0x100))
+    if (!(format->presentMask & 0x100))
         return consumed;  // src: GUESS (low)
     bool runEmpty = GString_GetLength(&format->unk18) == 0;  // src: GUESS (low)
     s64 consumedResult = consumed;  // src: GUESS (medium)

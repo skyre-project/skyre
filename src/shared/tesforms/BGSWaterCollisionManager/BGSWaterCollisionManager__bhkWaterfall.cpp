@@ -87,10 +87,10 @@ BGSWaterCollisionManager__bhkWaterfall* BGSWaterCollisionManager__bhkWaterfall::
 void BGSWaterCollisionManager__bhkWaterfall::ProcessCollisionEntries(float f /* src: GUESS (low) */) {
     SKD_FN(140526290);
     BGSWaterCollisionManager__BGSWaterUpdateI* self = (BGSWaterCollisionManager__BGSWaterUpdateI*)this;
-    unsigned count = self->unk10.size;  // src: GUESS (medium)
+    unsigned count = self->collisionEntries.size;  // src: GUESS (medium)
     for (unsigned long long byteOff = 0; count; byteOff += 8, --count) {  // src: GUESS (medium)
-        Struct_140526290_item* item = (Struct_140526290_item*)*(char**)(*(char**)&self->unk10 + byteOff);  // src: GUESS (medium)
-        Struct_140fcca40* ctx = (Struct_140fcca40*)*(char**)&self->unk38;  // src: GUESS (low)
+        Struct_140526290_item* item = (Struct_140526290_item*)*(char**)(*(char**)&self->collisionEntries + byteOff);  // src: GUESS (medium)
+        Struct_140fcca40* ctx = (Struct_140fcca40*)*(char**)&self->currentActions;  // src: GUESS (low)
         if (!ctx)
             continue;
         TESObjectREFR* node = 0;  // src: GUESS (medium)

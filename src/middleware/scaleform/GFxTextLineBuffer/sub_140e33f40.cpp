@@ -62,71 +62,71 @@ struct C4 {
 extern "C" void sub_140e33f40(Struct_140e087c0_1* self /* src: GUESS (high) */) {
     if (((void*)self->unk88) != 0) GRefCountNTSImpl_Release(((void*)self->unk88));
     (*(void**)&self->unk88) = 0;
-    char* rec = ((char*)self->unk00);  // src: GUESS (medium)
+    char* rec = ((char*)self->currentGlyph);  // src: GUESS (medium)
     if (rec != 0 && rec < ((char*)self->unk08)) {
         unsigned short recFlags = ((Struct_140e33f40_rec*)rec)->glyphFlags;  // src: GUESS (medium)
         if (((unsigned char)(recFlags >> 14)) & 1) {
             if (((unsigned char)(recFlags >> 13)) & 1) {
-                int* ref = *((int**)self->unk10);  // src: GUESS (medium)
+                int* ref = *((int**)self->formatCursor);  // src: GUESS (medium)
                 if (ref != 0) *ref = *ref + 1;
-                if (((void*)self->unk80) != 0) GFxFontHandle_Release(((void*)self->unk80));
-                (*(void**)&self->unk80) = ref;
-                self->unk10 = ((char*)self->unk10) + 8;
+                if (((void*)self->fontHandle) != 0) GFxFontHandle_Release(((void*)self->fontHandle));
+                (*(void**)&self->fontHandle) = ref;
+                self->formatCursor = ((char*)self->formatCursor) + 8;
             }
-            char* rec2 = ((char*)self->unk00);  // src: GUESS (medium)
+            char* rec2 = ((char*)self->currentGlyph);  // src: GUESS (medium)
             recFlags = ((Struct_140e33f40_rec2*)rec2)->glyphFlags;
             if (((unsigned char)(recFlags >> 12)) & 1) {
-                unsigned val = *((unsigned int*)self->unk10);  // src: GUESS (medium)
-                *(unsigned int*)&self->unk70 = val;
+                unsigned val = *((unsigned int*)self->formatCursor);  // src: GUESS (medium)
+                *(unsigned int*)&self->textColor = val;
                 *(unsigned*)&((Struct_140e33f40_self*)self)->originalColor = val;
-                self->unk10 = (char*)(*(unsigned**)&self->unk10) + 8;
+                self->formatCursor = (char*)(*(unsigned**)&self->formatCursor) + 8;
                 recFlags = ((Struct_140e33f40_rec2*)rec2)->glyphFlags;
             }
             if (((unsigned char)(recFlags >> 11)) & 1) {
-                char* newRef = *((char**)self->unk10);  // src: GUESS (medium)
+                char* newRef = *((char**)self->formatCursor);  // src: GUESS (medium)
                 if (newRef != 0) ((Struct_140e33f40_newRef*)newRef)->refCount = ((Struct_140e33f40_newRef*)newRef)->refCount + 1;
                 if (((void*)self->unk88) != 0) GRefCountNTSImpl_Release(((void*)self->unk88));
                 (*(void**)&self->unk88) = newRef;
-                self->unk10 = ((char*)self->unk10) + 8;
+                self->formatCursor = ((char*)self->formatCursor) + 8;
             }
         }
-        bool bit10Set = (((unsigned char)(((Struct_140e33f40_unk00*)(*(char**)&self->unk00))->glyphFlags >> 10)) & 1) != 0;  // src: GUESS (medium)
-        if (bit10Set) self->unk78 = *(unsigned int*)&self->unk70;
-        *(unsigned int*)&self->unk90 = bit10Set;
+        bool bit10Set = (((unsigned char)(((Struct_140e33f40_unk00*)(*(char**)&self->currentGlyph))->glyphFlags >> 10)) & 1) != 0;  // src: GUESS (medium)
+        if (bit10Set) self->underlineColor = *(unsigned int*)&self->textColor;
+        *(unsigned int*)&self->underlineStyle = bit10Set;
         char ok = GHighlighterPosIterator_IsFinished(&self->unk18);  // src: GUESS (medium)
-        rec = ((char*)self->unk00);
+        rec = ((char*)self->currentGlyph);
         if (ok == 0) {
             unsigned val = *(unsigned*)&((Struct_140e33f40_self*)self)->originalColor;  // src: GUESS (medium)
-            *(unsigned int*)&self->unk70 = val;
+            *(unsigned int*)&self->textColor = val;
             if ((((Struct_140e33f40_rec*)rec)->glyphBits & 0xf000) != 0 || ((*(unsigned char*)&((Struct_140e33f40_rec*)rec)->glyphFlags >> 3) & 1) != 0) {
-                unsigned char flagByte = self->unk68;  // src: GUESS (medium)
+                unsigned char flagByte = self->highlightFlags;  // src: GUESS (medium)
                 if (flagByte & 0x10) {
                     val = self->unk60;
-                    *(unsigned int*)&self->unk70 = val;
-                    flagByte = self->unk68;
+                    *(unsigned int*)&self->textColor = val;
+                    flagByte = self->highlightFlags;
                 }
                 if (flagByte & 7) {
-                    *(unsigned int*)&self->unk90 = flagByte & 7;
-                    flagByte = self->unk68;
+                    *(unsigned int*)&self->underlineStyle = flagByte & 7;
+                    flagByte = self->highlightFlags;
                 }
                 if ((flagByte & 0x20) == 0) {
-                    self->unk78 = val;
+                    self->underlineColor = val;
                     return;
                 }
-                if ((self->unk68 & 0x20) == 0) {
+                if ((self->highlightFlags & 0x20) == 0) {
                     C4 zero;  // src: GUESS (low)
                     zero.b = 0;
                     zero.a = 0;
                     zero.c = 0;
-                    self->unk78 = *(unsigned*)&zero;
+                    self->underlineColor = *(unsigned*)&zero;
                     return;
                 }
-                self->unk78 = self->unk64;
+                self->underlineColor = self->unk64;
                 return;
             }
         } else if ((((Struct_140e33f40_rec*)rec)->glyphFlags >> 10) & 1) {
-            self->unk78 = *(unsigned int*)&self->unk70;
-            *(unsigned int*)&self->unk90 = 1;
+            self->underlineColor = *(unsigned int*)&self->textColor;
+            *(unsigned int*)&self->underlineStyle = 1;
         }
     }
 }

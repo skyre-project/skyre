@@ -32,11 +32,11 @@ extern "C" long long GHashSetBase_dtor_346b0(void* self);  // 140e346b0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140e34760(Struct_140e34760* table /* src: GUESS (medium) */) {
-    Struct_140e346b0* entries = table->unk00;  // src: GUESS (medium)
+    Struct_140e346b0* entries = table->table;  // src: GUESS (medium)
     long long* cursor = 0;  // src: GUESS (low)
     unsigned long long index = 0;  // src: GUESS (medium)
-    if (table->unk00) {
-        unsigned long long count = entries->unk08;  // src: GUESS (medium)
+    if (table->table) {
+        unsigned long long count = entries->hashMask;  // src: GUESS (medium)
         unsigned long long* slot = (unsigned long long*)((long long)entries + 0x10);  // src: GUESS (medium)
         do {
             if (*slot != 0xFFFFFFFFFFFFFFFEull)

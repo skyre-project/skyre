@@ -52,13 +52,13 @@ extern "C" long long sub_140c6d530(Struct_140c6b6c0* self /* src: GUESS (medium)
     void* classNameStr;
     char* details;
 
-    if (self->unk88 == 0 || hkDataObject_isNull(object) || (hkDataObject_getHandle((void**)object, &handleBuf), handleVal = handleBuf, objectIndex = hkMapBase_getWithDefault_6bf10(((Struct_140c6d530_a1*)self)->unk90, &handleVal, 0xFFFFFFFF), objectIndex == -1)) {
+    if (self->listener == 0 || hkDataObject_isNull(object) || (hkDataObject_getHandle((void**)object, &handleBuf), handleVal = handleBuf, objectIndex = hkMapBase_getWithDefault_6bf10(((Struct_140c6d530_a1*)self)->unk90, &handleVal, 0xFFFFFFFF), objectIndex == -1)) {
         hkDataObject_ctor_5a910((char*)&wrappedRef, object);
     } else {
         hkRefPtr_ctor((char*)&wrappedRef, *((char***)self->unkA0)[objectIndex]);
     }
     handleVal = *hkDataObject_getHandle((void**)&wrappedRef, &handleBuf);
-    details = (char*)&((Struct_140c6d530_a2_el*)self->unk78)[(long long)hkMapBase_getWithDefault_6bf10(((Struct_140c6d530_a1*)self)->unk58, &handleVal, 0xFFFFFFFF)];
+    details = (char*)&((Struct_140c6d530_a2_el*)self->objectDetails)[(long long)hkMapBase_getWithDefault_6bf10(((Struct_140c6d530_a1*)self)->unk58, &handleVal, 0xFFFFFFFF)];
     hkOArchive_write8u((char*)self, 8);
     hkDataObject_getClass(&wrappedRef, (char*)&classHandle);
     if (classHandle) {

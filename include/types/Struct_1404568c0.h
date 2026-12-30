@@ -11,17 +11,17 @@
 
 struct Struct_1404568c0 {
     unsigned char _pad_0[0x4];
-    uint32_t unk04;                           // 04  std::uint32_t
-    uint32_t unk08;                           // 08  std::uint32_t
+    uint32_t bucketCount;                     // 04  std::uint32_t  // src: GUESS (confidence: medium) (minus one it masks the hash to a bucket index)
+    uint32_t freeCount;                       // 08  std::uint32_t  // src: GUESS (confidence: medium) (free buckets, lowered when one is taken)
     uint32_t unk0C;                           // 0C  std::uint32_t
-    uint64_t unk10;                           // 10  std::uint64_t
+    uint64_t endMarker;                       // 10  std::uint64_t  // src: GUESS (confidence: medium) (chain walk stops when the next entry equals it)
     unsigned char _pad_18[0x300];
     uint64_t unk318;                          // 318  std::uint64_t
 };
 
 static_assert(sizeof(Struct_1404568c0) == 0x320, "Struct_1404568c0 layout");
-static_assert(offsetof(Struct_1404568c0, unk04) == 0x04, "Struct_1404568c0 layout");
-static_assert(offsetof(Struct_1404568c0, unk08) == 0x08, "Struct_1404568c0 layout");
+static_assert(offsetof(Struct_1404568c0, bucketCount) == 0x04, "Struct_1404568c0 layout");
+static_assert(offsetof(Struct_1404568c0, freeCount) == 0x08, "Struct_1404568c0 layout");
 static_assert(offsetof(Struct_1404568c0, unk0C) == 0x0C, "Struct_1404568c0 layout");
-static_assert(offsetof(Struct_1404568c0, unk10) == 0x10, "Struct_1404568c0 layout");
+static_assert(offsetof(Struct_1404568c0, endMarker) == 0x10, "Struct_1404568c0 layout");
 static_assert(offsetof(Struct_1404568c0, unk318) == 0x318, "Struct_1404568c0 layout");

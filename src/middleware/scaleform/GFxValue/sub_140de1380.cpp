@@ -174,7 +174,7 @@ extern "C" GASFunctionRef* sub_140de1380(GASFunctionRef* src /* src: GUESS (medi
     long long classNameRef;
     long long protoRef;
 
-    Struct_140de1380_s* s = (Struct_140de1380_s*)context->unk138;
+    Struct_140de1380_s* s = (Struct_140de1380_s*)context->filterClassName;
     classNameRef = (long long)s;
     s->refCount += 1;
     if (!GASGlobalContext_GetBuiltinClassRegistrar((char*)context, &classNameRef)) {
@@ -204,7 +204,7 @@ extern "C" GASFunctionRef* sub_140de1380(GASFunctionRef* src /* src: GUESS (medi
         }
     }
 
-    void* heap = context->unk520;
+    void* heap = context->heap;
     ctx.p = context;
     ctx.tag = 8;
     typedef void* (*AllocFn)(void*, unsigned long long, unsigned long long);
@@ -221,7 +221,7 @@ extern "C" GASFunctionRef* sub_140de1380(GASFunctionRef* src /* src: GUESS (medi
     *(void**)&src->Function = fnObj;
     src->LocalFrame = nullptr;
 
-    void* heap2 = context->unk520;
+    void* heap2 = context->heap;
     Struct_140de1380_cls* cls = (Struct_140de1380_cls*)(*(AllocFn*)(*(char**)heap2 + 0x50))(heap2, 0x148, 0);
     if (cls) {
         Struct_140de1380_oldProto* proto = (Struct_140de1380_oldProto*)GASGlobalContext_GetPrototype((char*)context, 0x25);
@@ -296,12 +296,12 @@ extern "C" GASFunctionRef* sub_140de1380(GASFunctionRef* src /* src: GUESS (medi
         }
     }
 
-    Struct_140ddf870* obj548 = (Struct_140ddf870*)context->unk548;
+    Struct_140ddf870* obj548 = (Struct_140ddf870*)context->filtersPackage;
     *(unsigned char*)&classNameRef = 0;
     Struct_140de1380* vt548 = obj548->unk20;
     unsigned char* r = GASValue_ctor_0baa0((unsigned char*)&val, src);
     typedef void (*VFn50)(void*, void*, void*, void*, void*);
-    (((VFn50)vt548->unk50))(((Struct_140de1380_unk548*)context->unk548)->objectInterface, &ctx, ((Struct_140de1380_a2*)context)->className, r, &classNameRef);
+    (((VFn50)vt548->unk50))(((Struct_140de1380_unk548*)context->filtersPackage)->objectInterface, &ctx, ((Struct_140de1380_a2*)context)->className, r, &classNameRef);
     GASValue_dtor((char*)&val);
 
     if (cls) {

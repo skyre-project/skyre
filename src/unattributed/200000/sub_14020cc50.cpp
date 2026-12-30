@@ -17,7 +17,7 @@ extern "C" bool BSTSmartPointer_CompareExchange_51e20(void*, void*, void*);  // 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
 extern "C" unsigned sub_14020cc50(Struct_14020cc50_ctx* ctx /* src: GUESS (low) */, Struct_140152b50* lock /* src: GUESS (medium) */, int* outResult /* src: GUESS (medium) */) {
-    long state = lock->unk0C;  // src: GUESS (medium)
+    long state = lock->refCountAndState;  // src: GUESS (medium)
     unsigned spinCount = 0;  // src: GUESS (medium)
     BSResource__StreamBase* waiterNode = 0;  // src: GUESS (medium)
     unsigned returnCode;  // src: GUESS (medium)
@@ -30,9 +30,9 @@ extern "C" unsigned sub_14020cc50(Struct_14020cc50_ctx* ctx /* src: GUESS (low) 
             stateFlags = state & 0x70000000;
             if (state != 1)
                 break;
-            BSTSmartPointer_CompareExchange_51e20(&lock->unk20, &lock->unk20, &waiterNode);
+            BSTSmartPointer_CompareExchange_51e20(&lock->stream, &lock->stream, &waiterNode);
             if (waiterNode) {
-                prevState = _InterlockedCompareExchange((volatile long*)&lock->unk0C, 0x20000001, 1);
+                prevState = _InterlockedCompareExchange((volatile long*)&lock->refCountAndState, 0x20000001, 1);
                 casSucceeded = prevState == 1;
             LABEL_16:
                 state = prevState;
@@ -45,7 +45,7 @@ extern "C" unsigned sub_14020cc50(Struct_14020cc50_ctx* ctx /* src: GUESS (low) 
                 // Context flag gates whether the waiter path may be taken
                 if (!ctx->unk160)
                     return 1;
-                state = _InterlockedCompareExchange((volatile long*)&lock->unk0C, 0x10000001, 1);
+                state = _InterlockedCompareExchange((volatile long*)&lock->refCountAndState, 0x10000001, 1);
                 if (state == 1) {
                     *outResult = 1;
                     return 6;
@@ -61,13 +61,13 @@ extern "C" unsigned sub_14020cc50(Struct_14020cc50_ctx* ctx /* src: GUESS (low) 
             ++spinCount;
             Sleep(0);
         }
-        state = lock->unk0C;
+        state = lock->refCountAndState;
     }
     if (stateFlags == 0x50000000) {
-        BSTSmartPointer_CompareExchange_51e20(&lock->unk20, &lock->unk20, &waiterNode);
+        BSTSmartPointer_CompareExchange_51e20(&lock->stream, &lock->stream, &waiterNode);
         if (!waiterNode)
             return 1;
-        prevState = _InterlockedCompareExchange((volatile long*)&lock->unk0C, (state & 0x7ffffff) | 0x20000000, state);
+        prevState = _InterlockedCompareExchange((volatile long*)&lock->refCountAndState, (state & 0x7ffffff) | 0x20000000, state);
         casSucceeded = prevState == state;
         goto LABEL_16;
     }

@@ -382,11 +382,11 @@ found_v8:
         __m128 r = kVec4_0_0_1_1;
         options->UI_element::Construct(nullptr, 0, (const float*)&r);
         *(void***)options = vtbl_141b5a808;
-        options->unk68 = 0;
+        options->reportedEntries = 0;
         options->unk70 = 0;
         options->unk78 = 0;
-        options->unkA8 = 0;
-        options->unkB0 = 0;
+        options->buttonsBegin = 0;
+        options->buttonsEnd = 0;
         options->unkB8 = 0;
     } else {
         options = nullptr;
@@ -398,12 +398,12 @@ found_v8:
     if (uiTopBar) {
         __m128 r = kVec4_0_0_1_1;
         uiTopBar->UI_element::Construct(nullptr, 0, (const float*)&r);
-        uiTopBar->unk60 = 0;
+        uiTopBar->barImage = 0;
         uiTopBar->visible = 1;
-        uiTopBar->unk50 = 0;
+        uiTopBar->hitId = 0;
         *(void***)uiTopBar = vtbl_141b5b818;
-        uiTopBar->unk70 = 0;
-        uiTopBar->unk68 = 0;
+        uiTopBar->iconContainer = 0;
+        uiTopBar->numberLabelWidth = 0;
     } else {
         uiTopBar = nullptr;
     }

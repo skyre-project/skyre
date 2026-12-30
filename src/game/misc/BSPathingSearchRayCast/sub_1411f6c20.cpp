@@ -75,7 +75,7 @@ extern "C" char sub_1411f6c20(Struct_1411f6c20_src* src /* src: GUESS (high) */,
             char* srcEnd = (char*)&((Struct_1411f6c20_srcIt_el*)srcIt)[srcCount];  // src: GUESS (high)
             if (srcIt != srcEnd) {
                 do {
-                    BSPathingLocation_assign(((Struct_1411f6c20_unk08_el*)dst->unk08)[idx].location, srcIt);  // src: GUESS (low)
+                    BSPathingLocation_assign(((Struct_1411f6c20_unk08_el*)dst->locations)[idx].location, srcIt);  // src: GUESS (low)
                     ++idx;
                     srcIt += 0x30;
                 } while (srcIt != srcEnd);
@@ -85,14 +85,14 @@ extern "C" char sub_1411f6c20(Struct_1411f6c20_src* src /* src: GUESS (high) */,
         if (srcCount) {
             unsigned dstCount = *dstSize;  // src: GUESS (high)
             if (srcCount != dstCount) {
-                unsigned dstCap = dst->unk10;  // src: GUESS (high)
+                unsigned dstCap = dst->locationCapacity;  // src: GUESS (high)
                 if (srcCount <= dstCap) {
                     if (srcCount >= dstCount) {
-                        char* elem = (char*)((Struct_1411f6c20_unk08_el*)dst->unk08)[dstCount].location;  // src: GUESS (medium)
+                        char* elem = (char*)((Struct_1411f6c20_unk08_el*)dst->locations)[dstCount].location;  // src: GUESS (medium)
                         for (unsigned remaining = srcCount - dstCount; remaining; --remaining, elem += 0x30)
                             BSPathingLocation_ctor_b65c0(elem);
                     } else {
-                        char* elem = (char*)((Struct_1411f6c20_unk08_el*)dst->unk08)[srcCount].location;  // src: GUESS (medium)
+                        char* elem = (char*)((Struct_1411f6c20_unk08_el*)dst->locations)[srcCount].location;  // src: GUESS (medium)
                         for (unsigned remaining = dstCount - srcCount; remaining; --remaining, elem += 0x30)
                             BSPathingLocation_dtor_b6ab0(elem);
                     }
@@ -105,13 +105,13 @@ extern "C" char sub_1411f6c20(Struct_1411f6c20_src* src /* src: GUESS (high) */,
                     if (!ok)
                         return 1;
                     unsigned curCount = *dstSize;  // src: GUESS (high)
-                    char* elem = (char*)((Struct_1411f6c20_unk08_el*)dst->unk08)[curCount].location;  // src: GUESS (medium)
+                    char* elem = (char*)((Struct_1411f6c20_unk08_el*)dst->locations)[curCount].location;  // src: GUESS (medium)
                     for (unsigned remaining = srcCount - curCount; remaining; --remaining, elem += 0x30)
                         BSPathingLocation_ctor_b65c0(elem);
                 }
             }
         } else {
-            char* elem = (char*)dst->unk08;  // src: GUESS (medium)
+            char* elem = (char*)dst->locations;  // src: GUESS (medium)
             if (elem && *dstSize) {
                 for (unsigned remaining = *dstSize; remaining; --remaining, elem += 0x30)
                     BSPathingLocation_dtor_b6ab0(elem);
@@ -121,7 +121,7 @@ extern "C" char sub_1411f6c20(Struct_1411f6c20_src* src /* src: GUESS (high) */,
         return 1;
     }
     char result = 1;
-    unsigned cap = dst->unk10;
+    unsigned cap = dst->locationCapacity;
     bool ok = true;
     if (cap < srcCount) {
         ScrapFunctor f(((char*)dst));
@@ -139,11 +139,11 @@ extern "C" char sub_1411f6c20(Struct_1411f6c20_src* src /* src: GUESS (high) */,
                 do {
                     if ((unsigned)dstIdx >= dstCount) {
                         ScrapFunctor f(((char*)dst));
-                        unsigned newIdx = BSTArrayBase_AddUninitialized(dstSize, &f, dst->unk10, 0x30);  // src: GUESS (medium)
+                        unsigned newIdx = BSTArrayBase_AddUninitialized(dstSize, &f, dst->locationCapacity, 0x30);  // src: GUESS (medium)
                         if (newIdx != 0xFFFFFFFFu)
-                            BSPathingLocation_ctor_b6600(((Struct_1411f6c20_unk08_el*)dst->unk08)[newIdx].location, srcElem);
+                            BSPathingLocation_ctor_b6600(((Struct_1411f6c20_unk08_el*)dst->locations)[newIdx].location, srcElem);
                     } else {
-                        Opaque_1411f6c20_dstElem* dstElem = (Opaque_1411f6c20_dstElem*)((Struct_1411f6c20_unk08_el*)dst->unk08)[dstIdx].location;  // src: GUESS (medium)
+                        Opaque_1411f6c20_dstElem* dstElem = (Opaque_1411f6c20_dstElem*)((Struct_1411f6c20_unk08_el*)dst->locations)[dstIdx].location;  // src: GUESS (medium)
                         dstIdx = (unsigned)(dstIdx + 1);
                         BSPathingLocation_assign(dstElem, srcElem);
                     }

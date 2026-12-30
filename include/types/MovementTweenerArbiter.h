@@ -73,18 +73,18 @@ struct MovementTweenerArbiter {
     uint32_t unk54;                           // 54  std::uint32_t
     unsigned char _pad_58[0x4];
     uint8_t accumulatedInputTransform[36];    // 5C  std::uint8_t [0x24]  // src: GUESS (confidence: medium) (reset to identity, then multiplied by each step's requested movement)
-    uint64_t unk80;                           // 80  std::uint64_t
-    float unk88;                              // 88
-    float unk8C;                              // 8C
-    uint8_t unk90[32];                        // 90  std::uint8_t [0x20]
+    uint64_t inputTranslation;                // 80  std::uint64_t  // src: GUESS (confidence: medium) (translation following the rotation of the accumulated input transform)
+    float inputTranslationZ;                  // 88  // src: GUESS (confidence: medium) (third part of that translation)
+    float inputScale;                         // 8C  // src: GUESS (confidence: medium) (scale of the accumulated input transform, reset to one)
+    uint8_t initialTransform[32];             // 90  std::uint8_t [0x20]  // src: GUESS (confidence: medium) (transform read from movement state for the agents)
     uint32_t unkB0;                           // B0  std::uint32_t
-    uint32_t unkB4;                           // B4  std::uint32_t
+    uint32_t initialTranslationX;             // B4  std::uint32_t  // src: GUESS (confidence: medium) (translation part of the initial transform)
     uint32_t initialTranslationY;             // B8  std::uint32_t  // src: GUESS (confidence: medium) (inside the NiTransform that SetInitialAgentXForms copies in)
     uint32_t unkBC;                           // BC  std::uint32_t
     uint32_t initialScale;                    // C0  std::uint32_t  // src: GUESS (confidence: medium) (last value of the NiTransform that SetInitialAgentXForms copies in)
     clib::NiPoint3 stateLastFrameSpeedVector; // C4  NiPoint3  // src: FO4_PDB (confidence: medium) MovementTweenerArbiter::State.LastFrameSpeedVector (x: x of the speed from the last step, saved before the rotation speed; y: y of the speed from the last step, saved before the rotation speed; z: z of the speed from the last step, saved before the rotation speed)
     float stateLastFrameRotationSpeed;        // D0  // src: FO4_PDB (confidence: medium) MovementTweenerArbiter::State.fLastFrameRotationSpeed (rotation speed from the last step, following the speed vector)
-    uint8_t unkD4[136];                       // D4  std::uint8_t [0x88]
+    uint8_t movementCorrection[136];          // D4  std::uint8_t [0x88]  // src: GUESS (confidence: medium) (saved and loaded as a movement correction)
     uint32_t myID;                            // 15C  std::uint32_t  // src: FO4_PDB +0x15C (old: unk15C)
     clib::BSTArray<void> agentsA;             // 160  BSTArray<void>  // src: FO4_PDB +0x160 (old: unk160)
     MovementControllerNPC* registerInterface; // 178  (run time: MovementControllerNPC)  // src: FO4_PDB +0x178 (old: movementControllerNPC)
@@ -117,18 +117,18 @@ static_assert(offsetof(MovementTweenerArbiter, accumulatedTweenTransform) == 0x2
 static_assert(offsetof(MovementTweenerArbiter, unk4C) == 0x4C, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, unk54) == 0x54, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, accumulatedInputTransform) == 0x5C, "MovementTweenerArbiter layout");
-static_assert(offsetof(MovementTweenerArbiter, unk80) == 0x80, "MovementTweenerArbiter layout");
-static_assert(offsetof(MovementTweenerArbiter, unk88) == 0x88, "MovementTweenerArbiter layout");
-static_assert(offsetof(MovementTweenerArbiter, unk8C) == 0x8C, "MovementTweenerArbiter layout");
-static_assert(offsetof(MovementTweenerArbiter, unk90) == 0x90, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, inputTranslation) == 0x80, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, inputTranslationZ) == 0x88, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, inputScale) == 0x8C, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, initialTransform) == 0x90, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, unkB0) == 0xB0, "MovementTweenerArbiter layout");
-static_assert(offsetof(MovementTweenerArbiter, unkB4) == 0xB4, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, initialTranslationX) == 0xB4, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, initialTranslationY) == 0xB8, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, unkBC) == 0xBC, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, initialScale) == 0xC0, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, stateLastFrameSpeedVector) == 0xC4, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, stateLastFrameRotationSpeed) == 0xD0, "MovementTweenerArbiter layout");
-static_assert(offsetof(MovementTweenerArbiter, unkD4) == 0xD4, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, movementCorrection) == 0xD4, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, myID) == 0x15C, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, agentsA) == 0x160, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, registerInterface) == 0x178, "MovementTweenerArbiter layout");

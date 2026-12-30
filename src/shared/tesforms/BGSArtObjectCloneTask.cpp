@@ -118,7 +118,7 @@ void* BGSArtObjectCloneTask::Destruct() {
     {
         // scoped release of the refcounted +0x80 object
         RcRel g;
-        g.p = *(void**)&this->unk80;
+        g.p = *(void**)&this->entryCount;
     }
     BSTArray_BSQueuedResourceCollection_HandleEntry_BSTSmallArrayHeapAllocator_Clear(&this->entryCapacity);
     BSResource_IEntryDB_PostFlushNotify_dtor(fields + 7);
@@ -175,7 +175,7 @@ void BGSArtObjectCloneTask::TryQueueUpdate() {
         return;
     if ((int)this->taskState == 6)
         return;
-    BackgroundProcessThread_QueueObjectToBucket(*(char**)&((Struct_140195980*)(*(char**)ModelLoader_pInstance))->unkB0, (void**)this);
+    BackgroundProcessThread_QueueObjectToBucket(*(char**)&((Struct_140195980*)(*(char**)ModelLoader_pInstance))->backgroundThread, (void**)this);
 }
 
 // sub_14025d4c0  name: BGSArtObjectCloneTask::Process  // src: LE_MAP (?Process@BGSArtObjectCloneTask@@MAE_NXZ, matched by vtable slot 0x5 of BGSArtObjectCloneTask)
@@ -185,11 +185,11 @@ char BGSArtObjectCloneTask::RefreshCachedObject() {
     BGSArtObject* source = this->artObject;  // src: GUESS (medium)
     if (source) {
         NiAVObject* newObj = source->Clone3D(0, false);  // src: GUESS (medium)
-        NiRefObject* cached = (NiRefObject*)(*(void**)&this->unk80);  // src: GUESS (medium)
+        NiRefObject* cached = (NiRefObject*)(*(void**)&this->entryCount);  // src: GUESS (medium)
         if ((volatile long*)cached != (volatile long*)newObj) {
             if (newObj)
                 _InterlockedIncrement((volatile long*)&newObj->_refCount);
-            *(void**)&this->unk80 = newObj;
+            *(void**)&this->entryCount = newObj;
             // Release the old cached reference; destroy when the count hits zero.
             if (cached && _InterlockedExchangeAdd((volatile long*)&cached->_refCount, -1) == 1)
                 cached->DeleteThis();
@@ -208,7 +208,7 @@ BGSArtObjectCloneTask* BGSArtObjectCloneTask::DeletingDtor(unsigned int flags /*
         this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = BGSArtObjectCloneTask_vftable_BSResource_IEntryDB_PostFlushNotify;
         this->artObject = 0;
         // Drop our reference on the refcounted member; call its release slot when the count hits zero.
-        NiRefObject* refObj = (NiRefObject*)(*(void**)&this->unk80);  // src: GUESS (medium)
+        NiRefObject* refObj = (NiRefObject*)(*(void**)&this->entryCount);  // src: GUESS (medium)
         if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
             refObj->DeleteThis();
         // Member at 0x58 is cleared via BSSmallArray::Clear.

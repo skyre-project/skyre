@@ -25,7 +25,7 @@ extern "C" char* sub_140c602a0(hkDataObjectDict* self /* src: GUESS (high) */, O
     hkDataObjectDict_writeAccess((char*)self, (char*)&out, handle, 3);
     int bits = (int)r << 0x10;
     long long idx = out.v;
-    char* tbl = (char*)self->unk18;
+    char* tbl = (char*)self->memberEntries;
     ((Struct_140c602a0_tbl_el*)tbl)[idx].unk08 = bits;
     return tbl;
 }

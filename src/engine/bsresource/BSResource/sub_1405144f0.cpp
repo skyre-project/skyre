@@ -53,14 +53,14 @@ extern "C" long long sub_1405144f0(Struct_1405137e0* ctx /* src: GUESS (low) */,
     long long lookupOut[2];  // src: GUESS (low)
     char* first;  // src: GUESS (medium)
 
-    first = (char*)owner->unk20;
+    first = (char*)owner->stream;
     if (first) {
         cur = first;
         rcInc(cur);
         curBuf = cur;
     }
 
-    while (!BSTSmartPointer_CompareExchange_51e20(&owner->unk20, &curBuf, &expected) || !cur) {
+    while (!BSTSmartPointer_CompareExchange_51e20(&owner->stream, &curBuf, &expected) || !cur) {
         if (expected) {
             Struct_1405144f0_outSlot* outSlotLocal = outSlot;  // src: GUESS (low)
             char* oldOut = (char*)outSlot->stream;  // src: GUESS (medium)

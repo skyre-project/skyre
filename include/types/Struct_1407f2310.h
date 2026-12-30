@@ -11,8 +11,8 @@
 
 struct Struct_1407f2310 {
     unsigned char _pad_0[0x430];
-    void* unk430;                             // 430
+    void* physicsWorld;                       // 430  // src: GUESS (confidence: medium) (world that is locked for reading)
 };
 
 static_assert(sizeof(Struct_1407f2310) == 0x438, "Struct_1407f2310 layout");
-static_assert(offsetof(Struct_1407f2310, unk430) == 0x430, "Struct_1407f2310 layout");
+static_assert(offsetof(Struct_1407f2310, physicsWorld) == 0x430, "Struct_1407f2310 layout");

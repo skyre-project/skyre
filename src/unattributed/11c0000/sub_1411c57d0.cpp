@@ -54,9 +54,9 @@ extern "C" long long sub_1411c57d0(Struct_1411c57d0_ctx* ctx, Struct_1411c57d0* 
                                    float* dstMaxLen /* src: GUESS (medium) */) {
     uint64_t srcNav = srcLoc->unk00;  // src: GUESS (medium) (source navmesh id)
     uint16_t srcTri = srcLoc->unk08;  // src: GUESS (medium) (source triangle index)
-    float srcX = srcLoc->unk10;  // src: GUESS (medium) (source position x)
-    float srcY = srcLoc->unk14;  // src: GUESS (medium) (source position y)
-    float srcZ = srcLoc->unk18;  // src: GUESS (medium) (source position z)
+    float srcX = srcLoc->positionX;  // src: GUESS (medium) (source position x)
+    float srcY = srcLoc->positionY;  // src: GUESS (medium) (source position y)
+    float srcZ = srcLoc->positionZ;  // src: GUESS (medium) (source position z)
     uint64_t dstNav = dstLoc->cellId;  // src: GUESS (medium) (destination navmesh id)
     uint16_t dstTri = dstLoc->triangleIndex;  // src: GUESS (medium) (destination triangle index)
     float dstX = dstLoc->pos.x;  // src: GUESS (medium) (destination position x)
@@ -115,8 +115,8 @@ extern "C" long long sub_1411c57d0(Struct_1411c57d0_ctx* ctx, Struct_1411c57d0* 
             srcProbe[1] = srcStep * srcDir[1] + curY;
             srcProbe[2] = srcStep * srcDir[2] + curZ;
             if (!(unsigned char)CombatNavmeshSearch_WalkStraightPath(&srcQuery, ctx->unk00, (void*)sub_1411c13c0, &srcSwept)) {
-                float dy = srcSwept.pos[1] - srcLoc->unk14;  // src: GUESS (medium) (offset to swept point y)
-                float dx = srcSwept.pos[0] - srcLoc->unk10;  // src: GUESS (medium) (offset to swept point x)
+                float dy = srcSwept.pos[1] - srcLoc->positionY;  // src: GUESS (medium) (offset to swept point y)
+                float dx = srcSwept.pos[0] - srcLoc->positionX;  // src: GUESS (medium) (offset to swept point x)
                 float srcDist = sqrtf(dy * dy + dx * dx) * 3.0f;  // src: GUESS (medium) (blocked distance, scaled)
                 *srcMaxLen = MinSS(srcDist, *srcMaxLen);
             }

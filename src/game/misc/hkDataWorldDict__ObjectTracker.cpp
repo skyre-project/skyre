@@ -337,22 +337,22 @@ unsigned __int64 hkDataWorldDict__ObjectTracker::retrackDerivedClass(unsigned __
     __int64 entries;  // src: GUESS (medium) base of the entry array at self+0x20
     unsigned __int64 value;  // src: GUESS (medium) virtual result of item
     if (oldParent) {
-        index = ((int (*)(char*, char*, char*))hkSerializeMultiMap_getFirstIndex_60ad0)((char*)&self->unk20, (char*)oldParent, (char*)klass);
+        index = ((int (*)(char*, char*, char*))hkSerializeMultiMap_getFirstIndex_60ad0)((char*)&self->subclasses, (char*)oldParent, (char*)klass);
         if (index != -1) {
-            entries = (long long)self->unk20;
+            entries = (long long)self->subclasses;
             // walk the collision chain looking for item
             while (*(__int64*)(entries + 0x10LL * index) != klass) {
                 index = *(int*)(entries + 0x10LL * index + 8);
                 if (index == -1)
                     goto LABEL_8;
             }
-            hkSerializeMultiMap_removeByIndex_61a40(&self->unk20, oldParent, index);
+            hkSerializeMultiMap_removeByIndex_61a40(&self->subclasses, oldParent, index);
         }
     }
 LABEL_8:
     value = (unsigned long long)((hkDataClassDict*)klass)->getParent();
     if (value)
-        return hkSerializeMultiMap_insert_61600((char*)&self->unk20, value, &itemSlot);  // src: GUESS (low)
+        return hkSerializeMultiMap_insert_61600((char*)&self->subclasses, value, &itemSlot);  // src: GUESS (low)
     return value;  // src: GUESS (low)
 }
 

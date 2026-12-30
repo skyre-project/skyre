@@ -38,9 +38,9 @@ int NiBoolKey::SaveBinary(Struct_140f60230* self /* src: GUESS (medium) */, void
     NiAnimationKey_SaveBinary(self, other);
     bool flag = *((char*)other->unk04) != 0;  // src: GUESS (medium)
     int count = 1;  // src: GUESS (medium)
-    Struct_140f6ebf0* obj = self->unk2A0;  // src: GUESS (medium)
-    int result = (((int (*)(void*, bool*, int, int*, int))obj->unk18))(obj, &flag, 1, &count, 1);  // src: GUESS (low)
-    obj->unk08 += result;  // accumulate into obj's counter
+    Struct_140f6ebf0* obj = self->outputStream;  // src: GUESS (medium)
+    int result = (((int (*)(void*, bool*, int, int*, int))obj->writeFunction))(obj, &flag, 1, &count, 1);  // src: GUESS (low)
+    obj->position += result;  // accumulate into obj's counter
     return result;
 }
 

@@ -192,9 +192,9 @@ extern "C" unsigned sub_14042cd50(Struct_14042cd50* mgr /* src: GUESS (medium) *
         } while (newState != prevWord);
     }
 L41:
-    if ((long long)slot != (long long)outSlot->unk00) {
-        Struct_14042d8f0* oldSlot = outSlot->unk00;  // src: GUESS (medium)
-        *(long long*)&outSlot->unk00 = (long long)slot;
+    if ((long long)slot != (long long)outSlot->entry) {
+        Struct_14042d8f0* oldSlot = outSlot->entry;  // src: GUESS (medium)
+        *(long long*)&outSlot->entry = (long long)slot;
         BSResource_Entry_DecRef(oldSlot);
     }
     return result;

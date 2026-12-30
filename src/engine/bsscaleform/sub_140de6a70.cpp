@@ -53,8 +53,8 @@ extern "C" long long sub_140de6a70(Struct_140de8280* table /* src: GUESS (medium
     unsigned long long newCap = 0;  // src: GUESS (medium)  // 0 = no resize needed
     unsigned long long bucket;  // src: GUESS (medium)
     long long result;  // src: GUESS (low)
-    if (table->unk00) {
-        Struct_140de6a70* hdr = table->unk00;  // src: GUESS (medium)
+    if (table->table) {
+        Struct_140de6a70* hdr = table->table;  // src: GUESS (medium)
         unsigned long long mask = hdr->unk08;  // src: GUESS (medium)
         // grow when load factor exceeds 4/5
         if (5ULL * hdr->unk00 <= (unsigned long long)(4 * mask + 4))
@@ -65,9 +65,9 @@ extern "C" long long sub_140de6a70(Struct_140de8280* table /* src: GUESS (medium
     }
     GHashSet_SetCapacity_ec410(table, (long long)owner, newCap, (long long)owner);
 LABEL_6:
-    bucket = table->unk00->unk08 & hash;
-    ++*(unsigned long long*)table->unk00;
-    Struct_140de6a70* buckets = (Struct_140de6a70*)table->unk00;  // src: GUESS (low)
+    bucket = table->table->unk08 & hash;
+    ++*(unsigned long long*)table->table;
+    Struct_140de6a70* buckets = (Struct_140de6a70*)table->table;  // src: GUESS (low)
     Struct_140de6a70_freeNode* node = (Struct_140de6a70_freeNode*)&((Struct_140de6a70_buckets_el*)buckets)[bucket];  // src: GUESS (low)
     unsigned long long nodeNext = node->chainNext;  // src: GUESS (medium)
     if (nodeNext == 0xFFFFFFFFFFFFFFFEULL) {

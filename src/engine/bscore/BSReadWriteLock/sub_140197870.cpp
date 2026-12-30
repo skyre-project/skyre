@@ -66,7 +66,7 @@ extern "C" void sub_140197870(Struct_1401952c0* reader /* src: GUESS (low) */, c
 
     if (drain == 0 && pSaveLoadGame != 0 &&
         ((*(unsigned*)&pSaveLoadGame->globalFlags >> 1) & 1) != 0) {
-        reader->unkB8 = 1;  // busy flag set while the other side is active
+        reader->isWorkDelayed = 1;  // busy flag set while the other side is active
         return;
     }
 
@@ -112,5 +112,5 @@ extern "C" void sub_140197870(Struct_1401952c0* reader /* src: GUESS (low) */, c
             --pass;
         } while (pass != 0);
     }
-    reader->unkB8 = 0;
+    reader->isWorkDelayed = 0;
 }

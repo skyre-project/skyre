@@ -278,7 +278,7 @@ bool bhkCharacterController::CheckGoodPos(void* arg__p, const Struct_141063e80* 
     SKD_FN(141063e80);
     Opaque_141063e80_arg* arg = (Opaque_141063e80_arg*)arg__p;
     bool blocked = false;  // src: GUESS (high) -- set when a blocking hit is found; result is !blocked
-    float s = ((Actor*)this)->unk290.unk00;
+    float s = ((Actor*)this)->physicsLock.unk00;
     Struct_141063e80_a* a = (Struct_141063e80_a*)*(char**)&((Actor*)this)->unk280;
     if (a) {
         Struct_141063e80_b* b = a->referencedShape;

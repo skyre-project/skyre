@@ -405,13 +405,13 @@ void ItemChange::AddExtraDataHead(ExtraDataList* newNode /* src: GUESS (medium) 
         node = (Struct_140228290*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
         head = (Struct_140228290*)created;
         if (node != nullptr) {
-            node->unk00 = nullptr;
-            node->unk08 = nullptr;
+            node->item = nullptr;
+            node->next = nullptr;
             head = node;
         }
         owner->unk08 = head;
     } else if (mergeExisting) {
-        while (head != nullptr && (match = (ExtraDataList*)head->unk00) != nullptr) {
+        while (head != nullptr && (match = (ExtraDataList*)head->item) != nullptr) {
             if (!notMerged) {
                 goto LAB_free;
             }
@@ -421,34 +421,34 @@ void ItemChange::AddExtraDataHead(ExtraDataList* newNode /* src: GUESS (medium) 
                 ExtraDataList_SetCount(match, (unsigned int)(unsigned short)(sizeA + sizeB));
                 if (match->_extraData.data == nullptr) {
                     node = owner->unk08;
-                    headNext = (Struct_140228290*)node->unk08;
+                    headNext = (Struct_140228290*)node->next;
                     cur = node;
                     prev = (void**)node;
                     if (headNext != nullptr) {
                         goto LAB_140228408;
                     }
                     nextCur = (void**)node;
-                    curData = (void**)node->unk00;
+                    curData = (void**)node->item;
                     while (cur = (Struct_140228290*)nextCur, curData != nullptr) {
                     LAB_140228408:
-                        if (cur->unk00 == match) {
+                        if (cur->item == match) {
                             if ((void**)cur == (void**)node) {
                                 if (headNext == nullptr) {
-                                    node->unk00 = nullptr;
+                                    node->item = nullptr;
                                     break;
                                 }
-                                node->unk08 = headNext->unk08;
-                                node->unk00 = headNext->unk00;
-                                headNext->unk08 = nullptr;
+                                node->next = headNext->next;
+                                node->item = headNext->item;
+                                headNext->next = nullptr;
                                 cur = headNext;
                             } else {
-                                ((Struct_140228290*)prev)->unk08 = cur->unk08;
-                                cur->unk08 = nullptr;
+                                ((Struct_140228290*)prev)->next = cur->next;
+                                cur->next = nullptr;
                             }
                             ExtraDataList_dtor_c6f30(cur, 1);
                             break;
                         }
-                        nextCur = (void**)cur->unk08;
+                        nextCur = (void**)cur->next;
                         prev = (void**)cur;
                         curData = nextCur;
                     }
@@ -457,7 +457,7 @@ void ItemChange::AddExtraDataHead(ExtraDataList* newNode /* src: GUESS (medium) 
                 }
                 notMerged = false;
             } else {
-                head = (Struct_140228290*)head->unk08;
+                head = (Struct_140228290*)head->next;
             }
         }
         if (!notMerged) {
@@ -468,20 +468,20 @@ void ItemChange::AddExtraDataHead(ExtraDataList* newNode /* src: GUESS (medium) 
         }
     }
     head = owner->unk08;
-    if (head->unk00 != nullptr) {
+    if (head->item != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         }
         node = (Struct_140228290*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
         if (node != nullptr) {
-            node->unk00 = head->unk00;
-            node->unk08 = nullptr;
+            node->item = head->item;
+            node->next = nullptr;
             created = (void**)node;
         }
-        ((Struct_140228290*)created)->unk08 = head->unk08;
-        head->unk08 = created;
+        ((Struct_140228290*)created)->next = head->next;
+        head->next = created;
     }
-    head->unk00 = newNode;
+    head->item = newNode;
 }
 
 // sub_140228b40  name: ItemChange::GetSoulLevel  // src: LE_MAP (?GetSoulLevel@ItemChange@@QAE?AW4SOUL_LEVEL@@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.2, gap 5.9)

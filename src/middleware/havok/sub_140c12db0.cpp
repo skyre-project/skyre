@@ -5,8 +5,8 @@
 extern "C" long long sub_140c12db0(Struct_140c126f0* parents /* src: GUESS (high) */)  // *parents -> {int* data, ...}
 {
     long long i = 0;
-    unsigned long long base = *(long long*)parents->unk00;
-    long long result = parents->unk08;
+    unsigned long long base = *(long long*)parents->parents;
+    long long result = parents->nodeCount;
     unsigned long long cnt = (unsigned long long)(4 * result + 3) >> 2;
     int* p = (int*)base;
     if (base > base + 4 * result)
@@ -19,7 +19,7 @@ extern "C" long long sub_140c12db0(Struct_140c126f0* parents /* src: GUESS (high
                 do {
                     result = ((int*)base)[(long long)(int)result];
                     *p = result;
-                    base = *(long long*)parents->unk00;
+                    base = *(long long*)parents->parents;
                 } while (((int*)base)[result] >= 0);
             }
             ++p;

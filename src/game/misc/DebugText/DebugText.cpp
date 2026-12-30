@@ -106,7 +106,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 DebugText* DebugText::Construct() {
     SKD_FN(1411780d0);
     *(void***)this = vtbl_141a9bdf8;
-    this->unk18 = 0;
+    this->floatingTextCount = 0;
     this->floatingTextList = 0;
     this->nodeTextTail = 0;
 

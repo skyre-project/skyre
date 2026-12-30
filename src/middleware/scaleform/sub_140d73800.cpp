@@ -39,9 +39,9 @@ struct Entry {
 extern "C" void sub_140d73800(Struct_140d70d40* p, const char* s) {
     bool inBrace = false;
     bool esc = false;
-    p->unk0C = 0xffff;
+    p->firstArgIndex = 0xffff;
     if (!s) return;
-    (p->unk0A) = 0;
+    (p->unnumberedArgCount) = 0;
     if (!*s) return;
     const char* cur = s;
     const char* seg = s;
@@ -64,31 +64,31 @@ extern "C" void sub_140d73800(Struct_140d70d40* p, const char* s) {
                         seg++;
                     }
                 } else {
-                    (p->unk0A) = (p->unk0A) + 1;
+                    (p->unnumberedArgCount) = (p->unnumberedArgCount) + 1;
                 }
                 Entry e;
                 e.kind = 1;
                 e.ptr = seg;
                 e.len = (unsigned char)(unsigned long long)cur - (unsigned char)(unsigned long long)seg;
                 e.arg = arg;
-                unsigned long long n = p->unk40;
+                unsigned long long n = p->recordCount;
                 if (n < 0x10) {
                     *(Entry*)&((Struct_140d73800_unk60_el*)(((Struct_140d73800_p*)p)->inlineRecords))[n].inlineRecords[0] = e;
                 } else {
                     unsigned long long sz = (((Struct_140d73800_p*)p)->heapCount) + 1;
                     unsigned long long cap = (((Struct_140d73800_p*)p)->heapCapacity);
                     if (sz < sz - 1) {
-                        if (sz < (cap >> 1)) GArrayDataBase_Reserve_741d0(&p->unk48, &p->unk48, sz);
+                        if (sz < (cap >> 1)) GArrayDataBase_Reserve_741d0(&p->heapRecords, &p->heapRecords, sz);
                     } else if (sz >= cap) {
-                        GArrayDataBase_Reserve_741d0(&p->unk48, &p->unk48, sz + (sz >> 2));
+                        GArrayDataBase_Reserve_741d0(&p->heapRecords, &p->heapRecords, sz + (sz >> 2));
                     }
-                    char* base = (char*)p->unk48;
+                    char* base = (char*)p->heapRecords;
                     (((Struct_140d73800_p*)p)->heapCount) = sz;
                     *(Entry*)(base + sz * 0x18 - 0x18) = e;
                 }
-                n = p->unk40 + 1;
-                p->unk40 = n;
-                if (p->unk0C == 0xffff) p->unk0C = n - 1;
+                n = p->recordCount + 1;
+                p->recordCount = n;
+                if (p->firstArgIndex == 0xffff) p->firstArgIndex = n - 1;
             }
             cur++;
             inBrace = false;
@@ -102,7 +102,7 @@ extern "C" void sub_140d73800(Struct_140d70d40* p, const char* s) {
                 e.kind = 0;
                 e.ptr = seg;
                 e.len = cur - seg;
-                GMsgFormat_AddFormatterRecord(&p->unk40, &e);
+                GMsgFormat_AddFormatterRecord(&p->recordCount, &e);
             }
             cur++;
             seg = cur;
@@ -114,7 +114,7 @@ extern "C" void sub_140d73800(Struct_140d70d40* p, const char* s) {
                 e.kind = 0;
                 e.ptr = seg;
                 e.len = cur - seg;
-                GMsgFormat_AddFormatterRecord(&p->unk40, &e);
+                GMsgFormat_AddFormatterRecord(&p->recordCount, &e);
             }
             cur = nx;
             seg = nx;
@@ -128,6 +128,6 @@ extern "C" void sub_140d73800(Struct_140d70d40* p, const char* s) {
         e.kind = 0;
         e.ptr = seg;
         e.len = cur - seg;
-        GMsgFormat_AddFormatterRecord(&p->unk40, &e);
+        GMsgFormat_AddFormatterRecord(&p->recordCount, &e);
     }
 }

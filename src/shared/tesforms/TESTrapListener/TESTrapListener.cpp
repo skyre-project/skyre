@@ -340,9 +340,9 @@ TESTrapListener* TESTrapListener::Construct() {
     (*(void**)this) = vtbl_141867ed0;
     (*(void**)&static_cast<bhkTrapListener&>(*this)) = vtbl_141867ef0;
     this->__vftable_hkpPhantomListener_ = vtbl_141867f48;
-    this->unk30 = 0;
+    this->triggerHead = 0;
     // byte at 0x38 has no header member
-    this->unk38 = 0;
+    this->hasJustLoaded = 0;
     return this;
 }
 
@@ -354,12 +354,12 @@ long long TESTrapListener::ProcessListeners(float f /* src: GUESS (low) */) {
     TESTrapListener* outer = reinterpret_cast<TESTrapListener*>(reinterpret_cast<char*>(this) - 0x10);
     unsigned char flag = 0;  // src: GUESS (medium)
     long long result;  // src: GUESS (low)
-    Struct_140407b30_node* node = (Struct_140407b30_node*)(*(char**)&outer->unk30);  // src: GUESS (medium)
+    Struct_140407b30_node* node = (Struct_140407b30_node*)(*(char**)&outer->triggerHead);  // src: GUESS (medium)
     char* next;  // src: GUESS (medium)
     if (node) {
         do {
             next = node->next;
-            result = TriggerEntry_Update(node, f, &flag, outer->unk38);
+            result = TriggerEntry_Update(node, f, &flag, outer->hasJustLoaded);
             node = (Struct_140407b30_node*)next;
         } while (next);
     }
@@ -372,7 +372,7 @@ long long TESTrapListener::ProcessListeners(float f /* src: GUESS (low) */) {
         } while (next);
     }
     // Clear the flag byte once both lists have been walked.
-    outer->unk38 = 0;
+    outer->hasJustLoaded = 0;
     return result;
 }
 
@@ -380,7 +380,7 @@ long long TESTrapListener::ProcessListeners(float f /* src: GUESS (low) */) {
 // sub_140407e00 -- lookup in the chain at this+0x30 (key dword +0x20, next +0x10), returning the dword at +0x30.
 unsigned TESTrapListener::FindByKey(unsigned* key /* src: GUESS (medium) */) {
     SKD_FN(140407e00);
-    TrapListenerNode* n = this->unk30;  // src: GUESS (medium) chain node cursor
+    TrapListenerNode* n = this->triggerHead;  // src: GUESS (medium) chain node cursor
     unsigned k = *key;  // src: GUESS (high) key value read once before the walk
     while (n) {
         if ((unsigned int)n->trapId == k) return n->unk30;
@@ -463,9 +463,9 @@ long long TESTrapListener::phantomAddedCallback(char* refr /* src: GUESS (low) *
         } else {
             entry = 0;
         }
-        retVal = (char*)((TESTrapListener*)&((Struct_140407fc0_this*)this)[-1].unk00[0])->unk30;
+        retVal = (char*)((TESTrapListener*)&((Struct_140407fc0_this*)this)[-1].unk00[0])->triggerHead;
         entry->retVal = retVal;
-        *(void**)&((TESTrapListener*)&((Struct_140407fc0_this*)this)[-1].unk00[0])->unk30 = entry;
+        *(void**)&((TESTrapListener*)&((Struct_140407fc0_this*)this)[-1].unk00[0])->triggerHead = entry;
         return (long long)retVal;
     } catch (...) {
         throw;
@@ -478,8 +478,8 @@ bool TESTrapListener::ContactPointAddedCallback(Opaque_140408120_ctx* ctx /* src
     SKD_FN(140408120);
     char* listenerBase = (char*)this;  // src: GUESS (low) -- listener base, offset -0x10 is passed on
     Struct_1403f7290* ctxBytes = (Struct_1403f7290*)ctx;  // src: GUESS (low) -- second argument, fields read at +0x20/+0x30
-    TESObjectREFR* refA = TESHavokUtilities_FindCollidableRef((char*)ctxBytes->unk30);  // src: GUESS (medium) -- resolved from ctx+0x30
-    TESObjectREFR* refB = TESHavokUtilities_FindCollidableRef((char*)ctxBytes->unk20);  // src: GUESS (medium) -- resolved from ctx+0x20
+    TESObjectREFR* refA = TESHavokUtilities_FindCollidableRef((char*)ctxBytes->collidableB);  // src: GUESS (medium) -- resolved from ctx+0x30
+    TESObjectREFR* refB = TESHavokUtilities_FindCollidableRef((char*)ctxBytes->collidableA);  // src: GUESS (medium) -- resolved from ctx+0x20
     TESObjectREFR* validRef;  // src: GUESS (medium) -- refB only if its tag byte is 0x3e
     unsigned outValB;  // src: GUESS (low) -- out slot for sub_1402f60c0(refB)
     unsigned outValA;  // src: GUESS (low) -- out slot for sub_1402f60c0(refA)
@@ -562,7 +562,7 @@ TESTrapListener* TESTrapListener::DeletingDtor(unsigned int freeSelf /* src: GUE
     (*(void**)&static_cast<bhkTrapListener&>(*this)) = TESTrapListener_vftable_bhkTrapListener;
     this->__vftable_hkpPhantomListener_ = TESTrapListener_vftable_hkpPhantomListener;
     // unk30 holds a singly linked list; each node's next pointer is at +0x10
-    Struct_140408940_node* node = (Struct_140408940_node*)this->unk30;  // src: GUESS (medium)
+    Struct_140408940_node* node = (Struct_140408940_node*)this->triggerHead;  // src: GUESS (medium)
     if (node) {
         do {
             Struct_140408940_node* nextNode = (Struct_140408940_node*)node->nextNode;  // src: GUESS (medium)
@@ -570,7 +570,7 @@ TESTrapListener* TESTrapListener::DeletingDtor(unsigned int freeSelf /* src: GUE
             node = nextNode;
         } while (node);
     }
-    this->unk30 = 0;
+    this->triggerHead = 0;
     this->__vftable_hkpPhantomListener_ = hkpPhantomListener_vftable;
     BSTList_NiPointer_bhkEntity_BSTListHeapAllocator_dtor(&this->trackedObjects);
     (*(void**)&static_cast<bhkTrapListener&>(*this)) = hkpEntityListener_vftable;
@@ -603,7 +603,7 @@ TrapEntry* TESTrapListener::CreateTrapEntry(int* src /* src: GUESS (medium) */, 
 // sub_1404079c0  name: TESTrapListener::ClearNodes  // src: GUESS (confidence: low) (walks list at +0x30, frees each node)
 void TESTrapListener::ClearNodes() {
     SKD_FN(1404079c0);
-    Struct_1404079c0_node* node = (Struct_1404079c0_node*)this->unk30;  // src: GUESS (medium)
+    Struct_1404079c0_node* node = (Struct_1404079c0_node*)this->triggerHead;  // src: GUESS (medium)
     if (node) {
         do {
             // save the link before the call, since the callee may free the node
@@ -612,7 +612,7 @@ void TESTrapListener::ClearNodes() {
             node = next;
         } while (node);
     }
-    this->unk30 = 0;
+    this->triggerHead = 0;
 }
 
 // sub_140407cc0  name: TESTrapListener::MatchesTriggerTypeForHandle  // src: GUESS (confidence: low) (looks up a keyed node in listener+0x30, resolves a handle, compares the record's type code against a)
@@ -620,7 +620,7 @@ void TESTrapListener::ClearNodes() {
 char TESTrapListener::MatchesTriggerTypeForHandle(int* handleIn /* src: GUESS (medium) */, int* keyIn /* src: GUESS (medium) */) {
     SKD_FN(140407cc0);
     int key = *keyIn;  // src: GUESS (medium)
-    TrapListenerNode* node = this->unk30;  // src: GUESS (medium)
+    TrapListenerNode* node = this->triggerHead;  // src: GUESS (medium)
     if (!node)
         return 0;
     while (node->trapId != key) {

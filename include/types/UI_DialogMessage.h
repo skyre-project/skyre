@@ -41,7 +41,7 @@ struct UI_DialogMessage : public UI_Dialog {
 
     // flat union member was: const UI_DialogMessage_vtbl* vtbl;            // classhdr: vtable access
 
-    UI_Text2* unkA8;                          // A8  (retail code: UI_Text2)
+    UI_Text2* messageText;                    // A8  (retail code: UI_Text2)  // src: GUESS (confidence: medium) (text control created to show the message text)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD UI_DialogMessage* UIDialogMessage();     // sub_1415f9080
@@ -65,11 +65,11 @@ static_assert(offsetof(UI_DialogMessage, unk50) == 0x50, "UI_DialogMessage layou
 static_assert(offsetof(UI_DialogMessage, unk58) == 0x58, "UI_DialogMessage layout");
 static_assert(offsetof(UI_DialogMessage, unk60) == 0x60, "UI_DialogMessage layout");
 static_assert(offsetof(UI_DialogMessage, unk68) == 0x68, "UI_DialogMessage layout");
-static_assert(offsetof(UI_DialogMessage, unk70) == 0x70, "UI_DialogMessage layout");
-static_assert(offsetof(UI_DialogMessage, unk78) == 0x78, "UI_DialogMessage layout");
-static_assert(offsetof(UI_DialogMessage, unk80) == 0x80, "UI_DialogMessage layout");
-static_assert(offsetof(UI_DialogMessage, unk88) == 0x88, "UI_DialogMessage layout");
-static_assert(offsetof(UI_DialogMessage, unk90) == 0x90, "UI_DialogMessage layout");
+static_assert(offsetof(UI_DialogMessage, leftArrow) == 0x70, "UI_DialogMessage layout");
+static_assert(offsetof(UI_DialogMessage, rightArrow) == 0x78, "UI_DialogMessage layout");
+static_assert(offsetof(UI_DialogMessage, selectedIndex) == 0x80, "UI_DialogMessage layout");
+static_assert(offsetof(UI_DialogMessage, buttonsBegin) == 0x88, "UI_DialogMessage layout");
+static_assert(offsetof(UI_DialogMessage, buttonsEnd) == 0x90, "UI_DialogMessage layout");
 static_assert(offsetof(UI_DialogMessage, unk98) == 0x98, "UI_DialogMessage layout");
 static_assert(offsetof(UI_DialogMessage, unkA0) == 0xA0, "UI_DialogMessage layout");
-static_assert(offsetof(UI_DialogMessage, unkA8) == 0xA8, "UI_DialogMessage layout");
+static_assert(offsetof(UI_DialogMessage, messageText) == 0xA8, "UI_DialogMessage layout");

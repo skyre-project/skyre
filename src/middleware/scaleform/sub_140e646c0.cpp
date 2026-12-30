@@ -490,15 +490,15 @@ L44:
     }
 
 L71: {
-    unsigned int pathCount = shape->unk28;
+    unsigned int pathCount = shape->pathCount;
     ByteVec flagVec = {0, 0, 0};
     GArrayDataBase_Reserve_67eb0(&flagVec, &flagVec, (unsigned long long)pathCount + (pathCount >> 2));
-    unsigned int shapeCount = shape->unk28;
+    unsigned int shapeCount = shape->pathCount;
     unsigned char* skipFlags = (unsigned char*)flagVec.d;
     for (unsigned int i = 0; shapeCount != 0;) {
         skipFlags[i] = 0;
         ++i;
-        shapeCount = shape->unk28;
+        shapeCount = shape->pathCount;
         if (!(i < shapeCount))
             break;
     }
@@ -508,7 +508,7 @@ L71: {
         for (;;) {
             unsigned int shapeTotal = shapeCount;
             if (skipFlags[shapeIndex] == 0) {
-                Struct_140e646c0_v46* shapeRec = (Struct_140e646c0_v46*)chunk32((char*)&shape->unk40, shapeIndex);
+                Struct_140e646c0_v46* shapeRec = (Struct_140e646c0_v46*)chunk32((char*)&shape->pathPages, shapeIndex);
                 if (shapeRec->lineStyle >= 0 && shapeRec->vertexCount > 1) {
                     unsigned long long strokesSize = meshSet->Strokes_Size;
                     unsigned long long newStrokeCount = strokesSize + 1;
@@ -554,15 +554,15 @@ L71: {
                     *(unsigned char*)((char*)meshSet->Strokes + 0x98 * newStrokeCount - 0x44) = meshSet->EdgeAADisabled;
                     char* elem = (char*)meshSet->Strokes - 0x98 + 0x98 * meshSet->Strokes_Size;
                     GFxCachedStroke_AddShapePathVertices(elem, shape, shapeIndex, meshSet->ScaleMultiplier);
-                    shapeTotal = shape->unk28;
+                    shapeTotal = shape->pathCount;
                     for (unsigned int j = shapeIndex + 1; j < shapeTotal;) {
-                        Struct_140e646c0_v54* siblingRec = (Struct_140e646c0_v54*)chunk32((char*)&shape->unk40, j);
+                        Struct_140e646c0_v54* siblingRec = (Struct_140e646c0_v54*)chunk32((char*)&shape->pathPages, j);
                         if (siblingRec->lineStyle == (unsigned int)shapeRec->lineStyle) {
                             skipFlags[j] = 1;
                             if ((int)siblingRec->lineStyle >= 0 && siblingRec->vertexCount > 1)
                                 GFxCachedStroke_AddShapePathVertices((char*)meshSet->Strokes - 0x98 + 0x98 * meshSet->Strokes_Size, shape, j, meshSet->ScaleMultiplier);
                         }
-                        shapeTotal = shape->unk28;
+                        shapeTotal = shape->pathCount;
                         ++j;
                     }
                 }

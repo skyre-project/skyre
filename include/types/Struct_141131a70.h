@@ -10,13 +10,13 @@
 
 struct Struct_141131a70 {
     unsigned char _pad_0[0x10];
-    void* unk10;                              // 10
-    uint16_t unk18;                           // 18
+    void* rootNode;                           // 10  // src: GUESS (confidence: medium) (set to the new inner node when it has no parent)
+    uint16_t rootIndex;                       // 18  // src: GUESS (confidence: medium) (index of the root node, invalid marks an empty tree)
     unsigned char _pad_1A[0x2];
     int32_t unk1C;                            // 1C
 };
 
 static_assert(sizeof(Struct_141131a70) == 0x20, "Struct_141131a70 layout");
-static_assert(offsetof(Struct_141131a70, unk10) == 0x10, "Struct_141131a70 layout");
-static_assert(offsetof(Struct_141131a70, unk18) == 0x18, "Struct_141131a70 layout");
+static_assert(offsetof(Struct_141131a70, rootNode) == 0x10, "Struct_141131a70 layout");
+static_assert(offsetof(Struct_141131a70, rootIndex) == 0x18, "Struct_141131a70 layout");
 static_assert(offsetof(Struct_141131a70, unk1C) == 0x1C, "Struct_141131a70 layout");

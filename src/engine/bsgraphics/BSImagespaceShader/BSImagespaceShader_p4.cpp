@@ -277,13 +277,13 @@ int BSImagespaceShader::SetupAndRenderPass(int index /* src: GUESS (high) */) {
     SKD_FN(1415419a0);
     Struct_1407f7ce0* self /* src: GUESS (high) */ = (Struct_1407f7ce0*)this;
     using namespace reflections;
-    if (!self->unk10) return index;
+    if (!self->isEnabled) return index;
     SetConstants(self->unk00);
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, kReflectionTarget, kUnk3, 1);
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 1, kNoTarget, kUnk3, 1);
     BSGraphics_Renderer_ApplyState(BSGraphics_gRenderer, 1);
 
-    UseTexture(0, ViewOfTarget(self->unk34), kPoint);
+    UseTexture(0, ViewOfTarget(self->historyTarget), kPoint);
     UseTexture(1, ViewOfTarget(index), kBilinear);
     const int depth = GetDepthStencilTarget_MAIN(BSGraphics_gRenderTargetManager);
     if (renderstate::SetTexture(2, depth == kNoTarget ? 0 : ViewOfDepth(depth))) {

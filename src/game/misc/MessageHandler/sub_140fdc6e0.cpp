@@ -77,10 +77,10 @@ extern "C" long long sub_140fdc6e0(char flag0 /* src: GUESS (medium) */,
                 } catch (...) { throw; }
                 *(void**)handler = MessageHandler_vftable;  // install vtable at +0
                 try {
-                    BSTArrayHeapAllocator_ctor(&handler->unk08);
+                    BSTArrayHeapAllocator_ctor(&handler->handlers);
                 } catch (...) { throw; }
                 try {
-                    BSTArrayBase_ctor(&handler->unk08.size);
+                    BSTArrayBase_ctor(&handler->handlers.size);
                 } catch (...) { throw; }
                 handler->unk20 = 0;
                 storedFlag0 = flag0;

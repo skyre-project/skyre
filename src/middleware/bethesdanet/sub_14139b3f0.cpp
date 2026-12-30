@@ -17,5 +17,5 @@ extern "C" char DAT_142194418[];
 extern "C" void* sub_14139b3f0(_Ref_count_resource* self /* src: GUESS (medium) */, Struct_14139b3f0_a2* typeHolder /* src: GUESS (medium) */) {
     if (crt_std_type_info_compare(&typeHolder->unk08, DAT_142194418))
         return 0;
-    return &self->unk10;
+    return &self->resource;
 }

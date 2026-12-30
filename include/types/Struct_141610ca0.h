@@ -16,9 +16,9 @@ struct Struct_141610ca0 {
     uint64_t unk18;                           // 18  std::uint64_t
     float unk20;                              // 20
     unsigned char _pad_24[0x4];
-    float unk28;                              // 28
+    float scrollOffset;                       // 28  // src: GUESS (confidence: medium) (shifted when the cursor leaves the visible part)
     unsigned char _pad_2C[0x4];
-    int32_t unk30;                            // 30  std::int32_t
+    int32_t cursorIndex;                      // 30  std::int32_t  // src: GUESS (confidence: medium) (character position of the text cursor)
     unsigned char _pad_34[0x4];
 };
 
@@ -27,5 +27,5 @@ static_assert(offsetof(Struct_141610ca0, unk00) == 0x00, "Struct_141610ca0 layou
 static_assert(offsetof(Struct_141610ca0, unk10) == 0x10, "Struct_141610ca0 layout");
 static_assert(offsetof(Struct_141610ca0, unk18) == 0x18, "Struct_141610ca0 layout");
 static_assert(offsetof(Struct_141610ca0, unk20) == 0x20, "Struct_141610ca0 layout");
-static_assert(offsetof(Struct_141610ca0, unk28) == 0x28, "Struct_141610ca0 layout");
-static_assert(offsetof(Struct_141610ca0, unk30) == 0x30, "Struct_141610ca0 layout");
+static_assert(offsetof(Struct_141610ca0, scrollOffset) == 0x28, "Struct_141610ca0 layout");
+static_assert(offsetof(Struct_141610ca0, cursorIndex) == 0x30, "Struct_141610ca0 layout");

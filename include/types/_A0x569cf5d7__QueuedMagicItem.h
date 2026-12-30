@@ -66,6 +66,6 @@ static_assert(offsetof(_A0x569cf5d7__QueuedMagicItem, entryCapacity) == 0x58, "_
 static_assert(offsetof(_A0x569cf5d7__QueuedMagicItem, entryData) == 0x60, "_A0x569cf5d7__QueuedMagicItem layout");
 static_assert(offsetof(_A0x569cf5d7__QueuedMagicItem, unk70) == 0x70, "_A0x569cf5d7__QueuedMagicItem layout");
 static_assert(offsetof(_A0x569cf5d7__QueuedMagicItem, artObject) == 0x78, "_A0x569cf5d7__QueuedMagicItem layout");
-static_assert(offsetof(_A0x569cf5d7__QueuedMagicItem, unk80) == 0x80, "_A0x569cf5d7__QueuedMagicItem layout");
+static_assert(offsetof(_A0x569cf5d7__QueuedMagicItem, entryCount) == 0x80, "_A0x569cf5d7__QueuedMagicItem layout");
 static_assert(offsetof(_A0x569cf5d7__QueuedMagicItem, arg) == 0x88, "_A0x569cf5d7__QueuedMagicItem layout");
 static_assert(offsetof(_A0x569cf5d7__QueuedMagicItem, callback) == 0x90, "_A0x569cf5d7__QueuedMagicItem layout");

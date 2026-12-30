@@ -190,13 +190,13 @@ extern "C" void sub_14055e200(float* timers /* src: GUESS (low) */) {
                 timers[1] = 0.25f;
                 return;
             }
-            if (targetSlot->unk00) {
-                if (!CombatProjectileAimController_CheckRange((char*)targetSlot->unk00)) {
+            if (targetSlot->aimController) {
+                if (!CombatProjectileAimController_CheckRange((char*)targetSlot->aimController)) {
                     timers[0] = AITimer_fTimer;
                     timers[1] = 0.25f;
                     return;
                 }
-                Struct_14055e200* aimController = targetSlot->unk00;  // src: GUESS (low)
+                Struct_14055e200* aimController = targetSlot->aimController;  // src: GUESS (low)
                 if (aimController) {
                     Struct_14055e200_ctx2* ctx2 = (Struct_14055e200_ctx2*)get_ctx();  // src: GUESS (low)
                     char* directObject;  // src: GUESS (low)
@@ -217,7 +217,7 @@ extern "C" void sub_14055e200(float* timers /* src: GUESS (low) */) {
                         if (refId) {
                             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&aimHandlePair.h, &aimGuard.ref);
                             aimGuard.ptr = aimGuard.ref;
-                            aimController = targetSlot->unk00;
+                            aimController = targetSlot->aimController;
                         } else {
                             aimGuard.ptr = directObject;
                         }
@@ -254,8 +254,8 @@ extern "C" void sub_14055e200(float* timers /* src: GUESS (low) */) {
                 }
                 actionGuard.ptr = actionTarget;
                 actionOk = CombatAnimation_ConstructAndExecute_0e4c0(actionTarget, 6);
-                if (actionOk && targetSlot->unk00) {
-                    CombatProjectileAimController_UpdateAimPoint((char*)targetSlot->unk00);
+                if (actionOk && targetSlot->aimController) {
+                    CombatProjectileAimController_UpdateAimPoint((char*)targetSlot->aimController);
                 }
             }
             if (actionOk) {

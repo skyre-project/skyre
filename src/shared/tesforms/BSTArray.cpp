@@ -332,15 +332,15 @@ void* BSTArray::Construct_140314200() {
 void BSTArray::Destruct_14046cf60() {
     SKD_FN(14046cf60);
     Struct_1407a9f20* self = (Struct_1407a9f20*)this;
-  long long data = (long long)self->unk00;  // src: GUESS (medium)
+  long long data = (long long)self->entries;  // src: GUESS (medium)
   unsigned* count;  // src: GUESS (medium)
   if (data == 0) {
-    count = &self->unk10;
+    count = &self->entryCount;
   } else {
     try { BSTArrayHeapAllocator_Deallocate(self); } catch (...) { throw; }
-    count = &self->unk10;
+    count = &self->entryCount;
     *count = 0;
-    data = (long long)self->unk00;
+    data = (long long)self->entries;
   }
   if (data != 0) {
     try { BSTArrayHeapAllocator_Deallocate(self); } catch (...) { throw; }

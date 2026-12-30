@@ -24,11 +24,11 @@ extern "C" void sub_1404a30c0(Struct_1404a2c50* cursor /* src: GUESS (medium) */
     if (srcVal) {
         Struct_1404a30c0_cursor* walk;  // src: GUESS (high)
         // Advance cursor to the last node of the chain.
-        for (walk = (Struct_1404a30c0_cursor*)cursor->unk08; walk; walk = (Struct_1404a30c0_cursor*)walk->next)
+        for (walk = (Struct_1404a30c0_cursor*)cursor->next; walk; walk = (Struct_1404a30c0_cursor*)walk->next)
             cursor = (Struct_1404a2c50*)walk;
-        if (cursor->unk00) {
+        if (cursor->package) {
             if (makeNode) {
-                *(long long*)&cursor->unk08 = makeNode(srcVal, arg);
+                *(long long*)&cursor->next = makeNode(srcVal, arg);
             } else {
                 // Lazily initialise the MM allocator once before the first allocation.
                 if (MemoryManager_Instance_uiinitFence != 2)
@@ -37,13 +37,13 @@ extern "C" void sub_1404a30c0(Struct_1404a2c50* cursor /* src: GUESS (medium) */
                 if (newNode) {
                     *newNode = *src;
                     newNode[1] = 0;
-                    *(long long*)&cursor->unk08 = (long long)newNode;
+                    *(long long*)&cursor->next = (long long)newNode;
                 } else {
-                    cursor->unk08 = 0;
+                    cursor->next = 0;
                 }
             }
         } else {
-            *(long long*)&cursor->unk00 = srcVal;
+            *(long long*)&cursor->package = srcVal;
         }
     }
 }

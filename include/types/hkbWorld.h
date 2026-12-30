@@ -29,15 +29,15 @@ struct hkbWorld : public hkReferencedObject {
 
     // flat union member was: const hkbWorld_vtbl* vtbl;                    // classhdr: vtable access
 
-    void* unk10;                              // 10
-    int32_t unk18;                            // 18
-    uint32_t unk1C;                           // 1C
-    void* unk20;                              // 20
-    int32_t unk28;                            // 28
-    uint32_t unk2C;                           // 2C
-    void* unk30;                              // 30
-    int32_t unk38;                            // 38
-    uint32_t unk3C;                           // 3C
+    void* sceneModifiers;                     // 10  // src: GUESS (confidence: medium) (array the constructor fills with the default scene modifiers)
+    int32_t sceneModifierCount;               // 18  // src: GUESS (confidence: medium) (size of the scene modifier array, used to release them)
+    uint32_t sceneModifierCapacity;           // 1C  // src: GUESS (confidence: medium) (capacity and flags of the scene modifier array)
+    void* characters;                         // 20  // src: GUESS (confidence: medium) (elements are activated, deactivated and removed as characters)
+    int32_t characterCount;                   // 28  // src: GUESS (confidence: medium) (loop limit over the characters)
+    uint32_t characterCapacity;               // 2C  // src: GUESS (confidence: medium) (capacity and flags of the character array)
+    void* listeners;                          // 30  // src: GUESS (confidence: medium) (each one is called for every raised event)
+    int32_t listenerCount;                    // 38  // src: GUESS (confidence: medium) (loop limit over the listeners)
+    uint32_t listenerCapacity;                // 3C  // src: GUESS (confidence: medium) (capacity and flags of the listener array)
     void* unk40;                              // 40
     int32_t unk48;                            // 48
     uint32_t unk4C;                           // 4C
@@ -67,10 +67,10 @@ struct hkbWorld : public hkReferencedObject {
     unsigned char _pad_104[0x4];
     unsigned char unk108[0x18];               // 108
     unsigned char unk120[0x10];               // 120
-    void* unk130;                             // 130
-    void* unk138;                             // 138
-    void* unk140;                             // 140
-    void* unk148;                             // 148
+    void* attachmentManager;                  // 130  // src: GUESS (confidence: medium) (destroyed as attachment manager, given to attachment modifiers)
+    void* physicsInterface;                   // 138  // src: GUESS (confidence: medium) (stored from the construction info's physics interface)
+    void* workingData;                        // 140  // src: GUESS (confidence: medium) (per step input and output arrays with count and lock)
+    void* raycastInterface;                   // 148  // src: GUESS (confidence: medium) (default raycast interface built from the physics interface)
     void* unk150;                             // 150
     uint8_t unk158;                           // 158
     unsigned char _pad_159[0x7];
@@ -79,15 +79,15 @@ struct hkbWorld : public hkReferencedObject {
 static_assert(sizeof(hkbWorld) == 0x160, "hkbWorld layout");
 static_assert(offsetof(hkbWorld, memSizeAndFlags) == 0x08, "hkbWorld layout");
 static_assert(offsetof(hkbWorld, referenceCount) == 0x0A, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unk10) == 0x10, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unk18) == 0x18, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unk1C) == 0x1C, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unk20) == 0x20, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unk28) == 0x28, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unk2C) == 0x2C, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unk30) == 0x30, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unk38) == 0x38, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unk3C) == 0x3C, "hkbWorld layout");
+static_assert(offsetof(hkbWorld, sceneModifiers) == 0x10, "hkbWorld layout");
+static_assert(offsetof(hkbWorld, sceneModifierCount) == 0x18, "hkbWorld layout");
+static_assert(offsetof(hkbWorld, sceneModifierCapacity) == 0x1C, "hkbWorld layout");
+static_assert(offsetof(hkbWorld, characters) == 0x20, "hkbWorld layout");
+static_assert(offsetof(hkbWorld, characterCount) == 0x28, "hkbWorld layout");
+static_assert(offsetof(hkbWorld, characterCapacity) == 0x2C, "hkbWorld layout");
+static_assert(offsetof(hkbWorld, listeners) == 0x30, "hkbWorld layout");
+static_assert(offsetof(hkbWorld, listenerCount) == 0x38, "hkbWorld layout");
+static_assert(offsetof(hkbWorld, listenerCapacity) == 0x3C, "hkbWorld layout");
 static_assert(offsetof(hkbWorld, unk40) == 0x40, "hkbWorld layout");
 static_assert(offsetof(hkbWorld, unk48) == 0x48, "hkbWorld layout");
 static_assert(offsetof(hkbWorld, unk4C) == 0x4C, "hkbWorld layout");
@@ -113,9 +113,9 @@ static_assert(offsetof(hkbWorld, unkF8) == 0xF8, "hkbWorld layout");
 static_assert(offsetof(hkbWorld, unk100) == 0x100, "hkbWorld layout");
 static_assert(offsetof(hkbWorld, unk108) == 0x108, "hkbWorld layout");
 static_assert(offsetof(hkbWorld, unk120) == 0x120, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unk130) == 0x130, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unk138) == 0x138, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unk140) == 0x140, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unk148) == 0x148, "hkbWorld layout");
+static_assert(offsetof(hkbWorld, attachmentManager) == 0x130, "hkbWorld layout");
+static_assert(offsetof(hkbWorld, physicsInterface) == 0x138, "hkbWorld layout");
+static_assert(offsetof(hkbWorld, workingData) == 0x140, "hkbWorld layout");
+static_assert(offsetof(hkbWorld, raycastInterface) == 0x148, "hkbWorld layout");
 static_assert(offsetof(hkbWorld, unk150) == 0x150, "hkbWorld layout");
 static_assert(offsetof(hkbWorld, unk158) == 0x158, "hkbWorld layout");

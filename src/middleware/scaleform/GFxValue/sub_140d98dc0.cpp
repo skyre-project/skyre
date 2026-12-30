@@ -50,16 +50,16 @@ extern "C" void* sub_140d98dc0(Struct_140d98dc0_a1* self) {
     void* result;
     if (unk08 >= 0) {
         Struct_140d990a0* unk00 = (Struct_140d990a0*)self->rangeArray;
-        unsigned long long arraySize = unk00->unk08;
+        unsigned long long arraySize = unk00->rangeCount;
         if ((unsigned long long)unk08 < arraySize) {
             if (arraySize == 1) {
                 return GArrayData_GRangeData_GAllocatorLH_GArrayDefaultPolicy_Resize(unk00, 0);
             } else {
-                char* base = (char*)unk00->unk00;
+                char* base = (char*)unk00->ranges;
                 result = crt_memmove((char*)&((Struct_140d98dc0_base_el*)base)[unk08],
                                      (char*)&((Struct_140d98dc0_base_el_b*)((Struct_140d98dc0_base_h*)base)->entries)[unk08],
                                      0x18 * (arraySize - unk08) - 0x18);
-                --*(long long*)&*(unsigned long long*)&unk00->unk08;
+                --*(long long*)&*(unsigned long long*)&unk00->rangeCount;
             }
         }
     }

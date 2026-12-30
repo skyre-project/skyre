@@ -110,11 +110,11 @@ extern "C" long long sub_1415c41f0(Struct_1415c41f0* self /* src: GUESS (high) *
     __m128 sizeVec;
 
     AnimatedFloat_Update((char*)&self->unk74, dt);
-    int entryCount = self->unk68;  // src: GUESS (medium)
+    int entryCount = self->imageCount;  // src: GUESS (medium)
     if (entryCount && self->unk9D) {
-        int selIdx = self->unk90;  // src: GUESS (medium)
+        int selIdx = self->selectedIndex;  // src: GUESS (medium)
         if (selIdx < entryCount) {
-            char** entryList = (char**)self->unk58;  // src: GUESS (medium)
+            char** entryList = (char**)self->imageEntries;  // src: GUESS (medium)
             Struct_1415c41f0_rectObj* rectObj = (Struct_1415c41f0_rectObj*)*(char**)(entryList[(uint32_t)selIdx] + 0x58);  // src: GUESS (medium)
             Struct_1415c41f0_texRes* texRes = (Struct_1415c41f0_texRes*)rectObj->texRes;  // src: GUESS (medium)
             float texW = texRes->texW;  // src: GUESS (medium)
@@ -138,7 +138,7 @@ extern "C" long long sub_1415c41f0(Struct_1415c41f0* self /* src: GUESS (high) *
             float boxY2 = boxH + boxY1;  // src: GUESS (medium)
             float boxX2 = boxW + boxX1;  // src: GUESS (medium)
 
-            char* entryObj = ((char**)self->unk58)[self->unk90];  // src: GUESS (medium)
+            char* entryObj = ((char**)self->imageEntries)[self->selectedIndex];  // src: GUESS (medium)
             if (*(void**)entryObj == (void*)vtbl_141b58190) {
                 AnimatedFloat_Update(entryObj + 0x68, dt);
             } else {
@@ -150,22 +150,22 @@ extern "C" long long sub_1415c41f0(Struct_1415c41f0* self /* src: GUESS (high) *
             long long texHandle;  // src: GUESS (medium)
             uint32_t curIdx;  // src: GUESS (medium)
             if (listLen) {
-                int64_t selIdx64 = (int32_t)self->unk90;  // src: GUESS (medium)
+                int64_t selIdx64 = (int32_t)self->selectedIndex;  // src: GUESS (medium)
                 if (selIdx64 < 0 || (uint64_t)selIdx64 >= (uint64_t)listLen) {
                     texHandle = 0;
                     curIdx = selIdx64;
                 } else {
                     texHandle = RecordCache_GetTexture(*(uint64_t*)(listBeg + 8 * selIdx64));  // src: GUESS (low)
-                    curIdx = self->unk90;
+                    curIdx = self->selectedIndex;
                 }
             } else {
                 texHandle = RecordCache_GetTexture(listData->fallbackKey);
-                curIdx = self->unk90;
+                curIdx = self->selectedIndex;
             }
 
-            UI_image_SetTexture(*(void**)(((char**)self->unk58)[curIdx] + 0x58), (void*)texHandle);
+            UI_image_SetTexture(*(void**)(((char**)self->imageEntries)[curIdx] + 0x58), (void*)texHandle);
 
-            float* rectObj2 = *(float**)(((char**)self->unk58)[self->unk90] + 0x58);  // src: GUESS (medium)
+            float* rectObj2 = *(float**)(((char**)self->imageEntries)[self->selectedIndex] + 0x58);  // src: GUESS (medium)
             outerRect.x1 = boxX1;
             outerRect.y1 = boxY1;
             outerRect.x2 = boxX2;
@@ -179,7 +179,7 @@ extern "C" long long sub_1415c41f0(Struct_1415c41f0* self /* src: GUESS (high) *
                 (*(void (**)(void*, RectF*))(*(char**)rectObj2 + 0x40))(rectObj2, &outerRect);
             }
 
-            sub_1415c40a0(((void**)self->unk58)[self->unk90], 0);
+            sub_1415c40a0(((void**)self->imageEntries)[self->selectedIndex], 0);
         }
     } else {
         float baseY = self->unk98;  // src: GUESS (medium)
@@ -192,7 +192,7 @@ extern "C" long long sub_1415c41f0(Struct_1415c41f0* self /* src: GUESS (high) *
             uint32_t entIdx = 0;  // src: GUESS (medium)
             if (entryCount) {
                 do {
-                    char* entryObj = ((char**)self->unk58)[entIdx];  // src: GUESS (medium)
+                    char* entryObj = ((char**)self->imageEntries)[entIdx];  // src: GUESS (medium)
                     if (*(void**)entryObj == (void*)vtbl_141b58190) {
                         AnimatedFloat_Update(entryObj + 0x68, dt);
                     } else {
@@ -210,7 +210,7 @@ extern "C" long long sub_1415c41f0(Struct_1415c41f0* self /* src: GUESS (high) *
 
                     float imgW = 50.0f;  // src: GUESS (medium)
                     float imgH = 50.0f;  // src: GUESS (medium)
-                    Struct_1415c41f0_imgObj* imgObj = (Struct_1415c41f0_imgObj*)*(char**)(((char**)self->unk58)[entIdx] + 0x58);  // src: GUESS (medium)
+                    Struct_1415c41f0_imgObj* imgObj = (Struct_1415c41f0_imgObj*)*(char**)(((char**)self->imageEntries)[entIdx] + 0x58);  // src: GUESS (medium)
                     imgObj->texObj = (long long)texObj;
                     if (texObj) {
                         imgH = texObj->height;
@@ -222,7 +222,7 @@ extern "C" long long sub_1415c41f0(Struct_1415c41f0* self /* src: GUESS (high) *
                     outerRect.y2 = imgH;
                     (*(void (**)(void*, RectF*))(imgObj->unk00)->unk40)(imgObj, &outerRect);
 
-                    Struct_1415c41f0_imgObjB* imgObjB = (Struct_1415c41f0_imgObjB*)*(char**)(((char**)self->unk58)[entIdx] + 0x58);  // src: GUESS (medium)
+                    Struct_1415c41f0_imgObjB* imgObjB = (Struct_1415c41f0_imgObjB*)*(char**)(((char**)self->imageEntries)[entIdx] + 0x58);  // src: GUESS (medium)
                     _mm_storeu_ps((float*)&sizeVec, kVec4_0_0_670_370);
                     if (imgObjB->unk00 == (void*)vtbl_141b59880) {
                         (*(uint64_t*)&imgObjB->topLeft) = 0;
@@ -232,9 +232,9 @@ extern "C" long long sub_1415c41f0(Struct_1415c41f0* self /* src: GUESS (high) *
                         (*(void (**)(void*, __m128*))(imgObjB->unk00)->unk40)(imgObjB, &sizeVec);
                     }
 
-                    sub_1415c4ed0(self, *(void**)(((char**)self->unk58)[entIdx] + 0x58));
+                    sub_1415c4ed0(self, *(void**)(((char**)self->imageEntries)[entIdx] + 0x58));
 
-                    float* posObj = *(float**)(((char**)self->unk58)[entIdx] + 0x58);  // src: GUESS (medium)
+                    float* posObj = *(float**)(((char**)self->imageEntries)[entIdx] + 0x58);  // src: GUESS (medium)
                     float targetX = ((float)(unsigned int)entIdx * self->unk70) + self->unk74 + 400.0f;  // src: GUESS (medium)
                     float targetY = 195.0f;  // src: GUESS (medium)
                     if (*(void**)posObj == (void*)vtbl_141b59880) {
@@ -252,7 +252,7 @@ extern "C" long long sub_1415c41f0(Struct_1415c41f0* self /* src: GUESS (high) *
                         (*(void (**)(void*, float, float))(*(char**)posObj + 0x38))(posObj, targetX, targetY);
                     }
 
-                    Struct_1415c41f0_curEntry* curEntry = (Struct_1415c41f0_curEntry*)((char**)self->unk58)[entIdx];  // src: GUESS (medium)
+                    Struct_1415c41f0_curEntry* curEntry = (Struct_1415c41f0_curEntry*)((char**)self->imageEntries)[entIdx];  // src: GUESS (medium)
                     float* imgD = (float*)curEntry->imgD;  // src: GUESS (medium)
                     float scale = curEntry->scale;  // src: GUESS (medium)
                     float ox = scale * 88.900002f;  // src: GUESS (low)
@@ -295,7 +295,7 @@ extern "C" long long sub_1415c41f0(Struct_1415c41f0* self /* src: GUESS (high) *
                     }
 
                     ++entIdx;
-                } while (entIdx < (uint32_t)self->unk68);
+                } while (entIdx < (uint32_t)self->imageCount);
             }
         }
     }

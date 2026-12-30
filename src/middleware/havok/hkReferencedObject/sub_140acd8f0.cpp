@@ -198,7 +198,7 @@ extern "C" void sub_140acd8f0(hkbBehaviorGraph* self, Struct_140acd8f0_a2* conte
         TimerSplit("StcomputeTimestepForActiveNodes", hkMonitorStream_m_instance);
 
         Struct_140acbb50* nodeSet = self->activeNodes;
-        int count = nodeSet->unk08;
+        int count = nodeSet->count;
         hkMemoryRouter* tlsMem = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* buf = hkMemoryRouter_easyAlloc((void**)tlsMem->heap, count * 4);
         context->buffer = buf;

@@ -7,14 +7,14 @@ typedef void* (*FnT)(void*);
 extern "C" void* sub_1412819a0(Struct_141281810* self) {
     void* result = 0;
     try {
-        FnT destroyFn = *(FnT*)&self->unk88;
+        FnT destroyFn = *(FnT*)&self->resultDeleter;
         if (destroyFn)
-            destroyFn(self->unk80);
-        self->unk80 = 0;
-        result = self->unk10;
+            destroyFn(self->result);
+        self->result = 0;
+        result = self->callableDeleter;
         if (result)
-            result = ((FnT)result)(self->unk08);
-        self->unk08 = 0;
+            result = ((FnT)result)(self->callable);
+        self->callable = 0;
     } catch (...) {
         throw;
     }

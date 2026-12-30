@@ -157,11 +157,11 @@ void MenuTopicManager::sub_1405eec80(long long* l__p, bool flag) {
         *(char*)&this->skipFirstDialogue = 0;
     } else {
         if (!l) return;
-        l = l->unk08;
+        l = l->next;
     }
     if (l) {
         while (!sub_1405f2710(l)) {
-            Struct_1405eec80* rec = l->unk00;  // src: GUESS (medium) owner record at head of list
+            Struct_1405eec80* rec = l->menuTopic;  // src: GUESS (medium) owner record at head of list
             if (rec) {
                 if (!rec->unk48) {
                     Struct_1405eec80_in* in = (Struct_1405eec80_in*)&(*(unsigned char(*)[8])((Struct_1405eec80_rec*)rec)->responses);  // src: GUESS (medium) inner item list
@@ -190,15 +190,15 @@ void MenuTopicManager::sub_1405eec80(long long* l__p, bool flag) {
                 FreeBlockAndNull(rec);
                 operator_delete_sized(rec, 0x58);
             }
-            long long* nx = (long long*)l->unk08;  // src: GUESS (medium) next outer node
+            long long* nx = (long long*)l->next;  // src: GUESS (medium) next outer node
             if (nx) {
-                *(long long*)&l->unk08 = *(long long*)&((SpeechQueueNode*)nx)->next;
-                *(long long*)&l->unk00 = *nx;
+                *(long long*)&l->next = *(long long*)&((SpeechQueueNode*)nx)->next;
+                *(long long*)&l->menuTopic = *nx;
                 *(long long*)&((SpeechQueueNode*)nx)->next = 0;
                 nx[0] = 0;
                 operator_delete_sized(nx, 0x10);
             } else {
-                l->unk00 = 0;
+                l->menuTopic = 0;
             }
         }
     }
@@ -294,8 +294,8 @@ bool MenuTopicManager::Initialize(TESObjectREFR* speakerRef /* src: GUESS (mediu
                     c->a = (long long)this->dialogueList;
                     c->b = 0;
                 }
-                c->b = (long long)this->unk28;
-                *(N16**)&this->unk28 = c;
+                c->b = (long long)this->nextDialogueQueueNode;
+                *(N16**)&this->nextDialogueQueueNode = c;
             }
             *(N16**)&this->dialogueList = n;
         }
@@ -370,7 +370,7 @@ L82:
     MenuTopicManager_LoadNextTopicList(this);
     {
         Struct_1405ee6d0* top = (Struct_1405ee6d0*)this->dialogueList;
-        if (top && top->unk00) {
+        if (top && top->menuTopic) {
             started = true;
             goto L97;
         }

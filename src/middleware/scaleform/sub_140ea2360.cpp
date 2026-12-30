@@ -40,8 +40,8 @@ extern "C" void sub_140ea2360(GFxGlyphSlotQueue* self, GFxGlyphNode* glyph) {
             GFxGlyphRasterCache_GlyphTable_Remove(&self->GlyphHTable, glyph);
         }
         glyph->Param_pFont = 0;
-        void* result = self->unkC0;
+        void* result = self->freeGlyphs;
         glyph->Param_pFont = result;
-        self->unkC0 = glyph;
+        self->freeGlyphs = glyph;
     }
 }

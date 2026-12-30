@@ -413,10 +413,10 @@ void CombatTargetMap::UnreserveTarget(CombatTargetLocation* location /* src: GUE
     unsigned hash;
     BSCRC32_CRC_4Bytes(&hash, key);
 
-    TableNode* table = (TableNode*)map->unk28;
+    TableNode* table = (TableNode*)map->entries;
     if (table) {
-        TableNode* node = &table[hash & (map->unk0C - 1)];
-        for (bool empty = (node->next == nullptr); !empty; empty = (node == (TableNode*)map->unk18)) {
+        TableNode* node = &table[hash & (map->tableCapacity - 1)];
+        for (bool empty = (node->next == nullptr); !empty; empty = (node == (TableNode*)map->chainEnd)) {
             if (node->key == key) {
                 BucketObj* b = node->val;
                 uint32_t idx = 0;
@@ -434,19 +434,19 @@ void CombatTargetMap::UnreserveTarget(CombatTargetLocation* location /* src: GUE
 
                     uint32_t key2 = location->targetID;
                     BSCRC32_CRC_4Bytes(&hash, key2);
-                    TableNode* table2 = (TableNode*)map->unk28;
+                    TableNode* table2 = (TableNode*)map->entries;
                     if (table2) {
-                        TableNode* cur = &table2[hash & (map->unk0C - 1)];
+                        TableNode* cur = &table2[hash & (map->tableCapacity - 1)];
                         if (cur->next != nullptr) {
                             TableNode* prev = nullptr;
                             while (cur->key != key2) {
                                 prev = cur;
                                 cur = cur->next;
-                                if (cur == (TableNode*)map->unk18)
+                                if (cur == (TableNode*)map->chainEnd)
                                     return;
                             }
                             TableNode* nextNode = cur->next;
-                            TableNode* sentinel = (TableNode*)map->unk18;
+                            TableNode* sentinel = (TableNode*)map->chainEnd;
                             if (nextNode == sentinel) {
                                 if (prev)
                                     prev->next = sentinel;

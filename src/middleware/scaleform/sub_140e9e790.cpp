@@ -10,8 +10,8 @@ extern "C" uint64_t sub_140e9e790(char** self /* src: GUESS (medium) */, void* p
     if (!p)
         return reinterpret_cast<uint64_t>(GHashSetBase_setRawCapacity_a2540(self, pheapAddr, 8));
 
-    uint64_t cap = p->unk08;
-    uint64_t count = p->unk00;
+    uint64_t cap = p->sizeMask;
+    uint64_t count = p->entryCount;
     if (5 * count > 4 * cap + 4)
         return reinterpret_cast<uint64_t>(GHashSetBase_setRawCapacity_a2540(self, pheapAddr, 2 * cap + 2));
 

@@ -23,7 +23,7 @@ struct Struct_1411e9b70_elem {
 static_assert(sizeof(Struct_1411e9b70_elem) == 0x10, "Struct_1411e9b70_elem layout");
 }
 extern "C" char* sub_1411e9b70(Struct_1411e9b70* arr /* src: GUESS (medium) array data pointer */, unsigned from /* src: GUESS (medium) first element index */, unsigned count /* src: GUESS (medium) number of elements to construct */) {
-    Struct_1411e9b70_elem* elem = (Struct_1411e9b70_elem*)((Struct_1411e9b70_unk00_el*)arr->unk00)[from].unk00;  // src: GUESS (medium) current element pointer
+    Struct_1411e9b70_elem* elem = (Struct_1411e9b70_elem*)((Struct_1411e9b70_unk00_el*)arr->entries)[from].unk00;  // src: GUESS (medium) current element pointer
     for (u64 remaining = count; remaining; --remaining, ++elem) {  // src: GUESS (medium) elements left to construct
         *(unsigned long long*)elem = 0;
         elem->unk08 = 0xffff;  // default-initialise the link's 16-bit field

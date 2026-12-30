@@ -38,9 +38,9 @@ struct Opaque_140c00d10_a2;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" void* sub_140c00d10(Struct_140c00d10* self, Opaque_140c00d10_a2* a2, unsigned numNames /* src: GUESS (medium) */) {
     Struct_140c00d10* p = self;
     void* current = 0;
-    p->unk00 = 0;
-    p->unk08 = 0;
-    p->unk0C = 0x80000000u;
+    p->names = 0;
+    p->nameCount = 0;
+    p->nameCapacity = 0x80000000u;
     p->unk18 = numNames;
     if (numNames) {
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -52,9 +52,9 @@ extern "C" void* sub_140c00d10(Struct_140c00d10* self, Opaque_140c00d10_a2* a2, 
         else
             *(unsigned long long*)&Value->stack.cur = newCurrent;
     }
-    p->unk00 = current;
+    p->names = current;
     p->unk10 = current;
-    p->unk0C = numNames | 0x80000000u;
+    p->nameCapacity = numNames | 0x80000000u;
     hkCachedHashMap_ctor_b5560((void**)((Struct_140c00d10_p*)p)->unk20);
     hkLocalNamedMap_addNames(self, a2, numNames);
     return self;

@@ -10,10 +10,10 @@
 
 
 struct Struct_14017f550 {
-    int64_t unk00;                            // 00  std::int64_t
-    int64_t unk08;                            // 08  std::int64_t
+    int64_t item;                             // 00  std::int64_t  // src: GUESS (confidence: medium) (payload of the simple list node)
+    int64_t next;                             // 08  std::int64_t  // src: GUESS (confidence: medium) (next node of the list)
 };
 
 static_assert(sizeof(Struct_14017f550) == 0x10, "Struct_14017f550 layout");
-static_assert(offsetof(Struct_14017f550, unk00) == 0x00, "Struct_14017f550 layout");
-static_assert(offsetof(Struct_14017f550, unk08) == 0x08, "Struct_14017f550 layout");
+static_assert(offsetof(Struct_14017f550, item) == 0x00, "Struct_14017f550 layout");
+static_assert(offsetof(Struct_14017f550, next) == 0x08, "Struct_14017f550 layout");

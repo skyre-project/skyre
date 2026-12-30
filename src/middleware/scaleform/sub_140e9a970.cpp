@@ -21,12 +21,12 @@ static __forceinline int rec_key(char** base, unsigned id) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_140e9a970(Struct_140e98530* self /* src: GUESS (medium) */) {
-    unsigned long long unkB8 = self->unkB8;
+    unsigned long long unkB8 = self->triangleCount;
     unsigned index = 0;
     if (unkB8) {
         unsigned long long triangleIndex = 0;
         do {
-            char** unk18 = (char**)self->unk18;
+            char** unk18 = (char**)self->vertexPages;
             unsigned long long wordIndex = 3ULL * (unsigned char)triangleIndex;
             char** pp = (char**)self->unkD0;
             unsigned* trianglePage = (unsigned*)pp[triangleIndex >> 8];
@@ -37,7 +37,7 @@ extern "C" unsigned long long* sub_140e9a970(Struct_140e98530* self /* src: GUES
                 trianglePage[wordIndex] = secondVertex;
                 firstVert = secondVertex;
                 secondVertex = trianglePage[wordIndex + 1];
-                unk18 = (char**)self->unk18;
+                unk18 = (char**)self->vertexPages;
             }
             unsigned thirdVertex = trianglePage[wordIndex + 2];
             if (rec_key(unk18, thirdVertex) < rec_key(unk18, secondVertex)) {
@@ -45,15 +45,15 @@ extern "C" unsigned long long* sub_140e9a970(Struct_140e98530* self /* src: GUES
                 secondVertex = thirdVertex;
                 trianglePage[wordIndex + 1] = thirdVertex;
                 firstVert = trianglePage[wordIndex];
-                unk18 = (char**)self->unk18;
+                unk18 = (char**)self->vertexPages;
             }
             if (rec_key(unk18, secondVertex) < rec_key(unk18, firstVert)) {
                 trianglePage[wordIndex + 1] = firstVert;
                 trianglePage[wordIndex] = secondVertex;
             }
-            unkB8 = self->unkB8;
+            unkB8 = self->triangleCount;
             triangleIndex = ++index;
         } while (index < unkB8);
     }
-    return G_QuickSortSliced_GArrayPagedLH_POD_GEdgeAA_TriangleType((char*)&self->unkB8, 0, unkB8, self);
+    return G_QuickSortSliced_GArrayPagedLH_POD_GEdgeAA_TriangleType((char*)&self->triangleCount, 0, unkB8, self);
 }

@@ -319,7 +319,7 @@ unsigned char BSPathSmootherPOVSearch::SmoothPath(char* start /* src: GUESS (hig
     SetCapacity(search->leftPovs, edgeCount());
     SetCapacity(search->rightPovs, edgeCount());
     const Struct_1407a9f20* const avoided = (const Struct_1407a9f20*)((clib::BSPathingRestrictions*)&this->request->restrictions)->avoidNodeArray;
-    SetCapacity(search->avoidNodePovs, avoided ? 2 * avoided->unk10 : 0);
+    SetCapacity(search->avoidNodePovs, avoided ? 2 * avoided->entryCount : 0);
     SetCapacity(search->startEdgeHelperPovs, 2);
     SetCapacity(search->goalEdgeHelperPovs, 2);
     sub_141238b90((char*)this);  // makes the points of view

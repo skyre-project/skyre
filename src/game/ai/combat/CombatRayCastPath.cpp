@@ -232,7 +232,7 @@ bool CombatRayCastPath::BuildPath(char* payload /* src: GUESS (low) */, void* re
                 &localArr.arr,
                 0);
         }
-        BSTArray_CopyTo_f3240(&localArr.arr, &self->unk70);
+        BSTArray_CopyTo_f3240(&localArr.arr, &self->resultPath);
     } else {
         // other thread: queue a command for later execution
         QueuedCmd cmd;
@@ -300,9 +300,9 @@ bool CombatRayCastPath::GetResult(void* out__p) {
             ((PolymorphicObject*)sharedCopy)->DeletingDtor(1);
         }
         // sub_1404f3240 is CopyRecordArray
-        BSTArray_CopyTo_f3240(&sa15, &self->unk70);
+        BSTArray_CopyTo_f3240(&sa15, &self->resultPath);
         if (self->result == 1) {
-            char* items = (char*)self->unk70;  // src: GUESS (medium) array of 0x30-byte records
+            char* items = (char*)self->resultPath;  // src: GUESS (medium) array of 0x30-byte records
             unsigned int count = self->unk80;  // src: GUESS (medium) record count
             BSPathingLocation_assign(out, (char*)&((Struct_1408de410_unk70_el*)items)[(unsigned long long)(count - 1)]);
         }
@@ -359,7 +359,7 @@ void CombatRayCastPath::BuildPath_1408deb50(void* a2__p) {
             object->result = unk68;
         } while (!unk68);
         if (unk68 == 1)
-            BSTArray_CopyTo_f3370(pathList, &object->unk70);
+            BSTArray_CopyTo_f3370(pathList, &object->resultPath);
         BSPathingSearchRayCast_dtor(buffer);
         PathingRequestClosestGoal_dtor(out.v7);
     } catch (...) {

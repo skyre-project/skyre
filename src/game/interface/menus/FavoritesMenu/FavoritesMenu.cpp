@@ -727,8 +727,8 @@ void FavoritesMenu::FadeDone() {
         g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->favoritesMenu, 3, 0);
         if (self->_numArgs == 1) {
             Struct_140926900* formData = (Struct_140926900*)*(char**)&self->_args;  // src: GUESS (medium) entry pointer taken from +0x28
-            if ((unsigned char)(formData->unk08 & 0x8f) == 3) {
-                double value = formData->unk10;  // src: GUESS (medium) double payload at +0x10
+            if ((unsigned char)(formData->valueType & 0x8f) == 3) {
+                double value = formData->numberValue;  // src: GUESS (medium) double payload at +0x10
                 long long result = 0;  // src: GUESS (low) table element value
                 unsigned index = (unsigned)(long long)value;  // src: GUESS (medium) truncated index
                 if (!(value >= 0.0))

@@ -24,12 +24,12 @@ extern "C" long long sub_140ea0f60(GFxGlyphSlotQueue* self, unsigned glyphWidth 
         unsigned unk44 = glyphSlot->width;
         if (unk44 > 2 * glyphWidth) {
             if (unk10->unk18) {
-                if (!unk10->unk20) {
+                if (!unk10->rightChild) {
                     unsigned short* band = (unsigned short*)glyphSlot->band;
                     if (unk10->unk2E == band[2]) {
-                        unsigned unk2C = unk10->unk2C;
+                        unsigned unk2C = unk10->width;
                         if (unk2C > 2 * glyphWidth) {
-                            unsigned unk28 = unk10->unk28;
+                            unsigned unk28 = unk10->x;
                             unsigned unk42 = glyphSlot->startX;
                             if (((unsigned short)unk28 == (unsigned short)unk42) != (unk28 + unk2C == unk44 + unk42)) {
                                 unsigned short remainingWidth = unk2C - glyphWidth;
@@ -43,7 +43,7 @@ extern "C" long long sub_140ea0f60(GFxGlyphSlotQueue* self, unsigned glyphWidth 
                                     glyphSlot->startX += remainingWidth;
                                     unsigned short w = glyphSlot->startX;
                                     glyphSlot->prevInBand = newSlot;
-                                    unk10->unk28 = w;
+                                    unk10->x = w;
                                 } else {
                                     newSlot = (Struct_140ea0ae0*)GFxGlyphSlotQueue_initNewSlot((char*)self, band, glyphWidth + unk28, remainingWidth);
                                     Struct_140ea0ae0* unk20 = glyphSlot->nextInBand;
@@ -52,23 +52,23 @@ extern "C" long long sub_140ea0f60(GFxGlyphSlotQueue* self, unsigned glyphWidth 
                                     unk20->prevInBand = newSlot;
                                     glyphSlot->nextInBand = newSlot;
                                 }
-                                unk10->unk2C = glyphWidth;
+                                unk10->width = glyphWidth;
                                 glyphSlot->width -= remainingWidth;
-                                long long unk50 = (long long)self->unk50;
+                                long long unk50 = (long long)self->slotQueueTail;
                                 *(long long*)&newSlot->prev = (long long)&self->SlotQueue;
                                 *(long long*)&newSlot->next = unk50;
-                                *(long long*)self->unk50 = (long long)newSlot;
-                                self->unk50 = newSlot;
+                                *(long long*)self->slotQueueTail = (long long)newSlot;
+                                self->slotQueueTail = newSlot;
                                 ++*(int*)&self->SlotQueueSize;
-                                *(long long*)&newSlot->nextActive = (long long)self->unk90;
+                                *(long long*)&newSlot->nextActive = (long long)self->activeSlotsTail;
                                 *(long long*)&newSlot->prevActive = (long long)&self->ActiveSlots;
-                                ((Struct_140ea0f60_unk90*)self->unk90)->nextActive = (long long)newSlot;
-                                self->unk90 = newSlot;
+                                ((Struct_140ea0f60_unk90*)self->activeSlotsTail)->nextActive = (long long)newSlot;
+                                self->activeSlotsTail = newSlot;
                             }
                         }
                     }
                 }
-            } else if (!unk10->unk20) {
+            } else if (!unk10->rightChild) {
                 Struct_140ea0ae0* rightSlot = (Struct_140ea0ae0*)GFxGlyphSlotQueue_initNewSlot(
                     (char*)self,
                     (unsigned short*)glyphSlot->band,
@@ -76,21 +76,21 @@ extern "C" long long sub_140ea0f60(GFxGlyphSlotQueue* self, unsigned glyphWidth 
                     unk44 - glyphWidth);
                 Struct_140ea2820* ownBand = glyphSlot->glyphRoot;
                 glyphSlot->width = glyphWidth;
-                ownBand->unk2C = glyphWidth;
-                *(long long*)&rightSlot->next = (long long)self->unk50;
+                ownBand->width = glyphWidth;
+                *(long long*)&rightSlot->next = (long long)self->slotQueueTail;
                 *(long long*)&rightSlot->prev = (long long)&self->SlotQueue;
-                *(long long*)self->unk50 = (long long)rightSlot;
-                self->unk50 = rightSlot;
+                *(long long*)self->slotQueueTail = (long long)rightSlot;
+                self->slotQueueTail = rightSlot;
                 ++*(int*)&self->SlotQueueSize;
                 Struct_140ea0ae0* unk20 = glyphSlot->nextInBand;
                 rightSlot->prevInBand = glyphSlot;
                 rightSlot->nextInBand = unk20;
                 unk20->prevInBand = rightSlot;
                 glyphSlot->nextInBand = rightSlot;
-                *(long long*)&rightSlot->nextActive = (long long)self->unk90;
+                *(long long*)&rightSlot->nextActive = (long long)self->activeSlotsTail;
                 *(long long*)&rightSlot->prevActive = (long long)&self->ActiveSlots;
-                ((Struct_140ea0f60_unk90*)self->unk90)->nextActive = (long long)rightSlot;
-                self->unk90 = rightSlot;
+                ((Struct_140ea0f60_unk90*)self->activeSlotsTail)->nextActive = (long long)rightSlot;
+                self->activeSlotsTail = rightSlot;
             }
         }
     }

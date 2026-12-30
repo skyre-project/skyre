@@ -68,11 +68,11 @@ extern "C" long long sub_140d5cc20(GVClass_141a2abc0* self /* src: GUESS (high) 
     key16 = sub_140d48370(self);
     mode = sub_140d489d0(self);
     key = key16;
-    bound_hi = table->unk30;
+    bound_hi = table->entryCount;
     bound_lo = 0;
     if (bound_hi <= 0)
         goto LABEL_49;
-    record_slots = (char*)table->unk28;
+    record_slots = (char*)table->entries;
     // lower-bound search on the 16-bit key stored at record+0x14
     do {
         half_step = bound_hi >> 1;

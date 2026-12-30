@@ -11,8 +11,8 @@
 
 struct Struct_141028970 {
     uint64_t unk00;                           // 00  std::uint64_t
-    uint64_t unk08;                           // 08  std::uint64_t
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint64_t height;                          // 08  std::uint64_t  // src: GUESS (confidence: medium) (second image size, compared and used to make an image)
+    uint32_t format;                          // 10  std::uint32_t  // src: GUESS (confidence: medium) (pixel format code tested for compression)
     unsigned char _pad_14[0x4];
     uint64_t unk18;                           // 18  std::uint64_t
     unsigned char _pad_20[0x8];
@@ -21,7 +21,7 @@ struct Struct_141028970 {
 
 static_assert(sizeof(Struct_141028970) == 0x30, "Struct_141028970 layout");
 static_assert(offsetof(Struct_141028970, unk00) == 0x00, "Struct_141028970 layout");
-static_assert(offsetof(Struct_141028970, unk08) == 0x08, "Struct_141028970 layout");
-static_assert(offsetof(Struct_141028970, unk10) == 0x10, "Struct_141028970 layout");
+static_assert(offsetof(Struct_141028970, height) == 0x08, "Struct_141028970 layout");
+static_assert(offsetof(Struct_141028970, format) == 0x10, "Struct_141028970 layout");
 static_assert(offsetof(Struct_141028970, unk18) == 0x18, "Struct_141028970 layout");
 static_assert(offsetof(Struct_141028970, unk28) == 0x28, "Struct_141028970 layout");

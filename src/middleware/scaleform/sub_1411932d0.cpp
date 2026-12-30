@@ -10,5 +10,5 @@ struct Opaque_1411932d0_a2;
 extern "C" long long GHeapGranulator_VisitSegments(void* obj, void* visitor, void* catSeg, void* catUnused);  // 1411a53a0
 
 extern "C" long long sub_1411932d0(GVClass_141ab7960* self, Opaque_1411932d0_a2* visitor, Opaque_1411932d0_a3* catSeg, Opaque_1411932d0_a4* catUnused) {
-    return GHeapGranulator_VisitSegments(self->unk08, visitor, catSeg, catUnused);
+    return GHeapGranulator_VisitSegments(self->granulator, visitor, catSeg, catUnused);
 }

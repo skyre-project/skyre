@@ -250,8 +250,8 @@ extern "C" void sub_14058b1d0(BSPlatform__BSUserContent* self /* src: GUESS (med
         }
     }
 
-    sub_1415bd8e0((char*)out, self->unk104);
-    uint8_t v_104_105 = (self->unk298 > 0) ? self->unk105 : self->unk104;  // src: GUESS (low)
+    sub_1415bd8e0((char*)out, self->isOwned);
+    uint8_t v_104_105 = (self->unk298 > 0) ? self->unk105 : self->isOwned;  // src: GUESS (low)
     MarketplaceContentEntry_SetOwned((char*)out, v_104_105);
 
     if (self->unk258 != 0) {
@@ -427,7 +427,7 @@ extern "C" void sub_14058b1d0(BSPlatform__BSUserContent* self /* src: GUESS (med
     sub_1415bd860((char*)out, flag_860);
 
     sub_1415bd840((char*)out, self->unk101);
-    MarketplaceContentEntry_SetSize((char*)out, self->unk138);
+    MarketplaceContentEntry_SetSize((char*)out, self->fileSize);
 
     Rec tmp_1e8;  // src: GUESS (low)
     BSPlatform_ContentId_ContentId_Copy(&tmp_1e8, fileRecord);
@@ -455,7 +455,7 @@ extern "C" void sub_14058b1d0(BSPlatform__BSUserContent* self /* src: GUESS (med
         BSPlatform_ContentId_dtor((char*)&tmp_70);
     }
     out->unkE5 = enabledFlag;
-    if (enabledFlag && out->unkDB == 0 && out->unkC8 == 0) {
+    if (enabledFlag && out->isOwned == 0 && out->unkC8 == 0) {
         MarketplaceContentEntry_SetOwned((char*)out, 1);
     }
 

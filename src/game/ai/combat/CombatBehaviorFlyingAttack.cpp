@@ -289,7 +289,7 @@ void CombatBehaviorFlyingAttack::Enter() {
     SKD_FN(1408ac6e0);
     CombatBehaviorFlyingAttack* ctrl /* src: GUESS (medium) controller object being initialised */ = this;
     Struct_140898650* ctx = (Struct_140898650*)combat_tls6a0;  // src: GUESS (medium) TLS combat context
-    CombatBehaviorContext* sub = (CombatBehaviorContext*)((Struct_1408ac6e0_unk158*)ctx->unk158)->context;  // src: GUESS (low) combat subsystem
+    CombatBehaviorContext* sub = (CombatBehaviorContext*)((Struct_1408ac6e0_unk158*)ctx->activeBehavior)->context;  // src: GUESS (low) combat subsystem
 
     HandlePair firstPair;
     if (sub->state) {
@@ -309,7 +309,7 @@ void CombatBehaviorFlyingAttack::Enter() {
     }
     firstGuard.v = firstActor;
 
-    CombatBehaviorContext* sub2 = (CombatBehaviorContext*)((Struct_1408ac6e0_unk158*)ctx->unk158)->context;  // src: GUESS (low) combat subsystem
+    CombatBehaviorContext* sub2 = (CombatBehaviorContext*)((Struct_1408ac6e0_unk158*)ctx->activeBehavior)->context;  // src: GUESS (low) combat subsystem
     HandlePair secondPair;
     if (sub2->state) {
         secondPair.ptr = (char*)sub2->cachedTarget;

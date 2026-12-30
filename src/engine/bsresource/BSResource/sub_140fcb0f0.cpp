@@ -32,7 +32,7 @@ struct JobQueue_140fcb0f0 {
     unsigned int count;
 };
 extern "C" void sub_140fcb0f0(Struct_140fcb0f0_self* self /* src: GUESS (high) */, Struct_140152b50* node /* src: GUESS (high) */) {
-    volatile long* const state = (volatile long*)&node->unk0C;
+    volatile long* const state = (volatile long*)&node->refCountAndState;
     long observed = *state;
     bool changed;
     do {

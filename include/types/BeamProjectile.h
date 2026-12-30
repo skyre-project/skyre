@@ -325,7 +325,7 @@ static_assert(offsetof(BeamProjectile, phantomLock) == 0xF0, "BeamProjectile lay
 static_assert(offsetof(BeamProjectile, velocity) == 0xF8, "BeamProjectile layout");
 static_assert(offsetof(BeamProjectile, linearVelocity) == 0x104, "BeamProjectile layout");
 static_assert(offsetof(BeamProjectile, light) == 0x110, "BeamProjectile layout");
-static_assert(offsetof(BeamProjectile, unk118) == 0x118, "BeamProjectile layout");
+static_assert(offsetof(BeamProjectile, pickCache) == 0x118, "BeamProjectile layout");
 static_assert(offsetof(BeamProjectile, actorCause) == 0x120, "BeamProjectile layout");
 static_assert(offsetof(BeamProjectile, shooter) == 0x128, "BeamProjectile layout");
 static_assert(offsetof(BeamProjectile, desiredTarget) == 0x12C, "BeamProjectile layout");

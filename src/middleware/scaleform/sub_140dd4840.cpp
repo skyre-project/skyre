@@ -7,12 +7,12 @@ struct Opaque_140dd4840_v3;
 extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
 extern "C" void sub_140dd4840(GFxIMEManager* p) {
     Struct_140dd3650* impl = (Struct_140dd3650*)p->pImpl;
-    if (impl->unk00) {
+    if (impl->movie) {
         Opaque_140dd4840_v3* unk08 = (Opaque_140dd4840_v3*)(impl->unk08);
         if (unk08)
             GRefCountNTSImpl_Release(unk08);
         impl->unk08 = 0;
-        impl->unk00 = 0;
+        impl->movie = 0;
         ((void (*)(void*))p->vtbl->OnShutdown)(p);
     }
 }

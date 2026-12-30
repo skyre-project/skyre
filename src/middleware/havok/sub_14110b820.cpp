@@ -116,8 +116,8 @@ extern "C" long long sub_14110b820(char** solverCtx /* src: GUESS (medium) */, O
     long long unk5A = oldJob->firstEntityIndex;
     Struct_14110a1b0* unk20 = (Struct_14110a1b0*)oldJob->buildContext;
     unsigned int numEntities = oldJob->numEntities;
-    char* accumBase = (char*)&((hkpVelocityAccumulator*)unk20->unk40)[(long long)(int)(unk5A + 1)];
-    char* entityBatch = (char*)&((Struct_hkLiquidAction_entity*)unk20->unk78)[unk5A];
+    char* accumBase = (char*)&((hkpVelocityAccumulator*)unk20->accumulators)[(long long)(int)(unk5A + 1)];
+    char* entityBatch = (char*)&((Struct_hkLiquidAction_entity*)unk20->entities)[unk5A];
     Struct_14110b820_v14* threadContext = (Struct_14110b820_v14*)*solverCtx;
     char* unk2B0 = (char*)&threadContext->unk2B0;
     int stepResult;

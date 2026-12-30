@@ -10,17 +10,17 @@
 
 
 struct Struct_1411b1190 {
-    uint64_t unk00;                           // 00  std::uint64_t
-    uint64_t unk08;                           // 08  std::uint64_t
+    uint64_t unitShift;                       // 00  std::uint64_t  // src: GUESS (confidence: medium) (shift between unit counts and byte sizes)
+    uint64_t minBlockSize;                    // 08  std::uint64_t  // src: GUESS (confidence: medium) (lower bound for requested size and alignment)
     unsigned char _pad_10[0x8];
     uint8_t unk18[8];                         // 18  std::uint8_t [0x8]
     uint64_t unk20;                           // 20  std::uint64_t
-    uint64_t unk28;                           // 28  std::uint64_t
+    uint64_t freeUnits;                       // 28  std::uint64_t  // src: GUESS (confidence: medium) (reduced and raised by the size of free blocks)
 };
 
 static_assert(sizeof(Struct_1411b1190) == 0x30, "Struct_1411b1190 layout");
-static_assert(offsetof(Struct_1411b1190, unk00) == 0x00, "Struct_1411b1190 layout");
-static_assert(offsetof(Struct_1411b1190, unk08) == 0x08, "Struct_1411b1190 layout");
+static_assert(offsetof(Struct_1411b1190, unitShift) == 0x00, "Struct_1411b1190 layout");
+static_assert(offsetof(Struct_1411b1190, minBlockSize) == 0x08, "Struct_1411b1190 layout");
 static_assert(offsetof(Struct_1411b1190, unk18) == 0x18, "Struct_1411b1190 layout");
 static_assert(offsetof(Struct_1411b1190, unk20) == 0x20, "Struct_1411b1190 layout");
-static_assert(offsetof(Struct_1411b1190, unk28) == 0x28, "Struct_1411b1190 layout");
+static_assert(offsetof(Struct_1411b1190, freeUnits) == 0x28, "Struct_1411b1190 layout");

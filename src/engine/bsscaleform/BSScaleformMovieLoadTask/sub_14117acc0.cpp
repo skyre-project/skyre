@@ -68,9 +68,9 @@ extern "C" unsigned long long sub_14117acc0(Struct_14117acc0* table /* src: GUES
     Struct_14117acc0_bucket* bucket;  // src: GUESS (medium) slot at bucketIndex
     Struct_14117acc0_unk00* entries;  // src: GUESS (medium) table storage base
     sub_14117b390(table, growArg);
-    bucketIndex = ((Struct_14117acc0_unk00*)table->unk00)->sizeMask & hash;
-    ++*(unsigned long long*)table->unk00;
-    entries = (Struct_14117acc0_unk00*)(char*)table->unk00;
+    bucketIndex = ((Struct_14117acc0_unk00*)table->table)->sizeMask & hash;
+    ++*(unsigned long long*)table->table;
+    entries = (Struct_14117acc0_unk00*)(char*)table->table;
     bucket = (Struct_14117acc0_bucket*)((Struct_14117acc0_slot*)entries + bucketIndex);
     if (bucket->probeIndex == 0xFFFFFFFFFFFFFFFEull) {
         bucket->probeIndex = 0xFFFFFFFFFFFFFFFFull;

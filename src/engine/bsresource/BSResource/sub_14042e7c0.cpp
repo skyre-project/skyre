@@ -45,7 +45,7 @@ extern "C" unsigned int sub_14042e7c0(Struct_14042cd50* self /* src: GUESS (low)
         status = BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_OpenEntryStream(self, holder, (const char*)nameIn, self->unk160, (void**)&acquired);  // src: GUESS (low)
     } else {
         // Take a reference on the holder's object (+0x10 refcount, 0x1000 per ref) before acquiring the slot.
-        cur = (Struct_14042e7c0_cur*)holder->unk20;
+        cur = (Struct_14042e7c0_cur*)holder->stream;
         slotObj = cur;
         if (cur) {
             expect = cur->refCount;
@@ -55,7 +55,7 @@ extern "C" unsigned int sub_14042e7c0(Struct_14042cd50* self /* src: GUESS (low)
             } while (expect != prev);
             cur = slotObj;
         }
-        BSTSmartPointer_CompareExchange_51e20(&holder->unk20, &slotObj, &acquired);
+        BSTSmartPointer_CompareExchange_51e20(&holder->stream, &slotObj, &acquired);
         if (cur) {
             // Drop the reference taken above; virtual slot 0 frees the object when the count reaches zero.
             seen = cur->refCount;

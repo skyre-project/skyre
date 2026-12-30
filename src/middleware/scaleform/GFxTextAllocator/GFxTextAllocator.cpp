@@ -59,7 +59,7 @@ struct Table_140dfe870 {
 bool GFxTextAllocator::GFxTextAllocator_PurgeUnreferenced(bool noShrink /* src: GUESS (medium) */) {
     SKD_FN(140dfe5b0);
     Struct_140dfe0d0* self /* src: GUESS (medium) */ = (Struct_140dfe0d0*)this;
-    Table** set = (Table**)&(self->unk18);  // src: GUESS (medium)
+    Table** set = (Table**)&(self->paragraphFormats);  // src: GUESS (medium)
     Table** it;  // src: GUESS (low)
     u64 before;  // src: GUESS (medium)
     s64 idx;  // src: GUESS (low)
@@ -144,10 +144,10 @@ bool GFxTextAllocator::GFxTextAllocator_PurgeUnreferenced(bool noShrink /* src: 
     Table* s = *set;  // src: GUESS (low)
     u64 c = s ? s->count : 0;  // src: GUESS (low)
     // grow the reserve target when the count reaches it, otherwise reset to 100
-    if (c >= (u32)self->unk24) {
-        self->unk24 = (u32)(s ? s->count : 0) + 10;
+    if (c >= (u32)self->paragraphFormatLimit) {
+        self->paragraphFormatLimit = (u32)(s ? s->count : 0) + 10;
     } else if (!s || s->count <= 100) {
-        self->unk24 = 100;
+        self->paragraphFormatLimit = 100;
     }
     s = *set;
     return before != (s ? s->count : 0);

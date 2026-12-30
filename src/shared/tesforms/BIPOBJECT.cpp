@@ -166,10 +166,10 @@ void BIPOBJECT::Clear() {
             BSModelDB_ReleaseEntry(*(char**)deque->readCursor);
             Struct_140218000* block = deque->headBlock;  // src: GUESS (medium)
             *(char**)&deque->readCursor += 8;
-            if ((unsigned long long)deque->readCursor < (unsigned long long)&*(void**)&block->unk80) {
+            if ((unsigned long long)deque->readCursor < (unsigned long long)&*(void**)&block->nextPage) {
                 cursor = block;
             } else {
-                cursor = block->unk80;
+                cursor = block->nextPage;
                 Struct_140218000* newBlockCursor;  // src: GUESS (low)
                 // last block of the deque: reset the map to the empty state
                 if ((char*)block == (char*)deque->tailBlock) {
@@ -178,7 +178,7 @@ void BIPOBJECT::Clear() {
                     deque->tailLink = deque;
                     deque->tailBlock = 0;
                 } else {
-                    newBlockCursor = block->unk80;
+                    newBlockCursor = block->nextPage;
                 }
                 deque->readCursor = newBlockCursor;
                 Free_e3eb0(deque, block);
@@ -190,7 +190,7 @@ void BIPOBJECT::Clear() {
     }
     if (cursor) {
         do {
-            Struct_140218000* nextBlock = cursor->unk80;  // src: GUESS (medium)
+            Struct_140218000* nextBlock = cursor->nextPage;  // src: GUESS (medium)
             Struct_140218000* newBlockCursor2;  // src: GUESS (low)
             // last block of the deque: reset the map to the empty state
             if ((char*)cursor == (char*)deque->tailBlock) {
@@ -199,7 +199,7 @@ void BIPOBJECT::Clear() {
                 deque->tailLink = deque;
                 deque->tailBlock = 0;
             } else {
-                newBlockCursor2 = cursor->unk80;
+                newBlockCursor2 = cursor->nextPage;
             }
             deque->readCursor = newBlockCursor2;
             Free_e3eb0(deque, deque->headBlock);
@@ -217,7 +217,7 @@ void BIPOBJECT::Clear() {
         // free the remaining singly linked pooled nodes headed at +0x18
         do {
             Struct_140218000* node = deque->freeBlocks;  // src: GUESS (medium)
-            nextNode = node->unk80;
+            nextNode = node->nextPage;
             Free_e3eb0(deque, node);
             deque->freeBlocks = nextNode;
         } while (nextNode);
@@ -255,7 +255,7 @@ void* BIPOBJECT::sub_140217a50(long long* src /* src: GUESS (high) */) {
     // third smart pointer (refcount at +0xc); extra ref kept until after the swap
     Struct_140152b50* newSp = (Struct_140152b50*)((Struct_140217a50_dst*)src)->partHandle;  // src: GUESS (medium)
     Struct_140152b50* tmpSp = newSp;  // src: GUESS (low)
-    if (newSp) _InterlockedIncrement((volatile long*)&newSp->unk0C);
+    if (newSp) _InterlockedIncrement((volatile long*)&newSp->refCountAndState);
     Struct_140152b50* oldSp = (Struct_140152b50*)((Struct_140217a50_dst*)dst)->partHandle;  // src: GUESS (medium)
     if (newSp != oldSp) {
         tmpSp = 0;

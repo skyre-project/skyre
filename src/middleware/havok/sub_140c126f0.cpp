@@ -19,10 +19,10 @@ extern "C" void sub_140c126f0(Struct_140c126f0* a, Struct_140c126f0_out* out) {
     hkUnionFind_collapseTree(a, out);
     int j = 0;
     int i = 0;
-    if (a->unk08 > 0) {
+    if (a->nodeCount > 0) {
         long long off = 0;
         do {
-            char* base = (char*)*(long long*)a->unk00;
+            char* base = (char*)*(long long*)a->parents;
             int v = *(int*)(off + base);
             if (v < 0) {
                 v = -v;
@@ -30,13 +30,13 @@ extern "C" void sub_140c126f0(Struct_140c126f0* a, Struct_140c126f0_out* out) {
                     hkArrayUtil_reserveMore(ptr_1420bce08, out, 4);
                 ((int*)(*(long long*)out))[(long long)(int)((long long*)out)[1]] = v;
                 out->count = (int)((long long*)out)[1] + 1;
-                *(int*)(off + *(long long*)a->unk00) = j;
+                *(int*)(off + *(long long*)a->parents) = j;
                 j++;
             } else {
                 *(int*)(off + base) = ((int*)base)[(long long)v];
             }
             i++;
             off += 4;
-        } while (i < a->unk08);
+        } while (i < a->nodeCount);
     }
 }

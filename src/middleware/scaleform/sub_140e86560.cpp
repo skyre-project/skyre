@@ -60,40 +60,40 @@ extern "C" long long sub_140e86560(Struct_140e862b0* self, int oldX /* src: GUES
     int endCellX = newX >> 8;
     int newSubY = (unsigned char)newY;
 
-    int unk80 = self->unk80;
+    int unk80 = self->minX;
     if (shiftedBits < unk80) {
-        self->unk80 = shiftedBits;
+        self->minX = shiftedBits;
         unk80 = shiftedBits;
     }
-    int unk88 = self->unk88;
+    int unk88 = self->maxX;
     if (shiftedBits > unk88) {
-        self->unk88 = shiftedBits;
+        self->maxX = shiftedBits;
         unk88 = shiftedBits;
     }
-    int unk84 = self->unk84;
+    int unk84 = self->minY;
     if (startCellY < unk84) {
-        self->unk84 = startCellY;
+        self->minY = startCellY;
         unk84 = startCellY;
     }
-    int unk8C = self->unk8C;
+    int unk8C = self->maxY;
     if (startCellY > unk8C) {
-        self->unk8C = startCellY;
+        self->maxY = startCellY;
         unk8C = startCellY;
     }
-    if (endCellX < unk80) self->unk80 = endCellX;
-    if (endCellX > unk88) self->unk88 = endCellX;
-    if (endCellY < unk84) self->unk84 = endCellY;
-    if (endCellY > unk8C) self->unk8C = endCellY;
+    if (endCellX < unk80) self->minX = endCellX;
+    if (endCellX > unk88) self->maxX = endCellX;
+    if (endCellY < unk84) self->minY = endCellY;
+    if (endCellY > unk8C) self->maxY = endCellY;
 
-    int unk74 = self->unk74;
-    int unk70 = self->unk70;
+    int unk74 = self->currentCellY;
+    int unk70 = self->currentCellX;
     if ((unk74 - startCellY) | (unk70 - shiftedBits)) {
-        if (*(unsigned long long*)&self->unk78) GArrayPagedBase_GRasterizer_Cell_PushBack(&self->unk20, &self->unk70);
-        self->unk70 = shiftedBits;
+        if (*(unsigned long long*)&self->currentCover) GArrayPagedBase_GRasterizer_Cell_PushBack(&self->cells, &self->currentCellX);
+        self->currentCellX = shiftedBits;
         unk70 = shiftedBits;
-        self->unk74 = startCellY;
+        self->currentCellY = startCellY;
         unk74 = startCellY;
-        *(unsigned long long*)&self->unk78 = 0;
+        *(unsigned long long*)&self->currentCover = 0;
     }
     if (startCellY == endCellY) return GRasterizer_horLine(self, startCellY, copy, oldSubY, newX, newSubY);
 
@@ -144,15 +144,15 @@ extern "C" long long sub_140e86560(Struct_140e862b0* self, int oldX /* src: GUES
     int two_fx = 2 * (copy - (shiftedBits << 8));
     int incr = (directionMask & 0xFFFFFFFE) + 1;
     int ey = incr + startCellY;
-    int unk78 = first - oldSubY + self->unk78;
-    self->unk78 = unk78;
-    int unk7C = self->unk7C + two_fx * (first - oldSubY);
-    self->unk7C = unk7C;
+    int unk78 = first - oldSubY + self->currentCover;
+    self->currentCover = unk78;
+    int unk7C = self->currentArea + two_fx * (first - oldSubY);
+    self->currentArea = unk7C;
     if ((unk74 - ey) | (unk70 - shiftedBits)) {
-        if (unk7C | unk78) GArrayPagedBase_GRasterizer_Cell_PushBack(&self->unk20, &self->unk70);
-        self->unk70 = shiftedBits;
+        if (unk7C | unk78) GArrayPagedBase_GRasterizer_Cell_PushBack(&self->cells, &self->currentCellX);
+        self->currentCellX = shiftedBits;
         unk78 = 0;
-        self->unk74 = ey;
+        self->currentCellY = ey;
         unk7C = 0;
     }
     int delta = 2 * first - 0x100;
@@ -160,24 +160,24 @@ extern "C" long long sub_140e86560(Struct_140e862b0* self, int oldX /* src: GUES
     if (ey != endCellY) {
         do {
             ey += incr;
-            int c1 = self->unk70 - shiftedBits;
-            unsigned int c2 = self->unk74 - ey;
-            self->unk78 = delta;
-            self->unk7C = area;
+            int c1 = self->currentCellX - shiftedBits;
+            unsigned int c2 = self->currentCellY - ey;
+            self->currentCover = delta;
+            self->currentArea = area;
             if (c2 | c1) {
-                unsigned long long cnt = self->unk20;
+                unsigned long long cnt = self->cells;
                 unsigned long long pg = cnt >> 8;
                 if (pg >= self->unk28) {
-                    GArrayPagedBase_allocatePage_86200(&self->unk20, self->unk20 >> 8);
-                    cnt = self->unk20;
+                    GArrayPagedBase_allocatePage_86200(&self->cells, self->cells >> 8);
+                    cnt = self->cells;
                 }
                 unk78 = 0;
                 unk7C = 0;
-                *(Cell*)&((Struct_140e86560_pg_el*)((((char**)self->unk38))[pg]))[(unsigned char)cnt].unk00[0] = *(Cell*)&self->unk70;
-                ++self->unk20;
-                self->unk70 = shiftedBits;
-                self->unk74 = ey;
-                *(unsigned long long*)&self->unk78 = 0;
+                *(Cell*)&((Struct_140e86560_pg_el*)((((char**)self->unk38))[pg]))[(unsigned char)cnt].unk00[0] = *(Cell*)&self->currentCellX;
+                ++self->cells;
+                self->currentCellX = shiftedBits;
+                self->currentCellY = ey;
+                *(unsigned long long*)&self->currentCover = 0;
             } else {
                 unk78 = delta;
                 unk7C = area;
@@ -186,7 +186,7 @@ extern "C" long long sub_140e86560(Struct_140e862b0* self, int oldX /* src: GUES
     }
     unsigned int verticalCover = newSubY - 0x100 + first;
     unsigned int result = (unsigned int)unk78 + verticalCover;
-    self->unk78 = result;
-    self->unk7C = unk7C + two_fx * (int)verticalCover;
+    self->currentCover = result;
+    self->currentArea = unk7C + two_fx * (int)verticalCover;
     return result;
 }

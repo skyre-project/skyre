@@ -626,7 +626,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                     float originX = NiPoint3_ZERO;
                     float originY = g_HighProcessData_ctor_float;
                     float originZ = g_HighProcessData_ctor_float_2;
-                    Struct_1404fd010_v50* unk90 = (Struct_1404fd010_v50*)&outputPath->unk90;
+                    Struct_1404fd010_v50* unk90 = (Struct_1404fd010_v50*)&outputPath->pathPoints;
                     IAllocatorFunctor builderAllocator;
                     builderAllocator.vtbl = vtbl_1417e16e8;
                     builderAllocator.alloc = unk90;
@@ -655,7 +655,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                     float originX = NiPoint3_ZERO;
                     float originY = g_HighProcessData_ctor_float;
                     float originZ = g_HighProcessData_ctor_float_2;
-                    Struct_1404fd010_v63* unk90 = (Struct_1404fd010_v63*)&targetPath->unk90;
+                    Struct_1404fd010_v63* unk90 = (Struct_1404fd010_v63*)&targetPath->pathPoints;
                     IAllocatorFunctor pointAllocator;
                     pointAllocator.vtbl = vtbl_1417e16e8;
                     pointAllocator.alloc = unk90;
@@ -682,7 +682,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                     float originX = NiPoint3_ZERO;
                     float originY = g_HighProcessData_ctor_float;
                     float originZ = g_HighProcessData_ctor_float_2;
-                    Struct_1404fd010_v72* unk90 = (Struct_1404fd010_v72*)&finalPath->unk90;
+                    Struct_1404fd010_v72* unk90 = (Struct_1404fd010_v72*)&finalPath->pathPoints;
                     IAllocatorFunctor trailAllocator;
                     trailAllocator.vtbl = vtbl_1417e16e8;
                     trailAllocator.alloc = unk90;

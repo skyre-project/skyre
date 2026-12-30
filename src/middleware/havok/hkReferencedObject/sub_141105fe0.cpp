@@ -23,7 +23,7 @@ extern "C" void* DAT_14325a898;
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_141105fe0(Struct_141105fe0_a1* client /* src: GUESS (medium) */, Struct_141105570* request /* src: GUESS (medium) */) {
     typedef void** (*VFn)(void*, char*, void*, unsigned long long, bool, int);
-    void** result = hkbBehaviorClient_getCharacterStateById((char*)client, request->unk10);
+    void** result = hkbBehaviorClient_getCharacterStateById((char*)client, request->characterId);
     if (result) {
         int i = 0;
         if (client->unk38 > 0) {
@@ -34,7 +34,7 @@ extern "C" void** sub_141105fe0(Struct_141105fe0_a1* client /* src: GUESS (mediu
                 result = (*(VFn*)(*(char**)obj + 0x50))(
                     obj,
                     (char*)client,
-                    request->unk10,
+                    request->characterId,
                     (unsigned long long)request->unk18 & 0xFFFFFFFFFFFFFFFEULL,
                     f,
                     request->unk24);

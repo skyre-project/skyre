@@ -90,7 +90,7 @@ extern "C" int sub_140c31dd0(hkpMapPointsToSubShapeContactMgr* self /* src: GUES
         unsigned int child = gskCache->vertices[0].childIndex;
         for (long long i = 1; i < gskCache->dimA; ++i) {
             if (gskCache->vertices[i].childIndex != child) {
-                self->unk20 = 1;
+                self->hasMixedSubShapes = 1;
                 return 1;
             }
         }
@@ -103,14 +103,14 @@ extern "C" int sub_140c31dd0(hkpMapPointsToSubShapeContactMgr* self /* src: GUES
         long long end = (int)(gskCache->dimB + dimA);
         for (long long i = (int)(dimA + 1); i < end; ++i) {
             if (gskCache->vertices[i].childIndex != child) {
-                self->unk20 = 1;
+                self->hasMixedSubShapes = 1;
                 return 1;
             }
         }
         bodyB = ChildBody(&childB, bodyB, child, shapeBuffer);
     }
 
-    Struct_140c31dd0_contactMgr* inner = (Struct_140c31dd0_contactMgr*)self->unk18;
+    Struct_140c31dd0_contactMgr* inner = (Struct_140c31dd0_contactMgr*)self->contactMgr;
     return ((AddToiFn)inner->vtbl[0x38 / 8])(inner, bodyA, bodyB, input, output, toi, contactPoint, gskCache,
                                              projectedVelocity, properties);
 }

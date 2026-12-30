@@ -373,20 +373,20 @@ void BSModelDB::KillSDM() {
     sub_140fcb2f0(singleton, true);
     *processingFlag = 0;
     mgr = (Struct_140152970*)(*(char**)&BSResource_EntryDB_BSModelDB_D_pInstance);
-    observed = mgr->unk12C;
+    observed = mgr->tableLock;
     do {
         expected = observed & 0x7FFFFFFF;
-        observed = _InterlockedCompareExchange((volatile long*)&mgr->unk12C,
+        observed = _InterlockedCompareExchange((volatile long*)&mgr->tableLock,
                                                (observed & 0x7FFFFFFF) + 1,
                                                observed & 0x7FFFFFFF);
     } while (expected != observed);
     for (index = 0; index < mgr->unk118; index = index + 1) {
-        entryPtr = (Struct_140fc8cf0_entryPtr*)((char**)mgr->unk110)[(size_t)index];
+        entryPtr = (Struct_140fc8cf0_entryPtr*)((char**)mgr->entries)[(size_t)index];
         if (entryPtr) {
             if ((char*)entryPtr != g_BSResource_EntryDB_FindOrCreateEntry_0b450_pEntry) {
                 if (((entryPtr->flags) & 0x70000000u) - 0x30000000u == 0 ||
                     ((((entryPtr->flags) & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
-                    heldEntry = (Struct_140fc8cf0_entryPtr*)((char**)mgr->unk110)[(size_t)index];
+                    heldEntry = (Struct_140fc8cf0_entryPtr*)((char**)mgr->entries)[(size_t)index];
                     _InterlockedIncrement((volatile long*)&heldEntry->flags);
                     if (heldEntry) {
                         singletonCopy = (Struct_140fc8cf0_singletonCopy*)(*(char**)&BSResource_EntryDB_BSModelDB_D_pInstance);
@@ -411,7 +411,7 @@ void BSModelDB::KillSDM() {
         }
     LABEL_12:;
     }
-    _InterlockedDecrement((volatile long*)&mgr->unk12C);
+    _InterlockedDecrement((volatile long*)&mgr->tableLock);
     _mm_mfence();
     if ((*(char**)&BSResource_EntryDB_BSModelDB_D_pInstance)) {
         ((PolymorphicObject*)(*(char**)&BSResource_EntryDB_BSModelDB_D_pInstance))->DeletingDtor(0);
@@ -520,8 +520,8 @@ bool BSModelDB::GetCached(const char* apNameText /* name src: FO4_PDB */, void* 
     Struct_140fc93d0_slot* slotEntry = (Struct_140fc93d0_slot*)BSScatterTable_FindKeyOrFreeSlot(tbl, key, g_BSResource_EntryDB_FindOrCreateEntry_0b450_pEntry);  // src: GUESS (medium) (table probe result)
     if (slotEntry) {
         unsigned* entry = (unsigned*)slotEntry->entry;  // src: GUESS (medium) (candidate resource entry)
-        if (entry && (char*)entry != g_BSResource_EntryDB_FindOrCreateEntry_0b450_pEntry && entry[2] == key->unk08 &&
-            (((unsigned long long)entry[1] << 32) | entry[0]) == (((unsigned long long)key->unk04 << 32) | key->unk00) &&
+        if (entry && (char*)entry != g_BSResource_EntryDB_FindOrCreateEntry_0b450_pEntry && entry[2] == key->directoryHash &&
+            (((unsigned long long)entry[1] << 32) | entry[0]) == (((unsigned long long)key->extension << 32) | key->fileHash) &&
             ((((entry[3] & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0)) {
             _InterlockedIncrement((volatile long*)&entry[3]);  // take a reference on the accepted entry
             (tbl->hitCount)++;  // table hit counter
@@ -631,7 +631,7 @@ bool BSModelDB::Demand_140fc9560(char* source /* src: GUESS (medium) (normalized
         char* normPath = ((char* (*)(char* dst, unsigned long long size, char* a, char* b))BSResource_PrepareName)(pathBuf, 0x104, source, "meshes\\");  // src: GUESS (medium) (path with "meshes\\" prefix)
         Struct_140152970* mgr = (Struct_140152970*)(*(char**)&BSResource_EntryDB_BSModelDB_D_pInstance);  // src: GUESS (medium) (global resource manager)
         Struct_140ec9c20* key = ((Struct_140ec9c20 * (*)(long long* self, const void* arg)) BSResource_ID_ctor)(keyBuf, normPath);  // src: GUESS (medium) (hashed key, 3 dwords)
-        Struct_140fc9560_table* table = (Struct_140fc9560_table*)&mgr->unk110;  // src: GUESS (medium) (resource table sub-object)
+        Struct_140fc9560_table* table = (Struct_140fc9560_table*)&mgr->entries;  // src: GUESS (medium) (resource table sub-object)
         char* found = nullptr;  // src: GUESS (high) (matched entry or null)
 
         long lockVal = *(volatile long*)&table->lock;  // src: GUESS (medium) (table lock word)
@@ -653,9 +653,9 @@ bool BSModelDB::Demand_140fc9560(char* source /* src: GUESS (medium) (normalized
         if (slot) {
             Struct_140fc9560_entry* entry = (Struct_140fc9560_entry*)slot->entry;  // src: GUESS (medium) (entry in bucket)
             if (entry && (char*)entry != (char*)&(*(long long*)&g_BSResource_EntryDB_FindOrCreateEntry_0b450_pEntry)) {
-                if (entry->directoryHash == key->unk08) {
+                if (entry->directoryHash == key->directoryHash) {
                     unsigned long long eKey = ((unsigned long long)entry->extension << 32) | entry->fileHash;  // src: GUESS (medium) (entry key)
-                    unsigned long long kKey = ((unsigned long long)key->unk04 << 32) | key->unk00;  // src: GUESS (medium) (lookup key)
+                    unsigned long long kKey = ((unsigned long long)key->extension << 32) | key->fileHash;  // src: GUESS (medium) (lookup key)
                     if (eKey == kKey) {
                         unsigned int state = entry->state;  // src: GUESS (medium) (entry state word)
                         if ((((state & 0x70000000) + 0xD0000000) & 0xEFFFFFFF) == 0) {

@@ -10,12 +10,12 @@
 
 
 struct Struct_141212de0 {
-    void* unk00;                              // 00
+    void* items;                              // 00  // src: GUESS (confidence: medium) (storage of the counted pointers)
     unsigned char _pad_8[0x8];
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t count;                           // 10  std::uint32_t  // src: GUESS (confidence: medium) (number of items, compared with the number to remove)
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(Struct_141212de0) == 0x18, "Struct_141212de0 layout");
-static_assert(offsetof(Struct_141212de0, unk00) == 0x00, "Struct_141212de0 layout");
-static_assert(offsetof(Struct_141212de0, unk10) == 0x10, "Struct_141212de0 layout");
+static_assert(offsetof(Struct_141212de0, items) == 0x00, "Struct_141212de0 layout");
+static_assert(offsetof(Struct_141212de0, count) == 0x10, "Struct_141212de0 layout");

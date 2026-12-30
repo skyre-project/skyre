@@ -11,15 +11,15 @@
 
 struct Struct_14149d500 {
     unsigned char _pad_0[0x18];
-    int32_t unk18;                            // 18  std::int32_t
+    int32_t pageCapacityAndLocalBit;          // 18  std::int32_t  // src: GUESS (confidence: medium) (sign bit tells whether the pages are stored inline)
     unsigned char _pad_1C[0x4];
-    void* unk20;                              // 20
+    void* pages;                              // 20  // src: GUESS (confidence: medium) (inline pages or a pointer to them)
     unsigned char _pad_28[0x28];
-    uint32_t unk50;                           // 50  std::uint32_t
+    uint32_t pageCount;                       // 50  std::uint32_t  // src: GUESS (confidence: medium) (number of pages searched for a frame)
     unsigned char _pad_54[0x4];
 };
 
 static_assert(sizeof(Struct_14149d500) == 0x58, "Struct_14149d500 layout");
-static_assert(offsetof(Struct_14149d500, unk18) == 0x18, "Struct_14149d500 layout");
-static_assert(offsetof(Struct_14149d500, unk20) == 0x20, "Struct_14149d500 layout");
-static_assert(offsetof(Struct_14149d500, unk50) == 0x50, "Struct_14149d500 layout");
+static_assert(offsetof(Struct_14149d500, pageCapacityAndLocalBit) == 0x18, "Struct_14149d500 layout");
+static_assert(offsetof(Struct_14149d500, pages) == 0x20, "Struct_14149d500 layout");
+static_assert(offsetof(Struct_14149d500, pageCount) == 0x50, "Struct_14149d500 layout");

@@ -181,7 +181,7 @@ extern "C" unsigned char sub_1403c2ec0(TESActorBase* self /* src: GUESS (high) *
             err = BSModelDB_Demand_c8fe0(sourcePath, (long long)&streamEntry, (long long)loadParams2);
         }
         if (!err) {
-            volatile long* lockPtr = (volatile long*)&streamEntry->unk0C;
+            volatile long* lockPtr = (volatile long*)&streamEntry->refCountAndState;
             long curLock = *lockPtr;
             long expected;
             do {
@@ -189,7 +189,7 @@ extern "C" unsigned char sub_1403c2ec0(TESActorBase* self /* src: GUESS (high) *
                 curLock = _InterlockedCompareExchange(lockPtr, expected | 0x80000000, expected);
             } while (curLock != expected);
 
-            rootNode = (Struct_1403c2ec0_rootNode*)streamEntry->unk28;
+            rootNode = (Struct_1403c2ec0_rootNode*)streamEntry->resource;
             if (rootNode) {
                 _InterlockedIncrement((volatile long*)((Struct_1403c2ec0_rootNode_2*)rootNode)->refCount);
             }
@@ -310,7 +310,7 @@ extern "C" unsigned char sub_1403c2ec0(TESActorBase* self /* src: GUESS (high) *
                     }
                 }
 
-                volatile long* unlockPtr = (volatile long*)&streamEntry->unk0C;
+                volatile long* unlockPtr = (volatile long*)&streamEntry->refCountAndState;
                 long curVal = *unlockPtr;
                 long prevVal;
                 do {

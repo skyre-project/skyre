@@ -81,16 +81,16 @@ extern "C" void* sub_141350950(unsigned long long* self /* src: GUESS (medium) *
     FStr empty;
 
     Struct_14134ee40* target = (Struct_14134ee40*)self[0x4605];
-    target->unk98 = posA;
-    target->unk9C = posB;
-    target->unkA8 = 0;
-    target->unkB0 = 0;
-    FixedString_Append_8baf0(&target->unkA0, text.buf, text.len);
+    target->httpStatus = posA;
+    target->errorCode = posB;
+    target->errorMessageLength = 0;
+    target->errorMessageText = 0;
+    FixedString_Append_8baf0(&target->errorMessage, text.buf, text.len);
     text.len = 0;
     text.buf[0] = 0;
-    target->unk2B8 = 0;
-    target->unk2C0 = 0;
-    FixedString_Append_8baf0(&target->unk2B0, empty.buf, empty.len);
+    target->errorDetailsLength = 0;
+    target->errorDetailsText = 0;
+    FixedString_Append_8baf0(&target->errorDetails, empty.buf, empty.len);
 
     void** vt = *(void***)self;
     void* r = ((void* (*)(void*, unsigned, unsigned))vt[5])(self, response->status, response->code);

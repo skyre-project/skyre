@@ -19,8 +19,8 @@ extern "C" void GFxResource_Release_07fb0(void* self);  // 140d07fb0
 extern "C" void* sub_140d7ca80(Struct_140d7ca80_dst* dst /* src: GUESS (medium) */, Struct_140d7a290* src /* src: GUESS (medium) */) {
     GString_assign_fd1f0(dst, src);  // src: GUESS (low)
     // Release the source's held pointer when its flag at +8 is zero.
-    if ((int)src->unk08 == 0) {
-        void* held = src->unk10;  // src: GUESS (medium)
+    if ((int)src->resourceType == 0) {
+        void* held = src->resource;  // src: GUESS (medium)
         if (held)
             GFxResource_AddRef_077d0(held);
     }
@@ -30,7 +30,7 @@ extern "C" void* sub_140d7ca80(Struct_140d7ca80_dst* dst /* src: GUESS (medium) 
         if (held)
             GFxResource_Release_07fb0(held);
     }
-    dst->valueType = src->unk08;
-    dst->resource = src->unk10;
+    dst->valueType = src->resourceType;
+    dst->resource = src->resource;
     return dst;  // src: GUESS (low)
 }

@@ -87,12 +87,12 @@ extern "C" unsigned long long sub_14045c9f0(Struct_14045c9f0* self /* src: GUESS
             long long* slot = (long long*)&((Struct_14045c9f0_unk1818_el*)buckets)[homeIdx];  // src: GUESS (medium) home entry
             if (((Struct_14045c9f0_unk1818_el*)buckets)[homeIdx].next == 0) {
                 // home bucket is empty: place the new entry directly
-                long long sentinel = self->unk10;  // src: GUESS (medium) list terminator
+                long long sentinel = self->endMarker;  // src: GUESS (medium) list terminator
                 BSFixedString_ctor_b1040(slot, key);
                 long long* newVal = (long long*)(*value);  // src: GUESS (medium) value to store
                 ((Struct_14045c9f0_slot_b*)slot)->unk08 = (long long)newVal;
                 ((Struct_14045c9f0_slot_b*)slot)->next = sentinel;
-                self->unk08 = self->unk08 - 1;
+                self->freeCount = self->freeCount - 1;
                 return (unsigned long long)((unsigned long long)newVal & 0xffffffffffffff00ULL) | 1;
             }
             long long* cur = slot;  // src: GUESS (medium) chain walker
@@ -103,8 +103,8 @@ extern "C" unsigned long long sub_14045c9f0(Struct_14045c9f0* self /* src: GUESS
                     return (unsigned long long)((unsigned long long)cur & 0xffffffffffffff00ULL) | 1;
                 }
                 cur = (long long*)((Struct_14045c9f0_cur*)cur)->next;
-            } while (cur != (long long*)self->unk10);
-            if (self->unk08 != 0) {
+            } while (cur != (long long*)self->endMarker);
+            if (self->freeCount != 0) {
                 unsigned probe = self->unk0C;  // src: GUESS (medium) free-slot scan cursor
                 Struct_14045c9f0_freeSlot* freeSlot = 0;  // src: GUESS (medium) first empty bucket found
                 do {
@@ -115,7 +115,7 @@ extern "C" unsigned long long sub_14045c9f0(Struct_14045c9f0* self /* src: GUESS
                         cand = (unsigned*)freeSlot;
                     freeSlot = (Struct_14045c9f0_freeSlot*)cand;
                 } while (freeSlot == 0);
-                self->unk08 = self->unk08 - 1;
+                self->freeCount = self->freeCount - 1;
                 if (freeSlot != 0) {
                     BSCRC32_CRC_8Bytes(squatterHashOut, *slot);
                     long long* squatterHome = (long long*)(buckets + (unsigned long long)(self->unk04 - 1U & squatterHashOut[0]) * 0x18);  // src: GUESS (medium) home of the occupant
@@ -142,7 +142,7 @@ extern "C" unsigned long long sub_14045c9f0(Struct_14045c9f0* self /* src: GUESS
                         ((unsigned*)freeSlot)[3] = slotExtra;
                         freeSlot->nxt = ((Struct_14045c9f0_slot_b*)slot)->next;
                         ((Struct_14045c9f0_squatterHome*)squatterHome)->next = (long long)freeSlot;
-                        long long sentinel = self->unk10;  // src: GUESS (medium) list terminator
+                        long long sentinel = self->endMarker;  // src: GUESS (medium) list terminator
                         BSFixedString_ctor_b1040(slot, key);
                         ret = (long long*)(*value);
                         ((Struct_14045c9f0_slot_b*)slot)->unk08 = (long long)ret;

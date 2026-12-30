@@ -11,13 +11,13 @@
 
 struct Struct_14134a900 {
     unsigned char _pad_0[0xC];
-    int unk0C;                                // 0C
-    int unk10;                                // 10
+    int status;                               // 0C  // src: GUESS (confidence: medium) (status argument of the error mapping for an HTTP answer)
+    int errorCode;                            // 10  // src: GUESS (confidence: medium) (code argument of the error mapping for an HTTP answer)
     unsigned char _pad_14[0x1E1C];
-    void* unk1E30;                            // 1E30
+    void* errorContext;                       // 1E30  // src: GUESS (confidence: medium) (context argument of the error mapping)
 };
 
 static_assert(sizeof(Struct_14134a900) == 0x1E38, "Struct_14134a900 layout");
-static_assert(offsetof(Struct_14134a900, unk0C) == 0x0C, "Struct_14134a900 layout");
-static_assert(offsetof(Struct_14134a900, unk10) == 0x10, "Struct_14134a900 layout");
-static_assert(offsetof(Struct_14134a900, unk1E30) == 0x1E30, "Struct_14134a900 layout");
+static_assert(offsetof(Struct_14134a900, status) == 0x0C, "Struct_14134a900 layout");
+static_assert(offsetof(Struct_14134a900, errorCode) == 0x10, "Struct_14134a900 layout");
+static_assert(offsetof(Struct_14134a900, errorContext) == 0x1E30, "Struct_14134a900 layout");

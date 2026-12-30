@@ -12,17 +12,17 @@ extern "C" long long sub_140c68b00(Struct_140c68b00* p) {
     p->unk18 = 0;
     if (secondCapFlags >= 0) {
         void* obj = hkContainerHeapAllocator_s_alloc;
-        result = ((long long (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)obj)->bufFree)((hkMemoryAllocator*)obj, p->unk10, (secondCapFlags & 0x3fffffff) << 4);
+        result = ((long long (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)obj)->bufFree)((hkMemoryAllocator*)obj, p->objectMembers, (secondCapFlags & 0x3fffffff) << 4);
     }
-    p->unk10 = 0;
+    p->objectMembers = 0;
     p->unk1C = 0x80000000;
     int firstCapFlags = p->unk0C;
-    p->unk08 = 0;
+    p->arraySlotCount = 0;
     if (firstCapFlags >= 0) {
         void* obj = hkContainerHeapAllocator_s_alloc;
-        result = ((long long (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)obj)->bufFree)((hkMemoryAllocator*)obj, p->unk00, (firstCapFlags & 0x3fffffff) << 4);
+        result = ((long long (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)obj)->bufFree)((hkMemoryAllocator*)obj, p->arraySlots, (firstCapFlags & 0x3fffffff) << 4);
     }
     p->unk0C = 0x80000000;
-    p->unk00 = 0;
+    p->arraySlots = 0;
     return result;
 }

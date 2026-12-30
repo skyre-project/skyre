@@ -73,18 +73,18 @@ extern "C" unsigned int sub_141212970(Struct_141212860* self /* src: GUESS (medi
     unsigned int index = 0;  // src: GUESS (medium)
     Struct_141212970_ownerLockObj* ownerLock = 0;  // src: GUESS (medium)
     unsigned int result = (unsigned int)(size_t)BSAutoLock_BSSpinLock_ctor((void**)&ownerLock, (volatile unsigned long*)&self->unk04);  // src: GUESS (medium)
-    if (self->unk20 != 0) {
+    if (self->pendingOperationCount != 0) {
         do {
             if (index >= iMaxObstacleBuildPerFrame_Pathfinding) break;
-            Struct_141212970_child* child = (Struct_141212970_child*)*(char**)self->unk10;  // src: GUESS (medium)
+            Struct_141212970_child* child = (Struct_141212970_child*)*(char**)self->pendingOperations;  // src: GUESS (medium)
             if (child) _InterlockedIncrement((volatile long*)child);
             ++index;
             // retail +0xa8: r9 = child + 8, xmm2 = [child + 0x2f4], xmm1 = [child + 0x2f0], rcx = child + 0x2c0 (Hex-Rays dropped the two
             // floats: the open-edge search radius was garbage, so no actor ever got navmesh bounds)
             ((void (*)(void*, float, float, void*))sub_1412486f0)(&child->location, child->searchRadius, child->searchHeight, &child->navmeshBounds);
             child->unk2B8 = 0;
-            if (self->unk20 == 1) {
-                volatile long** childSlots = *(volatile long***)&self->unk10;  // src: GUESS (medium)
+            if (self->pendingOperationCount == 1) {
+                volatile long** childSlots = *(volatile long***)&self->pendingOperations;  // src: GUESS (medium)
                 if (childSlots) {
                     volatile Struct_141212970_lastRef* lastRef = (Struct_141212970_lastRef*)*childSlots;  // src: GUESS (medium)
                     if (lastRef && _InterlockedExchangeAdd((volatile long*)lastRef, -1) == 1) {
@@ -92,17 +92,17 @@ extern "C" unsigned int sub_141212970(Struct_141212860* self /* src: GUESS (medi
                         BSTArray_dtor_12bf0((void*)((volatile long*)lastRef + 2));
                         operator_delete_sized((void*)lastRef, 0x2f8);  // retail frees (p, size); this was sub_1415a743c() with no arguments
                     }
-                    self->unk20 = 0;
+                    self->pendingOperationCount = 0;
                 }
             } else {
-                volatile Struct_141212970_lastChild* lastChild = (Struct_141212970_lastChild*)**(volatile long***)&self->unk10;  // src: GUESS (medium)
+                volatile Struct_141212970_lastChild* lastChild = (Struct_141212970_lastChild*)**(volatile long***)&self->pendingOperations;  // src: GUESS (medium)
                 if (lastChild && _InterlockedExchangeAdd(&lastChild->refCount, -1) == 1) {
                     BSPathingLocation_dtor_b6ab0((void*)&lastChild->location);
                     BSTArray_dtor_12bf0((void*)&lastChild->navmeshBounds);
                     operator_delete_sized((void*)lastChild, 0x2f8);  // retail frees (p, size); this was sub_1415a743c() with no arguments
                 }
-                BSTArrayBase_MoveItems(&self->unk20, (char*)self->unk10, 0, 1, self->unk20 - 1, 8);
-                --*(int*)&self->unk20;
+                BSTArrayBase_MoveItems(&self->pendingOperationCount, (char*)self->pendingOperations, 0, 1, self->pendingOperationCount - 1, 8);
+                --*(int*)&self->pendingOperationCount;
             }
             result = _InterlockedExchangeAdd((volatile long*)child, -1);
             if (result == 1) {
@@ -110,7 +110,7 @@ extern "C" unsigned int sub_141212970(Struct_141212860* self /* src: GUESS (medi
                 BSTArray_dtor_12bf0(&child->navmeshBounds);
                 operator_delete_sized(child, 0x2f8);  // retail frees (p, size); this was sub_1415a743c() with no arguments
             }
-        } while (self->unk20 != 0);
+        } while (self->pendingOperationCount != 0);
     }
     Struct_141212970_ownerLockObj* ownerLockObj = ownerLock;  // src: GUESS (medium)
     if (ownerLock) {

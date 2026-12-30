@@ -100,16 +100,16 @@ extern "C" void sub_140e8e7c0(GTessellator* self, unsigned firstVertex /* src: G
     }
 LABEL_28: {
     Struct_140e8e7c0* unk2D8 = (Struct_140e8e7c0*)&self->Triangles;
-    unsigned long long unk00 = unk2D8->unk00;
+    unsigned long long unk00 = unk2D8->count;
     unsigned long long pageIndex = unk00 >> 10;
     if (pageIndex >= unk2D8->unk08) {
         GArrayPagedBase_allocatePage_8f220(unk2D8, pageIndex);
-        unk00 = unk2D8->unk00;
+        unk00 = unk2D8->count;
     }
-    char* p = (char*)((unsigned long long*)unk2D8->unk18)[pageIndex];
+    char* p = (char*)((unsigned long long*)unk2D8->pages)[pageIndex];
     unsigned long long wordOffset = 3ULL * (unsigned)(unk00 & 0x3FF);
     ((Struct_140e8e7c0_p*)(&((unsigned int*)p)[wordOffset]))->vertexPair = indexPair;
     *(unsigned*)&((Struct_140e8e7c0_p*)(&((unsigned int*)p)[wordOffset]))->thirdVertex = thirdIndex;
-    unk2D8->unk00++;
+    unk2D8->count++;
 }
 }

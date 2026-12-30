@@ -38,7 +38,7 @@ extern "C" UI_DialogMessage* sub_1415f90c0(void* first /* src: GUESS (low) */, v
     if (dialog) {
         dialog->Construct();
         *(void**)dialog = UI_DialogMessage_vftable;
-        dialog->unkA8 = 0;
+        dialog->messageText = 0;
         dialog->unk50 = 7;
         dialogObj = dialog;
     } else {

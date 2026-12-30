@@ -61,7 +61,7 @@ static_assert(offsetof(ImageSpaceEffectVolumetricLighting, effectParams) == 0x28
 static_assert(offsetof(ImageSpaceEffectVolumetricLighting, effectTextures) == 0x40, "ImageSpaceEffectVolumetricLighting layout");
 static_assert(offsetof(ImageSpaceEffectVolumetricLighting, effectInputs) == 0x58, "ImageSpaceEffectVolumetricLighting layout");
 static_assert(offsetof(ImageSpaceEffectVolumetricLighting, effectOutput) == 0x70, "ImageSpaceEffectVolumetricLighting layout");
-static_assert(offsetof(ImageSpaceEffectVolumetricLighting, unk88) == 0x88, "ImageSpaceEffectVolumetricLighting layout");
+static_assert(offsetof(ImageSpaceEffectVolumetricLighting, usesDynamicResolution) == 0x88, "ImageSpaceEffectVolumetricLighting layout");
 static_assert(offsetof(ImageSpaceEffectVolumetricLighting, pad89) == 0x89, "ImageSpaceEffectVolumetricLighting layout");
 static_assert(offsetof(ImageSpaceEffectVolumetricLighting, pad8A) == 0x8A, "ImageSpaceEffectVolumetricLighting layout");
 static_assert(offsetof(ImageSpaceEffectVolumetricLighting, pad8C) == 0x8C, "ImageSpaceEffectVolumetricLighting layout");

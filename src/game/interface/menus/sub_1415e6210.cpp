@@ -106,7 +106,7 @@ extern "C" void sub_1415e6210(UI_bottomBar* self /* src: GUESS (medium) */, cons
     void* mem = mmAlloc(0xa8);  // src: GUESS (medium)
     if (mem) {
         unsigned char extra[16] = {};  // src: GUESS (low)
-        btn = (UI_Button3*)UI_Button3_ctor(mem, ((Struct_1415e6210_data*)self->unk78.data)->rootSizer, 0, extra);
+        btn = (UI_Button3*)UI_Button3_ctor(mem, ((Struct_1415e6210_data*)self->sizers.data)->rootSizer, 0, extra);
     } else {
         btn = 0;
     }
@@ -205,7 +205,7 @@ extern "C" void sub_1415e6210(UI_bottomBar* self /* src: GUESS (medium) */, cons
         UI_Button3_AddCallback(btn, &copy);
     }
     btn->unk90 = userValue;
-    void* root = ((Struct_1415e6210_data*)self->unk78.data)->rootSizer;  // src: GUESS (medium)
+    void* root = ((Struct_1415e6210_data*)self->sizers.data)->rootSizer;  // src: GUESS (medium)
     (*(void (**)(void*, void*, int, int, int))(*(char**)root + 0x78))(root, btn, 0, 0x12, 0x1e);
     if (cb->impl) {
         (*(void (**)(void*, bool))(cb->impl->vt)->unk20)(cb->impl, (void*)cb->impl != (void*)cb);

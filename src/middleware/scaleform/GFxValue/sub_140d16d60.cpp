@@ -12,7 +12,7 @@ extern "C" GFxValueTaggedSlot* sub_140d16d60(GASSuperObject* self, GFxValueTagge
     Struct_140d0cbf0* unk60 = (Struct_140d0cbf0*)self->ArePropertiesSet;
     *(void**)&stringContext->objectInterface = unk60;
     if (unk60)
-        unk60->unk10 = ((unsigned int)unk60->unk10 + 1) & 0x8fffffff;
+        unk60->refCount = ((unsigned int)unk60->refCount + 1) & 0x8fffffff;
     *(void**)&stringContext->value = 0;
     Opaque_140d16d60_v4* localFrame = (Opaque_140d16d60_v4*)self->SuperProto;
     if (localFrame)

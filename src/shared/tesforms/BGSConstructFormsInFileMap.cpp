@@ -264,14 +264,14 @@ void BGSConstructFormsInFileMap::AddCellForm(TESObjectCELL* cell /* src: GUESS (
             self->unk30 = sub;
         }
         BGSConstructCellBlocksMap_AddCellForm(sub, cell, entryData, entryArg4, entryArg5);
-        ++self->unk40;
+        ++self->cellCount;
         return;
     }
 
-    MapTable* map = (MapTable*)self->unk38;  // src: GUESS (medium) (keyed sub-table cached at unk38)
+    MapTable* map = (MapTable*)self->exteriorCellMap;  // src: GUESS (medium) (keyed sub-table cached at unk38)
     if (!map) {
         map = new MapTable();
-        self->unk38 = map;
+        self->exteriorCellMap = map;
     }
 
     TESWorldSpace* obj = nullptr;  // src: GUESS (low) (object whose +0x14 field is the lookup key)
@@ -307,5 +307,5 @@ not_found:
 
 done:
     BGSConstructCellBlocksMap_AddCellForm(target, cell, entryData, entryArg4, entryArg5);
-    ++self->unk40;
+    ++self->cellCount;
 }

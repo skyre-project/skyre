@@ -42,16 +42,16 @@ extern "C" void GFxTextLineBuffer_GlyphIterator_UpdateDesc(void* s);  // 140e33f
 
 extern "C" Struct_140e2f7d0* sub_140e2f7d0(Struct_140e087c0* self /* src: GUESS (medium) */, Struct_140e2f7d0* out /* src: GUESS (medium) */, Struct_140e77090* data /* src: GUESS (medium) */) {
     if (data) {
-        unsigned int count = self->unk08;  // src: GUESS (medium)
-        unsigned int flagBit = self->unk00 >> 31;  // src: GUESS (medium)
+        unsigned int count = self->textPosition;  // src: GUESS (medium)
+        unsigned int flagBit = self->lineFlags >> 31;  // src: GUESS (medium)
         unsigned long long n;  // src: GUESS (low)
         if ((unsigned char)flagBit) {
-            n = self->unk1C;
+            n = self->shortGlyphCount;
             count &= 0xFFFFFFu;
             if (count == 0xFFFFFFu)
                 count = 0xFFFFFFFFu;
         } else {
-            n = self->unk04;
+            n = self->glyphCount;
         }
         u64 off1 = 0x25;  // src: GUESS (low)
         if (!(unsigned char)flagBit)
@@ -59,9 +59,9 @@ extern "C" Struct_140e2f7d0* sub_140e2f7d0(Struct_140e087c0* self /* src: GUESS 
         unsigned long long endPtr = ((unsigned long long)(((char*)self) + off1 + 8 * n)) & 0xFFFFFFFFFFFFFFF8ull;  // src: GUESS (low)
         unsigned int size;  // src: GUESS (low)
         if ((unsigned char)flagBit)
-            size = self->unk1C;
+            size = self->shortGlyphCount;
         else
-            size = self->unk04;
+            size = self->glyphCount;
         char buf[104];  // src: GUESS (medium)
         out->unk30 = 0xFFFFFFFFFFFFFFFFull;
         out->unk40 = 0xFFFFFFFFFFFFFFFFull;
@@ -84,7 +84,7 @@ extern "C" Struct_140e2f7d0* sub_140e2f7d0(Struct_140e087c0* self /* src: GUESS 
         out->unk90 = 0;
         // copy the source snapshot into a local buffer first, then into the record
         Struct_140e2f7d0_copied* copied = (Struct_140e2f7d0_copied*)GFxTextHighlighter_GetPosIterator(data, buf, count, 0xFFFFFFFFFFFFFFFFull);  // src: GUESS (low)
-        out->unk18 = copied->unk00;
+        out->highlightIterator = copied->unk00;
         out->unk20 = copied->unk08;
         out->unk28 = copied->unk10;
         out->unk30 = copied->unk18;
@@ -97,9 +97,9 @@ extern "C" Struct_140e2f7d0* sub_140e2f7d0(Struct_140e087c0* self /* src: GUESS 
         *(unsigned int*)&out->unk60 = copied->unk48;
         ((Struct_140e2f7d0_out*)out)->unk64 = copied->unk4C;
         out->unk68 = copied->unk50;
-        out->unk00 = base;
+        out->currentGlyph = base;
         out->unk10 = endPtr;
-        out->unk08 = base + 8ull * size;
+        out->glyphsEnd = base + 8ull * size;
         GFxTextLineBuffer_GlyphIterator_UpdateDesc(out);  // src: GUESS (low)
         return out;  // src: GUESS (low)
     } else {

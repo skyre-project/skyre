@@ -11,12 +11,12 @@
 
 struct Struct_1407992d0 {
     uint64_t unk00;                           // 00  std::uint64_t
-    void* unk08;                              // 08
+    void* locations;                          // 08  // src: GUESS (confidence: medium) (storage of the 64-byte path locations)
     uint32_t allocSize;                       // 10  std::uint32_t  // src: FO4_PDB (confidence: medium) BSScrapArrayAllocator::uiAllocSize (old: unk10)
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(Struct_1407992d0) == 0x18, "Struct_1407992d0 layout");
 static_assert(offsetof(Struct_1407992d0, unk00) == 0x00, "Struct_1407992d0 layout");
-static_assert(offsetof(Struct_1407992d0, unk08) == 0x08, "Struct_1407992d0 layout");
+static_assert(offsetof(Struct_1407992d0, locations) == 0x08, "Struct_1407992d0 layout");
 static_assert(offsetof(Struct_1407992d0, allocSize) == 0x10, "Struct_1407992d0 layout");

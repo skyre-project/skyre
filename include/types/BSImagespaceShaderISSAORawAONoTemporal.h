@@ -74,7 +74,7 @@ static_assert(offsetof(BSImagespaceShaderISSAORawAONoTemporal, effectParams) == 
 static_assert(offsetof(BSImagespaceShaderISSAORawAONoTemporal, effectTextures) == 0xD0, "BSImagespaceShaderISSAORawAONoTemporal layout");
 static_assert(offsetof(BSImagespaceShaderISSAORawAONoTemporal, effectInputs) == 0xE8, "BSImagespaceShaderISSAORawAONoTemporal layout");
 static_assert(offsetof(BSImagespaceShaderISSAORawAONoTemporal, effectOutput) == 0x100, "BSImagespaceShaderISSAORawAONoTemporal layout");
-static_assert(offsetof(BSImagespaceShaderISSAORawAONoTemporal, unk88) == 0x118, "BSImagespaceShaderISSAORawAONoTemporal layout");
+static_assert(offsetof(BSImagespaceShaderISSAORawAONoTemporal, usesDynamicResolution) == 0x118, "BSImagespaceShaderISSAORawAONoTemporal layout");
 static_assert(offsetof(BSImagespaceShaderISSAORawAONoTemporal, pad89) == 0x119, "BSImagespaceShaderISSAORawAONoTemporal layout");
 static_assert(offsetof(BSImagespaceShaderISSAORawAONoTemporal, pad8A) == 0x11A, "BSImagespaceShaderISSAORawAONoTemporal layout");
 static_assert(offsetof(BSImagespaceShaderISSAORawAONoTemporal, pad8C) == 0x11C, "BSImagespaceShaderISSAORawAONoTemporal layout");

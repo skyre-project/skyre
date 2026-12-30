@@ -44,9 +44,9 @@ extern "C" void sub_140dbb650(GASFnCall* fnCall /* src: GUESS (high) */) {
     if (fnCall->NArgs >= 1) {
         Val* arg = GASFnCall_Arg(fnCall, 0);
         double d = GASValue_ToNumber(arg, (char*)fnCall->Env);
-        int year = date->unk74;
+        int year = date->gmtYear;
         int month = 0;
-        int doy = date->unk78;
+        int doy = date->gmtDayOfYear;
         int newDate = d;
 
         for (int64_t i = 0; i < 12; ++i) {
@@ -58,8 +58,8 @@ extern "C" void sub_140dbb650(GASFnCall* fnCall /* src: GUESS (high) */) {
                     diff = Table_GASDate_DateSetMonth[(int64_t)month + (int64_t)isLeap * 12 - 1] - doy;
                 }
                 int delta = newDate - 1 + diff;
-                date->unk78 = doy + delta;
-                date->unk68 += (int64_t)delta * 86400000LL;
+                date->gmtDayOfYear = doy + delta;
+                date->gmtTimeMs += (int64_t)delta * 86400000LL;
                 GASDateObject_UpdateLocal(date);
                 return;
             }

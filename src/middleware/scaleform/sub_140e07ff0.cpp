@@ -26,7 +26,7 @@ extern "C" void** sub_140e07ff0(GFxStaticTextCharacter* self) {
         GFxLineStyle_dtor((void**)highlight + 0x1A);
         GFxFillStyle_dtor((void**)highlight + 0x13);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, highlight->unk70);
-        Opaque_140e07ff0_v3* unk48 = (Opaque_140e07ff0_v3*)(highlight->unk48);
+        Opaque_140e07ff0_v3* unk48 = (Opaque_140e07ff0_v3*)(highlight->geometry);
         if (unk48)
             GFxResource_Release_2b2b0(unk48);
         GRefCountImplCore_dtor_f3100(&highlight->unk38);

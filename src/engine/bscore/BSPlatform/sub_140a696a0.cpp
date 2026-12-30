@@ -128,14 +128,14 @@ extern "C" bool BSPlatform_ContentId_IsSet_AndRelease(int* rec);  // 14125b1d0
 extern "C" uint8_t sub_140a696a0(Struct_140a67fa0* self /* src: GUESS (medium) */, clib::BSTArray<void>* inRecs /* src: GUESS (medium) */) {
     uint8_t changed = 0;
     uint32_t inCount = inRecs->size;
-    if (!inCount || inCount != self->unk20)
+    if (!inCount || inCount != self->entryCount)
         changed = 1;
 
     uint32_t idx = 0;
     if (inCount) {
         while (true) {
-            if (idx < self->unk20) {
-                Struct_140a696a0_cur* cur = (Struct_140a696a0_cur*)*(char**)((char*)self->unk10 + 8ULL * idx);
+            if (idx < self->entryCount) {
+                Struct_140a696a0_cur* cur = (Struct_140a696a0_cur*)*(char**)((char*)self->entries + 8ULL * idx);
                 Struct_140a696a0_inElem* inElem = (Struct_140a696a0_inElem*)((Struct_140a696a0_data_el*)inRecs->data)[idx].record;
                 const uint8_t* sA = (const uint8_t*)cur->matchName;
                 bool eq;
@@ -191,18 +191,18 @@ extern "C" uint8_t sub_140a696a0(Struct_140a67fa0* self /* src: GUESS (medium) *
     }
 
     uint32_t secondIndex = 0;
-    Struct_140a696a0_listPtr* listPtr = (Struct_140a696a0_listPtr*)&self->unk10;
+    Struct_140a696a0_listPtr* listPtr = (Struct_140a696a0_listPtr*)&self->entries;
     if (inRecs->size) {
         do {
             Struct_140a696a0_inElem* inElem = (Struct_140a696a0_inElem*)((Struct_140a696a0_data_el*)inRecs->data)[secondIndex].record;
             Struct_140a762e0* found = sub_140a76dd0((char*)inElem->rightChars, listPtr);
             if (found) {
                 char flag = inElem->isEnabled;
-                if ((char)found->unkA9 != flag) {
+                if ((char)found->isEnabled != flag) {
                     SetContentEntryEnabled(found, flag);
                     changed = 1;
                 }
-                if (!found->unkAC && found->unkA9)
+                if (!found->unkAC && found->isEnabled)
                     self->unk40 = 2;
             }
             ++secondIndex;

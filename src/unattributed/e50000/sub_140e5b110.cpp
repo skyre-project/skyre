@@ -11,13 +11,13 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140e5b110(Struct_140de8280* blockPtr /* src: GUESS (medium) */) {
-    Struct_140de6a70* block = blockPtr->unk00;  // src: GUESS (medium) entry table block; 0 means nothing to release
+    Struct_140de6a70* block = blockPtr->table;  // src: GUESS (medium) entry table block; 0 means nothing to release
     long long result = (long long)block;  // src: GUESS (low)
     if (block) {
         s64 offset = 0;  // src: GUESS (medium) byte offset into entry array
         long long count = block->unk08 + 1;  // src: GUESS (medium) entries to visit
         do {
-            long long cur = (long long)blockPtr->unk00;  // src: GUESS (medium) re-read each pass, as the original does
+            long long cur = (long long)blockPtr->table;  // src: GUESS (medium) re-read each pass, as the original does
             if (*(long long*)(cur + offset + 0x10) != -2) {
                 long long handle = *(long long*)(cur + offset + 0x28);  // src: GUESS (medium) per-entry handle
                 if (handle)
@@ -27,8 +27,8 @@ extern "C" long long sub_140e5b110(Struct_140de8280* blockPtr /* src: GUESS (med
             offset += 0x20;
             --count;
         } while (count);
-        result = ((long long (*)(void*, long long))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (long long)blockPtr->unk00);
-        blockPtr->unk00 = 0;
+        result = ((long long (*)(void*, long long))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (long long)blockPtr->table);
+        blockPtr->table = 0;
     }
     return result;  // src: GUESS (low)
 }

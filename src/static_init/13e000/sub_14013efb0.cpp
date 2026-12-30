@@ -22,7 +22,7 @@ extern "C" UI_DialogDownloadCC* sub_14013efb0(UI_DialogDownloadCC* self, unsigne
     *(const void**)self = UI_DialogDownloadCC_vftable;
     g_UI_DialogDownloadCC_pUI_DialogDownloadCC = nullptr;
 
-    auto& downloads = (clib::BSTArray<SharedPointer>&)self->unkC0;
+    auto& downloads = (clib::BSTArray<SharedPointer>&)self->downloads;
     if (downloads.items) {
         SharedPointer* download = downloads.items;
         for (uint32_t left = downloads.size; left; --left, ++download) {

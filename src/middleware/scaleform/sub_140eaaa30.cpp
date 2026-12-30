@@ -13,10 +13,10 @@ extern "C" size_t fread_a99c6(void* buf, size_t size, size_t count, void* f);  /
 
 extern "C" unsigned int sub_140eaaa30(GFILEFile* self /* src: GUESS (medium) */, Opaque_140eaaa30_a2* readBuf /* src: GUESS (medium) */, int numBytes /* src: GUESS (medium) */) {
     s64 n = numBytes;
-    if (self->unk30 > 1)
-        fflush_a99a8(self->unk20);
-    Opaque_140eaaa30_f* f = (Opaque_140eaaa30_f*)(self->unk20);
-    self->unk30 = 1;
+    if (self->lastOperation > 1)
+        fflush_a99a8(self->fileHandle);
+    Opaque_140eaaa30_f* f = (Opaque_140eaaa30_f*)(self->fileHandle);
+    self->lastOperation = 1;
     size_t r = fread_a99c6(readBuf, 1, n, f);
     unsigned int result = r;
     if ((int)r < (int)n) {
@@ -28,7 +28,7 @@ extern "C" unsigned int sub_140eaaa30(GFILEFile* self /* src: GUESS (medium) */,
         } else {
             unk2C = (*crt_errno() == 0x1C) + 0x1003;
         }
-        self->unk2C = unk2C;
+        self->errorCode = unk2C;
     }
     return result;
 }

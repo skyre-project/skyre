@@ -2055,7 +2055,7 @@ void BipedAnim::AttachBipedTorch(TESObjectLIGH* apTorch /* name src: FO4_PDB */,
                     BSLight* torchLight = nullptr;
                     if (ExtraDataList_GetLight((char*)(*(PlayerCharacter**)&g_pPlayer) + 0x70)) {
                         Struct_1402ddd00* lightData = ExtraDataList_GetLight((char*)(*(PlayerCharacter**)&g_pPlayer) + 0x70);
-                        torchLight = ShadowSceneNode_FindLightRecord(g_pMainShadowSceneNode, lightData->unk00);
+                        torchLight = ShadowSceneNode_FindLightRecord(g_pMainShadowSceneNode, lightData->light);
                     }
                     PlayerCharacter* playerRef = (PlayerCharacter*)g_pPlayer;
                     unsigned char firstPersonFlag = PlayerCharacter_Is1stPersonBiped((char*)playerRef, (char*)&biped.p);
@@ -2081,7 +2081,7 @@ void BipedAnim::AttachBipedTorch(TESObjectLIGH* apTorch /* name src: FO4_PDB */,
                     AIProcess* aiProcess = (AIProcess*)(*(char**)&character->currentProcess);
                     if (aiProcess && !(unsigned int)character->Actor::GetProcessLevel()) {
                         Struct_1401944d0* bp = (Struct_1401944d0*)character->GetBiped2();
-                        if ((char*)bp->unk00 == (char*)this) {
+                        if ((char*)bp->biped == (char*)this) {
                             BGSSaveLoadGame* g = pSaveLoadGame;
                             if (!g || (((g->globalFlags) >> 1) & 1) == 0) {
                                 AIProcess_FindSpecialIdletoPlay(aiProcess, character, 0x37, apTorch, nullptr);

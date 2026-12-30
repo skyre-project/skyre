@@ -245,7 +245,7 @@ extern "C" unsigned sub_141067540(bhkCharacterController* controller /* src: GUE
             *(void**)obj = vtbl_141a7f948;
             bhkCollisionBox_InitCharController(obj, desc, controller);
         }
-        setRef((char**)&controller->unk270, (char*)obj);
+        setRef((char**)&controller->collisionBox, (char*)obj);
         ((Struct_141067540_desc*)desc)->entryCount = 0;
         if ((int)*(unsigned*)&((Struct_141067540_desc*)desc)->entryCapacityAndFlags >= 0)
             (*(Free20*)(*(char**)hkContainerHeapAllocator_s_alloc + 0x20))(hkContainerHeapAllocator_s_alloc, *(void**)&((Struct_141067540_desc*)desc)->entries,

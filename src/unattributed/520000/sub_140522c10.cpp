@@ -171,16 +171,16 @@ __forceinline void AssignRef(void** slot, void* newObj) {
 }  // namespace
 
 extern "C" void sub_140522c10(Struct_140522b00* ctx /* src: GUESS (low) */) {
-    if (ctx->unk08) {
+    if (ctx->waterNode) {
         unsigned long long mgr = TESWaterSystem_GetWaterRoot(TESWaterSystem_pInstance);  // src: GUESS (medium)
-        (*(void (**)(unsigned long long, void*))(*(unsigned long long*)mgr + 0x1C0))(mgr, ctx->unk08);
-        ctx->unk08 = nullptr;
+        (*(void (**)(unsigned long long, void*))(*(unsigned long long*)mgr + 0x1C0))(mgr, ctx->waterNode);
+        ctx->waterNode = nullptr;
     }
 
     Opaque_140522c10_updateArg* updateArg = nullptr;  // src: GUESS (medium)
     typedef void* (*CreateNodeFn)(void*, unsigned int, float, void*, bool);
-    Struct_140522c10_waterNode* waterNode = (Struct_140522c10_waterNode*)((CreateNodeFn)&ReturnZero_f70e0)(ctx->unk00, 0xA, kFloat_100, nullptr, true);  // src: GUESS (medium)
-    ctx->unk08 = waterNode;
+    Struct_140522c10_waterNode* waterNode = (Struct_140522c10_waterNode*)((CreateNodeFn)&ReturnZero_f70e0)(ctx->waterGeometry, 0xA, kFloat_100, nullptr, true);  // src: GUESS (medium)
+    ctx->waterNode = waterNode;
     if (!waterNode)
         return;
 
@@ -271,7 +271,7 @@ extern "C" void sub_140522c10(Struct_140522b00* ctx /* src: GUESS (low) */) {
                 AssignRef(&((Struct_140522c10_obj138*)obj138)->multiBound, holder20);
 
                 ((NiNode*)obj138)->AttachChild(child, true);
-                (*(void (**)(void*, void*, bool))(*(char**)ctx->unk08 + 0x1A8))(ctx->unk08, obj138, true);
+                (*(void (**)(void*, void*, bool))(*(char**)ctx->waterNode + 0x1A8))(ctx->waterNode, obj138, true);
 
                 TESWaterSystem* waterSys = (TESWaterSystem*)TESWaterSystem_pInstance;  // src: GUESS (medium)
                 TESWaterForm* shaderData = (TESWaterForm*)((*(void* (**)(void*))(*(char**)objC8 + 0x1E8))(objC8));  // src: GUESS (low)
@@ -283,11 +283,11 @@ extern "C" void sub_140522c10(Struct_140522b00* ctx /* src: GUESS (low) */) {
 
             NiAVObject_Update(child, &updateArg);
             ++childIdx;
-            waterNode = (Struct_140522c10_waterNode*)ctx->unk08;
+            waterNode = (Struct_140522c10_waterNode*)ctx->waterNode;
         } while (childIdx < waterNode->childCount);
     }
 
     unsigned long long mgr = TESWaterSystem_GetWaterRoot(TESWaterSystem_pInstance);  // src: GUESS (medium)
-    (*(void (**)(unsigned long long, void*, bool))(*(unsigned long long*)mgr + 0x1A8))(mgr, ctx->unk08, true);
-    NiAVObject_Update((NiAVObject*)ctx->unk08, &updateArg);
+    (*(void (**)(unsigned long long, void*, bool))(*(unsigned long long*)mgr + 0x1A8))(mgr, ctx->waterNode, true);
+    NiAVObject_Update((NiAVObject*)ctx->waterNode, &updateArg);
 }

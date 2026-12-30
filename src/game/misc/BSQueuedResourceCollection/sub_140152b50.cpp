@@ -88,7 +88,7 @@ static __forceinline bool Cas32(volatile unsigned* addr, unsigned expected, unsi
 }
 
 extern "C" void sub_140152b50(Struct_140152b50_owner* owner, Struct_140152b50* req) {
-    volatile unsigned* state = &req->unk0C;
+    volatile unsigned* state = &req->refCountAndState;
     unsigned s = *state;
     bool ok;
     do {
@@ -103,7 +103,7 @@ extern "C" void sub_140152b50(Struct_140152b50_owner* owner, Struct_140152b50* r
                 if (!won)
                     continue;
 
-                QObj** slot = (QObj**)&req->unk10;
+                QObj** slot = (QObj**)&req->openContext;
                 BSResourceOpenContext* node = (BSResourceOpenContext*)*slot;  // src: GUESS (confidence: medium) (read off the code: node -> BSResourceOpenContext)
                 *slot = 0;
                 char* data = (char*)node->blockData;
@@ -112,10 +112,10 @@ extern "C" void sub_140152b50(Struct_140152b50_owner* owner, Struct_140152b50* r
                 if (stage == 0x10000000) {
                     result = BSResource_ResolveQueuedRequest(owner, req, data, owner->unk160, &res.p);
                 } else {
-                    QObj* p = (QObj*)req->unk20;
+                    QObj* p = (QObj*)req->stream;
                     if (p) QAddRef(p);
                     QObj* hold = p;
-                    BSTSmartPointer_CompareExchange_51e20(&req->unk20, &hold, &res.p);
+                    BSTSmartPointer_CompareExchange_51e20(&req->stream, &hold, &res.p);
                     if (p) {
                         unsigned v = p->rc, nv;
                         for (;;) {
@@ -134,7 +134,7 @@ extern "C" void sub_140152b50(Struct_140152b50_owner* owner, Struct_140152b50* r
                     if (data == 0 &&
                         (*(char (**)(void*, void*))(*(char**)res.p + 0x50))(res.p, &tmp) != 0)
                         data = tmp;
-                    BSModelDB_DBTraits_Create(&res.p, data, node, &req->unk28, slot);
+                    BSModelDB_DBTraits_Create(&res.p, data, node, &req->resource, slot);
                     result = 0;
                     BSFixedString_Release(&tmp);
                 }

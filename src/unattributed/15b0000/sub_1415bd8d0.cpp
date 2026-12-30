@@ -2,5 +2,5 @@
 #include "types/MarketplaceContentEntry.h"
 
 extern "C" void sub_1415bd8d0(MarketplaceContentEntry* self, unsigned char b) {
-    self->unkDB = b;
+    self->isOwned = b;
 }

@@ -10,12 +10,12 @@
 
 
 struct Struct_140392450 {
-    void* unk00;                              // 00
+    void* key;                                // 00  // src: GUESS (confidence: low) (first part of a hash bucket, cleared when the entry is removed)
     void* unk08;                              // 08
-    Struct_140392450* unk10;                  // 10
+    Struct_140392450* next;                   // 10  // src: GUESS (confidence: medium) (chain link, null for empty and sentinel for the last)
 };
 
 static_assert(sizeof(Struct_140392450) == 0x18, "Struct_140392450 layout");
-static_assert(offsetof(Struct_140392450, unk00) == 0x00, "Struct_140392450 layout");
+static_assert(offsetof(Struct_140392450, key) == 0x00, "Struct_140392450 layout");
 static_assert(offsetof(Struct_140392450, unk08) == 0x08, "Struct_140392450 layout");
-static_assert(offsetof(Struct_140392450, unk10) == 0x10, "Struct_140392450 layout");
+static_assert(offsetof(Struct_140392450, next) == 0x10, "Struct_140392450 layout");

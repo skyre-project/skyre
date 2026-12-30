@@ -646,7 +646,7 @@ void MissileProjectile::ProcessStick() {
     if (!impact || !impact->hitHavokObject) return;
 
     Struct_1407f2310* lockOwner = (Struct_1407f2310*)((Struct_1407f43a0_unk20*)impact->hitHavokObject)->world;  // src: GUESS (low)
-    if (lockOwner && lockOwner->unk430) bhkWorld_LockForRead((char*)lockOwner->unk430);
+    if (lockOwner && lockOwner->physicsWorld) bhkWorld_LockForRead((char*)lockOwner->physicsWorld);
     Struct_1407f43a0_body* body = (Struct_1407f43a0_body*)((Struct_1407f43a0_unk20*)impact->hitHavokObject)->collidable;  // src: GUESS (low)
     NiAVObject* hitNode = (NiAVObject*)TESHavokUtilities_FindCollidableObject((char*)body);  // src: GUESS (medium)
     Struct_1407f43a0_hitObj* hitObj;  // src: GUESS (medium)
@@ -654,7 +654,7 @@ void MissileProjectile::ProcessStick() {
         hitObj = (Struct_1407f43a0_hitObj*)((Struct_1407f43a0_body_b*)((char*)body + body->ownerOffset))->ownerWrapper;
     else
         hitObj = nullptr;
-    if (lockOwner && lockOwner->unk430) bhkWorld_UnlockForRead((char*)lockOwner->unk430);
+    if (lockOwner && lockOwner->physicsWorld) bhkWorld_UnlockForRead((char*)lockOwner->physicsWorld);
 
     bhkCollisionObject* co = (bhkCollisionObject*)NiAVObject_GetCollisionObject(node);  // src: GUESS (medium)
     if (co) collision = (Struct_1407f43a0_collision*)bhkCollisionObject_func(co);

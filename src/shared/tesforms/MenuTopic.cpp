@@ -215,7 +215,7 @@ DialogueResponseEntry* MenuTopic::Construct_1405ed830(TESQuest* sourceStream /* 
         Struct_1403ec8a0* node = (Struct_1403ec8a0*)lst.p;  // src: GUESS (low)
         if (node) {
             do {
-                if (BGSLocalizedStringIL_QLength((char*)&node->unk28[0]) && (!record->flags || !childCount)) {
+                if (BGSLocalizedStringIL_QLength((char*)&node->responseText[0]) && (!record->flags || !childCount)) {
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                     Opaque_1405ed830_mem* mem = (Opaque_1405ed830_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (low)
@@ -243,7 +243,7 @@ DialogueResponseEntry* MenuTopic::Construct_1405ed830(TESQuest* sourceStream /* 
                     }
                     ++childCount;
                 }
-                node = (Struct_1403ec8a0*)node->unk40;
+                node = (Struct_1403ec8a0*)node->next;
             } while (node);
         }
     }
@@ -264,7 +264,7 @@ void MenuTopic::FillResponseList(TESTopic* ctx /* src: GUESS (low) */, TESTopicI
     int appended = 0;  // src: GUESS (medium)
     if (entry) {
         do {
-            if (((int (*)(const char** p))BGSLocalizedStringIL_QLength)((const char**)&entry->unk28[0]) && (!self->unk48 || !appended)) {
+            if (((int (*)(const char** p))BGSLocalizedStringIL_QLength)((const char**)&entry->responseText[0]) && (!self->unk48 || !appended)) {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 Opaque_1405edcd0_rawRecord* rawRecord = (Opaque_1405edcd0_rawRecord*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium)
@@ -294,7 +294,7 @@ void MenuTopic::FillResponseList(TESTopic* ctx /* src: GUESS (low) */, TESTopicI
                 }
                 ++appended;
             }
-            entry = (Struct_1403ec8a0*)entry->unk40;
+            entry = (Struct_1403ec8a0*)entry->next;
         } while (entry);
     }
 }

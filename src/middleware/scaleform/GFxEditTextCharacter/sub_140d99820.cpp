@@ -118,7 +118,7 @@ extern "C" long long sub_140d99820(GFxEditTextCharacter* self /* src: GUESS (hig
     GFxStyledText* asObj = (GFxStyledText*)asHost->unk10;  // src: GUESS (medium)
     T* parentEffect = (T*)(void*)asObj->pDefaultTextFormat;  // src: GUESS (medium)
     U* parentParams = (U*)(void*)asObj->pDefaultParagraphFormat;  // src: GUESS (medium)
-    if ((*(unsigned short*)&((Struct_140d8d660*)self->textDefinition)->unk70 & 0x800) != 0) {
+    if ((*(unsigned short*)&((Struct_140d8d660*)self->textDefinition)->textFieldFlags & 0x800) != 0) {
         if (parentEffect)
             GFxTextFormat_assign(&effect, parentEffect);
         if (parentParams)

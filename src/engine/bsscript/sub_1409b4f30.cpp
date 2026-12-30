@@ -89,15 +89,15 @@ extern "C" long long sub_1409b4f30(Struct_1409b4dd0* self /* src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium) CRC32 hash of key
 
     lockGuard.p = 0;
-    lockPtr = (char*)&self->unkD8;
-    BSRecursiveLock_Lock(&self->unkD8, 0);
+    lockPtr = (char*)&self->lock;
+    BSRecursiveLock_Lock(&self->lock, 0);
     lockGuard.p = lockPtr;
     entry = 0;
     BSCRC32_CRC_4Bytes(&hash, key);
-    bucketArray = (char*)self->unkD0;
+    bucketArray = (char*)self->entries;
     if (bucketArray) {
-        node = &((Struct_1409b4f30_node*)bucketArray)[(unsigned long long)((self->unkB4 - 1) & hash)];
-        for (atChainEnd = (node->next == nullptr); !atChainEnd; atChainEnd = ((char*)node == (char*)self->unkC0)) {
+        node = &((Struct_1409b4f30_node*)bucketArray)[(unsigned long long)((self->tableCapacity - 1) & hash)];
+        for (atChainEnd = (node->next == nullptr); !atChainEnd; atChainEnd = ((char*)node == (char*)self->chainEnd)) {
             if (node->key == key) {
                 refCount = (volatile long*)node->entry;
                 if (refCount) {

@@ -16,10 +16,10 @@ extern "C" void sub_1408f2180(Actor* self, float* outMin, float* outMax) {
     CombatController* p = self->combatController;
     if (p) {
         Struct_140824a00* d = (Struct_140824a00*)p->inventory;
-        float sum = fCombatCoverRangeMaxBufferDistance + d->unk1A4;
-        float diff = (d->unk1A0 - fCombatCoverRangeMinBufferDistance) * fCombatCoverRangeMinActiveMult;
+        float sum = fCombatCoverRangeMaxBufferDistance + d->optimalRangeMax;
+        float diff = (d->optimalRangeMin - fCombatCoverRangeMinBufferDistance) * fCombatCoverRangeMinActiveMult;
         *outMin = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(diff), _mm_set_ss(fCombatCoverMinimumActiveRange)));
         float prod = fCombatCoverRangeMaxActiveMult * sum;
-        *outMax = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(prod), _mm_set_ss(d->unk19C)));
+        *outMax = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(prod), _mm_set_ss(d->maximumRange)));
     }
 }

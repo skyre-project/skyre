@@ -67,10 +67,10 @@ extern "C" long long sub_140bcf480(BShkbAnimationGraph* self, char* updateData /
                     if (self_->unk246) {
                         result = (Struct_140bcf480_result*)BShkbAnimationGraph_GenerateHavokBones(self, *updateData);
                     } else {
-                        BShkbAnimationGraph_InterpPose((char*)self, *(uint16_t*)&self_->unk240);
+                        BShkbAnimationGraph_InterpPose((char*)self, *(uint16_t*)&self_->poseBoneCount);
                         result = (Struct_140bcf480_result*)BShkbAnimationGraph_IsRagdollInWorld(self_);
                         if (!(unsigned char)(long long)result) {
-                            unsigned short numBones = *(uint16_t*)&self_->unk240;
+                            unsigned short numBones = *(uint16_t*)&self_->poseBoneCount;
                             if (numBones) {
                                 void* pose = hkbCharacter_accessPoseLocal((char*)&self->characterInstance);
                                 result = (Struct_140bcf480_result*)SetBoneNodeTransforms(pose, (char*)&self->boneNodes, numBones);

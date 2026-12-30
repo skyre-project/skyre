@@ -75,7 +75,7 @@ extern "C" char sub_140bec540(Struct_140bca010* key /* src: GUESS (medium) */,
         if (count) {
             while (matchIdx == 0xFFFFFFFF) {
                 matchIdx = idx;
-                if (key->unk00 != ((Struct_140bec540_data_el*)cache->data)[(unsigned long long)idx].unk00)
+                if (key->variableName != ((Struct_140bec540_data_el*)cache->data)[(unsigned long long)idx].unk00)
                     matchIdx = 0xFFFFFFFF;
                 idx = idx + 1;
                 if (idx >= count) {

@@ -52,7 +52,7 @@ extern "C" bool sub_14093c540(Struct_14093b0b0* self /* src: GUESS (medium) */, 
                               float* outPos /* src: GUESS (medium) */, int* handle /* src: GUESS (medium) */,
                               unsigned refType /* src: GUESS (low) */) {
     bool added = false;  // src: GUESS (medium)
-    if (self->unk14BC >= 0x30)
+    if (self->markerCount >= 0x30)
         return added;  // src: GUESS (low)
     float rangeSq = iMapMarkerFadeStartDistance * iMapMarkerFadeStartDistance;  // src: GUESS (low)
     Ref ref;  // src: GUESS (medium)
@@ -64,7 +64,7 @@ extern "C" bool sub_14093c540(Struct_14093b0b0* self /* src: GUESS (medium) */, 
         float add = TESObjectREFR_GetTeleport(target) ? fDoorMarkerDisplayHeight_Interface : fFloatQuestMarkerFloatHeight;  // src: GUESS (medium)
         pos[2] = pos[2] + add;
         if (outPos) {
-            unsigned idx = self->unk14BC;  // src: GUESS (medium)
+            unsigned idx = self->markerCount;  // src: GUESS (medium)
             float dx = pos[0] - g_pPlayer->data.location.x;  // src: GUESS (medium)
             float dy = pos[1] - g_pPlayer->data.location.y;  // src: GUESS (medium)
             float dz = pos[2] - g_pPlayer->data.location.z;  // src: GUESS (medium)
@@ -102,10 +102,10 @@ extern "C" bool sub_14093c540(Struct_14093b0b0* self /* src: GUESS (medium) */, 
         float ang = NiPoint3_GetUnclampedZAngleFromVector(relVec);  // src: GUESS (medium)
         if (ang < 0.0f)
             ang = ang + 6.2831855f;
-        unsigned entryIdx = self->unk14BC;  // src: GUESS (medium)
+        unsigned entryIdx = self->markerCount;  // src: GUESS (medium)
         GFxValue_SetNumber(ARRAY_ELEMENT(GFxValue, entries, (4 * entryIdx)), ang * 57.295776f);
-        GFxValue_SetNumber(ARRAY_ELEMENT(GFxValue, entries, (4 * self->unk14BC + 1)), fadeValue);
-        GFxValue_SetNumber(ARRAY_ELEMENT(GFxValue, entries, (4 * self->unk14BC + 2)), refKind);
+        GFxValue_SetNumber(ARRAY_ELEMENT(GFxValue, entries, (4 * self->markerCount + 1)), fadeValue);
+        GFxValue_SetNumber(ARRAY_ELEMENT(GFxValue, entries, (4 * self->markerCount + 2)), refKind);
         float slotHi, slotLo;  // src: GUESS (low)
         if (isSpecialRef) {
             slotHi = fMapQuestMarkerMinPercentSize;
@@ -114,8 +114,8 @@ extern "C" bool sub_14093c540(Struct_14093b0b0* self /* src: GUESS (medium) */, 
             slotHi = fMapMarkerMinPercentSize;
             slotLo = fMapMarkerMaxPercentSize;
         }
-        GFxValue_SetNumber(ARRAY_ELEMENT(GFxValue, entries, (4 * self->unk14BC + 3)), slotHi - (slotLo - slotHi) * fade);
-        self->unk14BC += 1;
+        GFxValue_SetNumber(ARRAY_ELEMENT(GFxValue, entries, (4 * self->markerCount + 3)), slotHi - (slotLo - slotHi) * fade);
+        self->markerCount += 1;
         added = true;
     }
     return added;  // src: GUESS (low)

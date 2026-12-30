@@ -19,14 +19,14 @@ extern "C" unsigned char* hkpWorld_RemoveEntity(char* s, unsigned char* out, cha
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140ba7490(hkpBallGun* self, char* world) {
     Struct_140ba70a0* i = (Struct_140ba70a0*)self->addedBodies;
-    while (i->unk14 != 0) {
-        long long unk0C = i->unk0C;
-        Struct_140ba7490_v6* entry = (Struct_140ba7490_v6*)((char**)i->unk00)[unk0C];
+    while (i->count != 0) {
+        long long unk0C = i->head;
+        Struct_140ba7490_v6* entry = (Struct_140ba7490_v6*)((char**)i->entries)[unk0C];
         int nextIndex = (int)unk0C + 1;
-        if (nextIndex == i->unk08)
+        if (nextIndex == i->capacity)
             nextIndex = 0;
-        --i->unk14;
-        i->unk0C = nextIndex;
+        --i->count;
+        i->head = nextIndex;
         int lastListener = self->listeners.size - 1;
         for (long long j = lastListener; j >= 0; --j) {
             char* listener = ((char**)self->listeners.data)[j];

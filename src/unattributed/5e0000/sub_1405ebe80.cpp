@@ -23,22 +23,22 @@ extern "C" void* sub_1405ebe80(Struct_1403f0740* list /* src: GUESS (medium) */)
     Struct_1403f0740* next;  // src: GUESS (medium)
     if (list) {
         while (!sub_1403f0ab0(list)) {
-            node = list->unk00;
-            if (list->unk00) {
+            node = list->item;
+            if (list->item) {
                 // Per the known-name table, sub_1405ec640 is Actor::ClearSpeechQueue.
-                DialogueItem_dtor((DialogueItem*)list->unk00);
+                DialogueItem_dtor((DialogueItem*)list->item);
                 sized_free_1415a743c((void*)node, 0x48);
             }
             // Unlink the head of the secondary chain into list[0]/list[1].
-            next = (Struct_1403f0740*)list->unk08;
+            next = (Struct_1403f0740*)list->next;
             if (next) {
-                list->unk08 = next->unk08;
-                list->unk00 = next->unk00;
-                next->unk08 = 0;
+                list->next = next->next;
+                list->item = next->item;
+                next->next = 0;
                 BSSimpleList_dtor_f0740(next);
                 sized_free_1415a743c(next, 0x10);
             } else {
-                list->unk00 = 0;
+                list->item = 0;
             }
         }
     }

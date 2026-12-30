@@ -3455,11 +3455,11 @@ void CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorBlockAttack(CombatBeha
     // actor context reached through the TLS block at +0x158, then +0x20
     Struct_140877130* actorCtx /* src: GUESS (medium) */ = (Struct_140877130*)((Struct_140881900_unk158*)(((Struct_140881900_tls_6a0*)tls_6a0)->unk158))->unk20;
     HandlePair hp /* src: GUESS (medium) */;
-    if (actorCtx->unkC8) {
-        hp.obj = (char*)actorCtx->unkD0;
+    if (actorCtx->cacheCount) {
+        hp.obj = (char*)actorCtx->cachedAttacker;
         hp.handle = 0;
     } else {
-        hp.handle = actorCtx->unk28;
+        hp.handle = actorCtx->attackerHandle;
         hp.obj = nullptr;
     }
     {
@@ -3585,11 +3585,11 @@ void CombatBehaviorTreeNodeObjectBase::Update_CombatBehaviorBlockAttack(CombatBe
     HandleOrPtr handleOrPtr;  // src: GUESS (medium)
     char* resolvedPtr;  // src: GUESS (medium)
     unsigned handle;  // src: GUESS (medium)
-    if (subObj->unkC8 != 0) {
-        resolvedPtr = (char*)subObj->unkD8;
+    if (subObj->cacheCount != 0) {
+        resolvedPtr = (char*)subObj->cachedTarget;
         handle = 0;
     } else {
-        handle = subObj->unk2C;
+        handle = subObj->targetHandle;
         resolvedPtr = nullptr;
     }
     handleOrPtr.handle = handle;
@@ -5452,10 +5452,10 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFleeToCover(v
     CombatProjectileAimController* newThird;  // src: GUESS (medium) new object for slot 2
     void* oldThird;  // src: GUESS (medium) previous object in slot 2
     ByteBuffer_ReserveAdvance(owner, (Struct_14055f110*)record, 0x18);
-    *(void**)((char*)self->unk00 + ((Struct_140879be0_rec*)record)->bufferOffset) = 0;
-    *(void**)((char*)self->unk00 + ((Struct_140879be0_rec*)record)->bufferOffset + 8) = 0;
-    *(void**)((char*)self->unk00 + ((Struct_140879be0_rec*)record)->bufferOffset + 0x10) = 0;
-    slots = (Struct_1408b22d0_entry*)((char*)self->unk00 + self->unk120);
+    *(void**)((char*)self->buffer + ((Struct_140879be0_rec*)record)->bufferOffset) = 0;
+    *(void**)((char*)self->buffer + ((Struct_140879be0_rec*)record)->bufferOffset + 8) = 0;
+    *(void**)((char*)self->buffer + ((Struct_140879be0_rec*)record)->bufferOffset + 0x10) = 0;
+    slots = (Struct_1408b22d0_entry*)((char*)self->buffer + self->currentOffset);
     newFirst = ReadTaggedObject_55090(stream);
     oldFirst = (NiRefObject*)slots->ownerC;
     if ((void*)oldFirst != newFirst) {
@@ -7691,7 +7691,7 @@ __int64 CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorSearchWander(vo
     Struct_14055ebd0* self = (Struct_14055ebd0*)owner;
     OutPair offsetPair;  // src: GUESS (medium)
     ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)&offsetPair, 8);
-    volatile long** slotRef = (volatile long**)((char*)self->unk00 + offsetPair.off);  // src: GUESS (low)
+    volatile long** slotRef = (volatile long**)((char*)self->buffer + offsetPair.off);  // src: GUESS (low)
     unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
     Struct_14055f590_threadBlk* tlsBlock = (Struct_14055f590_threadBlk*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium)
     Struct_140882010_tls_6a0* mgr = (Struct_140882010_tls_6a0*)tlsBlock->unk6A0;  // src: GUESS (low)
@@ -7703,7 +7703,7 @@ __int64 CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorSearchWander(vo
         dataRec = 0;
     dataRec->unk08 = 0;
     *(void**)slotRef = 0;
-    volatile long** refSlot = (volatile long**)((char*)self->unk00 + self->unk120);  // src: GUESS (medium)
+    volatile long** refSlot = (volatile long**)((char*)self->buffer + self->currentOffset);  // src: GUESS (medium)
     CombatProjectileAimController* newObj = ReadTaggedObject_55090(stream);  // src: GUESS (medium) [retyped newObj -> CombatProjectileAimController: GUESS (confidence: medium), read off the code]
     volatile Struct_1408d05a0_oldObj* oldObj = (Struct_1408d05a0_oldObj*)*refSlot;  // src: GUESS (medium)
     if (&oldObj->unk00 != (volatile long*)newObj) {

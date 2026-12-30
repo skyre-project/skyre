@@ -10,8 +10,8 @@
 
 
 struct Struct_1401944d0 {
-    void* unk00;                              // 00
+    void* biped;                              // 00  // src: GUESS (confidence: medium) (reference counted biped animation data the holder points to)
 };
 
 static_assert(sizeof(Struct_1401944d0) == 0x8, "Struct_1401944d0 layout");
-static_assert(offsetof(Struct_1401944d0, unk00) == 0x00, "Struct_1401944d0 layout");
+static_assert(offsetof(Struct_1401944d0, biped) == 0x00, "Struct_1401944d0 layout");

@@ -65,11 +65,11 @@ extern "C" long long GHashSetBase_Clear_34980(Struct_140e34760* self);  // 140e3
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140e34ce0(Struct_140e34760* tableHandle /* src: GUESS (low) */) {
-    Struct_140e346b0* table = tableHandle->unk00;  // src: GUESS (medium)
+    Struct_140e346b0* table = tableHandle->table;  // src: GUESS (medium)
     unsigned long long index = 0;  // src: GUESS (medium)
     Struct_140e34760* cursor = 0;  // src: GUESS (medium)
     if (table) {
-        unsigned long long capacity = table->unk08;  // src: GUESS (medium)
+        unsigned long long capacity = table->hashMask;  // src: GUESS (medium)
         char* entry = (char*)((Struct_140e34ce0_table*)table)->entries;  // src: GUESS (medium)
         do {
             if (*(long long*)entry != -2) break;
@@ -79,17 +79,17 @@ extern "C" long long sub_140e34ce0(Struct_140e34760* tableHandle /* src: GUESS (
         cursor = tableHandle;
     }
     while (cursor) {
-        Struct_140e346b0* tableData = cursor->unk00;  // src: GUESS (medium)
-        if (!tableData || (long long)index > (long long)tableData->unk08) break;
+        Struct_140e346b0* tableData = cursor->table;  // src: GUESS (medium)
+        if (!tableData || (long long)index > (long long)tableData->hashMask) break;
         // Live entry: release its sub-objects before advancing past it.
         Struct_140e34ce0_obj* obj = (Struct_140e34ce0_obj*)((Struct_140e34ce0_tableData_el_b*)((Struct_140e34ce0_tableData_h*)tableData)->entryValues)[index].entryValue;  // src: GUESS (medium)
         if (obj) {
             GFxTextParagraphFormat_FreeTabStops((char*)&obj->paragraphFormat);
             GFxTextFormat_dtor((char*)obj);
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, obj);
-            tableData = cursor->unk00;
+            tableData = cursor->table;
         }
-        unsigned long long count = tableData->unk08;  // src: GUESS (medium)
+        unsigned long long count = tableData->hashMask;  // src: GUESS (medium)
         if ((long long)index <= (long long)count && ++index <= count) {
             char* next = (char*)((Struct_140e34ce0_tableData_el*)tableData)[index].firstEntry;  // src: GUESS (medium)
             do {

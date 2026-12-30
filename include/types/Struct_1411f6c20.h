@@ -11,12 +11,12 @@
 
 struct Struct_1411f6c20 {
     uint64_t unk00;                           // 00  std::uint64_t
-    void* unk08;                              // 08
-    uint32_t unk10;                           // 10  std::uint32_t
+    void* locations;                          // 08  // src: GUESS (confidence: medium) (array of pathing locations)
+    uint32_t locationCapacity;                // 10  std::uint32_t  // src: GUESS (confidence: medium) (capacity passed when adding a location)
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(Struct_1411f6c20) == 0x18, "Struct_1411f6c20 layout");
 static_assert(offsetof(Struct_1411f6c20, unk00) == 0x00, "Struct_1411f6c20 layout");
-static_assert(offsetof(Struct_1411f6c20, unk08) == 0x08, "Struct_1411f6c20 layout");
-static_assert(offsetof(Struct_1411f6c20, unk10) == 0x10, "Struct_1411f6c20 layout");
+static_assert(offsetof(Struct_1411f6c20, locations) == 0x08, "Struct_1411f6c20 layout");
+static_assert(offsetof(Struct_1411f6c20, locationCapacity) == 0x10, "Struct_1411f6c20 layout");

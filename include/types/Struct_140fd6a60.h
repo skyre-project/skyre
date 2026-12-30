@@ -11,13 +11,13 @@
 
 struct Struct_140fd6a60 {
     unsigned char _pad_0[0xC];
-    int32_t unk0C;                            // 0C  std::int32_t
+    int32_t stateAndRefCount;                 // 0C  std::int32_t  // src: GUESS (confidence: medium) (load state in the high bits, changed by compare exchange)
     unsigned char _pad_10[0x10];
-    int64_t unk20;                            // 20  std::int64_t
-    void* unk28;                              // 28
+    int64_t stream;                           // 20  std::int64_t  // src: GUESS (confidence: medium) (resource stream created for the entry when missing)
+    void* texture;                            // 28  // src: GUESS (confidence: low) (ref-counted result stored in the texture database entry)
 };
 
 static_assert(sizeof(Struct_140fd6a60) == 0x30, "Struct_140fd6a60 layout");
-static_assert(offsetof(Struct_140fd6a60, unk0C) == 0x0C, "Struct_140fd6a60 layout");
-static_assert(offsetof(Struct_140fd6a60, unk20) == 0x20, "Struct_140fd6a60 layout");
-static_assert(offsetof(Struct_140fd6a60, unk28) == 0x28, "Struct_140fd6a60 layout");
+static_assert(offsetof(Struct_140fd6a60, stateAndRefCount) == 0x0C, "Struct_140fd6a60 layout");
+static_assert(offsetof(Struct_140fd6a60, stream) == 0x20, "Struct_140fd6a60 layout");
+static_assert(offsetof(Struct_140fd6a60, texture) == 0x28, "Struct_140fd6a60 layout");

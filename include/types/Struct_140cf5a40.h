@@ -10,8 +10,8 @@
 
 
 struct Struct_140cf5a40 {
-    void* unk00;                              // 00
+    void* movieRoot;                          // 00  // src: GUESS (confidence: medium) (passed as the movie root that resolves character handles)
 };
 
 static_assert(sizeof(Struct_140cf5a40) == 0x8, "Struct_140cf5a40 layout");
-static_assert(offsetof(Struct_140cf5a40, unk00) == 0x00, "Struct_140cf5a40 layout");
+static_assert(offsetof(Struct_140cf5a40, movieRoot) == 0x00, "Struct_140cf5a40 layout");

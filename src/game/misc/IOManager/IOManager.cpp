@@ -443,7 +443,7 @@ unsigned long long IOManager::TryCancelTask(void* apTask__p, void* apTaskOwner__
                 unsigned bucket = ((unsigned int (*)(long long*, long long))(*(const BSTaskManager_vtbl**)this)->vf8)((long long*)this, apTask->taskKey);  // src: GUESS (medium)
                 char ok = ((char (*)(long long*, long long))(*(const BSTaskManager_vtbl**)this)->vf5)((long long*)this, apTask->taskKey);  // src: GUESS (medium)
                 if (ok != 0) {
-                    _InterlockedExchangeAdd(&((long*)this->unkB0)[(unsigned long long)bucket], -1);
+                    _InterlockedExchangeAdd(&((long*)this->bucketTaskCounts)[(unsigned long long)bucket], -1);
                     _InterlockedExchangeAdd((long*)((long long*)this + 0x17), -1);
                 }
                 ((BSTask*)apTask)->Cancel(1, (void*)apTaskOwner);
@@ -490,7 +490,7 @@ int IOManager::GetCumulativeBucketCount(int lastIndex /* src: GUESS (medium) */)
     u64 byteOffset = 0;  // src: GUESS (medium) [retyped byteOffset -> u64: GUESS (confidence: low), read off the code]
     do {
         byteOffset += 4;
-        sum += *(unsigned*)&((Struct_140fc3950_unkB0*)((char*)self->unkB0 + byteOffset))[-1].unk04;
+        sum += *(unsigned*)&((Struct_140fc3950_unkB0*)((char*)self->bucketTaskCounts + byteOffset))[-1].unk04;
         --remaining;
     } while (remaining);
     return sum;

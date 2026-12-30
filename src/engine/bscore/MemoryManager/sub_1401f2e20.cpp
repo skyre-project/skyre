@@ -56,7 +56,7 @@ extern "C" const char* sub_1401f2e20(BSString* outStr /* src: GUESS (medium) */,
     if (!dot) {
         return nullptr;
     }
-    dot->unk00 = '\0';
+    dot->separatorChar = '\0';
 
     size_t stemLen = strlen(stem);  // src: GUESS (medium)
     if (stemLen >= 2) {

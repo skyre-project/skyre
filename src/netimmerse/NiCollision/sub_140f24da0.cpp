@@ -128,7 +128,7 @@ extern "C" char sub_140f24da0(float radius /* src: GUESS (low) */, NiCollisionRe
     for (;;) {
         if (((bool (*)(char*, unsigned short, void**, void**, void**))NiCollisionData_GetWorldTriangle)((char*)selected, index, (void**)&entryA, (void**)&entryB, (void**)&entryC)) {
             if (NiBoundingVolume_TestTriIntersect(radius, vfuncObj, (char*)&other->unk24, entryA, entryB, entryC, (char*)&selected->unk24)) {
-                hitFlag->unk00 = 1;
+                hitFlag->hasCollision = 1;
                 if (NiCollisionData_TestCollisionProcessing((char*)selected, (char*)(size_t)selected->unk30, (char*)(size_t)other->unk30) == 1)
                     return 1;
             }

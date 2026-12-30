@@ -607,7 +607,7 @@ void** BGSSynchronizedAnimationInstance::Destruct() {
             entries20 = (char*)this->charactersData;
         if (entries20) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(&this->charactersCapacity);
-            this->unk60.size = 0;
+            this->characters.size = 0;
         }
         BSTArrayBase_dtor_e0ca0();
         (*(void**)this) = hkBaseObject_vftable;
@@ -710,7 +710,7 @@ void BGSSynchronizedAnimationInstance::SetEntryOwners() {
     SKD_FN(14054d400);
     Lk lock((char*)&this->characterALock);  // src: GUESS (medium) read characterALock over the entry array
     Struct_14054d400_entry* entry;  // src: GUESS (medium) current entry pointer
-    if ((int)(this->unk60.size) == 0) {
+    if ((int)(this->characters.size) == 0) {
         entry = 0;
     } else {
         entry = (Struct_14054d400_entry*)(&this->charactersData);
@@ -718,12 +718,12 @@ void BGSSynchronizedAnimationInstance::SetEntryOwners() {
     }
     for (;;) {
         long long entryEnd;  // src: GUESS (medium) one past the last entry
-        if (this->unk60.size == 0) {
+        if (this->characters.size == 0) {
             entryEnd = 0;
         } else {
             entryEnd = (long long)(&this->charactersData);
             if (this->charactersCapacity >= 0) entryEnd = (long long)this->charactersData;
-            entryEnd += (unsigned long long)(this->unk60.size) * 0x18;
+            entryEnd += (unsigned long long)(this->characters.size) * 0x18;
         }
         if ((long long)entry == entryEnd) break;
         Struct_14054d400_owned* owned = entry->unk08;  // src: GUESS (medium) object referenced by the entry
@@ -752,7 +752,7 @@ void BGSSynchronizedAnimationInstance::LoadGame(BGSLoadGameBuffer* stream /* src
         tableA = (char*)anim->charactersData;
     if (tableA) {
         BSTSmallArrayHeapAllocatorCore_Deallocate(&this->charactersCapacity);
-        anim->unk60.size = 0;
+        anim->characters.size = 0;
     }
     char* tableB = (char*)&this->characterHandles;  // src: GUESS (low)
     if (anim->characterHandlesCapacity >= 0)
@@ -780,7 +780,7 @@ void BGSSynchronizedAnimationInstance::LoadGame(BGSLoadGameBuffer* stream /* src
             ++index;
         } while (index < recordCount);
     }
-    anim->currentNumCharactersInScene = anim->unk60.size;
+    anim->currentNumCharactersInScene = anim->characters.size;
     anim->SetEntryOwners();
 }
 
@@ -793,12 +793,12 @@ void BGSSynchronizedAnimationInstance::SaveGame(BGSSaveGameBuffer* stream /* src
 
     LockGuard_14054dd10 lock((unsigned*)&this->characterALock);
 
-    unsigned initialCap = this->unk60.size;
+    unsigned initialCap = this->characters.size;
     BSScrapArray arr;
     arr.reserve(initialCap);
 
     Entry* cur;
-    if (this->unk60.size != 0) {
+    if (this->characters.size != 0) {
         cur = (Entry*)&this->charactersData;
         if (this->charactersCapacity >= 0)
             cur = (Entry*)this->charactersData;
@@ -807,7 +807,7 @@ void BGSSynchronizedAnimationInstance::SaveGame(BGSSaveGameBuffer* stream /* src
     }
 
     for (;;) {
-        unsigned cnt = this->unk60.size;
+        unsigned cnt = this->characters.size;
         Entry* end;
         if (cnt != 0) {
             Entry* base = (Entry*)&this->charactersData;
@@ -906,7 +906,7 @@ void BGSSynchronizedAnimationInstance::MarkAllTargetsDirty() {
     lockGuard.p = &this->characterALock;
     BSReadWriteLock_LockForRead((unsigned*)&this->characterALock);
     Struct_14054e0d0_entry* entry;  // src: GUESS (medium) iterator over 0x18-byte entries
-    if (this->unk60.size) {
+    if (this->characters.size) {
         entry = (Struct_14054e0d0_entry*)&this->charactersData;
         if (this->charactersCapacity >= 0)
             entry = (Struct_14054e0d0_entry*)this->charactersData;
@@ -914,7 +914,7 @@ void BGSSynchronizedAnimationInstance::MarkAllTargetsDirty() {
         entry = 0;
     }
     for (;;) {
-        unsigned count = this->unk60.size;  // src: GUESS (medium) entry count, re-read each pass
+        unsigned count = this->characters.size;  // src: GUESS (medium) entry count, re-read each pass
         char* entryEnd;  // src: GUESS (medium) one past the last entry
         if (count) {
             char* entryBase = (char*)&this->charactersData;  // src: GUESS (medium) inline or out-of-line array
@@ -953,7 +953,7 @@ void BGSSynchronizedAnimationInstance::addCharacterToSceneImpl() {
 // sub_14054d7a0: dumps sync clip / actor mark info to a log output sink
 void BGSSynchronizedAnimationInstance::PrintDebugText(void* output /* src: GUESS (medium) */) {
     SKD_FN(14054d7a0);
-    if (!this->unk60.size)
+    if (!this->characters.size)
         return;
 
     char buffer[0x104];

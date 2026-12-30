@@ -10,12 +10,12 @@
 
 
 struct Struct_140d0f5e0 {
-    uint8_t unk00;                            // 00  std::uint8_t
+    uint8_t valueType;                        // 00  std::uint8_t  // src: GUESS (confidence: medium) (type byte, set to two for a boolean result)
     unsigned char _pad_1[0x7];
-    uint8_t unk08;                            // 08  std::uint8_t
+    uint8_t boolValue;                        // 08  std::uint8_t  // src: GUESS (confidence: medium) (result of the call, zero or one)
     unsigned char _pad_9[0x7];
 };
 
 static_assert(sizeof(Struct_140d0f5e0) == 0x10, "Struct_140d0f5e0 layout");
-static_assert(offsetof(Struct_140d0f5e0, unk00) == 0x00, "Struct_140d0f5e0 layout");
-static_assert(offsetof(Struct_140d0f5e0, unk08) == 0x08, "Struct_140d0f5e0 layout");
+static_assert(offsetof(Struct_140d0f5e0, valueType) == 0x00, "Struct_140d0f5e0 layout");
+static_assert(offsetof(Struct_140d0f5e0, boolValue) == 0x08, "Struct_140d0f5e0 layout");

@@ -54,9 +54,9 @@ extern "C" void sub_140af7a90(hkbStateMachine* self, Struct_140c40020* context, 
             if (hkbStateMachine_isThereNextClosestStateId(self, self->currentStateID, eventId, &stateId))
                 hkbStateMachine_setState(self, stateId, context, 0, true, false);
         }
-    } else if (self->canTransition((char*)((Struct_140af7a90_unk00*)context->unk00)->unk58)) {
-        Struct_140af7a90_v6* unk08 = (Struct_140af7a90_v6*)context->unk08;
-        Struct_140af7a90_v7* unk00 = (Struct_140af7a90_v7*)context->unk00;
+    } else if (self->canTransition((char*)((Struct_140af7a90_unk00*)context->character)->unk58)) {
+        Struct_140af7a90_v6* unk08 = (Struct_140af7a90_v6*)context->rootBehavior;
+        Struct_140af7a90_v7* unk00 = (Struct_140af7a90_v7*)context->character;
         int currentStateID = self->currentStateID;
         Buf buffer;
         buffer.cap = 0x80000000;

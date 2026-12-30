@@ -29,14 +29,14 @@ unsigned int SkyrimScript___A0x74852251__FindBaseObjVisitor::Visit(char* list__p
     while (node) {
         if (!keepGoing)
             break;
-        if (node->unk00) {
-            ExtraDataList_GetUniqueID(node->unk00, &key16, &out32);
+        if (node->extraList) {
+            ExtraDataList_GetUniqueID(node->extraList, &key16, &out32);
             unsigned short selfKey = this->targetInventoryID;  // src: GUESS (medium)
             keepGoing = (key16 != selfKey);
             if (key16 == selfKey)
                 this->currentObj = list->object;
         }
-        node = node->unk08;
+        node = node->next;
     }
     return (unsigned int)(bool)(keepGoing);
 }

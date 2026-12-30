@@ -24,7 +24,7 @@ extern "C" void GArrayDataBase_Reserve_81e50(Struct_140d81e50* a, void* b, unsig
 
 extern "C" void sub_140d820d0(Struct_140d81e50* p, unsigned long long n) {
     unsigned long long oldSize = p->unk08;
-    unsigned long long cap = p->unk10;
+    unsigned long long cap = p->capacity;
     bool grow = false;
     unsigned long long nc = 0;
     if (n >= oldSize) {
@@ -42,7 +42,7 @@ extern "C" void sub_140d820d0(Struct_140d81e50* p, unsigned long long n) {
         GArrayDataBase_Reserve_81e50(p, p, nc);
     p->unk08 = n;
     if (n > oldSize) {
-        Struct_140d820d0_d* d = (Struct_140d820d0_d*)((Struct_140d820d0_unk00_el*)p->unk00)[oldSize].unk00;
+        Struct_140d820d0_d* d = (Struct_140d820d0_d*)((Struct_140d820d0_unk00_el*)p->items)[oldSize].unk00;
         unsigned long long k = n - oldSize;
         if (k) {
             do {

@@ -22,7 +22,7 @@ extern "C" const char* sub_140a6d280(Struct_140a6caa0* self /* src: GUESS (high)
         Struct_140a6d280* nameRec = (Struct_140a6d280*)BSPlatform_FindEntryByNameAndKey(self, copyPtr);  // src: GUESS (medium)
         const char* name = nullptr;  // src: GUESS (medium)
         if (nameRec) {
-            const char* nameStr = (const char*)nameRec->unk40;  // src: GUESS (low)
+            const char* nameStr = (const char*)nameRec->title;  // src: GUESS (low)
             name = str_Empty_19;  // default name string
             if (nameStr) name = nameStr;
         }

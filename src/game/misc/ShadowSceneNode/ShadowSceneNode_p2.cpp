@@ -244,7 +244,7 @@ __forceinline void SetUpFog(BSFogProperty* fog) {
     fog->nearDistance = 0.0f;
     fog->farDistance = 0.0f;
     *(float*)&fog->endWaterDistance = kFarAway;
-    *(float*)&fog->unk5C = kFarAway;
+    *(float*)&fog->startWaterDistance = kFarAway;
     fog->nearColor = {kGrey, kGrey, kGrey};
     fog->farColor = {kGrey, kGrey, kGrey};
     *(clib::NiColor*)&fog->waterColorR = {kGrey, kGrey, kGrey};

@@ -10,12 +10,12 @@
 
 
 struct Struct_140d36de0 {
-    void* unk00;                              // 00
-    int64_t unk08;                            // 08  std::int64_t
-    void* unk10;                              // 10
+    void* entries;                            // 00  // src: GUESS (confidence: medium) (array storage, reallocated on growth, elements destroyed from the end)
+    int64_t size;                             // 08  std::int64_t  // src: GUESS (confidence: medium) (element count, set to the new size on resize)
+    void* capacity;                           // 10  // src: GUESS (confidence: medium) (stored on reallocation, half of it compared with the new size)
 };
 
 static_assert(sizeof(Struct_140d36de0) == 0x18, "Struct_140d36de0 layout");
-static_assert(offsetof(Struct_140d36de0, unk00) == 0x00, "Struct_140d36de0 layout");
-static_assert(offsetof(Struct_140d36de0, unk08) == 0x08, "Struct_140d36de0 layout");
-static_assert(offsetof(Struct_140d36de0, unk10) == 0x10, "Struct_140d36de0 layout");
+static_assert(offsetof(Struct_140d36de0, entries) == 0x00, "Struct_140d36de0 layout");
+static_assert(offsetof(Struct_140d36de0, size) == 0x08, "Struct_140d36de0 layout");
+static_assert(offsetof(Struct_140d36de0, capacity) == 0x10, "Struct_140d36de0 layout");

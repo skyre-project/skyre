@@ -14,8 +14,8 @@ extern "C" void GArrayDataBase_GFxLineStyle_Reserve_7a7e0(Struct_140e7a7e0* a, v
 
 extern "C" void sub_140e7a950(Struct_140e7a7e0* rcx, unsigned long long newCapacity /* src: GUESS (medium) */) {
     Struct_140e7a7e0* self = rcx;
-    unsigned long long size = self->unk08;
-    unsigned long long cap = self->unk10;
+    unsigned long long size = self->entryCount;
+    unsigned long long cap = self->entryCapacity;
     if (newCapacity >= size) {
         if (newCapacity >= cap) {
             GArrayDataBase_GFxLineStyle_Reserve_7a7e0(rcx, rcx, newCapacity + (newCapacity >> 2));
@@ -23,9 +23,9 @@ extern "C" void sub_140e7a950(Struct_140e7a7e0* rcx, unsigned long long newCapac
     } else if (newCapacity < (cap >> 1)) {
         GArrayDataBase_GFxLineStyle_Reserve_7a7e0(rcx, rcx, newCapacity);
     }
-    self->unk08 = newCapacity;
+    self->entryCount = newCapacity;
     if (newCapacity > size) {
-        unsigned long long* p = (unsigned long long*)((Struct_140e7a950_unk00_el*)self->unk00)[size].unk00;
+        unsigned long long* p = (unsigned long long*)((Struct_140e7a950_unk00_el*)self->entries)[size].unk00;
         for (unsigned long long i = newCapacity - size; i; --i) {
             p[0] = 0;
             p[1] = 0;

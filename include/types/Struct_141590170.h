@@ -11,8 +11,8 @@
 
 struct Struct_141590170 {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
+    void* vertices;                           // 08  // src: GUESS (confidence: medium) (array of points filled with the box corners)
 };
 
 static_assert(sizeof(Struct_141590170) == 0x10, "Struct_141590170 layout");
-static_assert(offsetof(Struct_141590170, unk08) == 0x08, "Struct_141590170 layout");
+static_assert(offsetof(Struct_141590170, vertices) == 0x08, "Struct_141590170 layout");

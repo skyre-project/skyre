@@ -13,11 +13,11 @@ struct GRefCountBaseGC_323;
 struct GRefCountCollector_323 {
     void* unk00;                              // 00
     void* unk08;                              // 08
-    uint64_t unk10;                           // 10
+    uint64_t rootCount;                       // 10  // src: GUESS (confidence: medium) (size of the paged array of roots)
     unsigned char _pad_18[0x8];
     void* unk20;                              // 20
     void* unk28;                              // 28
-    uint64_t unk30;                           // 30
+    uint64_t firstFreeRoot;                   // 30  // src: GUESS (confidence: medium) (head of the chain of freed root slots)
     unsigned char _pad_38[0x20];
     GRefCountBaseGC_323* pLastPtr;            // 58  // src: SCALEFORM_SDK +0x58 (old: unk58)
     unsigned char _pad_60[0x10];
@@ -39,10 +39,10 @@ struct GRefCountCollector_323 {
 static_assert(sizeof(GRefCountCollector_323) == 0x148, "GRefCountCollector_323 layout");
 static_assert(offsetof(GRefCountCollector_323, unk00) == 0x00, "GRefCountCollector_323 layout");
 static_assert(offsetof(GRefCountCollector_323, unk08) == 0x08, "GRefCountCollector_323 layout");
-static_assert(offsetof(GRefCountCollector_323, unk10) == 0x10, "GRefCountCollector_323 layout");
+static_assert(offsetof(GRefCountCollector_323, rootCount) == 0x10, "GRefCountCollector_323 layout");
 static_assert(offsetof(GRefCountCollector_323, unk20) == 0x20, "GRefCountCollector_323 layout");
 static_assert(offsetof(GRefCountCollector_323, unk28) == 0x28, "GRefCountCollector_323 layout");
-static_assert(offsetof(GRefCountCollector_323, unk30) == 0x30, "GRefCountCollector_323 layout");
+static_assert(offsetof(GRefCountCollector_323, firstFreeRoot) == 0x30, "GRefCountCollector_323 layout");
 static_assert(offsetof(GRefCountCollector_323, pLastPtr) == 0x58, "GRefCountCollector_323 layout");
 static_assert(offsetof(GRefCountCollector_323, unk70) == 0x70, "GRefCountCollector_323 layout");
 static_assert(offsetof(GRefCountCollector_323, unk78) == 0x78, "GRefCountCollector_323 layout");

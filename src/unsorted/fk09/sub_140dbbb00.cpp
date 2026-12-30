@@ -47,21 +47,21 @@ extern "C" void sub_140dbbb00(Struct_140d0c7f0* call /* src: GUESS (medium) */) 
         return;
     }
 
-    char* obj = (char*)call->unk10;
+    char* obj = (char*)call->thisInterface;
     Struct_140dbb650* date = (Struct_140dbb650*)(obj ? (obj - 0x20) : nullptr);
 
-    if (((*(int*)&call->unk38)) >= 1) {
+    if (((*(int*)&call->argumentCount)) >= 1) {
         Val* arg = (Val*)GASFnCall_Arg(call, 0);
-        int newMonth = GASValue_ToNumber(arg, (GASEnvironment*)call->unk30);
-        int year = date->unk74;
+        int newMonth = GASValue_ToNumber(arg, (GASEnvironment*)call->environment);
+        int year = date->gmtYear;
         int curMonth = 0;
-        int dayOfYear = date->unk78;
+        int dayOfYear = date->gmtDayOfYear;
 
         for (s64 i = 0; i < 12; ++i) {
             if (dayOfYear < GetMonthTable(year)[i]) {
                 int diff = GetMonthTable(year)[newMonth] - GetMonthTable(year)[curMonth];
-                date->unk78 = dayOfYear + diff;
-                date->unk68 += 0x5265C00LL * diff;
+                date->gmtDayOfYear = dayOfYear + diff;
+                date->gmtTimeMs += 0x5265C00LL * diff;
                 GASDateObject_UpdateLocal(date);
                 break;
             }

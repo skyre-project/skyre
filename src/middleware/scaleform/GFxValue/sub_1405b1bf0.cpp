@@ -61,7 +61,7 @@ extern "C" void sub_1405b1bf0(Struct_1405b1bf0_a1* list /* src: GUESS (medium) *
             break;
         ModManagerMenu_FillEntry(cur);
         GFxVal val;
-        void* name = ((Struct_1405b1bf0*)cur)->unkE8;
+        void* name = ((Struct_1405b1bf0*)cur)->name;
         if (!name)
             name = str_Empty_19;
         if (ContentMenu_GetMovieMember(g_ContentMenu, name, reinterpret_cast<char*>(&val))) {

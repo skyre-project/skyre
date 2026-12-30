@@ -22,8 +22,8 @@ extern "C" void GHeapAllocLite_splitNode(Struct_1411b0950* self, char* node, cha
 
 extern "C" char* sub_1411b0950(Struct_1411b0950* allocator /* src: GUESS (medium) */, size_t size /* src: GUESS (medium) */, u64 align /* src: GUESS (medium) */, u64* outHeader /* src: GUESS (high) */) {
     unsigned __int64 minSize = allocator->unk08;  // src: GUESS (medium)
-    __int64 shift = allocator->unk00;  // src: GUESS (medium)
-    __int64 shiftCopy = allocator->unk00;  // src: GUESS (low)
+    __int64 shift = allocator->unitShift;  // src: GUESS (medium)
+    __int64 shiftCopy = allocator->unitShift;  // src: GUESS (low)
     if (size < minSize) size = minSize;
     if (align < minSize) align = minSize;
     unsigned __int64 alignMask = align - 1;  // src: GUESS (medium)
@@ -61,8 +61,8 @@ extern "C" char* sub_1411b0950(Struct_1411b0950* allocator /* src: GUESS (medium
         GRadixTree_GHeapDualTNode_GHeapAllocLite_SizeAccessor_Remove((__int64*)allocator + 3, block, 0, 0);
         if (!block) return nullptr;
     }
-    GRadixTree_GHeapDualTNode_GHeapAllocLite_AddrAccessor_Remove(&allocator->unk20, block);
-    *(long long*)&allocator->unk28 -= ((Struct_1411b0950_block*)block)->unitCount;
+    GRadixTree_GHeapDualTNode_GHeapAllocLite_AddrAccessor_Remove(&allocator->addressTree, block);
+    *(long long*)&allocator->freeUnits -= ((Struct_1411b0950_block*)block)->unitCount;
 LABEL_20:
     if (!block) return nullptr;
     char* end = (char*)(alignInv & (unsigned __int64)&block[alignMask]);  // src: GUESS (low)

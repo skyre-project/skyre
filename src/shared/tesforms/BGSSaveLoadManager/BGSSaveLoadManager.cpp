@@ -1406,7 +1406,7 @@ BSEventNotifyControl BGSSaveLoadManager::ProcessEvent(unsigned long long* eventK
 BSEventNotifyControl BGSSaveLoadManager::ResetState(BSSystemEvent* options /* src: GUESS (medium) */) {
     SKD_FN(140626ab0);
     Struct_140626ab0_self* self /* src: GUESS (medium) */ = (Struct_140626ab0_self*)this;
-    int mode = (options->unk10);  // src: GUESS (high) switch-like mode selector
+    int mode = (options->eventType);  // src: GUESS (high) switch-like mode selector
     if (mode) {
         if (mode == 2) {
             // quick clear: mark busy flag, then clear the 0x120 state byte
@@ -1716,7 +1716,7 @@ long long BGSSaveLoadManager::EndLoadGame() {
 
     TESTrapListener* trapListenerRef = (TESTrapListener*)TESTrapListener_GetListener_07aa0(((char*)g_pPlayer));
     if (trapListenerRef) {
-        trapListenerRef->unk38 = 1;
+        trapListenerRef->hasJustLoaded = 1;
         bhkTrapListener* subobj = &static_cast<bhkTrapListener&>(*trapListenerRef);
         subobj->Update(0.0f);
     }

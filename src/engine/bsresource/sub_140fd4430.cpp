@@ -83,7 +83,7 @@ __forceinline void ProbeInsert(unsigned** slots, unsigned cap, unsigned* e) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned* sub_140fd4430(Struct_140fd4430* self, unsigned* key) {
-    volatile long* rc = (volatile long*)&self->unk1C;
+    volatile long* rc = (volatile long*)&self->lockState;
     long snapshotCount = *rc;
     unsigned spins = 0;
     unsigned* res = 0;
@@ -108,7 +108,7 @@ extern "C" unsigned* sub_140fd4430(Struct_140fd4430* self, unsigned* key) {
             int wasTomb = cur == (unsigned*)BSResource_QTombstone_deadbeef;
             if (!wasTomb && cur) {
                 _InterlockedIncrement((volatile long*)&cur[3]);
-                ++*(int*)&self->unk14;
+                ++*(int*)&self->hitCount;
                 res = cur;
                 _mm_mfence();
                 _InterlockedDecrement(rc);
@@ -119,41 +119,41 @@ extern "C" unsigned* sub_140fd4430(Struct_140fd4430* self, unsigned* key) {
                 goto backoff;
             }
             res = NewEntry(key);
-            unsigned cap = self->unk08;
-            if (cap <= 0x20 || self->unk0C <= cap >> 1) {
+            unsigned cap = self->capacity;
+            if (cap <= 0x20 || self->tombstoneCount <= cap >> 1) {
                 *slot = res;
-                *(int*)&self->unk0C -= wasTomb;
+                *(int*)&self->tombstoneCount -= wasTomb;
             } else {
                 BSTScatterTable_Rehash_d50a0(self);
-                ProbeInsert((unsigned int**)self->unk00, self->unk08, res);
+                ProbeInsert((unsigned int**)self->entries, self->capacity, res);
             }
             ++*(int*)&self->unk10;
             ++*(int*)&self->unk18;
             _mm_mfence();
-            self->unk1C = 0;
+            self->lockState = 0;
             continue;
         }
         if (_InterlockedCompareExchange(rc, 0x80000000, 1) != 1) {
             snapshotCount = _InterlockedExchangeAdd(rc, -1) - 1;
             goto backoff;
         }
-        unsigned cap2 = 2 * self->unk08;
-        unsigned** fresh = (unsigned**)BSResource_DAP_Allocate(16ull * self->unk08);
+        unsigned cap2 = 2 * self->capacity;
+        unsigned** fresh = (unsigned**)BSResource_DAP_Allocate(16ull * self->capacity);
         memset(fresh, 0, 8ull * cap2);
-        for (unsigned i = 0; i < self->unk08; ++i) {
-            unsigned* e = (((unsigned int**)self->unk00))[i];
+        for (unsigned i = 0; i < self->capacity; ++i) {
+            unsigned* e = (((unsigned int**)self->entries))[i];
             if (e && e != (unsigned*)BSResource_QTombstone_deadbeef) ProbeInsert(fresh, cap2, e);
         }
         res = NewEntry(key);
         ProbeInsert(fresh, cap2, res);
-        BSResource_DAP_Deallocate((void*)self->unk00);
+        BSResource_DAP_Deallocate((void*)self->entries);
         ++*(int*)&self->unk10;
         ++*(int*)&self->unk18;
-        *(unsigned int***)&self->unk00 = fresh;
-        self->unk08 = cap2;
-        self->unk0C = 0;
+        *(unsigned int***)&self->entries = fresh;
+        self->capacity = cap2;
+        self->tombstoneCount = 0;
         _mm_mfence();
-        self->unk1C = 0;
+        self->lockState = 0;
     } while (!res);
     return res;
 }

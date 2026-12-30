@@ -109,7 +109,7 @@ extern "C" char sub_14059a920(Struct_14059a920_args* args /* src: GUESS (medium)
             str2.p = 0;
             str2.n = 0;
             src = str_Empty_19;
-            ovr = (char*)rec->unkE8;
+            ovr = (char*)rec->contentId;
             if (ovr) src = ovr;
             BSString_Set_0d710(&str2, src, 0);  // src: GUESS (low)
             MarketplaceContent* found = FindMarketplaceContent(&key);  // src: GUESS (low) lookup result
@@ -128,7 +128,7 @@ extern "C" char sub_14059a920(Struct_14059a920_args* args /* src: GUESS (medium)
                 str3.p = 0;
                 str3.n = 0;
                 src = str_Empty_19;
-                ovr = (char*)rec->unkE8;
+                ovr = (char*)rec->contentId;
                 if (ovr) src = ovr;
                 BSString_Set_0d710(&str3, src, 0);  // src: GUESS (low)
                 AppendNewNodeToList(&key2, &g_MissingContent_CancelAndClear_pNode);

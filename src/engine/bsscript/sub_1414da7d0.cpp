@@ -122,20 +122,20 @@ extern "C" bool sub_1414da7d0(Struct_1414da7d0_func* func /* src: GUESS (medium)
     Struct_1414a1170* const self_ = (Struct_1414a1170*)func;
     bool ok = BSScript_Internal_WritableStringTable_WriteStringCI(ctx, stream, func) &&
               (uint8_t)BSScript_Internal_WritableStringTable_WriteString(ctx, (BSStorage*)stream, &func->unk08) &&
-              WriteU32(stream, self_->unk18);
+              WriteU32(stream, self_->functionFlags);
 
     // flags byte: bit 0 from +0x11, bit 1 from +0x10
     uint8_t flags = (self_->unk11 != 0);
-    if (self_->unk10)
+    if (self_->isNative)
         flags |= 2;
 
     if (ok && WriteU8(stream, flags) && Stream_WriteU16(stream, func->paramCount) == 0) {
         ok = true;
-        for (uint32_t i = 0; i < self_->unk38; ++i) {
+        for (uint32_t i = 0; i < self_->paramCount; ++i) {
             FixedStr identifier;
             FixedStr typeName;
-            BSFixedString_assign_b11e0(&identifier.data, (char*)self_->unk28 + 8ULL * i);
-            BSFixedString_assign_b11e0(&typeName.data, (char*)self_->unk48 + 8ULL * i);
+            BSFixedString_assign_b11e0(&identifier.data, (char*)self_->paramNames + 8ULL * i);
+            BSFixedString_assign_b11e0(&typeName.data, (char*)self_->paramTypes + 8ULL * i);
             ok = BSScript_Internal_WritableStringTable_WriteStringCI(ctx, stream, &identifier.data) && BSScript_Internal_WritableStringTable_WriteStringCI(ctx, stream, &typeName.data);
             if (!ok)
                 break;
@@ -144,18 +144,18 @@ extern "C" bool sub_1414da7d0(Struct_1414da7d0_func* func /* src: GUESS (medium)
         ok = false;
     }
 
-    if (self_->unk10) {
+    if (self_->isNative) {
         return ok && WriteU16(stream, 0) && WriteU16(stream, 0);
     }
 
     if (!ok || Stream_WriteU16(stream, func->localCount) != 0)
         return false;
 
-    for (uint32_t i = 0; i < self_->unk78; ++i) {
+    for (uint32_t i = 0; i < self_->localCount; ++i) {
         FixedStr identifier;
         FixedStr typeName;
-        BSFixedString_assign_b11e0(&identifier.data, (char*)self_->unk68 + 8ULL * i);
-        BSFixedString_assign_b11e0(&typeName.data, (char*)self_->unk88 + 8ULL * i);
+        BSFixedString_assign_b11e0(&identifier.data, (char*)self_->localNames + 8ULL * i);
+        BSFixedString_assign_b11e0(&typeName.data, (char*)self_->localTypes + 8ULL * i);
         ok = BSScript_Internal_WritableStringTable_WriteStringCI(ctx, stream, &identifier.data) && BSScript_Internal_WritableStringTable_WriteStringCI(ctx, stream, &typeName.data);
         if (!ok)
             return false;

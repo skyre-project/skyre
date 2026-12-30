@@ -35,8 +35,8 @@ extern "C" void* sub_140124460(long long unusedArg /* src: GUESS (low) */, void*
     Struct_140124460_rbp* rbp = (Struct_140124460_rbp*)g_pMapNode;
     char* rbx = rbp->root;
     if (!rbx[0x19]) {
-        unsigned long long n = object->unk10;
-        unsigned long long cap = object->unk18;
+        unsigned long long n = object->length;
+        unsigned long long cap = object->capacity;
         char* curRbp = (char*)rbp;
         Struct_140124460_v6* unk10 = (Struct_140124460_v6*)rbx;
         for (;;) {

@@ -12,26 +12,26 @@ extern "C" void sub_14119a110(Struct_14119a110* p) {
     if (p && p->unk1F0 < p->unk1DC) {
         unsigned long long unk1B8;
         for (;;) {
-            if (deflate((char*)&p->unk158, 2)) {
+            if (deflate((char*)&p->compressStream, 2)) {
                 const char* s = (const char*)p->unk178;
                 if (!s)
                     s = str_ZlibError;
                 png_error((char*)p, s);
             }
-            unk1B8 = p->unk1B8;
-            if (p->unk170)
+            unk1B8 = p->compressBufferSize;
+            if (p->availableOutput)
                 break;
-            PNGReader_ProcessIDATChunk((char*)p, (unsigned long long)p->unk1B0, unk1B8);
-            p->unk168 = (unsigned long long)p->unk1B0;
-            p->unk170 = *(unsigned int*)&p->unk1B8;
+            PNGReader_ProcessIDATChunk((char*)p, (unsigned long long)p->compressBuffer, unk1B8);
+            p->outputCursor = (unsigned long long)p->compressBuffer;
+            p->availableOutput = *(unsigned int*)&p->compressBufferSize;
         }
-        unsigned long long unk170 = p->unk170;
+        unsigned long long unk170 = p->availableOutput;
         if (unk1B8 != unk170) {
-            PNGReader_ProcessIDATChunk((char*)p, (unsigned long long)p->unk1B0, unk1B8 - unk170);
-            p->unk168 = (unsigned long long)p->unk1B0;
-            p->unk170 = *(unsigned int*)&p->unk1B8;
+            PNGReader_ProcessIDATChunk((char*)p, (unsigned long long)p->compressBuffer, unk1B8 - unk170);
+            p->outputCursor = (unsigned long long)p->compressBuffer;
+            p->availableOutput = *(unsigned int*)&p->compressBufferSize;
         }
-        p->unk28C = 0;
+        p->rowsSinceFlush = 0;
         sub_1411a17c0((char*)p);
     }
 }

@@ -55,17 +55,17 @@ extern "C" __int64 sub_140d46b60(GFxMovieRoot* movieRoot /* src: GUESS (medium) 
     char* res = (char*)GFxMovieRoot_ActionQueueIterator_getNext(&q);
     Struct_140d40980* i = (Struct_140d40980*)res;
     while (res) {
-        Struct_140d46b60_v3* targetChar = (Struct_140d46b60_v3*)i->unk10;
+        Struct_140d46b60_v3* targetChar = (Struct_140d46b60_v3*)i->character;
         if (targetChar && !((targetChar->characterFlags >> 4) & 1)) {
             switch (i->unk08) {
             case 1:
-                (*(void (**)(void*, void*))(targetChar->unk00)->unk298)(targetChar, i->unk18);
+                (*(void (**)(void*, void*))(targetChar->unk00)->unk298)(targetChar, i->actionBuffer);
                 break;
             case 2:
                 (*(void (**)(void*, void*))(targetChar->unk00)->unk2A0)(targetChar, ((Struct_140d46b60_i*)i)->eventId);
                 break;
             case 3:
-                (*(void (**)(void*, void*, void*))(targetChar->unk00)->unk2A8)(targetChar, &i->unk30, ((Struct_140d46b60_i*)i)->arguments);
+                (*(void (**)(void*, void*, void*))(targetChar->unk00)->unk2A8)(targetChar, &i->function, ((Struct_140d46b60_i*)i)->arguments);
                 break;
             case 4:
                 (*(void (**)(void*, __int64, void*))(targetChar->unk00)->unk2B0)(targetChar, i->unk48, ((Struct_140d46b60_i*)i)->arguments);

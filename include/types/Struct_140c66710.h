@@ -9,16 +9,16 @@
 
 
 struct Struct_140c66710 {
-    void* unk00;                              // 00
-    int32_t unk08;                            // 08
+    void* pendingObjects;                     // 00  // src: GUESS (confidence: medium) (stack of object handles still to copy)
+    int32_t pendingCount;                     // 08  // src: GUESS (confidence: medium) (number of handles still to copy)
     int32_t unk0C;                            // 0C
-    void* unk10;                              // 10
+    void* pointerPatches;                     // 10  // src: GUESS (confidence: medium) (map from handle to pointers fixed later)
     unsigned char _pad_18[0x20];
-    void* unk38;                              // 38
+    void* copiedObjects;                      // 38  // src: GUESS (confidence: medium) (map from handle to the finished copy)
     unsigned char _pad_40[0x4];
     int32_t unk44;                            // 44
-    void* unk48;                              // 48
-    int32_t unk50;                            // 50
+    void* visitedObjects;                     // 48  // src: GUESS (confidence: medium) (handles appended when their copy starts)
+    int32_t visitedCount;                     // 50  // src: GUESS (confidence: medium) (number of handles already taken for copying)
     int32_t unk54;                            // 54
     unsigned char _pad_58[0x10];
     void* unk68;                              // 68
@@ -28,14 +28,14 @@ struct Struct_140c66710 {
 };
 
 static_assert(sizeof(Struct_140c66710) == 0x80, "Struct_140c66710 layout");
-static_assert(offsetof(Struct_140c66710, unk00) == 0x00, "Struct_140c66710 layout");
-static_assert(offsetof(Struct_140c66710, unk08) == 0x08, "Struct_140c66710 layout");
+static_assert(offsetof(Struct_140c66710, pendingObjects) == 0x00, "Struct_140c66710 layout");
+static_assert(offsetof(Struct_140c66710, pendingCount) == 0x08, "Struct_140c66710 layout");
 static_assert(offsetof(Struct_140c66710, unk0C) == 0x0C, "Struct_140c66710 layout");
-static_assert(offsetof(Struct_140c66710, unk10) == 0x10, "Struct_140c66710 layout");
-static_assert(offsetof(Struct_140c66710, unk38) == 0x38, "Struct_140c66710 layout");
+static_assert(offsetof(Struct_140c66710, pointerPatches) == 0x10, "Struct_140c66710 layout");
+static_assert(offsetof(Struct_140c66710, copiedObjects) == 0x38, "Struct_140c66710 layout");
 static_assert(offsetof(Struct_140c66710, unk44) == 0x44, "Struct_140c66710 layout");
-static_assert(offsetof(Struct_140c66710, unk48) == 0x48, "Struct_140c66710 layout");
-static_assert(offsetof(Struct_140c66710, unk50) == 0x50, "Struct_140c66710 layout");
+static_assert(offsetof(Struct_140c66710, visitedObjects) == 0x48, "Struct_140c66710 layout");
+static_assert(offsetof(Struct_140c66710, visitedCount) == 0x50, "Struct_140c66710 layout");
 static_assert(offsetof(Struct_140c66710, unk54) == 0x54, "Struct_140c66710 layout");
 static_assert(offsetof(Struct_140c66710, unk68) == 0x68, "Struct_140c66710 layout");
 static_assert(offsetof(Struct_140c66710, unk70) == 0x70, "Struct_140c66710 layout");

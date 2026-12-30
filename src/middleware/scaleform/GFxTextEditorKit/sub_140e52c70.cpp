@@ -9,8 +9,8 @@ extern "C" void GFxTextDocView_SetSelectionBackgroundColor(void* p, unsigned int
 
 // fields at +0x80/+0x84/+0x88 are not in the header yet, so raw offsets are kept
 extern "C" unsigned int sub_140e52c70(Struct_140d95db0* self /* src: GUESS (high) */) {
-    GFxTextDocView_SetSelectionTextColor(self->unk10, self->unk84);
-    GFxTextDocView_SetSelectionBackgroundColor(self->unk10, self->unk80);
-    self->unk88 &= 0xFB9Fu;
+    GFxTextDocView_SetSelectionTextColor(self->docView, self->unk84);
+    GFxTextDocView_SetSelectionBackgroundColor(self->docView, self->unk80);
+    self->editorFlags &= 0xFB9Fu;
     return 0xFB9Fu;
 }

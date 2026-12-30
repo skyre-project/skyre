@@ -10,11 +10,11 @@ float AngleSinCosArc::GetAngleLength() {
     SKD_FN(141244080);
     Struct_1412431f0* self /* src: GUESS (medium) */ = (Struct_1412431f0*)this;
     float angle = atan2f_a996c(  // src: GUESS (low)
-        (*(float*)self) * (self->unk0C) - (self->unk04) * (self->unk08),
-        (*(float*)self) * (self->unk08) + (self->unk04) * (self->unk0C));  // src: GUESS (medium)
+        (*(float*)self) * (self->unk0C) - (self->startY) * (self->endX),
+        (*(float*)self) * (self->endX) + (self->startY) * (self->unk0C));  // src: GUESS (medium)
     float angleCopy = angle;  // src: GUESS (low)
     // flag at +0x10 selects which wrap convention the caller expects
-    if (!self->unk10) {
+    if (!self->isClockwise) {
         if (angle < 0.0f)
             return angle + 6.2831855f;
         return angleCopy;  // src: GUESS (low)

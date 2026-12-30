@@ -602,7 +602,7 @@ void ExtraDataList::InitLoadGame(Struct_140178f70* refr /* src: GUESS (medium) *
     BSPointerHandleManagerInterface_GetSmartPointer(&handle1, &topRef.rcPtr);  // src: GUESS (low)
 
     if (changedRef) {
-        if ((g_ExtraDataList_InitLoadGame_int_3 & refr->unk40) != 0) {
+        if ((g_ExtraDataList_InitLoadGame_int_3 & refr->changeFlags) != 0) {
             ExtraItemDropper* listNode = (ExtraItemDropper*)self->GetExtraByType(0x38);  // src: GUESS (medium)
             if (listNode) {
                 RefrPtr curRef;  // src: GUESS (medium)
@@ -619,16 +619,16 @@ void ExtraDataList::InitLoadGame(Struct_140178f70* refr /* src: GUESS (medium) *
         }
 
         if (topRef.rcPtr) {
-            if ((g_ExtraDataList_InitLoadGame_int_4 & refr->unk40) != 0) {
+            if ((g_ExtraDataList_InitLoadGame_int_4 & refr->changeFlags) != 0) {
                 ExtraPackageData* handlerList = (ExtraPackageData*)self->GetExtraByType(0x6c);  // src: GUESS (medium)
                 if (handlerList) {
                     ActorPackageData* handler = handlerList->actorPackageData;  // src: GUESS (medium)
                     if (handler) {
                         ExtraPackage* eventList = (ExtraPackage*)self->GetExtraByType(0x19);  // src: GUESS (medium)
                         if (eventList) {
-                            unsigned short flags = refr->unk48;  // src: GUESS (low)
+                            unsigned short flags = refr->bufferFlags;  // src: GUESS (low)
                             bool wasSet = ((flags >> 5) & 1) != 0;  // src: GUESS (low)
-                            refr->unk48 = flags | 0x20;  // temporarily set bit 5 while the handler runs
+                            refr->bufferFlags = flags | 0x20;  // temporarily set bit 5 while the handler runs
                             char eventBuf[80];  // src: GUESS (low)
                             sub_1406e13b0(eventBuf, (char*)refr, (char*)eventList->package);
                             ((void (*)(char*, char*))(*(ActorPackageData_vtbl**)handler)->InitLoadGame)((char*)handler, eventBuf);
@@ -638,9 +638,9 @@ void ExtraDataList::InitLoadGame(Struct_140178f70* refr /* src: GUESS (medium) *
                                 arg = eventList2->package;
                             ((void (*)(char*, char*))(*(ActorPackageData_vtbl**)handler)->ResetPackData)((char*)handler, (char*)arg);
                             if (wasSet)
-                                refr->unk48 |= 0x20;
+                                refr->bufferFlags |= 0x20;
                             else
-                                refr->unk48 &= 0xffdf;
+                                refr->bufferFlags &= 0xffdf;
                         } else {
                             self->RemoveExtraByType(0x6c);
                         }
@@ -648,7 +648,7 @@ void ExtraDataList::InitLoadGame(Struct_140178f70* refr /* src: GUESS (medium) *
                 }
             }
 
-            if ((g_ExtraDataList_InitLoadGame_int & refr->unk40) != 0) {
+            if ((g_ExtraDataList_InitLoadGame_int & refr->changeFlags) != 0) {
                 ExtraTresPassPackage* notifyList = (ExtraTresPassPackage*)self->GetExtraByType(0x1a);  // src: GUESS (medium)
                 if (notifyList) {
                     TrespassPackage* notifyTarget = notifyList->pack;  // src: GUESS (medium)
@@ -657,7 +657,7 @@ void ExtraDataList::InitLoadGame(Struct_140178f70* refr /* src: GUESS (medium) *
                 }
             }
 
-            if ((g_ExtraDataList_InitLoadGame_int_2 & refr->unk40) != 0) {
+            if ((g_ExtraDataList_InitLoadGame_int_2 & refr->changeFlags) != 0) {
                 ExtraPlayerCrimeList* listenerList = (ExtraPlayerCrimeList*)self->GetExtraByType(0x34);  // src: GUESS (medium)
                 if (listenerList) {
                     for (Struct_140181c40* it = (Struct_140181c40*)listenerList->crimes; it; it = it->unk08) {  // src: GUESS (medium)

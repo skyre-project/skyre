@@ -34,19 +34,19 @@ struct GVClass_141ab7960 {
     void* __vftable;                          // 00
     const GVClass_141ab7960_vtbl* vtbl;
     };
-    void* unk08;                              // 08
+    void* granulator;                         // 08  // src: GUESS (confidence: medium) (heap granulator that serves all allocations)
     uint64_t unk10;                           // 10
     uint64_t unk18;                           // 18
     uint64_t unk20;                           // 20
     uint64_t unk28;                           // 28
-    uint64_t unk30;                           // 30
+    uint64_t directAllocSize;                 // 30  // src: GUESS (confidence: medium) (total size of the blocks taken directly from the system)
 };
 
 static_assert(sizeof(GVClass_141ab7960) == 0x38, "GVClass_141ab7960 layout");
 static_assert(offsetof(GVClass_141ab7960, __vftable) == 0x00, "GVClass_141ab7960 layout");
-static_assert(offsetof(GVClass_141ab7960, unk08) == 0x08, "GVClass_141ab7960 layout");
+static_assert(offsetof(GVClass_141ab7960, granulator) == 0x08, "GVClass_141ab7960 layout");
 static_assert(offsetof(GVClass_141ab7960, unk10) == 0x10, "GVClass_141ab7960 layout");
 static_assert(offsetof(GVClass_141ab7960, unk18) == 0x18, "GVClass_141ab7960 layout");
 static_assert(offsetof(GVClass_141ab7960, unk20) == 0x20, "GVClass_141ab7960 layout");
 static_assert(offsetof(GVClass_141ab7960, unk28) == 0x28, "GVClass_141ab7960 layout");
-static_assert(offsetof(GVClass_141ab7960, unk30) == 0x30, "GVClass_141ab7960 layout");
+static_assert(offsetof(GVClass_141ab7960, directAllocSize) == 0x30, "GVClass_141ab7960 layout");

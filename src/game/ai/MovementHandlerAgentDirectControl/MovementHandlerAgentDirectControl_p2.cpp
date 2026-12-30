@@ -15,7 +15,7 @@ void MovementHandlerAgentDirectControl::SetMovementDirection(unsigned int* point
         // Point values are copied as raw dwords into float fields.
         *(uint32_t*)&this->stateMovementDirectionEulerX = point[0];
         *(uint32_t*)&this->stateMovementDirectionEulerY = point[1];
-        *(uint32_t*)&this->unk28 = point[2];
+        *(uint32_t*)&this->movementDirectionEulerZ = point[2];
         *(uint32_t*)&this->targetMovementDirectionEuler.x = point[0];
         *(uint32_t*)&this->targetMovementDirectionEuler.y = point[1];
         *(uint32_t*)&this->targetMovementDirectionEuler.z = point[2];

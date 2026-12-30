@@ -400,7 +400,7 @@ void BGSPackageDataList::Load(TESFile* file /* src: GUESS (medium) */, unsigned 
         }
     }
 
-    self->unk10 = finalSize;
+    self->itemCount = finalSize;
     if (file->GetCurrentSubRecordType() == 0x4D414E58) {
         file->ReadData(flagPtr, 1);
         file->NextChunk();
@@ -472,17 +472,17 @@ unsigned int BGSPackageDataList::Add(void* entry /* src: GUESS (medium) */, unsi
             self->nextUID = (char)nextCounter;
             unsigned char found = 0;  // src: GUESS (high)
             unsigned j = 0;  // src: GUESS (medium)
-            if (self->unk10) {
+            if (self->itemCount) {
                 char* tags = (char*)self->UIDsA;  // src: GUESS (medium)
                 unsigned next;  // src: GUESS (low)
                 do {
                     if (tags[j] == (char)tag)
                         found = 1;
-                    next = self->unk10;
+                    next = self->itemCount;
                     if (tags[j] != (char)tag)
                         next = j;
                     j = next + 1;
-                } while (next + 1 < self->unk10);
+                } while (next + 1 < self->itemCount);
                 if (found)
                     continue;
             }
@@ -492,26 +492,26 @@ unsigned int BGSPackageDataList::Add(void* entry /* src: GUESS (medium) */, unsi
     }
 LABEL_16:
     if (tag != 0xFF) {
-        unsigned long long newCount = (unsigned long long)self->unk10 + 1ULL;  // src: GUESS (medium)
+        unsigned long long newCount = (unsigned long long)self->itemCount + 1ULL;  // src: GUESS (medium)
         u64 ptrsBytes = 8ULL * newCount;  // src: GUESS (medium)
         if (newCount > 0x1FFFFFFFFFFFFFFFULL)
             ptrsBytes = ~0ULL;
         mm_guard();
         char* newPtrs = (char*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, ptrsBytes, 0, 0);  // src: GUESS (medium)
-        unsigned oldCount = self->unk10;  // src: GUESS (medium)
+        unsigned oldCount = self->itemCount;  // src: GUESS (medium)
         mm_guard();
         char* newTags = (char*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, oldCount + 1, 0, 0);  // src: GUESS (medium)
-        unsigned count = self->unk10;  // src: GUESS (medium)
+        unsigned count = self->itemCount;  // src: GUESS (medium)
         if ((unsigned short)count) {
             do {
                 ((void**)newPtrs)[i] = (((void**)self->dataA))[i];
                 newTags[i] = ((char*)self->UIDsA)[i];
                 i = i + 1;
-                count = self->unk10;
+                count = self->itemCount;
             } while (i < count);
         }
         ((void**)newPtrs)[(unsigned short)count] = entry;
-        unsigned short* countPtr = &self->unk10;  // src: GUESS (high)
+        unsigned short* countPtr = &self->itemCount;  // src: GUESS (high)
         newTags[(*countPtr)++] = tag;
         Opaque_14044bf20_newPtrs* oldPtrs = (Opaque_14044bf20_newPtrs*)self->dataA;  // src: GUESS (medium)
         mm_guard();
@@ -531,21 +531,21 @@ LABEL_16:
 void BGSPackageDataList::DeleteData() {
     SKD_FN(14044c300);
     Struct_14044b5a0* self = (Struct_14044b5a0*)this;
-    if (self->unk10 != 0) {
+    if (self->itemCount != 0) {
         unsigned index = 0;  // src: GUESS (medium)
-        if ((unsigned short)0 < self->unk10) {
+        if ((unsigned short)0 < self->itemCount) {
             do {
                 Struct_14044c300_item* item = (Struct_14044c300_item*)((void**)self->dataA)[index];  // src: GUESS (medium)
                 if (item) ((PolymorphicObject*)item)->DeletingDtor(1);
                 index++;
-            } while (index < self->unk10);
+            } while (index < self->itemCount);
         }
         MMFree(((void*)self->dataA));
         MMFree(((void*)self->UIDsA));
     }
     self->dataA = 0;
     self->UIDsA = 0;
-    self->unk10 = 0;
+    self->itemCount = 0;
     self->nextUID = 0;
 }
 

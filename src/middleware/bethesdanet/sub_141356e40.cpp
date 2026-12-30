@@ -95,7 +95,7 @@ extern "C" void** sub_141356e40(void** self /* src: GUESS (medium) */, void** ou
     void* jsonNode = out;
     bnet_Mods_LookupContentRequest_StoreErrorMessage(self, httpReply);
 
-    long long status = bnet_Mods_MapError(httpReply->unk0C, httpReply->unk10, httpReply->unk1E30);
+    long long status = bnet_Mods_MapError(httpReply->status, httpReply->errorCode, httpReply->errorContext);
     if (bnet_HttpResponse_HasError((char*)httpReply)) {
         (*(void (**)(void**, void**, long long))(*(char**)self + 0x20))(self, out, status);
     } else {

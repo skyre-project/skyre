@@ -538,20 +538,20 @@ void CombatBehaviorController::Destruct_14086da20() {
     Struct_14086da20* self = (Struct_14086da20*)this;
     CombatBehaviorController_Abort(self);
     // BSTArray at +0x58: free storage only when non-empty, then reset its count.
-    if (self->unk58 != 0) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk58);
-        self->unk68 = 0;
+    if (self->pendingThreads != 0) {
+        BSTArrayHeapAllocator_Deallocate(&self->pendingThreads);
+        self->pendingThreadCount = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->unk68);
-    BSTArrayHeapAllocator_dtor(&self->unk58);
+    BSTArrayBase_dtor_e0ca0(&self->pendingThreadCount);
+    BSTArrayHeapAllocator_dtor(&self->pendingThreads);
     HashTable_Clear(&self->unk30[0]);
     // BSTArray at +8: same release pattern as the +0x58 array.
-    if (self->unk08 != 0) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk08);
-        self->unk18 = 0;
+    if (self->threads != 0) {
+        BSTArrayHeapAllocator_Deallocate(&self->threads);
+        self->threadCount = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->unk18);
-    BSTArrayHeapAllocator_dtor(&self->unk08);
+    BSTArrayBase_dtor_e0ca0(&self->threadCount);
+    BSTArrayHeapAllocator_dtor(&self->threads);
 }
 
 // sub_14086dac0  name: CombatBehaviorController::Start  // src: LE_MAP (?Start@CombatBehaviorController@@QAEXPAVCombatBehaviorTreeNode@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -581,12 +581,12 @@ long long CombatBehaviorController::Update() {
     SKD_FN(14086db90);
     Struct_14086da20* self /* src: GUESS (medium) */ = (Struct_14086da20*)this;
     Fn f;  // src: GUESS (medium)
-    int lastIdx = self->unk18 - 1;  // src: GUESS (medium)
+    int lastIdx = self->threadCount - 1;  // src: GUESS (medium)
     long long i = lastIdx;  // src: GUESS (medium)
     if (lastIdx >= 0) {
-        Struct_14086db90_entry* entry = (Struct_14086db90_entry*)&self->unk58;  // src: GUESS (low)
+        Struct_14086db90_entry* entry = (Struct_14086db90_entry*)&self->pendingThreads;  // src: GUESS (low)
         do {
-            Opaque_14086db90_srcArr* srcArr = (Opaque_14086db90_srcArr*)*(char**)&self->unk08;  // src: GUESS (medium)
+            Opaque_14086db90_srcArr* srcArr = (Opaque_14086db90_srcArr*)*(char**)&self->threads;  // src: GUESS (medium)
             f.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             f.p = (char*)entry;
             unsigned slot = ((unsigned int (*)(void* size /* src: GUESS (low) */, void* alloc /* src: GUESS (low) */, unsigned int cap /* src: GUESS (low) */, unsigned int arg /* src: GUESS (low) */))BSTArrayBase_AddUninitialized)(&entry->count, &f, entry->capacity, 8);  // src: GUESS (medium)
@@ -596,15 +596,15 @@ long long CombatBehaviorController::Update() {
             --i;
         } while (i >= 0);
     }
-    while (self->unk68) {
-        unsigned n = self->unk68 - 1;  // src: GUESS (medium)
-        Struct_140872dd0* obj = (Struct_140872dd0*)(((char**)*(char**)&self->unk58)[n]);  // src: GUESS (medium)
-        self->unk68 = n;
+    while (self->pendingThreadCount) {
+        unsigned n = self->pendingThreadCount - 1;  // src: GUESS (medium)
+        Struct_140872dd0* obj = (Struct_140872dd0*)(((char**)*(char**)&self->pendingThreads)[n]);  // src: GUESS (medium)
+        self->pendingThreadCount = n;
         sub_14086dd40(self, obj);
     }
-    long long head = (long long)self->unk00;  // src: GUESS (medium)
-    if (self->unk00) {
-        Struct_14086db90_root* root = (Struct_14086db90_root*)self->unk00;  // src: GUESS (medium)
+    long long head = (long long)self->rootThread;  // src: GUESS (medium)
+    if (self->rootThread) {
+        Struct_14086db90_root* root = (Struct_14086db90_root*)self->rootThread;  // src: GUESS (medium)
         if (!root->currentNode) {
             char* src = (char*)root->startNode;  // src: GUESS (medium)
             if (src) {
@@ -614,15 +614,15 @@ long long CombatBehaviorController::Update() {
                 void** built = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x198, 0, 0);  // src: GUESS (medium)
                 if (built)
                     built = (void**)((void* (*)(void* obj /* src: GUESS (low) */, CombatBehaviorNode* ownerRef /* src: GUESS (low) */, void* arg /* src: GUESS (low) */))CombatBehaviorThread_ctor)(built, (CombatBehaviorNode*)self, 0);
-                self->unk00 = built;
+                self->rootThread = built;
                 ((void (*)(void* dst /* src: GUESS (low) */, void* src /* src: GUESS (low) */))CombatBehaviorThread_SetCurrentNode)(built, src);
                 f.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-                f.p = (char*)&self->unk08;
-                unsigned slot2 = ((unsigned int (*)(void* size /* src: GUESS (low) */, void* alloc /* src: GUESS (low) */, unsigned int cap /* src: GUESS (low) */, unsigned int arg /* src: GUESS (low) */))BSTArrayBase_AddUninitialized)(&self->unk18, &f, self->unk10, 8);  // src: GUESS (medium)
+                f.p = (char*)&self->threads;
+                unsigned slot2 = ((unsigned int (*)(void* size /* src: GUESS (low) */, void* alloc /* src: GUESS (low) */, unsigned int cap /* src: GUESS (low) */, unsigned int arg /* src: GUESS (low) */))BSTArrayBase_AddUninitialized)(&self->threadCount, &f, self->unk10, 8);  // src: GUESS (medium)
                 head = slot2;
                 if (slot2 != 0xFFFFFFFFu) {
-                    Struct_14086db90_slotPtr* slotPtr = &((Struct_14086db90_slotPtr*)self->unk08)[slot2];  // src: GUESS (medium)
-                    head = (long long)self->unk00;
+                    Struct_14086db90_slotPtr* slotPtr = &((Struct_14086db90_slotPtr*)self->threads)[slot2];  // src: GUESS (medium)
+                    head = (long long)self->rootThread;
                     slotPtr->thread = (void*)head;
                 }
             }
@@ -1024,11 +1024,11 @@ Character* CombatBehaviorController::GetCurrentAttacker() {
     char* resolved = 0;  // src: GUESS (medium) refcounted result held for release
     char* direct;  // src: GUESS (medium) inline pointer result from owner
     unsigned handleId;  // src: GUESS (medium) handle id read from owner when no direct pointer
-    if (owner->unkC8) {
-        direct = (char*)owner->unkD0;
+    if (owner->isAttackerCached) {
+        direct = (char*)owner->cachedAttacker;
         handleId = 0;
     } else {
-        handleId = owner->unk28;
+        handleId = owner->attackerHandle;
         direct = 0;
     }
     unsigned handleCopy = handleId;  // src: GUESS (low) by-address copy for BSPointerHandle::get

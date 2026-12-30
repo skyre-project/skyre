@@ -5,23 +5,23 @@
 #include "types/Struct_140be4330.h"
 extern "C" void DeallocateFromScrapHeap(void*, void*);  // 140ce3f90
 extern "C" void sub_140be6e90(Struct_140be4330* self /* src: GUESS (high) */, char flag /* src: GUESS (medium) */) {
-    Struct_140be6e90* cursor = (Struct_140be6e90*)&self->unk08;  // src: GUESS (medium) pointer slot at self+8
-    long long slotLink = *(long long*)((long long)cursor->unk00 + 0x200);  // src: GUESS (medium) link stored in the current node
+    Struct_140be6e90* cursor = (Struct_140be6e90*)&self->headPage;  // src: GUESS (medium) pointer slot at self+8
+    long long slotLink = *(long long*)((long long)cursor->page + 0x200);  // src: GUESS (medium) link stored in the current node
     long long publishedLink = slotLink;  // src: GUESS (low) value written to self+0x30
-    if ((long long)cursor->unk00 == self->unk18) {  // reached the end marker
-        *(long long**)&self->unk10 = (long long*)cursor;
-        self->unk28 = 0;
-        self->unk18 = 0;
+    if ((long long)cursor->page == self->tailPage) {  // reached the end marker
+        *(long long**)&self->tailLink = (long long*)cursor;
+        self->writeCursor = 0;
+        self->tailPage = 0;
         publishedLink = 0;
     }
-    *(long long*)&self->unk30 = publishedLink;
+    *(long long*)&self->readCursor = publishedLink;
     if (flag == 0) {
-        *(long long*)((long long)cursor->unk00 + 0x200) = (long long)self->unk20;
-        long long oldNode = cursor->unk00;  // src: GUESS (medium) node being swapped out
-        cursor->unk00 = slotLink;
-        *(long long*)&self->unk20 = oldNode;
+        *(long long*)((long long)cursor->page + 0x200) = (long long)self->freePages;
+        long long oldNode = cursor->page;  // src: GUESS (medium) node being swapped out
+        cursor->page = slotLink;
+        *(long long*)&self->freePages = oldNode;
         return;
     }
-    DeallocateFromScrapHeap(self, (void*)cursor->unk00);
-    cursor->unk00 = slotLink;
+    DeallocateFromScrapHeap(self, (void*)cursor->page);
+    cursor->page = slotLink;
 }

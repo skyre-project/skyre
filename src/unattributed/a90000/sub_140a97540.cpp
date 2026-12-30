@@ -15,7 +15,7 @@ extern "C" long long sub_140a97540(Struct_140a95710* self /* src: GUESS (medium)
     int ret;  // src: GUESS (medium) result of sub_140a97860
     if (!self)
         return 0xFFFFFFFELL;
-    state = (int*)self->unk28;
+    state = (int*)self->inflateState;
     if (!state)
         return 0xFFFFFFFELL;
     mode = *state;
@@ -30,14 +30,14 @@ extern "C" long long sub_140a97540(Struct_140a95710* self /* src: GUESS (medium)
     if (adler32(adler, input, len) != (unsigned)state[6])
         return 0xFFFFFFFDLL;
 LABEL_9:
-    savedAvail = self->unk18;
-    savedNext = (char*)self->unk10;
+    savedAvail = self->availableOutput;
+    savedNext = (char*)self->outputCursor;
     // point the stream at the input end while the inner call runs
-    *(const unsigned char**)&self->unk10 = input + len;
-    self->unk18 = 0;
+    *(const unsigned char**)&self->outputCursor = input + len;
+    self->availableOutput = 0;
     ret = updatewindow(self, inLen);
-    self->unk18 = savedAvail;
-    *(char**)&self->unk10 = savedNext;
+    self->availableOutput = savedAvail;
+    *(char**)&self->outputCursor = savedNext;
     if (ret) {
         *state = 0x1E;
         return 0xFFFFFFFCLL;

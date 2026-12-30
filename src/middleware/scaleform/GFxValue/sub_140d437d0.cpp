@@ -98,7 +98,7 @@ extern "C" void sub_140d437d0(GFxMovieRoot* root, char* target, const char* url,
     unsigned level;
     bool levelEntry = false;
     if (ch) {
-        Struct_140d437d0_data* data = (Struct_140d437d0_data*)GASObjectInterface_ToSprite_14810(&ch->unk98);
+        Struct_140d437d0_data* data = (Struct_140d437d0_data*)GASObjectInterface_ToSprite_14810(&ch->objectInterface);
         if (data && (level = data->level) != 0xffffffffu) {
             levelEntry = true;
         } else {

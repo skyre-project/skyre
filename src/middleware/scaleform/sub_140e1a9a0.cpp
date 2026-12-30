@@ -26,8 +26,8 @@ extern "C" __int64 sub_140e1a9a0(Struct_140e1a9a0_p* pathData /* src: GUESS (med
     v = (v << 8) | base[entryOffset];
     GFxGlyphPathIterator_GArrayUnsafeLH_POD_ReadBounds(reader, v);
     Struct_140e1a9a0* q = (Struct_140e1a9a0*)reader;
-    unsigned char* buf = *(unsigned char**)(q->unk00);
-    unsigned int off = q->unk08;
+    unsigned char* buf = *(unsigned char**)(q->byteSource);
+    unsigned int off = q->readPosition;
     unsigned int c = buf[off];
     unsigned int dx = c >> 1;
     int r8;
@@ -38,6 +38,6 @@ extern "C" __int64 sub_140e1a9a0(Struct_140e1a9a0_p* pathData /* src: GUESS (med
         r8 = 1;
     }
     q->unk1C = dx;
-    q->unk08 += r8;
+    q->readPosition += r8;
     return GFxGlyphPathIterator_GArrayUnsafeLH_POD_readPathHeader(reader);
 }

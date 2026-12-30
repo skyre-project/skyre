@@ -15,9 +15,9 @@ extern "C" unsigned long long UIPageManager_NavigateToPage_ee420(const void* sel
 extern "C" void sub_141604920(Options* self /* src: GUESS (high) */) {
     {
         unsigned long long names[3];  // a copy of the name array
-        CollectAndReportEntryNames(0x18, std_vector_ctor_1cc90(names, &self->unk68));
+        CollectAndReportEntryNames(0x18, std_vector_ctor_1cc90(names, &self->reportedEntries));
     }
-    OptionsValueList* vec = self->unk60;  // src: GUESS (medium)
+    OptionsValueList* vec = self->pageStack;  // src: GUESS (medium)
     // the value before the last one, or 0 when the vector has fewer than two
     const unsigned long long count = ((long long)vec->count - (long long)vec->data) >> 2;  // src: GUESS (medium)
     UIPageManager_NavigateToPage_ee420(vec, count > 1 ? ((unsigned int*)vec->data)[count - 2] : 0u, 0, true);

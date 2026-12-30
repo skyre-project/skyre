@@ -24,7 +24,7 @@ extern "C" long long* sub_140a85a70(Struct_140a848d0* self /* src: GUESS (medium
     char* ls = unk70;
     int index = 0;
     if ((unsigned long long)unk70 < location) {
-        char* unk78 = (char*)self->unk78;
+        char* unk78 = (char*)self->textEnd;
         for (;;) {
             char* savedUnk70 = unk70;
             if (unk70 == unk78)

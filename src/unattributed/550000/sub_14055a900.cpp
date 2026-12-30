@@ -30,8 +30,8 @@ extern "C" char* sub_14055a900(Struct_14055a900* self /* src: GUESS (medium) */)
         BSTArrayBase_ctor(&subAt30->unk10);
         BSTArrayHeapAllocator_ctor(&self->unk48[0]);  // src: GUESS (low)
         BSTArrayBase_ctor(&self->unk58[0]);  // src: GUESS (low)
-        self->unk60 = 0;
-        self->unk68 = 0;
+        self->cloudShape = 0;
+        self->cloudShapeClone = 0;
         BSSkyShaderTechniques_GetString((char*)self);  // src: GUESS (low)
     } catch (...) {
         throw;

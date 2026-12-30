@@ -14,17 +14,17 @@ struct Buf64 {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_140606080(Struct_140605670* self /* src: GUESS (high) */, bool useAlt /* src: GUESS (low) */) {
-    self->unk88 = 0;
-    void* obj = self->unk40;  // src: GUESS (medium)
+    self->messageBox = 0;
+    void* obj = self->finishedCallback;  // src: GUESS (medium)
     if (obj) {
-        int flagsA = self->unk98;  // src: GUESS (medium)
+        int flagsA = self->failedCount;  // src: GUESS (medium)
         int state;  // src: GUESS (medium)
         if (flagsA) {
             state = 4;
         } else {
             state = useAlt ? 2 : 0;
         }
-        int extra = *(int*)&self->unk90;  // src: GUESS (low)
+        int extra = *(int*)&self->finishedCount;  // src: GUESS (low)
         int mode = flagsA;  // src: GUESS (low)
         int stateOut = state;  // src: GUESS (low)
         (*(void (**)(void*, int*, int*, int*))(*(char**)obj + 0x10))(obj, &stateOut, &mode, &extra);

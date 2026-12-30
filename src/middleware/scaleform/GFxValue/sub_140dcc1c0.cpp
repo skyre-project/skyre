@@ -50,12 +50,12 @@ extern "C" void sub_140dcc1c0(Struct_140d59770* self, GRefCountCollector_323* pr
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((long long)self, prcc);
     GASFunctionRefBase_ForEachChild_GC_15c20(&self->unk80, prcc);
     GASFunctionRefBase_ForEachChild_GC_15c20(&self->unk98, prcc);
-    Struct_140dcc1c0_arr* arr = (Struct_140dcc1c0_arr*)self->unkB0;
+    Struct_140dcc1c0_arr* arr = (Struct_140dcc1c0_arr*)self->childObjects;
     if (arr) {
         unsigned long long n = arr->listenerCount;
         if (n) {
             for (unsigned long long i = 0; i < n; ++i) {
-                Struct_140dcc1c0_v7* listener = (Struct_140dcc1c0_v7*)((char**)self->unkB0)[i];
+                Struct_140dcc1c0_v7* listener = (Struct_140dcc1c0_v7*)((char**)self->childObjects)[i];
                 if (listener) {
                     int newRefCount = ++listener->refCount;
                     if ((unsigned)newRefCount & 0x70000000u) {

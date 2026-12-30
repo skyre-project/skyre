@@ -9,7 +9,7 @@ struct Opaque_140e0ecd0_allocated;
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void sub_140e0ecd0(Struct_140e0c700* buf /* src: GUESS (medium) */, void* hint /* src: GUESS (low) */, size_t count /* src: GUESS (high) */) {
-    Opaque_140e0ecd0_allocated* data = (Opaque_140e0ecd0_allocated*)buf->unk00;  // src: GUESS (medium) current buffer pointer at +0
+    Opaque_140e0ecd0_allocated* data = (Opaque_140e0ecd0_allocated*)buf->entries;  // src: GUESS (medium) current buffer pointer at +0
     unsigned long long capacity;  // src: GUESS (medium) count rounded up to a multiple of 4
     if (count) {
         capacity = (count + 3) & ~3ULL;
@@ -17,25 +17,25 @@ extern "C" void sub_140e0ecd0(Struct_140e0c700* buf /* src: GUESS (medium) */, v
         if (data) {
             // Existing buffer: realloc through allocator vtable slot 0x58.
             Opaque_140e0ecd0_allocated* resized = (Opaque_140e0ecd0_allocated*)((void* (*)(void*, void*, unsigned long long))GMemory_pGlobalHeap->vtbl->Realloc)(GMemory_pGlobalHeap, data, bytes);  // src: GUESS (low)
-            buf->unk00 = resized;
-            buf->unk10 = (void*)capacity;
+            buf->entries = resized;
+            buf->entryCapacity = (void*)capacity;
             return;
         }
         int allocFlags = 2;  // src: GUESS (low) allocation flag passed by address
         // No existing buffer: allocate through allocator vtable slot 0x70.
         Opaque_140e0ecd0_allocated* allocated = (Opaque_140e0ecd0_allocated*)((void* (*)(void*, void*, unsigned long long, int*))GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E)(GMemory_pGlobalHeap, hint, bytes, &allocFlags);  // src: GUESS (low)
-        buf->unk00 = allocated;
-        buf->unk10 = (void*)capacity;
+        buf->entries = allocated;
+        buf->entryCapacity = (void*)capacity;
         return;
     } else {
         capacity = 0;
         if (data) {
             // Zero count with a buffer: free through allocator vtable slot 0x60.
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, data);
-            buf->unk00 = 0;
-            buf->unk10 = 0;
+            buf->entries = 0;
+            buf->entryCapacity = 0;
             return;
         }
     }
-    buf->unk10 = (void*)capacity;
+    buf->entryCapacity = (void*)capacity;
 }

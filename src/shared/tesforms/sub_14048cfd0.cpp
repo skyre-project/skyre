@@ -23,14 +23,14 @@ extern "C" long long sub_14048cfd0(Struct_14045c070* ctxPtrs /* src: GUESS (low)
         if (TESPackage_QInterruptOverrideType((TESPackage*)ctx->unk08) == 4 &&
             ((unsigned char (*)(char*))(*(BGSProcedureTreeProcedure_vtbl**)(treeProc))->vfF)((char*)treeProc) &&
             !((unsigned char (*)(char*))(*(BGSProcedureTreeProcedure_vtbl**)(treeProc))->vf9)((char*)treeProc)) {
-            ctx->unk24 |= 0x100000u;
+            ctx->packageFlags |= 0x100000u;
         }
         AIProcess_CalculateIgnoreCombatState(process, actor, nullptr);
         result = actor->IsInActiveCombat();  // Actor::IsInActiveCombat
         if (!(unsigned char)result) {
             process->SetActorsAnimation(actor, 0x41, 1);
-            result = ctx->unk24 >> 0x15;
-            if ((unsigned char)(ctx->unk24 >> 0x15) & 1) {
+            result = ctx->packageFlags >> 0x15;
+            if ((unsigned char)(ctx->packageFlags >> 0x15) & 1) {
                 result = actor->actorState2.weaponState & 0xe0;
                 if ((unsigned char)(actor->actorState2.weaponState & 0xe0) == 0x60)
                     return ((long long (*)(Actor*, long long))(*(const Actor_vtbl**)(actor))->DrawWeaponMagicHands)(actor, 0);

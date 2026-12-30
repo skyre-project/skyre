@@ -11,6 +11,6 @@ extern "C" JsonValueNode* sub_140a7be00(JsonValueNode* self, const char* s) {
     p->sibling = 0;
     p->parent = 0;
     do { ++n; } while (s[n]);
-    p->unk00 = Json_Value_duplicateAndPrefixStringValue(s, n);
+    p->payload = Json_Value_duplicateAndPrefixStringValue(s, n);
     return self;
 }

@@ -50,7 +50,7 @@ void* BGSBtrDB__DBTraits__ArgsType::ArgsType(Struct_140510210* owner /* src: GUE
     out->cellY = posY;
     out->diffuse = 0;
     out->normal = 0;
-    TESForm* node = (TESForm*)((Struct_140510210_unk00*)owner->unk00)->unk08;  // src: GUESS (low)
+    TESForm* node = (TESForm*)((Struct_140510210_unk00*)owner->terrainManager)->unk08;  // src: GUESS (low)
     void* nameA = (void*)node->GetFormEditorID();  // src: GUESS (low)
     BGSTerrainUtils_BuildDiffuseTextureFileName(buf.d, 0x104, (const char*)nameA, posX, posY, flags);  // TESWorldSpace::FormatTerrainLODTexturePath
     BSTextureDB_Request(buf.d, &out->diffuse, true, 0, 3, 0, 0);  // LoadTextureByName

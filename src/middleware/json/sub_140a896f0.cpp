@@ -27,10 +27,10 @@ extern "C" char* std_vector_std_string_Emplace_reallocate_0e7e0(Vec* v, char* wh
 extern "C" void* std_Insert_string(void* a, const void* b, unsigned long long n);  // 140a7a870
 
 extern "C" void* sub_140a896f0(Json__BuiltStyledStreamWriter* self /* src: GUESS (medium) */, Struct_140a896f0_a2* object /* src: GUESS (low) */) {
-    if (self->unkD8 & 1) {
-        char* unk18 = (char*)self->unk18;
-        Struct_140a896f0_b* b = (Struct_140a896f0_b*)&self->unk10;
-        if ((char*)self->unk20 == unk18)
+    if (self->stateFlags & 1) {
+        char* unk18 = (char*)self->childValuesEnd;
+        Struct_140a896f0_b* b = (Struct_140a896f0_b*)&self->childValues;
+        if ((char*)self->childValuesCapacityEnd == unk18)
             return std_vector_std_string_Emplace_reallocate_0e7e0((Vec*)b, unk18, object);
         void* result = std_string_ctor_0cbc0((unsigned long long*)unk18, (unsigned long long*)object);
         b->end += 0x20;

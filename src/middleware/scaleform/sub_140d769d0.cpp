@@ -7,26 +7,26 @@ extern "C" void GMutex_Lock(void*);  // 140e14600
 extern "C" void GWaitCondition_Wait(void*, void*, int);  // 140e14ef0
 extern "C" void GMutex_Unlock(void*);  // 140e14e40
 extern "C" unsigned char sub_140d769d0(GEvent* t, int timeout) {
-    GMutex_Lock(&t->unk28);
+    GMutex_Lock(&t->mutex);
     if (timeout != 0) {
-        unsigned char f = t->unk20;
+        unsigned char f = t->isSet;
         if (timeout == -1) {
             if (f == 0) {
                 do {
-                    GWaitCondition_Wait(&t->unk50, &t->unk28, -1);
-                    f = t->unk20;
+                    GWaitCondition_Wait(&t->waitCondition, &t->mutex, -1);
+                    f = t->isSet;
                 } while (f == 0);
             }
         } else if (f == 0) {
-            GWaitCondition_Wait(&t->unk50, &t->unk28, timeout);
+            GWaitCondition_Wait(&t->waitCondition, &t->mutex, timeout);
         }
     }
-    unsigned char r = t->unk20;
-    if (t->unk21 != 0) {
-        t->unk21 = 0;
+    unsigned char r = t->isSet;
+    if (t->isPulsed != 0) {
+        t->isPulsed = 0;
         _ReadWriteBarrier();
-        t->unk20 = 0;
+        t->isSet = 0;
     }
-    GMutex_Unlock(&t->unk28);
+    GMutex_Unlock(&t->mutex);
     return r;
 }

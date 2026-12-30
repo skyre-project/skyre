@@ -36,7 +36,7 @@ extern "C" long long sub_1415de790(Struct_1415d5db0* self /* src: GUESS (low) */
         return sub_1415d99d0(self, outWidth, outHeight, outChannels);
     }
     signatureMatched = stbi_check_png_header_d8370(self);
-    self->unkB8 = self->unkC8;
+    self->readCursor = self->bufferStart;
     if (!signatureMatched)
         return 0;
     decodeSlots[0] = self;

@@ -538,7 +538,7 @@ extern "C" char sub_140e38050(char* self, unsigned short* textChars /* src: GUES
                         *(u64*)&((ImageTag*)tmp)->image = 0;
                         GFxValue_ctor_fcc30(((ImageTag*)tmp)->url, heap);
                         GFxValue_ctor_fcc30(((ImageTag*)tmp)->id, heap);
-                        u64 sz = imageList->unk08;
+                        u64 sz = imageList->imageTagCount;
                         long long ah = imageList->unk18;
                         *(u64*)&((ImageTag*)tmp)->width = 0;
                         *(u64*)&((ImageTag*)tmp)->verticalSpace = 0;
@@ -546,17 +546,17 @@ extern "C" char sub_140e38050(char* self, unsigned short* textChars /* src: GUES
                         ((ImageTag*)tmp)->paragraph = 0xFFFFFFFFu;
                         ((ImageTag*)tmp)->alignment = 0;
                         if (nsz >= sz) {
-                            if (nsz >= (u64)imageList->unk10) sub_140e44c20(imageList, ah, nsz + (nsz >> 2));
+                            if (nsz >= (u64)imageList->imageTagCapacity) sub_140e44c20(imageList, ah, nsz + (nsz >> 2));
                         } else {
-                            char* d = (char*)((ImageTag*)imageList->unk00 + sz - 1);
+                            char* d = (char*)((ImageTag*)imageList->imageTags + sz - 1);
                             for (u64 k = sz - nsz; k; --k) {
                                 GFxStyledText_HTMLImageTagInfo_dtor(d);
                                 d -= 0x40;
                             }
-                            if (nsz < ((u64)imageList->unk10 >> 1)) sub_140e44c20(imageList, ah, nsz);
+                            if (nsz < ((u64)imageList->imageTagCapacity >> 1)) sub_140e44c20(imageList, ah, nsz);
                         }
-                        char* data = (char*)imageList->unk00;
-                        imageList->unk08 = nsz;
+                        char* data = (char*)imageList->imageTags;
+                        imageList->imageTagCount = nsz;
                         u64 off = nsz << 6;
                         char* p = ((ImageTag*)tmp)->image;
                         if (p) {
@@ -574,8 +574,8 @@ extern "C" char sub_140e38050(char* self, unsigned short* textChars /* src: GUES
                         ((ImageTag*)(data + off))[-1].alignment = ((ImageTag*)tmp)->alignment;
                         GFxStyledText_HTMLImageTagInfo_dtor(tmp);
 
-                        i64 eoff = (long long)imageList->unk08 << 6;  // rsp+0x58
-                        char* el = (char*)imageList->unk00;  // rsp+0x30
+                        i64 eoff = (long long)imageList->imageTagCount << 6;  // rsp+0x58
+                        char* el = (char*)imageList->imageTags;  // rsp+0x30
                         char* para = GFxStyledText_GetLastParagraph(self);
                         if (!para) para = Scaleform_Render_Text_StyledText_AppendNewParagraph(self, baseParagraph);
                         alignas(16) char tfc[0x48];  // rbp+0x210

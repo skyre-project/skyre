@@ -43,7 +43,7 @@ struct MenuTopicManager {
     void* __vftable_BSTSingletonSDM_;         // 10
     DialogueResponseNode* selectedResponseNode; // 18  BSSimpleList<Dialogue*>::Node*  (retail code: DialogueResponseNode)
     clib::BSSimpleList<void*>* dialogueList;  // 20  BSSimpleList<Dialogue*>*
-    DialogueQueueNode* unk28;                 // 28  (retail code: DialogueQueueNode)
+    DialogueQueueNode* nextDialogueQueueNode; // 28  (retail code: DialogueQueueNode)  // src: GUESS (confidence: medium) (next node of the dialogue list whose first item stands before it)
     TESTopicInfo* rootTopicInfo;              // 30
     DialogueSpeakerRecord* lastSelectedDialogue; // 38  Dialogue*  (retail code: DialogueSpeakerRecord)
     unsigned char criticalSection[0x28];               // 40  REX::W32::CRITICAL_SECTION
@@ -64,7 +64,7 @@ struct MenuTopicManager {
     bool topicListPending;                    // B8  // src: GUESS (confidence: medium) (when set, the next advance shows the topic list)
     bool skipNextVoiceAdvance;                // B9  // src: GUESS (confidence: medium) (when set, the voice end callback does not advance the dialogue and clears it)
     bool canSkip;                             // BA
-    bool unkBB;                               // BB
+    bool isStoppingDialogue;                  // BB  // src: GUESS (confidence: low) (set only while the speaker's current dialogue is being stopped)
     uint16_t padBC;                           // BC  std::uint16_t
     unsigned char _pad_BE[0x2];
     clib::BSTArray<TESTopic*> topics;         // C0  BSTArray<TESTopic*>  // src: GUESS (confidence: high) +0xC0 (old: unkC0)
@@ -107,7 +107,7 @@ static_assert(offsetof(MenuTopicManager, unk08) == 0x08, "MenuTopicManager layou
 static_assert(offsetof(MenuTopicManager, __vftable_BSTSingletonSDM_) == 0x10, "MenuTopicManager layout");
 static_assert(offsetof(MenuTopicManager, selectedResponseNode) == 0x18, "MenuTopicManager layout");
 static_assert(offsetof(MenuTopicManager, dialogueList) == 0x20, "MenuTopicManager layout");
-static_assert(offsetof(MenuTopicManager, unk28) == 0x28, "MenuTopicManager layout");
+static_assert(offsetof(MenuTopicManager, nextDialogueQueueNode) == 0x28, "MenuTopicManager layout");
 static_assert(offsetof(MenuTopicManager, rootTopicInfo) == 0x30, "MenuTopicManager layout");
 static_assert(offsetof(MenuTopicManager, lastSelectedDialogue) == 0x38, "MenuTopicManager layout");
 static_assert(offsetof(MenuTopicManager, criticalSection) == 0x40, "MenuTopicManager layout");
@@ -128,6 +128,6 @@ static_assert(offsetof(MenuTopicManager, skipFirstDialogue) == 0xB7, "MenuTopicM
 static_assert(offsetof(MenuTopicManager, topicListPending) == 0xB8, "MenuTopicManager layout");
 static_assert(offsetof(MenuTopicManager, skipNextVoiceAdvance) == 0xB9, "MenuTopicManager layout");
 static_assert(offsetof(MenuTopicManager, canSkip) == 0xBA, "MenuTopicManager layout");
-static_assert(offsetof(MenuTopicManager, unkBB) == 0xBB, "MenuTopicManager layout");
+static_assert(offsetof(MenuTopicManager, isStoppingDialogue) == 0xBB, "MenuTopicManager layout");
 static_assert(offsetof(MenuTopicManager, padBC) == 0xBC, "MenuTopicManager layout");
 static_assert(offsetof(MenuTopicManager, topics) == 0xC0, "MenuTopicManager layout");

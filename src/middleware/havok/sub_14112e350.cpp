@@ -4,6 +4,6 @@
 extern "C" void hkpMoppCodeGenerator_addCommand32(void*, unsigned int, unsigned int);  // 14112ebf0
 
 extern "C" int sub_14112e350(hkpMoppDefaultAssembler* assembler /* src: GUESS (medium) */, unsigned int operand /* src: GUESS (medium) */) {
-    hkpMoppCodeGenerator_addCommand32(assembler->unk20, 0x70, operand);
+    hkpMoppCodeGenerator_addCommand32(assembler->codeGenerator, 0x70, operand);
     return 5;
 }

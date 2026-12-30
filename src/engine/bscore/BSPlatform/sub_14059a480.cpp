@@ -45,12 +45,12 @@ extern "C" char sub_14059a480(Struct_140575800* pair /* src: GUESS (high) */) {
     {
         Tmp guard;  // src: GUESS (medium) (RAII guard around the lookup)
         Pair key = {0, 0};  // src: GUESS (medium) (argument block for the lookup)
-        Struct_14059a480_rc* rc = (Struct_14059a480_rc*)pair->unk08;  // src: GUESS (medium) (refcount object)
+        Struct_14059a480_rc* rc = (Struct_14059a480_rc*)pair->controlBlock;  // src: GUESS (medium) (refcount object)
         if (rc) {
             _InterlockedIncrement((volatile long*)&rc->unk08);
-            rc = (Struct_14059a480_rc*)pair->unk08;
+            rc = (Struct_14059a480_rc*)pair->controlBlock;
         }
-        key.p = pair->unk00;
+        key.p = pair->response;
         key.q = (char*)rc;
         const char* errMsg;  // src: GUESS (low) (out-param of the lookup)
         int status = GetDownloadFromResponse(&key, &guard, &errMsg);  // src: GUESS (medium) (lookup result code)
@@ -82,7 +82,7 @@ extern "C" char sub_14059a480(Struct_140575800* pair /* src: GUESS (high) */) {
         ReleaseSharedControlBlock_75800(pair);
         return 0;
     }
-    NiRefObject* rcRelease = (NiRefObject*)pair->unk08;  // src: GUESS (medium) (refcount object to release)
+    NiRefObject* rcRelease = (NiRefObject*)pair->controlBlock;  // src: GUESS (medium) (refcount object to release)
     if (rcRelease && _InterlockedDecrement((volatile long*)&rcRelease->_refCount) == 0) {
         ((void (*)(void*))(*(NiRefObject_vtbl**)rcRelease)->__vecDelDtor)(rcRelease);
         if (_InterlockedExchangeAdd((volatile long*)&rcRelease->unk0C, -1) == 1)

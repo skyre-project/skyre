@@ -56,16 +56,16 @@ extern "C" void sub_140db4570(void* object /* src: GUESS (low) */, GRefCountColl
         for (unsigned long long i = 0; i < unk08; ++i) {
             Struct_140db43a0* listener = (Struct_140db43a0*)((char**)(*(char**)self->listeners))[i];
             if (listener) {
-                int newRefCount = ++*(int*)&listener->unk10;
+                int newRefCount = ++*(int*)&listener->refCountAndFlags;
                 if (newRefCount & 0x70000000) {
                     unsigned int unk10 = (unsigned int)newRefCount & 0x8fffffffu;
-                    listener->unk10 = unk10;
+                    listener->refCountAndFlags = unk10;
                     unsigned char b = unk10 >> 27;
                     if (b & 1) {
-                        ((Struct_140db4570_unk18*)listener->unk18)->next = listener->unk08;
-                        ((Struct_140db4570_unk08*)listener->unk08)->prev = listener->unk18;
-                        listener->unk18 = (void*)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
-                        listener->unk08 = (char*)prcc->pLastPtr->pNext;
+                        ((Struct_140db4570_unk18*)listener->prev)->next = listener->next;
+                        ((Struct_140db4570_unk08*)listener->next)->prev = listener->prev;
+                        listener->prev = (void*)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
+                        listener->next = (char*)prcc->pLastPtr->pNext;
                         *(void**)&((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev = listener;
                         *(void**)(char**)&prcc->pLastPtr->pNext = listener;
                     }

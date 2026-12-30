@@ -132,6 +132,6 @@ uint8_t TESObjectWEAP::fk03_GetSubobjectByteOrDefault() {
     SKD_FN(14028e7d0);
     const Struct_140289810* p = (Struct_140289810*)this->weaponData.rangedData;
     if (p)
-        return p->unk18;
+        return p->projectileCount;
     return g_BGSProjectile_GetPreCloneCount_flag;
 }

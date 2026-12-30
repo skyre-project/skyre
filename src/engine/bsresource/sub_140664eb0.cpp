@@ -77,8 +77,8 @@ extern "C" void sub_140664eb0(Struct_140664eb0_cache* cache /* src: GUESS (mediu
         return;
     }
     int state = 2;  // src: GUESS (medium)
-    if (sub_140fd5dd0(node, &node->unk28) &&
-        _InterlockedCompareExchange((VL*)&node->unk0C, 0x70000000, 0x40000000) == 0x40000000) {
+    if (sub_140fd5dd0(node, &node->texture) &&
+        _InterlockedCompareExchange((VL*)&node->stateAndRefCount, 0x70000000, 0x40000000) == 0x40000000) {
         unsigned cap = cache->capacity;  // src: GUESS (medium)
         unsigned mask = cap - 1;  // src: GUESS (medium)
         unsigned h = node->unk00 & mask;  // src: GUESS (medium)
@@ -98,12 +98,12 @@ extern "C" void sub_140664eb0(Struct_140664eb0_cache* cache /* src: GUESS (mediu
     }
     cache->lock = 0;
     if (state) {
-        if (state != 3 || !sub_140fd5dd0(node, &node->unk28) ||
-            _InterlockedCompareExchange((VL*)&node->unk0C, 0x70000000, 0x40000000) != 0x40000000) {
+        if (state != 3 || !sub_140fd5dd0(node, &node->texture) ||
+            _InterlockedCompareExchange((VL*)&node->stateAndRefCount, 0x70000000, 0x40000000) != 0x40000000) {
             BSResource_EntryBucketQueue_Push_64e40(&cache->releaseQueue, node, idx + 0x1F);
             return;
         }
     }
-    BSTSmartPointerRelease(&node->unk28);
+    BSTSmartPointerRelease(&node->texture);
     delete (Node*)node;
 }

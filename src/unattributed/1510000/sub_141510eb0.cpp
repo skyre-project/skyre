@@ -62,7 +62,7 @@ extern "C" unsigned sub_141510eb0(ShadowSceneNode* self, volatile int* fogProper
         fog->power = 1.0f;
         fog->clamp = 1.0f;
         fog->endWaterDistance = 0x48F42400;
-        fog->unk5C = 0x48F42400;
+        fog->startWaterDistance = 0x48F42400;
         unsigned halfBits = 0x3F000000;  // src: GUESS (medium)
         float halfValue = *(float*)&halfBits;  // src: GUESS (medium)
         __m128 halfVec = _mm_set_ss(halfValue);  // src: GUESS (medium)

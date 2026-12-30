@@ -11,9 +11,9 @@
 
 struct Struct_1401ace20 {
     void* unk00;                              // 00
-    void* unk08;                              // 08
+    void* next;                               // 08  // src: GUESS (confidence: medium) (link of a hash table entry, not null when used)
 };
 
 static_assert(sizeof(Struct_1401ace20) == 0x10, "Struct_1401ace20 layout");
 static_assert(offsetof(Struct_1401ace20, unk00) == 0x00, "Struct_1401ace20 layout");
-static_assert(offsetof(Struct_1401ace20, unk08) == 0x08, "Struct_1401ace20 layout");
+static_assert(offsetof(Struct_1401ace20, next) == 0x08, "Struct_1401ace20 layout");

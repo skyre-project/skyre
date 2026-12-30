@@ -78,6 +78,6 @@ static_assert(offsetof(QueuedAnimationObject, entryCapacity) == 0x58, "QueuedAni
 static_assert(offsetof(QueuedAnimationObject, entryData) == 0x60, "QueuedAnimationObject layout");
 static_assert(offsetof(QueuedAnimationObject, unk70) == 0x70, "QueuedAnimationObject layout");
 static_assert(offsetof(QueuedAnimationObject, artObject) == 0x78, "QueuedAnimationObject layout");
-static_assert(offsetof(QueuedAnimationObject, unk80) == 0x80, "QueuedAnimationObject layout");
+static_assert(offsetof(QueuedAnimationObject, entryCount) == 0x80, "QueuedAnimationObject layout");
 static_assert(offsetof(QueuedAnimationObject, baseModelIndex) == 0x88, "QueuedAnimationObject layout");
 static_assert(offsetof(QueuedAnimationObject, model) == 0x90, "QueuedAnimationObject layout");

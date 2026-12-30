@@ -44,11 +44,11 @@ extern "C" void* sub_14158ee80(Struct_14158ee80_partition* partition /* src: GUE
             Struct_14158ee80_newBuf* newBuf = (Struct_14158ee80_newBuf*)((void* (*)(void*, bool))(*(BSShaderResourceManager_vtbl**)(device))->vf20)(device, true);  // src: GUESS (medium)
             if (newBuf)
                 (*(void (**)(void*, void*))(*(char**)newBuf + 0x138))(newBuf, newParts);
-            NiRefObject* oldBuf = (NiRefObject*)newParts->unk128;  // src: GUESS (medium)
+            NiRefObject* oldBuf = (NiRefObject*)newParts->shaderProperty;  // src: GUESS (medium)
             if (((char*)oldBuf) != (char*)newBuf) {
                 if (newBuf)
                     _InterlockedIncrement((volatile long*)&newBuf->refCount);
-                newParts->unk128 = newBuf;
+                newParts->shaderProperty = newBuf;
                 if (oldBuf && _InterlockedExchangeAdd((volatile long*)&oldBuf->_refCount, -1) == 1)
                     oldBuf->DeleteThis();
             }

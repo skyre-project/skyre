@@ -26,8 +26,8 @@ extern "C" bool Json_Reader_readComment_8a0b0(char* tok);  // 140a8a0b0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140a8bb80(Struct_140a848d0* self /* src: GUESS (medium) */, Struct_140a8bb80_a2* token /* src: GUESS (medium) */) {
-    char*& cur = *(char**)&self->unk80;
-    char* const& end = *(char**)&self->unk78;
+    char*& cur = *(char**)&self->cursor;
+    char* const& end = *(char**)&self->textEnd;
     int* type = (int*)token;
     char* tokenStart = cur;
     char* limit = end;

@@ -47,9 +47,9 @@ extern "C" void sub_1400a8af0()
         if (MovementControllerAI_LoadSet_guard_2 == -1) {
             memset(MovementControllerAI_LoadSet_static_data_4, 0, sizeof(MovementControllerAI_LoadSet_static_data_4));
             *(unsigned long long*)((Struct_1400a8af0_DAT_14324f418*)MovementControllerAI_LoadSet_static_data_4)->unk04 = 0;
-            ((Struct_1407a3560*)MovementControllerAI_LoadSet_static_data_4)->unk0C = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_1407a3560)
-            *(const void**)&((Struct_1407a3560*)MovementControllerAI_LoadSet_static_data_4)->unk10 = MovementControllerAI_LoadSet_static_data_2;
-            ((Struct_1407a3560*)MovementControllerAI_LoadSet_static_data_4)->unk318 = 0;
+            ((Struct_1407a3560*)MovementControllerAI_LoadSet_static_data_4)->lastFree = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_1407a3560)
+            *(const void**)&((Struct_1407a3560*)MovementControllerAI_LoadSet_static_data_4)->sentinel = MovementControllerAI_LoadSet_static_data_2;
+            ((Struct_1407a3560*)MovementControllerAI_LoadSet_static_data_4)->entries = 0;
             atexit(dtor_14179da50);
             _Init_thread_footer(&MovementControllerAI_LoadSet_guard_2);
         }

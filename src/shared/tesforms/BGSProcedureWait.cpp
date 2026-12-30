@@ -98,7 +98,7 @@ extern "C" unsigned int DAT_14369a278;
 char BGSProcedureWait::Process(char** arContext /* name src: FO4_PDB */) {
     SKD_FN(140494500);
     Struct_14045c650* entry = (Struct_14045c650*)*arContext;  // src: GUESS (low)
-    Actor* actor = (Actor*)(entry->unk00);  // src: GUESS (medium)
+    Actor* actor = (Actor*)(entry->actor);  // src: GUESS (medium)
     AIProcess* process = actor->currentProcess;  // src: GUESS (low)
     unsigned char status = (unsigned char)(uintptr_t)entry;  // src: GUESS (low)
     if (process) {

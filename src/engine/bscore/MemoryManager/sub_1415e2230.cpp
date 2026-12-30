@@ -81,7 +81,7 @@ extern "C" void sub_1415e2230(void* unusedCtx /* src: GUESS (high) */, char*** e
         marketEntry = (MarketplaceContentEntry*)MarketplaceItems_GetOrCreate(&nameBuf);
     }
     MarketplaceContent_assign(marketEntry, entry);
-    if (marketEntry->unkDB != 0) {
+    if (marketEntry->isOwned != 0) {
         unsigned idx = 0;  // src: GUESS (medium)
         unsigned listenerCount = g_StaticInit_TeardownHolder_BSTArrayBase;  // src: GUESS (medium)
         if (listenerCount != 0) {

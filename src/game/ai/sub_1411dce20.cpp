@@ -15,9 +15,9 @@ extern "C" bool sub_1411dce20(Struct_1411dca30* self, unsigned newCount /* src: 
     unsigned oldCount;  // src: GUESS (medium)
     if (!newCount) {
         // newCount == 0: destroy all elements (0x48 bytes each) via AIProcess::Reset
-        char* elem = (char*)self->unk08;  // src: GUESS (medium)
+        char* elem = (char*)self->nodes;  // src: GUESS (medium)
         if (elem) {
-            unsigned count = self->unk18;  // src: GUESS (medium)
+            unsigned count = self->nodeCount;  // src: GUESS (medium)
             if (count) {
                 u64 remaining = count;  // src: GUESS (medium)
                 do {
@@ -29,7 +29,7 @@ extern "C" bool sub_1411dce20(Struct_1411dca30* self, unsigned newCount /* src: 
         }
         goto LABEL_16;
     }
-    oldCount = self->unk18;
+    oldCount = self->nodeCount;
     if (newCount == oldCount) {
         result = true;
         goto LABEL_16;
@@ -50,7 +50,7 @@ extern "C" bool sub_1411dce20(Struct_1411dca30* self, unsigned newCount /* src: 
         else
             result = BSScrapArrayAllocator_Allocate(self, newCount, 0x48);
         if (result) {
-            oldCount = origSelf->unk18;
+            oldCount = origSelf->nodeCount;
             self = origSelf;
         LABEL_15:
             // grow in place: ProcessRecordRange on the new tail
@@ -60,6 +60,6 @@ extern "C" bool sub_1411dce20(Struct_1411dca30* self, unsigned newCount /* src: 
         return result;
     }
 LABEL_16:
-    origSelf->unk18 = newCount;
+    origSelf->nodeCount = newCount;
     return result;
 }

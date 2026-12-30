@@ -218,8 +218,8 @@ extern "C" void sub_140ad42b0(Struct_140ad42b0* self /* src: GUESS (medium) */, 
                 mem->memSizeAndFlags = 0xF0;
                 void* created = hkaFootPlacementIkSolver_ctor(mem, &cinfo);
 
-                ((Struct_140ad42b0_unk10*)((char*)self->unk10 + outOff))->solver = created;
-                *(__m128*)((char*)self->unk10 + outOff) = _mm_setzero_ps();
+                ((Struct_140ad42b0_unk10*)((char*)self->legs + outOff))->solver = created;
+                *(__m128*)((char*)self->legs + outOff) = _mm_setzero_ps();
             }
 
             inOff += 0x60;

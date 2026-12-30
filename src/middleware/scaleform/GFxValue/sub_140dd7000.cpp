@@ -24,7 +24,7 @@ extern "C" GVClass_141a38d00* sub_140dd7000(long long a1, GASEnvironment* enviro
         GASObject_ctor_10f50((void**)r, environment);
         *(void**)r = DAT_141a38d00;
         r->unk20 = DAT_141a38d48;
-        r->unk68 = 0;
+        r->weakProxy = 0;
         unsigned long long v = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&environment->StringContext_pContext), 9);
         GASObject_Set_proto(&r->unk20, (long long*)&environment->StringContext_pContext, (char*)v);
         return r;

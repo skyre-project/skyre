@@ -19,7 +19,7 @@ struct Struct_141152370 {
     uint64_t unk30;                           // 30  std::uint64_t
     uint64_t unk38;                           // 38  std::uint64_t
     unsigned char _pad_40[0x2];
-    uint16_t unk42;                           // 42  std::uint16_t
+    uint16_t elementFlags;                    // 42  std::uint16_t  // src: GUESS (confidence: low) (bit field copied from the source node bit by bit)
     uint16_t unk44;                           // 44  std::uint16_t
     unsigned char _pad_46[0xA];
     void* unk50;                              // 50
@@ -34,6 +34,6 @@ static_assert(offsetof(Struct_141152370, unk20) == 0x20, "Struct_141152370 layou
 static_assert(offsetof(Struct_141152370, unk28) == 0x28, "Struct_141152370 layout");
 static_assert(offsetof(Struct_141152370, unk30) == 0x30, "Struct_141152370 layout");
 static_assert(offsetof(Struct_141152370, unk38) == 0x38, "Struct_141152370 layout");
-static_assert(offsetof(Struct_141152370, unk42) == 0x42, "Struct_141152370 layout");
+static_assert(offsetof(Struct_141152370, elementFlags) == 0x42, "Struct_141152370 layout");
 static_assert(offsetof(Struct_141152370, unk44) == 0x44, "Struct_141152370 layout");
 static_assert(offsetof(Struct_141152370, unk50) == 0x50, "Struct_141152370 layout");

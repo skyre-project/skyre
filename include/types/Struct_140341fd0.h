@@ -10,10 +10,10 @@
 
 
 struct Struct_140341fd0 {
-    void* unk00;                              // 00
-    Struct_140341fd0* unk08;                  // 08
+    void* variable;                           // 00  // src: GUESS (confidence: medium) (content of the script variable list node)
+    Struct_140341fd0* next;                   // 08  // src: GUESS (confidence: medium) (next node of the variable list)
 };
 
 static_assert(sizeof(Struct_140341fd0) == 0x10, "Struct_140341fd0 layout");
-static_assert(offsetof(Struct_140341fd0, unk00) == 0x00, "Struct_140341fd0 layout");
-static_assert(offsetof(Struct_140341fd0, unk08) == 0x08, "Struct_140341fd0 layout");
+static_assert(offsetof(Struct_140341fd0, variable) == 0x00, "Struct_140341fd0 layout");
+static_assert(offsetof(Struct_140341fd0, next) == 0x08, "Struct_140341fd0 layout");

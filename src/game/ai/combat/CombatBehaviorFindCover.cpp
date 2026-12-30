@@ -287,9 +287,9 @@ void CombatBehaviorFindCover::Update() {
 
                         unsigned offset;  // src: GUESS (medium)
                         unsigned found24;  // src: GUESS (low)
-                        char* table = (char*)owner->unk28;  // src: GUESS (medium)
+                        char* table = (char*)owner->entries;  // src: GUESS (medium)
                         if (table) {
-                            unsigned mask = owner->unk0C - 1;  // src: GUESS (medium)
+                            unsigned mask = owner->tableCapacity - 1;  // src: GUESS (medium)
                             Struct_1408d3930_entry* entry = &((Struct_1408d3930_entry*)table)[(hash & mask)];  // src: GUESS (medium)
                             if (entry->next != nullptr) {
                                 while (true) {
@@ -299,7 +299,7 @@ void CombatBehaviorFindCover::Update() {
                                         goto found;
                                     }
                                     entry = (Struct_1408d3930_entry*)entry->next;
-                                    if ((char*)entry == (char*)owner->unk18) {
+                                    if ((char*)entry == (char*)owner->chainEnd) {
                                         break;
                                     }
                                 }
@@ -308,16 +308,16 @@ void CombatBehaviorFindCover::Update() {
 
                         {
                             AllocOut out;  // src: GUESS (medium)
-                            ByteBuffer_ReserveAdvance(&owner->unk30, (void**)&out, 4);
+                            ByteBuffer_ReserveAdvance(&owner->valueBuffer, (void**)&out, 4);
                             offset = out.offset;
-                            *(uint32_t*)((char*)owner->unk30 + offset) = 0xFF7FFFFFu;
+                            *(uint32_t*)((char*)owner->valueBuffer + offset) = 0xFF7FFFFFu;
                             found24 = offset;
                             u64 k = key;  // src: GUESS (low)
                             BSTHashMap_Insert_644c0(((Struct_1408d3930_owner*)owner)->offsetMap, &k, &found24);
                         }
 
                     found:
-                        *(float*)((char*)owner->unk30 + offset) = threshold;
+                        *(float*)((char*)owner->valueBuffer + offset) = threshold;
                     }
                 }
             }

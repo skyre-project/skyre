@@ -35,8 +35,8 @@ extern "C" Struct_14100bac0* sub_14100d6f0(Struct_14100d6f0_self* self, unsigned
     long long* mgr = (long long*)self->mgr;  // src: GUESS (medium)
     ((void (*)(void*, void*, void*, void*))(*(ID3D11Device_vtbl**)mgr)->CreateBuffer)(mgr, &req, srcLocal, rec);
     void* payload = MMAlloc21(size);  // src: GUESS (medium)
-    rec->unk08 = payload;
-    rec->unk10 = size;
+    rec->cpuCopy = payload;
+    rec->byteSize = size;
     crt_memcpy_s_0c240(payload, size, src, size);
     return rec;
 }

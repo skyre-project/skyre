@@ -2125,7 +2125,7 @@ bool TESNPC::AddHeadPart(BGSHeadPart* headPart, bool addExtraParts /* src: GUESS
     if (!headPart)
         return changed;
 
-    unsigned int unk240 = ((Struct_14043d490*)this)->unk240;
+    unsigned int unk240 = ((Struct_14043d490*)this)->headPartCount;
     ScrapVec vec;
 
     {
@@ -2134,14 +2134,14 @@ bool TESNPC::AddHeadPart(BGSHeadPart* headPart, bool addExtraParts /* src: GUESS
     }
 
     unsigned int index = 0;
-    if (((Struct_14043d490*)this)->unk240) {
+    if (((Struct_14043d490*)this)->headPartCount) {
         do {
             if (addExtraParts &&
                 BGSHeadPart_GetMustHeadPartBeUnique(headPart->type) &&
-                *(int*)(((uint8_t**)((Struct_14043d490*)this)->unk238)[index] + 0x6C) == (int)headPart->type) {
+                *(int*)(((uint8_t**)((Struct_14043d490*)this)->headParts)[index] + 0x6C) == (int)headPart->type) {
                 alreadyPresent = true;
             } else {
-                Struct_1403bf7f0_v11* partSlot = (Struct_1403bf7f0_v11*)&((uint8_t**)((Struct_14043d490*)this)->unk238)[index];
+                Struct_1403bf7f0_v11* partSlot = (Struct_1403bf7f0_v11*)&((uint8_t**)((Struct_14043d490*)this)->headParts)[index];
                 unsigned int newIndex;
                 {
                     FunctorReset f(&vec.alloc);
@@ -2151,7 +2151,7 @@ bool TESNPC::AddHeadPart(BGSHeadPart* headPart, bool addExtraParts /* src: GUESS
                     vec.alloc.data[newIndex] = partSlot->unk00;
             }
             ++index;
-        } while (index < ((Struct_14043d490*)this)->unk240);
+        } while (index < ((Struct_14043d490*)this)->headPartCount);
         changed = false;
     }
 
@@ -2169,9 +2169,9 @@ bool TESNPC::AddHeadPart(BGSHeadPart* headPart, bool addExtraParts /* src: GUESS
 
     TESNPC_ClearHeadParts_c5850((TESNPC*)((Struct_14043d490*)this));
     if (vec.base.size) {
-        unsigned int headPartCount = ((Struct_14043d490*)this)->unk240;
-        TESNPC_CopyHeadPartsFrom((TESNPC*)((Struct_14043d490*)this), vec.alloc.data, vec.base.size, &((Struct_14043d490*)this)->unk238, &headPartCount);
-        ((Struct_14043d490*)this)->unk240 = headPartCount;
+        unsigned int headPartCount = ((Struct_14043d490*)this)->headPartCount;
+        TESNPC_CopyHeadPartsFrom((TESNPC*)((Struct_14043d490*)this), vec.alloc.data, vec.base.size, &((Struct_14043d490*)this)->headParts, &headPartCount);
+        ((Struct_14043d490*)this)->headPartCount = headPartCount;
     }
 
     return changed;
@@ -2410,15 +2410,15 @@ after_lookup:
     }
 
     Struct_1403be3c0* tintArr = GetActiveTintingTextureArray((char*)&g_pPlayer->tintMasks);
-    if (tintArr->unk10 > 0) {
+    if (tintArr->tintMaskCount > 0) {
         do {
-            Struct_1403c6bd0_entry* entry = (Struct_1403c6bd0_entry*)((char**)tintArr->unk00)[idx];
+            Struct_1403c6bd0_entry* entry = (Struct_1403c6bd0_entry*)((char**)tintArr->tintMasks)[idx];
             float alpha = entry->alpha;
             unsigned int tintVal = entry->tintVal;
             crt_sprintf_s_18990(Buffer, 0x100u, "TintMask%d:%08X:%f\r\n", idx, tintVal, static_cast<double>(alpha));
             BSFile_WriteF((char*)fp, Buffer, strlen(Buffer));
             ++idx;
-        } while (idx < tintArr->unk10);
+        } while (idx < tintArr->tintMaskCount);
     }
 
     BSFile_Close_bebb0(fp);

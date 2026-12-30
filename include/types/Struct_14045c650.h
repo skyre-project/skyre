@@ -10,9 +10,9 @@
 
 
 struct Struct_14045c650 {
-    void* unk00;                              // 00
+    void* actor;                              // 00  // src: GUESS (confidence: medium) (cast to the actor running the procedure in several functions)
     void* unk08;                              // 08
-    void* unk10;                              // 10
+    void* packageData;                        // 10  // src: GUESS (confidence: medium) (data list every procedure parameter is looked up in)
     void* unk18;                              // 18
     uint8_t unk20;                            // 20  std::uint8_t
     unsigned char _pad_21[0xF];
@@ -21,9 +21,9 @@ struct Struct_14045c650 {
 };
 
 static_assert(sizeof(Struct_14045c650) == 0x38, "Struct_14045c650 layout");
-static_assert(offsetof(Struct_14045c650, unk00) == 0x00, "Struct_14045c650 layout");
+static_assert(offsetof(Struct_14045c650, actor) == 0x00, "Struct_14045c650 layout");
 static_assert(offsetof(Struct_14045c650, unk08) == 0x08, "Struct_14045c650 layout");
-static_assert(offsetof(Struct_14045c650, unk10) == 0x10, "Struct_14045c650 layout");
+static_assert(offsetof(Struct_14045c650, packageData) == 0x10, "Struct_14045c650 layout");
 static_assert(offsetof(Struct_14045c650, unk18) == 0x18, "Struct_14045c650 layout");
 static_assert(offsetof(Struct_14045c650, unk20) == 0x20, "Struct_14045c650 layout");
 static_assert(offsetof(Struct_14045c650, unk30) == 0x30, "Struct_14045c650 layout");

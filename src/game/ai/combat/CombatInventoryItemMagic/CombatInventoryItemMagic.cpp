@@ -354,11 +354,11 @@ float CombatInventoryItemMagic::CalculateScore_14082e9f0(Struct_14082d3c0* self 
     int resultBits = 0;  // src: GUESS (low) (float written by sub_14086aca0)
     int handleId;  // src: GUESS (medium)
     TESObjectREFR* ownerPtr;  // src: GUESS (medium) [retyped ownerPtr -> TESObjectREFR: GUESS (confidence: medium), read off the code]
-    if (self->unkC8) {
-        ownerPtr = (TESObjectREFR*)*(__int64*)&self->unkD0;
+    if (self->isAttackerCached) {
+        ownerPtr = (TESObjectREFR*)*(__int64*)&self->cachedAttacker;
         handleId = 0;
     } else {
-        handleId = self->unk28;
+        handleId = self->attackerHandle;
         ownerPtr = 0;
     }
     int handleCopy = handleId;  // src: GUESS (medium)

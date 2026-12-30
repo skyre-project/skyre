@@ -60,17 +60,17 @@ extern "C" long long* sub_140e736a0(Struct_140e6e410* table /* src: GUESS (mediu
     int flags = 0xC4;
     typedef long long* (*PageAlloc)(void* self, long long heap, unsigned long long size, int* f);
     Struct_140e6e980* newTable = (Struct_140e6e980*)((PageAlloc)(*(void***)GMemory_pGlobalHeap)[0x70 / 8])(GMemory_pGlobalHeap, heapOwner, 0x28 * cap + 0x10, &flags);
-    newTable->unk00 = 0;
-    newTable->unk08 = cap - 1;
+    newTable->entryCount = 0;
+    newTable->sizeMask = cap - 1;
     {
         Ent* ents = (Ent*)((Struct_140e736a0_v22*)newTable)->entries;
         for (unsigned long long i = 0; i < cap; ++i) ents[i].next = -2;
     }
-    if (table->unk00) {
-        long long cnt = *(long long*)&((Struct_140e6e980*)table->unk00)->unk08 + 1;
+    if (table->table) {
+        long long cnt = *(long long*)&((Struct_140e6e980*)table->table)->sizeMask + 1;
         unsigned long long off = 0;
         do {
-            Ent* old = (Ent*)((long long)table->unk00 + 0x10 + off);
+            Ent* old = (Ent*)((long long)table->table + 0x10 + off);
             if (old->next != -2) {
                 unsigned long long key = old->k0;
                 unsigned long long h = (unsigned long long)((Struct_140e736a0_old*)old)->unk1C ^ ((Struct_140e736a0_old*)old)->unk1B;
@@ -79,8 +79,8 @@ extern "C" long long* sub_140e736a0(Struct_140e6e410* table /* src: GUESS (mediu
                 h ^= key >> 6;
                 h ^= key;
                 GHashSetBase_GFxFontCacheManagerImpl_VectorGlyphKey_CheckExpand((long long**)&newTable, heapOwner);
-                unsigned long long idx = h & (unsigned long long)newTable->unk08;
-                ++*(unsigned long long*)&newTable->unk00;
+                unsigned long long idx = h & (unsigned long long)newTable->sizeMask;
+                ++*(unsigned long long*)&newTable->entryCount;
                 Ent* ents = (Ent*)((Struct_140e736a0_v22*)newTable)->entries;
                 Ent* e = &ents[idx];
                 long long occNext = e->next;
@@ -90,7 +90,7 @@ extern "C" long long* sub_140e736a0(Struct_140e6e410* table /* src: GUESS (mediu
                     e->k1 = old->k1;
                     e->v = old->v;
                 } else {
-                    unsigned long long mask = newTable->unk08;
+                    unsigned long long mask = newTable->sizeMask;
                     unsigned long long fr = idx;
                     do {
                         fr = (fr + 1) & mask;
@@ -127,8 +127,8 @@ extern "C" long long* sub_140e736a0(Struct_140e6e410* table /* src: GUESS (mediu
             off += 0x28;
             --cnt;
         } while (cnt);
-        ((void (*)(void*, long long))(*(void***)GMemory_pGlobalHeap)[0x60 / 8])(GMemory_pGlobalHeap, (long long)table->unk00);
+        ((void (*)(void*, long long))(*(void***)GMemory_pGlobalHeap)[0x60 / 8])(GMemory_pGlobalHeap, (long long)table->table);
     }
-    table->unk00 = newTable;
+    table->table = newTable;
     return (long long*)newTable;
 }

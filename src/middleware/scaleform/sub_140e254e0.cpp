@@ -19,9 +19,9 @@ extern "C" void GFxShapeNoStyles_dtor(void*);  // 140e25450
 
 extern "C" void sub_140e254e0(GVClass_141a3e7f0* p) {
     *(void**)p = DAT_141a3e7f0;
-    GArray_GFxLineStyle_dtor_25150(&p->unkA0);
-    GArray_GFxFillStyle_dtor_25070(&p->unk88);
-    Struct_140e254e0_node* node = (Struct_140e254e0_node*)p->unk70;
+    GArray_GFxLineStyle_dtor_25150(&p->lineStyles);
+    GArray_GFxFillStyle_dtor_25070(&p->fillStyles);
+    Struct_140e254e0_node* node = (Struct_140e254e0_node*)p->pageHead;
     if (node) {
         do {
             void* next = node->next;
@@ -29,7 +29,7 @@ extern "C" void sub_140e254e0(GVClass_141a3e7f0* p) {
             node = (Struct_140e254e0_node*)next;
         } while (node);
     }
-    p->unk70 = 0;
+    p->pageHead = 0;
     p->unk78 = 0;
     p->unk80 = 0;
     GFxShapeNoStyles_dtor(p);

@@ -15,7 +15,7 @@ struct Struct_140d8d660 {
     int32_t unk4C;                            // 4C
     unsigned char _pad_50[0x18];
     uint64_t unk68;                           // 68
-    uint16_t unk70;                           // 70
+    uint16_t textFieldFlags;                  // 70  // src: GUESS (confidence: medium) (flag bits of the text field definition)
     unsigned char _pad_72[0x2];
     int32_t unk74;                            // 74
 };
@@ -24,5 +24,5 @@ static_assert(sizeof(Struct_140d8d660) == 0x78, "Struct_140d8d660 layout");
 static_assert(offsetof(Struct_140d8d660, unk30) == 0x30, "Struct_140d8d660 layout");
 static_assert(offsetof(Struct_140d8d660, unk4C) == 0x4C, "Struct_140d8d660 layout");
 static_assert(offsetof(Struct_140d8d660, unk68) == 0x68, "Struct_140d8d660 layout");
-static_assert(offsetof(Struct_140d8d660, unk70) == 0x70, "Struct_140d8d660 layout");
+static_assert(offsetof(Struct_140d8d660, textFieldFlags) == 0x70, "Struct_140d8d660 layout");
 static_assert(offsetof(Struct_140d8d660, unk74) == 0x74, "Struct_140d8d660 layout");

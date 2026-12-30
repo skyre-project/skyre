@@ -682,7 +682,7 @@ void UI3DSceneManager::DrawUIElements(int requestedScheme /* src: GUESS (medium)
     g_ToggleEarlyZ_Execute_flag = prevFlag00;
 
     // shadow path is only taken when the scene node's flag is set
-    bool shadowEnabled = (((Struct_14101e4e0*)((*(char**)&((ImageSpaceManager*)ImageSpaceManager_pInstance)->BSImagespaceShaderISTemporalAA)))->unk18 != 0 && requestedScheme != 6 && requestedScheme != 3);  // src: GUESS (low)
+    bool shadowEnabled = (((Struct_14101e4e0*)((*(char**)&((ImageSpaceManager*)ImageSpaceManager_pInstance)->BSImagespaceShaderISTemporalAA)))->isEnabled != 0 && requestedScheme != 6 && requestedScheme != 3);  // src: GUESS (low)
     sub_14101cb50(g_BSGraphics_ShadowSampleSet, renderCamera, shadowEnabled, 1);
     UpdatePreviousFrameHistory(g_BSGraphics_ShadowSampleSet);
     unsigned int shadowFlags = shadowEnabled;  // src: GUESS (low)
@@ -810,7 +810,7 @@ void UI3DSceneManager::DrawUIElements(int requestedScheme /* src: GUESS (medium)
         ImageSpaceManager_RenderEffectPasses(ImageSpaceManager_pInstance, 1, 0, 0);
         renderResult = 0;
     } else if (shadowEnabled && requestedScheme != 4) {
-        ((Struct_14101e4e0*)((*(char**)&((ImageSpaceManager*)ImageSpaceManager_pInstance)->BSImagespaceShaderISTemporalAA)))->unk2C = 2;
+        ((Struct_14101e4e0*)((*(char**)&((ImageSpaceManager*)ImageSpaceManager_pInstance)->BSImagespaceShaderISTemporalAA)))->renderMode = 2;
     }
     ((Struct_1409899c0_ret*)(ImageSpaceManager_GetDepthOfFieldParams(ImageSpaceManager_pInstance)))->isBlurEnabled = savedFlag148;
 

@@ -16,9 +16,9 @@ extern "C" void* sub_14012dbf0(TagField* self, Opaque_14012dbf0_a2* object /* sr
     __m128 color = *(__m128*)kVec4_0_0_1_1;
     self->Construct(object, 0, (const float*)&color);
     *(void**)self = (void*)TagField_vftable;
-    *(uint64_t*)&self->unk58 = 0;
-    *(uint64_t*)&self->unk60 = 0;
-    *(uint64_t*)&self->unk68 = 0;
+    *(uint64_t*)&self->tagsBegin = 0;
+    *(uint64_t*)&self->tagsEnd = 0;
+    *(uint64_t*)&self->tagsCapacityEnd = 0;
     *(unsigned*)((char*)(void*)&self->left) = 0x45002000u;
     *(unsigned*)((char*)(void*)&self->top) = 0x437A0000u;
     *(unsigned*)((char*)(void*)&self->right) = 0x456A6000u;

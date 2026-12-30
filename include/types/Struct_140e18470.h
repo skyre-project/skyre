@@ -10,11 +10,11 @@
 
 
 struct Struct_140e18470 {
-    uint32_t unk00;                           // 00  std::uint32_t
+    uint32_t handleType;                      // 00  std::uint32_t  // src: GUESS (confidence: medium) (zero means the handle holds a resource)
     unsigned char _pad_4[0x4];
-    void* unk08;                              // 08
+    void* resource;                           // 08  // src: GUESS (confidence: medium) (reference-counted resource held by the handle)
 };
 
 static_assert(sizeof(Struct_140e18470) == 0x10, "Struct_140e18470 layout");
-static_assert(offsetof(Struct_140e18470, unk00) == 0x00, "Struct_140e18470 layout");
-static_assert(offsetof(Struct_140e18470, unk08) == 0x08, "Struct_140e18470 layout");
+static_assert(offsetof(Struct_140e18470, handleType) == 0x00, "Struct_140e18470 layout");
+static_assert(offsetof(Struct_140e18470, resource) == 0x08, "Struct_140e18470 layout");

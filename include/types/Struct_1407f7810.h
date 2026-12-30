@@ -19,10 +19,10 @@ struct Struct_1407f7810 {
     unsigned char _pad_28[0x8];
     uint32_t unk30;                           // 30  std::uint32_t
     unsigned char _pad_34[0x4];
-    uint64_t unk38;                           // 38  std::uint64_t
+    uint64_t projectileHandles;               // 38  std::uint64_t  // src: GUESS (confidence: medium) (array of handles resolved to projectiles)
     uint32_t unk40;                           // 40  std::uint32_t
     unsigned char _pad_44[0x4];
-    uint32_t unk48;                           // 48  std::uint32_t
+    uint32_t projectileHandleCount;           // 48  std::uint32_t  // src: GUESS (confidence: medium) (bound of the loop over the projectile handles)
     unsigned char _pad_4C[0x4];
     uint8_t unk50[8];                         // 50  std::uint8_t [0x8]
     uint64_t unk58;                           // 58  std::uint64_t
@@ -36,9 +36,9 @@ static_assert(offsetof(Struct_1407f7810, unk08) == 0x08, "Struct_1407f7810 layou
 static_assert(offsetof(Struct_1407f7810, unk18) == 0x18, "Struct_1407f7810 layout");
 static_assert(offsetof(Struct_1407f7810, unk20) == 0x20, "Struct_1407f7810 layout");
 static_assert(offsetof(Struct_1407f7810, unk30) == 0x30, "Struct_1407f7810 layout");
-static_assert(offsetof(Struct_1407f7810, unk38) == 0x38, "Struct_1407f7810 layout");
+static_assert(offsetof(Struct_1407f7810, projectileHandles) == 0x38, "Struct_1407f7810 layout");
 static_assert(offsetof(Struct_1407f7810, unk40) == 0x40, "Struct_1407f7810 layout");
-static_assert(offsetof(Struct_1407f7810, unk48) == 0x48, "Struct_1407f7810 layout");
+static_assert(offsetof(Struct_1407f7810, projectileHandleCount) == 0x48, "Struct_1407f7810 layout");
 static_assert(offsetof(Struct_1407f7810, unk50) == 0x50, "Struct_1407f7810 layout");
 static_assert(offsetof(Struct_1407f7810, unk58) == 0x58, "Struct_1407f7810 layout");
 static_assert(offsetof(Struct_1407f7810, unk68) == 0x68, "Struct_1407f7810 layout");

@@ -44,10 +44,10 @@ int NiAnimationKey::LoadBinary(NiStream* self /* src: GUESS (high) */) {
 int NiAnimationKey::SaveBinary(Struct_140f60230* self /* src: GUESS (medium) */, void* input__p) {
     SKD_FN(140f60230);
     Opaque_140f60230_input* input /* src: GUESS (low) */ = (Opaque_140f60230_input*)input__p;
-    Struct_140f6ebf0* obj = self->unk2A0;  // src: GUESS (medium)
+    Struct_140f6ebf0* obj = self->outputStream;  // src: GUESS (medium)
     int count = 4;  // src: GUESS (medium)
-    int result = ((int (*)(void*, void*, int, int*, int))(obj->unk18))(obj, input, 4, &count, 1);  // src: GUESS (medium)
-    obj->unk08 += result;
+    int result = ((int (*)(void*, void*, int, int*, int))(obj->writeFunction))(obj, input, 4, &count, 1);  // src: GUESS (medium)
+    obj->position += result;
     return result;
 }
 

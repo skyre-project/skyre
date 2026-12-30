@@ -54,11 +54,11 @@ void ActorValueStorage::ClearBaseValues() {
     SKD_FN(1406e3430);
     Struct_1406e2c00* self = (Struct_1406e2c00*)this;
     TagScope tag(0x68);
-    if (self->unk08) {
+    if (self->baseValues) {
         LockG lk(AVLock);
-        Opaque_1406e3430_mem* mem = (Opaque_1406e3430_mem*)self->unk08;  // src: GUESS (medium) pointer stored at +8, freed below
+        Opaque_1406e3430_mem* mem = (Opaque_1406e3430_mem*)self->baseValues;  // src: GUESS (medium) pointer stored at +8, freed below
         MMFree(mem);
-        self->unk08 = 0;
+        self->baseValues = 0;
     }
     BSFixedString_write(self, str_Empty_19);
 }

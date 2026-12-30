@@ -79,4 +79,4 @@ static_assert(offsetof(BGSArtObjectCloneTask, entryCapacity) == 0x58, "BGSArtObj
 static_assert(offsetof(BGSArtObjectCloneTask, entryData) == 0x60, "BGSArtObjectCloneTask layout");
 static_assert(offsetof(BGSArtObjectCloneTask, unk70) == 0x70, "BGSArtObjectCloneTask layout");
 static_assert(offsetof(BGSArtObjectCloneTask, artObject) == 0x78, "BGSArtObjectCloneTask layout");
-static_assert(offsetof(BGSArtObjectCloneTask, unk80) == 0x80, "BGSArtObjectCloneTask layout");
+static_assert(offsetof(BGSArtObjectCloneTask, entryCount) == 0x80, "BGSArtObjectCloneTask layout");

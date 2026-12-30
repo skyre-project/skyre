@@ -24,19 +24,19 @@ extern "C" void sub_140dbf990(Struct_140dbf990_a1* self, GRefCountCollector_323*
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk90, (char*)prcc);
     Struct_140dbf7f0* unk78 = (Struct_140dbf7f0*)self->unk78;
     if (unk78) {
-        if ((--unk78->unk10) & 0x3ffffff) {
+        if ((--unk78->refCountAndFlags) & 0x3ffffff) {
             GRefCountBaseGC_323_ReleaseInternal((char*)unk78);
         } else {
             GRefCountCollector_323_RemoveFromRoots(prcc, (char*)unk78);
-            unsigned unk10 = unk78->unk10 | 0x4000000u;
-            unk78->unk10 = unk10;
+            unsigned unk10 = unk78->refCountAndFlags | 0x4000000u;
+            unk78->refCountAndFlags = unk10;
             if (!(unk10 & 0x8000000u)) {
-                unk78->unk18 = (char*)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
-                unk78->unk08 = (char*)prcc->pLastPtr->pNext;
+                unk78->prev = (char*)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
+                unk78->next = (char*)prcc->pLastPtr->pNext;
                 *(char**)&((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev = (char*)unk78;
                 *(char**)&prcc->pLastPtr->pNext = (char*)unk78;
                 prcc->pLastPtr = (GRefCountBaseGC_323*)unk78;
-                unk78->unk10 |= 0x8000000u;
+                unk78->refCountAndFlags |= 0x8000000u;
             }
         }
     }

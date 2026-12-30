@@ -64,11 +64,11 @@ extern "C" __int64 sub_140decb10(Struct_140de83d0* hashSet /* src: GUESS (low) *
         } while (cap);
     }
 
-    if (self->unk00) {
+    if (self->table) {
         unsigned __int64 byteOff = 0;
-        unsigned __int64 count = *(unsigned __int64*)((long long)self->unk00 + 8) + 1;
+        unsigned __int64 count = *(unsigned __int64*)((long long)self->table + 8) + 1;
         do {
-            __int64 oldTable = self->unk00;
+            __int64 oldTable = self->table;
             if (*(unsigned __int64*)(oldTable + byteOff + 0x10) != 0xFFFFFFFFFFFFFFFEULL) {
                 Struct_140decb10_srcEntry* srcEntry = (Struct_140decb10_srcEntry*)(oldTable + byteOff + 0x20);
                 unsigned __int64 strNode = srcEntry->key & ~3ULL;
@@ -109,7 +109,7 @@ extern "C" __int64 sub_140decb10(Struct_140de83d0* hashSet /* src: GUESS (low) *
                         tbl[slotOff + 2] = freeIdx;
                     } else {
                         Struct_140de83d0* prevLink = (Struct_140de83d0*)&tbl[natHash * 4 + 2];
-                        for (unsigned __int64 next = prevLink->unk00; next != idx; next = prevLink->unk00)
+                        for (unsigned __int64 next = prevLink->table; next != idx; next = prevLink->table)
                             prevLink = (Struct_140de83d0*)&tbl[next * 4 + 2];
 
                         tbl[freeOff + 2] = curNext;
@@ -118,7 +118,7 @@ extern "C" __int64 sub_140decb10(Struct_140de83d0* hashSet /* src: GUESS (low) *
                         tbl[freeOff + 3] = tbl[slotOff + 3];
                         GStringLH_CopyConstructHelper(freeSlot + 4, curSlot + 4);
                         *((unsigned int*)freeSlot + 10) = *((unsigned int*)curSlot + 10);
-                        prevLink->unk00 = freeIdx;
+                        prevLink->table = freeIdx;
                         srcEntry = (Struct_140decb10_srcEntry*)(oldTable + byteOff + 0x20);
                         GString_assign_fd1f0(curSlot + 4, srcEntry);
                         *((unsigned int*)curSlot + 10) = srcEntry->mappedValue;
@@ -141,10 +141,10 @@ extern "C" __int64 sub_140decb10(Struct_140de83d0* hashSet /* src: GUESS (low) *
         } while (count);
 
         void* a = GMemory_pGlobalHeap;
-        (*(void(__fastcall**)(void*, __int64))(*(char**)a + 0x60))(a, self->unk00);
+        (*(void(__fastcall**)(void*, __int64))(*(char**)a + 0x60))(a, self->table);
     }
 
-    self->unk00 = (__int64)newTable;
+    self->table = (__int64)newTable;
     newTable = nullptr;
     return GHashSetBase_dtor_e74f0(&newTable);
 }

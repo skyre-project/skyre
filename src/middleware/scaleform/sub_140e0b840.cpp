@@ -22,6 +22,6 @@ extern "C" void sub_140e0b840(GFxSwfLoadContext* self, const unsigned* tagType) 
         GFxLogBase_GFxLoadProcess_LogError((char*)self + kLogOffset, str_GFxDefineFontInfoLoaderCanTFind, fontId);
         return;
     }
-    void* stream = self->unk3E8 ? (void*)self->unk3E8 : (char*)self + kOwnStreamOffset;
+    void* stream = self->overrideStream ? (void*)self->overrideStream : (char*)self + kOwnStreamOffset;
     GFxFontData_ReadFontInfo(fontData, stream, *tagType);
 }

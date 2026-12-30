@@ -61,7 +61,7 @@ void** TESTrapListener::Destruct_140407920() {
     (*(void**)this) = TESTrapListener_vftable;
     (*(void**)((char*)(this) + 0x10)) = TESTrapListener_vftable_bhkTrapListener;
     this->__vftable_hkpPhantomListener_ = TESTrapListener_vftable_hkpPhantomListener;
-    Struct_140407920_node* node = (Struct_140407920_node*)this->unk30;  // src: GUESS (medium) head of listener list
+    Struct_140407920_node* node = (Struct_140407920_node*)this->triggerHead;  // src: GUESS (medium) head of listener list
     Struct_140407920_node* next;  // src: GUESS (medium) next list node
     // walk the listener list, destroying each node (deleting flag 1)
     if (node) {
@@ -71,7 +71,7 @@ void** TESTrapListener::Destruct_140407920() {
             node = next;
         } while (next);
     }
-    this->unk30 = 0;
+    this->triggerHead = 0;
     this->__vftable_hkpPhantomListener_ = hkpPhantomListener_vftable;
     BSTList_NiPointer_bhkEntity_BSTListHeapAllocator_dtor(&this->trackedObjects);
     (*(void**)((char*)(this) + 0x10)) = hkpEntityListener_vftable;
@@ -82,7 +82,7 @@ void** TESTrapListener::Destruct_140407920() {
 // sub_140407bc0 -- find node by id in singly linked list, notify (unless flag), clear its count and drain its pending queue.
 void TESTrapListener::UnregisterTrap(int* targetId /* src: GUESS (medium) */) {
     SKD_FN(140407bc0);
-    TrapListenerNode* node = this->unk30;  // src: GUESS (medium)
+    TrapListenerNode* node = this->triggerHead;  // src: GUESS (medium)
     if (!node) return;
     while (node->trapId != *targetId) {
         node = node->next;

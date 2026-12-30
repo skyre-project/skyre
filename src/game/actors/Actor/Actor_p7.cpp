@@ -3450,15 +3450,15 @@ void Actor::HideDroppedItems() {
                 if (!((unsigned char (*)(char*))TESObjectREFR_GetQuestObject)((char*)ref))
                     TESObjectREFR_MarkAsDeleted((char*)ref);
             }
-            Struct_140676610* nextNode = node->unk08;  // src: GUESS (medium) (next node in the list)
+            Struct_140676610* nextNode = node->next;  // src: GUESS (medium) (next node in the list)
             if (nextNode) {
-                node->unk08 = nextNode->unk08;
-                node->unk00 = nextNode->unk00;
-                nextNode->unk08 = 0;
-                nextNode->unk00 = 0;
+                node->next = nextNode->next;
+                node->itemHandle = nextNode->itemHandle;
+                nextNode->next = 0;
+                nextNode->itemHandle = 0;
                 operator_delete_sized(nextNode, 0x10);
             } else {
-                node->unk00 = 0;
+                node->itemHandle = 0;
             }
             if (ref) {
                 long oldCount = _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1);  // src: GUESS (medium) (refcount decrement)
@@ -7203,11 +7203,11 @@ void Actor::EquipObject(TESForm* item /* src: GUESS (medium) */, Struct_1406de92
     unsigned short uniqueID = 0;  // src: GUESS (medium)
     unsigned int origRefFormID = 0;  // src: GUESS (medium)
 
-    if (params->unk00) {
+    if (params->extraDataList) {
         unsigned int dummy32 = 0;  // src: GUESS (low)
-        ExtraDataList_GetUniqueID((BaseExtraList*)params->unk00, &uniqueID, &dummy32);
+        ExtraDataList_GetUniqueID((BaseExtraList*)params->extraDataList, &uniqueID, &dummy32);
         unsigned int h = 0;  // src: GUESS (low)
-        unsigned* hp = ExtraDataList_GetContainerReferenceHandle((BaseExtraList*)params->unk00, &h);  // src: GUESS (low)
+        unsigned* hp = ExtraDataList_GetContainerReferenceHandle((BaseExtraList*)params->extraDataList, &h);  // src: GUESS (low)
         RefPtr_1406b2570 ref;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(hp, &ref.p);
         if (ref.p) {
@@ -7223,9 +7223,9 @@ void Actor::EquipObject(TESForm* item /* src: GUESS (medium) */, Struct_1406de92
 
     unsigned char formType = item->formType;  // src: GUESS (medium)
     if (formType == 0x2A) {
-        if (!params->unk00)
+        if (!params->extraDataList)
             goto check_count;
-        if (ExtraDataList_HasQuestObjectAlias(params->unk00)) {
+        if (ExtraDataList_HasQuestObjectAlias(params->extraDataList)) {
             unsigned int h = 0;  // src: GUESS (low)
             unsigned* hp = this->GetHandle(&h);  // src: GUESS (low)
             RefPtr_1406b2570 ref;
@@ -7237,8 +7237,8 @@ void Actor::EquipObject(TESForm* item /* src: GUESS (medium) */, Struct_1406de92
         }
     }
 
-    if (params->unk00) {
-        if (ExtraDataList_GetCanNotWear((char*)params->unk00) && !(((Struct_1406b2570_params*)params)->forceEquip)) {
+    if (params->extraDataList) {
+        if (ExtraDataList_GetCanNotWear((char*)params->extraDataList) && !(((Struct_1406b2570_params*)params)->forceEquip)) {
             if (((char*)this) == (char*)TESObjectREFR_pPlayerRefr) {
                 SendHUDMessage_ShowHUDMessage(sCantEquipGeneric, nullptr, true);
             }
@@ -7251,8 +7251,8 @@ check_count:
     int itemCount = inv->GetObjectCount(item);  // src: GUESS (medium)
 
     if ((unsigned char)(item->formType - 0x29) > 1u) {
-        if (params->unk00) {
-            if (ExtraDataList_IsWorn((char*)params->unk00, 0, isLeftHand))
+        if (params->extraDataList) {
+            if (ExtraDataList_IsWorn((char*)params->extraDataList, 0, isLeftHand))
                 return;
         }
     }
@@ -7275,10 +7275,10 @@ check_count:
                 (((Struct_1406b2570_params*)params)->count) = 1;
             }
         }
-        this->AddWornItem((TESBoundObject*)item, count, (void**)params->unk00, (((Struct_1406b2570_params*)params)->forceEquip), true, isLeftHand);
+        this->AddWornItem((TESBoundObject*)item, count, (void**)params->extraDataList, (((Struct_1406b2570_params*)params)->forceEquip), true, isLeftHand);
         ActorItemEquipped_NotifyOfEquip(item, this);
         this->OnArmorActorValueChanged();
-        BaseExtraList* extra = (BaseExtraList*)params->unk00;  // src: GUESS (medium)
+        BaseExtraList* extra = (BaseExtraList*)params->extraDataList;  // src: GUESS (medium)
         if (!extra) {
             AIProcess* proc = (AIProcess*)(*(void**)&this->currentProcess);  // src: GUESS (medium)
             if (proc) {
@@ -7293,7 +7293,7 @@ check_count:
     }
 
     case 0x32: {
-        this->AddWornItem((TESBoundObject*)item, count, (void**)params->unk00, (((Struct_1406b2570_params*)params)->forceEquip), false, false);
+        this->AddWornItem((TESBoundObject*)item, count, (void**)params->extraDataList, (((Struct_1406b2570_params*)params)->forceEquip), false, false);
         ActorItemEquipped_NotifyOfEquip(item, this);
         Actor_ClearWeaponAbilityFlags(((char*)g_pPlayer), 0xFF);
         this->OnArmorActorValueChanged();
@@ -7302,15 +7302,15 @@ check_count:
 
     case 0x1A: {
         this->OnArmorActorValueChanged();
-        char ok = sub_1406d5d50(this, item, params->unk00);  // src: GUESS (medium)
+        char ok = sub_1406d5d50(this, item, params->extraDataList);  // src: GUESS (medium)
         if (ok) {
             unsigned int c = (((Struct_1406b2570_params*)params)->count);  // src: GUESS (low)
             if (c > 1) {
                 c = 1;
                 (((Struct_1406b2570_params*)params)->count) = 1;
             }
-            if (this->AddWornItem((TESBoundObject*)item, c, (void**)params->unk00, (((Struct_1406b2570_params*)params)->forceEquip), false, false)) {
-                this->UpdateArmorAbility((TESBoundObject*)item, (BaseExtraList*)params->unk00);
+            if (this->AddWornItem((TESBoundObject*)item, c, (void**)params->extraDataList, (((Struct_1406b2570_params*)params)->forceEquip), false, false)) {
+                this->UpdateArmorAbility((TESBoundObject*)item, (BaseExtraList*)params->extraDataList);
                 Actor* key = this;  // src: GUESS (low)
                 sub_1406b84a0(ProcessLists_pInstance, (unsigned long long*)&key);
                 ActorItemEquipped_NotifyOfEquip(item, this);
@@ -7332,25 +7332,25 @@ check_count:
             Actor_PlaySoundByEditorName(this, soundHandle, "ITMTorchHeldEquip", nullptr, soundFlags);
         }
         bool play = (params->unk10 != nullptr) ? isLeftHand : true;  // src: GUESS (low)
-        this->AddWornItem((TESBoundObject*)item, (((Struct_1406b2570_params*)params)->count), (void**)params->unk00, (((Struct_1406b2570_params*)params)->forceEquip), true, play);
+        this->AddWornItem((TESBoundObject*)item, (((Struct_1406b2570_params*)params)->count), (void**)params->extraDataList, (((Struct_1406b2570_params*)params)->forceEquip), true, play);
         ActorItemEquipped_NotifyOfEquip(item, this);
         goto post_equip_check;
     }
 
     case 0x2A: {
-        this->AddWornItem((TESBoundObject*)item, count, (void**)params->unk00, (((Struct_1406b2570_params*)params)->forceEquip), false, false);
+        this->AddWornItem((TESBoundObject*)item, count, (void**)params->extraDataList, (((Struct_1406b2570_params*)params)->forceEquip), false, false);
         ActorItemEquipped_NotifyOfEquip(item, this);
         goto post_equip_check;
     }
 
     case 0x17: {
-        if (params->unk00 && ExtraDataList_HasQuestObjectAlias(params->unk00)) {
+        if (params->extraDataList && ExtraDataList_HasQuestObjectAlias(params->extraDataList)) {
             if (((char*)this) != (char*)TESObjectREFR_pPlayerRefr)
                 goto send_quest_event;
             SendHUDMessage_ShowHUDMessage(sNoEatQuestItem, nullptr, true);
             goto post_equip_check;
         }
-        this->AddWornItem((TESBoundObject*)item, (((Struct_1406b2570_params*)params)->count), (void**)params->unk00, (((Struct_1406b2570_params*)params)->forceEquip), false, isLeftHand);
+        this->AddWornItem((TESBoundObject*)item, (((Struct_1406b2570_params*)params)->count), (void**)params->extraDataList, (((Struct_1406b2570_params*)params)->forceEquip), false, isLeftHand);
         ActorItemEquipped_NotifyOfEquip(item, this);
         goto post_equip_check;
     }
@@ -7365,7 +7365,7 @@ check_count:
             char* mgr = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
             ScriptEventSourceHolder_SendEquipEvent(mgr, &ref.p, itemFormID, uniqueID, origRefFormID, 1);
         }
-        if (params->unk00 && ExtraDataList_HasQuestObjectAlias(params->unk00)) {
+        if (params->extraDataList && ExtraDataList_HasQuestObjectAlias(params->extraDataList)) {
             if (((char*)this) == (char*)TESObjectREFR_pPlayerRefr) {
                 SendHUDMessage_ShowHUDMessage(sNoEatQuestItem, nullptr, true);
             }
@@ -7375,11 +7375,11 @@ check_count:
         unsigned int itemFormID = item->formID;  // src: GUESS (medium)
         unsigned int ingOrigRefID = 0;  // src: GUESS (medium)
         unsigned short ingUniqueID = 0;  // src: GUESS (medium)
-        if (params->unk00) {
+        if (params->extraDataList) {
             unsigned int dummy32 = 0;  // src: GUESS (low)
-            ExtraDataList_GetUniqueID((BaseExtraList*)params->unk00, &ingUniqueID, &dummy32);
+            ExtraDataList_GetUniqueID((BaseExtraList*)params->extraDataList, &ingUniqueID, &dummy32);
             unsigned int h = 0;  // src: GUESS (low)
-            unsigned* hp = ExtraDataList_GetContainerReferenceHandle((BaseExtraList*)params->unk00, &h);  // src: GUESS (low)
+            unsigned* hp = ExtraDataList_GetContainerReferenceHandle((BaseExtraList*)params->extraDataList, &h);  // src: GUESS (low)
             RefPtr_1406b2570 ref;
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(hp, &ref.p);
             if (ref.p)
@@ -7396,14 +7396,14 @@ check_count:
         ev.origRefFormID = ingOrigRefID;
         ev.uniqueID = ingUniqueID;
         BSTEventSource_SendEvent_413e0(mgr + 0x318, &ev);
-        Actor_Eat(this, (char*)item, params->unk00);
+        Actor_Eat(this, (char*)item, params->extraDataList);
         ((void (*)(void*, void*, unsigned int, bool))(*(const Actor_vtbl**)(this))->PlayPickUpSound)(this, item, 1, true);
         ActorItemEquipped_NotifyOfEquip(item, this);
         return;
     }
 
     case 0x2E: {
-        if (params->unk00 && ExtraDataList_HasQuestObjectAlias(params->unk00)) {
+        if (params->extraDataList && ExtraDataList_HasQuestObjectAlias(params->extraDataList)) {
             if (((char*)this) != (char*)TESObjectREFR_pPlayerRefr)
                 goto send_quest_event;
             SendHUDMessage_ShowHUDMessage(sNoEatQuestItem, nullptr, true);
@@ -7413,11 +7413,11 @@ check_count:
         unsigned int itemFormID = item->formID;  // src: GUESS (medium)
         unsigned int alchOrigRefID = 0;  // src: GUESS (medium)
         unsigned short alchUniqueID = 0;  // src: GUESS (medium)
-        if (params->unk00) {
+        if (params->extraDataList) {
             unsigned int dummy32 = 0;  // src: GUESS (low)
-            ExtraDataList_GetUniqueID((BaseExtraList*)params->unk00, &alchUniqueID, &dummy32);
+            ExtraDataList_GetUniqueID((BaseExtraList*)params->extraDataList, &alchUniqueID, &dummy32);
             unsigned int h = 0;  // src: GUESS (low)
-            unsigned* hp = ExtraDataList_GetContainerReferenceHandle((BaseExtraList*)params->unk00, &h);  // src: GUESS (low)
+            unsigned* hp = ExtraDataList_GetContainerReferenceHandle((BaseExtraList*)params->extraDataList, &h);  // src: GUESS (low)
             RefPtr_1406b2570 ref;
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(hp, &ref.p);
             if (ref.p)
@@ -7450,7 +7450,7 @@ check_count:
             Opaque_1406b2570_m* m = (Opaque_1406b2570_m*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (low)
             ScriptEventSourceHolder_SendEquipEvent((char*)m, &ref.p, fID, uniqueID, origRefFormID, 1);
         }
-        if (this->DrinkPotion((AlchemyItem*)item, (ExtraDataList*)params->unk00)) {
+        if (this->DrinkPotion((AlchemyItem*)item, (ExtraDataList*)params->extraDataList)) {
             ((void (*)(void*, void*, unsigned int, bool))(*(const Actor_vtbl**)(this))->PlayPickUpSound)(this, item, 1, true);
             ActorItemEquipped_NotifyOfEquip(item, this);
         }

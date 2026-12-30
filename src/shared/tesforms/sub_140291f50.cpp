@@ -141,7 +141,7 @@ extern "C" void sub_140291f50(Struct_140291f50_owner* owner /* src: GUESS (low) 
     Struct_140291f50* const self_ = (Struct_140291f50*)owner;
     LockGuard guard((volatile unsigned long*)&owner->unk90);
 
-    unsigned int count = self_->unkD4 - self_->unkD8;
+    unsigned int count = self_->gridTableCapacity - self_->gridTableFreeCount;
 
     ScrapVector vec;
     {

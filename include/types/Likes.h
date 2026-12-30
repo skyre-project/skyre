@@ -45,8 +45,8 @@ struct Likes : public UI_element {
 
     int32_t unk50;                            // 50  std::int32_t
     unsigned char _pad_54[0x4];
-    void* unk58;                              // 58
-    UI_Text3* unk60;                          // 60  (retail code: UI_Text3)
+    void* icon;                               // 58  // src: GUESS (confidence: medium) (image child created beside the text)
+    UI_Text3* label;                          // 60  (retail code: UI_Text3)  // src: GUESS (confidence: medium) (text child created beside the image)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Construct(void* parentWidget /* src: GUESS (medium) */);           // sub_140119320
@@ -69,5 +69,5 @@ static_assert(offsetof(Likes, childrenBegin) == 0x38, "Likes layout");
 static_assert(offsetof(Likes, childrenEnd) == 0x40, "Likes layout");
 static_assert(offsetof(Likes, childrenCapacityEnd) == 0x48, "Likes layout");
 static_assert(offsetof(Likes, unk50) == 0x50, "Likes layout");
-static_assert(offsetof(Likes, unk58) == 0x58, "Likes layout");
-static_assert(offsetof(Likes, unk60) == 0x60, "Likes layout");
+static_assert(offsetof(Likes, icon) == 0x58, "Likes layout");
+static_assert(offsetof(Likes, label) == 0x60, "Likes layout");

@@ -39,10 +39,10 @@ extern "C" void AtExit_BSFixedString_41290();  // 141741290
 
 extern "C" void** sub_141498b60(Struct_1409bd620* slot /* src: GUESS (low) */) {
     // Fast path: the slot already caches an instance (or a second cached one).
-    Struct_141498b60_cached* cached = (Struct_141498b60_cached*)slot->unk00;  // src: GUESS (medium)
+    Struct_141498b60_cached* cached = (Struct_141498b60_cached*)slot->primaryScript;  // src: GUESS (medium)
     if (cached)
         return (void**)&cached->unk08;
-    cached = (Struct_141498b60_cached*)slot->unk08;
+    cached = (Struct_141498b60_cached*)slot->fallbackScript;
     if (cached)
         return (void**)&cached->unk08;
     try {

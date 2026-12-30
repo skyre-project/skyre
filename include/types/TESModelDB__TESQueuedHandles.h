@@ -71,4 +71,4 @@ static_assert(offsetof(TESModelDB__TESQueuedHandles, entryCapacity) == 0x58, "TE
 static_assert(offsetof(TESModelDB__TESQueuedHandles, entryData) == 0x60, "TESModelDB__TESQueuedHandles layout");
 static_assert(offsetof(TESModelDB__TESQueuedHandles, unk70) == 0x70, "TESModelDB__TESQueuedHandles layout");
 static_assert(offsetof(TESModelDB__TESQueuedHandles, artObject) == 0x78, "TESModelDB__TESQueuedHandles layout");
-static_assert(offsetof(TESModelDB__TESQueuedHandles, unk80) == 0x80, "TESModelDB__TESQueuedHandles layout");
+static_assert(offsetof(TESModelDB__TESQueuedHandles, entryCount) == 0x80, "TESModelDB__TESQueuedHandles layout");

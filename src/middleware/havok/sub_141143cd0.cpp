@@ -69,12 +69,12 @@ __forceinline void Free(void* p, unsigned bytes) {
 
 extern "C" void sub_141143cd0(Struct_141140bb0* mesh /* src: GUESS (medium) */, float padScale /* src: GUESS (medium) */) {
     hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_clear(((Struct_141143cd0_a1*)mesh)->tree);
-    int count = mesh->unk38;
+    int count = mesh->triangleCount;
     Arr boxes = {0, 0, 0x80000000u};
     Arr nodes = {0, 0, 0x80000000u};
     if (count > 0)
         hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &boxes, count, 0x20);
-    int need = mesh->unk38;
+    int need = mesh->triangleCount;
     int have = nodes.cap & 0x3FFFFFFF;
     if (have < need) {
         int dbl = 2 * have;
@@ -83,7 +83,7 @@ extern "C" void sub_141143cd0(Struct_141140bb0* mesh /* src: GUESS (medium) */, 
         hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &nodes, need, 8);
     }
     int idx = 0;
-    for (Struct_141143cd0_n* n = (Struct_141143cd0_n*)mesh->unk30; n; n = (Struct_141143cd0_n*)*(char**)n) {
+    for (Struct_141143cd0_n* n = (Struct_141143cd0_n*)mesh->triangleHead; n; n = (Struct_141143cd0_n*)*(char**)n) {
         void* pts[3];
         pts[0] = n->vertexA + 0x20;
         pts[1] = n->vertexB + 0x20;
@@ -130,7 +130,7 @@ extern "C" void sub_141143cd0(Struct_141140bb0* mesh /* src: GUESS (medium) */, 
     }
     Arr remap = {0, 0, 0x80000000u};
     hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_build(((Struct_141143cd0_a1*)mesh)->tree, boxes.data, nodes.data, boxes.size, &remap);
-    for (Struct_141143cd0_n* n = (Struct_141143cd0_n*)mesh->unk30; n; n = (Struct_141143cd0_n*)*(char**)n) {
+    for (Struct_141143cd0_n* n = (Struct_141143cd0_n*)mesh->triangleHead; n; n = (Struct_141143cd0_n*)*(char**)n) {
         int v = n->index;
         if (v != 0x7FFFFFFF)
             n->index = ((int*)remap.data)[v];

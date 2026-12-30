@@ -35,7 +35,7 @@ extern "C" __int64 sub_140ec1e70(Struct_140ec1e70_handleTable* handleTable /* sr
         Struct_140ec2020* slot = (Struct_140ec2020*)(result + 8ull * i);  // src: GUESS (medium)
         Struct_140ec2020* block = (Struct_140ec2020*)slot->unk00;  // src: GUESS (medium)
         if (block) {
-            for (unsigned h = 0; h < block->unk08; ++h)  // src: GUESS (low)
+            for (unsigned h = 0; h < block->handleCount; ++h)  // src: GUESS (low)
                 CloseHandle(((void**)(block->unk00))[h]);
             FreeAndNullifySlot(block);
             result = ((__int64 (*)(void*, unsigned))operator_delete_sized)(block, 0x10);

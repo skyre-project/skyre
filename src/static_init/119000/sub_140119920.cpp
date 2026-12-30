@@ -24,9 +24,9 @@ extern "C" void ReleaseEntryArray_0bf00(void* p);  // 14010bf00
 
 extern "C" void* sub_140119920(DownloadProgressBar* progressBar /* src: GUESS (medium) */, char freeFlag /* src: GUESS (medium) */) {
     *(void**)progressBar = (void*)DownloadProgressBar_vftable;
-    Struct_140119920_rbx* rbx = (Struct_140119920_rbx*)*(char**)&progressBar->unk88;
+    Struct_140119920_rbx* rbx = (Struct_140119920_rbx*)*(char**)&progressBar->callbacks;
     if (rbx) {
-        unsigned n = progressBar->unk88.size;
+        unsigned n = progressBar->callbacks.size;
         if (n) {
             char* p = (char*)&rbx->unk08;
             unsigned i = n;
@@ -37,10 +37,10 @@ extern "C" void* sub_140119920(DownloadProgressBar* progressBar /* src: GUESS (m
                 --i;
             } while (i);
         }
-        BSTArrayHeapAllocator_Deallocate((void**)&progressBar->unk88);
-        progressBar->unk88.size = 0;
+        BSTArrayHeapAllocator_Deallocate((void**)&progressBar->callbacks);
+        progressBar->callbacks.size = 0;
     }
-    ReleaseEntryArray_0bf00((char*)&progressBar->unk88);
+    ReleaseEntryArray_0bf00((char*)&progressBar->callbacks);
     char* b = *(char**)&progressBar->unk78;
     if (b) {
         if (MemoryManager_Instance_uiinitFence != 2)

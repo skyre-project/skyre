@@ -101,8 +101,8 @@ extern "C" unsigned sub_14148f100(unsigned long long* set /* src: GUESS (medium)
                     if (typeBits & 1) {
                     L37:
                         refCountedPointer = (Struct_1414d3850**)BSScript_Variable_AsArrayReference(cursor);
-                        node = (unsigned long long*)&ctx->unk10;
-                        node = (unsigned long long*)ctx->unk10;
+                        node = (unsigned long long*)&ctx->head;
+                        node = (unsigned long long*)ctx->head;
                         curRefCountedPointer = refCountedPointer;
                         targetKey = (unsigned long long)*refCountedPointer;
                         i = (unsigned long long)*refCountedPointer;
@@ -112,7 +112,7 @@ extern "C" unsigned sub_14148f100(unsigned long long* set /* src: GUESS (medium)
                         }
                         /* table walk: look up key v24 in the sorted tables hanging off ctx */
                         {
-                            unsigned long long* tbl = (unsigned long long*)ctx->unk10;
+                            unsigned long long* tbl = (unsigned long long*)ctx->head;
                             while (tbl) {
                                 Struct_14148f100_cur* cur = (Struct_14148f100_cur*)tbl;
                                 unk68 = cur->count;

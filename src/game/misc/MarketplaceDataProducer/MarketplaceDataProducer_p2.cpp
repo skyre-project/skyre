@@ -36,11 +36,11 @@ void MarketplaceDataProducer::SetDataRef(unsigned long long* newRef /* src: GUES
     if (*newRef)
         RefCountImpl_AddRef((void*)*newRef);
     unsigned long long refCopy = *newRef;  // src: GUESS (low)
-    TextureCreator_StartImageCreationThread((void*)this->unk08, &refCopy);
+    TextureCreator_StartImageCreationThread((void*)this->marketplaceMenu, &refCopy);
     sub_140586960(this);
-    SetGlobal_a7770(this->unk08);
-    ModManager_InitDownload((void*)this->unk08);
-    sub_140585ec0((void*)this->unk08);
+    SetGlobal_a7770(this->marketplaceMenu);
+    ModManager_InitDownload((void*)this->marketplaceMenu);
+    sub_140585ec0((void*)this->marketplaceMenu);
     sub_140582820();
     // Drop the extra reference taken above.
     if (*newRef)

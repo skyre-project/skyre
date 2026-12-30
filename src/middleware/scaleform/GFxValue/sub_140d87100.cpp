@@ -22,11 +22,11 @@ extern "C" void sub_140d87100(Struct_140d59770* self /* src: GUESS (medium) */, 
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)self, collector);
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk80, (char*)collector);
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk98, (char*)collector);
-    Struct_140d87100_r14* r14 = (Struct_140d87100_r14*)self->unkB0;
+    Struct_140d87100_r14* r14 = (Struct_140d87100_r14*)self->childObjects;
     if (r14) {
         unsigned long long n = r14->unk08;
         for (unsigned long long i = 0; i < n; ++i) {
-            char* v = self->unkB0;
+            char* v = self->childObjects;
             Struct_140d87100* b = (Struct_140d87100*)((char**)(*(char**)v))[i];
             if (b) {
                 if ((--*(int*)&b->refCount & 0x3ffffff) != 0) {

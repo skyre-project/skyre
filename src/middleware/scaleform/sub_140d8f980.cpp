@@ -18,25 +18,25 @@ extern "C" void GArrayDataBase_GPoint_float_Reserve(Struct_140d8f980* a, long lo
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140d8f980(Struct_140d8f980* state /* src: GUESS (low) */) {
-    s64 prev = state->unk10;  // src: GUESS (medium)
-    if ((long long)state->unk08 != 0) {
+    s64 prev = state->entryCapacity;  // src: GUESS (medium)
+    if ((long long)state->entryCount != 0) {
         if ((prev & ~1LL) != 0) {
-            if (state->unk00) {
+            if (state->entries) {
                 GMemoryHeap* releaser = GMemory_pGlobalHeap;  // src: GUESS (medium)
-                prev = ((long long (*)(void*, void*))releaser->vtbl->Free)(releaser, (void*)state->unk00);
-                state->unk00 = 0;
+                prev = ((long long (*)(void*, void*))releaser->vtbl->Free)(releaser, (void*)state->entries);
+                state->entries = 0;
             }
-            state->unk10 = 0;
-            state->unk08 = 0;
+            state->entryCapacity = 0;
+            state->entryCount = 0;
             return prev;  // src: GUESS (low)
         }
     } else {
         if (prev == 0) {
             GArrayDataBase_GPoint_float_Reserve(state, (long long*)state, 0);
-            state->unk08 = 0;
+            state->entryCount = 0;
             return prev;  // src: GUESS (low)
         }
     }
-    state->unk08 = 0;
+    state->entryCount = 0;
     return prev;  // src: GUESS (low)
 }

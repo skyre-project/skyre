@@ -67,7 +67,7 @@ extern "C" void sub_140bc8920(Struct_140bc70d0* self /* src: GUESS (medium) (buc
     list_tail = 0;
     offset = 0;
     i = 0;
-    if (self->unk08 != 0) {
+    if (self->capacity != 0) {
         do {
             sourceSlot = (P)(*(char**)self + 8ull * i);
             if (*sourceSlot && (char*)*sourceSlot != g_BSResource_EntryDB_GetOrCreateEntry_c70d0_pEntry) {
@@ -93,7 +93,7 @@ extern "C" void sub_140bc8920(Struct_140bc70d0* self /* src: GUESS (medium) (buc
                 list_tail = q.v27;
             }
             ++i;
-            unk08 = self->unk08;
+            unk08 = self->capacity;
         } while (i < (unsigned)unk08);
         if (q.v30) {
             slotEnd = q.v28b;
@@ -113,7 +113,7 @@ extern "C" void sub_140bc8920(Struct_140bc70d0* self /* src: GUESS (medium) (buc
             memset(*(void**)self, 0, 8 * unk08);
             while (index != slotEnd) {
                 unsigned* e = (unsigned*)*index;  // src: GUESS (medium) (entry being inserted, hash key at offset 0)
-                int remaining = self->unk08;
+                int remaining = self->capacity;
                 P buckets = *(P*)self;  // src: GUESS (low)
                 int mask = remaining - 1;  // src: GUESS (medium) (capacity mask)
                 u64 idx = (unsigned)(remaining - 1) & *e;  // src: GUESS (medium) (probe slot)
@@ -139,7 +139,7 @@ extern "C" void sub_140bc8920(Struct_140bc70d0* self /* src: GUESS (medium) (buc
         }
         list_head = q.v25;
     }
-    for (self->unk0C = 0; q.v30; --q.v30) {
+    for (self->removedCount = 0; q.v30; --q.v30) {
         offset += 8;
         q.v29 = offset;
         if (offset >= (unsigned long long)(list_head + 0x80)) {

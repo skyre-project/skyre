@@ -105,7 +105,7 @@ extern "C" int sub_140c5e990(StructArrayImplementation* self, Struct_140c5e990_a
     self->memberDataSize = old + 1;
     memberSlot->name = memberInfo->name;
     unk10 = memberInfo->classInfo->unk10;
-    hkDataClassImpl* obj = (hkDataClassImpl*)self->unk20;
+    hkDataClassImpl* obj = (hkDataClassImpl*)self->elementClass;
     dataWorld = (Struct_140c5e990_v11*)obj->getWorld();
     if (unk10)
         classRef = (char*)hkCachedHashMap_getWithDefault(dataWorld->classRegistry + 8, unk10, nullptr);
@@ -129,7 +129,7 @@ extern "C" int sub_140c5e990(StructArrayImplementation* self, Struct_140c5e990_a
                 (*(void (**)(void*, int, void*))(*(char**)o + 0x50))(o, index, memberInfo->initialElement);
             } else if (unk18 == 9) {
                 hkDataClass_ctor((char*)&tempClass, classRef);
-                char* q = ((Struct_140c5e990_unk20*)self->unk20)->world;
+                char* q = ((Struct_140c5e990_unk20*)self->elementClass)->world;
                 memberClass = (*(char* (**)(char*, void*))(*(char**)q + 0x20))(q, &tempClass);
                 hkRefPtr_ctor((char*)&memberArray, memberClass);
                 ((void (*)(void*))hkDataClass_dtor)(&tempClass);

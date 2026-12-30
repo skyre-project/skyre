@@ -55,15 +55,15 @@ extern "C" bool sub_140cf8350(Struct_140cf5a40* self, Struct_1401bb0c0* slot2, v
     // ref-counted lookup result (its address is passed to the handler), exactly as retail does.
     void** target = (void**)slot2;
     if (resolve) {
-        Struct_140cf8350_owner* owner = (Struct_140cf8350_owner*)GFxCharacterHandle_ResolveCharacter(target, self->unk00);
+        Struct_140cf8350_owner* owner = (Struct_140cf8350_owner*)GFxCharacterHandle_ResolveCharacter(target, self->movieRoot);
         if (!owner || !(target = (void**)&owner->unk98)) return false;
     }
-    Struct_140cf8350_obj* obj = (Struct_140cf8350_obj*)self->unk00;
+    Struct_140cf8350_obj* obj = (Struct_140cf8350_obj*)self->movieRoot;
     void** srv = (void**)obj->srv;
     Struct_140cf8350_ctx* ctx = (Struct_140cf8350_ctx*)((char* (*)(void*))(*(void***)srv)[0xe0 / 8])(srv);
     char scratch[32];
     scratch[0] = 0;
-    GFxMovieRoot_GFxValue2ASValue(self->unk00, arg, scratch);
+    GFxMovieRoot_GFxValue2ASValue(self->movieRoot, arg, scratch);
     resolve = 0;
     slot2 = (Struct_1401bb0c0*)GASStringManager_CreateStringNode_09c80(ctx->unkF0->unk4F8, key);
     ++slot2->unk10;

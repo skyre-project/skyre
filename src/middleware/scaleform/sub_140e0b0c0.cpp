@@ -24,7 +24,7 @@ extern "C" void* DAT_143275ae0;
 extern "C" void sub_140e0b0c0(GFxSwfLoadContext* self /* src: GUESS (high) */) {
     unsigned int charId = (unsigned int)(unsigned short)GFxLoadProcess_ReadU16((char*)self);  // src: GUESS (medium)
     unsigned int pos = self->unk9C - self->unk98 + self->unk94;  // src: GUESS (low)
-    GFxLogBase_LogParse_2b8b0(&self->unk20, str_GFxDefineBitsJpeg2LoaderCharidPos0x, charId, pos);
+    GFxLogBase_LogParse_2b8b0(&self->parseLog, str_GFxDefineBitsJpeg2LoaderCharidPos0x, charId, pos);
 
     Struct_140e0b0c0* owner = self->unk18;  // src: GUESS (low)
     void* result = 0;  // src: GUESS (medium)
@@ -35,16 +35,16 @@ extern "C" void sub_140e0b0c0(GFxSwfLoadContext* self /* src: GUESS (high) */) {
             dataSource = GMemory_pGlobalHeap;
         else
             dataSource = GFxMovieDataDef_LoadTaskData_GetImageHeap(self->inputStream);
-        GFxStream* target = (GFxStream*)self->unk3E8;  // src: GUESS (low)
+        GFxStream* target = (GFxStream*)self->overrideStream;  // src: GUESS (low)
         if (!target)
-            target = (GFxStream*)self->unk48;  // fallback target when the slot is empty
+            target = (GFxStream*)self->ownStream;  // fallback target when the slot is empty
         GFxStream_SyncFileStream(target);
         void* targetData = target->pInput;  // src: GUESS (low)
         target->ResyncFile = 1;
         // loader vtable +0x20 performs the actual JPEG load into targetData
         result = (*(void* (**)(void*, void*, void*))(*(char**)loader + 0x20))(loader, targetData, dataSource);
     } else {
-        GFxLogBase_GFxLoadProcess_LogError(&self->unk20, str_ErrorJpegSystemIsNotInstalledCanTLoad);
+        GFxLogBase_GFxLoadProcess_LogError(&self->parseLog, str_ErrorJpegSystemIsNotInstalledCanTLoad);
     }
     unsigned int key = charId;  // src: GUESS (low)
     GFxLoadProcess_AddImageResource(self, &key, result);

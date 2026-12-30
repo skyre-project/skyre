@@ -20,7 +20,7 @@ extern "C" long long MemoryManager_ReleaseNodeTree(void* a, void* b, void* c, bo
 
 extern "C" void sub_141499650(Struct_141498fc0* self /* src: GUESS (medium) */) {
     char scratch;  // src: GUESS (low) out-buffer passed to sub_141498fc0
-    Struct_141499650_nodeBlock* nodeBlock = (Struct_141499650_nodeBlock*)*(char**)&self->unk10;  // src: GUESS (medium) block at +0x10
+    Struct_141499650_nodeBlock* nodeBlock = (Struct_141499650_nodeBlock*)*(char**)&self->root;  // src: GUESS (medium) block at +0x10
     if (nodeBlock) {
         int count = nodeBlock->count;  // src: GUESS (medium) entry count
         if (count) {
@@ -35,15 +35,15 @@ extern "C" void sub_141499650(Struct_141498fc0* self /* src: GUESS (medium) */) 
             MemoryManager_ReleaseNodeTree(self, cursor, &scratch, true);
         }
         DeallocateFromScrapHeap(self, nodeBlock);
-        *(int*)&self->unk0C -= 6;  // src: GUESS (low) counter adjust
+        *(int*)&self->allocatedSize -= 6;  // src: GUESS (low) counter adjust
     }
-    self->unk10 = nullptr;
-    Struct_1414c2860* node = (Struct_1414c2860*)*(char**)&self->unk18;  // src: GUESS (medium) head of chained list
+    self->root = nullptr;
+    Struct_1414c2860* node = (Struct_1414c2860*)*(char**)&self->freeNodes;  // src: GUESS (medium) head of chained list
     while (node) {
         Struct_1414c2860* cur = node;  // src: GUESS (high) saved before advancing
         node = node->unk30;  // src: GUESS (medium) next link
         DeallocateFromScrapHeap(self, cur);
     }
-    self->unk08 = 0;  // src: GUESS (low) reset counter
+    self->count = 0;  // src: GUESS (low) reset counter
     ScrapHeapAllocator_Dtor(self);  // tail call to the final cleanup
 }

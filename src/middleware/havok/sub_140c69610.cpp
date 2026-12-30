@@ -75,7 +75,7 @@ extern "C" void sub_140c69610(Struct_140c68730* reader /* src: GUESS (medium) */
 
     if ((type & 0x20) != 0) {
         hkRefPtr_ctor((char*)&resHandle, (char*)*valueObj);
-        void* mgr = reader->unk28;
+        void* mgr = reader->objectFactory;
         char* res = (*(char* (**)(void*, char**, Desc48*))(*(char**)mgr + 0x28))(mgr, &resHandle, memberDesc);
         hkDataObject_ctor_5b100((char*)&arrHandle, res);
         Reader_readArrayItems((char*)reader, &arrHandle, ((Struct_140c69610_a3*)memberDesc)->tupleCount);
@@ -89,10 +89,10 @@ extern "C" void sub_140c69610(Struct_140c68730* reader /* src: GUESS (medium) */
         int count = ReadPackedInt((char*)reader);
         if (hkDataObject_Value_getType(valueObj) == 0x19 && ((Struct_140c69610_a3*)memberDesc)->className == nullptr) {
             int idx = ReadPackedInt((char*)reader);
-            ((Struct_140c69610_localDesc*)(&localDesc))->className = ((void**)reader->unk38)[(long long)idx];
+            ((Struct_140c69610_localDesc*)(&localDesc))->className = ((void**)reader->dataClasses)[(long long)idx];
         }
         hkRefPtr_ctor((char*)&resHandle, (char*)*valueObj);
-        void* mgr = reader->unk28;
+        void* mgr = reader->objectFactory;
         char* res = (*(char* (**)(void*, char**, Desc48*))(*(char**)mgr + 0x28))(mgr, &resHandle, &localDesc);
         hkDataObject_ctor_5b100((char*)&arrHandle, res);
         sub_140c5b180((char*)&arrHandle, count);
@@ -140,7 +140,7 @@ extern "C" void sub_140c69610(Struct_140c68730* reader /* src: GUESS (medium) */
         break;
     }
     case 9: {
-        if (reader->unk00 >= 2) {
+        if (reader->version >= 2) {
             void* s = hkBinaryTagfileReader_Reader_readObjectTopLevel(reader, (char*)&arrHandle, 3, (char*)((Struct_140c69610_a3*)memberDesc)->className);
             hkDataObject_Value_assign_const_hkDataObject(valueObj, s);
             hkRefPtr_Release(&arrHandle);

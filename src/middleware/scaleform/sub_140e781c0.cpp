@@ -32,8 +32,8 @@ extern "C" __int64 sub_140e781c0(GFxMorphCharacterDef__Path* morphCharacterDefPa
     GFxMorphCharacterDef__Path* self = morphCharacterDefPath;
     (*(long long*)&self->Edges) = 0;
     Struct_140e7a7e0* tail = (Struct_140e7a7e0*)(&(*(long long*)&self->Edges));
-    tail->unk08 = 0;
-    tail->unk10 = 0;
+    tail->entryCount = 0;
+    tail->entryCapacity = 0;
     self->Fill1 = fill1;
     self->Line = line;
     self->Ax = startX;

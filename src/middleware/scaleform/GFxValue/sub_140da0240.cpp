@@ -8,7 +8,7 @@ extern "C" void GASObject_dtor(char* self);  // 140d116d0
 extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" GVClass_141a30860* sub_140da0240(GVClass_141a30860* self, char flags) {
-    int* rc = (int*)self->unk68;
+    int* rc = (int*)self->targetProxy;
     if (rc) {
         if (--*rc == 0) {
             void* o = GMemory_pGlobalHeap;

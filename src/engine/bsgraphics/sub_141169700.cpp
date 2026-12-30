@@ -56,7 +56,7 @@ static __forceinline void Unlock() {
 
 extern "C" bool sub_141169700(Struct_1411693c0* self /* src: GUESS (high) */) {
     Lock();
-    const bool hasCaughtUp = self->unk16C == self->unk120;  // src: GUESS (low)
+    const bool hasCaughtUp = self->unk16C == self->menuCount;  // src: GUESS (low)
     Unlock();
     return hasCaughtUp;
 }

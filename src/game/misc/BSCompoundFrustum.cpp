@@ -837,8 +837,8 @@ bool BSCompoundFrustum::ProcessPlane(BSPortal* apPlane /* name src: FO4_PDB */) 
     Struct_140ff79c0* self = (Struct_140ff79c0*)this;
     if (*(int*)&self->freeOp <= 0) return true;
     char* table = *(char**)self;  // src: GUESS (medium) 0x70-byte entries
-    unsigned long long recIdx = self->unkC0;  // src: GUESS (medium) current record index
-    char* records = (char*)self->unk18;  // src: GUESS (medium) 12-byte record list
+    unsigned long long recIdx = self->firstOperatorIndex;  // src: GUESS (medium) current record index
+    char* records = (char*)self->operators;  // src: GUESS (medium) 12-byte record list
     int type = ((Struct_140ff79c0_unk18_el*)records)[recIdx].unk00;  // src: GUESS (medium) record type
     while (type != 2) {
         type = ((Struct_140ff79c0_unk18_el*)records)[recIdx].unk00;
@@ -851,7 +851,7 @@ bool BSCompoundFrustum::ProcessPlane(BSPortal* apPlane /* name src: FO4_PDB */) 
             unsigned int entryIdx = *(unsigned int*)&((Struct_140ff79c0_unk18_el*)records)[(recIdx + 1)].unk00;  // src: GUESS (medium) table index
             passed = (BSOcclusionPlane_CompletelyWithinFrustum(apPlane, (char*)&((Struct_140ff79c0_unk00_el*)table)[(unsigned long long)entryIdx]) == 0);
         }
-        records = (char*)self->unk18;
+        records = (char*)self->operators;
         unsigned int nextIdx = (passed == 0) ? ((Struct_140ff79c0_unk18_el*)records)[recIdx].unk08 : ((Struct_140ff79c0_unk18_el*)records)[recIdx].unk04;  // src: GUESS (medium) next index
         recIdx = nextIdx;
         type = ((Struct_140ff79c0_unk18_el*)records)[recIdx].unk00;
@@ -868,8 +868,8 @@ bool BSCompoundFrustum::ProcessMultiBound(BSMultiBoundOBB* visitor /* src: GUESS
     Struct_140ff79c0* self = (Struct_140ff79c0*)this;
     if (*(int*)&self->freeOp <= 0) return true;
     char* recordBase = *(char**)self;  // src: GUESS (medium)
-    unsigned long long curIdx = self->unkC0;  // src: GUESS (medium)
-    char* recordList = (char*)self->unk18;  // src: GUESS (medium)
+    unsigned long long curIdx = self->firstOperatorIndex;  // src: GUESS (medium)
+    char* recordList = (char*)self->operators;  // src: GUESS (medium)
     int type = ((Struct_140ff79c0_unk18_el*)recordList)[curIdx].unk00;  // src: GUESS (medium)
     while (type != 2) {
         type = ((Struct_140ff79c0_unk18_el*)recordList)[curIdx].unk00;
@@ -884,7 +884,7 @@ bool BSCompoundFrustum::ProcessMultiBound(BSMultiBoundOBB* visitor /* src: GUESS
             result = visitor->CompletelyWithinFrustum((void*)&((Struct_140ff79c0_unk00_el*)recordBase)[(unsigned long long)target]);
             result = (result == 0);
         }
-        recordList = (char*)self->unk18;
+        recordList = (char*)self->operators;
         unsigned int nextIdx = (result == 0) ? ((Struct_140ff79c0_unk18_el*)recordList)[curIdx].unk08 : ((Struct_140ff79c0_unk18_el*)recordList)[curIdx].unk04;  // src: GUESS (medium)
         curIdx = nextIdx;
         type = ((Struct_140ff79c0_unk18_el*)recordList)[curIdx].unk00;
@@ -1094,11 +1094,11 @@ void BSCompoundFrustum::AddCompoundFrustum(Struct_140ff79c0* other /* src: GUESS
         s64 cmdOff = 3LL * (unsigned)cmdIdx;  // src: GUESS (medium)
         long long dstIdx = (unsigned)(cmdIdx + this->freeOp);  // src: GUESS (medium)
         ++cmdIdx;
-        ((Struct_140ff7df0_functionOperators_data_el*)this->functionOperators.data)[dstIdx].unk00 = ((int*)other->unk18)[cmdOff];
+        ((Struct_140ff7df0_functionOperators_data_el*)this->functionOperators.data)[dstIdx].unk00 = ((int*)other->operators)[cmdOff];
     }
     if ((*(int*)&other->freePlane) > 0) {
         do {
-            int* srcVert = (int*)((Struct_140ff8820_unk00_el*)other->unk00)[vIdx].unk00;  // src: GUESS (medium)
+            int* srcVert = (int*)((Struct_140ff8820_unk00_el*)other->planes)[vIdx].unk00;  // src: GUESS (medium)
             long long dstOff = 0x70LL * (vIdx + this->freePlane);  // src: GUESS (medium)
             ++vIdx;
             int* dstVert = (int*)(*(char**)this + dstOff);  // src: GUESS (medium)
@@ -1293,7 +1293,7 @@ void BSCompoundFrustum::BuildForPortal(Struct_140ff79c0* src /* src: GUESS (medi
     int recCount = src->freeOp;  // src: GUESS (medium) (record count at +0xBC)
     ((char (*)(void* list, unsigned int count))BSTArray_SetSize_f99b0)((long long*)dst + 3, recCount);
     ((void (*)(void* dst, int n))BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_SetSize)(dst, *(long long*)&src->freePlane);
-    Rec3* srcRecs = (Rec3*)src->unk18;  // src: GUESS (medium) (12-byte record list at +0x18)
+    Rec3* srcRecs = (Rec3*)src->operators;  // src: GUESS (medium) (12-byte record list at +0x18)
     Rec3* dstRecs = (Rec3*)(long long)((BSCompoundFrustum*)dst)->functionOperators.data;  // src: GUESS (medium) (12-byte record list at +0x18)
     unsigned int k = 0;  // src: GUESS (low) (next-index temp)
     if (0 < recCount) {
@@ -1303,12 +1303,12 @@ void BSCompoundFrustum::BuildForPortal(Struct_140ff79c0* src /* src: GUESS (medi
             int tag = srcRecs[i].tag;  // src: GUESS (medium) (record tag)
             if ((unsigned int)(tag - 7) < 2u) {
                 unsigned int nxt = nextBase;  // src: GUESS (low)
-                bool keep = BSOcclusionPlane_WithinFrustumFullTest(ctx, (char*)&((Struct_140ff79c0_unk00_el*)src->unk00)[(unsigned long long)srcRecs[nxt].tag]);  // src: GUESS (low) (keep-entry gate result)
+                bool keep = BSOcclusionPlane_WithinFrustumFullTest(ctx, (char*)&((Struct_140ff79c0_unk00_el*)src->planes)[(unsigned long long)srcRecs[nxt].tag]);  // src: GUESS (low) (keep-entry gate result)
                 dstRecs[i].tag = srcRecs[i].tag;
                 dst->freeOp += 1;
                 dstRecs[nxt].tag = *(long long*)&((BSCompoundFrustum*)dst)->freePlane;
                 dst->freeOp += 1;
-                Opaque_140ff8e30_from* from = (Opaque_140ff8e30_from*)&((Struct_140ff79c0_unk00_el*)src->unk00)[(unsigned long long)srcRecs[nxt].tag];  // src: GUESS (medium) (source 0x70 entry)
+                Opaque_140ff8e30_from* from = (Opaque_140ff8e30_from*)&((Struct_140ff79c0_unk00_el*)src->planes)[(unsigned long long)srcRecs[nxt].tag];  // src: GUESS (medium) (source 0x70 entry)
                 Opaque_140ff8e30_to* to = (Opaque_140ff8e30_to*)&((Struct_140ff8e30_dst_el*)(((long long*)dst)[0]))[(unsigned long long)srcRecs[nxt].tag];  // src: GUESS (medium) (dest 0x70 entry)
                 for (int w = 0; w < 0x70 / 4; ++w) ((int*)to)[w] = ((int*)from)[w];  // src: GUESS (medium) (dword copy index)
                 dst->freePlane += 1;
@@ -1442,17 +1442,17 @@ void BSCompoundFrustum::RemoveEmptyGroups() {
 void BSCompoundFrustum::PrethreadOpList() {
     SKD_FN(140ff9360);
     Struct_140ff79c0* self = (Struct_140ff79c0*)this;
-    if (!self->unkC5) {
+    if (!self->isPrethreaded) {
         int opCount = self->freeOp;  // src: GUESS (high) (op count field at +0xbc)
         if (opCount > 0) {
             int term3Idx = opCount + 2;  // src: GUESS (medium) (index of terminator 3)
             int term2Idx = opCount + 1;  // src: GUESS (medium) (index of terminator 2)
             if (opCount + 3 >= (*(int*)&self->unk28)) {
-                BSTArray_SetSize_f99b0(&self->unk18, (self->unk28) + 10);
+                BSTArray_SetSize_f99b0(&self->operators, (self->unk28) + 10);
                 opCount = self->freeOp;
             }
             int nextId = 1;  // src: GUESS (medium) (id counter for block records)
-            Op*& ops = *(Op**)&self->unk18;
+            Op*& ops = *(Op**)&self->operators;
             ops[(unsigned)opCount].op = 1;
             ops[(unsigned)((int)self->freeOp + 1)].op = 2;
             ops[(unsigned)((int)self->freeOp + 2)].op = 3;
@@ -1536,7 +1536,7 @@ void BSCompoundFrustum::PrethreadOpList() {
                     case 8: {
                         if (!entryFound) {
                             opLimit = self->freeOp;
-                            self->unkC0 = opIdx;
+                            self->firstOperatorIndex = opIdx;
                             entryFound = true;
                         }
                         int blockKind = *stackTop;  // src: GUESS (medium) (kind of the innermost open block)
@@ -1563,12 +1563,12 @@ void BSCompoundFrustum::PrethreadOpList() {
                 } while ((int)opIdx < opLimit + 1);
             }
             if (!entryFound) {
-                self->unkC0 = term2Idx;
-                self->unkC5 = 1;
+                self->firstOperatorIndex = term2Idx;
+                self->isPrethreaded = 1;
                 MemoryManager_AutoScrapBuffer_dtor(&buf);
                 goto out;
             }
-            for (unsigned chainIdx = (int)self->unkC0; (int)chainIdx < opLimit; ++chainIdx) {
+            for (unsigned chainIdx = (int)self->firstOperatorIndex; (int)chainIdx < opLimit; ++chainIdx) {
                 if ((unsigned)(ops[chainIdx].op - 7) <= 1) {
                     for (;;) {
                         Op* target = &ops[(unsigned)ops[chainIdx].next];  // src: GUESS (medium) (fall-through target)
@@ -1587,7 +1587,7 @@ void BSCompoundFrustum::PrethreadOpList() {
             MemoryManager_AutoScrapBuffer_dtor(&buf);
         }
     }
-    self->unkC5 = 1;
+    self->isPrethreaded = 1;
 out:;
 }
 

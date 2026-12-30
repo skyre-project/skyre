@@ -318,11 +318,11 @@ void MovementAvoidBoxManager::RemoveAllPendingOperations(int aeResultToSend /* n
     Struct_141210960* self = (Struct_141210960*)this;
     LockGuard guard((unsigned*)&self->unk04);  // src: GUESS (medium) RAII lock over self+4
 
-    unsigned int count = self->unk20;  // src: GUESS (medium) element count
+    unsigned int count = self->pendingOperationCount;  // src: GUESS (medium) element count
     if (count > 0) {
         unsigned int i = 0;  // src: GUESS (medium) element index
         do {
-            char* entries = (char*)self->unk10;  // src: GUESS (medium) element array base
+            char* entries = (char*)self->pendingOperations;  // src: GUESS (medium) element array base
             Struct_141210df0_entry* entry = (Struct_141210df0_entry*)((Struct_141210960_unk10_el*)entries)[(uintptr_t)i].unk48;  // src: GUESS (medium) element record
             // spin until the per-entry flag at +0x10 is acquired
             while (_InterlockedCompareExchange((volatile long*)&entry->resultState, -1, 0) != 0) {
@@ -338,12 +338,12 @@ void MovementAvoidBoxManager::RemoveAllPendingOperations(int aeResultToSend /* n
             }
             _InterlockedExchange((volatile long*)&entry->resultState, 1);
             ++i;
-        } while (i < self->unk20);
+        } while (i < self->pendingOperationCount);
     }
 
-    Struct_141210df0_data* data = (Struct_141210df0_data*)*(char**)&self->unk10;  // src: GUESS (medium) element array base
+    Struct_141210df0_data* data = (Struct_141210df0_data*)*(char**)&self->pendingOperations;  // src: GUESS (medium) element array base
     if (data) {
-        unsigned int n = self->unk20;  // src: GUESS (medium) element count
+        unsigned int n = self->pendingOperationCount;  // src: GUESS (medium) element count
         if (n) {
             char* p = (char*)&data->location;  // src: GUESS (low) walks per-element sub-objects
             u64 rem = n;  // src: GUESS (low) remaining iterations
@@ -353,8 +353,8 @@ void MovementAvoidBoxManager::RemoveAllPendingOperations(int aeResultToSend /* n
                 --rem;
             } while (rem);
         }
-        BSTArrayHeapAllocator_Deallocate(&self->unk10);
-        self->unk20 = 0;
+        BSTArrayHeapAllocator_Deallocate(&self->pendingOperations);
+        self->pendingOperationCount = 0;
     }
 }
 
@@ -367,7 +367,7 @@ unsigned long MovementAvoidBoxManager::Update() {
     unsigned* tls = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
     TagScope tag(tls);  // src: GUESS (medium) RAII restore of the TLS tag
     unsigned processed = 0;  // src: GUESS (medium) items drained so far, capped by DAT_1420d4300
-    ((void (*)(void* lock, unsigned int spins))BSRecursiveLock_Lock)(&self->unk04, 0);
+    ((void (*)(void* lock, unsigned int spins))BSRecursiveLock_Lock)(&self->lockOwnerThread, 0);
     if (self->unk20) {
         do {
             if (processed >= iMaxAvoidBoxCheckPerFrame_Pathfinding)
@@ -404,13 +404,13 @@ unsigned long MovementAvoidBoxManager::Update() {
     }
     _mm_lfence();
     DWORD threadId = GetCurrentThreadId();  // src: GUESS (medium)
-    if (self->unk04 == threadId) {
-        if (self->unk08 == 1) {
-            self->unk04 = 0;
+    if (self->lockOwnerThread == threadId) {
+        if (self->lockCount == 1) {
+            self->lockOwnerThread = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&self->unk08, 0, 1);
+            _InterlockedCompareExchange((volatile long*)&self->lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&self->unk08);
+            _InterlockedDecrement((volatile long*)&self->lockCount);
         }
         return tag.old;
     }
@@ -479,9 +479,9 @@ char MovementAvoidBoxManager::CheckAvoidBox(float* xform /* src: GUESS (low) */,
         tmp = _mm_move_ss(tmp, _mm_set_ss(pz * scale));
         xf.translation = _mm_shuffle_ps(tmp, tmp, 0xC9);
 
-        bhkRefObject_SetTransform((char*)self->unk30, &xf);
+        bhkRefObject_SetTransform((char*)self->phantom, &xf);
 
-        bhkWorldObject* phantom = (bhkWorldObject*)self->unk30;  // src: GUESS (medium)
+        bhkWorldObject* phantom = (bhkWorldObject*)self->phantom;  // src: GUESS (medium)
         HavokCollidableRecord* prop = phantom->GetCollidable();  // src: GUESS (low)
         if (prop) {
             prop->collisionFilterInfo = 0x30022;
@@ -492,7 +492,7 @@ char MovementAvoidBoxManager::CheckAvoidBox(float* xform /* src: GUESS (low) */,
         hkpWorld* hkWorld = ((bhkSerializable*)worldWrapper)->GetWorld1();  // src: GUESS (medium)
         {
             WorldLock lock(worldWrapper);
-            Struct_1412110c0_inner* inner = ((Struct_1412110c0_unk30*)self->unk30)->phantom;  // src: GUESS (low)
+            Struct_1412110c0_inner* inner = ((Struct_1412110c0_unk30*)self->phantom)->phantom;  // src: GUESS (low)
             char* collidable = inner ? (char*)&inner->collidable : 0;  // src: GUESS (low)
             hkpWorld_getPenetrations(hkWorld, collidable, (hkpCollisionInput*)hkWorld->collisionInput, &collector);
         }

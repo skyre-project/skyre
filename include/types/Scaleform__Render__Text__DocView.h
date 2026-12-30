@@ -43,8 +43,8 @@ struct Scaleform__Render__Text__DocView {
     unsigned char _pad_88[0x48];
     uint8_t lineBufferFlags;                 // D0  // src: FO4_PDB (confidence: medium) DocView::mLineBuffer.Geom.Flags (flag byte of the line buffer geometry set and cleared in Format)
     unsigned char _pad_D1[0x27];
-    float unkF8;                             // F8
-    float unkFC;                             // FC
+    float lastHScrollOffset;                 // F8  // src: GUESS (confidence: medium) (horizontal scroll kept to notice a change)
+    float lastVScrollOffset;                 // FC  // src: GUESS (confidence: medium) (vertical scroll kept to notice a change)
     uint16_t unk100;                         // 100
     unsigned char _pad_102[0x3E];
     unsigned char lineBufferLineAllocator[0x18]; // 140  // src: FO4_PDB (confidence: medium) DocView::mLineBuffer.LineAllocator (allocator that frees the temporary line after Format)

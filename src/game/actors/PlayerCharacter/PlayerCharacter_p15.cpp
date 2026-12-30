@@ -865,8 +865,8 @@ void* PlayerCharacter::UpdateDOFFocus() {
     ImageSpaceModifierInstanceDOF* record = (ImageSpaceModifierInstanceDOF*)self->dof;  // src: GUESS (medium)
     float speed = record->strength;  // src: GUESS (medium)
     Struct_14067d590* globalRef = (Struct_14067d590*)VATS_pInstance;  // src: GUESS (low)
-    if ((unsigned)(globalRef->unk20 - 2) <= 1) {
-        float* targetPos = (float*)globalRef->unk98;  // src: GUESS (low)
+    if ((unsigned)(globalRef->mode - 2) <= 1) {
+        float* targetPos = (float*)globalRef->target;  // src: GUESS (low)
         if (targetPos) {
             targetSpeed = fVATSDOFStrengthCap;
             float dy = targetPos[0x16] - self->unk58;  // src: GUESS (low)

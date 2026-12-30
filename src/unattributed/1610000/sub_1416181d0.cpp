@@ -7,14 +7,14 @@ extern "C" void sub_141618230(void* self, void* v);
 
 extern "C" void sub_1416181d0(Struct_141617420* self /* src: GUESS (medium) */, int msg /* src: GUESS (low) */, void*** args /* src: GUESS (low) */) {
     if (msg == 5) {
-        int counter = self->unkE0;  // src: GUESS (medium)
+        int counter = self->pendingCount;  // src: GUESS (medium)
         if (counter <= 0) {
             // counter exhausted: tear down the member at +0x68
-            char** member = (char**)&self->unk68;  // src: GUESS (medium)
+            char** member = (char**)&self->loadOrder;  // src: GUESS (medium)
             sub_140123780(member);
             ListMenu_RebuildEntryList(member);
         } else {
-            self->unkE0 = counter - 1;
+            self->pendingCount = counter - 1;
             sub_141618230(self, **args);
         }
     }

@@ -49,7 +49,7 @@ extern "C" void* sub_141105150(int64_t clientRef /* src: GUESS (medium) */, int6
     boundsOut[0] = _mm_min_ps(minV, baseVec);
     boundsOut[1] = _mm_max_ps(maxV, baseVec);
 
-    int32_t count = res->unkF8;
+    int32_t count = res->contactCount;
     hkMemoryRouter* lifo = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int32_t allocSize = ((count * 3) << 4) + 0x7F;
     allocSize &= ~0x7F;
@@ -62,13 +62,13 @@ extern "C" void* sub_141105150(int64_t clientRef /* src: GUESS (medium) */, int6
     }
 
     hkQsTransform_SetMulArray(
-        res->unkF8,
+        res->contactCount,
         reinterpret_cast<__m128*>((char*)((Struct_141105150_res*)res)->unkC0),
-        (__m128*)res->unkF0,
+        (__m128*)res->contacts,
         reinterpret_cast<__int64>(buf));
 
     int32_t i = 0;
-    if (res->unkF8 > 0) {
+    if (res->contactCount > 0) {
         __m128 curMax = boundsOut[1];
         __m128* ptr = reinterpret_cast<__m128*>(buf);
         do {
@@ -79,7 +79,7 @@ extern "C" void* sub_141105150(int64_t clientRef /* src: GUESS (medium) */, int6
             boundsOut[0] = curMin;
             curMax = _mm_max_ps(curMax, ptr[-3]);
             boundsOut[1] = curMax;
-        } while (i < res->unkF8);
+        } while (i < res->contactCount);
     }
 
     hkMemoryRouter* lifo2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

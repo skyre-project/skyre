@@ -135,7 +135,7 @@ void* BSDecalPlacementVectorExtraData::CreateClone(NiCloningProcess* ctx /* src:
             (*(const BSDecalPlacementVectorExtraData_vtbl**)(obj)) = (const BSDecalPlacementVectorExtraData_vtbl*)BSDecalPlacementVectorExtraData_vftable;
             obj->groupCount = 0;
             obj->unk78 = 0;
-            obj->unk68 = nullptr;
+            obj->nodesHead = nullptr;
             obj->unk70 = nullptr;
             obj->groups = nullptr;
             obj->unk30 = nullptr;
@@ -234,7 +234,7 @@ BSDecalPlacementVectorExtraData* BSDecalPlacementVectorExtraData::Construct(int 
     (*(void**)this) = BSDecalPlacementVectorExtraData_vftable;
     this->groupCount = 0;
     this->unk78 = 0;
-    this->unk68 = 0;
+    this->nodesHead = 0;
     this->unk70 = 0;
     this->groups = 0;
     this->unk30 = 0;
@@ -284,7 +284,7 @@ void* BSDecalPlacementVectorExtraData::DeletingDtor(unsigned int flags /* src: G
         *slots++ = 0;
         --n;
     } while (n);
-    NodeList1410016e0& list = *(NodeList1410016e0*)&this->unk68;
+    NodeList1410016e0& list = *(NodeList1410016e0*)&this->nodesHead;
     list.~NodeList1410016e0();
     (*(void**)this) = NiIntegerExtraData_vftable;
     bytes->Destruct_140ef9b00();  // src: GUESS (low)
@@ -309,7 +309,7 @@ BSDecalPlacementVectorExtraData* BSDecalPlacementVectorExtraData::CreateClone_14
             // Clear the scalar fields and the pointer/list slots after the base ctor.
             obj->groupCount = 0;
             obj->unk78 = 0;
-            obj->unk68 = nullptr;
+            obj->nodesHead = nullptr;
             obj->unk70 = nullptr;
             obj->groups = nullptr;
             obj->unk30 = nullptr;
@@ -344,7 +344,7 @@ BSDecalPlacementVectorExtraData* BSDecalPlacementVectorExtraData::CreateClone_14
         (*(void**)obj) = BSDecalPlacementVectorExtraData_vftable;
         obj->groupCount = 0;
         obj->unk78 = 0;
-        obj->unk68 = 0;
+        obj->nodesHead = 0;
         obj->unk70 = 0;
         obj->groups = 0;
         obj->unk30 = 0;

@@ -813,7 +813,7 @@ __int64 BSScaleformManager::GetTextManager(s64* aspTextManager /* name src: FO4_
     SKD_FN(141170350);
     DebugText* self /* src: GUESS (high) */ = (DebugText*)this;
     // 0x18 is not in the inferred DebugText layout, so it is accessed by offset
-    Struct_141170350_refObj* refObj = (Struct_141170350_refObj*)*(__int64*)&self->unk18;  // src: GUESS (medium)
+    Struct_141170350_refObj* refObj = (Struct_141170350_refObj*)*(__int64*)&self->floatingTextCount;  // src: GUESS (medium)
     if (refObj) {
         // bump the refcount stored at +8 of the held object
         int refCount = refObj->refCount;  // src: GUESS (medium)
@@ -822,11 +822,11 @@ __int64 BSScaleformManager::GetTextManager(s64* aspTextManager /* name src: FO4_
     }
     if (*aspTextManager) {
         ((void (*)(void*))GRefCountNTSImpl_Release)((void*)(*aspTextManager));
-        __int64 heldRef = *(__int64*)&self->unk18;  // src: GUESS (medium)
+        __int64 heldRef = *(__int64*)&self->floatingTextCount;  // src: GUESS (medium)
         *aspTextManager = heldRef;
         return heldRef;  // src: GUESS (low)
     } else {
-        __int64 heldRef = *(__int64*)&self->unk18;  // src: GUESS (medium)
+        __int64 heldRef = *(__int64*)&self->floatingTextCount;  // src: GUESS (medium)
         *aspTextManager = heldRef;
         return heldRef;  // src: GUESS (low)
     }
@@ -932,9 +932,9 @@ void BSScaleformManager::ParseFontConfig() {
     {
         StrGuard tok;  // src: GUESS (medium)
         RefGuard fontLib;  // src: GUESS (medium)
-        fontLib.p = ((void* (*)(void*, unsigned))((Struct_14116f630*)this)->unk08->vtbl->vf3)(((Struct_14116f630*)this)->unk08, 0x13);
+        fontLib.p = ((void* (*)(void*, unsigned))((Struct_14116f630*)this)->loader->vtbl->vf3)(((Struct_14116f630*)this)->loader, 0x13);
         RefGuard fontMap;  // src: GUESS (medium)
-        fontMap.p = ((void* (*)(void*, unsigned))((Struct_14116f630*)this)->unk08->vtbl->vf3)(((Struct_14116f630*)this)->unk08, 0x15);
+        fontMap.p = ((void* (*)(void*, unsigned))((Struct_14116f630*)this)->loader->vtbl->vf3)(((Struct_14116f630*)this)->loader, 0x15);
         const float zero = 0.0f;  // src: GUESS (medium)
         const float one = *(float*)kFloat_1_copy10;  // src: GUESS (medium)
 
@@ -947,7 +947,7 @@ void BSScaleformManager::ParseFontConfig() {
                 bool loaded = false;  // src: GUESS (medium)
                 Opaque_141170800_tmp* tmp = nullptr;  // src: GUESS (low)
                 if (path && *path) {
-                    tmp = (Opaque_141170800_tmp*)((void* (*)(GFxLoader* a1, const char* a2, unsigned a3, void* a4))GFxLoader_CreateMovie)(((Struct_14116f630*)this)->unk08, path, 0x82, nullptr);
+                    tmp = (Opaque_141170800_tmp*)((void* (*)(GFxLoader* a1, const char* a2, unsigned a3, void* a4))GFxLoader_CreateMovie)(((Struct_14116f630*)this)->loader, path, 0x82, nullptr);
                     if (tmp) {
                         loaded = true;
                         GFxResource_AddRef_077d0(tmp);
@@ -960,13 +960,13 @@ void BSScaleformManager::ParseFontConfig() {
                     GFxFontLib_AddFontsFrom((char*)fontLib.p, (char*)def.p, 1);
                     unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
                     core1_tlsAllocTag = 0x46;
-                    if (!((Struct_14116f630*)this)->unk18) {
+                    if (!((Struct_14116f630*)this)->drawTextManager) {
                         void* heap = *(void**)GMemory_pGlobalHeap;  // src: GUESS (medium)
                         GFxDrawTextManager* mem = (GFxDrawTextManager*)((char* (*)(void*, unsigned long long, unsigned long long))(*(const GMemoryHeap_vtbl**)heap)->Alloc_A)(heap, 0x30, 0);  // src: GUESS (low)
                         Struct_141170800_provider* provider = (Struct_141170800_provider*)(mem ? GFxDrawTextManager_ctor_7ff60((char*)mem, (char*)def.p, nullptr) : nullptr);  // src: GUESS (medium)
-                        if (((Struct_14116f630*)this)->unk18)
-                            ((void (*)(void* p))GRefCountNTSImpl_Release)(((Struct_14116f630*)this)->unk18);
-                        ((Struct_14116f630*)this)->unk18 = provider;
+                        if (((Struct_14116f630*)this)->drawTextManager)
+                            ((void (*)(void* p))GRefCountNTSImpl_Release)(((Struct_14116f630*)this)->drawTextManager);
+                        ((Struct_14116f630*)this)->drawTextManager = provider;
                         GFxStateBag* sub = (GFxStateBag*)&provider->unk10;  // src: GUESS (low)
                         ((void (*)(void*, unsigned int, void*))(*(const GFxStateBag_vtbl**)sub)->SetState)(sub, 1, *(void**)((Struct_14116f630*)this)->unk10);
 
@@ -977,7 +977,7 @@ void BSScaleformManager::ParseFontConfig() {
                         g.fi.f04 = 0;
                         g.fi.f21 = 0;
                         g.fi.color |= 0xFFFFFFu;
-                        CopyFontConfigRecord(((Struct_14116f630*)this)->unk18, &g.fi);
+                        CopyFontConfigRecord(((Struct_14116f630*)this)->drawTextManager, &g.fi);
                     }
                     core1_tlsAllocTag = savedTag;
                 }

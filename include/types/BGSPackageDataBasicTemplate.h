@@ -55,7 +55,7 @@ struct BGSPackageDataBasicTemplate : public BGSNamedPackageData {
 
     // flat union member was: const BGSPackageDataBasicTemplate_vtbl* vtbl; // classhdr: vtable access
 
-    uint64_t unk08;                           // 08  std::uint64_t
+    uint64_t nameAndFlags;                    // 08  std::uint64_t  // src: GUESS (confidence: medium) (shared string pointer with two flag bits at the bottom)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long Assign(BGSPackageDataFloat* src /* src: GUESS (medium) */);        // sub_14044e6c0
@@ -73,4 +73,4 @@ struct BGSPackageDataBasicTemplate : public BGSNamedPackageData {
 };
 
 static_assert(sizeof(BGSPackageDataBasicTemplate) == 0x10, "BGSPackageDataBasicTemplate layout");
-static_assert(offsetof(BGSPackageDataBasicTemplate, unk08) == 0x08, "BGSPackageDataBasicTemplate layout");
+static_assert(offsetof(BGSPackageDataBasicTemplate, nameAndFlags) == 0x08, "BGSPackageDataBasicTemplate layout");

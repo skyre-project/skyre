@@ -39,21 +39,21 @@ struct GVClass_141a3e7f0 {
     const GVClass_141a3e7f0_vtbl* vtbl;
     };
     unsigned char _pad_8[0x30];
-    uint8_t unk38;                            // 38
+    uint8_t shapeFlags;                       // 38  // src: GUESS (confidence: medium) (single bits of it are tested when drawing the shape)
     unsigned char _pad_39[0x1F];
     uint64_t unk58;                           // 58
     uint32_t unk60;                           // 60
     unsigned char _pad_64[0x4];
     uint64_t unk68;                           // 68
-    void* unk70;                              // 70
+    void* pageHead;                           // 70  // src: GUESS (confidence: medium) (first of a chain of pages freed one after another)
     void* unk78;                              // 78
     uint16_t unk80;                           // 80
     unsigned char _pad_82[0x6];
-    void* unk88;                              // 88
-    uint32_t unk90;                           // 90
+    void* fillStyles;                         // 88  // src: GUESS (confidence: medium) (returned as the fill styles, destroyed as fill style array)
+    uint32_t fillStyleCount;                  // 90  // src: GUESS (confidence: medium) (returned as the number of fill styles)
     unsigned char _pad_94[0xC];
-    void* unkA0;                              // A0
-    uint32_t unkA8;                           // A8
+    void* lineStyles;                         // A0  // src: GUESS (confidence: medium) (returned as the line styles, destroyed as line style array)
+    uint32_t lineStyleCount;                  // A8  // src: GUESS (confidence: medium) (returned as the number of line styles)
     unsigned char _pad_AC[0xC];
     float unkB8;                              // B8
     float unkBC;                              // BC
@@ -65,17 +65,17 @@ struct GVClass_141a3e7f0 {
 
 static_assert(sizeof(GVClass_141a3e7f0) == 0xD0, "GVClass_141a3e7f0 layout");
 static_assert(offsetof(GVClass_141a3e7f0, __vftable) == 0x00, "GVClass_141a3e7f0 layout");
-static_assert(offsetof(GVClass_141a3e7f0, unk38) == 0x38, "GVClass_141a3e7f0 layout");
+static_assert(offsetof(GVClass_141a3e7f0, shapeFlags) == 0x38, "GVClass_141a3e7f0 layout");
 static_assert(offsetof(GVClass_141a3e7f0, unk58) == 0x58, "GVClass_141a3e7f0 layout");
 static_assert(offsetof(GVClass_141a3e7f0, unk60) == 0x60, "GVClass_141a3e7f0 layout");
 static_assert(offsetof(GVClass_141a3e7f0, unk68) == 0x68, "GVClass_141a3e7f0 layout");
-static_assert(offsetof(GVClass_141a3e7f0, unk70) == 0x70, "GVClass_141a3e7f0 layout");
+static_assert(offsetof(GVClass_141a3e7f0, pageHead) == 0x70, "GVClass_141a3e7f0 layout");
 static_assert(offsetof(GVClass_141a3e7f0, unk78) == 0x78, "GVClass_141a3e7f0 layout");
 static_assert(offsetof(GVClass_141a3e7f0, unk80) == 0x80, "GVClass_141a3e7f0 layout");
-static_assert(offsetof(GVClass_141a3e7f0, unk88) == 0x88, "GVClass_141a3e7f0 layout");
-static_assert(offsetof(GVClass_141a3e7f0, unk90) == 0x90, "GVClass_141a3e7f0 layout");
-static_assert(offsetof(GVClass_141a3e7f0, unkA0) == 0xA0, "GVClass_141a3e7f0 layout");
-static_assert(offsetof(GVClass_141a3e7f0, unkA8) == 0xA8, "GVClass_141a3e7f0 layout");
+static_assert(offsetof(GVClass_141a3e7f0, fillStyles) == 0x88, "GVClass_141a3e7f0 layout");
+static_assert(offsetof(GVClass_141a3e7f0, fillStyleCount) == 0x90, "GVClass_141a3e7f0 layout");
+static_assert(offsetof(GVClass_141a3e7f0, lineStyles) == 0xA0, "GVClass_141a3e7f0 layout");
+static_assert(offsetof(GVClass_141a3e7f0, lineStyleCount) == 0xA8, "GVClass_141a3e7f0 layout");
 static_assert(offsetof(GVClass_141a3e7f0, unkB8) == 0xB8, "GVClass_141a3e7f0 layout");
 static_assert(offsetof(GVClass_141a3e7f0, unkBC) == 0xBC, "GVClass_141a3e7f0 layout");
 static_assert(offsetof(GVClass_141a3e7f0, unkC0) == 0xC0, "GVClass_141a3e7f0 layout");

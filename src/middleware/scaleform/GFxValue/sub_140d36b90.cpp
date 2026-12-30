@@ -18,9 +18,9 @@ extern "C" void GFxMovieRoot_RemovePrePassCharacter(GFxMovieRoot* a, void* b);  
 extern "C" void GFxASCharacter_RemoveFromOptimizedPlayList(void* a, GFxMovieRoot* b);  // 140d36b00
 
 extern "C" long long sub_140d36b90(GFxASCharacter* self, GFxMovieRoot* proot) {
-    if (((self->unkE8) >> 21) & 1) {
+    if (((self->stateFlags) >> 21) & 1) {
         GFxMovieRoot_RemovePrePassCharacter(proot, self);
-        self->unkE8 &= 0xffdfffffu;
+        self->stateFlags &= 0xffdfffffu;
     }
     GFxASCharacter_RemoveFromOptimizedPlayList(self, proot);
     Struct_140d36b90* unkB0 = (Struct_140d36b90*)self->pPlayNext;

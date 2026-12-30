@@ -38,9 +38,9 @@ extern "C" void sub_140e51400(GFxTextEditorKit* self, unsigned long long bound1 
     buf.n = 0;
     buf.pad[0] = 0;
     buf.pad[1] = 0;
-    GStyledText_GetText(taskData->unk10, (void**)&buf, lo, hi);
+    GStyledText_GetText(taskData->styledText, (void**)&buf, lo, hi);
     if (useAltPath) {
-        void* ctx = Create_3dac0((*(Struct_140e51400**)&self->pDocView)->unk10, lo, hi);  // src: GUESS (low)
+        void* ctx = Create_3dac0((*(Struct_140e51400**)&self->pDocView)->styledText, lo, hi);  // src: GUESS (low)
         const char* name = "";  // src: GUESS (low)
         if (buf.p)
             name = (const char*)buf.p;

@@ -480,7 +480,7 @@ static_assert(offsetof(Character, calculateVendorFactionTimer) == 0x170, "Charac
 static_assert(offsetof(Character, emotionType) == 0x174, "Character layout");
 static_assert(offsetof(Character, emotionValue) == 0x178, "Character layout");
 static_assert(offsetof(Character, speakingEmotionValue) == 0x17C, "Character layout");
-static_assert(offsetof(Character, unk180) == 0x180, "Character layout");
+static_assert(offsetof(Character, emotionTimer) == 0x180, "Character layout");
 static_assert(offsetof(Character, intimidateBribeDayStamp) == 0x184, "Character layout");
 static_assert(offsetof(Character, castPowerItems) == 0x188, "Character layout");
 static_assert(offsetof(Character, addedSpells) == 0x190, "Character layout");
@@ -506,8 +506,8 @@ static_assert(offsetof(Character, armorBaseFactorSum) == 0x274, "Character layou
 static_assert(offsetof(Character, soundCallBackSet) == 0x278, "Character layout");
 static_assert(offsetof(Character, unk279) == 0x279, "Character layout");
 static_assert(offsetof(Character, hasRagDoll) == 0x27A, "Character layout");
-static_assert(offsetof(Character, unk27B) == 0x27B, "Character layout");
+static_assert(offsetof(Character, raceSwitchFlags) == 0x27B, "Character layout");
 static_assert(offsetof(Character, visibilityFlags) == 0x27C, "Character layout");
 static_assert(offsetof(Character, unk280) == 0x280, "Character layout");
 static_assert(offsetof(Character, unk288) == 0x288, "Character layout");
-static_assert(offsetof(Character, unk290) == 0x290, "Character layout");
+static_assert(offsetof(Character, physicsLock) == 0x290, "Character layout");

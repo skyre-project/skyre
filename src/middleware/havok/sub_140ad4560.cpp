@@ -141,7 +141,7 @@ extern "C" void sub_140ad4560(void* self, long long* context, Struct_140ad84b0**
         return;
     Struct_140ad84b0* qo = *output;
     __m128 footDir = *(const __m128*)&footIkInfo->localUpAxis;
-    __m128 worldRotation = *(const __m128*)&((Struct_140ad4560_qo*)((char*)qo + (short)(int16_t)qo->unk14))->rotation[0];
+    __m128 worldRotation = *(const __m128*)&((Struct_140ad4560_qo*)((char*)qo + (short)(int16_t)qo->worldTransformOffset))->rotation[0];
     // note: argument order of the first rotation is (v13 applied on footDir) with the plain cross a x b
     __m128 w13 = sh<0xff>(worldRotation);
     __m128 c1 = _mm_sub_ps(_mm_mul_ps(sh<0xc9>(worldRotation), sh<0xd2>(footDir)), _mm_mul_ps(sh<0xd2>(worldRotation), sh<0xc9>(footDir)));
@@ -159,17 +159,17 @@ extern "C" void sub_140ad4560(void* self, long long* context, Struct_140ad84b0**
     long long cnt = unk18;
     long long off = 0;
     for (; cnt > 0; --cnt, off += 0x60) {
-        int idx = ((Struct_140ad4560_unk10*)((char*)unk88->unk10 + off))->boneIndex;
+        int idx = ((Struct_140ad4560_unk10*)((char*)unk88->legs + off))->boneIndex;
         Struct_140ad4560_xf* xf;
-        if (((Struct_140ad4560_unk28_el*)pose->unk28)[idx].boneFlags & 2)
+        if (((Struct_140ad4560_unk28_el*)pose->boneFlags)[idx].boneFlags & 2)
             xf = (Struct_140ad4560_xf*)hkaPose_calculateBoneModelSpace(pose, idx);
         else
-            xf = (Struct_140ad4560_xf*)((Struct_140ad4560_unk18_el*)pose->unk18)[idx].transform;
+            xf = (Struct_140ad4560_xf*)((Struct_140ad4560_unk18_el*)pose->modelSpacePose)[idx].transform;
         __m128 tiltValue = tiltRotation;
         __m128 pelvisRotation = *(const __m128*)&xf->rotation;
         __m128 pelvisScalar = sh<0xff>(pelvisRotation);
         qo = *output;
-        __m128 reloadedWorldRotation = *(const __m128*)&((Struct_140ad4560_qo*)((char*)qo + (short)(int16_t)qo->unk14))->rotation[0];
+        __m128 reloadedWorldRotation = *(const __m128*)&((Struct_140ad4560_qo*)((char*)qo + (short)(int16_t)qo->worldTransformOffset))->rotation[0];
         __m128 worldScalar = sh<0xff>(reloadedWorldRotation);
         __m128 scaledPelvis = _mm_mul_ps(sh<0>(worldScalar), pelvisRotation);
         __m128 crossVector = _mm_sub_ps(_mm_mul_ps(sh<0xd2>(pelvisRotation), sh<0xc9>(reloadedWorldRotation)), _mm_mul_ps(sh<0xc9>(pelvisRotation), sh<0xd2>(reloadedWorldRotation)));

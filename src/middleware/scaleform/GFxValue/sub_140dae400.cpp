@@ -54,21 +54,21 @@ extern "C" void sub_140dae400(GASFnCall* fnCall) {
 
     if (fnCall->NArgs <= 1) {
         char propertyFlags;
-        Struct_140dad2b0* unk20 = (Struct_140dad2b0*)pointObject->unk20;
+        Struct_140dad2b0* unk20 = (Struct_140dad2b0*)pointObject->objectInterface;
         Struct_140d192f0* environment = (Struct_140d192f0*)fnCall->Env;
         propertyFlags = 0;
         (((void (*)(char*, char*, char*, char*, char*))unk20->unk50))(
-            (char*)&pointObject->unk20,
-            (char*)&environment->unkF0,
-            (char*)((Struct_140dae400_unkF0*)environment->unkF0)->unk418,
+            (char*)&pointObject->objectInterface,
+            (char*)&environment->stringContext,
+            (char*)((Struct_140dae400_unkF0*)environment->stringContext)->unk418,
             g_StaticInit_CachedDoublePair_byte,
             &propertyFlags);
-        Struct_140dae400_v12* unkF0 = (Struct_140dae400_v12*)environment->unkF0;
-        Struct_140dad2b0* pointVtable = (Struct_140dad2b0*)pointObject->unk20;
+        Struct_140dae400_v12* unkF0 = (Struct_140dae400_v12*)environment->stringContext;
+        Struct_140dad2b0* pointVtable = (Struct_140dad2b0*)pointObject->objectInterface;
         propertyFlags = 0;
         (((void (*)(char*, char*, char*, char*, char*))pointVtable->unk50))(
-            (char*)&pointObject->unk20,
-            (char*)&environment->unkF0,
+            (char*)&pointObject->objectInterface,
+            (char*)&environment->stringContext,
             (char*)&unkF0->unk420,
             g_StaticInit_CachedDoublePair_byte_2,
             &propertyFlags);
@@ -93,9 +93,9 @@ extern "C" void sub_140dae400(GASFnCall* fnCall) {
 
     GASValue_SetAsObject((char*)fnCall->Result, (char*)pointObject);
     if (pointObject) {
-        int unk10 = pointObject->unk10;
+        int unk10 = pointObject->refCount;
         if ((unk10 & 0x3ffffff) != 0) {
-            pointObject->unk10 = unk10 - 1;
+            pointObject->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)pointObject);
         }
     }

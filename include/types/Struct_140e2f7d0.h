@@ -10,10 +10,10 @@
 
 
 struct Struct_140e2f7d0 {
-    void* unk00;                              // 00
-    void* unk08;                              // 08
+    void* currentGlyph;                       // 00  // src: GUESS (confidence: medium) (cursor over the glyph records, moved one record per step)
+    void* glyphsEnd;                          // 08  // src: GUESS (confidence: medium) (records start plus count, cursor stops there)
     uint64_t unk10;                           // 10  std::uint64_t
-    uint64_t unk18;                           // 18  std::uint64_t
+    uint64_t highlightIterator;               // 18  std::uint64_t  // src: GUESS (confidence: medium) (start of the embedded highlighter position iterator, its address is passed)
     uint64_t unk20;                           // 20  std::uint64_t
     uint64_t unk28;                           // 28  std::uint64_t
     uint64_t unk30;                           // 30  std::uint64_t
@@ -34,10 +34,10 @@ struct Struct_140e2f7d0 {
 };
 
 static_assert(sizeof(Struct_140e2f7d0) == 0x98, "Struct_140e2f7d0 layout");
-static_assert(offsetof(Struct_140e2f7d0, unk00) == 0x00, "Struct_140e2f7d0 layout");
-static_assert(offsetof(Struct_140e2f7d0, unk08) == 0x08, "Struct_140e2f7d0 layout");
+static_assert(offsetof(Struct_140e2f7d0, currentGlyph) == 0x00, "Struct_140e2f7d0 layout");
+static_assert(offsetof(Struct_140e2f7d0, glyphsEnd) == 0x08, "Struct_140e2f7d0 layout");
 static_assert(offsetof(Struct_140e2f7d0, unk10) == 0x10, "Struct_140e2f7d0 layout");
-static_assert(offsetof(Struct_140e2f7d0, unk18) == 0x18, "Struct_140e2f7d0 layout");
+static_assert(offsetof(Struct_140e2f7d0, highlightIterator) == 0x18, "Struct_140e2f7d0 layout");
 static_assert(offsetof(Struct_140e2f7d0, unk20) == 0x20, "Struct_140e2f7d0 layout");
 static_assert(offsetof(Struct_140e2f7d0, unk28) == 0x28, "Struct_140e2f7d0 layout");
 static_assert(offsetof(Struct_140e2f7d0, unk30) == 0x30, "Struct_140e2f7d0 layout");

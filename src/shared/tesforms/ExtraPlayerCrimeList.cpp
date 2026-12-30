@@ -45,8 +45,8 @@ ExtraPlayerCrimeList* ExtraPlayerCrimeList::Construct_140181b00() {
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         Struct_140181b00* listBlock = (Struct_140181b00*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium) (allocated 16-byte list block)
         if (listBlock) {
-            listBlock->unk00 = 0;
-            listBlock->unk08 = 0;
+            listBlock->item = 0;
+            listBlock->next = 0;
         }
         this->crimes = (clib::BSSimpleList<Crime*>*)listBlock;
     } catch (...) {
@@ -95,15 +95,15 @@ ExtraPlayerCrimeList* ExtraPlayerCrimeList::DeletingDtor(unsigned int flags /* s
     Struct_140181b00* nodeList = (Struct_140181b00*)this->crimes;  // src: GUESS (medium)
     if (nodeList) {
         // Unlink each node from the list head and release it before freeing the list.
-        for (Struct_14018f6a0_node* node = (Struct_14018f6a0_node*)nodeList->unk08; node; nodeList->unk08 = node) {  // src: GUESS (medium)
+        for (Struct_14018f6a0_node* node = (Struct_14018f6a0_node*)nodeList->next; node; nodeList->next = node) {  // src: GUESS (medium)
             char** nextSlot = (char**)&node->unk08;  // src: GUESS (low)
             node = (Struct_14018f6a0_node*)*nextSlot;
             *nextSlot = 0;
-            Opaque_140181b90_headLink* head = (Opaque_140181b90_headLink*)nodeList->unk08;  // src: GUESS (low)
+            Opaque_140181b90_headLink* head = (Opaque_140181b90_headLink*)nodeList->next;  // src: GUESS (low)
             if (head)
                 BSSimpleList_delete_7bfd0(head, 1);
         }
-        nodeList->unk00 = 0;
+        nodeList->item = 0;
         ((SizedFreeFn)operator_delete_sized)(nodeList, 0x10);
     }
     *(void**)this = BSExtraData_vftable;

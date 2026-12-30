@@ -47,9 +47,9 @@ struct UI_detailsPage__OnSale : public UI_element {
     // flat union member was: const UI_detailsPage__OnSale_vtbl* vtbl;      // classhdr: vtable access
 
     unsigned char _pad_50[0x8];
-    void* unk58;                              // 58
-    UI_Text3* unk60;                          // 60  (retail code: UI_Text3)
-    UI_image* unk68;                          // 68  (retail code: UI_image)
+    void* lineImage;                          // 58  // src: GUESS (confidence: medium) (image that gets the line picture)
+    UI_Text3* saleText;                       // 60  (retail code: UI_Text3)  // src: GUESS (confidence: medium) (text element of the sale display with its font size)
+    UI_image* frameImage;                     // 68  (retail code: UI_image)  // src: GUESS (confidence: medium) (image that gets the frame picture and borders)
     uint64_t unk70;                           // 70  std::uint64_t
     uint16_t unk78;                           // 78  std::uint16_t
     unsigned char _pad_7A[0x6];
@@ -74,8 +74,8 @@ static_assert(offsetof(UI_detailsPage__OnSale, button3) == 0x30, "UI_detailsPage
 static_assert(offsetof(UI_detailsPage__OnSale, childrenBegin) == 0x38, "UI_detailsPage__OnSale layout");
 static_assert(offsetof(UI_detailsPage__OnSale, childrenEnd) == 0x40, "UI_detailsPage__OnSale layout");
 static_assert(offsetof(UI_detailsPage__OnSale, childrenCapacityEnd) == 0x48, "UI_detailsPage__OnSale layout");
-static_assert(offsetof(UI_detailsPage__OnSale, unk58) == 0x58, "UI_detailsPage__OnSale layout");
-static_assert(offsetof(UI_detailsPage__OnSale, unk60) == 0x60, "UI_detailsPage__OnSale layout");
-static_assert(offsetof(UI_detailsPage__OnSale, unk68) == 0x68, "UI_detailsPage__OnSale layout");
+static_assert(offsetof(UI_detailsPage__OnSale, lineImage) == 0x58, "UI_detailsPage__OnSale layout");
+static_assert(offsetof(UI_detailsPage__OnSale, saleText) == 0x60, "UI_detailsPage__OnSale layout");
+static_assert(offsetof(UI_detailsPage__OnSale, frameImage) == 0x68, "UI_detailsPage__OnSale layout");
 static_assert(offsetof(UI_detailsPage__OnSale, unk70) == 0x70, "UI_detailsPage__OnSale layout");
 static_assert(offsetof(UI_detailsPage__OnSale, unk78) == 0x78, "UI_detailsPage__OnSale layout");

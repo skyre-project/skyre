@@ -46,12 +46,12 @@ extern "C" unsigned int sub_1405b40a0(Struct_140571400* movieObject /* src: GUES
         *(void**)modConfirmCallback = ModManager_DeleteMod_ConfirmCallback_vftable;
         void** unk10 = &modConfirmCallback->deleteModObjectInterface;
         *unk10 = 0;
-        modConfirmCallback->deleteModType = (int)movieObject->unk08;
-        modConfirmCallback->unk20 = movieObject->unk10;
-        if ((unsigned char)(movieObject->unk08 >> 6) & 1) {
-            Struct_140cf5a40* unk00 = movieObject->unk00;
+        modConfirmCallback->deleteModType = (int)movieObject->typeFlags;
+        modConfirmCallback->unk20 = movieObject->payload;
+        if ((unsigned char)(movieObject->typeFlags >> 6) & 1) {
+            Struct_140cf5a40* unk00 = movieObject->objectInterface;
             *unk10 = unk00;
-            GFxValue_ObjectInterface_ObjectAddRef(unk00, (char*)unk10, (int*)movieObject->unk10);
+            GFxValue_ObjectInterface_ObjectAddRef(unk00, (char*)unk10, (int*)movieObject->payload);
         }
     } else {
         modConfirmCallback = 0;

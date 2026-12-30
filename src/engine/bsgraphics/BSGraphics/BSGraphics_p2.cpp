@@ -1520,10 +1520,10 @@ int BSGraphics::VolumetricLightingNoiseBlur(Struct_1415312d0* self /* src: GUESS
     *(char*)&ImageSpaceManager_pInstance->BSImagespaceShaderISApplyVolumetricLighting->_refCount = noiseFlag;
     *(char*)&ImageSpaceManager_pInstance->BSImagespaceShaderISVolumetricLightingBlurHCS->vertexShaders.sentinel = noiseFlag;
 
-    if (!self->unk60) {
+    if (!self->noiseTexture) {
         BSGraphics_Create3DTexture(BSGraphics_gRenderer, 2, "VOLUMETRIC_LIGHTING_NOISE", iVolumetricLightingNoiseTextureWidth_Display, iVolumetricLightingNoiseTextureHeight_Display,
                                    iVolumetricLightingNoiseTextureDepth_Display, 0, 0x3d);
-        *(char**)&self->unk60 = g_BSGraphics_VolumetricLightingNoiseBlur_data_3;
+        *(char**)&self->noiseTexture = g_BSGraphics_VolumetricLightingNoiseBlur_data_3;
         BSGraphics_DispatchVolumetricLightingCompute(ImageSpaceManager_pInstance->BSImagespaceShaderISPerlinNoiseCS, g_BSGraphics_VolumetricLightingNoiseBlur_data_3, iVolumetricLightingNoiseTextureWidth_Display, iVolumetricLightingNoiseTextureHeight_Display,
                                                      iVolumetricLightingNoiseTextureDepth_Display);
     }
@@ -1532,35 +1532,35 @@ int BSGraphics::VolumetricLightingNoiseBlur(Struct_1415312d0* self /* src: GUESS
 
     ((Struct_ImageSpaceManager_BSImagespaceShaderISCompositeVolumetricLighting*)ImageSpaceManager_pInstance->BSImagespaceShaderISCompositeVolumetricLighting)->unk18 = 1;
     if (g_FunctionSetVolumetricLightingParameters_Execute_flag) {
-        float paramValue = self->unk2C;  // src: GUESS (low)
+        float paramValue = self->rangeFactor;  // src: GUESS (low)
         for (int k = 0; k < 12; ++k)
             ((float*)self)[k] = g_BSShaderManager_Initialize_float_4[k];
         float cmpValue = g_BSShaderManager_Initialize_float_4[11];  // src: GUESS (low)
         if (paramValue < cmpValue || paramValue > cmpValue) {
             BSGraphics_FillVolumetricLightingNoise(self, self->unk40, self->unk78);
-            BSGraphics_FillVolumetricLightingNoise(self, self->unk48, self->unk80);
+            BSGraphics_FillVolumetricLightingNoise(self, self->unk48, self->depthRangeBuffer);
         }
     }
     ((void (*)(void* unused, int a2, int a3, int a4))BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget)(BSGraphics_gRenderTargetManager, -1, 3, 0);
     BSGraphics_VolumetricLightingUpdateConstants(self, ctx);
-    *(char**)&self->unk68 = g_BSGraphics_VolumetricLightingNoiseBlur_data;
+    *(char**)&self->lightingTexture = g_BSGraphics_VolumetricLightingNoiseBlur_data;
     BSGraphics_Renderer_CSSetBufferUAV(BSGraphics_gRenderer, 0, g_BSGraphics_VolumetricLightingNoiseBlur_data);
-    *(char**)&self->unk70 = g_BSGraphics_VolumetricLightingNoiseBlur_data_2;
+    *(char**)&self->swapLightingTexture = g_BSGraphics_VolumetricLightingNoiseBlur_data_2;
     BSGraphics_Renderer_CSSetBufferUAV(BSGraphics_gRenderer, 1, g_BSGraphics_VolumetricLightingNoiseBlur_data_2);
     BSGraphics_UpdateCachedShaderConstant(BSGraphics_gRenderer, 0, 2);
     BSGraphics_UpdateCachedShaderConstant(BSGraphics_gRenderer, 1, 3);
     BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 0, 0, 0);
     BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 1, 0, 1);
-    sub_14100f760(BSGraphics_gRenderer, 2, (BSGraphicsMappedResource*)self->unk80);
+    sub_14100f760(BSGraphics_gRenderer, 2, (BSGraphicsMappedResource*)self->depthRangeBuffer);
     BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 2, 0, 1);
-    BSGraphics_Renderer_CSSetBufferSRV(BSGraphics_gRenderer, 3, (void*)self->unk60);
+    BSGraphics_Renderer_CSSetBufferSRV(BSGraphics_gRenderer, 3, (void*)self->noiseTexture);
     BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 3, 5, 1);
     BSGraphics_Renderer_SetComputeConstants(BSGraphics_gRenderer, g_BSGraphics_pConstants, 0x180);
     {
         char* target = (char*)self->unk50;  // src: GUESS (medium)
-        unsigned width = self->unk30 >> 5;  // src: GUESS (medium)
-        unsigned height = self->unk34 >> 5;  // src: GUESS (medium)
-        vdraw(target, width, height, self->unk38);
+        unsigned width = self->volumeWidth >> 5;  // src: GUESS (medium)
+        unsigned height = self->volumeHeight >> 5;  // src: GUESS (medium)
+        vdraw(target, width, height, self->volumeDepth);
     }
     BSGraphics_State_SetShaderResourceSlot((BSGraphics__State*)BSGraphics_gRenderer, 0, 0);
     BSGraphics_State_SetShaderResourceSlot((BSGraphics__State*)BSGraphics_gRenderer, 1, 0);
@@ -1570,19 +1570,19 @@ int BSGraphics::VolumetricLightingNoiseBlur(Struct_1415312d0* self /* src: GUESS
     BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 0, 0, 0);
     BSGraphics_State_FlushDeferredState(1);
     // ping-pong blur: each iteration handles two steps (i and i+1), swapping the two blur targets
-    for (unsigned step = 1; step < self->unk38; step += 2) {
+    for (unsigned step = 1; step < self->volumeDepth; step += 2) {
         g_BSGraphics_VolumetricLightingNoiseBlur_int = step;
         BSGraphics_Renderer_SetComputeConstants(BSGraphics_gRenderer, g_BSGraphics_float, 0x14);
-        BSGraphics_Renderer_CSSetBufferUAV(BSGraphics_gRenderer, 0, (void*)self->unk70);
-        BSGraphics_Renderer_CSSetBufferSRV(BSGraphics_gRenderer, 0, (void*)self->unk68);
-        vdraw((char*)self->unk58, self->unk30 >> 5, self->unk34 >> 5, 1);
+        BSGraphics_Renderer_CSSetBufferUAV(BSGraphics_gRenderer, 0, (void*)self->swapLightingTexture);
+        BSGraphics_Renderer_CSSetBufferSRV(BSGraphics_gRenderer, 0, (void*)self->lightingTexture);
+        vdraw((char*)self->unk58, self->volumeWidth >> 5, self->volumeHeight >> 5, 1);
         BSGraphics_State_SetShaderResourceSlot((BSGraphics__State*)BSGraphics_gRenderer, 0, 0);
         BSGraphics_State_FlushDeferredState(1);
         g_BSGraphics_VolumetricLightingNoiseBlur_int = step + 1;
         BSGraphics_Renderer_SetComputeConstants(BSGraphics_gRenderer, g_BSGraphics_float, 0x14);
-        BSGraphics_Renderer_CSSetBufferSRV(BSGraphics_gRenderer, 0, (void*)self->unk70);
-        BSGraphics_Renderer_CSSetBufferUAV(BSGraphics_gRenderer, 0, (void*)self->unk68);
-        vdraw((char*)self->unk58, self->unk30 >> 5, self->unk34 >> 5, 1);
+        BSGraphics_Renderer_CSSetBufferSRV(BSGraphics_gRenderer, 0, (void*)self->swapLightingTexture);
+        BSGraphics_Renderer_CSSetBufferUAV(BSGraphics_gRenderer, 0, (void*)self->lightingTexture);
+        vdraw((char*)self->unk58, self->volumeWidth >> 5, self->volumeHeight >> 5, 1);
         BSGraphics_State_SetShaderResourceSlot((BSGraphics__State*)BSGraphics_gRenderer, 0, 0);
         BSGraphics_State_FlushDeferredState(1);
     }
@@ -1601,7 +1601,7 @@ void BSGraphics::FillVolumetricLightingNoise(Struct_1415312d0* self /* src: GUES
             size_t remaining = 0x1000;  // src: GUESS (high) slot count
             // Each slot: generator(sample coordinate, self+0x2c value); coordinate advances by a fixed step.
             do {
-                *buffer = generator(accum * kFloat_0p0002441406, self->unk2C);
+                *buffer = generator(accum * kFloat_0p0002441406, self->rangeFactor);
                 accum = accum + kFloat_1_copy10;
                 ++buffer;
                 --remaining;
@@ -1826,10 +1826,10 @@ RenderViewState* BSGraphics::ComputeJitterConstants(Struct_14101e4e0* self /* sr
     out[5] = _mm_set_ps(fTAAEffectThreshold_Display, flag, result->viewFrustum.fFar, result->viewFrustum.fNear);
 
     // latch inverse size and snapped scales into the caller's object
-    self->unk1C = invW;
-    self->unk20 = invH;
-    self->unk28 = snapH;
-    self->unk24 = snapW;
+    self->texelWidth = invW;
+    self->texelHeight = invH;
+    self->resolutionScaleY = snapH;
+    self->resolutionScaleX = snapW;
     return (RenderViewState*)result;
 }
 

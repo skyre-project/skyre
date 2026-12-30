@@ -174,7 +174,7 @@ struct ButtonEvent_1407b20d0 {
 void* AttackBlockHandler::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1407b19c0);
     AttackBlockHandler* p = (AttackBlockHandler*)this;  // src: GUESS (high) raw byte view of this for sub-object offsets
-    callCtor(&p->unk7C[12]);
+    callCtor(&p->powerAttackState[12]);
     callCtor(&p->awaitedReleaseEvent);
     callCtor(&p->gestureDropShield);
     callCtor(&p->gestureRaiseShield);
@@ -220,24 +220,24 @@ char AttackBlockHandler::HandleDualAttackEvent(ButtonEvent* buttonEvent /* src: 
     if (inputX != 0.0f && pressEvent->heldDownSecs == 0.0f) {
         result = PlayerControls_pInstance->DoAction(0x35, 2);
         // state 0 -> 3 transition; the 0x35 sub-call above is kept before the check
-        if (*(int*)&this->unk7C[32] == 0) {
-            *(int*)&this->unk7C[32] = 3;
-            *(void**)&this->unk7C[44] = Setting_fInitialPowerBashDelay_Controls;
+        if (*(int*)&this->powerAttackState[32] == 0) {
+            *(int*)&this->powerAttackState[32] = 3;
+            *(void**)&this->powerAttackState[44] = Setting_fInitialPowerBashDelay_Controls;
             result = (char)(uintptr_t)Setting_fSubsequentPowerBashDelay_Controls;
-            *(void**)&this->unk7C[52] = Setting_fSubsequentPowerBashDelay_Controls;
+            *(void**)&this->powerAttackState[52] = Setting_fSubsequentPowerBashDelay_Controls;
         }
         return result;
     }
     if (inputX != 0.0f) {
         float inputY = pressEvent->heldDownSecs;  // src: GUESS (medium)
-        if (*(int*)&this->unk7C[32] == 3 && inputY >= 0.0f)
+        if (*(int*)&this->powerAttackState[32] == 3 && inputY >= 0.0f)
             AttackBlockHandler_HandlePowerAttacks(this, inputY);
         return result;
     }
     if (pressEvent->heldDownSecs >= 0.0f) {
         result = PlayerControls_pInstance->DoAction(0x36, 2);
-        if (*(int*)&this->unk7C[32] == 3) {
-            *(long long*)&this->unk7C[32] = 0;
+        if (*(int*)&this->powerAttackState[32] == 3) {
+            *(long long*)&this->powerAttackState[32] = 0;
             result = 0;
         }
     }
@@ -523,7 +523,7 @@ void AttackBlockHandler::ProcessButtonEvent(ButtonEvent* input /* src: GUESS (me
     if (value != 0.0f) {
         if (input->heldDownSecs == 0.0f) {
             PlayerControls_pInstance->DoAction(0x31, 2);
-            if (*(int*)&this->unk7C[32] == 0) {
+            if (*(int*)&this->powerAttackState[32] == 0) {
                 void* labelA = Setting_fSubsequentPowerAttackDelay_Controls;  // src: GUESS (low) default label pointer
                 if ((*(unsigned*)(g_pPlayer == 0 ? (char*)ctl : (char*)g_pPlayer) + 0) == 0) {}
                 if ((g_pPlayer->actorState2.weaponState & 0x100) != 0)
@@ -531,9 +531,9 @@ void AttackBlockHandler::ProcessButtonEvent(ButtonEvent* input /* src: GUESS (me
                 void* labelB = Setting_fInitialPowerAttackDelay_Controls;  // src: GUESS (low) alternate label pointer
                 if ((g_pPlayer->actorState2.weaponState & 0x100) != 0)
                     labelB = Setting_fInitialPowerBashDelay_Controls;
-                *(void**)&this->unk7C[44] = labelB;
-                *(void**)&this->unk7C[52] = labelA;
-                *(int*)&this->unk7C[32] = 2;
+                *(void**)&this->powerAttackState[44] = labelB;
+                *(void**)&this->powerAttackState[52] = labelA;
+                *(int*)&this->powerAttackState[32] = 2;
             }
             sub_1407513d0(g_pPlayer);
             return;
@@ -541,7 +541,7 @@ void AttackBlockHandler::ProcessButtonEvent(ButtonEvent* input /* src: GUESS (me
         if (value != 0.0f) {
             float secs = input->heldDownSecs;  // src: GUESS (low) held duration
             if (secs >= 0.0f) {
-                if (*(int*)&this->unk7C[32] == 2) {
+                if (*(int*)&this->powerAttackState[32] == 2) {
                     AttackBlockHandler_HandlePowerAttacks(this, secs);  // src: GUESS (low) step threshold check
                     secs = input->heldDownSecs;
                 }
@@ -555,8 +555,8 @@ void AttackBlockHandler::ProcessButtonEvent(ButtonEvent* input /* src: GUESS (me
     if (input->heldDownSecs >= 0.0f) {
         PlayerControls_pInstance->DoAction(0x33, 2);
         sub_1407514f0(g_pPlayer);
-        if (*(int*)&this->unk7C[32] == 2)
-            *(long long*)&this->unk7C[32] = 0;
+        if (*(int*)&this->powerAttackState[32] == 2)
+            *(long long*)&this->powerAttackState[32] = 0;
     }
 }
 

@@ -1268,9 +1268,9 @@ Struct_140667100* TaskQueueInterface::Instantiate(void* first__p, void* second__
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     Struct_140667100* record = (Struct_140667100*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
     if (record) {
-        record->unk00 = first;
-        record->unk08 = second;
-        record->unk10 = first;
+        record->primaryQueue = first;
+        record->secondaryQueue = second;
+        record->currentQueue = first;
         TaskQueueInterface_pInstance = record;
     } else {
         TaskQueueInterface_pInstance = 0;

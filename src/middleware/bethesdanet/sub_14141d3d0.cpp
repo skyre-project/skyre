@@ -6,12 +6,12 @@ extern "C" void bnet_ReceivedMessage_dtor(void* p);  // 14141d410
 
 extern "C" void sub_14141d3d0(Struct_141392550* self) {
     try {
-        bnet_ReceivedMessage_dtor(&self->unk78);
-        void (*fn)(void*) = *(void (**)(void*))(&self->unk10);
+        bnet_ReceivedMessage_dtor(&self->message);
+        void (*fn)(void*) = *(void (**)(void*))(&self->payloadDeleter);
         if (fn)
-            fn(self->unk08);
+            fn(self->payload);
     } catch (...) {
         throw;
     }
-    self->unk08 = 0;
+    self->payload = 0;
 }

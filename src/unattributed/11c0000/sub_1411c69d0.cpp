@@ -103,10 +103,10 @@ __forceinline float fast_sqrt(float x) {
 }
 
 extern "C" bool sub_1411c69d0(Struct_1411c69d0* path /* src: GUESS (medium) */, ScrapArr* outArr /* src: GUESS (medium) */) {
-    BSScrapArray_SetSize_c7770(outArr, path->unk10);
+    BSScrapArray_SetSize_c7770(outArr, path->nodeCount);
     bool ok = true;  // src: GUESS (medium)
     unsigned i = 0;  // src: GUESS (medium)
-    for (unsigned idx = 0; idx < path->unk10; ++idx) {  // src: GUESS (medium)
+    for (unsigned idx = 0; idx < path->nodeCount; ++idx) {  // src: GUESS (medium)
         if (!ok)
             return ok;
         Struct_1411c69d0_node* node = &((Struct_1411c69d0_node*)(((Struct_141204a20*)path->unk08)->pathNodes))[idx];  // src: GUESS (medium)
@@ -129,7 +129,7 @@ extern "C" bool sub_1411c69d0(Struct_1411c69d0* path /* src: GUESS (medium) */, 
                 float len = fast_sqrt(dy * dy + dx * dx + dz * dz);  // src: GUESS (medium)
                 if (len < 0.1f) {
                     // degenerate tangent: fall back to difference between neighbouring nodes
-                    unsigned last = path->unk14;  // src: GUESS (medium)
+                    unsigned last = path->segmentCount;  // src: GUESS (medium)
                     char* base = (char*)((Struct_141204a20*)path->unk08)->pathNodes;  // src: GUESS (medium)
                     unsigned prev = idx ? (idx - 1) : 0;  // src: GUESS (medium)
                     unsigned next = (idx != last) ? (idx + 1) : last;  // src: GUESS (medium)
@@ -161,7 +161,7 @@ extern "C" bool sub_1411c69d0(Struct_1411c69d0* path /* src: GUESS (medium) */, 
             }
         }
     }
-    if (ok && path->unk14 > 0) {
+    if (ok && path->segmentCount > 0) {
         // accumulate squared segment lengths
         do {
             char* base = outArr->data;  // src: GUESS (medium)
@@ -172,7 +172,7 @@ extern "C" bool sub_1411c69d0(Struct_1411c69d0* path /* src: GUESS (medium) */, 
             float dy = ((Struct_1411c69d0_base*)((char*)base + nextOff))->positionY - ((Struct_1411c69d0_base_b*)((char*)base + curOff))->positionY;  // src: GUESS (medium)
             float dz = ((Struct_1411c69d0_base*)((char*)base + nextOff))->positionZ - ((Struct_1411c69d0_base_b*)((char*)base + curOff))->positionZ;  // src: GUESS (medium)
             ((Struct_1411c69d0_base_b*)((char*)base + curOff))->segmentLengthSq = dy * dy + dx * dx + dz * dz;
-        } while (i < path->unk14);
+        } while (i < path->segmentCount);
     }
     return ok;
 }

@@ -60,7 +60,7 @@ extern "C" GVClass_141a3f438* sub_140e50b50(GVClass_141a3f438* self /* src: GUES
         cursor++;
         --remaining;
     } while (remaining);
-    GFxTextParagraph_TextBuffer_Free(&self->unk28, (self->unk20));
+    GFxTextParagraph_TextBuffer_Free(&self->textBuffer, (self->allocator));
     DestroyEntryArray(&((Struct_140e50b50_self_2*)self)->entryArray);
     GFxTextParagraphFormat* childObj = (GFxTextParagraphFormat*)self->unk40;  // src: GUESS (medium)
     if (childObj) {
@@ -70,13 +70,13 @@ extern "C" GVClass_141a3f438* sub_140e50b50(GVClass_141a3f438* self /* src: GUES
             ((GMemoryHeap*)mgr)->vtbl->Free((GMemoryHeap*)mgr, childObj);
         }
     }
-    EmptyFunction_3b7a0(&self->unk28);
-    Opaque_140e50940_owned* helper = (Opaque_140e50940_owned*)(self->unk20);  // src: GUESS (low)
+    EmptyFunction_3b7a0(&self->textBuffer);
+    Opaque_140e50940_owned* helper = (Opaque_140e50940_owned*)(self->allocator);  // src: GUESS (low)
     if (helper)
         GRefCountNTSImpl_Release(helper);
     Struct_140d403b0* refObj = (Struct_140d403b0*)self->unk10;  // src: GUESS (medium)
     if (refObj) {
-        if (--refObj->unk00 == 0) {
+        if (--refObj->refCount == 0) {
             GFxTextFormat_dtor(refObj);
             void* mgr = GMemory_pGlobalHeap;  // src: GUESS (low)
             ((GMemoryHeap*)mgr)->vtbl->Free((GMemoryHeap*)mgr, refObj);

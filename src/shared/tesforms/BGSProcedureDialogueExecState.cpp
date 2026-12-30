@@ -151,19 +151,19 @@ void BGSProcedureDialogueExecState::ProcessHigh(char*** procRef /* src: GUESS (m
     if (!process)
         return;
 
-    if (state->unk28 != 0) {
+    if (state->isFinished != 0) {
         BGSProcessContext_SetNodeSucceeded(procRef);
         return;
     }
 
     unsigned int invalidHandle = hPlayer;  // src: GUESS (medium)
-    if (state->unk0C != invalidHandle && state->unk10 != invalidHandle) {
+    if (state->actorHandle != invalidHandle && state->partnerHandle != invalidHandle) {
         bool needsEnd = false;  // src: GUESS (medium)
         if (0.0f <= state->unk08) {
             RefGuard firstRef;
-            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&state->unk0C, &firstRef.p);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&state->actorHandle, &firstRef.p);
             RefGuard secondRef;
-            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&state->unk10, &secondRef.p);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&state->partnerHandle, &secondRef.p);
             if (firstRef.p && secondRef.p) {
                 if (!actor->GetCurrentScene()) {
                     state->unk08 -= *(float*)((char*)(*procRef) + 0x30);
@@ -175,7 +175,7 @@ void BGSProcedureDialogueExecState::ProcessHigh(char*** procRef /* src: GUESS (m
             needsEnd = true;
         }
         if (needsEnd) {
-            state->unk28 = 1;
+            state->isFinished = 1;
             actor->EndDialogue();
             BGSProcessContext_SetNodeSucceeded(procRef);
         }
@@ -209,7 +209,7 @@ void BGSProcedureDialogueExecState::ProcessHigh(char*** procRef /* src: GUESS (m
                 }
             }
             if (fadeOut || actor->IsGhost()) {
-                state->unk28 = 1;
+                state->isFinished = 1;
                 BGSProcessContext_SetNodeSucceeded(procRef);
                 actor->SetDialogueWithPlayer(true, true, topicResult);
             }

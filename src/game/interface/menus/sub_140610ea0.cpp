@@ -74,7 +74,7 @@ struct Function {
 }  // namespace
 
 extern "C" void sub_140610ea0(Struct_140610230* self /* src: GUESS (high) */, const char* name /* src: GUESS (medium) */) {
-    StrArray* arr = (StrArray*)&((Struct_140610230*)g_InitGlobalManager_ptr)->unk08;  // src: GUESS (medium) global string array
+    StrArray* arr = (StrArray*)&((Struct_140610230*)g_InitGlobalManager_ptr)->ownedContentNames;  // src: GUESS (medium) global string array
     unsigned idx;  // src: GUESS (medium) index of appended slot, 0xFFFFFFFF on failure
     {
         AllocFunctor f(arr);  // src: GUESS (medium) stack allocator for growth
@@ -84,13 +84,13 @@ extern "C" void sub_140610ea0(Struct_140610230* self /* src: GUESS (high) */, co
         BSFixedString_ctor_b0f90(&arr->data[idx], name);
 
     {
-        const char* own = (const char*)self->unk20;  // src: GUESS (medium) this object's name
+        const char* own = (const char*)self->awaitedName;  // src: GUESS (medium) this object's name
         FixedString key(own ? own : str_Empty_19);  // src: GUESS (medium) name key for lookup
         Struct_140610230* g = (Struct_140610230*)g_InitGlobalManager_ptr;  // src: GUESS (low) global array base
-        unsigned n = g->unk18;  // src: GUESS (medium) element count
+        unsigned n = g->ownedContentCount;  // src: GUESS (medium) element count
         if (n == 0)
             return;
-        void** it = (void**)g->unk08;  // src: GUESS (medium) iterator over elements
+        void** it = (void**)g->ownedContentNames;  // src: GUESS (medium) iterator over elements
         void** end = it + n;  // src: GUESS (medium) end iterator
         for (;;) {
             if (it == end)
@@ -102,10 +102,10 @@ extern "C" void sub_140610ea0(Struct_140610230* self /* src: GUESS (high) */, co
     }
 
     HeapString str;  // src: GUESS (medium) heap copy of the name
-    const char* own = (const char*)self->unk20;  // src: GUESS (medium) this object's name
+    const char* own = (const char*)self->awaitedName;  // src: GUESS (medium) this object's name
     BSString_Set_0d710(&str, own ? own : str_Empty_19, 0);
     {
-        Function cb(*(Function*)&self->unk30);  // src: GUESS (medium) copy of the callback
+        Function cb(*(Function*)&self->callbackStorage);  // src: GUESS (medium) copy of the callback
         ClearPendingEntitlement(self);
         if (cb.impl) {
             const char* s = str.data ? str.data : str_Empty_19;  // src: GUESS (low) name argument

@@ -11,10 +11,10 @@
 extern "C" void sub_140ad84b0(Struct_140ad84b0** output /* src: GUESS (medium) */) {
     Struct_140ad84b0* hdr = *output;
     int n = 0;
-    if (hdr->unk04 > 2)
-        n = (short)hdr->unk32;
+    if (hdr->trackCount > 2)
+        n = (short)hdr->boneCount;
     int words = (n + 0x20) >> 5;
-    unsigned* p = (unsigned*)((char*)hdr + (short)hdr->unk34 + 0x30LL * n);
+    unsigned* p = (unsigned*)((char*)hdr + (short)hdr->poseOffset + 0x30LL * n);
     if (words > 0)
         __stosd((unsigned long*)p, 0xFFFFFFFFu, (unsigned long long)(long long)words);
 }

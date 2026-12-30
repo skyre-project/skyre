@@ -75,7 +75,7 @@ static_assert(offsetof(BSImagespaceShaderAlphaBlend, effectParams) == 0xB8, "BSI
 static_assert(offsetof(BSImagespaceShaderAlphaBlend, effectTextures) == 0xD0, "BSImagespaceShaderAlphaBlend layout");
 static_assert(offsetof(BSImagespaceShaderAlphaBlend, effectInputs) == 0xE8, "BSImagespaceShaderAlphaBlend layout");
 static_assert(offsetof(BSImagespaceShaderAlphaBlend, effectOutput) == 0x100, "BSImagespaceShaderAlphaBlend layout");
-static_assert(offsetof(BSImagespaceShaderAlphaBlend, unk88) == 0x118, "BSImagespaceShaderAlphaBlend layout");
+static_assert(offsetof(BSImagespaceShaderAlphaBlend, usesDynamicResolution) == 0x118, "BSImagespaceShaderAlphaBlend layout");
 static_assert(offsetof(BSImagespaceShaderAlphaBlend, pad89) == 0x119, "BSImagespaceShaderAlphaBlend layout");
 static_assert(offsetof(BSImagespaceShaderAlphaBlend, pad8A) == 0x11A, "BSImagespaceShaderAlphaBlend layout");
 static_assert(offsetof(BSImagespaceShaderAlphaBlend, pad8C) == 0x11C, "BSImagespaceShaderAlphaBlend layout");

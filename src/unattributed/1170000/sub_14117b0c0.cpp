@@ -46,12 +46,12 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" __int64 sub_14117b0c0(Struct_14117acc0* recordArray /* src: GUESS (medium) */) {
-    Struct_14117b0c0_arrayBase* arrayBase = (Struct_14117b0c0_arrayBase*)recordArray->unk00;  // src: GUESS (medium)
+    Struct_14117b0c0_arrayBase* arrayBase = (Struct_14117b0c0_arrayBase*)recordArray->table;  // src: GUESS (medium)
     if (arrayBase) {
         __int64 recordOffset = 0;  // src: GUESS (high)
         __int64 remaining = arrayBase->sizeMask + 1;  // src: GUESS (medium)
         do {
-            __int64 records = recordArray->unk00;  // src: GUESS (medium)
+            __int64 records = recordArray->table;  // src: GUESS (medium)
             // state == -2 marks an empty slot; skip it
             if (((Struct_14117b0c0_recordOffset*)((char*)recordOffset + records))->nextIndex != (__int64)0xFFFFFFFFFFFFFFFEull) {
                 __int64 payload = ((Struct_14117b0c0_recordOffset*)((char*)recordOffset + records))->payload;  // src: GUESS (medium)
@@ -71,9 +71,9 @@ extern "C" __int64 sub_14117b0c0(Struct_14117acc0* recordArray /* src: GUESS (me
         {
             // free the record array itself through the allocator
             void* obj = GMemory_pGlobalHeap;  // src: GUESS (high)
-            arrayBase = (Struct_14117b0c0_arrayBase*)((long long (*)(void*, long long))(*(const GMemoryHeap_vtbl**)obj)->Free)(obj, recordArray->unk00);
+            arrayBase = (Struct_14117b0c0_arrayBase*)((long long (*)(void*, long long))(*(const GMemoryHeap_vtbl**)obj)->Free)(obj, recordArray->table);
         }
-        recordArray->unk00 = 0;
+        recordArray->table = 0;
     }
     return (__int64)arrayBase;  // src: GUESS (low)
 }

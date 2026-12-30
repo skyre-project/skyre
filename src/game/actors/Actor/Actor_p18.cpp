@@ -993,10 +993,10 @@ long long Actor::RemoveEnemyFlagFromAllFactions() {
     // Walk the pending list at +0x70 and notify each entry's object.
     Struct_140339670* node = ExtraDataList_GetPlayerCrimeList(((Struct_14069d340_self_2*)self)->unk70);  // src: GUESS (medium) list head at +0x70
     while (node) {
-        if (!node->unk00) break;
-        TESFaction* obj = (TESFaction*)((Struct_14069d340_unk00*)node->unk00)->unk60;  // src: GUESS (medium) node payload object
+        if (!node->item) break;
+        TESFaction* obj = (TESFaction*)((Struct_14069d340_unk00*)node->item)->unk60;  // src: GUESS (medium) node payload object
         if (obj) TESFaction_SetPCAnEnemy(obj, 0);
-        node = node->unk08;
+        node = node->next;
     }
     unsigned flags = self->boolFlags;  // src: GUESS (medium) flag word
     long long result = flags >> 0xB;  // src: GUESS (low) return value

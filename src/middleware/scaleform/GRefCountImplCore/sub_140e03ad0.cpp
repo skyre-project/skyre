@@ -26,7 +26,7 @@ extern "C" void** sub_140e03ad0(GFxLineStyle* self) {
                 RefCountImpl_Release(unk08);
         }
         if (complexFill->pImage == 0) {
-            Opaque_140e03ad0_v4** unk18 = (Opaque_140e03ad0_v4**)complexFill->unk18;
+            Opaque_140e03ad0_v4** unk18 = (Opaque_140e03ad0_v4**)complexFill->imageResource;
             if (unk18)
                 GFxResource_Release_07fb0((void**)unk18);
         }

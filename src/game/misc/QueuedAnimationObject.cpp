@@ -50,13 +50,13 @@ void QueuedAnimationObject::UpdateTimestamp() {
     unsigned int threadValue = threadBlock->unk5D4;  // src: GUESS (low) thread-local value
     TESModel_QueueChildData((TESModel*)this->model, this, threadValue);
     TESModel* queuedTarget = (TESModel*)(this->model);  // src: GUESS (low) object passed to the attach helper
-    unsigned int prevTimestamp = this->unk80;  // src: GUESS (medium) snapshot of unk80 before the call
+    unsigned int prevTimestamp = this->entryCount;  // src: GUESS (medium) snapshot of unk80 before the call
     unsigned int callArgs[3];  // src: GUESS (medium) argument block passed by pointer
     callArgs[0] = 0;
     callArgs[1] = 3;
     callArgs[2] = 0x1010001;
     TESModelDB_TESQueuedHandles_AddRequest(this, queuedTarget, callArgs);  // src: GUESS (low) attach call
-    if (prevTimestamp < this->unk80)  // only advance the stored timestamp when unk80 moved forward
+    if (prevTimestamp < this->entryCount)  // only advance the stored timestamp when unk80 moved forward
         this->baseModelIndex = prevTimestamp;
 }
 

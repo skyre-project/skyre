@@ -28,12 +28,12 @@ extern "C" double GASValue_ToNumber(Val* v, GASEnvironment* env);  // 140d0e090
 
 extern "C" void sub_140daf2a0(GVClass_141a327d8* self, GASEnvironment* environment, double* out /* src: GUESS (medium) */) {
     char vals[2][32];  // retail: ONE array rsp+0x20 .. +0x60, destroyed back to front (+96 lea rdi,[rsp+0x60])
-    Struct_140dad2b0* unk20 = (Struct_140dad2b0*)self->unk20;
-    char* objectInterface = (char*)&self->unk20;
+    Struct_140dad2b0* unk20 = (Struct_140dad2b0*)self->objectInterface;
+    char* objectInterface = (char*)&self->objectInterface;
     Struct_140daf2a0_v6* globalContext = (Struct_140daf2a0_v6*)(*(int64_t*)&environment->StringContext_pContext);
     vals[0][0] = 0;
     vals[1][0] = 0;
-    (((void (*)(char*, char*, char*, char*))unk20->unk58))((char*)&self->unk20, (char*)&environment->StringContext_pContext, (char*)&globalContext->unk418, vals[0]);
+    (((void (*)(char*, char*, char*, char*))unk20->unk58))((char*)&self->objectInterface, (char*)&environment->StringContext_pContext, (char*)&globalContext->unk418, vals[0]);
     (*(void (**)(char*, char*, char*, char*))(*(char**)objectInterface + 0x58))(objectInterface, (char*)&environment->StringContext_pContext, (char*)((Struct_140daf2a0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk420, vals[1]);
     double pointY = GASValue_ToNumber((Val*)vals[1], environment);
     *out = GASValue_ToNumber((Val*)vals[0], environment);

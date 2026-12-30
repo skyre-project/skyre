@@ -25,12 +25,12 @@ struct _A0xd9af04ff__StatsStarSelector {
     float directionY;                         // 24  // src: GUESS (confidence: medium) (y term of the dot product with the unit offset that gives the angle)
     float unk28;                              // 28
     clib::NiPoint3 origin;                    // 2C  NiPoint3  // src: GUESS (confidence: medium) (x: subtracted from the candidate's x position to get the offset and distance; y: subtracted from the candidate's y position to get the offset and distance; z: subtracted from the candidate's z position to get the offset and distance)
-    float unk38;                              // 38
-    float unk3C;                              // 3C
-    float unk40;                              // 40
-    float unk44;                              // 44
-    float unk48;                              // 48
-    float unk4C;                              // 4C
+    float projectionXX;                       // 38  // src: GUESS (confidence: medium) (matrix element that removes the axis part of a position)
+    float projectionXY;                       // 3C  // src: GUESS (confidence: medium) (matrix element that removes the axis part of a position)
+    float projectionXZ;                       // 40  // src: GUESS (confidence: medium) (matrix element that removes the axis part of a position)
+    float projectionYX;                       // 44  // src: GUESS (confidence: medium) (matrix element that removes the axis part of a position)
+    float projectionYY;                       // 48  // src: GUESS (confidence: medium) (matrix element that removes the axis part of a position)
+    float projectionYZ;                       // 4C  // src: GUESS (confidence: medium) (matrix element that removes the axis part of a position)
     float unk50;                              // 50
     float unk54;                              // 54
     float unk58;                              // 58
@@ -52,12 +52,12 @@ static_assert(offsetof(_A0xd9af04ff__StatsStarSelector, unk20) == 0x20, "_A0xd9a
 static_assert(offsetof(_A0xd9af04ff__StatsStarSelector, directionY) == 0x24, "_A0xd9af04ff__StatsStarSelector layout");
 static_assert(offsetof(_A0xd9af04ff__StatsStarSelector, unk28) == 0x28, "_A0xd9af04ff__StatsStarSelector layout");
 static_assert(offsetof(_A0xd9af04ff__StatsStarSelector, origin) == 0x2C, "_A0xd9af04ff__StatsStarSelector layout");
-static_assert(offsetof(_A0xd9af04ff__StatsStarSelector, unk38) == 0x38, "_A0xd9af04ff__StatsStarSelector layout");
-static_assert(offsetof(_A0xd9af04ff__StatsStarSelector, unk3C) == 0x3C, "_A0xd9af04ff__StatsStarSelector layout");
-static_assert(offsetof(_A0xd9af04ff__StatsStarSelector, unk40) == 0x40, "_A0xd9af04ff__StatsStarSelector layout");
-static_assert(offsetof(_A0xd9af04ff__StatsStarSelector, unk44) == 0x44, "_A0xd9af04ff__StatsStarSelector layout");
-static_assert(offsetof(_A0xd9af04ff__StatsStarSelector, unk48) == 0x48, "_A0xd9af04ff__StatsStarSelector layout");
-static_assert(offsetof(_A0xd9af04ff__StatsStarSelector, unk4C) == 0x4C, "_A0xd9af04ff__StatsStarSelector layout");
+static_assert(offsetof(_A0xd9af04ff__StatsStarSelector, projectionXX) == 0x38, "_A0xd9af04ff__StatsStarSelector layout");
+static_assert(offsetof(_A0xd9af04ff__StatsStarSelector, projectionXY) == 0x3C, "_A0xd9af04ff__StatsStarSelector layout");
+static_assert(offsetof(_A0xd9af04ff__StatsStarSelector, projectionXZ) == 0x40, "_A0xd9af04ff__StatsStarSelector layout");
+static_assert(offsetof(_A0xd9af04ff__StatsStarSelector, projectionYX) == 0x44, "_A0xd9af04ff__StatsStarSelector layout");
+static_assert(offsetof(_A0xd9af04ff__StatsStarSelector, projectionYY) == 0x48, "_A0xd9af04ff__StatsStarSelector layout");
+static_assert(offsetof(_A0xd9af04ff__StatsStarSelector, projectionYZ) == 0x4C, "_A0xd9af04ff__StatsStarSelector layout");
 static_assert(offsetof(_A0xd9af04ff__StatsStarSelector, unk50) == 0x50, "_A0xd9af04ff__StatsStarSelector layout");
 static_assert(offsetof(_A0xd9af04ff__StatsStarSelector, unk54) == 0x54, "_A0xd9af04ff__StatsStarSelector layout");
 static_assert(offsetof(_A0xd9af04ff__StatsStarSelector, unk58) == 0x58, "_A0xd9af04ff__StatsStarSelector layout");

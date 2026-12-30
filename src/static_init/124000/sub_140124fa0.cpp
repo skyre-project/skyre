@@ -51,9 +51,9 @@ extern "C" char* sub_140124fa0(char* treeRoot /* src: GUESS (medium) */, Struct_
         const char* unk20 = (char*)&lowerNode->keyChars;
         if (*(size_t*)&lowerNode->keyCapacity >= 0x10) unk20 = *(const char**)&lowerNode->keyChars;
         const char* keyChars = (char*)object;
-        if (*(size_t*)&object->unk18 >= 0x10) keyChars = *(const char**)object;
+        if (*(size_t*)&object->capacity >= 0x10) keyChars = *(const char**)object;
         size_t whereLength = *(size_t*)&lowerNode->keyLength;
-        size_t size = *(size_t*)&object->unk10;
+        size_t size = *(size_t*)&object->length;
         if (whereLength < size) size = whereLength;
         int order = memcmp(keyChars, unk20, size);
         if (order) {
@@ -62,7 +62,7 @@ extern "C" char* sub_140124fa0(char* treeRoot /* src: GUESS (medium) */, Struct_
                 out->wasInserted = 0;
                 return (char*)out;
             }
-        } else if (*(size_t*)&object->unk10 >= whereLength) {
+        } else if (*(size_t*)&object->length >= whereLength) {
             out->node = (char*)lowerNode;
             out->wasInserted = 0;
             return (char*)out;

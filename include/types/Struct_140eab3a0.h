@@ -10,14 +10,14 @@
 
 
 struct Struct_140eab3a0 {
-    uint64_t unk00;                           // 00  std::uint64_t
+    uint64_t count;                           // 00  std::uint64_t  // src: GUESS (confidence: medium) (number of spans, gives page and slot of the next one)
     uint64_t unk08;                           // 08  std::uint64_t
-    uint64_t unk10;                           // 10  std::uint64_t
-    uint64_t unk18;                           // 18  std::uint64_t
+    uint64_t pageCapacity;                    // 10  std::uint64_t  // src: GUESS (confidence: medium) (size of the page table, grows by sixteen)
+    uint64_t pages;                           // 18  std::uint64_t  // src: GUESS (confidence: medium) (table of pages holding the spans)
 };
 
 static_assert(sizeof(Struct_140eab3a0) == 0x20, "Struct_140eab3a0 layout");
-static_assert(offsetof(Struct_140eab3a0, unk00) == 0x00, "Struct_140eab3a0 layout");
+static_assert(offsetof(Struct_140eab3a0, count) == 0x00, "Struct_140eab3a0 layout");
 static_assert(offsetof(Struct_140eab3a0, unk08) == 0x08, "Struct_140eab3a0 layout");
-static_assert(offsetof(Struct_140eab3a0, unk10) == 0x10, "Struct_140eab3a0 layout");
-static_assert(offsetof(Struct_140eab3a0, unk18) == 0x18, "Struct_140eab3a0 layout");
+static_assert(offsetof(Struct_140eab3a0, pageCapacity) == 0x10, "Struct_140eab3a0 layout");
+static_assert(offsetof(Struct_140eab3a0, pages) == 0x18, "Struct_140eab3a0 layout");

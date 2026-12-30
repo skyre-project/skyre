@@ -52,17 +52,17 @@ extern "C" void sub_140196d50(Struct_140195980* self /* src: GUESS (medium) */, 
     unsigned hash[4];  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(hash, *key);
 
-    if (self->unk90 != nullptr) {
-        Struct_140196d50_entry* entry = (Struct_140196d50_entry*)((long long)self->unk90 +  // src: GUESS (low)
+    if (self->collectionEntries != nullptr) {
+        Struct_140196d50_entry* entry = (Struct_140196d50_entry*)((long long)self->collectionEntries +  // src: GUESS (low)
                                                                   (unsigned long long)(((int)self->unk74 - 1U) & hash[0]) * 0x18);  // src: GUESS (medium)
         if (entry->next != 0) {
             Struct_140196d50_prev* prev = 0;  // src: GUESS (medium)
             for (;;) {
                 if (*(int*)entry == *key) {
                     Struct_140196d50_next* next = (Struct_140196d50_next*)*(int**)&entry->next;  // src: GUESS (medium)
-                    if ((int*)next == (int*)self->unk80) {
+                    if ((int*)next == (int*)self->collectionSentinel) {
                         if (prev != 0)
-                            prev->next = self->unk80;
+                            prev->next = self->collectionSentinel;
                         ((int*)entry)[4] = 0;
                         ((int*)entry)[5] = 0;
                         long long v = entry->refTarget;  // src: GUESS (medium)
@@ -106,7 +106,7 @@ extern "C" void sub_140196d50(Struct_140195980* self /* src: GUESS (medium) */, 
                 int* link = (int*)&entry->next;  // src: GUESS (medium)
                 prev = (Struct_140196d50_prev*)entry;
                 entry = (Struct_140196d50_entry*)*(int**)link;
-                if (*(int**)link == (int*)self->unk80)
+                if (*(int**)link == (int*)self->collectionSentinel)
                     break;
             }
         }

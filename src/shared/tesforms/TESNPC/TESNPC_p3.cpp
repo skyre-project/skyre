@@ -2535,20 +2535,20 @@ void TESNPC::CollectInheritedEntries(Struct_14027eb80* resultList /* src: GUESS 
             if (obj) {
                 Opaque_14027eb80_firstResult* weaponResult = (Opaque_14027eb80_firstResult*)((void* (*)(void*))(*(TESRace_vtbl**)obj)->InitializeData)(obj);
                 if (weaponResult) {
-                    if (resultList->unk00) {
+                    if (resultList->item) {
                         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
                             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
                         void** n = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
                         if (n) {
-                            *n = resultList->unk00;
+                            *n = resultList->item;
                             n[1] = 0;
                         } else {
                             n = nullptr;
                         }
-                        n[1] = resultList->unk08;
-                        resultList->unk08 = n;
+                        n[1] = resultList->next;
+                        resultList->next = n;
                     }
-                    resultList->unk00 = weaponResult;
+                    resultList->item = weaponResult;
                 }
             }
         }
@@ -2563,20 +2563,20 @@ void TESNPC::CollectInheritedEntries(Struct_14027eb80* resultList /* src: GUESS 
     } else {
         raceModelPath = str_Empty_19;
     }
-    if (resultList->unk00) {
+    if (resultList->item) {
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         void** n = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
         if (n) {
-            *n = resultList->unk00;
+            *n = resultList->item;
             n[1] = 0;
         } else {
             n = nullptr;
         }
-        n[1] = resultList->unk08;
-        resultList->unk08 = n;
+        n[1] = resultList->next;
+        resultList->next = n;
     }
-    resultList->unk00 = raceModelPath;
+    resultList->item = raceModelPath;
 }
 
 // sub_1403c5b30  name: TESNPC::CopyHeadPartsFrom  // src: FO4_PDB (order: between 1403c5b00 and 1403c6630; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 59, here 59)

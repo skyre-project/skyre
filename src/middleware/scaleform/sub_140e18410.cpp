@@ -23,9 +23,9 @@ extern "C" void GFxResource_AddRef_077d0(void* p);  // 140d077d0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 
 extern "C" void* sub_140e18410(Struct_140e18410_a1* self /* src: GUESS (medium) */, Struct_140e175b0* object /* src: GUESS (low) */) {
-    self->resourceId = object->unk00;
-    if (object->unk08 == 0) {
-        Opaque_140e18410_v4* unk10 = (Opaque_140e18410_v4*)(object->unk10);
+    self->resourceId = object->resourceId;
+    if (object->bindingType == 0) {
+        Opaque_140e18410_v4* unk10 = (Opaque_140e18410_v4*)(object->resource);
         if (unk10)
             GFxResource_AddRef_077d0(unk10);
     }
@@ -34,7 +34,7 @@ extern "C" void* sub_140e18410(Struct_140e18410_a1* self /* src: GUESS (medium) 
         if (unk10)
             GFxResource_Release_07fb0((void**)unk10);
     }
-    self->handleType = object->unk08;
-    self->resource = object->unk10;
+    self->handleType = object->bindingType;
+    self->resource = object->resource;
     return self;
 }

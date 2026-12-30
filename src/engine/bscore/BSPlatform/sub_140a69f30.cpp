@@ -74,7 +74,7 @@ extern "C" unsigned char sub_140a69f30(Struct_140a67fa0* owner /* src: GUESS (lo
     unsigned index = 0;  // src: GUESS (high) loop counter
     if (srcArr->size) {
         do {
-            Struct_140a69f30* entry = (Struct_140a69f30*)FindEntryByName_76e60((const char*)((void**)srcArr->data)[index], &owner->unk10);  // src: GUESS (medium)
+            Struct_140a69f30* entry = (Struct_140a69f30*)FindEntryByName_76e60((const char*)((void**)srcArr->data)[index], &owner->entries);  // src: GUESS (medium)
             if (entry) {
                 BSPlatform_ContentId_ContentId_Copy(scratch, &entry->unk48);
                 char entryFlag = entry->unkAA;  // src: GUESS (low)

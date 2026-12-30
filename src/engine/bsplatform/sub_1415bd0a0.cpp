@@ -144,7 +144,7 @@ extern "C" MarketplaceContentEntry* sub_1415bd0a0(MarketplaceContentEntry* self 
     self->unkD8 = src->unkD8;
     self->unkD9 = src->unkD9;
     self->unkDA = src->unkDA;
-    self->unkDB = src->unkDB;
+    self->isOwned = src->unkDB;
     self->unkDC = src->unkDC;
     self->unkDD = src->unkDD;
     self->unkDE = src->unkDE;
@@ -159,18 +159,18 @@ extern "C" MarketplaceContentEntry* sub_1415bd0a0(MarketplaceContentEntry* self 
     *(unsigned long long*)&self->unk100 = src->unk100;
     *(unsigned long long*)&self->unk108 = src->unk108;
     self->unkE8 = src->unkE8;
-    self->unk118 = self->unk110;
+    self->imagesEnd = self->imagesBegin;
     long long srcBegin = src->itemsBegin;  // src: GUESS (medium) source vector begin
     if (((long long)src->itemsEnd - srcBegin) >> 3) {
         long long byteOff = 0;  // src: GUESS (medium) byte offset into source vector
         do {
             u64* srcElem = (u64*)(byteOff + srcBegin);  // src: GUESS (medium) current source element
-            int64_t* dstEnd = (int64_t*)self->unk118;  // src: GUESS (medium) destination end
+            int64_t* dstEnd = (int64_t*)self->imagesEnd;  // src: GUESS (medium) destination end
             if (self->unk120 == (unsigned long long)dstEnd) {
-                std_vector_Emplace_reallocate_0e400(&self->unk110, dstEnd, srcElem);
+                std_vector_Emplace_reallocate_0e400(&self->imagesBegin, dstEnd, srcElem);
             } else {
                 *dstEnd = *srcElem;
-                self->unk118 += 8;
+                self->imagesEnd += 8;
             }
             srcBegin = src->itemsBegin;
             ++copied;
@@ -178,14 +178,14 @@ extern "C" MarketplaceContentEntry* sub_1415bd0a0(MarketplaceContentEntry* self 
         } while ((unsigned long long)copied < (unsigned long long)(((long long)src->itemsEnd - srcBegin) >> 3));
     }
     // reset destination string vector, then copy-construct elements from source
-    DestroyStringRange((void*)self->unk128, self->unk130);
-    *(unsigned long long*)&self->unk130 = self->unk128;
+    DestroyStringRange((void*)self->tagsBegin, self->tagsEnd);
+    *(unsigned long long*)&self->tagsEnd = self->tagsBegin;
     for (long long i = src->tagsBegin; i != (long long)src->tagsEnd; i += 0x20) {
-        if (self->unk138 == (unsigned long long)self->unk130) {
-            std_vector_std_string_Emplace_reallocate_0e7e0(&self->unk128, self->unk130, (void*)i);
+        if (self->unk138 == (unsigned long long)self->tagsEnd) {
+            std_vector_std_string_Emplace_reallocate_0e7e0(&self->tagsBegin, self->tagsEnd, (void*)i);
         } else {
-            std_string_ctor_0cbc0(self->unk130, (void*)i);
-            *(unsigned long long*)&self->unk130 += 0x20;
+            std_string_ctor_0cbc0(self->tagsEnd, (void*)i);
+            *(unsigned long long*)&self->tagsEnd += 0x20;
         }
     }
     ClearRecordPool(((Struct_1415bd0a0_self*)self)->unk140, true);
@@ -199,6 +199,6 @@ extern "C" MarketplaceContentEntry* sub_1415bd0a0(MarketplaceContentEntry* self 
             achName = "Achievement_Tag";
         AddUniqueStringToVector(self, achName);
     }
-    self->unkE4 = flag;
+    self->isAchievementFriendly = flag;
     return self;
 }

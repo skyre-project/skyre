@@ -41,7 +41,7 @@ extern "C" u64* sub_140e5aca0(Struct_140de8280* table /* src: GUESS (low) */, St
     if (cur && *cur) {
         u64 skipped = 0;  // src: GUESS (medium)
         u64 newCap = (5ULL * *cur) >> 2;  // src: GUESS (low)
-        u64 curCap = table->unk00 ? *(u64*)table->unk00 : 0;  // src: GUESS (low)
+        u64 curCap = table->table ? *(u64*)table->table : 0;  // src: GUESS (low)
         if (newCap > curCap) {
             GHashSet_SetCapacity_ec410(table, ctx, newCap);
             cur = *tablePtr;

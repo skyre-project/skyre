@@ -69,8 +69,8 @@ extern "C" void* sub_140e74a50(Struct_140e743f0* tablePtr /* src: GUESS (medium)
         int flags = 2;  // src: GUESS (low)
         Struct_140e73fa0* nt = (Struct_140e73fa0*)AllocFn()(GMemory_pGlobalHeap, (long long)heap, 0x30 * cap + 0x10, &flags);  // src: GUESS (medium)
         Struct_140e73fa0* tab = nt;  // src: GUESS (medium)
-        nt->unk00 = 0;
-        nt->unk08 = cap - 1;
+        nt->entryCount = 0;
+        nt->sizeMask = cap - 1;
         if (cap) {
             u64 i = 0;  // src: GUESS (low)
             u64 n = cap;  // src: GUESS (low)
@@ -80,12 +80,12 @@ extern "C" void* sub_140e74a50(Struct_140e743f0* tablePtr /* src: GUESS (medium)
                 --n;
             } while (n);
         }
-        Struct_140e73fa0* old = tablePtr->unk00;  // src: GUESS (medium)
+        Struct_140e73fa0* old = tablePtr->table;  // src: GUESS (medium)
         if (old) {
             unsigned long long off = 0;  // src: GUESS (medium)
-            unsigned long long cnt = old->unk08 + 1;  // src: GUESS (medium)
+            unsigned long long cnt = old->sizeMask + 1;  // src: GUESS (medium)
             do {
-                char* t = (char*)tablePtr->unk00;  // src: GUESS (medium)
+                char* t = (char*)tablePtr->table;  // src: GUESS (medium)
                 if (((Struct_140e74a50_t*)((char*)t + off))->probe != -2) {
                     unsigned long long keyNode = ((Struct_140e74a50_t*)((char*)t + off))->key & ~3ull;  // src: GUESS (medium)
                     long long h = GString_BernsteinHashFunctionCIS((const void*)(keyNode + 0xC), *(unsigned long long*)keyNode & 0x7FFFFFFFFFFFFFFFull, 0x1505);  // src: GUESS (medium)
@@ -97,17 +97,17 @@ extern "C" void* sub_140e74a50(Struct_140e743f0* tablePtr /* src: GUESS (medium)
                 off += 0x30;
                 --cnt;
             } while (cnt);
-            FreeFn()(GMemory_pGlobalHeap, tablePtr->unk00);
+            FreeFn()(GMemory_pGlobalHeap, tablePtr->table);
         }
-        tablePtr->unk00 = tab;
+        tablePtr->table = tab;
         return tab;
     }
-    Struct_140e73fa0* currentTable = tablePtr->unk00;  // src: GUESS (medium)
+    Struct_140e73fa0* currentTable = tablePtr->table;  // src: GUESS (medium)
     if (currentTable) {
         unsigned long long off = 0;  // src: GUESS (medium)
-        unsigned long long cnt = currentTable->unk08 + 1;  // src: GUESS (medium)
+        unsigned long long cnt = currentTable->sizeMask + 1;  // src: GUESS (medium)
         do {
-            char* t = (char*)tablePtr->unk00;  // src: GUESS (medium)
+            char* t = (char*)tablePtr->table;  // src: GUESS (medium)
             if (((Struct_140e74a50_t*)((char*)t + off))->probe != -2) {
                 ReleaseNode(((Struct_140e74a50_t*)((char*)t + off))->mappedString);
                 ReleaseNode(((Struct_140e74a50_t*)((char*)t + off))->key);
@@ -116,8 +116,8 @@ extern "C" void* sub_140e74a50(Struct_140e743f0* tablePtr /* src: GUESS (medium)
             off += 0x30;
             --cnt;
         } while (cnt);
-        Opaque_140e74a50_r* r = (Opaque_140e74a50_r*)FreeFn()(GMemory_pGlobalHeap, tablePtr->unk00);  // src: GUESS (low)
-        tablePtr->unk00 = 0;
+        Opaque_140e74a50_r* r = (Opaque_140e74a50_r*)FreeFn()(GMemory_pGlobalHeap, tablePtr->table);  // src: GUESS (low)
+        tablePtr->table = 0;
         return r;
     }
     return currentTable;

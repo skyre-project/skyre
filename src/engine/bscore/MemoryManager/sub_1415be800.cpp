@@ -177,11 +177,11 @@ extern "C" NamedObjectRecord* sub_1415be800(Struct_1415be800_namePtr* namePtr /*
                 rec->unk50 = 0;
                 rec->unk58 = 0xF;
                 *(char*)&rec->unk40 = 0;
-                BSStr* ns = (BSStr*)&rec->unk60;
+                BSStr* ns = (BSStr*)&rec->contentName;
                 ns->p = nullptr;
                 ns->len = 0;
                 BSString_Set_0d710(ns, tmp.b.p ? tmp.b.p : str_Empty_19, 0);
-                BSPlatform_ContentVersion_ctor(&rec->unk70[0], 0, nullptr, nullptr);
+                BSPlatform_ContentVersion_ctor(&rec->contentVersion[0], 0, nullptr, nullptr);
                 BSTArrayHeapAllocator_ctor(&rec->arrayB0);
                 BSTArrayBase_ctor(&rec->arrayB0.size);
                 *(void**)&rec->unkC8 = nullptr;

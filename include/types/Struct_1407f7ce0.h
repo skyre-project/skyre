@@ -12,7 +12,7 @@
 struct Struct_1407f7ce0 {
     void* unk00;                              // 00
     unsigned char _pad_8[0x8];
-    uint8_t unk10;                            // 10  std::uint8_t
+    uint8_t isEnabled;                        // 10  std::uint8_t  // src: GUESS (confidence: medium) (reflections are skipped when it is zero)
     char unk11;                               // 11
     unsigned char _pad_12[0x6];
     void* unk18;                              // 18
@@ -21,14 +21,14 @@ struct Struct_1407f7ce0 {
     unsigned char _pad_2C[0x4];
     bool unk30;                               // 30
     unsigned char _pad_31[0x3];
-    uint32_t unk34;                           // 34  std::uint32_t
+    uint32_t historyTarget;                   // 34  std::uint32_t  // src: GUESS (confidence: medium) (render target of the last frame, used as texture)
 };
 
 static_assert(sizeof(Struct_1407f7ce0) == 0x38, "Struct_1407f7ce0 layout");
 static_assert(offsetof(Struct_1407f7ce0, unk00) == 0x00, "Struct_1407f7ce0 layout");
-static_assert(offsetof(Struct_1407f7ce0, unk10) == 0x10, "Struct_1407f7ce0 layout");
+static_assert(offsetof(Struct_1407f7ce0, isEnabled) == 0x10, "Struct_1407f7ce0 layout");
 static_assert(offsetof(Struct_1407f7ce0, unk11) == 0x11, "Struct_1407f7ce0 layout");
 static_assert(offsetof(Struct_1407f7ce0, unk18) == 0x18, "Struct_1407f7ce0 layout");
 static_assert(offsetof(Struct_1407f7ce0, unk28) == 0x28, "Struct_1407f7ce0 layout");
 static_assert(offsetof(Struct_1407f7ce0, unk30) == 0x30, "Struct_1407f7ce0 layout");
-static_assert(offsetof(Struct_1407f7ce0, unk34) == 0x34, "Struct_1407f7ce0 layout");
+static_assert(offsetof(Struct_1407f7ce0, historyTarget) == 0x34, "Struct_1407f7ce0 layout");

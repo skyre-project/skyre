@@ -84,7 +84,7 @@ bool CombatMathUtilities::CalculateIntersection(Struct_1405655d0* arSegment /* n
         float dy = center[1] - arSegment->unk04;  // src: GUESS (high)
         float dz = center[2] - arSegment->unk08;  // src: GUESS (high)
         float invLen2 = 1.0f / arSegment->unk18;  // src: GUESS (medium) segment[6] is squared length
-        float proj = (dy * arSegment->unk10 + dx * arSegment->unk0C) + dz * arSegment->unk14;  // src: GUESS (medium) projection onto direction
+        float proj = (dy * arSegment->directionY + dx * arSegment->directionX) + dz * arSegment->directionZ;  // src: GUESS (medium) projection onto direction
         float offsetSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (high)
         float disc = ((proj * proj * invLen2 - offsetSq) + radiusSq) * invLen2;  // src: GUESS (medium) discriminant
         float tc = invLen2 * proj;  // src: GUESS (medium) closest-approach parameter

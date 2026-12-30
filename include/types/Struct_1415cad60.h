@@ -18,9 +18,9 @@ struct Struct_1415cad60 {
     unsigned char _pad_40[0x40];
     void* unk80;                              // 80
     unsigned char _pad_88[0x40];
-    int32_t unkC8;                            // C8  std::int32_t
-    int32_t unkCC;                            // CC  std::int32_t
-    int32_t unkD0;                            // D0  std::int32_t
+    int32_t salePrice;                        // C8  std::int32_t  // src: GUESS (confidence: medium) (compared with the full price to show a sale)
+    int32_t fullPrice;                        // CC  std::int32_t  // src: GUESS (confidence: medium) (price shown, crossed against the sale price)
+    int32_t alternatePrice;                   // D0  std::int32_t  // src: GUESS (confidence: low) (price used in place of the sale price if chosen)
     unsigned char _pad_D4[0x1];
     uint8_t unkD5;                            // D5  std::uint8_t
     unsigned char _pad_D6[0x1];
@@ -32,10 +32,10 @@ struct Struct_1415cad60 {
     unsigned char _pad_DF[0x6];
     uint8_t unkE5;                            // E5  std::uint8_t
     unsigned char _pad_E6[0x2];
-    uint8_t unkE8;                            // E8  std::uint8_t
+    uint8_t usesAlternatePrice;               // E8  std::uint8_t  // src: GUESS (confidence: low) (chooses which of two prices is the current one)
     unsigned char _pad_E9[0x27];
-    void* unk110;                             // 110
-    uint64_t unk118;                          // 118  std::uint64_t
+    void* galleryImages;                      // 110  // src: GUESS (confidence: medium) (start of the pointer list the gallery is filled from)
+    uint64_t galleryImagesEnd;                // 118  std::uint64_t  // src: GUESS (confidence: medium) (end of the gallery list, minus start gives the count)
 };
 
 static_assert(sizeof(Struct_1415cad60) == 0x120, "Struct_1415cad60 layout");
@@ -43,14 +43,14 @@ static_assert(offsetof(Struct_1415cad60, unk00) == 0x00, "Struct_1415cad60 layou
 static_assert(offsetof(Struct_1415cad60, unk18) == 0x18, "Struct_1415cad60 layout");
 static_assert(offsetof(Struct_1415cad60, unk38) == 0x38, "Struct_1415cad60 layout");
 static_assert(offsetof(Struct_1415cad60, unk80) == 0x80, "Struct_1415cad60 layout");
-static_assert(offsetof(Struct_1415cad60, unkC8) == 0xC8, "Struct_1415cad60 layout");
-static_assert(offsetof(Struct_1415cad60, unkCC) == 0xCC, "Struct_1415cad60 layout");
-static_assert(offsetof(Struct_1415cad60, unkD0) == 0xD0, "Struct_1415cad60 layout");
+static_assert(offsetof(Struct_1415cad60, salePrice) == 0xC8, "Struct_1415cad60 layout");
+static_assert(offsetof(Struct_1415cad60, fullPrice) == 0xCC, "Struct_1415cad60 layout");
+static_assert(offsetof(Struct_1415cad60, alternatePrice) == 0xD0, "Struct_1415cad60 layout");
 static_assert(offsetof(Struct_1415cad60, unkD5) == 0xD5, "Struct_1415cad60 layout");
 static_assert(offsetof(Struct_1415cad60, unkD7) == 0xD7, "Struct_1415cad60 layout");
 static_assert(offsetof(Struct_1415cad60, unkDB) == 0xDB, "Struct_1415cad60 layout");
 static_assert(offsetof(Struct_1415cad60, unkDE) == 0xDE, "Struct_1415cad60 layout");
 static_assert(offsetof(Struct_1415cad60, unkE5) == 0xE5, "Struct_1415cad60 layout");
-static_assert(offsetof(Struct_1415cad60, unkE8) == 0xE8, "Struct_1415cad60 layout");
-static_assert(offsetof(Struct_1415cad60, unk110) == 0x110, "Struct_1415cad60 layout");
-static_assert(offsetof(Struct_1415cad60, unk118) == 0x118, "Struct_1415cad60 layout");
+static_assert(offsetof(Struct_1415cad60, usesAlternatePrice) == 0xE8, "Struct_1415cad60 layout");
+static_assert(offsetof(Struct_1415cad60, galleryImages) == 0x110, "Struct_1415cad60 layout");
+static_assert(offsetof(Struct_1415cad60, galleryImagesEnd) == 0x118, "Struct_1415cad60 layout");

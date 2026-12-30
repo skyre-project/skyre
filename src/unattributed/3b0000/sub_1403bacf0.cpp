@@ -13,22 +13,22 @@ static unsigned long long nul_index(const char* s) {
 extern "C" Struct_140be0b90* sub_1403bacf0(Struct_140be0b90* self /* src: GUESS (high) */, const char* src /* src: GUESS (high) */) {
     if (src == 0) return self;
     unsigned long long srcLen = nul_index(src);  // src: GUESS (medium)
-    unsigned short storedLen16 = self->unk110;  // src: GUESS (medium)
+    unsigned short storedLen16 = self->pathLength;  // src: GUESS (medium)
     // storedLen16 == 0xffff means the real length lives in the heap buffer
-    unsigned long long curLen = (storedLen16 == 0xffff) ? nul_index((const char*)self->unk108) : (unsigned long long)storedLen16;  // src: GUESS (medium)
+    unsigned long long curLen = (storedLen16 == 0xffff) ? nul_index((const char*)self->pathText) : (unsigned long long)storedLen16;  // src: GUESS (medium)
     unsigned int newLen = (unsigned int)curLen + (unsigned int)srcLen;  // src: GUESS (medium)
-    unsigned short capacity = self->unk112;  // src: GUESS (medium)
+    unsigned short capacity = self->pathCapacity;  // src: GUESS (medium)
     if ((unsigned int)capacity <= newLen) {
-        BSString_Assign_9ebc0(self, (const char*)self->unk108, newLen);
-        capacity = self->unk112;
-        storedLen16 = self->unk110;
+        BSString_Assign_9ebc0(self, (const char*)self->pathText, newLen);
+        capacity = self->pathCapacity;
+        storedLen16 = self->pathLength;
         unsigned int clampedLen = (unsigned int)(unsigned short)(capacity - 1);  // src: GUESS (low)
         if (newLen < clampedLen) clampedLen = newLen;
         newLen = clampedLen;
-        curLen = (storedLen16 == 0xffff) ? nul_index((const char*)self->unk108) : (unsigned long long)storedLen16;
+        curLen = (storedLen16 == 0xffff) ? nul_index((const char*)self->pathText) : (unsigned long long)storedLen16;
         srcLen = newLen - (unsigned int)curLen;
     }
-    char* heapBuf = (char*)self->unk108;  // src: GUESS (medium)
+    char* heapBuf = (char*)self->pathText;  // src: GUESS (medium)
     if (heapBuf == 0) {
         BSString_Assign_9ebc0(self, src, 0);
         return self;
@@ -48,7 +48,7 @@ extern "C" Struct_140be0b90* sub_1403bacf0(Struct_140be0b90* self /* src: GUESS 
 done: {
     unsigned short newLen16 = (newLen < 0x10000) ? (unsigned short)newLen : (unsigned short)0xffff;  // src: GUESS (medium)
     *(char*)(heapBuf + newLen) = 0;
-    self->unk110 = newLen16;
+    self->pathLength = newLen16;
 }
     return self;
 }

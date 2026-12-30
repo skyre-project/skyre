@@ -30,15 +30,15 @@ extern "C" GVClass_141ab7618* sub_141189a80(void* self) {
     newNode = (GVClass_141ab7618*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x80, 0);
     if (newNode) {
         GRendererNode_LinkIntoList(newNode, &p->unk620);
-        newNode->unk68 = (GVClass_141ab7768*)self;
+        newNode->renderer = (GVClass_141ab7768*)self;
         *(void**)newNode = GTextureD3D1x_vftable;
-        newNode->unk70 = 0;
-        newNode->unk78 = 0;
-        *(uint64_t*)&newNode->unk38 = 0;
-        newNode->unk40 = 0;
-        *(uint64_t*)&newNode->unk48 = 0;
+        newNode->texture = 0;
+        newNode->shaderResourceView = 0;
+        *(uint64_t*)&newNode->width = 0;
+        newNode->mipLevels = 0;
+        *(uint64_t*)&newNode->format = 0;
         newNode->unk50 = 0;
-        *(uint64_t*)&newNode->unk58 = 0;
+        *(uint64_t*)&newNode->bindFlags = 0;
         newNode->unk60 = 0;
     } else {
         newNode = 0;

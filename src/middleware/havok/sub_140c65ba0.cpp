@@ -37,8 +37,8 @@ extern "C" unsigned long DAT_14325a844;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c65ba0(hkDataArrayNative* self /* src: GUESS (medium) */, long long name /* name src: FO4_PDB */) {
-    hkClassMember* member = hkClass_getMemberByName((char*)self->unk30, name);
-    long long unk18 = (long long)self->unk18 + member->offset;
+    hkClassMember* member = hkClass_getMemberByName((char*)self->elementClass, name);
+    long long unk18 = (long long)self->elements + member->offset;
     unsigned char type = (unsigned char)(char)member->type;
     if (type == 0x18 || type == 0x1f)
         type = (unsigned char)(char)member->subtype;
@@ -49,8 +49,8 @@ extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c65ba0(hkDataArrayNative* s
     *(unsigned short*)&result->unk08 = 0x40;
     int tupleSize = hkClassMember_getCstyleArraySize((char*)member);
     unsigned long long itemClass = hkClassMember_getClass((char*)member);
-    char* unk10 = (char*)self->unk10;
-    int unk24 = self->unk24;
+    char* unk10 = (char*)self->world;
+    int unk24 = self->stride;
     int unk20 = self->unk20;
     result->unk00 = hkDataArrayNative_vftable;
     result->unk10 = unk10;

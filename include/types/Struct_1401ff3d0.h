@@ -26,10 +26,10 @@ struct Struct_1401ff3d0 {
     unsigned char _pad_48[0x4];
     float unk4C;                              // 4C
     unsigned char _pad_50[0x8];
-    uint8_t unk58[40];                        // 58  std::uint8_t [0x28]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    uint8_t rotation[40];                     // 58  std::uint8_t [0x28]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (three rows of three floats, become the decal rotation matrix)
     void* unk80;                              // 80
     unsigned char _pad_88[0x8];
-    NiNode* unk90;                            // 90  (retail code: NiNode)
+    NiNode* decalNode;                        // 90  (retail code: NiNode)  // src: GUESS (confidence: medium) (node created on first use, stored as decal node)
     unsigned char _pad_98[0x18];
     int32_t unkB0;                            // B0  std::int32_t
     unsigned char _pad_B4[0x4];
@@ -46,7 +46,7 @@ static_assert(offsetof(Struct_1401ff3d0, unk28) == 0x28, "Struct_1401ff3d0 layou
 static_assert(offsetof(Struct_1401ff3d0, unk38) == 0x38, "Struct_1401ff3d0 layout");
 static_assert(offsetof(Struct_1401ff3d0, unk40) == 0x40, "Struct_1401ff3d0 layout");
 static_assert(offsetof(Struct_1401ff3d0, unk4C) == 0x4C, "Struct_1401ff3d0 layout");
-static_assert(offsetof(Struct_1401ff3d0, unk58) == 0x58, "Struct_1401ff3d0 layout");
+static_assert(offsetof(Struct_1401ff3d0, rotation) == 0x58, "Struct_1401ff3d0 layout");
 static_assert(offsetof(Struct_1401ff3d0, unk80) == 0x80, "Struct_1401ff3d0 layout");
-static_assert(offsetof(Struct_1401ff3d0, unk90) == 0x90, "Struct_1401ff3d0 layout");
+static_assert(offsetof(Struct_1401ff3d0, decalNode) == 0x90, "Struct_1401ff3d0 layout");
 static_assert(offsetof(Struct_1401ff3d0, unkB0) == 0xB0, "Struct_1401ff3d0 layout");

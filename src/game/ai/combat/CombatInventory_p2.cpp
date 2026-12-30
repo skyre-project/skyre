@@ -598,9 +598,9 @@ CombatInventoryItem* CombatInventory::FindCurrentMaximumRangeItem(int listKind /
             break;
         }
         Struct_140824bb0* budgetEntry = CombatInventoryResourceManager_GetActorValueEntry(&budget, entry, cost.id);  // src: GUESS (medium)
-        float remaining = budgetEntry->unk08;  // src: GUESS (medium)
-        if (cost.cost * budget.costScale < remaining || cost.cost < budget.maxScale * budgetEntry->unk0C) {
-            budgetEntry->unk08 = remaining - cost.cost;
+        float remaining = budgetEntry->remainingAmount;  // src: GUESS (medium)
+        if (cost.cost * budget.costScale < remaining || cost.cost < budget.maxScale * budgetEntry->maxAmount) {
+            budgetEntry->remainingAmount = remaining - cost.cost;
             picked = (CombatInventoryItem*)entry;
             break;
         }
@@ -880,11 +880,11 @@ void CombatInventory::UpdateTargetStateFromOwnerHandle() {
     Struct_140823ef0* owner = (Struct_140823ef0*)s->combatController;  // src: GUESS (medium) (first field of self is owner ref)
     Struct_140829b20_ownerRef* ownerRef;  // src: GUESS (low) (owner or handle-resolved object)
     unsigned ownerHandle;  // src: GUESS (low) (handle taken from owner +0x28)
-    if (owner->unkC8 != 0) {
-        ownerRef = (Struct_140829b20_ownerRef*)owner->unkD0;
+    if (owner->hasCachedActor != 0) {
+        ownerRef = (Struct_140829b20_ownerRef*)owner->cachedActor;
         ownerHandle = 0;
     } else {
-        ownerHandle = owner->unk28;
+        ownerHandle = owner->actorHandle;
         ownerRef = nullptr;
     }
 

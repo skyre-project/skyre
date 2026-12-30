@@ -74,7 +74,7 @@ extern "C" void* sub_140a7a6a0(void** treeRef /* src: GUESS (low) */, Struct_140
     Struct_140a7a6a0* parentNode = (Struct_140a7a6a0*)headNode;
     Struct_140a7a6a0* unk08 = (Struct_140a7a6a0*)headNode->root;
     bool goLeft = true;
-    if (!unk08->unk19) {
+    if (!unk08->isNil) {
         do {
             parentNode = unk08;
             if (insertLeft) {
@@ -85,10 +85,10 @@ extern "C" void* sub_140a7a6a0(void** treeRef /* src: GUESS (low) */, Struct_140
                 goLeft = isLess != 0;
             }
             if (goLeft)
-                unk08 = (Struct_140a7a6a0*)unk08->unk00;
+                unk08 = (Struct_140a7a6a0*)unk08->left;
             else
-                unk08 = (Struct_140a7a6a0*)unk08->unk10;
-        } while (!unk08->unk19);
+                unk08 = (Struct_140a7a6a0*)unk08->right;
+        } while (!unk08->isNil);
         treeBase = (char*)treeRef;
     }
     try {
@@ -100,21 +100,21 @@ extern "C" void* sub_140a7a6a0(void** treeRef /* src: GUESS (low) */, Struct_140
                 out->isInserted = 1;
                 return out;
             }
-            if (parentNode->unk19) {
-                unk10 = (Struct_140a7a6a0_v14*)parentNode->unk10;
+            if (parentNode->isNil) {
+                unk10 = (Struct_140a7a6a0_v14*)parentNode->right;
             } else {
-                if (*((char*)((Struct_140a7a6a0_unk00*)parentNode->unk00)->isNil)) {
+                if (*((char*)((Struct_140a7a6a0_unk00*)parentNode->left)->isNil)) {
                     Struct_140a7a6a0* rightChild = (Struct_140a7a6a0*)parentNode->unk08;
-                    if (!rightChild->unk19) {
+                    if (!rightChild->isNil) {
                         char* insertNode = (char*)parentNode;
                         do {
                             copy = (Struct_140a7a6a0_v15*)insertNode;
-                            if (insertNode != (char*)rightChild->unk00) break;
+                            if (insertNode != (char*)rightChild->left) break;
                             unk10 = (Struct_140a7a6a0_v14*)rightChild;
                             rightChild = (Struct_140a7a6a0*)rightChild->unk08;
                             insertNode = (char*)unk10;
                             copy = (Struct_140a7a6a0_v15*)unk10;
-                        } while (!rightChild->unk19);
+                        } while (!rightChild->isNil);
                     }
                     if (!*(char*)&unk10->isNil) {
                         unk10 = (Struct_140a7a6a0_v14*)rightChild;
@@ -122,8 +122,8 @@ extern "C" void* sub_140a7a6a0(void** treeRef /* src: GUESS (low) */, Struct_140
                     }
                     goto LABEL_25;
                 }
-                unk10 = (Struct_140a7a6a0_v14*)parentNode->unk00;
-                for (Struct_140a7a6a0* i = (Struct_140a7a6a0*)((Struct_140a7a6a0_unk00*)parentNode->unk00)->right; !i->unk19; i = (Struct_140a7a6a0*)i->unk10)
+                unk10 = (Struct_140a7a6a0_v14*)parentNode->left;
+                for (Struct_140a7a6a0* i = (Struct_140a7a6a0*)((Struct_140a7a6a0_unk00*)parentNode->left)->right; !i->isNil; i = (Struct_140a7a6a0*)i->right)
                     unk10 = (Struct_140a7a6a0_v14*)i;
             }
             copy = (Struct_140a7a6a0_v15*)unk10;

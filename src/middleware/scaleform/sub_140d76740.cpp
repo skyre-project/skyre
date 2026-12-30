@@ -31,18 +31,18 @@ extern "C" void GWaitConditionImpl_NotifyAll(void*);  // 140e14720
 extern "C" void GMutex_Unlock(void*);  // 140e14e40
 extern "C" void GWaitable_HandlerArray_CallWaitHandlers(void*);  // 140d759b0
 extern "C" void sub_140d76740(GEvent* self) {
-    GMutex_Lock(&self->unk28);
+    GMutex_Lock(&self->mutex);
     ((char*)self)[0x20] = 1;
     _ReadWriteBarrier();
     ((char*)self)[0x21] = 0;
-    GWaitConditionImpl_NotifyAll(&self->unk50);
-    volatile long* p = (volatile long*)self->unk10;
+    GWaitConditionImpl_NotifyAll(&self->waitCondition);
+    volatile long* p = (volatile long*)self->waitHandlers;
     volatile Struct_140d76740_l* l = 0;
     if (p) {
         _InterlockedExchangeAdd(p, 1);
         l = (Struct_140d76740_l*)p;
     }
-    GMutex_Unlock(&self->unk28);
+    GMutex_Unlock(&self->mutex);
     if (l) {
         GWaitable_HandlerArray_CallWaitHandlers((void*)l);
         if (_InterlockedExchangeAdd(&l->RefCount, -1) == 1) {

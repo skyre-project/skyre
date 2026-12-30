@@ -37,10 +37,10 @@ extern "C" long long sub_140dba940(GASFnCall* fnCall) {
     if (fnCall->NArgs >= 1) {
         char* argumentSlot = GASFnCall_Arg((void**)fnCall, 0);
         double newMilliseconds = GASValue_ToNumber((Val*)argumentSlot, (char*)fnCall->Env);
-        int unk88 = object->unk88;
+        int unk88 = object->localTimeOfDayMs;
         int timeShift = (int)newMilliseconds - unk88 % 0x3E8;
-        object->unk80 += timeShift;
-        object->unk88 = unk88 + timeShift;
+        object->localTimeMs += timeShift;
+        object->localTimeOfDayMs = unk88 + timeShift;
         return GASDate_UpdateGMT(object);
     }
     return result;

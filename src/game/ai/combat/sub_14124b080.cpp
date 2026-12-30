@@ -73,13 +73,13 @@ extern "C" Struct_14124b080* sub_14124b080(Struct_14124b080* self /* src: GUESS 
     node = (Struct_14124fc10*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);
     if (node) {
         MemoryManager_GetThreadScrapHeap_e3f00(node);
-        node->unk08 = 0;
-        node->unk10 = &node->unk08;
-        node->unk18 = 0;
-        node->unk20 = 0;
-        node->unk28 = 0;
-        node->unk30 = 0;
-        node->unk38 = 0;
+        node->firstBlock = 0;
+        node->tailLink = &node->firstBlock;
+        node->currentBlock = 0;
+        node->freeBlocks = 0;
+        node->nextSlot = 0;
+        node->firstItem = 0;
+        node->count = 0;
     } else {
         node = 0;
     }
@@ -91,13 +91,13 @@ extern "C" Struct_14124b080* sub_14124b080(Struct_14124b080* self /* src: GUESS 
     node = (Struct_14124fc10*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);
     if (node) {
         MemoryManager_GetThreadScrapHeap_e3f00(node);
-        node->unk08 = 0;
-        node->unk10 = &node->unk08;
-        node->unk18 = 0;
-        node->unk20 = 0;
-        node->unk28 = 0;
-        node->unk30 = 0;
-        node->unk38 = 0;
+        node->firstBlock = 0;
+        node->tailLink = &node->firstBlock;
+        node->currentBlock = 0;
+        node->freeBlocks = 0;
+        node->nextSlot = 0;
+        node->firstItem = 0;
+        node->count = 0;
     } else {
         node = 0;
     }

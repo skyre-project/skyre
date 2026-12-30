@@ -105,7 +105,8 @@ void MovementTweenerAgentFixedDelta::Destruct() {
 // then rotates the agent's basis at agent[5..13].
 unsigned MovementTweenerAgentFixedDelta::Update(float* params /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */) {
     SKD_FN(141222410);
-    MovementTweenerAgentFixedDelta* agent /* src: GUESS (medium) */ = this;
+    // the function belongs to the part of the class at 0x18, so "this" is that part
+    MovementTweenerAgentFixedDelta* agent /* src: GUESS (medium) */ = (MovementTweenerAgentFixedDelta*)((char*)this - 0x18);
     float p[3];
     float q[3];
     p[0] = NiPoint3_ZERO;
@@ -116,18 +117,18 @@ unsigned MovementTweenerAgentFixedDelta::Update(float* params /* src: GUESS (med
     q[2] = g_HighProcessData_ctor_float_2;
     float defaultX = NiPoint3_ZERO, g1 = g_HighProcessData_ctor_float, g2 = g_HighProcessData_ctor_float_2;
 
-    float t = ((float*)agent)[4];
-    float splineStart = agent->unk84;
+    float t = agent->currentTime;
+    float splineStart = agent->startTime;
     float ax, ay, az, bx, by, bz;
     if (t >= splineStart) {
-        float splineEnd = agent->unk88;
+        float splineEnd = agent->middleTime;
         if (t >= splineEnd) {
-            ax = agent->unk54;
-            ay = agent->unk58;
-            az = agent->unk5C;
-            bx = agent->unk78;
-            by = agent->unk7C;
-            bz = agent->unk80;
+            ax = agent->endLinearVelocityX;
+            ay = agent->endLinearVelocityY;
+            az = agent->endLinearVelocityZ;
+            bx = agent->endAngularVelocityX;
+            by = agent->endAngularVelocityY;
+            bz = agent->endAngularVelocityZ;
         } else {
             float s = (t - splineStart) / (splineEnd - splineStart);
             alignas(16) char S[0x60];
@@ -137,9 +138,9 @@ unsigned MovementTweenerAgentFixedDelta::Update(float* params /* src: GUESS (med
             ((Struct_141222410_S*)S)->unk18 = 1;
             for (int i = 0; i < 16; ++i)
                 ((float*)&((Struct_141222410_S*)S)->coefficients[0])[i] = kHermite[i];
-            BSSpline_Interpolate_NiPoint3(S, &NiPoint3_ZERO, &agent->unk3C, &agent->unk48, &agent->unk54, s, tmp, p);
-            BSSpline_Interpolate_NiPoint3(S, &NiPoint3_ZERO, &agent->unk60, &agent->unk6C, &agent->unk78, s, tmp, q);
-            ((float*)agent)[4] = params[7] + ((float*)agent)[4];
+            BSSpline_Interpolate_NiPoint3(S, &NiPoint3_ZERO, &agent->startLinearVelocityX, &agent->middleLinearVelocityX, &agent->endLinearVelocityX, s, tmp, p);
+            BSSpline_Interpolate_NiPoint3(S, &NiPoint3_ZERO, &agent->startAngularVelocityX, &agent->middleAngularVelocityX, &agent->endAngularVelocityX, s, tmp, q);
+            agent->currentTime = params[7] + agent->currentTime;
             if (*(void**)S) {
                 BSTArrayHeapAllocator_Deallocate((void**)S);
                 ((Struct_141222410_S*)S)->unk10 = 0;
@@ -167,9 +168,9 @@ unsigned MovementTweenerAgentFixedDelta::Update(float* params /* src: GUESS (med
 
     const float eps = 0.0001f;
     if (fabsf(ax - defaultX) >= eps || fabsf(ay - g1) >= eps || fabsf(az - g2) >= eps) {
-        float velocityX = (ay * ((float*)agent)[8] + ax * ((float*)agent)[5]) + az * agent->unk2C;
-        float velocityY = (ay * ((float*)agent)[9] + ax * ((float*)agent)[6]) + az * agent->unk30;
-        float velocityZ = (ay * agent->unk28 + ax * ((float*)agent)[7]) + agent->unk34 * az;
+        float velocityX = (ay * agent->rotationYX + ax * agent->rotationXX) + az * agent->rotationZX;
+        float velocityY = (ay * agent->rotationYY + ax * agent->rotationXY) + az * agent->rotationZY;
+        float velocityZ = (ay * agent->rotationYZ + ax * agent->rotationXZ) + agent->rotationZZ * az;
         out[0] = velocityX;
         out[1] = velocityY;
         out[2] = velocityZ;
@@ -188,12 +189,12 @@ unsigned MovementTweenerAgentFixedDelta::Update(float* params /* src: GUESS (med
         float m[9];
         MovementUtils_ComputeRotationFromEulerAngles(bz * sc, bx * sc, by * sc, m);
         float scratch[42];
-        Struct_141222410_r* r = (Struct_141222410_r*)NiMatrix3_Congruence(m, scratch, (float*)agent + 5);
+        Struct_141222410_r* r = (Struct_141222410_r*)NiMatrix3_Congruence(m, scratch, &agent->rotationXX);
         for (int i = 0; i < 8; ++i)
             out[3 + i] = ((float*)r)[i];
         ((Struct_141222410_out*)out)->rotationZZ = r->rotationZZ;
 
-        float basisRow = ((float*)agent)[5], b1 = ((float*)agent)[6], b2 = ((float*)agent)[7], b3 = ((float*)agent)[8], b4 = ((float*)agent)[9], b5 = agent->unk28, b6 = agent->unk2C, b7 = agent->unk30, b8 = agent->unk34;
+        float basisRow = agent->rotationXX, b1 = agent->rotationXY, b2 = agent->rotationXZ, b3 = agent->rotationYX, b4 = agent->rotationYY, b5 = agent->rotationYZ, b6 = agent->rotationZX, b7 = agent->rotationZY, b8 = agent->rotationZZ;
         float orientA = (m[0] * basisRow + m[3] * b1) + m[6] * b2;
         float orientB = (m[3] * b4 + m[0] * b3) + m[6] * b5;
         float orientC = (m[3] * b7 + m[0] * b6) + m[6] * b8;
@@ -203,15 +204,15 @@ unsigned MovementTweenerAgentFixedDelta::Update(float* params /* src: GUESS (med
         float orientG = (m[2] * basisRow + m[5] * b1) + m[8] * b2;
         float orientH = (m[5] * b4 + m[2] * b3) + m[8] * b5;
         float orientI = (m[5] * b7 + m[2] * b6) + m[8] * b8;
-        ((float*)agent)[5] = orientA;
-        ((float*)agent)[6] = orientD;
-        ((float*)agent)[7] = orientG;
-        ((float*)agent)[8] = orientB;
-        ((float*)agent)[9] = orientE;
-        agent->unk28 = orientH;
-        agent->unk2C = orientC;
-        agent->unk30 = orientF;
-        agent->unk34 = orientI;
+        agent->rotationXX = orientA;
+        agent->rotationXY = orientD;
+        agent->rotationXZ = orientG;
+        agent->rotationYX = orientB;
+        agent->rotationYY = orientE;
+        agent->rotationYZ = orientH;
+        agent->rotationZX = orientC;
+        agent->rotationZY = orientF;
+        agent->rotationZZ = orientI;
         return *(unsigned*)&orientI;
     }
     for (int i = 0; i < 4; ++i) out[3 + i] = NiMatrix3_IDENTITY[i];

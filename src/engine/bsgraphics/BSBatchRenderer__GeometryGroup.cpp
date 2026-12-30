@@ -160,21 +160,21 @@ void BSBatchRenderer__GeometryGroup::RegisterPass(void* item__p, bool atHead /* 
     BSRenderPass* item /* src: GUESS (medium) */ = (BSRenderPass*)item__p;
     TagScope tag(0x20);  // src: GUESS (medium) -- scopes the TLS alloc tag for this insert
     // flag bit 0 at +0x26: list is linked inline (head at +0x8, tail at +0x10) vs. delegated to a sub-container
-    if ((self->unk26 & 1) != 0) {
+    if ((self->groupFlags & 1) != 0) {
         if (atHead) {
-            BSRenderPass* head = (BSRenderPass*)self->unk08;  // src: GUESS (medium)
+            BSRenderPass* head = (BSRenderPass*)self->firstPass;  // src: GUESS (medium)
             if (!head)
-                *(void**)&self->unk10 = item;
+                *(void**)&self->lastPass = item;
             item->passGroupNext = head;
-            *(void**)&self->unk08 = item;
+            *(void**)&self->firstPass = item;
         } else {
-            if ((void*)self->unk08 == nullptr) {
-                *(void**)&self->unk08 = item;
+            if ((void*)self->firstPass == nullptr) {
+                *(void**)&self->firstPass = item;
             } else {
-                BSRenderPass* tail = (BSRenderPass*)self->unk10;  // src: GUESS (medium)
+                BSRenderPass* tail = (BSRenderPass*)self->lastPass;  // src: GUESS (medium)
                 tail->passGroupNext = item;
             }
-            *(void**)&self->unk10 = item;
+            *(void**)&self->lastPass = item;
             item->passGroupNext = nullptr;
         }
     } else {
@@ -185,7 +185,7 @@ void BSBatchRenderer__GeometryGroup::RegisterPass(void* item__p, bool atHead /* 
         }
         sub->RegisterPassUnsorted(item, item->passEnum);
     }
-    ++self->unk24;  // item count
+    ++self->passCount;  // item count
 }
 
 // sub_14155df50  name: BSBatchRenderer::GeometryGroup::Render  // src: LE_MAP (matched by hand, confidence: medium: body, callers; BSBatchRenderer::GeometryGroup::Render: draws the passes of the group's own list or of its batch renderer and empties it, with the render flags as parameter; the shader accumulator calls it for its groups)
@@ -197,11 +197,11 @@ void BSBatchRenderer__GeometryGroup::RegisterPass(void* item__p, bool atHead /* 
 void BSBatchRenderer__GeometryGroup::Render(unsigned mask /* src: GUESS (medium) */) {
     SKD_FN(14155df50);
     Struct_14155dec0* self /* src: GUESS (medium) */ = (Struct_14155dec0*)this;
-    if (self->unk26 & 1) {
-        if (self->unk08 != 0) {
+    if (self->groupFlags & 1) {
+        if (self->firstPass != 0) {
             NotifyAndClearListener();
             unsigned masked = mask & 0x108;  // src: GUESS (low)
-            BSRenderPass* node = (BSRenderPass*)self->unk08;  // src: GUESS (high) (head of pending chain) [retyped node -> BSRenderPass: GUESS (confidence: medium), read off the code]
+            BSRenderPass* node = (BSRenderPass*)self->firstPass;  // src: GUESS (high) (head of pending chain) [retyped node -> BSRenderPass: GUESS (confidence: medium), read off the code]
             if (node) {
                 do {
                     unsigned nodeId = node->passEnum;  // src: GUESS (medium) (node id field)
@@ -232,8 +232,8 @@ void BSBatchRenderer__GeometryGroup::Render(unsigned mask /* src: GUESS (medium)
                 g_BSGraphics_Renderer_Init_07b70_int_2 = 1;
                 g_BSGraphics_RenderLocalMap_pStateCache |= 0x20;
             }
-            self->unk08 = 0;
-            self->unk10 = 0;
+            self->firstPass = 0;
+            self->lastPass = 0;
             NotifyAndClearListener();
         }
     } else {
@@ -270,5 +270,5 @@ void BSBatchRenderer__GeometryGroup::Render(unsigned mask /* src: GUESS (medium)
         }
     }
 done:
-    self->unk24 = 0;
+    self->passCount = 0;
 }

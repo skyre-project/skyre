@@ -46,9 +46,9 @@ struct TagScope {
 void LooseFileStreamBase::Destruct_140ed5900() {
     SKD_FN(140ed5900);
     LooseFileStreamBase* self /* src: GUESS (high) */ = this;
-    if (self->unk58) {
+    if (self->streamBuffer) {
         TagScope ts(0xA);
-        Struct_140ed5900_cacheBlock* cache = (Struct_140ed5900_cacheBlock*)self->unk58;  // src: GUESS (medium) write-cache block object
+        Struct_140ed5900_cacheBlock* cache = (Struct_140ed5900_cacheBlock*)self->streamBuffer;  // src: GUESS (medium) write-cache block object
         if (cache->unk38 & 2) {
             unsigned long long rangeStart = cache->rangeStart;  // src: GUESS (medium) dirty range begin
             unsigned long long rangeEnd = cache->rangeEnd;  // src: GUESS (medium) dirty range end
@@ -61,13 +61,13 @@ void LooseFileStreamBase::Destruct_140ed5900() {
             }
         }
         // file-backed caches are closed; others are returned to MemoryManager (sub_140cde6a0 = MemoryManager::Deallocate)
-        if (BSResource_ReadBuffer_Contains(self->unk58)) {
-            BSResource_ReadBuffer_Deallocate(self->unk58);
+        if (BSResource_ReadBuffer_Contains(self->streamBuffer)) {
+            BSResource_ReadBuffer_Deallocate(self->streamBuffer);
         } else {
-            Struct_140ed5900_cacheBlock* cacheBlock = (Struct_140ed5900_cacheBlock*)self->unk58;  // src: GUESS (medium) block to free
+            Struct_140ed5900_cacheBlock* cacheBlock = (Struct_140ed5900_cacheBlock*)self->streamBuffer;  // src: GUESS (medium) block to free
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(cacheBlock, 0);
         }
-        self->unk58 = 0;
+        self->streamBuffer = 0;
     }
 }

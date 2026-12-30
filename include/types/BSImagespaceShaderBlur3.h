@@ -73,7 +73,7 @@ static_assert(offsetof(BSImagespaceShaderBlur3, effectParams) == 0xB8, "BSImages
 static_assert(offsetof(BSImagespaceShaderBlur3, effectTextures) == 0xD0, "BSImagespaceShaderBlur3 layout");
 static_assert(offsetof(BSImagespaceShaderBlur3, effectInputs) == 0xE8, "BSImagespaceShaderBlur3 layout");
 static_assert(offsetof(BSImagespaceShaderBlur3, effectOutput) == 0x100, "BSImagespaceShaderBlur3 layout");
-static_assert(offsetof(BSImagespaceShaderBlur3, unk88) == 0x118, "BSImagespaceShaderBlur3 layout");
+static_assert(offsetof(BSImagespaceShaderBlur3, usesDynamicResolution) == 0x118, "BSImagespaceShaderBlur3 layout");
 static_assert(offsetof(BSImagespaceShaderBlur3, pad89) == 0x119, "BSImagespaceShaderBlur3 layout");
 static_assert(offsetof(BSImagespaceShaderBlur3, pad8A) == 0x11A, "BSImagespaceShaderBlur3 layout");
 static_assert(offsetof(BSImagespaceShaderBlur3, pad8C) == 0x11C, "BSImagespaceShaderBlur3 layout");

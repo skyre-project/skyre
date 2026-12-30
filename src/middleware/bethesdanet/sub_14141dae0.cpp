@@ -5,11 +5,11 @@ extern "C" void bnet_ReceivedMessage_dtor(void*);  // 14141d410
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_14141dae0(Struct_141392550* self, char flag) {
-    bnet_ReceivedMessage_dtor(&self->unk78);
-    void (*fn)(void*) = *(void (**)(void*))(&self->unk10);
+    bnet_ReceivedMessage_dtor(&self->message);
+    void (*fn)(void*) = *(void (**)(void*))(&self->payloadDeleter);
     if (fn)
-        fn(self->unk08);
-    self->unk08 = 0;
+        fn(self->payload);
+    self->payload = 0;
     if (flag & 1)
         ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x340);
     return self;

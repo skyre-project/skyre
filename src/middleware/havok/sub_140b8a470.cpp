@@ -21,7 +21,7 @@ extern "C" long long sub_140b8a470(Struct_140b89660* object /* src: GUESS (low) 
     remaining = 3;
     do {
         if (unk58[0] != unk58[-1])
-            hkSolver_SolvePass((long long)object->unk08, unk58[0], (long long)object->unk18, (long long)object->unkA8);
+            hkSolver_SolvePass((long long)object->unk08, unk58[0], (long long)object->velocityAccumulators, (long long)object->unkA8);
         result = unk58[-1];
         unk58[0] = result;
         unk58 += 4;

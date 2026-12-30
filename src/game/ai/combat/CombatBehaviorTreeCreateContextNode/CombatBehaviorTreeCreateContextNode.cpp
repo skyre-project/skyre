@@ -457,7 +457,7 @@ void CombatBehaviorTreeCreateContextNode::Enter_CombatBehaviorContextDodgeThreat
     char* dst;  // src: GUESS (medium) destination for the stored record
     Struct_14055ebd0* base = (Struct_14055ebd0*)*((void**)slot);  // src: GUESS (medium) base of the resolved slot
     if (base) {
-        dst = (char*)base->unk00 + slot->offset;
+        dst = (char*)base->buffer + slot->offset;
     } else {
         dst = nullptr;
     }
@@ -658,7 +658,7 @@ void CombatBehaviorTreeCreateContextNode::Enter_CombatBehaviorContextFlee(void* 
     unsigned char outBuf[24];  // src: GUESS (low)
 
     ByteBuffer_ReserveAdvance((void**)apThread, (void**)&slotA, 8);
-    *(uint64_t*)((char*)self->unk00 + ((Struct_1408a7070_slotA*)(&slotA))->unk08) = 0;
+    *(uint64_t*)((char*)self->buffer + ((Struct_1408a7070_slotA*)(&slotA))->unk08) = 0;
     slotSaved = *(__m128i*)((Struct_1408a7070_self*)self)->unk128;
 
     Struct_14055f110* resultSlot = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)apThread, (void**)outBuf, 16);  // src: GUESS (medium)

@@ -132,7 +132,7 @@ long long AnimationSystemUtils__TESModelAndAnimationHandles::ProcessQueuedHandle
     unsigned int index = 0;  // src: GUESS (medium) (loop counter over entries)
     unsigned char dispatch = 0;  // src: GUESS (medium) (set when any entry matched)
 
-    if (this->unk80 != 0) {
+    if (this->entryCount != 0) {
         do {
             char* tableBase = (char*)&this->entryData;  // src: GUESS (medium) (inline entry table)
             if ((int)((uint32_t)this->entryCapacity) >= 0)
@@ -155,7 +155,7 @@ long long AnimationSystemUtils__TESModelAndAnimationHandles::ProcessQueuedHandle
                 }
             }
             ++index;
-        } while (index < this->unk80);
+        } while (index < this->entryCount);
     }
 
     if (dispatch) {

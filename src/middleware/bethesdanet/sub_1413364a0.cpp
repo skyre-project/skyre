@@ -3,14 +3,14 @@
 #include "types/Struct_141281810.h"
 extern "C" void* sub_1413364a0(Struct_141281810* self /* src: GUESS (high) */) {
     try {
-        void (*f)(void*) = *(void (**)(void*))(&self->unk88);
+        void (*f)(void*) = *(void (**)(void*))(&self->resultDeleter);
         if (f)
-            f(self->unk80);
-        self->unk80 = 0;
-        void* result = self->unk10;
+            f(self->result);
+        self->result = 0;
+        void* result = self->callableDeleter;
         if (result)
-            result = ((void* (*)(void*))result)(self->unk08);
-        self->unk08 = 0;
+            result = ((void* (*)(void*))result)(self->callable);
+        self->callable = 0;
         return result;
     } catch (...) {
         throw;

@@ -10,8 +10,8 @@
 
 
 struct Struct_1402ddd00 {
-    void* unk00;                              // 00
+    void* light;                              // 00  // src: GUESS (confidence: medium) (light passed to the shadow scene node functions)
 };
 
 static_assert(sizeof(Struct_1402ddd00) == 0x8, "Struct_1402ddd00 layout");
-static_assert(offsetof(Struct_1402ddd00, unk00) == 0x00, "Struct_1402ddd00 layout");
+static_assert(offsetof(Struct_1402ddd00, light) == 0x00, "Struct_1402ddd00 layout");

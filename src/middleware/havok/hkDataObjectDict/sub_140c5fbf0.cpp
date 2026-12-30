@@ -21,5 +21,5 @@ extern "C" long long sub_140c5fbf0(hkDataObjectDict* self /* src: GUESS (medium)
     } loc;
     unsigned int r = sub_140c63cd0((char*)(unsigned long long)rawIndex);
     hkDataObjectDict_readAccess((char*)self, &loc, handle, r);
-    return ((Struct_140c5fbf0_unk18_el*)(char*)self->unk18)[(long long)loc.v7].unk08;
+    return ((Struct_140c5fbf0_unk18_el*)(char*)self->memberEntries)[(long long)loc.v7].unk08;
 }

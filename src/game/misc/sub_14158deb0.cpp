@@ -21,20 +21,20 @@ extern "C" long long sub_14158deb0(BSSubIndexLandTriShape* self /* src: GUESS (h
     unsigned int i;  // src: GUESS (high) (loop index copy)
 
     self->CopyTo(dst, extra);
-    if (self->unk178) {
+    if (self->segmentIds) {
         lo = _umul128(4ULL, self->numSegments, &hi);
         size = hi ? 0xFFFFFFFFFFFFFFFFULL : lo;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        dst->unk178 = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+        dst->segmentIds = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
         for (count = 0; count < self->numSegments;) {
             i = count;
             count = count + 1;
-            *(unsigned int*)((char*)dst->unk178 + 4 * (unsigned long long)i) =
-                *(unsigned int*)((char*)self->unk178 + 4 * (unsigned long long)i);
+            *(unsigned int*)((char*)dst->segmentIds + 4 * (unsigned long long)i) =
+                *(unsigned int*)((char*)self->segmentIds + 4 * (unsigned long long)i);
         }
     } else {
-        dst->unk178 = nullptr;
+        dst->segmentIds = nullptr;
         return 0;
     }
     return count;

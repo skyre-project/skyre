@@ -120,7 +120,7 @@ struct UniquePtr {
 extern "C" void** sub_1413515b0(Struct_1413515b0_a1* client /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14134a900* reply /* src: GUESS (medium) */) {
     void* respNode = out;
     JSONParser_ProcessStringToken_51b60(client, reply);
-    long long mappedError = bnet_Mods_MapError(reply->unk0C, reply->unk10, reply->unk1E30);
+    long long mappedError = bnet_Mods_MapError(reply->status, reply->errorCode, reply->errorContext);
     if (bnet_HttpResponse_HasError((char*)reply)) {
         (*(void (**)(char*, void**, long long))(*(void***)client + 4))((char*)client, out, mappedError);
     } else {

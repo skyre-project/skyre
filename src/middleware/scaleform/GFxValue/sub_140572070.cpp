@@ -75,10 +75,10 @@ extern "C" void sub_140572070(Struct_140572070_a1* menu /* src: GUESS (medium) *
     ContentMenu_ShowSpinner((char*)menu, (long long)"$Creating quick account...");
     QuickAccountReq req;
     const char* src;
-    if ((a2->unk08 >> 6) & 1)
-        src = *(const char**)a2->unk10;
+    if ((a2->typeFlags >> 6) & 1)
+        src = *(const char**)a2->payload;
     else
-        src = (const char*)a2->unk10;
+        src = (const char*)a2->payload;
     BSString_Set_0d710(&req.s0, src, 0);
     req.flag = a3;
     for (unsigned int i = 0; i < menu->unkC0; ++i) {

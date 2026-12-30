@@ -50,13 +50,13 @@ extern "C" void sub_140644f40(Struct_140644f40* self /* src: GUESS (medium) */, 
     entryArg = entry;
     LockScope g((volatile unsigned long*)&self->unk48[0]);
     if (self->unk50) {
-        arr = (Struct_140644f40*)&self->unk18;
+        arr = (Struct_140644f40*)&self->pendingRegisters;
         idxA = 0xFFFFFFFF;
-        countA = self->unk28;
+        countA = self->pendingRegisterCount;
         iA = 0;
         if (countA) {
             while (idxA == 0xFFFFFFFF) {
-                if ((((void**)arr->unk00))[iA] == entry)
+                if ((((void**)arr->sinks))[iA] == entry)
                     idxA = iA;
                 if (++iA >= countA) {
                     if (idxA != 0xFFFFFFFF)
@@ -68,11 +68,11 @@ extern "C" void sub_140644f40(Struct_140644f40* self /* src: GUESS (medium) */, 
         }
     } else {
         idxB = 0xFFFFFFFF;
-        countB = self->unk10;
+        countB = self->sinkCount;
         iB = 0;
         if (countB) {
             while (idxB == 0xFFFFFFFF) {
-                if ((((void**)self->unk00))[iB] == entry)
+                if ((((void**)self->sinks))[iB] == entry)
                     idxB = iB;
                 if (++iB >= countB) {
                     if (idxB != 0xFFFFFFFF)
@@ -89,11 +89,11 @@ LABEL_17:
     BSTArray_PushBack_44bb0(arr, &entryArg);
 LABEL_18:
     idxC = 0xFFFFFFFF;
-    countC = self->unk40;
+    countC = self->pendingUnregisterCount;
     iC = 0;
     if (countC) {
         while (idxC == 0xFFFFFFFF) {
-            if (((void**)self->unk30)[iC] == entry)
+            if (((void**)self->pendingUnregisters)[iC] == entry)
                 idxC = iC;
             if (++iC >= countC) {
                 if (idxC == 0xFFFFFFFF)
@@ -104,8 +104,8 @@ LABEL_18:
         moveCount = 1;
         if (countC - idxC == 1)
             moveCount = countC - idxC - 1;
-        BSTArrayBase_MoveItems(&self->unk40, (char*)self->unk30, idxC, countC - moveCount, moveCount, 8);
-        --self->unk40;
+        BSTArrayBase_MoveItems(&self->pendingUnregisterCount, (char*)self->pendingUnregisters, idxC, countC - moveCount, moveCount, 8);
+        --self->pendingUnregisterCount;
     }
 LABEL_27:;
 }

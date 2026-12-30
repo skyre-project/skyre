@@ -18,14 +18,14 @@ extern "C" void sub_14124ff20(Struct_14124ff20* ctx /* src: GUESS (low) */, char
         return;
     left = lo;
     do {
-        data = (unsigned int*)ctx->unk08;
+        data = (unsigned int*)ctx->indices;
         i = left;
         j = hi;
         pivotOffset = (size_t)left * 4;
         pivot = (unsigned*)((char*)data + pivotOffset);
         if (left < hi) {
             for (;;) {
-                data = (unsigned int*)ctx->unk08;
+                data = (unsigned int*)ctx->indices;
                 pivotValue = *pivot;
                 while (data[j] > pivotValue) {
                     if (i >= --j)
@@ -49,7 +49,7 @@ extern "C" void sub_14124ff20(Struct_14124ff20* ctx /* src: GUESS (low) */, char
         *lastSlot = tmp;
         if (j)
             sub_14124ff20(ctx, extra, left, j - 1);
-        if (j >= ctx->unk18 - 1)
+        if (j >= ctx->count - 1)
             break;
         left = j + 1;
     } while (j + 1 < hi);

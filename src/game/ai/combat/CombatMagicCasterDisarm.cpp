@@ -152,14 +152,14 @@ unsigned int CombatMagicCasterDisarm::CheckStartCast_140835fb0(CombatController*
     BSCRC32_CRC_8Bytes(&keyHash, (unsigned long long)MagicDisarmRestrictionTimerKey);
 
     float* timerValues;  // src: GUESS (medium) (pair of floats read from the table)
-    char* buckets = (char*)scatterTable->unk28;
+    char* buckets = (char*)scatterTable->buckets;
     if (buckets) {
-        Struct_140835fb0_entry* entry = (Struct_140835fb0_entry*)(buckets + 0x18ULL * (keyHash & (scatterTable->unk0C - 1)));
+        Struct_140835fb0_entry* entry = (Struct_140835fb0_entry*)(buckets + 0x18ULL * (keyHash & (scatterTable->capacity - 1)));
         if (entry->next != nullptr) {
-            char* sentinel = (char*)scatterTable->unk18;
+            char* sentinel = (char*)scatterTable->sentinel;
             do {
                 if ((char*)entry->unk00 == MagicDisarmRestrictionTimerKey) {
-                    timerValues = (float*)((char*)scatterTable->unk30 + entry->unk08);
+                    timerValues = (float*)((char*)scatterTable->valueStorage + entry->unk08);
                     goto found;
                 }
                 entry = (Struct_140835fb0_entry*)entry->next;

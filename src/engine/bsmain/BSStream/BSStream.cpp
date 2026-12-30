@@ -334,9 +334,9 @@ void BSStream::Destruct_14019b3a0() {
     (*(void**)this) = vtbl_1417eedc8;
     Struct_140fd2050* s = this->objectRefMap;  // src: GUESS (medium) skip set at +0x620
     if (s) {
-        Entry* e = (Entry*)s->unk28;  // src: GUESS (medium) entry block
+        Entry* e = (Entry*)s->buckets;  // src: GUESS (medium) entry block
         if (e) {
-            unsigned n = s->unk0C;  // src: GUESS (medium) remaining entry count
+            unsigned n = s->bucketCount;  // src: GUESS (medium) remaining entry count
             if (n) {
                 do {
                     --n;
@@ -352,7 +352,7 @@ void BSStream::Destruct_14019b3a0() {
             }
             EntryFree g = {(SkipSet*)s};  // src: GUESS (low) scope guard freeing entries
         }
-        s->unk0C = 0;
+        s->bucketCount = 0;
         (((Struct_14019b3a0_s*)s)->unk10) = 0;
         operator_delete_sized(s, 0x30);
     }
@@ -556,9 +556,9 @@ char BSStream::LoadStream_140fd2050() {
                     if (key) {
                         unsigned h /* src: GUESS (low) */;
                         BSCRC32_GenerateCRC_e2240(&h, key, 0);
-                        char* tab /* src: GUESS (low) */ = (char*)set->unk28;
+                        char* tab /* src: GUESS (low) */ = (char*)set->buckets;
                         if (tab) {
-                            Struct_140fd2050_e* e /* src: GUESS (low) */ = &((Struct_140fd2050_e*)tab)[(h & (set->unk0C - 1))];
+                            Struct_140fd2050_e* e /* src: GUESS (low) */ = &((Struct_140fd2050_e*)tab)[(h & (set->bucketCount - 1))];
                             if (e->next) {
                                 while ((const void*)e->unk08 != key) {
                                     e = (Struct_140fd2050_e*)e->next;

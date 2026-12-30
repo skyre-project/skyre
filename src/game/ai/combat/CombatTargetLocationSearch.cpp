@@ -1034,12 +1034,12 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
             LockGuard lg((unsigned*)&poolPtr->lock[0]);
             unsigned hash1;
             BSCRC32_CRC_4Bytes(&hash1, targetKey);
-            char* table1 = (char*)poolPtr->unk28;
+            char* table1 = (char*)poolPtr->entries;
             Struct_140859230_found1* found1 = nullptr;
             if (table1) {
-                Struct_140859230_entry* entry = &((Struct_140859230_entry*)table1)[(hash1 & (poolPtr->unk0C - 1))];
+                Struct_140859230_entry* entry = &((Struct_140859230_entry*)table1)[(hash1 & (poolPtr->tableCapacity - 1))];
                 if (entry->next != 0) {
-                    char* sentinel = (char*)poolPtr->unk18;
+                    char* sentinel = (char*)poolPtr->chainEnd;
                     do {
                         if (*(unsigned int*)entry == targetKey) {
                             found1 = (Struct_140859230_found1*)entry;
@@ -1076,12 +1076,12 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                 LockGuard lg2((unsigned*)&poolRef->lock[0]);
                 unsigned hash2;
                 BSCRC32_CRC_4Bytes(&hash2, lookupKey);
-                char* table2 = (char*)poolRef->unk28;
+                char* table2 = (char*)poolRef->entries;
                 Struct_140859230_found2* found2 = nullptr;
                 if (table2) {
-                    Struct_140859230_entry* entry = &((Struct_140859230_entry*)table2)[(hash2 & (poolRef->unk0C - 1))];
+                    Struct_140859230_entry* entry = &((Struct_140859230_entry*)table2)[(hash2 & (poolRef->tableCapacity - 1))];
                     if (entry->next != 0) {
-                        char* sentinel = (char*)poolRef->unk18;
+                        char* sentinel = (char*)poolRef->chainEnd;
                         do {
                             if (*(unsigned int*)entry == lookupKey) {
                                 found2 = (Struct_140859230_found2*)entry;
@@ -1125,12 +1125,12 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                 LockGuard lg3((unsigned*)&poolCopy->lock[0]);
                 unsigned hash3;
                 BSCRC32_CRC_4Bytes(&hash3, lookupKeyAgain);
-                char* table3 = (char*)poolCopy->unk28;
+                char* table3 = (char*)poolCopy->entries;
                 Struct_140859230_found2* found3 = nullptr;
                 if (table3) {
-                    Struct_140859230_entry* entry = &((Struct_140859230_entry*)table3)[(hash3 & (poolCopy->unk0C - 1))];
+                    Struct_140859230_entry* entry = &((Struct_140859230_entry*)table3)[(hash3 & (poolCopy->tableCapacity - 1))];
                     if (entry->next != 0) {
-                        char* sentinel = (char*)poolCopy->unk18;
+                        char* sentinel = (char*)poolCopy->chainEnd;
                         do {
                             if (*(unsigned int*)entry == lookupKeyAgain) {
                                 found3 = (Struct_140859230_found2*)entry;

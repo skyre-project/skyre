@@ -33,12 +33,12 @@ extern "C" void sub_140cf6f90(GRefCountCollector_323* pool, Struct_140cf6f90_e* 
     unsigned f = e->refCount;
     if (hiBit(f) && !(bit27(f) & 1)) {
         unsigned idx = e->index;
-        if ((unsigned long long)(idx + 1) != pool->unk10) {
+        if ((unsigned long long)(idx + 1) != pool->rootCount) {
             unsigned long long** pages = (unsigned long long**)pool->unk28;
-            pages[idx >> 10][idx & 0x3ff] = pool->unk30 * 2 | 1;
-            pool->unk30 = e->index;
+            pages[idx >> 10][idx & 0x3ff] = pool->firstFreeRoot * 2 | 1;
+            pool->firstFreeRoot = e->index;
         } else {
-            GArrayPagedBase_GRefCountBaseGC_323_Resize(&pool->unk10, idx);
+            GArrayPagedBase_GRefCountBaseGC_323_Resize(&pool->rootCount, idx);
         }
         f = e->refCount & 0x7fffffffu;
         e->refCount = f;

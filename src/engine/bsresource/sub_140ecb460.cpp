@@ -118,10 +118,10 @@ extern "C" bool sub_140ecb460(BTreeBlockNode* self, char* pathEntries /* src: GU
                 Struct_140eccb30* leftSibling = (Struct_140eccb30*)((Struct_140ecb460_pathEntries_el*)pathEntries)[(unsigned long long)(level - 1)].block;  // src: GUESS (medium)
                 int leftIdx = ((int*)((Struct_140ecb460_pathEntries_h*)pathEntries)->slotIndices)[(unsigned long long)(level - 1)];  // src: GUESS (medium)
                 if (leftSibling->unk3FC < (unsigned)(leftIdx + 1) ||
-                    !BTree_SplitNodeAndInsert(((void**)(&leftSibling->unk258))[(unsigned long long)(unsigned)(leftIdx + 1)], node, &sepKey, carryChild, slot, leftSibling, leftIdx)) {
+                    !BTree_SplitNodeAndInsert(((void**)(&leftSibling->children))[(unsigned long long)(unsigned)(leftIdx + 1)], node, &sepKey, carryChild, slot, leftSibling, leftIdx)) {
                     if (!pending) goto L563;
                     if (leftIdx == 0 ||
-                        !BTree_RedistributeToLeftSibling(((void**)(&leftSibling->unk258))[(unsigned long long)(unsigned)(leftIdx - 1)], node, &sepKey, carryChild, slot, leftSibling, leftIdx))
+                        !BTree_RedistributeToLeftSibling(((void**)(&leftSibling->children))[(unsigned long long)(unsigned)(leftIdx - 1)], node, &sepKey, carryChild, slot, leftSibling, leftIdx))
                         goto L639;
                 }
                 goto L55d;

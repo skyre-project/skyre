@@ -23,14 +23,14 @@ extern "C" void sub_140d71090(GDoubleFormatter* doubleFormatter /* src: GUESS (h
         if (mode == 0) {
             spec = 'f';
         } else if (mode == 1) {
-            spec = (((doubleFormatter->unk26 & 1) == 0) << 5) | 'E';
+            spec = (((doubleFormatter->formatFlags & 1) == 0) << 5) | 'E';
         } else if (mode == 2) {
-            spec = (((doubleFormatter->unk26 & 1) == 0) << 5) | 'G';
+            spec = (((doubleFormatter->formatFlags & 1) == 0) << 5) | 'G';
         }
 
         *(uint16_t*)fmt = 0x2525;
         char c2 = fmt[2];
-        int8_t s = doubleFormatter->unk25;
+        int8_t s = doubleFormatter->separatorAndPlusSign;
         if (s < 0) {
             c2 = '+';
         }
@@ -40,7 +40,7 @@ extern "C" void sub_140d71090(GDoubleFormatter* doubleFormatter /* src: GUESS (h
             p = &fmt[3];
         }
 
-        uint8_t flags = doubleFormatter->unk26;
+        uint8_t flags = doubleFormatter->formatFlags;
         if (flags & 8) {
             *p++ = '#';
         }
@@ -55,7 +55,7 @@ extern "C" void sub_140d71090(GDoubleFormatter* doubleFormatter /* src: GUESS (h
             *p++ = padChar;
         }
 
-        uint32_t packed = doubleFormatter->unk20;
+        uint32_t packed = doubleFormatter->precisionAndWidth;
         uint32_t prec = packed & 0x1F;
         uint32_t width = (packed >> 5) & 0x1F;
         if (width == 1) {

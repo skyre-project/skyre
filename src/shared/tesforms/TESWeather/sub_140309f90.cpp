@@ -27,21 +27,21 @@ struct Node {
 }
 
 extern "C" void sub_140309f90(Struct_140307d00* head /* src: GUESS (medium) */, NodeFn visit /* src: GUESS (medium) */, Opaque_140309f90_ctx* ctx /* src: GUESS (medium) */) throw(...) {
-    Node* cur = (Node*)head->unk08;  // src: GUESS (medium)
+    Node* cur = (Node*)head->next;  // src: GUESS (medium)
     if (cur) {
         do {
             Node** nextPtr = &cur->next;  // src: GUESS (low)
             cur = *nextPtr;
             *nextPtr = 0;
             if (visit) {
-                visit(head->unk08, ctx);
+                visit(head->next, ctx);
             } else {
-                delete (Node*)head->unk08;
+                delete (Node*)head->next;
             }
-            *(void**)&head->unk08 = cur;
+            *(void**)&head->next = cur;
         } while (cur);
-        head->unk00 = 0;
+        head->item = 0;
     } else {
-        head->unk00 = 0;
+        head->item = 0;
     }
 }

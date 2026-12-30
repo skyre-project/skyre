@@ -79,15 +79,15 @@ extern "C" unsigned int sub_1411f36e0(Struct_1411f2e50* ownerHandle /* src: GUES
     unsigned int result = 2;  // src: GUESS (medium) default return when no entry matches
     EntryRef ref;  // src: GUESS (medium) holds a reference on the matched entry until return
     ref.p = 0;
-    LockGuard lock((unsigned*)&self->unk1090[0]);  // src: GUESS (medium) read/write lock guard over the table
+    LockGuard lock((unsigned*)&self->requestMapLock[0]);  // src: GUESS (medium) read/write lock guard over the table
     unsigned long long key = *keyPtr;  // src: GUESS (medium) lookup key
     unsigned keyHash;  // src: GUESS (medium) hash of key
     BSCRC32_CRC_8Bytes(&keyHash, key);
-    Opaque_1411f36e0_table* table = (Opaque_1411f36e0_table*)self->unk10C0;  // src: GUESS (medium) bucket array, 24-byte nodes
+    Opaque_1411f36e0_table* table = (Opaque_1411f36e0_table*)self->requestMapEntries;  // src: GUESS (medium) bucket array, 24-byte nodes
     if (table) {
-        unsigned long long bucket = keyHash & (unsigned)(self->unk10A4 - 1);  // src: GUESS (medium) bucket index, power-of-two mask
+        unsigned long long bucket = keyHash & (unsigned)(self->requestMapCapacity - 1);  // src: GUESS (medium) bucket index, power-of-two mask
         Struct_1411f36e0_node* node = &((Struct_1411f36e0_node*)table)[bucket];  // src: GUESS (medium) current chain node
-        for (bool atEnd = node->next == 0; !atEnd; atEnd = ((unsigned long long*)node == (unsigned long long*)self->unk10B0)) {  // src: GUESS (medium) end-of-chain flag
+        for (bool atEnd = node->next == 0; !atEnd; atEnd = ((unsigned long long*)node == (unsigned long long*)self->requestMapSentinel)) {  // src: GUESS (medium) end-of-chain flag
             if (node->unk00 == key) {
                 Struct_1411f36e0_found* found = (Struct_1411f36e0_found*)node->unk08;  // src: GUESS (medium) entry object for matching key
                 if (found) {

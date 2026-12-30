@@ -136,7 +136,7 @@ extern "C" int sub_141607770(UI_Dialog* menu /* src: GUESS (medium) */,
         childList->childListEnd += 8;
     }
 
-    Vec3* buttonList = (Vec3*)&menu->unk88;  // src: GUESS (medium) second button list
+    Vec3* buttonList = (Vec3*)&menu->buttonsBegin;  // src: GUESS (medium) second button list
     Struct_141607770_buttonListEnd* buttonListEnd = (Struct_141607770_buttonListEnd*)buttonList->last;  // src: GUESS (medium) end pointer of buttonList
     if ((char*)buttonList->end == (char*)buttonListEnd) {
         std_vector_T_Emplace_reallocate_38a20(buttonList, buttonListEnd, &buttonSlot);

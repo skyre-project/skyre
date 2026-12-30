@@ -56,10 +56,10 @@ int NiFloatKey::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
 int NiFloatKey::SaveBinary(Struct_140f60230* self /* src: GUESS (medium) */, char* input /* src: GUESS (low) */) {
     SKD_FN(140f6ebf0);
     NiAnimationKey_SaveBinary(self, input);
-    Struct_140f6ebf0* subObj = self->unk2A0;  // src: GUESS (medium) (sub-object pointer at +0x2A0)
+    Struct_140f6ebf0* subObj = self->outputStream;  // src: GUESS (medium) (sub-object pointer at +0x2A0)
     int len = 4;  // src: GUESS (medium) (length passed by address to the callee)
-    int written = (((int (*)(void*, void*, int, int*, int))subObj->unk18))(subObj, input + 4, 4, &len, 1);  // src: GUESS (low) (return value of indirect call)
-    subObj->unk08 += written;  // accumulate the returned count into the sub-object
+    int written = (((int (*)(void*, void*, int, int*, int))subObj->writeFunction))(subObj, input + 4, 4, &len, 1);  // src: GUESS (low) (return value of indirect call)
+    subObj->position += written;  // accumulate the returned count into the sub-object
     return written;  // src: GUESS (low)
 }
 

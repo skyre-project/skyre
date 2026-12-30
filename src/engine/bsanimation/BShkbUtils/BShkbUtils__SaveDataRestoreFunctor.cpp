@@ -939,12 +939,12 @@ struct StateSwitchGraph {
 // body: MUDCRAB (gamebryo/nianimation/BShkbUtils__SaveDataRestoreFunctor_c40d00.cpp)
 void BShkbUtils__SaveDataRestoreFunctor::SetMachineState(Struct_140c40020* state /* src: GUESS (medium) */, char* key /* src: GUESS (low) */, int flags /* src: GUESS (low) */) {
     SKD_FN(140c40d00);
-    StateSwitchGraph* graph = (StateSwitchGraph*)((Struct_140c40d00_unk00*)state->unk00)->unk58;
-    hkbBehaviorGraph* behavior = (hkbBehaviorGraph*)*(char**)&state->unk08;
+    StateSwitchGraph* graph = (StateSwitchGraph*)((Struct_140c40d00_unk00*)state->character)->unk58;
+    hkbBehaviorGraph* behavior = (hkbBehaviorGraph*)*(char**)&state->rootBehavior;
     // the switch runs without a current behavior in the context
-    *(char**)&state->unk08 = 0;
+    *(char**)&state->rootBehavior = 0;
     hkbNode* clone = graph->getNodeClone((hkbNode*)key);
     graph->setStateOfStateMachine(behavior, clone, flags, state, true, true, true);
-    *(char**)&state->unk08 = (char*)behavior;
-    state->unk30 = 0;
+    *(char**)&state->rootBehavior = (char*)behavior;
+    state->transitionFlags = 0;
 }

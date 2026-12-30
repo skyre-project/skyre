@@ -26,12 +26,12 @@ extern "C" void hkDataObjectDict_selfDestruct(void*);  // 140c62ae0
 extern "C" void* sub_140c5e6d0(hkDataObjectDict* self, char deleteFlags /* src: GUESS (high) */) {
     (*(void**)self) = hkDataObjectDict_vftable;
     hkDataObjectDict_selfDestruct(self);
-    Struct_140c5e6d0_v* v = (Struct_140c5e6d0_v*)self->unk10;
+    Struct_140c5e6d0_v* v = (Struct_140c5e6d0_v*)self->dataClass;
     if (v) {
         if (--v->unk0C == 0)
             (*(void (**)(void*, int))(v->unk00))(v, 1);
     }
-    self->unk10 = 0;
+    self->dataClass = 0;
     (*(void**)self) = hkDataRefCounted_vftable;
     if ((deleteFlags & 1) == 0)
         return self;

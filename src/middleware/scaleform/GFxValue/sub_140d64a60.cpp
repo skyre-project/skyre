@@ -179,7 +179,7 @@ extern "C" void sub_140d64a60(unsigned* spriteDef /* src: GUESS (medium) */, Str
 
             if (tag == 1) {
                 if (spriteDef[0xD] == spriteDef[0x10]) {
-                    ResizeInline((unsigned long long*)frameArr, frameArr->unk08 + 1);
+                    ResizeInline((unsigned long long*)frameArr, frameArr->entryCount + 1);
                     GFxLogBase_GFxStream_LogError((char*)s, "An extra frame is found for sprite id = %d, framecnt = %d, actual frames = %d\n",
                                                   (int)*characterId, spriteDef[0xC], spriteDef[0xD] + 1);
                 }
@@ -206,7 +206,7 @@ extern "C" void sub_140d64a60(unsigned* spriteDef /* src: GUESS (medium) */, Str
     long long mode = (int)loader->loadState;
     if (((Struct_140d64a60_a2_el*)loader)[mode + 0x27].unk00 || (!mode && loader->unk3D8)) {
         if (spriteDef[0xD] == spriteDef[0x10]) {
-            GArrayData_Resize_65620(frameArr, frameArr->unk08 + 1);
+            GArrayData_Resize_65620(frameArr, frameArr->entryCount + 1);
             GFxLogBase_GFxStream_LogError((char*)s, "An extra frame is found for sprite id = %d, framecnt = %d, actual frames = %d\n",
                                           (int)*characterId, spriteDef[0xC], spriteDef[0xD] + 1);
         }

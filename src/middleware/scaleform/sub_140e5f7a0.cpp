@@ -9,26 +9,26 @@ struct Opaque_140e5f7a0_v4;
 extern "C" GMemoryHeap* DAT_143275ae0;
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e5f7a0(Struct_140e5f7a0* object /* src: GUESS (low) */, Struct_140e5f7a0* heapOwner /* src: GUESS (low) */, u64 capacity /* src: GUESS (low) */) {
-    Opaque_140e5f7a0_v4* unk00 = (Opaque_140e5f7a0_v4*)(object->unk00);
+    Opaque_140e5f7a0_v4* unk00 = (Opaque_140e5f7a0_v4*)(object->items);
     s64 unk10;
     if (!capacity) {
         unk10 = 0;
         if (unk00) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk00);
-            object->unk00 = 0;
-            object->unk10 = 0;
+            object->items = 0;
+            object->capacity = 0;
             return;
         }
     } else {
         unk10 = (capacity + 3) & ~3ULL;
         s64 byteCount = 8 * unk10;
         if (unk00) {
-            object->unk00 = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, unk00, byteCount);
-            object->unk10 = unk10;
+            object->items = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, unk00, byteCount);
+            object->capacity = unk10;
             return;
         }
         int statId = 2;
-        object->unk00 = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, heapOwner, byteCount, &statId);
+        object->items = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, heapOwner, byteCount, &statId);
     }
-    object->unk10 = unk10;
+    object->capacity = unk10;
 }

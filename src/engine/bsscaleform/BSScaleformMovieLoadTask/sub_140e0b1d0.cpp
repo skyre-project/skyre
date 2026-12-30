@@ -60,16 +60,16 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 // sub_140df9620  name: GFxLoadStates::GetBindImageCreator  // src: GUESS (confidence: medium) (returns the bind states' image creator unless a load flag or the creator says to keep image data)
 extern "C" void sub_140e0b1d0(Struct_140e0ec50* self /* src: GUESS (medium) */) {
     unsigned int charId = GFxLoadProcess_ReadU16(self);  // src: GUESS (medium)
-    Struct_140e0b1d0_primaryStream* primaryStream = (Struct_140e0b1d0_primaryStream*)self->unk3E8;  // src: GUESS (medium)
+    Struct_140e0b1d0_primaryStream* primaryStream = (Struct_140e0b1d0_primaryStream*)self->overrideStream;  // src: GUESS (medium)
     char* defStream = (char*)&self->unk48;  // src: GUESS (medium) (fallback stream when 0x3E8 is unset)
     if (!primaryStream) {
         primaryStream = (Struct_140e0b1d0_primaryStream*)defStream;
     }
     int curPos = primaryStream->filePos - primaryStream->dataSize + primaryStream->bufferPos;  // src: GUESS (medium)
-    GFxLogBase_LogParse_2b8b0(&self->unk20[0], "  GFx_DefineBitsJpeg3Loader: charid = %d pos = %d\n", charId, curPos);
+    GFxLogBase_LogParse_2b8b0(&self->logBase[0], "  GFx_DefineBitsJpeg3Loader: charid = %d pos = %d\n", charId, curPos);
 
     unsigned int alphaOff = GFxLoadProcess_ReadU32(self);  // src: GUESS (medium)
-    Struct_140e0b1d0_posStream* posStream = (Struct_140e0b1d0_posStream*)self->unk3E8;  // src: GUESS (medium)
+    Struct_140e0b1d0_posStream* posStream = (Struct_140e0b1d0_posStream*)self->overrideStream;  // src: GUESS (medium)
     Struct_140e0b1d0_stateHolder* stateHolder = (Struct_140e0b1d0_stateHolder*)self->unk18;  // src: GUESS (medium)
     if (!posStream) {
         posStream = (Struct_140e0b1d0_posStream*)defStream;
@@ -79,11 +79,11 @@ extern "C" void sub_140e0b1d0(Struct_140e0ec50* self /* src: GUESS (medium) */) 
     GFxRasterImage* img = nullptr;  // src: GUESS (medium)
     void* zlib = stateHolder->zlib;  // src: GUESS (medium)
     if (!zlib) {
-        GFxLogBase_GFxLoadProcess_LogError((long long)&self->unk20[0], "Error: GFxZlibState is not set - can't load zipped image data\n");
+        GFxLogBase_GFxLoadProcess_LogError((long long)&self->logBase[0], "Error: GFxZlibState is not set - can't load zipped image data\n");
     } else {
         void* jpegSys = stateHolder->jpegSys;  // src: GUESS (medium)
         if (!jpegSys) {
-            GFxLogBase_GFxLoadProcess_LogError((long long)&self->unk20[0], "Error: Jpeg System is not installed - can't load jpeg image data\n");
+            GFxLogBase_GFxLoadProcess_LogError((long long)&self->logBase[0], "Error: Jpeg System is not installed - can't load jpeg image data\n");
         } else {
             GMemoryHeap* heap;  // src: GUESS (medium)
             if (GFxLoadStates_GetBindImageCreator(stateHolder, (char*)(uintptr_t)self->unk340)) {
@@ -91,7 +91,7 @@ extern "C" void sub_140e0b1d0(Struct_140e0ec50* self /* src: GUESS (medium) */) 
             } else {
                 heap = GFxMovieDataDef_LoadTaskData_GetImageHeap(self->unk38);
             }
-            GFxStream* seekStream = (GFxStream*)self->unk3E8;  // src: GUESS (medium)
+            GFxStream* seekStream = (GFxStream*)self->overrideStream;  // src: GUESS (medium)
             if (!seekStream) {
                 seekStream = (GFxStream*)defStream;
             }
@@ -100,7 +100,7 @@ extern "C" void sub_140e0b1d0(Struct_140e0ec50* self /* src: GUESS (medium) */) 
             seekStream->ResyncFile = 1;
             img = (GFxRasterImage*)(*(char* (**)(void*, void*, void*))(*(char**)jpegSys + 0x30))(jpegSys, file, heap);
 
-            GFxStream* targetStream = (GFxStream*)self->unk3E8;  // src: GUESS (medium)
+            GFxStream* targetStream = (GFxStream*)self->overrideStream;  // src: GUESS (medium)
             if (!targetStream) {
                 targetStream = (GFxStream*)defStream;
             }
@@ -111,7 +111,7 @@ extern "C" void sub_140e0b1d0(Struct_140e0ec50* self /* src: GUESS (medium) */) 
             uint8_t* alphaBuf = ((uint8_t* (*)(void*, int64_t, uint64_t))GMemory_pGlobalHeap->vtbl->Alloc_A)(
                 GMemory_pGlobalHeap, allocSize, 0);  // src: GUESS (medium)
 
-            char* alphaStream = (char*)self->unk3E8;  // src: GUESS (medium)
+            char* alphaStream = (char*)self->overrideStream;  // src: GUESS (medium)
             if (!alphaStream) {
                 alphaStream = defStream;
             }

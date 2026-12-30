@@ -425,17 +425,17 @@ unsigned char BSScript__UnlinkedTypes__InstructionStream::Clear() {
     tmp[0] = rec->scrapHeap;
     rec->scrapHeap = head;
     unsigned ecx32 = ((Struct_1414d7570_tmp*)tmp)->unk08;  // src: GUESS (low) dword swap temp
-    unsigned eax32 = rec->unk08;  // src: GUESS (low) dword swap temp
+    unsigned eax32 = rec->instructionCount;  // src: GUESS (low) dword swap temp
     ((Struct_1414d7570_tmp*)tmp)->unk08 = eax32;
-    rec->unk08 = ecx32;
+    rec->instructionCount = ecx32;
     ecx32 = ((Struct_1414d7570_tmp*)tmp)->unk0C;
     eax32 = rec->unk0C;
     ((Struct_1414d7570_tmp*)tmp)->unk0C = eax32;
     rec->unk0C = ecx32;
     tmp[3] = rec->unk18;
     rec->unk18 = heapBlock;
-    tmp[4] = rec->unk20;
-    rec->unk20 = heapBlock;
+    tmp[4] = rec->instructions;
+    rec->instructions = heapBlock;
     tmp[5] = rec->unk28;
     rec->unk28 = heapBlock;
     tmp[6] = (unsigned long long)rec->head;
@@ -623,13 +623,13 @@ unsigned* BSScript__UnlinkedTypes__InstructionStream::BuildLinkedStreamAndClearS
         Functor f(vtbl_1417efb40, &arr);
         BSTArrayBase_InitialReserve(&arr.size, &f, fixupCap, 4);
     }
-    int* entries = (int*)self->unk20;  // src: GUESS (medium) instruction entry array
+    int* entries = (int*)self->instructions;  // src: GUESS (medium) instruction entry array
     int* ent = entries;
     int* opCursor = 0;  // src: GUESS (medium) current operand within the chunk
     unsigned chunkLeft = 0;  // src: GUESS (low) operands left in the current chunk
     Struct_1414d7d00* chunk = 0;  // src: GUESS (medium) current operand chunk
     unsigned idx = 0;
-    if (self->unk08) {
+    if (self->instructionCount) {
         for (;;) {
             ent[2] = w.bit + 8 * ((int)(i64)w.p - (int)(i64)buf);
             unsigned opCount = *((unsigned short*)ent + 2);  // src: GUESS (medium) operands in this entry
@@ -696,7 +696,7 @@ unsigned* BSScript__UnlinkedTypes__InstructionStream::BuildLinkedStreamAndClearS
             }
             ent = entryPtr + 3;
             ++idx;
-            if (idx >= self->unk08) break;
+            if (idx >= self->instructionCount) break;
         }
     }
     u64 bitRemainder = w.bit & 0x1F;
@@ -720,10 +720,10 @@ unsigned* BSScript__UnlinkedTypes__InstructionStream::BuildLinkedStreamAndClearS
             u64 fixupRaw = *fixupWord >> (off & 0x3F);
             if (fixupBit + (u64)selBits > 0x40) fixupRaw += ((Struct_1414d7d00_bufBase_el*)fixupWord)->nextWord << (0x40 - (off & 0x3F));
             int resolvedTarget;
-            if ((fixupRaw & selMask) >= self->unk08)
+            if ((fixupRaw & selMask) >= self->instructionCount)
                 resolvedTarget = totalBits;
             else
-                resolvedTarget = ((Struct_1414d7d00_unk20_el*)self->unk20)[(fixupRaw & selMask)].bitOffset;  // src: GUESS (low)
+                resolvedTarget = ((Struct_1414d7d00_unk20_el*)self->instructions)[(fixupRaw & selMask)].bitOffset;  // src: GUESS (low)
             u64 encodedTarget = (unsigned)selMask & resolvedTarget;  // src: GUESS (low)
             *fixupWord = (encodedTarget << (off & 0x3F)) | (*fixupWord & ~(selMask << (off & 0x3F)));
             if (fixupBit + (u64)selBits > 0x40) ((Struct_1414d7d00_bufBase_el*)fixupWord)->nextWord = (encodedTarget >> (0x40 - (unsigned char)fixupBit)) | (((Struct_1414d7d00_bufBase_el*)fixupWord)->nextWord & ~(selMask >> (0x40 - (unsigned char)fixupBit)));
@@ -761,9 +761,9 @@ void BSScript__UnlinkedTypes__InstructionStream::ForEachInstruction(BSScript__Un
     Struct_1414d7d00* chunk = self->head;  // src: GUESS (medium) current inner chunk list
     bool stop = false;  // src: GUESS (medium) set when outer visit fails
     unsigned int innerIndex = 0;  // src: GUESS (medium) index within the current chunk
-    for (unsigned int outerIndex = 0; outerIndex < self->unk08; outerIndex = outerIndex + 1) {  // src: GUESS (medium)
+    for (unsigned int outerIndex = 0; outerIndex < self->instructionCount; outerIndex = outerIndex + 1) {  // src: GUESS (medium)
         if (stop) break;
-        Struct_1414d85d0_record* record = (Struct_1414d85d0_record*)ARRAY_ELEMENT(Struct_1414d85d0_unk18_el, self->unk20, outerIndex);  // src: GUESS (medium) 12-byte outer record
+        Struct_1414d85d0_record* record = (Struct_1414d85d0_record*)ARRAY_ELEMENT(Struct_1414d85d0_unk18_el, self->instructions, outerIndex);  // src: GUESS (medium) 12-byte outer record
         int result = ((int (*)(void*, unsigned int, unsigned short))(*(BSScript__UnlinkedTypes__InstructionStream__InstructionFunctor_vtbl**)visitor)->operator___2)(
             visitor, record->unk00, record->unk04);  // src: GUESS (medium) outer visit result
         stop = result == 0;

@@ -218,7 +218,7 @@ int QueuedHead::QueueMe() {
         target = 0;
     char result = lookupOk;  // src: GUESS (medium)
     if (target) {
-        result = BSFaceGenManager_QueueHeadParts(BSFaceGenManager_pInstance, target, (unsigned char)((int)this->unk10 >> 16), this);
+        result = BSFaceGenManager_QueueHeadParts(BSFaceGenManager_pInstance, target, (unsigned char)((int)this->priority >> 16), this);
         if ((int)target->formID != 7) {
             bool loaded = TESNPC_GetFaceGenGeomFileName((long long)target, source);  // src: GUESS (medium)
             if (loaded) {
@@ -226,7 +226,7 @@ int QueuedHead::QueueMe() {
                 args[0] = 0;
                 args[1] = 3;
                 args[2] = 0x1000100;
-                result = BSModelDB_Request(source, &this->faceGenGeomEntry, args, (unsigned char)((int)this->unk10 >> 16));
+                result = BSModelDB_Request(source, &this->faceGenGeomEntry, args, (unsigned char)((int)this->priority >> 16));
             }
         }
     }

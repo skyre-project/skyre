@@ -11,6 +11,6 @@ struct LooseFileStreamBase {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x58];
-    void* unk58;                             // 58
+    void* streamBuffer;                      // 58  // src: GUESS (confidence: medium) (buffer written out and freed with the stream)
 };
-static_assert(offsetof(LooseFileStreamBase, unk58) == 0x58, "LooseFileStreamBase layout");
+static_assert(offsetof(LooseFileStreamBase, streamBuffer) == 0x58, "LooseFileStreamBase layout");

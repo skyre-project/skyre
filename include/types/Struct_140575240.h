@@ -10,11 +10,11 @@
 
 
 struct Struct_140575240 {
-    void* unk00;                              // 00
-    uint32_t unk08;                           // 08  std::uint32_t
+    void* records;                            // 00  // src: GUESS (confidence: medium) (storage of the 64-byte records copied from the source)
+    uint32_t capacity;                        // 08  std::uint32_t  // src: GUESS (confidence: medium) (compared with the source count before copying)
     unsigned char _pad_C[0x4];
 };
 
 static_assert(sizeof(Struct_140575240) == 0x10, "Struct_140575240 layout");
-static_assert(offsetof(Struct_140575240, unk00) == 0x00, "Struct_140575240 layout");
-static_assert(offsetof(Struct_140575240, unk08) == 0x08, "Struct_140575240 layout");
+static_assert(offsetof(Struct_140575240, records) == 0x00, "Struct_140575240 layout");
+static_assert(offsetof(Struct_140575240, capacity) == 0x08, "Struct_140575240 layout");

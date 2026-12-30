@@ -603,7 +603,7 @@ __forceinline void Inl_ISCopyGreyScale(char* pArg, Ctx& c) {
 __forceinline void Inl_ISWaterDisplacementClearSimulation(char* pArg, Ctx& c) {
     BSImagespaceShader* p = (BSImagespaceShader*)pArg;
     Head((char*)p, str_ISWaterDisplacementClearSimulation, vtbl_141b37438, vtbl_141b374b8, vtbl_141b374d0, vtbl_141b374e0, 1, str_BSISWaterDisplacementClearSimulation, str_ISWaterDisplacement);
-    p->unk88 = false;
+    p->usesDynamicResolution = false;
     BSImagespaceShader_LoadShaders((char*)p);
 }
 
@@ -614,7 +614,7 @@ __forceinline void Inl_ISWaterDisplacementWadingRipple(char* pArg, Ctx& c) {
     Reserve((char*)&p->vsConstantNames, 2);
     PushName(c, (char*)&p->vsConstantNames, str_TranslationMatrix0);
     PushName(c, (char*)&p->vsConstantNames, str_TranslationMatrix1);
-    p->unk88 = false;
+    p->usesDynamicResolution = false;
     BSImagespaceShader_LoadShaders((char*)p);
 }
 
@@ -622,7 +622,7 @@ __forceinline void Inl_ISWaterDisplacementWadingRipple(char* pArg, Ctx& c) {
 __forceinline void Inl_ISWaterDisplacementRainRipple(char* pArg, Ctx& c) {
     BSImagespaceShader* p = (BSImagespaceShader*)pArg;
     Head((char*)p, str_ISWaterDisplacementRainRipple, vtbl_141b378f0, vtbl_141b37970, vtbl_141b37988, vtbl_141b37998, 1, str_BSISWaterDisplacementRainRipple, str_ISWaterDisplacement);
-    p->unk88 = false;
+    p->usesDynamicResolution = false;
     BSImagespaceShader_LoadShaders((char*)p);
 }
 
@@ -1541,12 +1541,12 @@ long long ImageSpaceManager::ReloadShaders() {
     Struct_1414ea2d0* container;  // src: GUESS (medium) array holder read from self+0x28
     do {
         // Reload the holder each pass, since a flush call may replace it.
-        container = self->unk28;
+        container = self->effects;
         char* entry = *(char**)((char*)container + off);  // src: GUESS (medium) element pointer
         if (entry) {
             entry -= 0x90;  // element sits 0x90 bytes before its base sub-object
             (*(void (**)(void*, long long))(*(char**)entry + 0x48))(entry, 0);
-            container = self->unk28;
+            container = self->effects;
         }
         off += 8;
         --remaining;
@@ -1579,7 +1579,7 @@ void* ImageSpaceManager::GetConsoleBaseData() {
     SKD_FN(1414eeb20);
     Struct_14043c9d0* self = (Struct_14043c9d0*)this;
     TagScope_1414eeb20 scope(0x21);
-    Block50* p = (Block50*)self->unkC0;
+    Block50* p = (Block50*)self->consoleBaseData;
     if (!p) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -1591,7 +1591,7 @@ void* ImageSpaceManager::GetConsoleBaseData() {
         } else {
             p = nullptr;
         }
-        self->unkC0 = p;
+        self->consoleBaseData = p;
     }
     self->unkB0 = p;
     return p;
@@ -1668,21 +1668,21 @@ void ImageSpaceManager::Shutdown() {
     unsigned slot;  // src: GUESS (low)
     if (self->unk38) {
         for (slot = 0; (int)slot < 0x9F; ++slot) {
-            char* entry = (char*)(((void**)self->unk28))[slot];  // src: GUESS (low)
+            char* entry = (char*)(((void**)self->effects))[slot];  // src: GUESS (low)
             if (entry) {
                 ((ImageSpaceEffect*)entry)->ShutDown();  // class: GUESS (confidence: medium) (read, not recorded)
                 ((PolymorphicObject*)entry)->DeletingDtor(1);
-                if (slot < self->unk32) {
-                    if ((((void**)self->unk28))[slot]) self->unk34 += 0xffff;
+                if (slot < self->effectSlotEnd) {
+                    if ((((void**)self->effects))[slot]) self->unk34 += 0xffff;
                 } else {
-                    self->unk32 = slot + 1;
+                    self->effectSlotEnd = slot + 1;
                 }
-                (((void**)self->unk28))[slot] = 0;
+                (((void**)self->effects))[slot] = 0;
             }
         }
-        for (unsigned short clearIdx = 0; clearIdx < self->unk32; ++clearIdx)  // src: GUESS (medium)
-            (((void**)self->unk28))[clearIdx] = 0;
-        *(unsigned int*)&self->unk32 = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_14043c9d0)
+        for (unsigned short clearIdx = 0; clearIdx < self->effectSlotEnd; ++clearIdx)  // src: GUESS (medium)
+            (((void**)self->effects))[clearIdx] = 0;
+        *(unsigned int*)&self->effectSlotEnd = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_14043c9d0)
         NiRefObject* refAt48 = (NiRefObject*)self->unk48;  // src: GUESS (medium)
         if (refAt48) {
             self->unk48 = 0;
@@ -1698,7 +1698,7 @@ void ImageSpaceManager::Shutdown() {
         // BSGraphics_ReleaseTwoBuffers
         ImageSpaceShaderParam_ClearConstantGroup(&g_ImageSpaceShaderParam);
         self->unk38 = 0;
-        operator_delete_sized(self->unkC0, 0x50);
+        operator_delete_sized(self->consoleBaseData, 0x50);
     }
     // ReleaseRefCountedSlot on the embedded member at +0x78
     ReleaseRefCountedSlot_54ed0(&self->unk78[0]);
@@ -1709,7 +1709,7 @@ void ImageSpaceManager::Shutdown() {
     if (refAt48Tail && _InterlockedExchangeAdd((volatile long*)&refAt48Tail->_refCount, -1) == 1)
         refAt48Tail->DeleteThis();
     self->unk20 = NiTArray_ImageSpaceEffect_Ptr_NiTMallocInterface_ImageSpaceEffect_Ptr_vftable;
-    crt_NiFree((char*)self->unk28);
+    crt_NiFree((char*)self->effects);
 }
 
 // sub_1414ed950  name: ImageSpaceManager::InitGeometry  // src: LE_MAP (?InitGeometry@ImageSpaceManager@@IAEXXZ, best candidate within its source file (tools: small pool), confidence: low: score 6.3, 4.4 above the next one)
@@ -1859,7 +1859,7 @@ void ImageSpaceManager::BSGraphics_BindTargetAndRender(unsigned int index /* src
     SKD_FN(1414ee590);
     Struct_14043c9d0* self /* src: GUESS (medium) */ = (Struct_14043c9d0*)this;
     TagScope_1414ee590 tag(0x21);
-    ImageSpaceEffect* target = (ImageSpaceEffect*)*reinterpret_cast<char**>((char*)&((unsigned long long*)self->unk28)[index]);  // src: GUESS (medium)
+    ImageSpaceEffect* target = (ImageSpaceEffect*)*reinterpret_cast<char**>((char*)&((unsigned long long*)self->effects)[index]);  // src: GUESS (medium)
     TagScope_1414ee590 tag2(0x21);
     Entry_1414ee590 textureEntry;
     Entry_1414ee590 targetEntry;

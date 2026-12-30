@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1406670a0_owner) == 0x38, "Struct_1406670a0_owner la
 }
 
 extern "C" int sub_1406670a0(Struct_140667100* self /* src: GUESS (high) */) {
-    Struct_1406670a0_owner* owner = (Struct_1406670a0_owner*)self->unk08;  // src: GUESS (medium)
+    Struct_1406670a0_owner* owner = (Struct_1406670a0_owner*)self->secondaryQueue;  // src: GUESS (medium)
     BOOL released = ReleaseSemaphore(*(HANDLE*)&owner->unk28, 1, nullptr);  // src: GUESS (medium)
     if (released)
         _InterlockedIncrement((volatile long*)&owner->unk30);  // count of successful releases

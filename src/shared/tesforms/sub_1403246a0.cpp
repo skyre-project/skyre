@@ -9,27 +9,27 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size) thro
 #include "call_noexcept.h"
 
 extern "C" void sub_1403246a0(Struct_1403241f0* list /* src: GUESS (medium) */, long long (*callback)(void*, long long) /* src: GUESS (medium) */, s64 arg /* src: GUESS (low) */) throw(...) {
-    Struct_1403241f0* node = list->unk08;  // src: GUESS (medium) current list node
+    Struct_1403241f0* node = list->next;  // src: GUESS (medium) current list node
     if (node) {
         do {
-            void** nextLink = (void**)&node->unk08;  // src: GUESS (medium) link field of node
+            void** nextLink = (void**)&node->next;  // src: GUESS (medium) link field of node
             Struct_1403241f0* nextNode = (Struct_1403241f0*)*nextLink;  // src: GUESS (medium) next node in list
             *nextLink = 0;
             if (callback) {
-                callback(list->unk08, arg);
+                callback(list->next, arg);
             } else {
                 // no callback: destroy the head node's sub-list, then free it
-                Struct_1403241f0* head = list->unk08;  // src: GUESS (medium) node being released
+                Struct_1403241f0* head = list->next;  // src: GUESS (medium) node being released
                 if (head) {
                     CallNoexcept(sub_1403246a0, head, nullptr, 0);
                     operator_delete_sized(head, 0x10);
                 }
             }
-            list->unk08 = nextNode;
+            list->next = nextNode;
             node = nextNode;
         } while (node);
-        list->unk00 = 0;
+        list->item = 0;
     } else {
-        list->unk00 = 0;
+        list->item = 0;
     }
 }

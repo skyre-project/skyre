@@ -324,10 +324,10 @@ extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUES
 
         Struct_14110ba80_a1* threadContext = sectorHeader;
         do {
-            int64_t unk10 = (int8_t)havokNarrowPhaseJob->unk10;
+            int64_t unk10 = (int8_t)havokNarrowPhaseJob->agentType;
             Struct_14110ba80_v26* unk150 = (Struct_14110ba80_v26*)threadContext->mgr;
             uint64_t unk18 = (unsigned long long)havokNarrowPhaseJob->bodyA;
-            uint64_t unk20 = (unsigned long long)havokNarrowPhaseJob->unk20;
+            uint64_t unk20 = (unsigned long long)havokNarrowPhaseJob->bodyB;
             bool is_f = (oldJob->jobType == 0xF);
             Struct_14110ba80_v91_ptr* v91_ptr = (Struct_14110ba80_v91_ptr*)((unk10 << 6) + f.f_m80 + 0x2750);
             f.v91 = (uint64_t)v91_ptr;
@@ -466,14 +466,14 @@ extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUES
                 HavokNarrowPhaseJob* havokNarrowPhaseJob = (HavokNarrowPhaseJob*)*(uint64_t*)(offset + (uint64_t)oldJob->batches);
                 uint8_t mode = *(uint8_t*)&oldJob->lastBatchBytes;
                 if (mode == 0) {
-                    f.v91 = f.f_m80 + ((int64_t)(int8_t)havokNarrowPhaseJob->unk10 << 6) + 0x2750;
+                    f.v91 = f.f_m80 + ((int64_t)(int8_t)havokNarrowPhaseJob->agentType << 6) + 0x2750;
                 } else if (mode == 1) {
                     f.v91 = f.f_m80 + 0x2790;
                 } else if (mode == 2) {
                     f.v91 = f.f_m80 + 0x2910;
                 }
                 bool cur_14 = (oldJob->jobType == 0x14);
-                f.f_m58 = *(uint32_t*)(((int64_t)(int8_t)havokNarrowPhaseJob->unk10 << 6) + f.f_m80 + 0x2760);
+                f.f_m58 = *(uint32_t*)(((int64_t)(int8_t)havokNarrowPhaseJob->agentType << 6) + f.f_m80 + 0x2760);
                 f.v107_0 = f.v108;
                 f.v109_u = 0x7f7fffee;
                 f.v111 = 0;
@@ -486,7 +486,7 @@ extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUES
                 if (f.v107_0 != f.v108) {
                     void* obj = havokNarrowPhaseJob->contactHandler;
                     (*(void(__fastcall**)(void*, uint64_t, uint64_t, void*, void*))(*(uint64_t*)obj + 0x30))(
-                        obj, (uint64_t)havokNarrowPhaseJob->bodyA, (uint64_t)havokNarrowPhaseJob->unk20, &f.v83, &f.v107_0);
+                        obj, (uint64_t)havokNarrowPhaseJob->bodyA, (uint64_t)havokNarrowPhaseJob->bodyB, &f.v83, &f.v107_0);
                 }
                 if (*(float*)&f.v109_u != max_val) {
                     Struct_14110ba80_mgr* mgr = (Struct_14110ba80_mgr*)sectorHeader->mgr;

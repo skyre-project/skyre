@@ -87,11 +87,11 @@ extern "C" unsigned char sub_1408dda00(clib::BSTScatterTableBody* map /* src: GU
                 ((PolymorphicObject*)curRef2)->DeletingDtor(1);
         }
         volatile long* nodeRef3 = node->p3;  // src: GUESS (low)
-        volatile long* curRef3 = *(volatile long**)&refs->unk10;  // src: GUESS (medium) (currently held ref 3)
+        volatile long* curRef3 = *(volatile long**)&refs->pathingSolution;  // src: GUESS (medium) (currently held ref 3)
         if (nodeRef3 != curRef3) {
             if (nodeRef3)
                 _InterlockedIncrement(nodeRef3);
-            *(volatile long**)&refs->unk10 = nodeRef3;
+            *(volatile long**)&refs->pathingSolution = nodeRef3;
             if (curRef3) {
                 if (_InterlockedExchangeAdd(curRef3, -1) == 1) {
                     BSPathingSolution_dtor((MovementControllerAI*)curRef3);

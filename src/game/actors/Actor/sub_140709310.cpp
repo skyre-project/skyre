@@ -204,7 +204,7 @@ __forceinline void niAssign(char** slot /* src: GUESS (medium) */, char* v /* sr
 }
 // 0x20-byte refcounted record (count at +0x18)
 __forceinline void recRelease(char* p /* src: GUESS (medium) */) {
-    if (p && _InterlockedExchangeAdd((volatile long*)&((Struct_1407bb190*)p)->unk18, -1) == 1) {
+    if (p && _InterlockedExchangeAdd((volatile long*)&((Struct_1407bb190*)p)->refCount, -1) == 1) {
         BSTArray_dtor_6cf60(p);
         operator_delete_sized(p, 0x20);
     }
@@ -235,11 +235,11 @@ __forceinline void pathInitA(char* PArg /* src: GUESS (medium) */, char* pk /* s
     P->goal.goalRadius = d > 0.0f ? d : 3.402823466e+38F;
     char* g = FleePackage_CreateAvoidNodeArray(pk);  // src: GUESS (medium)
     if (g)
-        _InterlockedIncrement((volatile long*)&((Struct_1407bb190*)g)->unk18);
+        _InterlockedIncrement((volatile long*)&((Struct_1407bb190*)g)->refCount);
     char* old = (char*)P->restrictions.avoidNodeArray;  // src: GUESS (medium)
     if (old != g) {
         if (g)
-            _InterlockedIncrement((volatile long*)&((Struct_1407bb190*)g)->unk18);
+            _InterlockedIncrement((volatile long*)&((Struct_1407bb190*)g)->refCount);
         P->restrictions.avoidNodeArray = g;
         recRelease(old);
     }
@@ -557,11 +557,11 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
             R->goal.goalRadius = fmax;
             Struct_1407bb190* g = (Struct_1407bb190*)FleePackage_CreateAvoidNodeArray((char*)pk);  // src: GUESS (medium)
             if (g)
-                _InterlockedIncrement((volatile long*)&g->unk18);
+                _InterlockedIncrement((volatile long*)&g->refCount);
             char* old = (char*)R->restrictions.avoidNodeArray;  // src: GUESS (medium)
             if (old != (char*)g) {
                 if (g)
-                    _InterlockedIncrement((volatile long*)&g->unk18);
+                    _InterlockedIncrement((volatile long*)&g->refCount);
                 R->restrictions.avoidNodeArray = g;
                 recRelease(old);
             }

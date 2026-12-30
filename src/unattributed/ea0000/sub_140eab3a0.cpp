@@ -16,20 +16,20 @@ extern "C" long long sub_140eab3a0(Struct_140eab3a0* arr /* src: GUESS (low) */,
     int allocHint;  // src: GUESS (low)
     Opaque_140eab3a0_newBuf* newBuf;  // src: GUESS (medium)
     // grow the buffer when the index reaches its capacity
-    if (index >= arr->unk10) {
-        Opaque_140eab3a0_oldBuf* oldBuf = (Opaque_140eab3a0_oldBuf*)arr->unk18;  // src: GUESS (medium)
+    if (index >= arr->pageCapacity) {
+        Opaque_140eab3a0_oldBuf* oldBuf = (Opaque_140eab3a0_oldBuf*)arr->pages;  // src: GUESS (medium)
         if (oldBuf) {
-            newBuf = (Opaque_140eab3a0_newBuf*)(((void* (*)(void*, void*, unsigned long long))(*(const GMemoryHeap_vtbl**)GMemory_pGlobalHeap)->Realloc)(GMemory_pGlobalHeap, oldBuf, 8 * arr->unk10 + 0x80));  // class: GUESS (confidence: medium) (read, not recorded)
+            newBuf = (Opaque_140eab3a0_newBuf*)(((void* (*)(void*, void*, unsigned long long))(*(const GMemoryHeap_vtbl**)GMemory_pGlobalHeap)->Realloc)(GMemory_pGlobalHeap, oldBuf, 8 * arr->pageCapacity + 0x80));  // class: GUESS (confidence: medium) (read, not recorded)
         } else {
             allocHint = 2;
             newBuf = (Opaque_140eab3a0_newBuf*)(((void* (*)(void*, void*, unsigned long long, int*))(*(const GMemoryHeap_vtbl**)GMemory_pGlobalHeap)->AllocAutoHeap_E)(GMemory_pGlobalHeap, arr, 0x80, &allocHint));  // class: GUESS (confidence: medium) (read, not recorded)
         }
-        arr->unk18 = (unsigned long long)newBuf;
-        arr->unk10 += 0x10;
+        arr->pages = (unsigned long long)newBuf;
+        arr->pageCapacity += 0x10;
     }
     allocHint = 2;
     Opaque_140eab3a0_result* result = (Opaque_140eab3a0_result*)((void* (*)(void*, void*, unsigned long long, int*))(*(const GMemoryHeap_vtbl**)GMemory_pGlobalHeap)->AllocAutoHeap_E)(GMemory_pGlobalHeap, arr, 0x80, &allocHint);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
-    ((void**)arr->unk18)[index] = result;
+    ((void**)arr->pages)[index] = result;
     ++arr->unk08;
     return (long long)result;
 }

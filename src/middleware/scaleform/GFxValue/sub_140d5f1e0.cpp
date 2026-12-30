@@ -128,8 +128,8 @@ extern "C" void sub_140d5f1e0(GFxSprite* self, GFxASCharacter__FillTabableParams
                 }
                 if (((*(bool (**)(char*))(*(char**)child + 0x1a8))((char*)child) || (params->InclFocusEnabled && (*(bool (**)(char*))(*(char**)child + 0x1b8))((char*)child))) && (!params->TabIndexed || child->tabIndex > 0)) {
                     array = (Struct_140d5f1e0*)params->Array;
-                    GArrayDataBase_GPtr_GFxASCharacter_ResizeNoConstruct(params->Array, array->unk18, (long long)array->unk08 + 1);
-                    childHolder = (char*)&((unsigned long long*)array->unk00)[(long long)array->unk08];
+                    GArrayDataBase_GPtr_GFxASCharacter_ResizeNoConstruct(params->Array, array->heapAddress, (long long)array->count + 1);
+                    childHolder = (char*)&((unsigned long long*)array->characters)[(long long)array->count];
                     ++child->refCount;
                     *(void**)(childHolder - 8) = child;
                 }

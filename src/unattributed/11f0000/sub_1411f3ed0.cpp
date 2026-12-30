@@ -53,17 +53,17 @@ struct Unlocker {
 
 extern "C" long long sub_1411f3ed0(Struct_1411f2e50* mgr /* src: GUESS (medium) */, u64* keyPtr /* src: GUESS (medium) */) {
     Struct_140ec3aa0* obj = (Struct_140ec3aa0*)mgr->impl;  // src: GUESS (medium) owner object whose +0x1090 lock guards the table
-    Unlocker lockGuard((unsigned*)&obj->unk1090[0]);  // src: GUESS (high) RAII guard that unlocks on every return path
-    BSReadWriteLock_LockForRead(&obj->unk1090[0]);
+    Unlocker lockGuard((unsigned*)&obj->requestMapLock[0]);  // src: GUESS (high) RAII guard that unlocks on every return path
+    BSReadWriteLock_LockForRead(&obj->requestMapLock[0]);
     long long result = 0;  // src: GUESS (medium) return value taken from entry +0x40
     Struct_1411f3ed0_held* held = 0;  // src: GUESS (high) entry with an extra reference held until return
     unsigned long long key = *keyPtr;  // src: GUESS (medium) 64-bit lookup key read from *keyPtr
     unsigned hash;  // src: GUESS (medium) CRC32 of key, used to pick the bucket
     BSCRC32_CRC_8Bytes(&hash, key);
-    char* table = (char*)obj->unk10C0;  // src: GUESS (medium) bucket array
+    char* table = (char*)obj->requestMapEntries;  // src: GUESS (medium) bucket array
     if (table) {
         // bucket index = (bucket count - 1) & hash; each bucket is 0x18 bytes
-        Struct_1411f3ed0_node* node = &((Struct_1411f3ed0_node*)table)[((unsigned long long)(obj->unk10A4 - 1) & (unsigned long long)hash)];  // src: GUESS (medium) current chain node in the selected bucket
+        Struct_1411f3ed0_node* node = &((Struct_1411f3ed0_node*)table)[((unsigned long long)(obj->requestMapCapacity - 1) & (unsigned long long)hash)];  // src: GUESS (medium) current chain node in the selected bucket
         bool chainEnd = node->next == nullptr;  // src: GUESS (low) end-of-chain flag
         while (!chainEnd) {
             if (node->key == key) {
@@ -76,7 +76,7 @@ extern "C" long long sub_1411f3ed0(Struct_1411f2e50* mgr /* src: GUESS (medium) 
                 break;
             }
             node = (Struct_1411f3ed0_node*)node->next;
-            chainEnd = (char*)node == (char*)obj->unk10B0;
+            chainEnd = (char*)node == (char*)obj->requestMapSentinel;
         }
     }
     if (held) {

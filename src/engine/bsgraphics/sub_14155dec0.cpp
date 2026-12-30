@@ -16,11 +16,11 @@ struct TagScope {
 
 extern "C" void sub_14155dec0(Struct_14155dec0* self /* src: GUESS (high) */) throw(...) {
     TagScope tagScope;  // src: GUESS (medium) restores the TLS alloc tag on exit
-    *(void**)&self->unk08 = 0;
-    *(void**)&self->unk10 = 0;
+    *(void**)&self->firstPass = 0;
+    *(void**)&self->lastPass = 0;
     BSBatchRenderer* object = (BSBatchRenderer*)(*(char**)self);  // src: GUESS (medium) object pointer stored at +0
     // sub_14155ec70 is BSBatchRenderer::ClearCache per the known-names list
     if (object)
         BSBatchRenderer_ClearCache(object, 0);
-    self->unk24 = 0;
+    self->passCount = 0;
 }

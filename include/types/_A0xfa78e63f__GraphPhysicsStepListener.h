@@ -30,19 +30,19 @@ struct _A0xfa78e63f__GraphPhysicsStepListener : public bhkIWorldStepListener {
 
     // flat union member was: const _A0xfa78e63f__GraphPhysicsStepListener_vtbl* vtbl; // classhdr: vtable access
 
-    uint8_t unk08[8];                         // 08  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint8_t lock[8];                          // 08  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (locked for reading before the graphs are walked)
+    uint32_t graphCount;                      // 10  std::uint32_t  // src: GUESS (confidence: medium) (bounds the loop over the inline animation graphs)
     unsigned char _pad_14[0x4];
     uint8_t unk18[240];                       // 18  std::uint8_t [0xF0]
-    void* unk108;                             // 108
+    void* overflowGraphs;                     // 108  // src: GUESS (confidence: medium) (heap array of further animation graphs, walked after the inline ones)
     unsigned char _pad_110[0x8];
-    uint32_t unk118;                          // 118  std::uint32_t
+    uint32_t overflowGraphCount;              // 118  std::uint32_t  // src: GUESS (confidence: medium) (bounds the loop over the heap array of graphs)
     unsigned char _pad_11C[0x4];
 };
 
 static_assert(sizeof(_A0xfa78e63f__GraphPhysicsStepListener) == 0x120, "_A0xfa78e63f__GraphPhysicsStepListener layout");
-static_assert(offsetof(_A0xfa78e63f__GraphPhysicsStepListener, unk08) == 0x08, "_A0xfa78e63f__GraphPhysicsStepListener layout");
-static_assert(offsetof(_A0xfa78e63f__GraphPhysicsStepListener, unk10) == 0x10, "_A0xfa78e63f__GraphPhysicsStepListener layout");
+static_assert(offsetof(_A0xfa78e63f__GraphPhysicsStepListener, lock) == 0x08, "_A0xfa78e63f__GraphPhysicsStepListener layout");
+static_assert(offsetof(_A0xfa78e63f__GraphPhysicsStepListener, graphCount) == 0x10, "_A0xfa78e63f__GraphPhysicsStepListener layout");
 static_assert(offsetof(_A0xfa78e63f__GraphPhysicsStepListener, unk18) == 0x18, "_A0xfa78e63f__GraphPhysicsStepListener layout");
-static_assert(offsetof(_A0xfa78e63f__GraphPhysicsStepListener, unk108) == 0x108, "_A0xfa78e63f__GraphPhysicsStepListener layout");
-static_assert(offsetof(_A0xfa78e63f__GraphPhysicsStepListener, unk118) == 0x118, "_A0xfa78e63f__GraphPhysicsStepListener layout");
+static_assert(offsetof(_A0xfa78e63f__GraphPhysicsStepListener, overflowGraphs) == 0x108, "_A0xfa78e63f__GraphPhysicsStepListener layout");
+static_assert(offsetof(_A0xfa78e63f__GraphPhysicsStepListener, overflowGraphCount) == 0x118, "_A0xfa78e63f__GraphPhysicsStepListener layout");

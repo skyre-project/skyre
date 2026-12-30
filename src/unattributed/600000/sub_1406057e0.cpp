@@ -31,7 +31,7 @@ extern "C" void sub_1406057e0(Struct_140605670* self /* src: GUESS (medium) */, 
         g_CreationClubUpdate_Shutdown_BSTArrayBase = 0;
     }
     // Byte 0xc0 of self gates a one-time state load.
-    if (!self->unkC0)
+    if (!self->isTextTranslated)
         sub_140606460(self);
     CopyPlatformEntries(owner, &g_CreationClubUpdate_Shutdown_BSTArrayHeapAllocator);
     sub_14057b940((void*)sub_140606c40);

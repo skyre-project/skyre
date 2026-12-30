@@ -38,13 +38,13 @@ extern "C" void UIListMenu_SetSelectedIndex(char* self, unsigned idx, char* out)
 char UI_Dialog::FindButtonAtPoint(float* point /* src: GUESS (medium) */, Struct_141607330* out /* src: GUESS (medium) */) {
     SKD_FN(141607330);
     int index = 0;  // src: GUESS (medium)
-    char* buttons = (char*)this->unk88;  // src: GUESS (medium)
+    char* buttons = (char*)this->buttonsBegin;  // src: GUESS (medium)
     long long offset = 0;  // src: GUESS (medium)
     float dx = 0.0f;  // src: GUESS (medium)
     float dy = 0.0f;  // src: GUESS (medium)
     Struct_141607330_button* button = 0;  // src: GUESS (medium)
     float pt[2];  // src: GUESS (low)
-    if ((int)((this->unk90 - (long long)buttons) >> 3) <= 0)
+    if ((int)((this->buttonsEnd - (long long)buttons) >> 3) <= 0)
         goto LABEL_13;
     for (;;) {
         dx = point[0] - this->left;
@@ -62,10 +62,10 @@ char UI_Dialog::FindButtonAtPoint(float* point /* src: GUESS (medium) */, Struct
         if ((*(unsigned char (**)(void*, float*, void*))(button->unk00)->unk20)(button, pt, out))
             goto LABEL_11;
     LABEL_12:
-        buttons = (char*)this->unk88;
+        buttons = (char*)this->buttonsBegin;
         ++index;
         offset += 8;
-        if (index >= (int)((this->unk90 - (long long)buttons) >> 3))
+        if (index >= (int)((this->buttonsEnd - (long long)buttons) >> 3))
             goto LABEL_13;
     }
 LABEL_11:

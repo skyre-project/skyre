@@ -21,16 +21,16 @@ struct GVClass_141a2ac20 {
     };
     unsigned char _pad_8[0x8];
     void* unk10;                              // 10
-    void* unk18;                              // 18
-    void* unk20;                              // 20
-    void* unk28;                              // 28
-    void* unk30;                              // 30
+    void* fontLib;                            // 18  // src: GUESS (confidence: medium) (callers pass the font library as this state)
+    void* fontMap;                            // 20  // src: GUESS (confidence: medium) (callers pass the font map as this state)
+    void* translator;                         // 28  // src: GUESS (confidence: medium) (callers pass the translator as this state)
+    void* fontTable;                          // 30  // src: GUESS (confidence: medium) (callers pass the font table as this state)
 };
 
 static_assert(sizeof(GVClass_141a2ac20) == 0x38, "GVClass_141a2ac20 layout");
 static_assert(offsetof(GVClass_141a2ac20, __vftable) == 0x00, "GVClass_141a2ac20 layout");
 static_assert(offsetof(GVClass_141a2ac20, unk10) == 0x10, "GVClass_141a2ac20 layout");
-static_assert(offsetof(GVClass_141a2ac20, unk18) == 0x18, "GVClass_141a2ac20 layout");
-static_assert(offsetof(GVClass_141a2ac20, unk20) == 0x20, "GVClass_141a2ac20 layout");
-static_assert(offsetof(GVClass_141a2ac20, unk28) == 0x28, "GVClass_141a2ac20 layout");
-static_assert(offsetof(GVClass_141a2ac20, unk30) == 0x30, "GVClass_141a2ac20 layout");
+static_assert(offsetof(GVClass_141a2ac20, fontLib) == 0x18, "GVClass_141a2ac20 layout");
+static_assert(offsetof(GVClass_141a2ac20, fontMap) == 0x20, "GVClass_141a2ac20 layout");
+static_assert(offsetof(GVClass_141a2ac20, translator) == 0x28, "GVClass_141a2ac20 layout");
+static_assert(offsetof(GVClass_141a2ac20, fontTable) == 0x30, "GVClass_141a2ac20 layout");

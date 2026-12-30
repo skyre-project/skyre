@@ -35,17 +35,17 @@ __forceinline void relobj(char* o) {
 }
 
 extern "C" GVClass_141a288b0* sub_140d16710(GVClass_141a288b0* self, unsigned char flags /* src: GUESS (medium) */) {
-    unsigned char f0 = self->unk90;
+    unsigned char f0 = self->weakFlags;
     if (!(f0 & 2)) {
-        relobj((char*)self->unk80);
+        relobj((char*)self->function);
     }
-    self->unk80 = 0;
-    if (!(self->unk90 & 1)) {
-        relobj((char*)self->unk88);
+    self->function = 0;
+    if (!(self->weakFlags & 1)) {
+        relobj((char*)self->localFrame);
     }
-    self->unk88 = 0;
-    relobj((char*)self->unk70);
-    relobj((char*)self->unk68);
+    self->localFrame = 0;
+    relobj((char*)self->savedPrototype);
+    relobj((char*)self->superPrototype);
     GASObject_dtor((char*)self);
     if (flags & 1) {
         if (!(flags & 4)) {

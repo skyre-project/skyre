@@ -216,7 +216,7 @@ bool MovementPlannerAgentNavmeshBounds::CheckVelocity(float* start /* src: GUESS
                 break;
 
             Poly* base = (Poly*)&this->boundPolygons;
-            if (this->unk58 >= 0)
+            if (this->boundPolygonCapacity >= 0)
                 base = (Poly*)this->boundPolygons;
             size_t offset = (size_t)idx * 0xA8;
             EmptyFunction_48540();
@@ -229,7 +229,7 @@ bool MovementPlannerAgentNavmeshBounds::CheckVelocity(float* start /* src: GUESS
             endPt[2] = ez;
 
             Poly* base2 = (Poly*)&this->boundPolygons;
-            if (this->unk58 >= 0)
+            if (this->boundPolygonCapacity >= 0)
                 base2 = (Poly*)this->boundPolygons;
 
             CrossResult cr;
@@ -237,7 +237,7 @@ bool MovementPlannerAgentNavmeshBounds::CheckVelocity(float* start /* src: GUESS
 
             res = cr.dist > maxDist;
             if (!res) {
-                int32_t cap = this->unk58;
+                int32_t cap = this->boundPolygonCapacity;
                 char* polygonBase = (char*)&this->boundPolygons;
                 if (cap >= 0)
                     polygonBase = (char*)this->boundPolygons;
@@ -295,7 +295,7 @@ bool MovementPlannerAgentNavmeshBounds::CheckVelocity(float* start /* src: GUESS
                     }
 
                     char* polyBase = (char*)&this->boundPolygons;
-                    if (this->unk58 >= 0)
+                    if (this->boundPolygonCapacity >= 0)
                         polyBase = (char*)this->boundPolygons;
 
                     MovementAgentPathFollowerStandard* ctx = (MovementAgentPathFollowerStandard*)(this->path);

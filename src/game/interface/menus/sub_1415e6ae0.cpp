@@ -36,9 +36,9 @@ extern "C" void operator_delete_sized(void* p, unsigned long long bytes);  // 14
 
 extern "C" void sub_1415e6ae0(UI_bottomBar* self) {
     unsigned long long childIndex = 0;  // src: GUESS (medium) loop index over children
-    if ((unsigned)childIndex < self->unk78.size) {
+    if ((unsigned)childIndex < self->sizers.size) {
         do {
-            Struct_1415e6ae0_child* child = (Struct_1415e6ae0_child*)((char**)self->unk78.data)[childIndex];  // src: GUESS (medium) child sizer
+            Struct_1415e6ae0_child* child = (Struct_1415e6ae0_child*)((char**)self->sizers.data)[childIndex];  // src: GUESS (medium) child sizer
             void** childVtbl = (void**)child->unk00;  // src: GUESS (medium) child's vtable
             void* releaseFn = childVtbl[1];  // src: GUESS (medium) vtable slot 1, release for non-box children
             if ((void*)childVtbl == (void*)vtbl_141b5a398) {
@@ -88,6 +88,6 @@ extern "C" void sub_1415e6ae0(UI_bottomBar* self) {
             }
             unsigned nextIndex = (unsigned)childIndex + 1;  // src: GUESS (low) loop increment
             childIndex = nextIndex;
-        } while ((unsigned)childIndex < self->unk78.size);
+        } while ((unsigned)childIndex < self->sizers.size);
     }
 }

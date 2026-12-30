@@ -210,7 +210,7 @@ long long QueuedFile::Cancel(int previousState /* src: GUESS (medium) */, Opaque
                 u64 remaining = numChildren;
                 do {
                     QueuedFile* childArray = (QueuedFile*)*(char**)&this->children;  // src: GUESS (low)
-                    char* slots = (char*)&childArray->unk10;  // src: GUESS (low)
+                    char* slots = (char*)&childArray->priority;  // src: GUESS (low)
                     if (childArray->refCount >= 0)
                         slots = *(char**)slots;
                     IOTask* child = (IOTask*)(*(long long*)(slots + childOffset));

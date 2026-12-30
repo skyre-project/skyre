@@ -80,13 +80,13 @@ char* BSGameSound::Construct(unsigned int* resourceID /* src: GUESS (high) */) {
     this->faderAttenuation = 0;
     // volume = 1.0f
     *(uint64_t*)&this->volume = 0x3F800000;
-    *(uint64_t*)&this->unk78 = 0;
+    *(uint64_t*)&this->minDistance = 0;
     // listenerDistance = FLT_MAX
     *(unsigned int*)&this->listenerDistance = 0x7F7FFFFFu;
     this->destroyCallback = 0;
-    this->unk90 = nullptr;
-    this->unk98 = 0;
-    this->unkA0 = 0;
+    this->completionCallback = nullptr;
+    this->destroyCallbackContext = 0;
+    this->completionCallbackContext = 0;
     // priority = 0x80, unkAC = 0
     *(uint64_t*)&this->priority = 0x80;
     this->category = nullptr;
@@ -188,12 +188,12 @@ L17:
     flagsNow = self->flags;
     if ((flagsNow & 0x20000) && !(flagsNow & 0x40) && self->maxDistance > self->listenerDistance) {
         // unk90 is the stored completion callback; it is cleared after being invoked
-        callback = *(void (**)(void*, unsigned int))&self->unk90;
+        callback = *(void (**)(void*, unsigned int))&self->completionCallback;
         self->flags = flagsNow & ~0x20000u;
         if (callback) {
-            callback(self->unkA0, self->durationMilliseconds);
-            self->unkA0 = nullptr;
-            self->unk90 = 0;
+            callback(self->completionCallbackContext, self->durationMilliseconds);
+            self->completionCallbackContext = nullptr;
+            self->completionCallback = 0;
         }
         self->PlayImpl();
     }
@@ -343,15 +343,15 @@ char BSGameSound::Copy_140cd5910(const BSXAudio2GameSound* src /* src: GUESS (hi
     this->systemAttenuation = src->systemAttenuation;
     this->distanceAttenuation = src->distanceAttenuation;
     *(uint32_t*)&this->volume = *(const uint32_t*)&src->volume;
-    *(uint32_t*)&this->unk78 = *(const uint32_t*)&src->unk78;
+    *(uint32_t*)&this->minDistance = *(const uint32_t*)&src->minDistance;
     *(uint32_t*)&this->maxDistance = *(const uint32_t*)&src->maxDistance;
     this->audioBytes = src->audioBytes;
     this->frequency = src->frequency;
     this->freqVariance = src->freqVariance;
     this->destroyCallback = src->destroyCallback;
-    this->unk90 = src->unk90;
-    this->unk98 = src->unk98;
-    this->unkA0 = src->unkA0;
+    this->completionCallback = src->completionCallback;
+    this->destroyCallbackContext = src->destroyCallbackContext;
+    this->completionCallbackContext = src->completionCallbackContext;
     this->category = src->category;
     this->outputModel = src->outputModel;
 
@@ -420,11 +420,11 @@ unsigned int BSGameSound::OpenResult(bool on) {
 long long BSGameSound::Unattributed_InvokeCallbackThenVirtualUpdate() {
     SKD_FN(140cd5a40);
     typedef void (*Fn)(void*, unsigned int);
-    Fn callback = (Fn)this->unk90;  // src: GUESS (medium) (function pointer stored at +0x90, invoked when set)
+    Fn callback = (Fn)this->completionCallback;  // src: GUESS (medium) (function pointer stored at +0x90, invoked when set)
     if (callback) {
-        callback(this->unkA0, this->durationMilliseconds);
-        this->unkA0 = 0;  // callback context cleared after invoke
-        this->unk90 = 0;
+        callback(this->completionCallbackContext, this->durationMilliseconds);
+        this->completionCallbackContext = 0;  // callback context cleared after invoke
+        this->completionCallback = 0;
     }
     return ((long long (*)(char*))(*(BSGameSound_vtbl**)this)->PlayImpl)((char*)this);
 }
@@ -435,7 +435,7 @@ float BSGameSound::GetVolume() {
     SKD_FN(140cd5c20);
     BSISoundOutputModel* model = this->outputModel;  // src: GUESS (medium)
     if (!model || !model->DoGetAttenuatesWithDistance())
-        return this->unk78;
+        return this->minDistance;
     // Virtual slot 0x38 yields a sub-object; its float getter (slot 0x10) is the result.
     void* subObject = (*(BSISoundOutputModel_vtbl**)(this->outputModel))->DoGetAttenuation(this->outputModel);  // src: GUESS (medium)
     return (*(float (**)(void*))(*(char**)subObject + 0x10))(subObject);  // src: GUESS (medium)

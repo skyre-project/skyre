@@ -47,9 +47,9 @@ extern "C" void MemSwapViaTemp(void* a, void* b, void* c, unsigned int n);  // 1
 extern "C" unsigned int SiftDownHeapElement(void* self, unsigned int flag);  // 140beb790
 
 extern "C" char sub_140beba00(Struct_140beb790* container /* src: GUESS (low) */, Struct_140beba00_outElem* outElem /* src: GUESS (low) */) {
-    if (container->unk10 == 0)
+    if (container->count == 0)
         return 0;
-    Struct_140beba00_outElem* elemData = (Struct_140beba00_outElem*)container->unk00;  // src: GUESS (medium)
+    Struct_140beba00_outElem* elemData = (Struct_140beba00_outElem*)container->entries;  // src: GUESS (medium)
     outElem->priority = elemData->priority;
     // Ref-counted pointer at +8: take a new ref on the source, release the old one in out.
     volatile long* newShared = (volatile long*)elemData->shared;  // src: GUESS (medium)
@@ -60,21 +60,21 @@ extern "C" char sub_140beba00(Struct_140beb790* container /* src: GUESS (low) */
         *(volatile long**)&outElem->shared = newShared;
         BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release((char*)oldShared);
     }
-    int count = container->unk10;  // src: GUESS (medium)
+    int count = container->count;  // src: GUESS (medium)
     if (!count)
         return 0;
-    Struct_140beba00_elems* elems = (Struct_140beba00_elems*)container->unk00;  // src: GUESS (medium)
+    Struct_140beba00_elems* elems = (Struct_140beba00_elems*)container->entries;  // src: GUESS (medium)
     if (count == 1) {
         // Last element: release its ref and drop it from the array.
         BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(elems->request);
-        BSTArrayBase_MoveItems(&container->unk10, container->unk00, 0, container->unk10, 0, 0x10);
-        --container->unk10;
+        BSTArrayBase_MoveItems(&container->count, container->entries, 0, container->count, 0, 0x10);
+        --container->count;
     } else {
         // Swap the front and last 16-byte entries, then release and shrink.
         char elemCopy[32];  // src: GUESS (low)
         MemSwapViaTemp(elems, ARRAY_ELEMENT(Struct_140beba00_elems_el, elems, (unsigned)(count - 1)), elemCopy, 0x10u);
-        BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(ARRAY_ELEMENT(Struct_140beba00_unk00_el, container->unk00, (unsigned)(container->unk10 - 1))->request);
-        --container->unk10;
+        BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(ARRAY_ELEMENT(Struct_140beba00_unk00_el, container->entries, (unsigned)(container->count - 1))->request);
+        --container->count;
         SiftDownHeapElement(container, 0);
     }
     return 1;

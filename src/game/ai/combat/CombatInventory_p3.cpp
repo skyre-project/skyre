@@ -150,11 +150,11 @@ void CombatInventory::PeriodicUpdate() {
             Struct_140823ef0* owner = (Struct_140823ef0*)self->combatController;  // src: GUESS (medium)
             Struct_140824260_resolved* resolved;  // src: GUESS (medium)
             unsigned int handle;  // src: GUESS (medium)
-            if (owner->unkC8 != 0) {
-                resolved = (Struct_140824260_resolved*)owner->unkD0;
+            if (owner->hasCachedActor != 0) {
+                resolved = (Struct_140824260_resolved*)owner->cachedActor;
                 handle = 0;
             } else {
-                handle = owner->unk28;
+                handle = owner->actorHandle;
                 resolved = nullptr;
             }
 

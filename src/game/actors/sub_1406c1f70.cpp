@@ -19,16 +19,16 @@ struct Entry {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_1406c1f70(Struct_1406b8770* self /* src: GUESS (high) */) {
-    unsigned oldCap = self->unk04;  // src: GUESS (high)
-    Entry* oldEntries = (Entry*)self->unk198;  // src: GUESS (medium)
+    unsigned oldCap = self->capacity;  // src: GUESS (high)
+    Entry* oldEntries = (Entry*)self->entries;  // src: GUESS (medium)
     unsigned long long retval = (unsigned)(2 * oldCap);  // src: GUESS (medium)
     if (!oldCap)
         retval = 0x10;
-    self->unk04 = retval;
+    self->capacity = retval;
     Entry* fresh = (Entry*)&self->unk18;  // src: GUESS (medium)
-    self->unk08 = retval;
-    *(Entry**)&self->unk198 = fresh;
-    self->unk0C = retval;
+    self->freeCount = retval;
+    *(Entry**)&self->entries = fresh;
+    self->lastFree = retval;
     // Clear the next link of every new slot.
     if (((char*)self) != (char*)0xFFFFFFFFFFFFFFE8ULL && (unsigned)retval) {
         Entry* e = fresh;  // src: GUESS (medium)
@@ -48,29 +48,29 @@ extern "C" unsigned long long sub_1406c1f70(Struct_1406b8770* self /* src: GUESS
             if (it->next) {
                 unsigned h;  // src: GUESS (medium)
                 BSCRC32_CRC_4Bytes(&h, *(unsigned*)it);
-                Entry* tbl = (Entry*)self->unk198;  // src: GUESS (medium)
+                Entry* tbl = (Entry*)self->entries;  // src: GUESS (medium)
                 if (tbl) {
-                    unsigned mask = self->unk04 - 1;  // src: GUESS (medium)
+                    unsigned mask = self->capacity - 1;  // src: GUESS (medium)
                     Entry* slot = tbl + (h & mask);  // src: GUESS (medium)
                     if (slot->next) {
                         // Collision: find a free entry to relocate into.
-                        unsigned freeCount = self->unk08;  // src: GUESS (medium)
+                        unsigned freeCount = self->freeCount;  // src: GUESS (medium)
                         Entry* spare = 0;  // src: GUESS (medium)
                         if (freeCount) {
-                            unsigned cur = self->unk0C;  // src: GUESS (medium)
+                            unsigned cur = self->lastFree;  // src: GUESS (medium)
                             do {
                                 cur = mask & (cur - 1);
-                                self->unk0C = cur;
+                                self->lastFree = cur;
                                 Entry* c = tbl + cur;  // src: GUESS (low)
                                 if (c->next)
                                     c = spare;
                                 spare = c;
                             } while (!spare);
-                            self->unk08 = freeCount - 1;
+                            self->freeCount = freeCount - 1;
                         }
                         unsigned slotHash;  // src: GUESS (medium)
                         BSCRC32_CRC_4Bytes(&slotHash, *(unsigned*)slot);
-                        Entry* home = tbl + (slotHash & (self->unk04 - 1));  // src: GUESS (medium)
+                        Entry* home = tbl + (slotHash & (self->capacity - 1));  // src: GUESS (medium)
                         if (slot == home) {
                             if (spare) {
                                 spare->key = it->key;
@@ -101,15 +101,15 @@ extern "C" unsigned long long sub_1406c1f70(Struct_1406b8770* self /* src: GUESS
                             prev->next = (unsigned long long)spare;
                             slot->key = it->key;
                             slot->val = it->val;
-                            retval = self->unk10;
+                            retval = self->sentinel;
                             slot->next = retval;
                         }
                     } else {
                         slot->key = it->key;
                         slot->val = it->val;
-                        retval = self->unk10;
+                        retval = self->sentinel;
                         slot->next = retval;
-                        --*(int*)&self->unk08;
+                        --*(int*)&self->freeCount;
                     }
                 }
             }

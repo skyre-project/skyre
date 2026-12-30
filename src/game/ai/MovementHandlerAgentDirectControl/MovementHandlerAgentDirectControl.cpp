@@ -190,7 +190,7 @@ MovementHandlerAgentDirectControl* MovementHandlerAgentDirectControl::Construct_
         this->__vftable_IMovementHandlerAgent_ = MovementHandlerAgentDirectControl_vftable_IMovementHandlerAgent;
         this->stateMovementDirectionEulerX = NiPoint3_ZERO;
         this->stateMovementDirectionEulerY = g_HighProcessData_ctor_float;
-        this->unk28 = g_HighProcessData_ctor_float_2;
+        this->movementDirectionEulerZ = g_HighProcessData_ctor_float_2;
         this->stateMovementSpeedMult = 0;
         this->stateMovementRotationSpeedMult.x = NiPoint3_ZERO;
         this->stateMovementRotationSpeedMult.y = g_HighProcessData_ctor_float;
@@ -261,7 +261,7 @@ void MovementHandlerAgentDirectControl::UpdateSmallDelta(Struct_1407a2bc0* io /*
     if ((*(bool (**)(void*, void*))(*(char**)owner + 0x40))(owner, outRecord)) {
         float dt = ((Struct_1407a2bc0_unk00*)io->unk00)->deltaTime;  // src: GUESS (medium)
         RampValueAndDecrementTimer_NiPoint3(&this->_refCount, &self->targetRotation, &self->rotationTimeLeft, dt);
-        float timeLeft = this->unk28;  // src: GUESS (medium)
+        float timeLeft = this->movementDirectionEulerZ;  // src: GUESS (medium)
         if (timeLeft <= dt) {
             if (timeLeft > 0.0f) {
                 *(unsigned int*)&self->scale = self->targetSpeed;
@@ -269,7 +269,7 @@ void MovementHandlerAgentDirectControl::UpdateSmallDelta(Struct_1407a2bc0* io /*
             }
         } else {
             self->scale = (*(float*)&self->targetSpeed - self->scale) * dt / timeLeft + self->scale;
-            this->unk28 = timeLeft - dt;
+            this->movementDirectionEulerZ = timeLeft - dt;
         }
         RampValueAndDecrementTimer_NiPoint3(&self->rotationSpeed, &self->targetRotationSpeed, &self->rotationSpeedTimeLeft, dt);
         Struct_1407a2bc0_out* out = (Struct_1407a2bc0_out*)io->unk08;  // src: GUESS (medium)
@@ -367,7 +367,7 @@ void MovementHandlerAgentDirectControl::RampToMovementDirection(void* a2__p, flo
     } else {
         float dx = WrapAngleDelta(direction->x - handler->stateMovementDirectionEulerX);
         float dy = WrapAngleDelta(direction->y - handler->stateMovementDirectionEulerY);
-        float dz = WrapAngleDelta(direction->z - handler->unk28);
+        float dz = WrapAngleDelta(direction->z - handler->movementDirectionEulerZ);
 
         Vec3* dst = (Vec3*)&handler->targetMovementDirectionEuler;
         *dst = *(const Vec3*)&handler->stateMovementDirectionEulerX;

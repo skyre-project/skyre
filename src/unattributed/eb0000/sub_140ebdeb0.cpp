@@ -77,9 +77,9 @@ extern "C" int sub_140ebdeb0(Struct_140ebbe30* group /* src: GUESS (medium) */) 
     Rec job;  // src: GUESS (medium) (template job copied into each ring slot)
     job.a = group;
     job.b = 0;
-    job.c0 = group->unkA0;
-    int ret = group->unkD0 >> 6;  // src: GUESS (low) (return value, last semaphore result)
-    if ((group->unkD0 & 0x40) != 0) {
+    job.c0 = group->generation;
+    int ret = group->statusFlags >> 6;  // src: GUESS (low) (return value, last semaphore result)
+    if ((group->statusFlags & 0x40) != 0) {
         unsigned units = 0x1A;  // src: GUESS (medium) (ring 1 batch size, capped at 0x1A)
         if (remaining < 0x1A) units = remaining;
     again1:

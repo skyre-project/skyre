@@ -68,11 +68,11 @@ extern "C" int sub_14112db10(hkpMoppDefaultAssembler* assembler /* src: GUESS (l
         if (!node->isDone) {
             do {
                 StateBlock subState = *state;
-                int saved14 = ((Struct_14112db10_unk20*)assembler->unk20)->size;
+                int saved14 = ((Struct_14112db10_unk20*)assembler->codeGenerator)->size;
                 res = sub_14112db10(assembler, node, parent, &subState);
-                if (assembler->unk40 > assembler->unk3C)
+                if (assembler->assembledNodeCount > assembler->unk3C)
                     break;
-                if (saved14 == ((Struct_14112db10_unk20*)assembler->unk20)->size) {
+                if (saved14 == ((Struct_14112db10_unk20*)assembler->codeGenerator)->size) {
                     int cur30 = assembler->unk30;
                     if (cur30 < 0)
                         break;
@@ -116,7 +116,7 @@ extern "C" int sub_14112db10(hkpMoppDefaultAssembler* assembler /* src: GUESS (l
             hkpMoppDefaultAssembler_releaseNode(assembler, childLeft);
             if (resRight >= 0) {
                 if (*sub_14112dae0(assembler, &childLeft, node, state)) {
-                    ++assembler->unk40;
+                    ++assembler->assembledNodeCount;
                     return hkpMoppDefaultAssembler_assembleNonTerminalCommand(assembler, node, parent, state, &temp.flag) + resLeft + resRight;
                 }
             }

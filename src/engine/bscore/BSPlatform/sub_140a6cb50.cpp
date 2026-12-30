@@ -129,9 +129,9 @@ extern "C" void sub_140a6cb50(
     char fname[0x150];
 
     uint32_t fileIdx = 0;  // src: GUESS (medium)
-    if ((uint32_t)pathList->unk18 > 0) {
+    if ((uint32_t)pathList->pathCount > 0) {
         do {
-            const char* path = ((const char**)(pathList->unk08))[fileIdx];
+            const char* path = ((const char**)(pathList->paths))[fileIdx];
             _splitpath_s(path, nullptr, 0, nullptr, 0, fname, 0x104, ext, 0x104);
 
             BSStr fmtStr;
@@ -162,7 +162,7 @@ extern "C" void sub_140a6cb50(
                 fmtStr.data = nullptr;
             }
             ++fileIdx;
-        } while (fileIdx < (uint32_t)pathList->unk18);
+        } while (fileIdx < (uint32_t)pathList->pathCount);
     }
 
     __int64 curTime;
@@ -180,17 +180,17 @@ extern "C" void sub_140a6cb50(
     Rec* pKey = (Rec*)BSPlatform_ContentId_ContentId_Copy(&tmp43, key);
     Struct_140a6d280* found = (Struct_140a6d280*)BSPlatform_FindEntryByNameAndKey(mgr, pKey);
     if (found) {
-        if (IsVersionOlder(&found->unk28, refRec)) {
+        if (IsVersionOlder(&found->version, refRec)) {
             Rec tmp31;
             Rec tmp41;
             Rec tmp44;
             Rec* refRecCopyB = (Rec*)Rec_ctor_e7ac0(&tmp31, refRec);
-            Rec* foundRecCopy = (Rec*)Rec_ctor_e7ac0(&tmp41, &found->unk28);
+            Rec* foundRecCopy = (Rec*)Rec_ctor_e7ac0(&tmp41, &found->version);
             Rec* keyCopyB = (Rec*)BSPlatform_ContentId_ContentId_Copy(&tmp44, key);
             sub_1406040c0(keyCopyB, foundRecCopy, refRecCopyB);
         }
         BSPlatform_ContentId_assign(found, &entry);
-        found->unk28 = entry.f28;
+        found->version = entry.f28;
 
         const char* pathText = &str_Empty_19;
         if (entry.f30) {
@@ -202,10 +202,10 @@ extern "C" void sub_140a6cb50(
         if (entry.f40) {
             pathAltText = entry.f40;
         }
-        BSString_Set_0d710(&found->unk40, pathAltText, 0);
+        BSString_Set_0d710(&found->title, pathAltText, 0);
 
-        BSTArray_BSFixedString_assign(&entry.f50, &found->unk50);
-        found->unk68 = entry.f68;
+        BSTArray_BSFixedString_assign(&entry.f50, &found->files);
+        found->filesSize = entry.f68;
         found->unk70 = entry.f70;
     } else {
         Struct_140a6cb50_arrBase* arrBase = (Struct_140a6cb50_arrBase*)&mgr->unk118;

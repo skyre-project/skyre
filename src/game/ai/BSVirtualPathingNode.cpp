@@ -131,8 +131,8 @@ Struct_1411b6600* BSVirtualPathingNode::Construct_1412036d0(Struct_1411b6f20* sr
     SKD_FN(1412036d0);
     Struct_1411b6600* dst /* src: GUESS (medium) */ = (Struct_1411b6600*)this;
     BSPathingLocation_ctor_b6600(dst, src);  // src: GUESS (low)
-    dst->unk30 = (MovementMessageActivateDoor*)src->unk30;
-    Opaque_1412036d0_copied* copied = (Opaque_1412036d0_copied*)src->unk30;  // src: GUESS (medium)
+    dst->actionAtNode = (MovementMessageActivateDoor*)src->activateDoorMessage;
+    Opaque_1412036d0_copied* copied = (Opaque_1412036d0_copied*)src->activateDoorMessage;  // src: GUESS (medium)
     if (copied)
         _InterlockedIncrement((volatile long*)((Struct_1412036d0_copied*)copied)->unk08);  // refcount at +8 of the shared object
     return dst;  // src: GUESS (low)
@@ -145,12 +145,12 @@ Struct_1411b6600* BSVirtualPathingNode::Construct_141203710(Struct_1411b6ab0* in
     Struct_1411b6600* self /* src: GUESS (high) */ = (Struct_1411b6600*)this;
     try {
         BSPathingLocation_ctor_b6600(self, initArg);  // src: GUESS (low)
-        self->unk30 = 0;
+        self->actionAtNode = 0;
         char hasFlag = ((char (*)(char*))BSPathingLocation_ResolveNavMeshInfo_b70b0)((char*)self);  // src: GUESS (low)
         char stateByte = 2;  // src: GUESS (medium)
         if (hasFlag)
             stateByte = 3;
-        self->unk2B = stateByte;
+        self->clientData = stateByte;
         return self;  // src: GUESS (low)
     } catch (...) {
         throw;
@@ -194,7 +194,7 @@ Struct_1411b6600* BSVirtualPathingNode::Construct_1412037e0(Struct_1411b6f20* ba
         child = (MovementMessageActivateDoor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
         if (child)
             child = child->Construct((Struct_1412040c0*)initArg);
-        self->unk30 = child;
+        self->actionAtNode = child;
         // the stored object is refcounted at +8
         if (child)
             _InterlockedIncrement((volatile long*)&child->_refCount);
@@ -202,7 +202,7 @@ Struct_1411b6600* BSVirtualPathingNode::Construct_1412037e0(Struct_1411b6f20* ba
         flagValue = 6;
         if (hasFlag)
             flagValue = 7;
-        self->unk2B = flagValue;
+        self->clientData = flagValue;
         return self;  // src: GUESS (low)
     } catch (...) {
         throw;
@@ -276,10 +276,10 @@ long long BSVirtualPathingNode::Write(PathingStreamSaveGame* arStream /* name sr
     SKD_FN(141203a30);
     Struct_1411b8320* self /* src: GUESS (medium) */ = (Struct_1411b8320*)this;
     BSPathingLocation_Write(self, arStream);
-    if (self->unk30 != nullptr) {
-        unsigned int childId = ((unsigned int (*)(void*))(*(MovementMessage_vtbl**)self->unk30)->GetType)(self->unk30);  // src: GUESS (low)
+    if (self->message != nullptr) {
+        unsigned int childId = ((unsigned int (*)(void*))(*(MovementMessage_vtbl**)self->message)->GetType)(self->message);  // src: GUESS (low)
         arStream->DoWrite_4(childId);
-        return ((long long (*)(void*, void*))(*(MovementMessage_vtbl**)self->unk30)->Write)(self->unk30, arStream);
+        return ((long long (*)(void*, void*))(*(MovementMessage_vtbl**)self->message)->Write)(self->message, arStream);
     }
     return arStream->DoWrite_4(0);
 }
@@ -343,8 +343,8 @@ Struct_1411b6600* BSVirtualPathingNode::Copy() {
         if (!obj)
             return nullptr;
         BSPathingLocation_ctor_b6600(obj, src);  // src: GUESS (low)
-        obj->unk30 = (MovementMessageActivateDoor*)src->unk30;
-        NiRefObject* shared = (NiRefObject*)(src->unk30);  // src: GUESS (medium)
+        obj->actionAtNode = (MovementMessageActivateDoor*)src->activateDoorMessage;
+        NiRefObject* shared = (NiRefObject*)(src->activateDoorMessage);  // src: GUESS (medium)
         if (shared)
             _InterlockedIncrement((volatile long*)&shared->_refCount);  // bump refcount of shared object
         return obj;  // src: GUESS (low)

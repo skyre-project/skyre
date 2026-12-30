@@ -34,35 +34,35 @@ extern "C" void sub_141197870(Struct_141197870* png, PngInfo* info, PngInfo* end
     png_free(png, png->unk2A8);
     png_free(png, png->unk2B0);
 
-    if (png->unk3E0 & 0x1000)
+    if (png->freeFlags & 0x1000)
         png_free_Thunk(png, (void*)png->unk240);
-    png->unk3E0 &= ~0x1000u;
+    png->freeFlags &= ~0x1000u;
 
-    if (png->unk3E0 & 0x2000)
+    if (png->freeFlags & 0x2000)
         png_free(png, png->unk2E0);
-    png->unk3E0 &= ~0x2000u;
+    png->freeFlags &= ~0x2000u;
 
-    if (png->unk3E0 & 0x8)
+    if (png->freeFlags & 0x8)
         png_free(png, png->unk3A0);
-    png->unk3E0 &= ~0x8u;
+    png->freeFlags &= ~0x8u;
 
-    if (png->unk2B8) {
-        int n = 1 << (8 - png->unk290);
+    if (png->gammaTables) {
+        int n = 1 << (8 - png->gammaShift);
         for (int i = 0; i < n; ++i)
-            png_free(png, (((void**)png->unk2B8))[i]);
-        png_free(png, png->unk2B8);
+            png_free(png, (((void**)png->gammaTables))[i]);
+        png_free(png, png->gammaTables);
     }
-    if (png->unk2C0) {
-        int n = 1 << (8 - png->unk290);
+    if (png->fromLinearTables) {
+        int n = 1 << (8 - png->gammaShift);
         for (int i = 0; i < n; ++i)
-            png_free(png, (((void**)png->unk2C0))[i]);
-        png_free(png, png->unk2C0);
+            png_free(png, (((void**)png->fromLinearTables))[i]);
+        png_free(png, png->fromLinearTables);
     }
-    if (png->unk2C8) {
-        int n = 1 << (8 - png->unk290);
+    if (png->toLinearTables) {
+        int n = 1 << (8 - png->gammaShift);
         for (int i = 0; i < n; ++i)
-            png_free(png, (((void**)png->unk2C8))[i]);
-        png_free(png, png->unk2C8);
+            png_free(png, (((void**)png->toLinearTables))[i]);
+        png_free(png, png->toLinearTables);
     }
 
     png_free(png, png->unk3D8);
@@ -74,13 +74,13 @@ extern "C" void sub_141197870(Struct_141197870* png, PngInfo* info, PngInfo* end
     uint64_t savedFirst = png->unk100;
     uint64_t savedSecond = png->unk108;
     uint64_t savedThird = png->unk110;
-    uint64_t savedLast = (uint64_t)png->unk430;
+    uint64_t savedLast = (uint64_t)png->freeCallback;
 
     memset(png, 0, 0x490);
 
     png->unk100 = savedFirst;
     png->unk108 = savedSecond;
     png->unk110 = savedThird;
-    *(uint64_t*)&png->unk430 = savedLast;
+    *(uint64_t*)&png->freeCallback = savedLast;
     *(JmpBufBlock*)png = saved_jmpbuf;
 }

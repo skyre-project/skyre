@@ -42,7 +42,7 @@ extern "C" void* std_write_78a60(void*, unsigned char);  // 140a78a60
 extern "C" void* std_Insert_string(void*, void*, unsigned long long);  // 140a7a870
 
 extern "C" void* sub_140a95510(Json__BuiltStyledStreamWriter* self /* src: GUESS (medium) */, Struct_140a95510_a2* object /* src: GUESS (low) */) {
-    if (!(self->unkD8 & 2) && self->indentationSize) {
+    if (!(self->stateFlags & 2) && self->indentationSize) {
         Struct_140a95510_v4* unk28 = (Struct_140a95510_v4*)&self->indentString;
         void* stream = std_write_78a60(self->sout, 0xa);
         unsigned long long unk10 = unk28->length;
@@ -54,6 +54,6 @@ extern "C" void* sub_140a95510(Json__BuiltStyledStreamWriter* self /* src: GUESS
     if (object->textCapacity >= 0x10)
         object = (Struct_140a95510_a2*)object->next;
     void* result = std_Insert_string(self->sout, object, textLength);
-    self->unkD8 &= 0xfd;
+    self->stateFlags &= 0xfd;
     return result;
 }

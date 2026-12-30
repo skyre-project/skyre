@@ -43,15 +43,15 @@ extern "C" char sub_14122ee90(PathingStreamLoadGame* self /* src: GUESS (medium)
     i = 0;
     if (!newCount) {
         // Zero count: destroy every existing element, then store the new count.
-        elemBase = (char*)&array->unk08;
-        data = (char*)&array->unk08;
-        if (array->unk00 >= 0)
-            data = (char*)array->unk08;
+        elemBase = (char*)&array->elements;
+        data = (char*)&array->elements;
+        if (array->capacity >= 0)
+            data = (char*)array->elements;
         if (data) {
-            if (array->unk00 >= 0)
-                elemBase = (char*)array->unk08;
-            if (array->unk2A8) {
-                remaining = array->unk2A8;
+            if (array->capacity >= 0)
+                elemBase = (char*)array->elements;
+            if (array->count) {
+                remaining = array->count;
                 do {
                     VelocityObstacle_ObstaclePolygon_dtor(elemBase);
                     elemBase += 0xA8;
@@ -61,11 +61,11 @@ extern "C" char sub_14122ee90(PathingStreamLoadGame* self /* src: GUESS (medium)
         }
         goto LABEL_19;
     }
-    curCount = array->unk2A8;
+    curCount = array->count;
     if (newCount == curCount)
         goto LABEL_19;
     // Low 31 bits of the first word hold capacity; a set high bit means inline storage.
-    capacity = (unsigned int)array->unk00 & 0x7FFFFFFFu;
+    capacity = (unsigned int)array->capacity & 0x7FFFFFFFu;
     if (newCount <= capacity) {
         if (newCount < curCount) {
             sub_14122ee40(array, newCount, curCount - newCount);
@@ -78,7 +78,7 @@ extern "C" char sub_14122ee90(PathingStreamLoadGame* self /* src: GUESS (medium)
     else
         ok = BSTSmallArrayHeapAllocatorCore_Allocate(array, newCount, 0xA8, 0x2A0);
     if (ok) {
-        curCount = array->unk2A8;
+        curCount = array->count;
     LABEL_18:
         sub_14122edf0(array, curCount, countCopy - curCount);
         goto LABEL_19;
@@ -86,15 +86,15 @@ extern "C" char sub_14122ee90(PathingStreamLoadGame* self /* src: GUESS (medium)
     goto LABEL_20;
 
 LABEL_19:
-    array->unk2A8 = countCopy;
+    array->count = countCopy;
 
 LABEL_20:
     // Run the per-element update for each element, passing the owner.
     if (newCount) {
         do {
-            elemPtr = (char*)&array->unk08;
-            if (array->unk00 >= 0)
-                elemPtr = (char*)array->unk08;
+            elemPtr = (char*)&array->elements;
+            if (array->capacity >= 0)
+                elemPtr = (char*)array->elements;
             sub_141248430(elemPtr + 0xA8 * (size_t)i, self);
             i++;
         } while (i < newCount);

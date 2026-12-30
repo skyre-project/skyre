@@ -57,11 +57,11 @@ extern "C" void* sub_141617af0(char* archive /* src: GUESS (low) */, void* ancho
         if (dialog) {
             dialog->UI_Dialog::Construct();
             *(void**)dialog = UI_DialogYesNo_vftable;
-            *(void**)&dialog->unkA8 = 0;
+            *(void**)&dialog->messageText = 0;
             *(void**)&dialog->unkB8 = 0;
             *(void**)&dialog->unkC0 = 0;
-            dialog->unk100 = 0;
-            dialog->unk140 = 0;
+            dialog->yesHandler = 0;
+            dialog->noHandler = 0;
             dialog->unk50 = 7;
         } else {
             dialog = 0;

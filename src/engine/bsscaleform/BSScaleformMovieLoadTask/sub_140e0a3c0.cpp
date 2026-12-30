@@ -7,26 +7,26 @@
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void sub_140e0a3c0(Struct_140e0a190* buffer /* src: GUESS (medium) */, Struct_140e0a190* allocArg /* src: GUESS (low) */, s64 count /* src: GUESS (medium) */) {
-    long long oldPtr = (long long)buffer->unk00;  // src: GUESS (high)
+    long long oldPtr = (long long)buffer->items;  // src: GUESS (high)
     if (count == 0) {
         if (oldPtr) {
             char* memMgr = (char*)GMemory_pGlobalHeap;  // src: GUESS (low)
             ((GMemoryHeap*)memMgr)->vtbl->Free((GMemoryHeap*)memMgr, (void*)oldPtr);
-            buffer->unk00 = 0;
+            buffer->items = 0;
         }
-        buffer->unk10 = 0;  // capacity reset
+        buffer->capacity = 0;  // capacity reset
         return;
     }
     unsigned long long roundedCount = ((unsigned long long)count + 3) & ~3ULL;  // src: GUESS (medium)
     unsigned long long byteSize = roundedCount * 8;  // src: GUESS (medium)
     if (oldPtr) {
         char* memMgr = (char*)GMemory_pGlobalHeap;  // src: GUESS (low)
-        *(long long*)&buffer->unk00 = (*(long long (**)(void*, long long, unsigned long long))(*(char**)memMgr + 0x58))(memMgr, oldPtr, byteSize);
-        buffer->unk10 = roundedCount;
+        *(long long*)&buffer->items = (*(long long (**)(void*, long long, unsigned long long))(*(char**)memMgr + 0x58))(memMgr, oldPtr, byteSize);
+        buffer->capacity = roundedCount;
         return;
     }
     int flags = 2;  // src: GUESS (low)
     GMemoryHeap* memMgr2 = GMemory_pGlobalHeap;  // src: GUESS (low)
-    *(long long*)&buffer->unk00 = ((long long (*)(void*, long long, unsigned long long, int*))GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E)(memMgr2, (long long)allocArg, byteSize, &flags);
-    buffer->unk10 = roundedCount;
+    *(long long*)&buffer->items = ((long long (*)(void*, long long, unsigned long long, int*))GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E)(memMgr2, (long long)allocArg, byteSize, &flags);
+    buffer->capacity = roundedCount;
 }

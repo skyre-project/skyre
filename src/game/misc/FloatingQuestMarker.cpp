@@ -224,8 +224,8 @@ void FloatingQuestMarker::Update() {
         float dx = pos[0x498] - cam->data.location.x;  // src: GUESS (medium) offset to camera
         float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));  // src: GUESS (medium) distance to camera
 
-        float screenY = (this->screenBottom - this->unk74) * (kFloat_1_copy10 - outXY[1]) + this->unk74;  // src: GUESS (medium) screen Y
-        float screenX = (this->screenRight - this->unk70) * outXY[0] + this->unk70;  // src: GUESS (medium) screen X
+        float screenY = (this->screenBottom - this->screenTop) * (kFloat_1_copy10 - outXY[1]) + this->screenTop;  // src: GUESS (medium) screen Y
+        float screenX = (this->screenRight - this->screenLeft) * outXY[0] + this->screenLeft;  // src: GUESS (medium) screen X
 
         if (screenX >= this->markerMinX &&
             screenX <= this->markerMaxX &&
@@ -278,7 +278,7 @@ void FloatingQuestMarker::Update() {
 long long* FloatingQuestMarker::RegisterHUDComponent(Struct_14093a090* ctx /* src: GUESS (low) */) {
     SKD_FN(14093a090);
     GFxValue_assign((long long*)&this->root, (long long*)ctx->unk28);
-    return GFxValue_assign((long long*)&this->unk88, &((Struct_14093a090_unk28*)ctx->unk28)->unk18);
+    return GFxValue_assign((long long*)&this->markerObjectInterface, &((Struct_14093a090_unk28*)ctx->unk28)->unk18);
 }
 
 // sub_14093bda0  name: FloatingQuestMarker::`scalar deleting destructor'  // src: LE_MAP (??_GFloatingQuestMarker@@UAEPAXI@Z, matched by vtable slot 0x0 of FloatingQuestMarker)
@@ -289,8 +289,8 @@ FloatingQuestMarker* FloatingQuestMarker::DeletingDtor(unsigned int freeSelf /* 
         BSTArray_GFxValue_BSTArrayHeapAllocator_dtor(&this->markerClips);
         // flag 0x40 in unk90 marks the GFx value at +0x88 as owned
         if ((this->unk90 & 0x40) != 0) {
-            GFxValue_ObjectInterface_ObjectRelease(this->unk88, (char*)&this->unk88, (int*)this->unk98);
-            this->unk88 = 0;
+            GFxValue_ObjectInterface_ObjectRelease(this->markerObjectInterface, (char*)&this->markerObjectInterface, (int*)this->unk98);
+            this->markerObjectInterface = 0;
         }
         this->Teardown();
         if (freeSelf & 1)

@@ -267,9 +267,9 @@ extern "C" void sub_140bcfdb0(BShkbAnimationGraph* self, volatile long* rootObje
         }
     }
 
-    if (self->unk190.data) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk190.data);
-        self->unk190.size = 0;
+    if (self->boneDetailLevels.data) {
+        BSTArrayHeapAllocator_Deallocate(&self->boneDetailLevels.data);
+        self->boneDetailLevels.size = 0;
     }
 
     *(unsigned int*)&self->interpolationTimeOffsets[0] = 0xff7fffff;
@@ -342,7 +342,7 @@ extern "C" void sub_140bcfdb0(BShkbAnimationGraph* self, volatile long* rootObje
                     offset += 0x60;
                 }
             }
-            BShkbUtils_SetupBoneLODArray(refObj, (void*)newRoot, highestLevel, &self->unk190.data);
+            BShkbUtils_SetupBoneLODArray(refObj, (void*)newRoot, highestLevel, &self->boneDetailLevels.data);
         }
 
         for (uint32_t i = 0; i < self->fadeControllers.size; ++i) {

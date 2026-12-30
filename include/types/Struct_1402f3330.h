@@ -11,11 +11,11 @@
 struct Struct_140676610;
 
 struct Struct_1402f3330 {
-    uint32_t unk00;                           // 00  std::uint32_t
+    uint32_t itemHandle;                      // 00  std::uint32_t  // src: GUESS (confidence: medium) (handle in the first node of a dropped item list)
     unsigned char _pad_4[0x4];
-    Struct_140676610* unk08;                  // 08
+    Struct_140676610* next;                   // 08  // src: GUESS (confidence: medium) (next node of the list)
 };
 
 static_assert(sizeof(Struct_1402f3330) == 0x10, "Struct_1402f3330 layout");
-static_assert(offsetof(Struct_1402f3330, unk00) == 0x00, "Struct_1402f3330 layout");
-static_assert(offsetof(Struct_1402f3330, unk08) == 0x08, "Struct_1402f3330 layout");
+static_assert(offsetof(Struct_1402f3330, itemHandle) == 0x00, "Struct_1402f3330 layout");
+static_assert(offsetof(Struct_1402f3330, next) == 0x08, "Struct_1402f3330 layout");

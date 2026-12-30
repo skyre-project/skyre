@@ -10,12 +10,12 @@
 
 
 struct Struct_140beb790 {
-    void* unk00;                              // 00
+    void* entries;                            // 00  // src: GUESS (confidence: medium) (priority heap storage, first entry is taken out)
     unsigned char _pad_8[0x8];
-    int32_t unk10;                            // 10  std::int32_t
+    int32_t count;                            // 10  std::int32_t  // src: GUESS (confidence: medium) (number of heap entries, decremented when one is removed)
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(Struct_140beb790) == 0x18, "Struct_140beb790 layout");
-static_assert(offsetof(Struct_140beb790, unk00) == 0x00, "Struct_140beb790 layout");
-static_assert(offsetof(Struct_140beb790, unk10) == 0x10, "Struct_140beb790 layout");
+static_assert(offsetof(Struct_140beb790, entries) == 0x00, "Struct_140beb790 layout");
+static_assert(offsetof(Struct_140beb790, count) == 0x10, "Struct_140beb790 layout");

@@ -92,9 +92,9 @@ struct HandleRef {
 extern "C" void sub_1407eefd0(Struct_1407ed000* self, Struct_1407eefd0_ctx* ctx /* src: GUESS (medium) (search context: id, key, best ref) */) {
     LockRef lock;
     BSAutoLock_BSSpinLock_ctor(&lock.p, ((Struct_1407eefd0_self*)self)->lock);
-    unsigned count = self->unk20;  // src: GUESS (medium) (element count)
+    unsigned count = self->handleCount;  // src: GUESS (medium) (element count)
     if (count) {
-        int* idIt = (int*)self->unk10;  // src: GUESS (medium) (cursor over id array)
+        int* idIt = (int*)self->handles;  // src: GUESS (medium) (cursor over id array)
         int* idEnd = idIt + count;  // src: GUESS (medium) (one past last id)
         for (; idIt != idEnd; ++idIt) {
             int id = *idIt;  // src: GUESS (high) (current element id)

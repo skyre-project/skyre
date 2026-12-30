@@ -61,10 +61,10 @@ extern "C" void sub_140d69aa0(long long self /* src: GUESS (medium) */, long lon
     Struct_140d69770* p = (Struct_140d69770*)self;
     GRefCountCollector_323* ctx = (GRefCountCollector_323*)collector;
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(self, collector);
-    unsigned long long n = p->unk78;
+    unsigned long long n = p->childValueCount;
     unsigned long long i;
     for (i = 0; i < n; ++i) {
-        char* v = ((char**)p->unk70)[i];
+        char* v = ((char**)p->childValues)[i];
         if (v)
             GASValue_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(v, collector);
     }

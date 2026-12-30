@@ -113,20 +113,20 @@ unsigned int BSRotAccumTransfInterpolator::Update1(float value /* src: GUESS (lo
 
     if (this->pose) {
         this->lastTime = value;
-        transformOut->unk00 = *(uint32_t*)&this->transformValueTranslate.x;
-        transformOut->unk04 = *(int32_t*)&this->transformValueTranslate.y;
-        transformOut->unk08 = *(int32_t*)&this->transformValueTranslate.z;
-        _mm_storeu_ps((float*)&transformOut->unk0C, _mm_loadu_ps(&this->transformValueRotateW));
-        transformOut->unk1C = *(uint32_t*)&this->transformValueScale;
+        transformOut->translateX = *(uint32_t*)&this->transformValueTranslate.x;
+        transformOut->translateY = *(int32_t*)&this->transformValueTranslate.y;
+        transformOut->translateZ = *(int32_t*)&this->transformValueTranslate.z;
+        _mm_storeu_ps((float*)&transformOut->rotation, _mm_loadu_ps(&this->transformValueRotateW));
+        transformOut->scale = *(uint32_t*)&this->transformValueScale;
         return 1;
     }
 
     if (value == this->lastTime) {
-        transformOut->unk00 = *(uint32_t*)&this->transformValueTranslate.x;
-        transformOut->unk04 = *(int32_t*)&this->transformValueTranslate.y;
-        transformOut->unk08 = *(int32_t*)&this->transformValueTranslate.z;
-        _mm_storeu_ps((float*)&transformOut->unk0C, _mm_loadu_ps(&this->transformValueRotateW));
-        transformOut->unk1C = *(uint32_t*)&this->transformValueScale;
+        transformOut->translateX = *(uint32_t*)&this->transformValueTranslate.x;
+        transformOut->translateY = *(int32_t*)&this->transformValueTranslate.y;
+        transformOut->translateZ = *(int32_t*)&this->transformValueTranslate.z;
+        _mm_storeu_ps((float*)&transformOut->rotation, _mm_loadu_ps(&this->transformValueRotateW));
+        transformOut->scale = *(uint32_t*)&this->transformValueScale;
         float inv = kFloat_NegMax;
         if (inv != this->transformValueScale || inv != this->transformValueRotateX || inv != this->transformValueTranslate.x)
             return 1;
@@ -222,11 +222,11 @@ unsigned int BSRotAccumTransfInterpolator::Update1(float value /* src: GUESS (lo
         }
     }
 
-    transformOut->unk00 = *(uint32_t*)&this->transformValueTranslate.x;
-    transformOut->unk04 = *(int32_t*)&this->transformValueTranslate.y;
-    transformOut->unk08 = *(int32_t*)&this->transformValueTranslate.z;
-    _mm_storeu_ps((float*)&transformOut->unk0C, _mm_loadu_ps(&this->transformValueRotateW));
-    transformOut->unk1C = *(uint32_t*)&this->transformValueScale;
+    transformOut->translateX = *(uint32_t*)&this->transformValueTranslate.x;
+    transformOut->translateY = *(int32_t*)&this->transformValueTranslate.y;
+    transformOut->translateZ = *(int32_t*)&this->transformValueTranslate.z;
+    _mm_storeu_ps((float*)&transformOut->rotation, _mm_loadu_ps(&this->transformValueRotateW));
+    transformOut->scale = *(uint32_t*)&this->transformValueScale;
     float inv = kFloat_NegMax;
     if (inv == this->transformValueScale && inv == this->transformValueRotateX && inv == this->transformValueTranslate.x)
         return 0;

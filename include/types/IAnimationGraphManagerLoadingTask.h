@@ -91,7 +91,7 @@ static_assert(offsetof(IAnimationGraphManagerLoadingTask, entryCapacity) == 0x58
 static_assert(offsetof(IAnimationGraphManagerLoadingTask, entryData) == 0x60, "IAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(IAnimationGraphManagerLoadingTask, unk70) == 0x70, "IAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(IAnimationGraphManagerLoadingTask, artObject) == 0x78, "IAnimationGraphManagerLoadingTask layout");
-static_assert(offsetof(IAnimationGraphManagerLoadingTask, unk80) == 0x80, "IAnimationGraphManagerLoadingTask layout");
+static_assert(offsetof(IAnimationGraphManagerLoadingTask, entryCount) == 0x80, "IAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(IAnimationGraphManagerLoadingTask, arg) == 0x88, "IAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(IAnimationGraphManagerLoadingTask, callback) == 0x90, "IAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(IAnimationGraphManagerLoadingTask, projectFilenames) == 0x98, "IAnimationGraphManagerLoadingTask layout");

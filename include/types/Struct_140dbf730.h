@@ -10,13 +10,13 @@
 
 struct Struct_140dbf730 {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
-    uint32_t unk10;                           // 10
+    void* next;                               // 08  // src: GUESS (confidence: medium) (next link in the circular collector list)
+    uint32_t refCountAndFlags;                // 10  // src: GUESS (confidence: medium) (reference count with collector marks in the high bits)
     unsigned char _pad_14[0x4];
-    void* unk18;                              // 18
+    void* prev;                               // 18  // src: GUESS (confidence: medium) (previous link in the circular collector list)
 };
 
 static_assert(sizeof(Struct_140dbf730) == 0x20, "Struct_140dbf730 layout");
-static_assert(offsetof(Struct_140dbf730, unk08) == 0x08, "Struct_140dbf730 layout");
-static_assert(offsetof(Struct_140dbf730, unk10) == 0x10, "Struct_140dbf730 layout");
-static_assert(offsetof(Struct_140dbf730, unk18) == 0x18, "Struct_140dbf730 layout");
+static_assert(offsetof(Struct_140dbf730, next) == 0x08, "Struct_140dbf730 layout");
+static_assert(offsetof(Struct_140dbf730, refCountAndFlags) == 0x10, "Struct_140dbf730 layout");
+static_assert(offsetof(Struct_140dbf730, prev) == 0x18, "Struct_140dbf730 layout");

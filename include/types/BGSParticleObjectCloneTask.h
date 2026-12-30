@@ -55,7 +55,7 @@ struct BGSParticleObjectCloneTask : public IOTask {
 static_assert(sizeof(BGSParticleObjectCloneTask) == 0x40, "BGSParticleObjectCloneTask layout");
 static_assert(offsetof(BGSParticleObjectCloneTask, refCount) == 0x08, "BGSParticleObjectCloneTask layout");
 static_assert(offsetof(BGSParticleObjectCloneTask, taskState) == 0x0C, "BGSParticleObjectCloneTask layout");
-static_assert(offsetof(BGSParticleObjectCloneTask, unk10) == 0x10, "BGSParticleObjectCloneTask layout");
+static_assert(offsetof(BGSParticleObjectCloneTask, priority) == 0x10, "BGSParticleObjectCloneTask layout");
 static_assert(offsetof(BGSParticleObjectCloneTask, modelHandle) == 0x18, "BGSParticleObjectCloneTask layout");
 static_assert(offsetof(BGSParticleObjectCloneTask, cloneFlags) == 0x28, "BGSParticleObjectCloneTask layout");
 static_assert(offsetof(BGSParticleObjectCloneTask, clone) == 0x30, "BGSParticleObjectCloneTask layout");

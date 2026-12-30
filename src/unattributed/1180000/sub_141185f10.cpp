@@ -31,48 +31,48 @@ extern "C" void* crt_memset(void* dst, int c, unsigned long long n);  // 1415a97
 
 extern "C" char sub_141185f10(Struct_1411855b0* self /* src: GUESS (high) */, size_t count /* src: GUESS (low) */) {
     typedef unsigned long long u64;
-    if ((u64)self->unk338 >= 0x20u)
+    if ((u64)self->segmentCount >= 0x20u)
         return 0;
-    u64 unit = self->unk10;  // src: GUESS (medium)
+    u64 unit = self->pageSize;  // src: GUESS (medium)
     u64 offset = self->unk20;  // src: GUESS (low)
-    u64 shiftPlus3 = (u64)self->unk18 + 3;  // src: GUESS (low)
+    u64 shiftPlus3 = (u64)self->pageShift + 3;  // src: GUESS (low)
     u64 mask = ~(unit - 1);  // src: GUESS (medium)
-    if (offset - (mask & (((offset + 8 * unit - 1) >> (*(unsigned char*)&self->unk18 + 3)) + unit - 1)) < count)
-        offset = ((u64)self->unk28) + (mask & (((count - 1 + 8 * unit) >> shiftPlus3) + unit - 1)) + count - 1 - (((u64)self->unk28) + (mask & (((count - 1 + 8 * unit) >> shiftPlus3) + unit - 1)) + count - 1) % ((u64)self->unk28);
-    for (; offset - (mask & (((offset + 8 * unit - 1) >> shiftPlus3) + unit - 1)) < count; offset += ((u64)self->unk28));
+    if (offset - (mask & (((offset + 8 * unit - 1) >> (*(unsigned char*)&self->pageShift + 3)) + unit - 1)) < count)
+        offset = ((u64)self->reserveGranularity) + (mask & (((count - 1 + 8 * unit) >> shiftPlus3) + unit - 1)) + count - 1 - (((u64)self->reserveGranularity) + (mask & (((count - 1 + 8 * unit) >> shiftPlus3) + unit - 1)) + count - 1) % ((u64)self->reserveGranularity);
+    for (; offset - (mask & (((offset + 8 * unit - 1) >> shiftPlus3) + unit - 1)) < count; offset += ((u64)self->reserveGranularity));
     u64 handle;  // src: GUESS (medium)
     for (;;) {
-        handle = ((unsigned long long (*)(void*, unsigned long long))(*(const _A0x3b91968a__BSScaleformSysMemMapper_vtbl**)self->unk08)->ReserveAddrSpace)(self->unk08, offset);
+        handle = ((unsigned long long (*)(void*, unsigned long long))(*(const _A0x3b91968a__BSScaleformSysMemMapper_vtbl**)self->memoryMapper)->ReserveAddrSpace)(self->memoryMapper, offset);
         if (handle)
             break;
-        u64 step = self->unk28;  // src: GUESS (low)
+        u64 step = self->reserveGranularity;  // src: GUESS (low)
         offset = step + (offset >> 1) - 1 - (step + (offset >> 1) - 1) % step;
-        if (offset < 2 * step || offset - (~((u64)self->unk10 - 1) & (((offset + 8 * (u64)self->unk10 - 1) >> (*(unsigned char*)&self->unk18 + 3)) + (u64)self->unk10 - 1)) < count)
+        if (offset < 2 * step || offset - (~((u64)self->pageSize - 1) & (((offset + 8 * (u64)self->pageSize - 1) >> (*(unsigned char*)&self->pageShift + 3)) + (u64)self->pageSize - 1)) < count)
             return 0;
     }
-    u64 unitAlt = self->unk10;  // src: GUESS (low)
-    u64 endIdx = ((offset + 8 * unitAlt - 1) >> (*(unsigned char*)&self->unk18 + 3)) + unitAlt - 1;  // src: GUESS (low)
+    u64 unitAlt = self->pageSize;  // src: GUESS (low)
+    u64 endIdx = ((offset + 8 * unitAlt - 1) >> (*(unsigned char*)&self->pageShift + 3)) + unitAlt - 1;  // src: GUESS (low)
     u64 allocBytes = endIdx & ~(unitAlt - 1);  // src: GUESS (medium)
-    unsigned int* bitmap = (unsigned int*)((void* (*)(void*, unsigned long long, unsigned long long))(*(const GSysMemoryMap_vtbl**)self->unk08)->MapPages)(self->unk08, offset + handle - (endIdx & -unitAlt), allocBytes);  // src: GUESS (medium)
+    unsigned int* bitmap = (unsigned int*)((void* (*)(void*, unsigned long long, unsigned long long))(*(const GSysMemoryMap_vtbl**)self->memoryMapper)->MapPages)(self->memoryMapper, offset + handle - (endIdx & -unitAlt), allocBytes);  // src: GUESS (medium)
     if (bitmap) {
         crt_memset(bitmap, 0, allocBytes & 0xFFFFFFFFFFFFFFFCull);  // src: GUESS (low)
-        u64 bitIndex = (offset - (~((u64)self->unk10 - 1) & (((offset + 8 * (u64)self->unk10 - 1) >> (*(unsigned char*)&self->unk18 + 3)) + (u64)self->unk10 - 1)))  // src: GUESS (low)
-                       >> (u64)self->unk18;  // src: GUESS (low)
+        u64 bitIndex = (offset - (~((u64)self->pageSize - 1) & (((offset + 8 * (u64)self->pageSize - 1) >> (*(unsigned char*)&self->pageShift + 3)) + (u64)self->pageSize - 1)))  // src: GUESS (low)
+                       >> (u64)self->pageShift;  // src: GUESS (low)
         bitmap[bitIndex >> 5] |= 1u << (bitIndex & 0x1F);
         u64 slot = GSysAllocMemoryMap_FindAllocatorSizeClassIndex(self, handle);  // src: GUESS (medium)
-        u64 used = self->unk338;  // src: GUESS (medium)
+        u64 used = self->segmentCount;  // src: GUESS (medium)
         if (slot < used) {
             crt_memmove(&((unsigned long long*)self)[3 * slot + 0xA], (char*)&((Struct_141185f10_unk38_el*)(((Struct_141185f10_self*)self)->unk38))[slot], 0x18 * (used - slot));
-            used = self->unk338;
+            used = self->segmentCount;
         }
-        self->unk338 = used + 1;
+        self->segmentCount = used + 1;
         u64 slotOff = 3 * slot;  // src: GUESS (low)
         FLD(u64, 8 * slotOff + 0x38) = handle;
         FLD(u64, 8 * slotOff + 0x40) = offset;
         FLD(u64, 8 * slotOff + 0x48) = 0;
         return 1;
     } else {
-        ((void (*)(void*, unsigned long long, unsigned long long))(*(const _A0x3b91968a__BSScaleformSysMemMapper_vtbl**)self->unk08)->vf2)(self->unk08, handle, offset);  // class: GUESS (confidence: medium) (read, not recorded)
+        ((void (*)(void*, unsigned long long, unsigned long long))(*(const _A0x3b91968a__BSScaleformSysMemMapper_vtbl**)self->memoryMapper)->vf2)(self->memoryMapper, handle, offset);  // class: GUESS (confidence: medium) (read, not recorded)
         return 0;
     }
 }

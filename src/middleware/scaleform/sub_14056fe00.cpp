@@ -24,12 +24,12 @@ extern "C" long long sub_14056fe00(Struct_14056ffd0* object /* src: GUESS (low) 
     reinterpret_cast<void (*)(void*)>(sub_1405f3ce0)(g_pRequester);
     if (*moviePtr)
         RefCountImpl_AddRef((void*)*moviePtr);
-    void* unk48 = object->unk48;
+    void* unk48 = object->movieView;
     if (unk48)
         (*(void (**)(void*))(*(char**)unk48 + 0x228))(unk48);
-    object->unk48 = (void*)*moviePtr;
+    object->movieView = (void*)*moviePtr;
     GFxValue_assign((long long*)((Struct_14056fe00_a1*)object)->unk50, titleArg);
-    GFxValue_assign((long long*)&object->unk68, bodyArg);
+    GFxValue_assign((long long*)&object->menuObjectInterface, bodyArg);
     GFxValue_assign((long long*)((Struct_14056fe00_a1*)object)->unk80, footerArg);
     (((Struct_14056fe00_a1*)object)->unkFE) = 0;
     object->unk158 = 0;

@@ -86,7 +86,7 @@ void ContainerMenu::ItemTransfer(FxDelegateArgs* self /* src: GUESS (medium) */)
     }
     if (target) {
         Struct_140926900* transferData = (Struct_140926900*)*(char**)&self->_args;  // src: GUESS (low)
-        double countValue = transferData->unk10;  // src: GUESS (low)
+        double countValue = transferData->numberValue;  // src: GUESS (low)
         unsigned char useAltPair = transferData->unk28;  // src: GUESS (low)
         float weightPair[8];  // src: GUESS (medium)
         DisableHeavyItemsFunc_FindEncumbrance(weightPair, ContainerMenu_hContainerRef);

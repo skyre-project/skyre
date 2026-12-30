@@ -10,12 +10,12 @@
 
 
 struct Struct_140af1980 {
-    void* unk00;                              // 00
-    uint32_t unk08;                           // 08  std::uint32_t
-    uint32_t unk0C;                           // 0C  std::uint32_t
+    void* entries;                            // 00  // src: GUESS (confidence: medium) (storage of the hash map, keys set to all ones when removed)
+    uint32_t entryCount;                      // 08  std::uint32_t  // src: GUESS (confidence: medium) (lowered by one when an entry is removed)
+    uint32_t hashMask;                        // 0C  std::uint32_t  // src: GUESS (confidence: medium) (combined with the slot index, largest valid slot)
 };
 
 static_assert(sizeof(Struct_140af1980) == 0x10, "Struct_140af1980 layout");
-static_assert(offsetof(Struct_140af1980, unk00) == 0x00, "Struct_140af1980 layout");
-static_assert(offsetof(Struct_140af1980, unk08) == 0x08, "Struct_140af1980 layout");
-static_assert(offsetof(Struct_140af1980, unk0C) == 0x0C, "Struct_140af1980 layout");
+static_assert(offsetof(Struct_140af1980, entries) == 0x00, "Struct_140af1980 layout");
+static_assert(offsetof(Struct_140af1980, entryCount) == 0x08, "Struct_140af1980 layout");
+static_assert(offsetof(Struct_140af1980, hashMask) == 0x0C, "Struct_140af1980 layout");

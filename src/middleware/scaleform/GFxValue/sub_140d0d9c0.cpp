@@ -19,7 +19,7 @@ extern "C" void sub_140d0d9c0(GASValue* self, GASFunctionRefBase* func) {
     Struct_140d0d9c0* function = (Struct_140d0d9c0*)func->Function;
     sub->objectInterface = (uint64_t)function;
     if (function) {
-        function->unk10 = (function->unk10 + 1) & 0x8FFFFFFFu;
+        function->refCount = (function->refCount + 1) & 0x8FFFFFFFu;
     }
     sub->value = 0;
     Opaque_140d0d9c0_v6* localFrame = (Opaque_140d0d9c0_v6*)func->LocalFrame;

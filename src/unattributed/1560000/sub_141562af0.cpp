@@ -54,13 +54,13 @@ extern "C" unsigned int sub_141562af0(Struct_141562af0* list /* src: GUESS (low)
         newNode = nullptr;
     }
     // spinlock at list+4; acquire
-    volatile long* lk = (volatile long*)&list->unk04;  // src: GUESS (medium)
+    volatile long* lk = (volatile long*)&list->lock;  // src: GUESS (medium)
     while (_InterlockedCompareExchange(lk, 1, 0))
         Sleep(0);
     _mm_mfence();
-    Struct_141562af0_node* tail = (Struct_141562af0_node*)list->unk18;  // src: GUESS (medium)
+    Struct_141562af0_node* tail = (Struct_141562af0_node*)list->requestTail;  // src: GUESS (medium)
     tail->unk00 = newNode;
-    list->unk18 = newNode;
+    list->requestTail = newNode;
     *lk = 0;
     _mm_mfence();
     return g.old;

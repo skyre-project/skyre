@@ -7,25 +7,25 @@ typedef void (*FreeFn)(void*, void*);
 typedef void* (*ReallocFn)(void*, void*, unsigned long long);
 typedef void* (*AllocFn)(void*, unsigned long long, unsigned*);
 extern "C" void sub_140e6ba00(Struct_140e6ba00* self, Struct_140e6ba00* hint, unsigned long long n, unsigned tag) {  // tag: never read (r9 not used by retail), overwritten below; only its home slot is used
-    void* cur = self->unk00;
+    void* cur = self->entries;
     unsigned long long cap;
     if (n == 0) {
         cap = 0;
         if (cur) {
             VSLOT_(FreeFn, 0x60)(GMemory_pGlobalHeap, cur);
-            self->unk00 = 0;
-            self->unk10 = 0;
+            self->entries = 0;
+            self->entryCapacity = 0;
             return;
         }
     } else {
         cap = (n + 3) & ~3ull;
         if (cur) {
-            self->unk00 = VSLOT_(ReallocFn, 0x58)(GMemory_pGlobalHeap, cur, cap * 4);
-            self->unk10 = (void*)cap;
+            self->entries = VSLOT_(ReallocFn, 0x58)(GMemory_pGlobalHeap, cur, cap * 4);
+            self->entryCapacity = (void*)cap;
             return;
         }
         tag = 2;
-        self->unk00 = VSLOT_(AllocFn, 0x50)(GMemory_pGlobalHeap, cap * 4, &tag);
+        self->entries = VSLOT_(AllocFn, 0x50)(GMemory_pGlobalHeap, cap * 4, &tag);
     }
-    self->unk10 = (void*)cap;
+    self->entryCapacity = (void*)cap;
 }

@@ -5,10 +5,10 @@
 #include <stdint.h>
 
 struct hkDataArray__Value {
-    void* unk00;                              // 00
-    uint32_t unk08;                           // 08
+    void* arrayImpl;                          // 00  // src: GUESS (confidence: medium) (array implementation whose virtual functions read and write the element)
+    uint32_t index;                           // 08  // src: GUESS (confidence: medium) (element index passed to the array functions)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(hkDataArray__Value) == 0x10, "hkDataArray__Value layout");
-static_assert(offsetof(hkDataArray__Value, unk00) == 0x00, "hkDataArray__Value layout");
-static_assert(offsetof(hkDataArray__Value, unk08) == 0x08, "hkDataArray__Value layout");
+static_assert(offsetof(hkDataArray__Value, arrayImpl) == 0x00, "hkDataArray__Value layout");
+static_assert(offsetof(hkDataArray__Value, index) == 0x08, "hkDataArray__Value layout");

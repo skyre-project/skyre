@@ -10,10 +10,10 @@
 
 
 struct Struct_140272cb0 {
-    int64_t unk00;                            // 00  std::int64_t
-    Struct_140272cb0* unk08;                  // 08
+    int64_t item;                             // 00  std::int64_t  // src: GUESS (confidence: medium) (item slot of a simple list node)
+    Struct_140272cb0* next;                   // 08  // src: GUESS (confidence: medium) (following node, followed while walking the list)
 };
 
 static_assert(sizeof(Struct_140272cb0) == 0x10, "Struct_140272cb0 layout");
-static_assert(offsetof(Struct_140272cb0, unk00) == 0x00, "Struct_140272cb0 layout");
-static_assert(offsetof(Struct_140272cb0, unk08) == 0x08, "Struct_140272cb0 layout");
+static_assert(offsetof(Struct_140272cb0, item) == 0x00, "Struct_140272cb0 layout");
+static_assert(offsetof(Struct_140272cb0, next) == 0x08, "Struct_140272cb0 layout");

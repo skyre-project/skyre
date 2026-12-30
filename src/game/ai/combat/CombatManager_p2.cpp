@@ -41,15 +41,15 @@ void CombatManager::AddLocalActor(TESObjectREFR* obj /* src: GUESS (medium) */) 
     Struct_140851a00* tbl = (Struct_140851a00*)(self->localActorTargetingMap);  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, id);
-    if (tbl->unk28 != nullptr) {
-        Struct_140853180_n* n = &((Struct_140853180_n*)tbl->unk28)[(unsigned long long)((tbl->unk0C - 1) & hash)];  // src: GUESS (medium)
+    if (tbl->entries != nullptr) {
+        Struct_140853180_n* n = &((Struct_140853180_n*)tbl->entries)[(unsigned long long)((tbl->capacity - 1) & hash)];  // src: GUESS (medium)
         if (n->next != nullptr) {
             do {
                 if (n->unk00 == id) return;
                 n = n->next;
-            } while ((char*)n != (char*)tbl->unk18);
+            } while ((char*)n != (char*)tbl->sentinel);
         }
     }
     s64 zero = 0;  // src: GUESS (low)
-    BSTScatterTable_int_T_insert_or_assign((char*)&((Struct_140851a00*)self->localActorTargetingMap)->unk08[0], &id, &zero, &hash);
+    BSTScatterTable_int_T_insert_or_assign((char*)&((Struct_140851a00*)self->localActorTargetingMap)->targetingMap[0], &id, &zero, &hash);
 }

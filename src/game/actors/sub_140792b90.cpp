@@ -34,16 +34,16 @@ struct CRC32Hash_140792b90 {
 // moves the free cursor down until it finds an entry with an empty chain; null when none is free
 Node* GetNewNode_140792b90(Struct_140792b90* self, Node* table) {
     Node* result = nullptr;
-    const unsigned available = self->unk08;
+    const unsigned available = self->freeCount;
     if (available != 0) {
-        const unsigned mask = self->unk04 - 1;
+        const unsigned mask = self->capacity - 1;
         do {
-            self->unk0C = (self->unk0C - 1) & mask;
-            Node* candidate = &table[self->unk0C];
+            self->lastFree = (self->lastFree - 1) & mask;
+            Node* candidate = &table[self->lastFree];
             if (candidate->next == nullptr)
                 result = candidate;
         } while (result == nullptr);
-        self->unk08 = available - 1;
+        self->freeCount = available - 1;
     }
     return result;
 }
@@ -54,12 +54,12 @@ extern "C" bool sub_140792b90(Struct_140792b90* self /* src: GUESS (high) */, un
     CRC32Hash_140792b90 keyHash(*key);
     const unsigned hash = keyHash.hashValue;  // src: GUESS (medium)
     for (;;) {
-        Node* table = (Node*)self->unk618;
+        Node* table = (Node*)self->entries;
         if (table != nullptr) {
-            Node* bucket = &table[hash & (self->unk04 - 1)];
+            Node* bucket = &table[hash & (self->capacity - 1)];
             if (bucket->next == nullptr) {
-                SetNode_140792b90(bucket, *key, *value, (Node*)self->unk10);
-                --self->unk08;
+                SetNode_140792b90(bucket, *key, *value, (Node*)self->sentinel);
+                --self->freeCount;
                 return 1;
             }
 
@@ -70,13 +70,13 @@ extern "C" bool sub_140792b90(Struct_140792b90* self /* src: GUESS (high) */, un
                     return 1;
                 }
                 cursor = cursor->next;
-            } while (cursor != (Node*)self->unk10);
+            } while (cursor != (Node*)self->sentinel);
 
             Node* freeSlot = GetNewNode_140792b90(self, table);
             if (freeSlot != nullptr) {
                 CRC32Hash_140792b90 bucketHash(bucket->key);
                 const unsigned existingHash = bucketHash.hashValue;  // src: GUESS (low)
-                Node* home = &table[existingHash & (self->unk04 - 1)];
+                Node* home = &table[existingHash & (self->capacity - 1)];
                 if (bucket == home) {
                     SetNode_140792b90(freeSlot, *key, *value, bucket->next);
                     bucket->next = freeSlot;
@@ -86,7 +86,7 @@ extern "C" bool sub_140792b90(Struct_140792b90* self /* src: GUESS (high) */, un
                         prev = prev->next;
                     *freeSlot = *bucket;
                     prev->next = freeSlot;
-                    SetNode_140792b90(bucket, *key, *value, (Node*)self->unk10);
+                    SetNode_140792b90(bucket, *key, *value, (Node*)self->sentinel);
                 }
                 return 1;
             }

@@ -34,7 +34,7 @@ __forceinline CellList* NewCellList() {
     CellList* const cells = (CellList*)esm1_alloc(sizeof(CellList));
     if (cells) {
         BSTArrayHeapAllocator_ctor(cells);
-        BSTArrayBase_ctor(&cells->unk10);
+        BSTArrayBase_ctor(&cells->count);
     }
     return cells;
 }
@@ -46,7 +46,7 @@ __forceinline void Reserve(CellList* cells, unsigned int count) {
         void* array;
     } growing = {vtbl_1417e16e8, cells};
     // Retail asks for twelve times as many as it needs: it passes the size in bytes as the number.
-    BSTArrayBase_SetAllocSize(&cells->unk10, &growing, cells->unk08, kEntrySize * count, kEntrySize);
+    BSTArrayBase_SetAllocSize(&cells->count, &growing, cells->unk08, kEntrySize * count, kEntrySize);
 }
 
 __forceinline void ReadVersion(TESFile* file) {

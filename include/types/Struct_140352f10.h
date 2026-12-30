@@ -14,13 +14,13 @@ struct Struct_140352f10 {
     uint8_t unk60[200];                       // 60  std::uint8_t [0xC8]
     uint8_t unk128[48];                       // 128  std::uint8_t [0x30]
     int32_t unk158;                           // 158  std::int32_t
-    int32_t unk15C;                           // 15C  std::int32_t
-    uint32_t unk160;                          // 160  std::uint32_t
+    int32_t lockCount;                        // 15C  std::int32_t  // src: GUESS (confidence: medium) (recursion count of the lock, one means last unlock)
+    uint32_t menuModeCount;                   // 160  std::uint32_t  // src: GUESS (confidence: medium) (counted up and down as menus enter and leave menu mode)
     uint32_t unk164;                          // 164  std::uint32_t
     unsigned char _pad_168[0x8];
     uint32_t unk170;                          // 170  std::uint32_t
     unsigned char _pad_174[0x4C];
-    char unk1C0;                              // 1C0
+    char isShowingMenus;                      // 1C0  // src: GUESS (confidence: medium) (toggled by the console command, printed as menus on or off)
     unsigned char _pad_1C1[0x7];
 };
 
@@ -28,8 +28,8 @@ static_assert(sizeof(Struct_140352f10) == 0x1C8, "Struct_140352f10 layout");
 static_assert(offsetof(Struct_140352f10, unk60) == 0x60, "Struct_140352f10 layout");
 static_assert(offsetof(Struct_140352f10, unk128) == 0x128, "Struct_140352f10 layout");
 static_assert(offsetof(Struct_140352f10, unk158) == 0x158, "Struct_140352f10 layout");
-static_assert(offsetof(Struct_140352f10, unk15C) == 0x15C, "Struct_140352f10 layout");
-static_assert(offsetof(Struct_140352f10, unk160) == 0x160, "Struct_140352f10 layout");
+static_assert(offsetof(Struct_140352f10, lockCount) == 0x15C, "Struct_140352f10 layout");
+static_assert(offsetof(Struct_140352f10, menuModeCount) == 0x160, "Struct_140352f10 layout");
 static_assert(offsetof(Struct_140352f10, unk164) == 0x164, "Struct_140352f10 layout");
 static_assert(offsetof(Struct_140352f10, unk170) == 0x170, "Struct_140352f10 layout");
-static_assert(offsetof(Struct_140352f10, unk1C0) == 0x1C0, "Struct_140352f10 layout");
+static_assert(offsetof(Struct_140352f10, isShowingMenus) == 0x1C0, "Struct_140352f10 layout");

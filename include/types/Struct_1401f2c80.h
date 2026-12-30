@@ -10,11 +10,11 @@
 
 
 struct Struct_1401f2c80 {
-    char unk00;                               // 00
-    char unk01;                               // 01
+    char separatorChar;                       // 00  // src: GUESS (confidence: medium) (found dot or slash character, zeroed to cut the string)
+    char textAfterSeparator;                  // 01  // src: GUESS (confidence: medium) (rest of the path after the found separator)
     unsigned char _pad_2[0x6];
 };
 
 static_assert(sizeof(Struct_1401f2c80) == 0x8, "Struct_1401f2c80 layout");
-static_assert(offsetof(Struct_1401f2c80, unk00) == 0x00, "Struct_1401f2c80 layout");
-static_assert(offsetof(Struct_1401f2c80, unk01) == 0x01, "Struct_1401f2c80 layout");
+static_assert(offsetof(Struct_1401f2c80, separatorChar) == 0x00, "Struct_1401f2c80 layout");
+static_assert(offsetof(Struct_1401f2c80, textAfterSeparator) == 0x01, "Struct_1401f2c80 layout");

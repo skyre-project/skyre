@@ -292,8 +292,8 @@ uint8_t NavMeshSearchMaxCost::BuildNodePath_1404f01e0(void* startPoint__p, Struc
         pathOutput->nodes.size = 0;
     }
     Struct_1404f01e0* resultB = triOut;  // src: GUESS (low) (same pointer as triOut)
-    if ((uint64_t)resultB->unk08 != 0) {
-        resultB->unk18 = 0;
+    if ((uint64_t)resultB->entries != 0) {
+        resultB->entryCount = 0;
     }
 
     // Release each cached entry's extra reference before resetting the list.
@@ -326,7 +326,7 @@ uint8_t NavMeshSearchMaxCost::BuildNodePath_1404f01e0(void* startPoint__p, Struc
     self->startAStarNode = 0;
 
     // Resolve the navmesh triangle under the reference when it is eligible.
-    if ((refr->unk2A & 2) == 0 && ((uint8_t (*)(char*))BSPathingLocation_ResolveNavMeshInfo_b70b0)((char*)refr)) {
+    if ((refr->locationFlags & 2) == 0 && ((uint8_t (*)(char*))BSPathingLocation_ResolveNavMeshInfo_b70b0)((char*)refr)) {
         SmartPtr sp;
         char found = BSPathingLocation_GetNavMeshAndTriangle_b6f20((char*)refr, &sp.p, (unsigned short*)&triOut);  // src: GUESS (medium)
         RefObj* navRef = sp.p;  // src: GUESS (medium)

@@ -174,7 +174,7 @@ long long StorageSpaceBar::Update(float dt) {
     float pulseTime;  // src: GUESS (low)
     float alpha;  // src: GUESS (low)
     if (this->unkA8) {
-        *(unsigned*)&this->unk68->alpha = 0x3f800000u;
+        *(unsigned*)&this->pendingBar->alpha = 0x3f800000u;
     } else {
         pulseTime = dt + this->unkB8;
         this->unkB8 = pulseTime;
@@ -182,11 +182,11 @@ long long StorageSpaceBar::Update(float dt) {
         alpha = kFloat_1_copy10 - wave * kFloat_0p32;
         alpha = alpha > 0.0f ? alpha : 0.0f;
         alpha = alpha < kFloat_1_copy10 ? alpha : kFloat_1_copy10;
-        this->unk68->alpha = alpha;
+        this->pendingBar->alpha = alpha;
     }
 
-    Struct_1415f2ee0_rectA* rectA = (Struct_1415f2ee0_rectA*)this->unk58;  // src: GUESS (medium) UI_image3 rect
-    float barWidth = this->unkB0;  // src: GUESS (low)
+    Struct_1415f2ee0_rectA* rectA = (Struct_1415f2ee0_rectA*)this->backgroundImage;  // src: GUESS (medium) UI_image3 rect
+    float barWidth = this->barWidth;  // src: GUESS (low)
     float barWidthInset = barWidth - kFloat_4;  // src: GUESS (low)
     Ev ev;  // src: GUESS (low) vertex/rect args reused for each UI call
     ev.a = 0.0f;
@@ -202,7 +202,7 @@ long long StorageSpaceBar::Update(float dt) {
         (*(void (**)(void*, void*))(rectA->unk00)->unk40)(rectA, &ev);
     }
 
-    UI_image* rectB = this->unk60;  // src: GUESS (medium) UI_image3 rect
+    UI_image* rectB = this->usedBar;  // src: GUESS (medium) UI_image3 rect
     ev.a = 4.0f;
     ev.b = kFloat_84;
     ev.c = barWidthInset;
@@ -216,7 +216,7 @@ long long StorageSpaceBar::Update(float dt) {
         rectB->vf8(&ev);
     }
 
-    UI_Text3* rectC = this->unk70;  // src: GUESS (medium) UI_image3 rect
+    UI_Text3* rectC = this->usedLabel;  // src: GUESS (medium) UI_image3 rect
     ev.a = 0.0f;
     ev.b = 0.0f;
     ev.c = barWidth;
@@ -230,15 +230,15 @@ long long StorageSpaceBar::Update(float dt) {
 // sub_1415f3080: calls vtable slot +0x10 on the five sub-objects at this+0x58..+0x78; returns the last call's result
 long long StorageSpaceBar::UpdateChildren() {
     SKD_FN(1415f3080);
-    void* part58 = this->unk58;  // src: GUESS (low) (named by field offset 0x58)
+    void* part58 = this->backgroundImage;  // src: GUESS (low) (named by field offset 0x58)
     (*(void (**)(void*))(*(char**)part58 + 0x10))(part58);
-    UI_image* part60 = this->unk60;  // src: GUESS (low) (named by field offset 0x60)
+    UI_image* part60 = this->usedBar;  // src: GUESS (low) (named by field offset 0x60)
     part60->vf2();
-    UI_image* part68 = this->unk68;  // src: GUESS (low) (named by field offset 0x68)
+    UI_image* part68 = this->pendingBar;  // src: GUESS (low) (named by field offset 0x68)
     part68->vf2();
-    UI_Text3* part70 = this->unk70;  // src: GUESS (low) (named by field offset 0x70)
+    UI_Text3* part70 = this->usedLabel;  // src: GUESS (low) (named by field offset 0x70)
     part70->vf2();
-    UI_Text3* part78 = this->unk78;  // src: GUESS (low) (named by field offset 0x78)
+    UI_Text3* part78 = this->freeLabel;  // src: GUESS (low) (named by field offset 0x78)
     return part78->vf2();
 }
 
@@ -249,12 +249,12 @@ void** StorageSpaceBar::UpdateLayout() {
     s64 cnt80 = this->unk80;  // src: GUESS (medium)
     double totalCount = cnt80;  // src: GUESS (medium)
     if (cnt80 < 0) totalCount = totalCount + kDouble_1p844674e19;
-    s64 cnt88 = this->unk88;  // src: GUESS (medium)
-    double scale = this->unkB0;  // src: GUESS (medium)
+    s64 cnt88 = this->selectedSize;  // src: GUESS (medium)
+    double scale = this->barWidth;  // src: GUESS (medium)
     double inv = kDouble_1 / totalCount;  // src: GUESS (low)
     double offsetCount = cnt88;  // src: GUESS (medium)
     if (cnt88 < 0) offsetCount = offsetCount + kDouble_1p844674e19;
-    s64 cnt90 = this->unk90;  // src: GUESS (medium)
+    s64 cnt90 = this->freeSpace;  // src: GUESS (medium)
     double visibleCount = cnt90;  // src: GUESS (medium)
     double spanA = offsetCount * inv * scale;  // src: GUESS (low)
     if (cnt90 < 0) visibleCount = visibleCount + kDouble_1p844674e19;
@@ -265,7 +265,7 @@ void** StorageSpaceBar::UpdateLayout() {
         spanB = spanB + delta;
         spanA = spanA - delta;
     }
-    UI_image* blk60 = this->unk60;  // src: GUESS (medium)
+    UI_image* blk60 = this->usedBar;  // src: GUESS (medium)
     float x = spanB;  // src: GUESS (low)
     float barStart = blk60->left;  // src: GUESS (low)
     int barTopRaw = *(int*)&blk60->top;  // src: GUESS (low)
@@ -285,27 +285,27 @@ void** StorageSpaceBar::UpdateLayout() {
         blk60->vf8(&r);
     }
     StorageSpaceBar_FormatUsage(this);
-    UI_image* blk60Again = this->unk60;  // src: GUESS (medium)
+    UI_image* blk60Again = this->usedBar;  // src: GUESS (medium)
     int fillTopRaw = *(int*)&blk60Again->top;  // src: GUESS (low)
     int fillBottomRaw = *(int*)&blk60Again->bottom;  // src: GUESS (low)
-    if (this->unk98) {
-        Struct_1415f3440_slot* slot = (Struct_1415f3440_slot*)this->unk68;  // src: GUESS (low)
+    if (this->hasEnoughSpace) {
+        Struct_1415f3440_slot* slot = (Struct_1415f3440_slot*)this->pendingBar;  // src: GUESS (low)
         slot->red = 0x3e570a3d;
-        slot = (Struct_1415f3440_slot*)this->unk68;
+        slot = (Struct_1415f3440_slot*)this->pendingBar;
         slot->green = 0x3e570a3d;
-        slot = (Struct_1415f3440_slot*)this->unk68;
+        slot = (Struct_1415f3440_slot*)this->pendingBar;
         slot->blue = 0x3e570a3d;
     } else {
-        double scale2 = this->unkB0;  // src: GUESS (low)
-        Struct_1415f3440_slot* slot = (Struct_1415f3440_slot*)this->unk68;  // src: GUESS (low)
+        double scale2 = this->barWidth;  // src: GUESS (low)
+        Struct_1415f3440_slot* slot = (Struct_1415f3440_slot*)this->pendingBar;  // src: GUESS (low)
         slot->red = 0x3f0f5c29;
-        slot = (Struct_1415f3440_slot*)this->unk68;
+        slot = (Struct_1415f3440_slot*)this->pendingBar;
         slot->green = 0x3d75c28f;
-        slot = (Struct_1415f3440_slot*)this->unk68;
+        slot = (Struct_1415f3440_slot*)this->pendingBar;
         slot->blue = 0x3d75c28f;
         spanA = scale2 - (double)(float)(yNew - barStart) - kDouble_10;
     }
-    UI_image* blk68 = this->unk68;  // src: GUESS (medium)
+    UI_image* blk68 = this->pendingBar;  // src: GUESS (medium)
     r.a = yNew;
     r.b = fillTopRaw;
     r.d = fillBottomRaw;
@@ -326,9 +326,9 @@ void** StorageSpaceBar::UpdateLayout() {
 void StorageSpaceBar::Destruct_1415f3690() {
     SKD_FN(1415f3690);
     (*(void**)this) = StorageSpaceBar_vftable;
-    Struct_1415f3690_entryArray* entryArray = (Struct_1415f3690_entryArray*)(*(void**)&this->unkC0);  // src: GUESS (medium)
+    Struct_1415f3690_entryArray* entryArray = (Struct_1415f3690_entryArray*)(*(void**)&this->listeners);  // src: GUESS (medium)
     if (entryArray) {
-        unsigned int entryCount = this->unkC0.size;  // src: GUESS (medium)
+        unsigned int entryCount = this->listeners.size;  // src: GUESS (medium)
         if (entryCount) {
             // entries are 16 bytes apart; the pointer of interest sits at +8 of each
             void** entry = (void**)&entryArray->unk08;  // src: GUESS (medium)
@@ -342,10 +342,10 @@ void StorageSpaceBar::Destruct_1415f3690() {
             } while (remaining);
         }
         // ReleaseEntryArray (BSTArrayBase::FreeBuffer) frees the buffer, then count is reset
-        BSTArrayHeapAllocator_Deallocate((void**)&this->unkC0);
-        this->unkC0.size = 0;
+        BSTArrayHeapAllocator_Deallocate((void**)&this->listeners);
+        this->listeners.size = 0;
     }
-    ReleaseEntryArray_0bf00(&this->unkC0);
+    ReleaseEntryArray_0bf00(&this->listeners);
     return this->Destruct();
 }
 

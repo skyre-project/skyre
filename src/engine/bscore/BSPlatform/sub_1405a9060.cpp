@@ -64,11 +64,11 @@ struct StrObj {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_1405a9060(Struct_140575800* pair /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */) {
-    Struct_140593320* node = pair->unk00;  // src: GUESS (medium)
-    int nodeType = node->unk18;  // src: GUESS (medium)
+    Struct_140593320* node = pair->response;  // src: GUESS (medium)
+    int nodeType = node->resultCode;  // src: GUESS (medium)
     if (nodeType == 0x4B || nodeType == 0x31) {
         // release the refcounted object held in pair[1]
-        volatile long* refObj = (volatile long*)pair->unk08;  // src: GUESS (low)
+        volatile long* refObj = (volatile long*)pair->controlBlock;  // src: GUESS (low)
         if (refObj) {
             if (_InterlockedExchangeAdd(refObj + 2, -1) == 1) {
                 (**(void (***)(volatile long*))refObj)(refObj);
@@ -80,14 +80,14 @@ extern "C" char sub_1405a9060(Struct_140575800* pair /* src: GUESS (medium) */, 
     }
 
     if (nodeType == 0) {
-        const void* name = node->unk08;  // src: GUESS (medium)
+        const void* name = node->contentName;  // src: GUESS (medium)
         if (!name)
             name = str_Empty_19;
         StrObj nameStr(name);  // src: GUESS (medium)
         sub_140588ff0(nameStr.buf, flag);
     } else {
         PtrVec vec;  // src: GUESS (medium)
-        const void* name = node->unk08;  // src: GUESS (medium)
+        const void* name = node->contentName;  // src: GUESS (medium)
         if (!name)
             name = str_Empty_19;
         {

@@ -263,9 +263,9 @@ BGSPackageDataRefOLD* BGSPackageDataRefOLD::DeletingDtor(unsigned int flag /* sr
     SKD_FN(14044f0c0);
     *(int64_t*)&this->unk10 &= -4;
     (*(void**)this) = BGSNamedPackageData_IAITarget_vftable;
-    *(void**)&this->unk08 = BGSNamedPackageData_IAITarget_vftable_IPackageData;
+    *(void**)&this->nameAndFlags = BGSNamedPackageData_IAITarget_vftable_IPackageData;
     BSFixedString_Release(&this->unk10);
-    *(void**)&this->unk08 = IPackageData_vftable;
+    *(void**)&this->nameAndFlags = IPackageData_vftable;
     (*(void**)this) = IAIWorldLocationHandle_vftable;
     if ((flag & 1) != 0)
         operator_delete_sized(this, 0x20);

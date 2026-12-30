@@ -89,9 +89,9 @@ extern "C" uint64_t* sub_14134e620(uint64_t* self /* src: GUESS (medium) */, uin
     bnet_Mods_CollectionRequest_StoreErrorMessage(self, (char*)httpReply);
 
     long long statusVal = bnet_Mods_MapError(
-        httpReply->unk0C,
-        httpReply->unk10,
-        httpReply->unk1E30);
+        httpReply->status,
+        httpReply->errorCode,
+        httpReply->errorContext);
 
     if (bnet_HttpResponse_HasError((char*)httpReply)) {
         (*(void (**)(uint64_t*, uint64_t*, long long))(*self + 0x20))(self, out, statusVal);

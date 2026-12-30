@@ -235,7 +235,7 @@ void* ThirdPersonState::Begin_1408fd390() {
     // one 16-bit store: clears stateNotActive (DD) and sets unkDC low byte (DE)
     *(unsigned short*)&this->stateNotActive = 0x100;
     *(int*)&this->collisionPosValid = 0x7F7FFFFF;
-    *(int*)&this->unk8C = 0x7F7FFFFF;
+    *(int*)&this->zoomTravel = 0x7F7FFFFF;
     if (this->animatedBoneNode == nullptr) {
         if ((int)BSFixedString_length((char* const*)&this->animatedBoneName)) {
             NiAVObject* animGraph = g_pPlayer->Get3D1(0);  // src: GUESS (low)
@@ -318,7 +318,7 @@ void ThirdPersonState::Update() {
                     zoomClamped = zoomMin;
                 }
             }
-            this->unk8C = fabsf(zoomClamped - this->currentZoomOffset) + this->unk8C;
+            this->zoomTravel = fabsf(zoomClamped - this->currentZoomOffset) + this->zoomTravel;
             this->currentZoomOffset = zoomClamped;
             this->freeRotation.x = this->freeRotation.x - (fFreeRotationSpeed_Camera * axisVec[0] * g_TweenMenuCameraState_Update_float);
         }
@@ -456,12 +456,12 @@ char ThirdPersonState::ProcessButton(float* ctx /* src: GUESS (low) */) {
     float timerA = ((ButtonEvent*)ctx)->value;  // src: GUESS (medium) first timer on ctx
     if (*(void**)lastObj == (void*)playerCam->togglePOV.data) {
         if (timerA == 0.0f || ((ButtonEvent*)ctx)->heldDownSecs != 0.0f) {
-            if (((char*)&self->unkC0)[2] && timerA == 0.0f && fTogglePOVDelay_Controls <= ((ButtonEvent*)ctx)->heldDownSecs) {
+            if (((char*)&self->animationTranslationX)[2] && timerA == 0.0f && fTogglePOVDelay_Controls <= ((ButtonEvent*)ctx)->heldDownSecs) {
                 if (!*(char*)&self->animationRotation.z) {
                     outer->freeRotation.x = NiPoint2_ZERO;
                     outer->freeRotation.y = g_PlayerControls_Ctor_float;
                 }
-                if (outer->unk8C == 0.0f || (bReturnTo1stPersonFromVanity_Camera && f1st3rdSwitchDelay_Camera < ((ButtonEvent*)ctx)->heldDownSecs)) {
+                if (outer->zoomTravel == 0.0f || (bReturnTo1stPersonFromVanity_Camera && f1st3rdSwitchDelay_Camera < ((ButtonEvent*)ctx)->heldDownSecs)) {
                     if ((g_pPlayer->actorState1.lifeState & 0xE000000) == 0) {
                         if (PlayerControls_IsPOVSwitchAllowed(PlayerControls_pInstance)) {
                             if (!Actor_IsOnFlyingMount(g_pPlayer)) {
@@ -476,10 +476,10 @@ char ThirdPersonState::ProcessButton(float* ctx /* src: GUESS (low) */) {
             }
         } else {
             *(unsigned int*)&self->posOffsetActual.y = 0;
-            ((char*)&self->unkC0)[2] = 1;
+            ((char*)&self->animationTranslationX)[2] = 1;
         }
         if (((ButtonEvent*)ctx)->value == 0.0f && ((ButtonEvent*)ctx)->heldDownSecs >= 0.0f)
-            ((char*)&self->unkC0)[2] = 0;
+            ((char*)&self->animationTranslationX)[2] = 0;
     } else if (timerA != 0.0f && ((ButtonEvent*)ctx)->heldDownSecs == 0.0f) {
         UserEvents* gPlayer = g_pUserEvents;  // src: GUESS (medium) reloaded global camera
         Struct_1408fdd20_obj1* obj1 = (Struct_1408fdd20_obj1*)((ButtonEvent*)ctx)->QUserEvent();  // src: GUESS (low) object from ctx vtable
@@ -492,7 +492,7 @@ char ThirdPersonState::ProcessButton(float* ctx /* src: GUESS (low) */) {
         if (isMatch) {
             PlayerControls* actorRef = PlayerControls_pInstance;  // src: GUESS (low) actor-like global
             lastObj = actorRef;
-            if (!actorRef->data.fovSlideMode && !*(char*)&self->unkC0 && !((char*)&self->animationRotation.z)[1]) {
+            if (!actorRef->data.fovSlideMode && !*(char*)&self->animationTranslationX && !((char*)&self->animationRotation.z)[1]) {
                 UserEvents* zoomEvents = g_pUserEvents;  // src: GUESS (low) global camera for check
                 Struct_1408fdd20_obj1* zoomEventRef = (Struct_1408fdd20_obj1*)((ButtonEvent*)ctx)->QUserEvent();  // src: GUESS (low) object for check
                 bool bad = zoomEventRef->unk00 != (void*)zoomEvents->zoomIn.data;  // src: GUESS (low) early-out flag
@@ -576,7 +576,7 @@ void ThirdPersonState::Revert(BGSLoadGameBuffer* buf) {
     this->posOffsetActual.z = this->posOffsetExpected.z;
     *(int*)&this->pitchZoomOffset = 0;
     *(long long*)&this->targetZoomOffset = 0;
-    *(unsigned*)&this->unk8C = 0x7f7fffffu;
+    *(unsigned*)&this->zoomTravel = 0x7f7fffffu;
     this->freeRotation.x = NiPoint2_ZERO;
     this->freeRotation.y = g_PlayerControls_Ctor_float;
     *(int*)&this->freeRotationEnabled = 1;  // src: GUESS (confidence: medium) (read off the code: member ThirdPersonState)
@@ -594,7 +594,7 @@ void ThirdPersonState::Revert(BGSLoadGameBuffer* buf) {
     BSFixedString_assign_b11e0((char**)&this->animatedBoneName, (char**)defaultHandle);
 
     _mm_storeu_ps((float*)&this->animationRotation, _mm_loadu_ps((float*)NiQuaternion_IDENTITY));
-    *(float*)&this->unkC0 = NiPoint3_ZERO;
+    *(float*)&this->animationTranslationX = NiPoint3_ZERO;
     ((Struct_1408fe260_this*)this)->unkC4 = g_HighProcessData_ctor_float;
     this->animationTranslationZ = g_HighProcessData_ctor_float_2;
     *(int*)&this->animationBlend = 0;

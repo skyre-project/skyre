@@ -10,13 +10,13 @@
 
 
 struct Struct_140ec9c20 {
-    uint32_t unk00;                           // 00  std::uint32_t
-    uint32_t unk04;                           // 04  std::uint32_t
-    uint32_t unk08;                           // 08  std::uint32_t
+    uint32_t fileHash;                        // 00  std::uint32_t  // src: GUESS (confidence: medium) (compared with the file hash of the archive entry)
+    uint32_t extension;                       // 04  std::uint32_t  // src: GUESS (confidence: medium) (compared with the extension of the archive entry)
+    uint32_t directoryHash;                   // 08  std::uint32_t  // src: GUESS (confidence: medium) (compared with the directory hash of the archive entry)
     unsigned char _pad_C[0x4];
 };
 
 static_assert(sizeof(Struct_140ec9c20) == 0x10, "Struct_140ec9c20 layout");
-static_assert(offsetof(Struct_140ec9c20, unk00) == 0x00, "Struct_140ec9c20 layout");
-static_assert(offsetof(Struct_140ec9c20, unk04) == 0x04, "Struct_140ec9c20 layout");
-static_assert(offsetof(Struct_140ec9c20, unk08) == 0x08, "Struct_140ec9c20 layout");
+static_assert(offsetof(Struct_140ec9c20, fileHash) == 0x00, "Struct_140ec9c20 layout");
+static_assert(offsetof(Struct_140ec9c20, extension) == 0x04, "Struct_140ec9c20 layout");
+static_assert(offsetof(Struct_140ec9c20, directoryHash) == 0x08, "Struct_140ec9c20 layout");

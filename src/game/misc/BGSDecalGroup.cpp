@@ -181,8 +181,8 @@ void BGSDecalGroup::FlushPendingDecals() {
     Struct_1407eb550* self = (Struct_1407eb550*)this;
     ScopeGuard guard = {(char*)self};  // src: GUESS (low) scope guard, no effect beyond its destructor
     TESObjectREFR* resolved = 0;  // src: GUESS (medium) out-param filled by sub_14017ebe0
-    for (unsigned i = 0; i < self->unk30; ++i) {  // src: GUESS (high) loop index over entry array
-        Struct_140201a10_entry* entry = (Struct_140201a10_entry*)((char**)self->unk20)[i];  // src: GUESS (medium) entry from array at +0x20
+    for (unsigned i = 0; i < self->pendingDecalCount; ++i) {  // src: GUESS (high) loop index over entry array
+        Struct_140201a10_entry* entry = (Struct_140201a10_entry*)((char**)self->pendingDecals)[i];  // src: GUESS (medium) entry from array at +0x20
         if (!entry)
             continue;
         if (!entry->ref && entry->unk24 != BSUntypedPointerHandle_16_10_hNull) {
@@ -217,9 +217,9 @@ void BGSDecalGroup::FlushPendingDecals() {
         // dispatch the entry to the sound system (BSSoundHandle::PlayAtPosition)
         BGSDecalManager_AddDecal(BGSDecalManager_pInstance, entry, true, (u64)self);
     }
-    unsigned count = self->unk30;  // src: GUESS (medium) entry count
+    unsigned count = self->pendingDecalCount;  // src: GUESS (medium) entry count
     if (count) {
-        char** cursor = (char**)self->unk20;  // src: GUESS (medium) walks the entry array
+        char** cursor = (char**)self->pendingDecals;  // src: GUESS (medium) walks the entry array
         char** endPtr = cursor + count;  // src: GUESS (medium) one past the last entry
         if (cursor != endPtr) {
             do {
@@ -237,9 +237,9 @@ void BGSDecalGroup::FlushPendingDecals() {
         }
     }
     // free the entry array (BSTArrayBase::FreeBuffer) and reset the count
-    if (self->unk20)
-        BSTArrayHeapAllocator_Deallocate(&self->unk20);
-    self->unk30 = 0;
+    if (self->pendingDecals)
+        BSTArrayHeapAllocator_Deallocate(&self->pendingDecals);
+    self->pendingDecalCount = 0;
 }
 
 // sub_140201780  name: BGSDecalGroup::Load  // src: GUESS (confidence: medium) (the other half of sub_140201670, which saves the decals of a projectile's group)

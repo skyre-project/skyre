@@ -16,16 +16,16 @@ struct Node {
 }
 
 extern "C" unsigned long long sub_1404e3640(Struct_1404e33a0* self /* src: GUESS (medium) */) {
-    int oldCap = self->unk04;  // src: GUESS (medium)
-    Node* oldBuckets = (Node*)self->unk618;  // src: GUESS (medium)
+    int oldCap = self->capacity;  // src: GUESS (medium)
+    Node* oldBuckets = (Node*)self->entries;  // src: GUESS (medium)
     unsigned long long ret = (unsigned)(2 * oldCap);  // src: GUESS (medium)
     if (!oldCap)
         ret = 0x40;  // initial capacity
-    self->unk04 = ret;
+    self->capacity = ret;
     Node* newBuckets = (Node*)&self->unk18;  // src: GUESS (medium)
-    self->unk08 = ret;
-    *(Node**)&self->unk618 = newBuckets;
-    self->unk0C = ret;
+    self->freeCount = ret;
+    *(Node**)&self->entries = newBuckets;
+    self->lastFree = ret;
     // clear the new bucket array
     if (((char*)self) != (char*)0xFFFFFFFFFFFFFFE8ULL && (unsigned)ret) {
         Node* cursor = newBuckets;  // src: GUESS (medium)
@@ -42,28 +42,28 @@ extern "C" unsigned long long sub_1404e3640(Struct_1404e33a0* self /* src: GUESS
             if (oldBuckets->next) {
                 unsigned hash;  // src: GUESS (medium)
                 BSCRC32_CRC_4Bytes(&hash, oldBuckets->key);
-                Node* buckets = (Node*)self->unk618;  // src: GUESS (medium)
+                Node* buckets = (Node*)self->entries;  // src: GUESS (medium)
                 if (buckets) {
-                    unsigned mask = self->unk04 - 1;  // src: GUESS (medium)
+                    unsigned mask = self->capacity - 1;  // src: GUESS (medium)
                     Node* slot = buckets + (hash & mask);  // src: GUESS (medium)
                     if (slot->next) {
-                        int freeCount = self->unk08;  // src: GUESS (low)
+                        int freeCount = self->freeCount;  // src: GUESS (low)
                         Node* spare = nullptr;  // src: GUESS (low)
                         if (freeCount) {
-                            unsigned idx = self->unk0C;  // src: GUESS (low)
+                            unsigned idx = self->lastFree;  // src: GUESS (low)
                             Node* cand;  // src: GUESS (low)
                             do {
                                 idx = mask & (idx - 1);
-                                self->unk0C = idx;
+                                self->lastFree = idx;
                                 cand = buckets + idx;
                                 if (cand->next) cand = spare;
                                 spare = cand;
                             } while (!cand);
-                            self->unk08 = freeCount - 1;
+                            self->freeCount = freeCount - 1;
                         }
                         unsigned hash2;  // src: GUESS (medium)
                         BSCRC32_CRC_4Bytes(&hash2, slot->key);
-                        Node* home = buckets + (hash2 & (unsigned)(self->unk04 - 1));  // src: GUESS (medium)
+                        Node* home = buckets + (hash2 & (unsigned)(self->capacity - 1));  // src: GUESS (medium)
                         if (slot == home) {
                             if (spare) {
                                 *spare = *oldBuckets;
@@ -89,14 +89,14 @@ extern "C" unsigned long long sub_1404e3640(Struct_1404e33a0* self /* src: GUESS
                             }
                             home->next = spare;
                             *slot = *oldBuckets;
-                            ret = (unsigned long long)*(Node**)&self->unk10;
+                            ret = (unsigned long long)*(Node**)&self->sentinel;
                             slot->next = (Node*)ret;
                         }
                     } else {
                         *slot = *oldBuckets;
-                        ret = (unsigned long long)*(Node**)&self->unk10;
+                        ret = (unsigned long long)*(Node**)&self->sentinel;
                         slot->next = (Node*)ret;
-                        --*(int*)&self->unk08;
+                        --*(int*)&self->freeCount;
                     }
                 }
             }

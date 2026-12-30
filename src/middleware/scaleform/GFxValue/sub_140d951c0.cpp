@@ -98,13 +98,13 @@ extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" void** GASObject_ctor_10f50(void** self, char* ctx);  // 140d10f50
 
 extern "C" void sub_140d951c0(Struct_140d951c0* ctxHolder /* src: GUESS (medium) */, const GFxTextHighlightInfo* highlightInfo /* src: GUESS (medium) */) {
-    Struct_140d951c0_ctx* ctx = (Struct_140d951c0_ctx*)ctxHolder->unk30;
+    Struct_140d951c0_ctx* ctx = (Struct_140d951c0_ctx*)ctxHolder->environment;
     Struct_140d951c0_gstate* gstate = ctx->gstate;
     void* heap = gstate->heap;
     void** mem = (*(void** (**)(void*, size_t, size_t))(*(char**)heap + 0x50))(heap, 0x68, 0);
     GASObject* obj;
     if (mem)
-        obj = (GASObject*)GASObject_ctor_10f50(mem, (char*)ctxHolder->unk30);
+        obj = (GASObject*)GASObject_ctor_10f50(mem, (char*)ctxHolder->environment);
     else
         obj = 0;
 
@@ -131,7 +131,7 @@ extern "C" void sub_140d951c0(Struct_140d951c0* ctxHolder /* src: GUESS (medium)
             goto after_style;
         }
 
-        Struct_140d951c0_ctx1* ctx1 = (Struct_140d951c0_ctx1*)ctxHolder->unk30;
+        Struct_140d951c0_ctx1* ctx1 = (Struct_140d951c0_ctx1*)ctxHolder->environment;
         char* pool1 = ctx1->globalContext->unk4F8;
         Obj* strNode = (Obj*)GASStringManager_CreateConstStringNode(pool1, styleStr, strlen(styleStr), 0);
         char propFlags = 0;
@@ -142,7 +142,7 @@ extern "C" void sub_140d951c0(Struct_140d951c0* ctxHolder /* src: GUESS (medium)
         val.u.ptr = strNode;
         ++strNode->refCount;
 
-        Struct_140d951c0_ctx2* ctx2 = (Struct_140d951c0_ctx2*)ctxHolder->unk30;
+        Struct_140d951c0_ctx2* ctx2 = (Struct_140d951c0_ctx2*)ctxHolder->environment;
         char* pool2 = ((Struct_140d951c0_unkF0_2*)ctx2->globalContext)->stringManager;
         Obj* nameNode = (Obj*)GASStringManager_CreateConstStringNode(pool2, "underlineStyle", 14, 0);
         ++nameNode->refCount;
@@ -164,7 +164,7 @@ extern "C" void sub_140d951c0(Struct_140d951c0* ctxHolder /* src: GUESS (medium)
 after_style:
     if (((const unsigned char)highlightInfo->Flags & 0x20) != 0) {
         unsigned int color = *(const unsigned int*)&highlightInfo->UnderlineColor & 0xFFFFFF;
-        Struct_140d951c0_ctx2* ctx2 = (Struct_140d951c0_ctx2*)ctxHolder->unk30;
+        Struct_140d951c0_ctx2* ctx2 = (Struct_140d951c0_ctx2*)ctxHolder->environment;
         GASValue val;
         val.type = 3;
         char propFlags = 0;
@@ -188,7 +188,7 @@ after_style:
 
     if (((const unsigned char)highlightInfo->Flags & 8) != 0) {
         unsigned int color = *(const unsigned int*)((const char*)highlightInfo + 0) & 0xFFFFFF;
-        Struct_140d951c0_ctx2* ctx2 = (Struct_140d951c0_ctx2*)ctxHolder->unk30;
+        Struct_140d951c0_ctx2* ctx2 = (Struct_140d951c0_ctx2*)ctxHolder->environment;
         GASValue val;
         val.type = 3;
         char propFlags = 0;
@@ -212,7 +212,7 @@ after_style:
 
     if (((const unsigned char)highlightInfo->Flags & 0x10) != 0) {
         unsigned int color = *(const unsigned int*)&highlightInfo->TextColor & 0xFFFFFF;
-        Struct_140d951c0_ctx2* ctx2 = (Struct_140d951c0_ctx2*)ctxHolder->unk30;
+        Struct_140d951c0_ctx2* ctx2 = (Struct_140d951c0_ctx2*)ctxHolder->environment;
         GASValue val;
         val.type = 3;
         char propFlags = 0;

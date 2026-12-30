@@ -77,7 +77,7 @@ static_assert(offsetof(ViewAllEntry, childrenBegin) == 0x38, "ViewAllEntry layou
 static_assert(offsetof(ViewAllEntry, childrenEnd) == 0x40, "ViewAllEntry layout");
 static_assert(offsetof(ViewAllEntry, childrenCapacityEnd) == 0x48, "ViewAllEntry layout");
 static_assert(offsetof(ViewAllEntry, kind) == 0x50, "ViewAllEntry layout");
-static_assert(offsetof(ViewAllEntry, unk58) == 0x58, "ViewAllEntry layout");
+static_assert(offsetof(ViewAllEntry, itemInfo) == 0x58, "ViewAllEntry layout");
 static_assert(offsetof(ViewAllEntry, unk60) == 0x60, "ViewAllEntry layout");
 static_assert(offsetof(ViewAllEntry, unk68) == 0x68, "ViewAllEntry layout");
 static_assert(offsetof(ViewAllEntry, unk70) == 0x70, "ViewAllEntry layout");

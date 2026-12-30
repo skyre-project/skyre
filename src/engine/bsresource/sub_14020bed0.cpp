@@ -56,17 +56,17 @@ extern "C" unsigned sub_14020bed0(Struct_14020bed0* self /* src: GUESS (medium) 
     if (mode == 0x10000000) {
         result = BSResource_ResolveQueuedRequest(self, holder, name, self->unk160, (void**)&out.p);
     } else {
-        RC* handle = (RC*)holder->unk20;  // src: GUESS (medium)
+        RC* handle = (RC*)holder->stream;  // src: GUESS (medium)
         if (handle) addref(handle);
         void* handleCopy = handle;  // src: GUESS (low)
-        BSTSmartPointer_CompareExchange_51e20(&holder->unk20, &handleCopy, &out.p);
+        BSTSmartPointer_CompareExchange_51e20(&holder->stream, &handleCopy, &out.p);
         if (handle) release(handle);
     }
     if (out.p) {
         void* resolved = 0;  // src: GUESS (low)
         if (!name && ((bool (*)(void*, void*))(*(const BSResource__Stream_vtbl**)out.p)->DoGetName)(out.p, &resolved))  // class: RECORDED (receiver seen in the original game)
             name = (const char*)resolved;
-        BSModelDB_DBTraits_Create(&out.p, name, ctx, &holder->unk28, &holder->unk10);
+        BSModelDB_DBTraits_Create(&out.p, name, ctx, &holder->resource, &holder->openContext);
         result = 0;
         BSFixedString_Release(&resolved);
     }

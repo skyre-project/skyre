@@ -5,12 +5,12 @@
 extern "C" void* sub_141281870(Struct_141281810* self) {
     void* r;
     try {
-        void (*function)(void*) = *(void (**)(void*))(&self->unk88);
-        if (function) function(self->unk80);
-        self->unk80 = 0;
-        r = self->unk10;
-        if (r) r = ((void* (*)(void*))r)(self->unk08);
-        self->unk08 = 0;
+        void (*function)(void*) = *(void (**)(void*))(&self->resultDeleter);
+        if (function) function(self->result);
+        self->result = 0;
+        r = self->callableDeleter;
+        if (r) r = ((void* (*)(void*))r)(self->callable);
+        self->callable = 0;
     } catch (...) {
         throw;
     }

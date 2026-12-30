@@ -67,9 +67,9 @@ struct GFxFontDataCompactedGfx {
     GFxTextureGlyphData* pTextureGlyphData;   // 20
     unsigned char Container[0x18];                     // 28
     unsigned char CompactedFont[0x10];                 // 40
-    void* unk50;                              // 50
+    void* byteSource;                         // 50  // src: GUESS (confidence: medium) (container from whose bytes the glyphs are read)
     uint32_t unk58;                           // 58
-    int32_t unk5C;                            // 5C
+    int32_t glyphTableOffset;                 // 5C  // src: GUESS (confidence: medium) (start of the glyph table with eight bytes per glyph)
     unsigned char _pad_60[0x8];
     void* unk68;                              // 68
     unsigned char _pad_70[0x14];
@@ -89,8 +89,8 @@ static_assert(offsetof(GFxFontDataCompactedGfx, Flags) == 0x1C, "GFxFontDataComp
 static_assert(offsetof(GFxFontDataCompactedGfx, pTextureGlyphData) == 0x20, "GFxFontDataCompactedGfx layout");
 static_assert(offsetof(GFxFontDataCompactedGfx, Container) == 0x28, "GFxFontDataCompactedGfx layout");
 static_assert(offsetof(GFxFontDataCompactedGfx, CompactedFont) == 0x40, "GFxFontDataCompactedGfx layout");
-static_assert(offsetof(GFxFontDataCompactedGfx, unk50) == 0x50, "GFxFontDataCompactedGfx layout");
-static_assert(offsetof(GFxFontDataCompactedGfx, unk5C) == 0x5C, "GFxFontDataCompactedGfx layout");
+static_assert(offsetof(GFxFontDataCompactedGfx, byteSource) == 0x50, "GFxFontDataCompactedGfx layout");
+static_assert(offsetof(GFxFontDataCompactedGfx, glyphTableOffset) == 0x5C, "GFxFontDataCompactedGfx layout");
 static_assert(offsetof(GFxFontDataCompactedGfx, unk84) == 0x84, "GFxFontDataCompactedGfx layout");
 static_assert(offsetof(GFxFontDataCompactedGfx, unk58) == 0x58, "GFxFontDataCompactedGfx layout");
 static_assert(offsetof(GFxFontDataCompactedGfx, unk68) == 0x68, "GFxFontDataCompactedGfx layout");

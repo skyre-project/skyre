@@ -21,12 +21,12 @@ extern "C" void BSTArray_dtor_12bf0(void* p);  // 141212bf0
 extern "C" void sub_141212de0(void* self, unsigned int a2, unsigned int count);
 
 extern "C" void sub_141212e60(Struct_141212de0* self, unsigned firstIndex /* src: GUESS (low) */, unsigned count /* src: GUESS (low) */) {
-    unsigned size = self->unk10;  // src: GUESS (medium) element count at +0x10
-    unsigned* sizePtr = &self->unk10;  // src: GUESS (medium) pointer to the count field
+    unsigned size = self->count;  // src: GUESS (medium) element count at +0x10
+    unsigned* sizePtr = &self->count;  // src: GUESS (medium) pointer to the count field
     if (count == size) {
         // Removing the whole array: release each entry, then reset the count.
-        char** entries = (char**)self->unk00;  // src: GUESS (medium) pointer array at +0x0
-        if (self->unk00) {
+        char** entries = (char**)self->items;  // src: GUESS (medium) pointer array at +0x0
+        if (self->items) {
             if (size) {
                 u64 remaining = size;  // src: GUESS (medium) loop counter
                 do {
@@ -48,7 +48,7 @@ extern "C" void sub_141212e60(Struct_141212de0* self, unsigned firstIndex /* src
     } else {
         // Erasing a range: release the slot range, then shift the tail down (ArrayBase::MoveElements) and shrink the count.
         sub_141212de0(self, firstIndex, count);
-        BSTArrayBase_MoveItems(&self->unk10, self->unk00, firstIndex, firstIndex + count,
+        BSTArrayBase_MoveItems(&self->count, self->items, firstIndex, firstIndex + count,
                                *sizePtr - firstIndex - count, 8);
         *sizePtr -= count;
     }

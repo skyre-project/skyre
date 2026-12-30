@@ -220,7 +220,7 @@ bool CombatCoverMap::FindCoverReservations(Struct_140811630* keySource /* src: G
     Opaque_140812240_argA* argA /* src: GUESS (low) */ = (Opaque_140812240_argA*)argA__p;
     Opaque_140812240_argB* argB /* src: GUESS (low) */ = (Opaque_140812240_argB*)argB__p;
     LockGuard g((char*)((Struct_140812240_self*)self)->unk30);  // src: GUESS (low)
-    unsigned key = keySource->unk20;  // src: GUESS (medium)
+    unsigned key = keySource->locationKey;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, key);
     char* buckets = (char*)self->entries;  // src: GUESS (medium)
@@ -272,9 +272,9 @@ Struct_1408141f0* CombatCoverMap::ReserveCover(Struct_140812370* edge /* src: GU
     ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hash, key);
 
     Struct_140812370_val* coverEntry = nullptr;  // src: GUESS (confidence: low)
-    char* table = (char*)self->unk28;
+    char* table = (char*)self->entries;
     if (table) {
-        Struct_140812370_entry* entry = &((Struct_140812370_entry*)table)[(hash & (self->unk0C - 1))];
+        Struct_140812370_entry* entry = &((Struct_140812370_entry*)table)[(hash & (self->tableCapacity - 1))];
         if (entry->next != nullptr) {
             for (;;) {
                 if (entry->key == key) {
@@ -282,7 +282,7 @@ Struct_1408141f0* CombatCoverMap::ReserveCover(Struct_140812370* edge /* src: GU
                     goto found;
                 }
                 entry = (Struct_140812370_entry*)entry->next;
-                if ((char*)entry == (char*)self->unk18)
+                if ((char*)entry == (char*)self->chainEnd)
                     break;
             }
         }
@@ -367,12 +367,12 @@ void CombatCoverMap::UnreserveCover(CombatCoverLocation* record /* src: GUESS (m
         return;
 
     if (val) {
-        if (val->unk58) {
-            ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(&val->unk58);
-            val->unk68 = 0;
+        if (val->reservedCovers) {
+            ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(&val->reservedCovers);
+            val->reservedCoverCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&val->unk68);
-        BSTArrayHeapAllocator_dtor(&val->unk58);
+        BSTArrayBase_dtor_e0ca0(&val->reservedCoverCount);
+        BSTArrayHeapAllocator_dtor(&val->reservedCovers);
         operator_delete_sized(val, 0x70);
     }
 

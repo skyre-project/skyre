@@ -45,8 +45,8 @@ extern "C" void sub_1411773d0(Struct_1411773d0_table* table /* src: GUESS (mediu
     if (_InterlockedCompareExchange((volatile long*)&table->lock, 0x80000000, 0)) goto LABEL_23;
     {
         int state = 2;  // src: GUESS (low) -- 2 = not removed, 3 = slot lookup done, 0 = removed
-        if (ReturnTrue_76d20(entry, &entry->unk28) &&
-            _InterlockedCompareExchange((volatile long*)&entry->unk0C, 0x70000000, 0x40000000) == 0x40000000) {
+        if (ReturnTrue_76d20(entry, &entry->loadedFile) &&
+            _InterlockedCompareExchange((volatile long*)&entry->stateAndRefCount, 0x70000000, 0x40000000) == 0x40000000) {
             int capacity = table->capacity;  // src: GUESS (medium)
             state = 3;
             char* slots = (char*)table->slots;  // src: GUESS (medium)
@@ -65,18 +65,18 @@ extern "C" void sub_1411773d0(Struct_1411773d0_table* table /* src: GUESS (mediu
             _mm_mfence();
         }
         table->lock = 0;  // release table lock
-        if (state && (state != 3 || _InterlockedCompareExchange((volatile long*)&entry->unk0C, 0x70000000, 0x40000000) != 0x40000000)) {
+        if (state && (state != 3 || _InterlockedCompareExchange((volatile long*)&entry->stateAndRefCount, 0x70000000, 0x40000000) != 0x40000000)) {
         LABEL_23:
             BSResource_EntryQueue_Push_77120(&table->releaseQueue, entry, depth + 1);
         } else {
-            Struct_1411773d0_owned* owned = (Struct_1411773d0_owned*)entry->unk28;  // src: GUESS (medium)
-            entry->unk28 = 0;
+            Struct_1411773d0_owned* owned = (Struct_1411773d0_owned*)entry->loadedFile;  // src: GUESS (medium)
+            entry->loadedFile = 0;
             if (owned != ScaleformFile_GetDefaultFile() && owned) {
                 BSFixedString_Release(&owned->name);
                 operator_delete_sized(owned, 0x10);
             }
             if (entry) {
-                BSResource__StreamBase* refCounted = (BSResource__StreamBase*)entry->unk20;  // src: GUESS (medium)
+                BSResource__StreamBase* refCounted = (BSResource__StreamBase*)entry->stream;  // src: GUESS (medium)
                 if (refCounted) {
                     long cur = refCounted->flags;  // src: GUESS (low)
                     long prev;  // src: GUESS (low)

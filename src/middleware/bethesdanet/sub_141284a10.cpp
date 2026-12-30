@@ -36,19 +36,19 @@ struct Holder {
 extern "C" void** sub_141284a10(Struct_14127e770* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
     Struct_1412847d0* newCallback = (Struct_1412847d0*)g_bnet_ModDetails_dtor_pItem(0x4D0);
     newCallback->unk00 = bnet_detail_CallbackImpl_1_std_shared_ptr_bnet_FileChunk_bnet_HttpResponseInfo_vftable;
-    newCallback->unk08 = 0;
-    newCallback->unk10 = 0;
-    void** unk08 = (void**)&self->unk08;
-    if ((char*)&newCallback->unk08 != (char*)&self->unk08) {
+    newCallback->callable = 0;
+    newCallback->callableDeleter = 0;
+    void** unk08 = (void**)&self->callable;
+    if ((char*)&newCallback->callable != (char*)&self->callable) {
         void* sourceCallable = *unk08;
-        if (sourceCallable && sourceCallable == (void*)&self->unk18) {
+        if (sourceCallable && sourceCallable == (void*)&self->inlineStorage) {
             {
                 Holder h;
                 void* copiedCallable = (*(void* (**)(void*, void*, void*, unsigned))(*(char**)sourceCallable + 0x18))(sourceCallable, &h.p, ((Struct_141284a10_v4*)newCallback)->unk18, 0x60);
-                bnet_std_Functional_assign_82700(&newCallback->unk08, copiedCallable);
+                bnet_std_Functional_assign_82700(&newCallback->callable, copiedCallable);
             }
-            void (*unk10)(void*) = (void (*)(void*))self->unk10;
-            self->unk10 = 0;
+            void (*unk10)(void*) = (void (*)(void*))self->destroyFunction;
+            self->destroyFunction = 0;
             void* count = *unk08;
             *unk08 = 0;
             if (unk10) {
@@ -56,10 +56,10 @@ extern "C" void** sub_141284a10(Struct_14127e770* self /* src: GUESS (medium) */
                 unk10(0);
             }
         } else {
-            bnet_std_Functional_assign_82700(&newCallback->unk08, &self->unk08);
+            bnet_std_Functional_assign_82700(&newCallback->callable, &self->callable);
         }
     }
-    bnet_CallbackParams_ctor_81140(&newCallback->unk78, &self->unk78);
+    bnet_CallbackParams_ctor_81140(&newCallback->callbackParams, &self->params);
     newCallback->unk4C8 = self->unk4C8;
     newCallback->unk00 = bnet_Callback_std_shared_ptr_bnet_FileChunk_bnet_HttpResponseInfo_vftable;
     *out = newCallback;

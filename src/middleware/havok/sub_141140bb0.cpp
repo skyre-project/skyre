@@ -268,7 +268,7 @@ extern "C" int sub_141140bb0(hkgpMesh* mesh /* src: GUESS (low) */, ArrData* set
     edgeMap->numElems = 0;
     edgeMap->hashMod = -1;
 
-    hkMapBase_unsigned_long_long_unsigned_long_long_reserve(edgeMap, &hkContainerHeapAllocator_s_alloc, mesh->unk38 * 3);
+    hkMapBase_unsigned_long_long_unsigned_long_long_reserve(edgeMap, &hkContainerHeapAllocator_s_alloc, mesh->faceCount * 3);
 
     int tempCap = tempArr.capAndFlags & 0x3FFFFFFF;
     if (tempCap < (int)numComp) {
@@ -295,7 +295,7 @@ extern "C" int sub_141140bb0(hkgpMesh* mesh /* src: GUESS (low) */, ArrData* set
         ((Map**)tempArr.data)[idx] = m;
     }
 
-    for (Struct_141140bb0_face* face = (Struct_141140bb0_face*)mesh->unk30; face; face = (Struct_141140bb0_face*)face->next) {
+    for (Struct_141140bb0_face* face = (Struct_141140bb0_face*)mesh->firstFace; face; face = (Struct_141140bb0_face*)face->next) {
         intptr_t compIdx = face->compIndex;
         if ((int)compIdx != -1) {
             if (!outBase[compIdx]) {

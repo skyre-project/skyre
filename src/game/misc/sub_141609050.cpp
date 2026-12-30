@@ -34,45 +34,45 @@ extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
 extern "C" void SetColorFromPackedARGB(void*, unsigned int);  // 1416091b0
 
 extern "C" void sub_141609050(Struct_141609050* self /* src: GUESS (high) */, int state /* src: GUESS (high) */) {
-    self->unk60 = state;
+    self->buttonState = state;
     if (state == 0) {
-        UI_Text2* owner = self->unk70;  // src: GUESS (medium)
-        int slotValue = self->unk94;  // src: GUESS (medium)
-        if ((owner->unk98) != slotValue) {
+        UI_Text2* owner = self->labelText;  // src: GUESS (medium)
+        int slotValue = self->normalTextColor;  // src: GUESS (medium)
+        if ((owner->textColor) != slotValue) {
             void* oldHandle = owner->debugText;  // src: GUESS (medium)
             if (oldHandle)
                 GRefCountNTSImpl_Release(oldHandle);
             owner->debugText = nullptr;
-            owner->unk98 = slotValue;
+            owner->textColor = slotValue;
         }
-        if (self->unk68)
-            SetColorFromPackedARGB(self, self->unk9C);
+        if (self->background)
+            SetColorFromPackedARGB(self, self->normalBackgroundColor);
     } else if (state == 1) {
-        UI_Text2* owner = self->unk70;  // src: GUESS (medium)
+        UI_Text2* owner = self->labelText;  // src: GUESS (medium)
         int slotValue = self->unk90;  // src: GUESS (medium)
-        if ((owner->unk98) != slotValue) {
+        if ((owner->textColor) != slotValue) {
             void* oldHandle = owner->debugText;  // src: GUESS (medium)
             if (oldHandle)
                 GRefCountNTSImpl_Release(oldHandle);
             owner->debugText = nullptr;
-            owner->unk98 = slotValue;
+            owner->textColor = slotValue;
         }
-        if (self->unk68)
+        if (self->background)
             SetColorFromPackedARGB(self, self->unk98);
     } else if (state == 2) {
-        UI_Text2* owner = self->unk70;  // src: GUESS (medium)
-        if ((owner->unk98) != 0x61A0A0A0) {
+        UI_Text2* owner = self->labelText;  // src: GUESS (medium)
+        if ((owner->textColor) != 0x61A0A0A0) {
             void* oldHandle = owner->debugText;  // src: GUESS (medium)
             if (oldHandle)
                 GRefCountNTSImpl_Release(oldHandle);
             owner->debugText = nullptr;
-            owner->unk98 = 0x61A0A0A0;
+            owner->textColor = 0x61A0A0A0;
         }
         // 0x3DCCCCCD is 0.1f in IEEE-754 single precision
-        if (self->unk68) {
-            ((Struct_141609050_unk68*)self->unk68)->red = 0x3DCCCCCD;
-            ((Struct_141609050_unk68*)self->unk68)->green = 0x3DCCCCCD;
-            ((Struct_141609050_unk68*)self->unk68)->blue = 0x3DCCCCCD;
+        if (self->background) {
+            ((Struct_141609050_unk68*)self->background)->red = 0x3DCCCCCD;
+            ((Struct_141609050_unk68*)self->background)->green = 0x3DCCCCCD;
+            ((Struct_141609050_unk68*)self->background)->blue = 0x3DCCCCCD;
         }
     }
 }

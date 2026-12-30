@@ -79,7 +79,7 @@ extern "C" void sub_140e325f0(
     float maxX = floorf(rectX0 + 0.5f);  // src: GUESS (low)
     float maxY = floorf(rectY0 + 0.5f);  // src: GUESS (low)
 
-    Struct_140e06d70* path = (Struct_140e06d70*)self->unk100;  // src: GUESS (medium)
+    Struct_140e06d70* path = (Struct_140e06d70*)self->drawingContext;  // src: GUESS (medium)
     int row = 0;  // src: GUESS (low)
     if (!path) {
         modeIn = 0x142;
@@ -89,10 +89,10 @@ extern "C" void sub_140e325f0(
             path = (Struct_140e06d70*)GFxDrawingContext_ctor(allocated);  // src: GUESS (low)
         else
             path = nullptr;
-        char* oldPath = (char*)self->unk100;  // src: GUESS (medium)
+        char* oldPath = (char*)self->drawingContext;  // src: GUESS (medium)
         if (oldPath)
             GRefCountNTSImpl_Release(oldPath);
-        self->unk100 = path;
+        self->drawingContext = path;
     }
 
     GFxDrawingContext_SetFill(path, extraArg);
@@ -101,12 +101,12 @@ extern "C" void sub_140e325f0(
     switch (mode) {
     case 1:
     case 2:
-        GFxDrawingContext_MoveTo(self->unk100, minX, minY);
-        GFxDrawingContext_LineTo(self->unk100, maxX, minY);
-        GFxDrawingContext_LineTo(self->unk100, maxX, maxY);
-        GFxDrawingContext_LineTo(self->unk100, minX, maxY);
-        GFxDrawingContext_LineTo(self->unk100, minX, minY);
-        GFxDrawingContext_PackPath(self->unk100);
+        GFxDrawingContext_MoveTo(self->drawingContext, minX, minY);
+        GFxDrawingContext_LineTo(self->drawingContext, maxX, minY);
+        GFxDrawingContext_LineTo(self->drawingContext, maxX, maxY);
+        GFxDrawingContext_LineTo(self->drawingContext, minX, maxY);
+        GFxDrawingContext_LineTo(self->drawingContext, minX, minY);
+        GFxDrawingContext_PackPath(self->drawingContext);
         break;
 
     case 3:
@@ -127,12 +127,12 @@ extern "C" void sub_140e325f0(
                 float fx = floorf(tmp2.x + 0.5f);  // src: GUESS (low)
                 pt.x = fx;
                 pt.y = floorf(tmp2.y + 0.5f);
-                GFxDrawingContext_MoveTo(self->unk100, fx, minY);
-                GFxDrawingContext_LineTo(self->unk100, span + pt.x, minY);
-                GFxDrawingContext_LineTo(self->unk100, span + pt.x, maxY);
-                GFxDrawingContext_LineTo(self->unk100, pt.x, maxY);
-                GFxDrawingContext_LineTo(self->unk100, pt.x, minY);
-                GFxDrawingContext_PackPath(self->unk100);
+                GFxDrawingContext_MoveTo(self->drawingContext, fx, minY);
+                GFxDrawingContext_LineTo(self->drawingContext, span + pt.x, minY);
+                GFxDrawingContext_LineTo(self->drawingContext, span + pt.x, maxY);
+                GFxDrawingContext_LineTo(self->drawingContext, pt.x, maxY);
+                GFxDrawingContext_LineTo(self->drawingContext, pt.x, minY);
+                GFxDrawingContext_PackPath(self->drawingContext);
                 minX = span2 + fx;
             } while (maxX > minX);
         }
@@ -158,12 +158,12 @@ extern "C" void sub_140e325f0(
                     pt.x = fx;
                     float fy = floorf(tmp2.y + 0.5f);  // src: GUESS (low)
                     pt.y = fy;
-                    GFxDrawingContext_MoveTo(self->unk100, fx, fy);
-                    GFxDrawingContext_LineTo(self->unk100, pt.x + cellStep, pt.y);
-                    GFxDrawingContext_LineTo(self->unk100, pt.x + cellStep, pt.y + height);
-                    GFxDrawingContext_LineTo(self->unk100, pt.x, pt.y + height);
-                    GFxDrawingContext_LineTo(self->unk100, pt.x, pt.y);
-                    GFxDrawingContext_PackPath(self->unk100);
+                    GFxDrawingContext_MoveTo(self->drawingContext, fx, fy);
+                    GFxDrawingContext_LineTo(self->drawingContext, pt.x + cellStep, pt.y);
+                    GFxDrawingContext_LineTo(self->drawingContext, pt.x + cellStep, pt.y + height);
+                    GFxDrawingContext_LineTo(self->drawingContext, pt.x, pt.y + height);
+                    GFxDrawingContext_LineTo(self->drawingContext, pt.x, pt.y);
+                    GFxDrawingContext_PackPath(self->drawingContext);
                     curX = cellStep2 + fx;
                 } while (maxX > curX);
             }

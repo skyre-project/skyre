@@ -63,7 +63,7 @@ extern "C" bool sub_140a6b1e0(
     char* value /* src: GUESS (low) */,
     char flag /* src: GUESS (low) */) {
     bool ok = false;  // src: GUESS (high)
-    if (owner->unk18) {
+    if (owner->pathCount) {
         // retail: ONE path buffer at rsp+0x50 {char text[0x108]; char* heap +0x108; int len +0x110}; sub_1401c9390
         // fills the text and the trailing string through v17
         struct {
@@ -77,7 +77,7 @@ extern "C" bool sub_140a6b1e0(
         pathHeap = nullptr;
         pathLen = 0;
         char recBuf[40];  // src: GUESS (medium)
-        BSString_Format_c9390(pathText, "%s", *(char**)(owner->unk08));
+        BSString_Format_c9390(pathText, "%s", *(char**)(owner->paths));
         const char* fallbackName = str_Empty_19;  // src: GUESS (medium)
         const char* lookupName = str_Empty_19;  // src: GUESS (medium)
         if (pathHeap)

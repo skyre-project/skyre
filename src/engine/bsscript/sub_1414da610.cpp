@@ -30,27 +30,27 @@ extern "C" void sub_1414da610(Struct_1414a1170* unlinked /* src: GUESS (medium) 
     BSScript_Internal_WritableStringTable_AddToStringTableCI(strings, unlinked);
     BSScriptHashTable_FindOrInsert(strings, &unlinked->docString);
     // first table: 0x38 entries of name / alt-name string pairs
-    for (i = 0; i < self_->unk38; ++i) {
+    for (i = 0; i < self_->paramCount; ++i) {
         Ref nameRef;  // src: GUESS (low)
         Ref altNameRef;  // src: GUESS (low)
         u64 byteOffset = 8ull * i;  // src: GUESS (medium)
-        BSFixedString_assign_b11e0(&nameRef, (char*)self_->unk28 + byteOffset);
-        BSFixedString_assign_b11e0(&altNameRef, (char*)self_->unk48 + byteOffset);
+        BSFixedString_assign_b11e0(&nameRef, (char*)self_->paramNames + byteOffset);
+        BSFixedString_assign_b11e0(&altNameRef, (char*)self_->paramTypes + byteOffset);
         BSScript_Internal_WritableStringTable_AddToStringTableCI(strings, &nameRef);
         BSScript_Internal_WritableStringTable_AddToStringTableCI(strings, &altNameRef);
     }
     // second table is only walked when the flag byte at 0x10 is clear
-    if (!self_->unk10) {
-        if (self_->unk78) {
+    if (!self_->isNative) {
+        if (self_->localCount) {
             do {
                 Ref nameRef;  // src: GUESS (low)
                 Ref altNameRef;  // src: GUESS (low)
-                BSFixedString_assign_b11e0(&nameRef, (char*)self_->unk68 + 8 * index);
-                BSFixedString_assign_b11e0(&altNameRef, (char*)self_->unk88 + 8 * index);
+                BSFixedString_assign_b11e0(&nameRef, (char*)self_->localNames + 8 * index);
+                BSFixedString_assign_b11e0(&altNameRef, (char*)self_->localTypes + 8 * index);
                 BSScript_Internal_WritableStringTable_AddToStringTableCI(strings, &nameRef);
                 BSScript_Internal_WritableStringTable_AddToStringTableCI(strings, &altNameRef);
                 index = (unsigned)(index + 1);
-            } while ((unsigned)index < self_->unk78);
+            } while ((unsigned)index < self_->localCount);
         }
         void* args[2];  // src: GUESS (medium)
         args[0] = BSScript_UnlinkedTypes_CollectStringsFunctor_vftable;

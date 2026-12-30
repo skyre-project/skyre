@@ -83,7 +83,7 @@ static_assert(offsetof(BSImagespaceShaderLensFlare, effectParams) == 0xB8, "BSIm
 static_assert(offsetof(BSImagespaceShaderLensFlare, effectTextures) == 0xD0, "BSImagespaceShaderLensFlare layout");
 static_assert(offsetof(BSImagespaceShaderLensFlare, effectInputs) == 0xE8, "BSImagespaceShaderLensFlare layout");
 static_assert(offsetof(BSImagespaceShaderLensFlare, effectOutput) == 0x100, "BSImagespaceShaderLensFlare layout");
-static_assert(offsetof(BSImagespaceShaderLensFlare, unk88) == 0x118, "BSImagespaceShaderLensFlare layout");
+static_assert(offsetof(BSImagespaceShaderLensFlare, usesDynamicResolution) == 0x118, "BSImagespaceShaderLensFlare layout");
 static_assert(offsetof(BSImagespaceShaderLensFlare, pad89) == 0x119, "BSImagespaceShaderLensFlare layout");
 static_assert(offsetof(BSImagespaceShaderLensFlare, pad8A) == 0x11A, "BSImagespaceShaderLensFlare layout");
 static_assert(offsetof(BSImagespaceShaderLensFlare, pad8C) == 0x11C, "BSImagespaceShaderLensFlare layout");

@@ -87,7 +87,7 @@ static_assert(offsetof(QueuedActor, entryCapacity) == 0x58, "QueuedActor layout"
 static_assert(offsetof(QueuedActor, entryData) == 0x60, "QueuedActor layout");
 static_assert(offsetof(QueuedActor, unk70) == 0x70, "QueuedActor layout");
 static_assert(offsetof(QueuedActor, artObject) == 0x78, "QueuedActor layout");
-static_assert(offsetof(QueuedActor, unk80) == 0x80, "QueuedActor layout");
+static_assert(offsetof(QueuedActor, entryCount) == 0x80, "QueuedActor layout");
 static_assert(offsetof(QueuedActor, baseModelIndex) == 0x88, "QueuedActor layout");
 static_assert(offsetof(QueuedActor, projectToLoadA) == 0x90, "QueuedActor layout");
 static_assert(offsetof(QueuedActor, animationProjectPath) == 0x198, "QueuedActor layout");

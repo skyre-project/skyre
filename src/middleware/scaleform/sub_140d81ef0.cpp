@@ -7,24 +7,24 @@
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void sub_140d81ef0(Struct_140d81ef0* self, Struct_140d81ef0* pheapAddr /* src: GUESS (medium) */, unsigned long long newCapacity /* src: GUESS (medium) */) {
-    void* rdx = self->unk00;
+    void* rdx = self->items;
     if (newCapacity != 0) {
         unsigned long long unk10 = (newCapacity + 3) & ~3ULL;
         if (rdx) {
-            self->unk00 = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, rdx, unk10 * 8);
-            self->unk10 = (void*)unk10;
+            self->items = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, rdx, unk10 * 8);
+            self->capacity = (void*)unk10;
             return;
         }
         int flag = 2;
-        self->unk00 = GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, unk10 * 8, &flag);
-        self->unk10 = (void*)unk10;
+        self->items = GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, unk10 * 8, &flag);
+        self->capacity = (void*)unk10;
         return;
     }
     if (rdx) {
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, rdx);
-        self->unk00 = 0;
-        self->unk10 = 0;
+        self->items = 0;
+        self->capacity = 0;
         return;
     }
-    self->unk10 = 0;
+    self->capacity = 0;
 }

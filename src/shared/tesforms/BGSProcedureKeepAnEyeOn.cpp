@@ -138,7 +138,7 @@ bool BGSProcedureKeepAnEyeOn::ConsiderPursuingActor(Actor* apTarget /* name src:
         Actor* candidate = (Actor*)(cachedRef->processingActor);  // src: GUESS (medium)
         // reject if the candidate is the target itself or the target is disabled/invalid
         if (((char*)candidate) != ((char*)apTarget) && !apTarget->IsDead(false) && (apTarget->actorState1.lifeState & 0x1E00000) != 0x200000 && !Actor_IsKnockedDown((char*)apTarget) && (int)apTarget->boolBits >= 0 && (apTarget->actorState1.lifeState & 0x1E00000) != 0x600000) {
-            if (holder->unk08->IsRefAt((void*)apTarget)) {
+            if (holder->location->IsRefAt((void*)apTarget)) {
                 IAIWorldLocation* secondary = holder->unk10;  // src: GUESS (low)
                 if (!secondary || !secondary->IsRefAt(apTarget)) {
                     DetectionState* state = candidate->RequestDetectionState(apTarget, 3);  // src: GUESS (medium)

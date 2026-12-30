@@ -108,27 +108,27 @@ extern "C" NiSourceTexture* DAT_143336410;  // class: NiSourceTexture (te: heap 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" int sub_141544da0(Struct_14101e4e0* self /* src: GUESS (medium) */, int startIdx /* src: GUESS (low) */, unsigned int param3 /* src: GUESS (low) */) {
     ptrdiff_t idx = startIdx;  // src: GUESS (low)
-    if (!self->unk18)
+    if (!self->isEnabled)
         return startIdx;  // src: GUESS (low)
 
     if (g_LoadingMenu_ProcessMessage_flag) {
         g_LoadingMenu_ProcessMessage_flag = 0;
-        self->unk30 = 0x3F;
+        self->clearFlags = 0x3F;
         sub_141545360(self);
-        self->unk30 = 0;
-    } else if (self->unk30 != 0) {
+        self->clearFlags = 0;
+    } else if (self->clearFlags != 0) {
         sub_141545360(self);
-        self->unk30 = 0;
+        self->clearFlags = 0;
     }
 
-    int* pToggle = (int*)((char*)self + (self->unk2C == 2 ? 0x38 : 0x34));  // src: GUESS (medium)
+    int* pToggle = (int*)((char*)self + (self->renderMode == 2 ? 0x38 : 0x34));  // src: GUESS (medium)
     *pToggle = 1 - *pToggle;
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, param3, 3, 1);
 
-    int slot1 = (self->unk2C == 2 ? 0x54 : 0x52) - *pToggle;  // src: GUESS (low)
+    int slot1 = (self->renderMode == 2 ? 0x54 : 0x52) - *pToggle;  // src: GUESS (low)
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 1, slot1, 3, 1);
 
-    if (self->unk2C != 2 && self->unk3C) {
+    if (self->renderMode != 2 && self->usesWaterHistory) {
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 2, 0x57 - *pToggle, 3, 1);
     }
 
@@ -148,7 +148,7 @@ extern "C" int sub_141544da0(Struct_14101e4e0* self /* src: GUESS (medium) */, i
         g_BSGraphics_Renderer_Init_07b70_int = mask8;
     }
 
-    int64_t idx1 = ((self->unk2C == 2) ? 0x53 : 0x51) + *pToggle;  // src: GUESS (low)
+    int64_t idx1 = ((self->renderMode == 2) ? 0x53 : 0x51) + *pToggle;  // src: GUESS (low)
     uint64_t srv1 = *(uint64_t*)&((Struct_141544da0_poolBase_el*)((Struct_141544da0_poolBase_h*)poolBase)->renderTargets)[idx1].shaderView;
     if (g_BSGraphics_Renderer_Init_07b70_ptr_2 != srv1) {
         mask4 |= 2;
@@ -206,7 +206,7 @@ extern "C" int sub_141544da0(Struct_14101e4e0* self /* src: GUESS (medium) */, i
         g_BSGraphics_Renderer_Init_07b70_int = mask8;
     }
 
-    if (self->unk2C == 1) {
+    if (self->renderMode == 1) {
         int64_t cIdx = (int)ImageSpaceEffectTemporalAA_GetHistoryTarget();  // src: GUESS (low)
         uint32_t branchMask = g_BSGraphics_Renderer_Init_07b70_index;
         uint64_t srv5 = *(uint64_t*)&((Struct_141544da0_poolBase_el*)((Struct_141544da0_poolBase_h*)poolBase)->renderTargets)[cIdx].shaderView;
@@ -221,7 +221,7 @@ extern "C" int sub_141544da0(Struct_14101e4e0* self /* src: GUESS (medium) */, i
             g_BSGraphics_Renderer_Init_07b70_int_25 = 0;
             g_BSGraphics_Renderer_Init_07b70_int = branchFlags;
         }
-        if (self->unk3C) {
+        if (self->usesWaterHistory) {
             uint64_t srv6 = *(uint64_t*)&((Struct_141544da0_poolBase_el_c*)((Struct_141544da0_poolBase_h*)poolBase)->unk1A90)[(int64_t)(*pToggle)].shaderView;
             if (g_BSGraphics_Renderer_Init_07b70_ptr_7 != srv6) {
                 branchMask |= 0x40;
@@ -255,26 +255,26 @@ extern "C" int sub_141544da0(Struct_14101e4e0* self /* src: GUESS (medium) */, i
 
     char buf[96];  // src: GUESS (medium)
     BSImagespaceShader* passObj;  // src: GUESS (medium)
-    if (self->unk2C == 2) {
+    if (self->renderMode == 2) {
         SetupTemporalAAConstants(self, buf, param3, g_BSImagespaceEffect_RenderPass_float_3, g_BSImagespaceEffect_RenderPass_float_4);
-        sub_14158c720((BSImagespaceShaderISTemporalAA_UI*)self->unk08, buf);
-        passObj = (BSImagespaceShader*)self->unk08;
+        sub_14158c720((BSImagespaceShaderISTemporalAA_UI*)self->interfaceShader, buf);
+        passObj = (BSImagespaceShader*)self->interfaceShader;
     } else {
         float jitterX = g_BSImagespaceEffect_RenderPass_float;  // src: GUESS (low)
         float jitterY = g_BSImagespaceEffect_RenderPass_float_2;  // src: GUESS (low)
-        if (self->unk3C) {
+        if (self->usesWaterHistory) {
             sub_141545fa0(self, buf, param3, jitterX, jitterY);
-            sub_14158c820(self->unk10, buf);
-            passObj = (BSImagespaceShader*)self->unk10;
+            sub_14158c820(self->waterShader, buf);
+            passObj = (BSImagespaceShader*)self->waterShader;
         } else {
             BSGraphics_ComputeJitterConstants(self, buf, param3, jitterX, jitterY);
-            sub_14158c620((BSImagespaceShader*)self->unk00, buf);
-            passObj = (BSImagespaceShader*)self->unk00;
+            sub_14158c620((BSImagespaceShader*)self->mainShader, buf);
+            passObj = (BSImagespaceShader*)self->mainShader;
         }
     }
     BSImagespaceShader_Render_65090(passObj, 0);
 
-    self->unk2C = 0;
+    self->renderMode = 0;
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 1, -1, 3, 1);
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 2, -1, 3, 1);
 
@@ -299,7 +299,7 @@ extern "C" int sub_141544da0(Struct_14101e4e0* self /* src: GUESS (medium) */, i
         g_BSGraphics_Renderer_Init_07b70_ptr_6 = 0;
         g_BSGraphics_Renderer_Init_07b70_index = endMask;
     }
-    if (self->unk3C && g_BSGraphics_Renderer_Init_07b70_ptr_7 != 0) {
+    if (self->usesWaterHistory && g_BSGraphics_Renderer_Init_07b70_ptr_7 != 0) {
         endMask |= 0x40;
         g_BSGraphics_Renderer_Init_07b70_ptr_7 = 0;
         g_BSGraphics_Renderer_Init_07b70_index = endMask;

@@ -129,14 +129,14 @@ extern "C" char** sub_140acdfe0(hkbBehaviorGraph* self, unsigned long long key /
         do {
             if (current[remaining]) {
                 Struct_140acbb50* activeNodes = self->activeNodes;
-                __int64 unk00 = (long long)activeNodes->unk00;
-                Struct_140acdfe0_v14* nodeInfo = (Struct_140acdfe0_v14*)(position + (long long)activeNodes->unk00);
+                __int64 unk00 = (long long)activeNodes->nodes;
+                Struct_140acdfe0_v14* nodeInfo = (Struct_140acdfe0_v14*)(position + (long long)activeNodes->nodes);
                 if (nodeInfo->isActive) {
                     Struct_140acdfe0_v15* object;
                     if (nodeInfo->isDelegated)
                         object = (Struct_140acdfe0_v15*)&((Struct_140acbb50_unk00_el*)unk00)[nodeInfo->delegateIndex];
                     else
-                        object = (Struct_140acdfe0_v15*)(position + (long long)activeNodes->unk00);
+                        object = (Struct_140acdfe0_v15*)(position + (long long)activeNodes->nodes);
                     if (remaining == startIndex) {
                         object->localTime = value;
                     } else {

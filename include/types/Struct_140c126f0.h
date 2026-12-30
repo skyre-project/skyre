@@ -10,11 +10,11 @@
 
 
 struct Struct_140c126f0 {
-    void* unk00;                              // 00
-    int32_t unk08;                            // 08  std::int32_t
+    void* parents;                            // 00  // src: GUESS (confidence: medium) (array of parent indices, set to minus one at start)
+    int32_t nodeCount;                        // 08  std::int32_t  // src: GUESS (confidence: medium) (number of parent indices)
     unsigned char _pad_C[0x4];
 };
 
 static_assert(sizeof(Struct_140c126f0) == 0x10, "Struct_140c126f0 layout");
-static_assert(offsetof(Struct_140c126f0, unk00) == 0x00, "Struct_140c126f0 layout");
-static_assert(offsetof(Struct_140c126f0, unk08) == 0x08, "Struct_140c126f0 layout");
+static_assert(offsetof(Struct_140c126f0, parents) == 0x00, "Struct_140c126f0 layout");
+static_assert(offsetof(Struct_140c126f0, nodeCount) == 0x08, "Struct_140c126f0 layout");

@@ -63,38 +63,38 @@ extern "C" unsigned long long GetWideStringLength_40870(void*);  // 140e40870
 extern "C" char* GFxStyledText_GetAllocator(void*);  // 140e3e8f0
 extern "C" void* crt_memcpy(void*, const void*, unsigned long long);  // 1415a97ec
 extern "C" void sub_140e4e8c0(GFxParagraphFormatter* self) {
-    Struct_140e4e8c0_info* info = ((Struct_140e4e8c0_unk00*)self->unk00)->editorState;  // src: GUESS (low)
+    Struct_140e4e8c0_info* info = ((Struct_140e4e8c0_unk00*)self->documentView)->editorState;  // src: GUESS (low)
     char hasFlag = (info && (info->flags & 1)) ? 1 : 0;  // src: GUESS (low)
     self->unk4AC = hasFlag;
     self->unk6B0 = 0;
     if (hasFlag) {
-        Struct_140e4e8c0_srcBuf* srcBuf = (Struct_140e4e8c0_srcBuf*)self->unk08;  // src: GUESS (medium)
+        Struct_140e4e8c0_srcBuf* srcBuf = (Struct_140e4e8c0_srcBuf*)self->paragraph;  // src: GUESS (medium)
         unsigned long long spanLen = GetWideStringLength_40870(srcBuf);  // src: GUESS (medium)
         unsigned long long srcBase = srcBuf->startIndex;  // src: GUESS (low)
         bool spliced;  // src: GUESS (medium)
-        if (self->unk50 < srcBase || GetWideStringLength_40870(srcBuf) + srcBase < self->unk50) {
+        if (self->compositionPosition < srcBase || GetWideStringLength_40870(srcBuf) + srcBase < self->compositionPosition) {
             spliced = false;
         } else {
             spliced = true;
-            spanLen = GetWideStringLength_40870(self->unk08) + (long long)self->unk58;
+            spanLen = GetWideStringLength_40870(self->paragraph) + (long long)self->compositionLength;
         }
         char* dst;  // src: GUESS (medium)
         if (spanLen < 0x100) {
             dst = (char*)&self->unk4AE;
         } else {
             // Long spans go to an allocator block; short ones use inline storage.
-            StyledTextContextRecord* owner = (StyledTextContextRecord*)GFxStyledText_GetAllocator(((Struct_140e4e8c0_unk00*)self->unk00)->styledText);  // src: GUESS (low)
+            StyledTextContextRecord* owner = (StyledTextContextRecord*)GFxStyledText_GetAllocator(((Struct_140e4e8c0_unk00*)self->documentView)->styledText);  // src: GUESS (low)
             void* allocator = owner->textBuffer;  // src: GUESS (low)
             dst = (*(char* (**)(void*, unsigned long long, int))(*(char**)allocator + 0x50))(allocator, spanLen * 2 + 2, 0);
         }
-        char* srcChars = *(char**)self->unk08;  // src: GUESS (medium)
-        if (spliced && self->unk58 != 0) {
-            long long splitOffset = (long long)self->unk50 - ((Struct_140e4e8c0_unk08*)self->unk08)->startIndex;  // src: GUESS (low)
+        char* srcChars = *(char**)self->paragraph;  // src: GUESS (medium)
+        if (spliced && self->compositionLength != 0) {
+            long long splitOffset = (long long)self->compositionPosition - ((Struct_140e4e8c0_unk08*)self->paragraph)->startIndex;  // src: GUESS (low)
             unsigned long long firstBytes = splitOffset * 2;  // src: GUESS (low)
             crt_memcpy(dst, srcChars, firstBytes);
-            crt_memcpy(dst + firstBytes, ((Struct_140e4e8c0_unk48*)self->unk48)->chars, self->unk58 * 2);
-            long long srcSpanLen = GetWideStringLength_40870(self->unk08);  // src: GUESS (low)
-            crt_memcpy((char*)&((Struct_140e4e8c0_dst_el*)dst)[(self->unk58 + splitOffset)], srcChars + firstBytes, (srcSpanLen - splitOffset) * 2);
+            crt_memcpy(dst + firstBytes, ((Struct_140e4e8c0_unk48*)self->unk48)->chars, self->compositionLength * 2);
+            long long srcSpanLen = GetWideStringLength_40870(self->paragraph);  // src: GUESS (low)
+            crt_memcpy((char*)&((Struct_140e4e8c0_dst_el*)dst)[(self->compositionLength + splitOffset)], srcChars + firstBytes, (srcSpanLen - splitOffset) * 2);
         } else {
             crt_memcpy(dst, srcChars, spanLen * 2);
         }

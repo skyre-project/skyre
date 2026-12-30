@@ -39,21 +39,21 @@ extern "C" void sub_140d8bb00(Struct_140d59770* self, GRefCountCollector_323* pr
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((long long)self, prcc);
     GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&self->unk80), (long long)prcc);
     GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&self->unk98), (long long)prcc);
-    Struct_140d8bb00_v4* unkB0 = (Struct_140d8bb00_v4*)self->unkB0;
+    Struct_140d8bb00_v4* unkB0 = (Struct_140d8bb00_v4*)self->childObjects;
     if (unkB0) {
         unsigned long long n = unkB0->count;
         for (unsigned long long i = 0; i < n; ++i) {
-            Struct_140d8b930* listener = (Struct_140d8b930*)((char**)(*(char**)(self->unkB0)))[i];
+            Struct_140d8b930* listener = (Struct_140d8b930*)((char**)(*(char**)(self->childObjects)))[i];
             if (listener) {
-                unsigned int newRefCount = ++listener->unk10;
+                unsigned int newRefCount = ++listener->refCountAndFlags;
                 if ((newRefCount & 0x70000000u) != 0) {
                     unsigned int unk10 = newRefCount & 0x8FFFFFFFu;
-                    listener->unk10 = unk10;
+                    listener->refCountAndFlags = unk10;
                     if ((unk10 & 0x8000000u) != 0) {
-                        ((Struct_140d8bb00_unk18*)listener->unk18)->next = listener->unk08;
-                        ((Struct_140d8bb00_unk08*)listener->unk08)->prev = listener->unk18;
-                        listener->unk18 = (void*)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
-                        listener->unk08 = (char*)prcc->pLastPtr->pNext;
+                        ((Struct_140d8bb00_unk18*)listener->prev)->next = listener->next;
+                        ((Struct_140d8bb00_unk08*)listener->next)->prev = listener->prev;
+                        listener->prev = (void*)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
+                        listener->next = (char*)prcc->pLastPtr->pNext;
                         *(void**)&((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev = listener;
                         *(void**)(char**)&prcc->pLastPtr->pNext = listener;
                     }

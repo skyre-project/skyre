@@ -66,8 +66,8 @@ extern "C" char DAT_141a9cd10[];
 
 extern "C" __int64 sub_141180d70(GFxDrawTextManager* self /* src: GUESS (medium) */, GViewport* displayInfo /* src: GUESS (low) */) {
     Struct_14117f8a0* impl = (Struct_14117f8a0*)self->pImpl;  // src: GUESS (low)
-    if (impl->unk370 & 1) {
-        char* iface = (char*)((Struct_141180d70_unk00*)impl->unk00)->stateBag;  // src: GUESS (low)
+    if (impl->displayFlags & 1) {
+        char* iface = (char*)((Struct_141180d70_unk00*)impl->stateBag)->stateBag;  // src: GUESS (low)
         __int64 result = (*(__int64 (**)(void*, int))(*(char**)iface + 0x18))(iface, 4);  // src: GUESS (low)
         char* created = (char*)result;  // src: GUESS (low)
         if (!result)
@@ -90,14 +90,14 @@ extern "C" __int64 sub_141180d70(GFxDrawTextManager* self /* src: GUESS (medium)
     Struct_14117f8a0* renderState = (Struct_14117f8a0*)self->pImpl;  // src: GUESS (low)
     Struct_141180d70_renderTarget* renderTarget = ((Struct_141180d70_renderState*)renderState)->renderConfig;  // src: GUESS (low)
     if (renderTarget && renderTarget->renderer) {
-        *(char*)&renderState->unk370 |= 1;
+        *(char*)&renderState->displayFlags |= 1;
         char* drawer = ((Struct_141180d70_unk98*)(((Struct_141180d70_pImpl*)self->pImpl)->renderConfig))->renderer;  // src: GUESS (low)
         int colorArgb = 0xFFFFFF;  // src: GUESS (medium) -- white, RGB only
         float fx = (float)displayInfo->Width * kFloat_20 / (displayInfo->Scale * displayInfo->AspectRatio);  // src: GUESS (low)
         float fy = (float)displayInfo->Height * kFloat_20 / displayInfo->Scale;  // src: GUESS (low)
         return (*(__int64 (**)(void*, int*, void*, float, float, float, float))(*(char**)drawer + 0x60))(drawer, &colorArgb, displayInfo, 0.0f, fx, 0.0f, fy);
     }
-    char* iface = (char*)((Struct_141180d70_unk00*)renderState->unk00)->stateBag;  // src: GUESS (low)
+    char* iface = (char*)((Struct_141180d70_unk00*)renderState->stateBag)->stateBag;  // src: GUESS (low)
     __int64 result = (*(__int64 (**)(void*, int))(*(char**)iface + 0x18))(iface, 4);  // src: GUESS (low)
     char* created = (char*)result;  // src: GUESS (low)
     if (result) {

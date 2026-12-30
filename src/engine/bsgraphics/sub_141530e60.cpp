@@ -25,12 +25,12 @@ extern "C" __int64 BSGraphics_FillVolumetricLightingNoise(void*, void*, void*); 
 extern "C" __int64 sub_141530e60(Struct_141530e60* self /* src: GUESS (high) */, int mode /* src: GUESS (high) */) {
     Struct_141530e60* base = self;  // src: GUESS (medium) byte view for +0x40/+0x48 slots
     if (mode == 0) {
-        base->unk40 = (void*)powf_Thunk;
-        base->unk48 = (void*)ApplyInverseGamma;
+        base->repartitionFunction = (void*)powf_Thunk;
+        base->inverseRepartition = (void*)ApplyInverseGamma;
     } else if (mode == 1) {
-        base->unk40 = (void*)Math_NormalizedExponentialCurve;
-        base->unk48 = (void*)sub_1415328c0;
+        base->repartitionFunction = (void*)Math_NormalizedExponentialCurve;
+        base->inverseRepartition = (void*)sub_1415328c0;
     }
-    BSGraphics_FillVolumetricLightingNoise(self, base->unk40, base->unk78);
-    return BSGraphics_FillVolumetricLightingNoise(self, base->unk48, base->unk80);
+    BSGraphics_FillVolumetricLightingNoise(self, base->repartitionFunction, base->repartitionTexture);
+    return BSGraphics_FillVolumetricLightingNoise(self, base->inverseRepartition, base->inverseRepartitionTexture);
 }

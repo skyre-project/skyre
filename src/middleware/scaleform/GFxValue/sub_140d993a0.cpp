@@ -22,11 +22,11 @@ extern "C" long long GRefCountNTSImpl_Release(char* a);  // 140cf3270
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d993a0(GFxEditTextCharacter* self, char* text /* src: GUESS (low) */) {
     Struct_140d8f0a0* result = (Struct_140d8f0a0*)self->textDocView;
-    Struct_140d8f7e0* unk180 = result->unk180;
+    Struct_140d8f7e0* unk180 = result->editorKit;
     if (unk180) {
-        Struct_140d90240* unk28 = unk180->unk28;
+        Struct_140d90240* unk28 = unk180->compositionString;
         if (unk28) {
-            ++unk28->unk08;
+            ++unk28->refCount;
             sub_140e538a0((char*)unk28, text);
             Struct_140d993a0_v6* movieRoot = (Struct_140d993a0_v6*)((char* (*)(char*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)((char*)self);
             if (movieRoot)

@@ -302,8 +302,8 @@ unsigned char BSScript__Internal__WritableStringTable::WriteString_1414ab620(Sav
 void** BSScript__Internal__WritableStringTable::GetStringTable() {
     SKD_FN(1414ab6e0);
     Struct_1414aafe0* slot /* src: GUESS (medium) */ = (Struct_1414aafe0*)this;
-    if (slot->unk00)
-        return (void**)slot->unk00;
+    if (slot->stringTable)
+        return (void**)slot->stringTable;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void** node = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium)
@@ -319,11 +319,11 @@ void** BSScript__Internal__WritableStringTable::GetStringTable() {
     } else {
         node = 0;
     }
-    Struct_1414ab6e0_node* prev = (Struct_1414ab6e0_node*)slot->unk00;  // src: GUESS (medium)
-    slot->unk00 = node;
+    Struct_1414ab6e0_node* prev = (Struct_1414ab6e0_node*)slot->stringTable;  // src: GUESS (medium)
+    slot->stringTable = node;
     if (prev) {
         BSScript_Container_dtor(slot, prev);
-        return (void**)slot->unk00;
+        return (void**)slot->stringTable;
     }
     return node;  // src: GUESS (low)
 }

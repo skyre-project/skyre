@@ -32,7 +32,7 @@ extern "C" void sub_140aa04d0(Struct_140a9f000* poseState /* src: GUESS (medium)
     (void)skeleton;
     int count = ((Struct_140aa04d0_unk00*)poseState->unk00)->unk30;
 
-    ArrData* arr1 = (ArrData*)&poseState->unk18;
+    ArrData* arr1 = (ArrData*)&poseState->modelPose;
     int cap1 = arr1->capAndFlags & 0x3FFFFFFF;
     if (cap1 < count) {
         int doubleCap = cap1 * 2;
@@ -41,7 +41,7 @@ extern "C" void sub_140aa04d0(Struct_140a9f000* poseState /* src: GUESS (medium)
     }
     arr1->size = count;
 
-    ArrData* arr0 = (ArrData*)&poseState->unk08;
+    ArrData* arr0 = (ArrData*)&poseState->localPose;
     int cap0 = arr0->capAndFlags & 0x3FFFFFFF;
     if (cap0 < count) {
         int doubleCap = cap0 * 2;
@@ -50,7 +50,7 @@ extern "C" void sub_140aa04d0(Struct_140a9f000* poseState /* src: GUESS (medium)
     }
     arr0->size = count;
 
-    ArrData* arr2 = (ArrData*)&poseState->unk28;
+    ArrData* arr2 = (ArrData*)&poseState->boneFlags;
     int cap2 = arr2->capAndFlags & 0x3FFFFFFF;
     if (cap2 < count) {
         int doubleCap = cap2 * 2;
@@ -64,7 +64,7 @@ extern "C" void sub_140aa04d0(Struct_140a9f000* poseState /* src: GUESS (medium)
     else
         hkaPose_setPoseModelSpace((char*)poseState, pose);
 
-    ArrData* arr3 = (ArrData*)&poseState->unk40;
+    ArrData* arr3 = (ArrData*)&poseState->floatSlots;
     int count2_aligned = (((Struct_140aa04d0_unk00*)poseState->unk00)->unk60 + 3) & ~3;
     if ((arr3->capAndFlags & 0x3FFFFFFF) < count2_aligned) {
         hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, arr3, count2_aligned, 4);

@@ -76,7 +76,7 @@ static_assert(offsetof(ImageSpaceEffectNoise, effectParams) == 0x28, "ImageSpace
 static_assert(offsetof(ImageSpaceEffectNoise, effectTextures) == 0x40, "ImageSpaceEffectNoise layout");
 static_assert(offsetof(ImageSpaceEffectNoise, effectInputs) == 0x58, "ImageSpaceEffectNoise layout");
 static_assert(offsetof(ImageSpaceEffectNoise, effectOutput) == 0x70, "ImageSpaceEffectNoise layout");
-static_assert(offsetof(ImageSpaceEffectNoise, unk88) == 0x88, "ImageSpaceEffectNoise layout");
+static_assert(offsetof(ImageSpaceEffectNoise, usesDynamicResolution) == 0x88, "ImageSpaceEffectNoise layout");
 static_assert(offsetof(ImageSpaceEffectNoise, pad89) == 0x89, "ImageSpaceEffectNoise layout");
 static_assert(offsetof(ImageSpaceEffectNoise, pad8A) == 0x8A, "ImageSpaceEffectNoise layout");
 static_assert(offsetof(ImageSpaceEffectNoise, pad8C) == 0x8C, "ImageSpaceEffectNoise layout");

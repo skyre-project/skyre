@@ -70,14 +70,14 @@ extern "C" GASAsFunctionObject* sub_140d15e20(GASAsFunctionObject* self, GASEnvi
     self->StartPc = start;
     self->Length = length;
     unk10 = (Struct_140d15e20*)((Struct_140d15e20_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->emptyString;
-    ++unk10->unk10;
+    ++unk10->refCount;
     self->Args = 0;
     self->unkA8 = 0;
     self->unkB0 = 0;
     self->unkB8 = 0;
     self->unkC0 = unk10;
-    refCount = unk10->unk10;
-    unk10->unk10 = refCount;
+    refCount = unk10->refCount;
+    unk10->refCount = refCount;
     if (!refCount)
         GASStringNode_ReleaseNode((Obj*)unk10);
     self->Function2Flags = 0;

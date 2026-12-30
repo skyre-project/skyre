@@ -41,9 +41,9 @@ extern "C" unsigned long long sub_140c67630(Struct_140c66710* self /* src: GUESS
     Rec valueRecord;
     long long valuePair;
 
-    int i = hkSerializeMultiMap_hkDataObject_Handle_Copier_PointerPatch_hkMap_getFirstIndex(&self->unk10, &keyCopy);
+    int i = hkSerializeMultiMap_hkDataObject_Handle_Copier_PointerPatch_hkMap_getFirstIndex(&self->pointerPatches, &keyCopy);
     while (i != -1) {
-        Ent* e = ((Ent*)(self->unk10)) + i;
+        Ent* e = ((Ent*)(self->pointerPatches)) + i;
         keyCopy = *(__m128i*)e;
         unsigned long long q1 = keyCopy.m128i_u64[1];
         if ((unsigned char)q1)
@@ -54,7 +54,7 @@ extern "C" unsigned long long sub_140c67630(Struct_140c66710* self /* src: GUESS
         i = e->next;
     }
     keyCopy = *keyIn;
-    hkSerializeMultiMap_hkDataObject_Handle_Copier_PointerPatch_hkMap_removeKey(&self->unk10, &keyCopy);
+    hkSerializeMultiMap_hkDataObject_Handle_Copier_PointerPatch_hkMap_removeKey(&self->pointerPatches, &keyCopy);
     __m128i saved = *object;
     long long node = object->m128i_i64[1];
     keyCopy = saved;
@@ -70,5 +70,5 @@ extern "C" unsigned long long sub_140c67630(Struct_140c66710* self /* src: GUESS
     ((int*)&valuePair)[0] = copy;
     valueRecord.b = valuePair;
     keyCopy = *keyIn;
-    return hkMapBase_hkDataObject_Handle_Copier_LiveObjectInfo_insert(&self->unk38, hkContainerHeapAllocator_s_alloc, &keyCopy, &valueRecord);
+    return hkMapBase_hkDataObject_Handle_Copier_LiveObjectInfo_insert(&self->copiedObjects, hkContainerHeapAllocator_s_alloc, &keyCopy, &valueRecord);
 }

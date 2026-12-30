@@ -1230,9 +1230,9 @@ void BGSScene::RunScene() {
     }
     Struct_1403a7970* step = (Struct_1403a7970*)((char**)this->phases.data)[stepIdx];  // src: GUESS (medium)
     if (!step) return;
-    if (step->unk10 == 0) {
+    if (step->isRunning == 0) {
         if (BGSScenePhase_StartPhase(step, this, stepIdx)) return;
-        if (step->unk11 != 0) return;
+        if (step->isWaitingForScript != 0) return;
     } else {
         // evaluate the step's pre-condition list (ProcessAliasedRef per entry)
         StepCtx ctx;  // src: GUESS (medium)

@@ -448,8 +448,8 @@ long long* BSResourceNiBinaryStream::Construct_140f012f0(Struct_1404271e0* strea
     SKD_FN(140f012f0);
     NiBinaryStream_ctor(this);
     *((long long*)this) = (long long)vtbl_141a4acd0;
-    *(long long*)&this->stream = (long long)stream->unk00;
-    BSResource__StreamBase* streamBase = (BSResource__StreamBase*)stream->unk00;  // src: GUESS (low) (stream's shared-object pointer)
+    *(long long*)&this->stream = (long long)stream->stream;
+    BSResource__StreamBase* streamBase = (BSResource__StreamBase*)stream->stream;  // src: GUESS (low) (stream's shared-object pointer)
     if (streamBase != 0) {
         // addref: lock-free add of 0x1000 to the refcount field
         int observedFlags = streamBase->flags;
@@ -471,7 +471,7 @@ long long* BSResourceNiBinaryStream::Construct_140f012f0(Struct_1404271e0* strea
     unsigned savedTlsFlags = *tlsFlags;  // src: GUESS (low)
     *tlsFlags = 10;
 
-    Struct_140f012f0_plVar6* bufferBlock = (Struct_140f012f0_plVar6*)stream->unk00;
+    Struct_140f012f0_plVar6* bufferBlock = (Struct_140f012f0_plVar6*)stream->stream;
     if (buffered == '\0') {
         unsigned bufferSize = (writeMode == '\0') ? 8 : 0xe;
         unsigned currentMode;
@@ -488,10 +488,10 @@ long long* BSResourceNiBinaryStream::Construct_140f012f0(Struct_1404271e0* strea
         } while ((unsigned)_InterlockedCompareExchange((long*)&bufferBlock->currentMode, currentMode | 8, currentMode) != currentMode);
         ((BSResource__Stream*)bufferBlock)->DoOpen();  // class: RECORDED (receiver seen in the original game)
 
-        if (writeMode == '\0' || (*(unsigned char*)((long long)stream->unk00 + 0x10) & 1) != 0) {
+        if (writeMode == '\0' || (*(unsigned char*)((long long)stream->stream + 0x10) & 1) != 0) {
             bufferSize = 0x10000;
         } else {
-            bufferSize = *(unsigned*)((long long)stream->unk00 + 8);
+            bufferSize = *(unsigned*)((long long)stream->stream + 8);
             if (bufferSize == 0)
                 goto LAB_1475;
         }
@@ -503,8 +503,8 @@ long long* BSResourceNiBinaryStream::Construct_140f012f0(Struct_1404271e0* strea
         }
         if (bufferBlock != 0) {
             *(long long*)&this->buffer = (long long)bufferBlock;
-            unsigned uVar2b = *(unsigned*)((long long)stream->unk00 + 0x10);
-            *(long long*)bufferBlock = (long long)stream->unk00;
+            unsigned uVar2b = *(unsigned*)((long long)stream->stream + 0x10);
+            *(long long*)bufferBlock = (long long)stream->stream;
             bufferBlock->unk08 = 0;
             *(long long*)&bufferBlock->currentMode = 0;
             bufferBlock->unk18 = 0;

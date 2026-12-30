@@ -32,16 +32,16 @@ extern "C" void* sub_141195b60(void** self /* src: GUESS (medium) */, char flags
     Struct_141195ad0* child = (Struct_141195ad0*)((Struct_Scaleform_vftable_with_ScalarDeletingDestructor_ReleaseMember*)self)->unk10;  // src: GUESS (medium) member at +0x10
     *self = Scaleform_vftable_with_ScalarDeletingDestructor_ReleaseMember;  // reset vtable
     if (child) {
-        if (child->unk10) {
-            int remaining = ((int (*)(void*))(*(const GFile_vtbl**)child->unk00)->Tell)(child->unk00);  // src: GUESS (low) count from virtual call; class: GUESS (confidence: medium) (read, not recorded)
-            ((void (*)(void*, int, int))(*(const GFile_vtbl**)child->unk00)->Seek)(child->unk00, remaining - child->unk10, 0);  // class: GUESS (confidence: medium) (read, not recorded)
+        if (child->unreadByteCount) {
+            int remaining = ((int (*)(void*))(*(const GFile_vtbl**)child->sourceFile)->Tell)(child->sourceFile);  // src: GUESS (low) count from virtual call; class: GUESS (confidence: medium) (read, not recorded)
+            ((void (*)(void*, int, int))(*(const GFile_vtbl**)child->sourceFile)->Seek)(child->sourceFile, remaining - child->unreadByteCount, 0);  // class: GUESS (confidence: medium) (read, not recorded)
             child = (Struct_141195ad0*)((Struct_Scaleform_vftable_with_ScalarDeletingDestructor_ReleaseMember*)self)->unk10;
         }
         inflateEnd(((Struct_141195b60_child*)child)->unk08);
         Struct_141195ad0* holder = (Struct_141195ad0*)((Struct_Scaleform_vftable_with_ScalarDeletingDestructor_ReleaseMember*)self)->unk10;  // src: GUESS (low) reloaded member
         if (holder) {
-            if (holder->unk00)
-                RefCountImpl_Release(holder->unk00);
+            if (holder->sourceFile)
+                RefCountImpl_Release(holder->sourceFile);
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, holder);
         }
     }

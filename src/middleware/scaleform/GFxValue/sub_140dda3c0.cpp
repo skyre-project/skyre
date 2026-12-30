@@ -160,8 +160,8 @@ extern "C" char sub_140dda3c0(GFxButtonRecord* buttonRecord /* src: GUESS (mediu
         if (n) {
             Struct_140d7c720* v = (Struct_140d7c720*)buttonRecord;
             GArrayData_Resize_36ed0((long long*)v, 0);
-            unsigned long long cnt = v->unk08;
-            unsigned long long cap = v->unk10;
+            unsigned long long cnt = v->filterCount;
+            unsigned long long cap = v->filterCapacity;
             unsigned long long want = (unsigned long long)n + cnt;
             if (want >= cnt) {
                 if (want >= cap)
@@ -169,8 +169,8 @@ extern "C" char sub_140dda3c0(GFxButtonRecord* buttonRecord /* src: GUESS (mediu
             } else if (want < (cap >> 1)) {
                 GArrayDataBase_Reserve_36d40(v, v, want);
             }
-            v->unk08 = (long long)want;
-            GArray_CopyFilterDescs((char*)&((Struct_140dda3c0_unk00_el*)v->unk00)[cnt], n, arr);
+            v->filterCount = (long long)want;
+            GArray_CopyFilterDescs((char*)&((Struct_140dda3c0_unk00_el*)v->filters)[cnt], n, arr);
         }
     }
     if (flags & 0x20) {

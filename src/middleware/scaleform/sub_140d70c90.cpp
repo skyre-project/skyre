@@ -51,15 +51,15 @@ extern "C" void sub_140d70c90(GLongFormatter* self, bool negative) {
         char* unk20 = (char*)parentFmt->locale;
         Struct_140d70c90_v6* localeData = (Struct_140d70c90_v6*)(*(void* (**)(void*))(*(char**)unk20 + 0x10))(unk20);
         if (negative) {
-            self->unk28 = AppendCharLeft(((Struct_140d70c90_a1_2*)self)->digitBuffer, self->unk28, localeData->negativeSign);
-        } else if ((signed char)self->unk25 < 0) {
-            self->unk28 = AppendCharLeft(((Struct_140d70c90_a1_2*)self)->digitBuffer, self->unk28, localeData->positiveSign);
+            self->textStart = AppendCharLeft(((Struct_140d70c90_a1_2*)self)->digitBuffer, self->textStart, localeData->negativeSign);
+        } else if ((signed char)self->separatorAndSign < 0) {
+            self->textStart = AppendCharLeft(((Struct_140d70c90_a1_2*)self)->digitBuffer, self->textStart, localeData->positiveSign);
         }
     } else if (negative) {
-        --*(char**)&self->unk28;
-        *((char*)self->unk28) = 0x2d;
-    } else if ((signed char)self->unk25 < 0) {
-        --*(char**)&self->unk28;
-        *((char*)self->unk28) = 0x2b;
+        --*(char**)&self->textStart;
+        *((char*)self->textStart) = 0x2d;
+    } else if ((signed char)self->separatorAndSign < 0) {
+        --*(char**)&self->textStart;
+        *((char*)self->textStart) = 0x2b;
     }
 }

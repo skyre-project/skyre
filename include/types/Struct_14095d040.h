@@ -10,15 +10,15 @@
 
 struct Struct_14095d040 {
     unsigned char _pad_0[0x10];
-    void* unk10;                              // 10
-    uint16_t unk18;                           // 18
-    uint16_t unk1A;                           // 1A
+    void* messageText;                        // 10  // src: GUESS (confidence: medium) (buffer allocated for the message the dialog shows)
+    uint16_t textLength;                      // 18  // src: GUESS (confidence: medium) (length of the message, zero when nothing fits)
+    uint16_t textCapacity;                    // 1A  // src: GUESS (confidence: medium) (size of the allocated message buffer)
     unsigned char _pad_1C[0x24];
-    void* unk40;                              // 40
+    void* callback;                           // 40  // src: GUESS (confidence: medium) (ref-counted callback stored with the dialog, old one released)
 };
 
 static_assert(sizeof(Struct_14095d040) == 0x48, "Struct_14095d040 layout");
-static_assert(offsetof(Struct_14095d040, unk10) == 0x10, "Struct_14095d040 layout");
-static_assert(offsetof(Struct_14095d040, unk18) == 0x18, "Struct_14095d040 layout");
-static_assert(offsetof(Struct_14095d040, unk1A) == 0x1A, "Struct_14095d040 layout");
-static_assert(offsetof(Struct_14095d040, unk40) == 0x40, "Struct_14095d040 layout");
+static_assert(offsetof(Struct_14095d040, messageText) == 0x10, "Struct_14095d040 layout");
+static_assert(offsetof(Struct_14095d040, textLength) == 0x18, "Struct_14095d040 layout");
+static_assert(offsetof(Struct_14095d040, textCapacity) == 0x1A, "Struct_14095d040 layout");
+static_assert(offsetof(Struct_14095d040, callback) == 0x40, "Struct_14095d040 layout");

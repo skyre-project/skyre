@@ -29,7 +29,7 @@ extern "C" char DAT_14331c45c[];
 extern "C" char DAT_14331c460[];
 
 extern "C" void sub_14121fc10(Struct_14121fc10* elemArray /* src: GUESS (medium) */, unsigned startIndex /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
-    Struct_14121fc10_elem* elem = &((Struct_14121fc10_elem*)elemArray->unk00)[(unsigned long long)startIndex];  // src: GUESS (medium) element pointer, 0x40-byte stride
+    Struct_14121fc10_elem* elem = &((Struct_14121fc10_elem*)elemArray->entries)[(unsigned long long)startIndex];  // src: GUESS (medium) element pointer, 0x40-byte stride
     for (u64 remaining = count; remaining; --remaining, ++elem) {  // src: GUESS (high) loop over count elements
         elem->unk00 = *(float*)NiPoint3_ZERO;
         elem->unk04 = *(float*)g_HighProcessData_ctor_float;

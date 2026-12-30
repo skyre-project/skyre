@@ -38,7 +38,7 @@ extern "C" bool sub_1407bb940(Opaque_1407bb940_arr* arr, unsigned newCount /* sr
     unsigned cap;  // src: GUESS (high) current capacity (+0x8)
     if (newCount == 0)
         goto done;
-    count = self->unk10;
+    count = self->count;
     if (newCount == count)
         goto done;
     cap = self->unk08;
@@ -50,7 +50,7 @@ extern "C" bool sub_1407bb940(Opaque_1407bb940_arr* arr, unsigned newCount /* sr
             ok = BSTArrayHeapAllocator_Allocate(arr, newCount, 0x24);
         if (!ok)
             return false;
-        BSTArray_ConstructDefaultItems_bb900(arr, self->unk10, want - self->unk10);
+        BSTArray_ConstructDefaultItems_bb900(arr, self->count, want - self->count);
         goto done;
     }
     if (newCount < count)
@@ -58,7 +58,7 @@ extern "C" bool sub_1407bb940(Opaque_1407bb940_arr* arr, unsigned newCount /* sr
     {
         // Zero-fill the newly added slots.
         u64 k = newCount - count;  // src: GUESS (medium) number of new slots
-        Struct_1407bb940_elem* elem = (Struct_1407bb940_elem*)((unsigned char*)(self->unk00) + (unsigned long long)count * 0x24);  // src: GUESS (medium) current slot pointer
+        Struct_1407bb940_elem* elem = (Struct_1407bb940_elem*)((unsigned char*)(self->records) + (unsigned long long)count * 0x24);  // src: GUESS (medium) current slot pointer
         if (k != 0) {
             do {
                 *(unsigned*)elem = 0;
@@ -70,6 +70,6 @@ extern "C" bool sub_1407bb940(Opaque_1407bb940_arr* arr, unsigned newCount /* sr
         }
     }
 done:
-    self->unk10 = want;
+    self->count = want;
     return ok;
 }

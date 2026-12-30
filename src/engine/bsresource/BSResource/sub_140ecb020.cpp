@@ -80,7 +80,7 @@ extern "C" bool BSResource_BPlusTree_KeyLessThan(const void* key, const void* en
 
 namespace {
 static __forceinline unsigned long long Pack(Struct_140ec9c20* p) {
-    return (unsigned long long)p->unk04 << 32 | p->unk00;
+    return (unsigned long long)p->extension << 32 | p->fileHash;
 }
 }
 
@@ -107,7 +107,7 @@ extern "C" unsigned char sub_140ecb020(Struct_140ecb020_tree* tree /* src: GUESS
                 do {
                     mid = (unsigned)(hi + (unsigned)lo) >> 1;
                     Struct_140ecb020_e* entry = (Struct_140ecb020_e*)&((Struct_140ecb020_a1_el*)inner)[(unsigned long long)mid];  // src: GUESS (medium) (12-byte key at mid)
-                    if (key->unk08 == entry->directoryHash && Pack((Struct_140ec9c20*)entry) == Pack((Struct_140ec9c20*)key)) break;
+                    if (key->directoryHash == entry->directoryHash && Pack((Struct_140ec9c20*)entry) == Pack((Struct_140ec9c20*)key)) break;
                     if (BSResource_BPlusTree_KeyLessThan(key, entry) == 0) {
                         lo = mid + 1;
                         mid = hi;
@@ -141,7 +141,7 @@ extern "C" unsigned char sub_140ecb020(Struct_140ecb020_tree* tree /* src: GUESS
             F_(unsigned, cur, level * 4 + 0x80) = mid;
             Struct_140ecb020_e* e;  // src: GUESS (low) (leaf entry at the final slot)
             if (count <= mid ||
-                (e = (Struct_140ecb020_e*)(F_(char*, node, (unsigned long long)mid * 8)), e->directoryHash != key->unk08) ||
+                (e = (Struct_140ecb020_e*)(F_(char*, node, (unsigned long long)mid * 8)), e->directoryHash != key->directoryHash) ||
                 (found = 1, Pack((Struct_140ec9c20*)e) != Pack((Struct_140ec9c20*)key)))
                 found = 0;
             nextLevel = (unsigned)((int)level + 1);

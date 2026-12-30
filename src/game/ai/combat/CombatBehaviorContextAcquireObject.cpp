@@ -51,7 +51,7 @@ void* CombatBehaviorContextAcquireObject::LoadGame(BGSLoadGameBuffer* stream /* 
     SKD_FN(140876280);
     Struct_140875cb0* self /* src: GUESS (medium) */ = (Struct_140875cb0*)this;
     CombatAcquireItem_LoadGame(self, stream);
-    CombatAcquireItem_LoadGame(&self->unk18[0], stream);
+    CombatAcquireItem_LoadGame(&self->secondaryItem[0], stream);
     CombatProjectileAimController* newRef = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile Struct_140876280_oldRef* oldRef = (Struct_140876280_oldRef*)self->unk30;  // src: GUESS (medium)
     if ((void*)oldRef != newRef) {

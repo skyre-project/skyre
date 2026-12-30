@@ -36,7 +36,7 @@ extern "C" void sub_141083040(Struct_141083040_owner* owner /* src: GUESS (mediu
         Struct_140b4b0c0* inner = (Struct_140b4b0c0*)owner->unk10;  // src: GUESS (medium) object at +0x10 of owner
         if (inner) {
             CleanupGuard guard;  // src: GUESS (medium) RAII cleanup for the child
-            Struct_141083040_child* child = (Struct_141083040_child*)inner->unk10;  // src: GUESS (medium) child at +0x10 of inner
+            Struct_141083040_child* child = (Struct_141083040_child*)inner->world;  // src: GUESS (medium) child at +0x10 of inner
             guard.p = (char*)child;
             guard.st = 1;
             if (child) {

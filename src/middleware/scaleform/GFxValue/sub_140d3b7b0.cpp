@@ -8,13 +8,13 @@ extern "C" void GArrayDataBase_Reserve_3b710(Struct_140d3b710* rcx, void* rdx, u
 
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140d3b7b0(Struct_140d3b710* self, unsigned long long n) {
-    unsigned long long oldSize = self->unk08;
+    unsigned long long oldSize = self->entryCount;
     if (n >= oldSize) {
-        if (n < (unsigned long long)self->unk10)
+        if (n < (unsigned long long)self->entryCapacity)
             goto set_size;
         GArrayDataBase_Reserve_3b710(self, self, n + (n >> 2));
     } else {
-        void** tailSlot = (void**)(&((unsigned long long*)self->unk00)[oldSize - 1]);
+        void** tailSlot = (void**)(&((unsigned long long*)self->entries)[oldSize - 1]);
         unsigned long long cnt = oldSize - n;
         if (oldSize != n) {
             do {
@@ -24,14 +24,14 @@ extern "C" void sub_140d3b7b0(Struct_140d3b710* self, unsigned long long n) {
                 --cnt;
             } while (cnt);
         }
-        if (n < ((unsigned long long)self->unk10 >> 1))
+        if (n < ((unsigned long long)self->entryCapacity >> 1))
             GArrayDataBase_Reserve_3b710(self, self, n);
     }
 set_size:
-    self->unk08 = n;
+    self->entryCount = n;
     if (n > oldSize) {
         unsigned long long cnt = n - oldSize;
         if (cnt)
-            __stosq(&((unsigned long long*)self->unk00)[oldSize], 0, cnt);
+            __stosq(&((unsigned long long*)self->entries)[oldSize], 0, cnt);
     }
 }

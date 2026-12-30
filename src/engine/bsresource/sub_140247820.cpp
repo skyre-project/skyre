@@ -86,7 +86,7 @@ extern "C" uint32_t sub_140247820(Struct_140245e00* ctx /* src: GUESS (low) */,
                 continue;
             } else {
                 // ctx+0x160 holds a count; zero means nothing left to wait on
-                if (ctx->unk160 == nullptr) {
+                if (ctx->streamLocation == nullptr) {
                     return 1;
                 }
                 state = _InterlockedCompareExchange((volatile long*)&slot->refCount, 0x10000001, 1);

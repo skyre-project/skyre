@@ -10,17 +10,17 @@
 
 struct Struct_1404229c0 {
     unsigned char _pad_0[0x4];
-    int32_t unk04;                            // 04
-    int32_t unk08;                            // 08
-    uint32_t unk0C;                           // 0C
-    void* unk10;                              // 10
+    int32_t capacity;                         // 04  // src: GUESS (confidence: medium) (bucket number, minus one gives the mask)
+    int32_t freeCount;                        // 08  // src: GUESS (confidence: medium) (lowered for each inserted entry)
+    uint32_t lastFree;                        // 0C  // src: GUESS (confidence: medium) (position where search for a free entry goes on)
+    void* sentinel;                           // 10  // src: GUESS (confidence: medium) (end marker that stops the chain walk)
     unsigned char _pad_18[0x300];
-    void* unk318;                             // 318
+    void* entries;                            // 318  // src: GUESS (confidence: medium) (base of the hash entries)
 };
 
 static_assert(sizeof(Struct_1404229c0) == 0x320, "Struct_1404229c0 layout");
-static_assert(offsetof(Struct_1404229c0, unk04) == 0x04, "Struct_1404229c0 layout");
-static_assert(offsetof(Struct_1404229c0, unk08) == 0x08, "Struct_1404229c0 layout");
-static_assert(offsetof(Struct_1404229c0, unk0C) == 0x0C, "Struct_1404229c0 layout");
-static_assert(offsetof(Struct_1404229c0, unk10) == 0x10, "Struct_1404229c0 layout");
-static_assert(offsetof(Struct_1404229c0, unk318) == 0x318, "Struct_1404229c0 layout");
+static_assert(offsetof(Struct_1404229c0, capacity) == 0x04, "Struct_1404229c0 layout");
+static_assert(offsetof(Struct_1404229c0, freeCount) == 0x08, "Struct_1404229c0 layout");
+static_assert(offsetof(Struct_1404229c0, lastFree) == 0x0C, "Struct_1404229c0 layout");
+static_assert(offsetof(Struct_1404229c0, sentinel) == 0x10, "Struct_1404229c0 layout");
+static_assert(offsetof(Struct_1404229c0, entries) == 0x318, "Struct_1404229c0 layout");

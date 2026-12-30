@@ -78,16 +78,16 @@ struct Pair16 {
 }
 
 extern "C" long long sub_1404e2d70(Struct_1404e2a80* self /* src: GUESS (medium) */) {
-    int bucketCount = self->unk04;  // src: GUESS (medium)
-    char* oldEntries = (char*)self->unk618;  // src: GUESS (medium)
+    int bucketCount = self->capacity;  // src: GUESS (medium)
+    char* oldEntries = (char*)self->entries;  // src: GUESS (medium)
     unsigned long long result = (unsigned)(2 * bucketCount);
     if (!bucketCount)
         result = 0x40;
-    self->unk04 = result;
+    self->capacity = result;
     Struct_1404e2d70_newEntries* newEntries = (Struct_1404e2d70_newEntries*)&self->unk18;  // src: GUESS (medium)
-    self->unk08 = result;
-    *(char**)&self->unk618 = (char*)newEntries;
-    self->unk0C = result;
+    self->freeCount = result;
+    *(char**)&self->entries = (char*)newEntries;
+    self->lastFree = result;
     if (newEntries && (unsigned)result) {
         // Clear the next pointer of every new bucket.
         unsigned long long* cursor = &newEntries->next;  // src: GUESS (medium)
@@ -104,28 +104,28 @@ extern "C" long long sub_1404e2d70(Struct_1404e2a80* self /* src: GUESS (medium)
             --bucketCount;
             if (oldEntry->freeSlot) {
                 BSCRC32_CRC_4Bytes(&oldHash, *(unsigned*)oldEntry);
-                char* entries = (char*)self->unk618;  // src: GUESS (medium)
+                char* entries = (char*)self->entries;  // src: GUESS (medium)
                 if (entries) {
-                    int mask = self->unk04 - 1;  // src: GUESS (medium)
+                    int mask = self->capacity - 1;  // src: GUESS (medium)
                     Struct_1404e2d70_bucket* bucket = (Struct_1404e2d70_bucket*)(entries + 0x18LL * (oldHash & (unsigned)mask));  // src: GUESS (medium)
                     if (bucket->freeSlot) {
-                        int freeCount = self->unk08;  // src: GUESS (low)
+                        int freeCount = self->freeCount;  // src: GUESS (low)
                         Struct_1404e2d70_freeSlot* freeSlot = 0;  // src: GUESS (low)
                         if (freeCount) {
-                            unsigned freeIdx = self->unk0C;  // src: GUESS (low)
+                            unsigned freeIdx = self->lastFree;  // src: GUESS (low)
                             Struct_1404e2d70_candidate* candidate;  // src: GUESS (low)
                             do {
                                 freeIdx = (unsigned)mask & (freeIdx - 1);
-                                self->unk0C = freeIdx;
+                                self->lastFree = freeIdx;
                                 candidate = (Struct_1404e2d70_candidate*)(entries + 0x18LL * freeIdx);
                                 if (candidate->next)
                                     candidate = (Struct_1404e2d70_candidate*)freeSlot;
                                 freeSlot = (Struct_1404e2d70_freeSlot*)candidate;
                             } while (!candidate);
-                            self->unk08 = freeCount - 1;
+                            self->freeCount = freeCount - 1;
                         }
                         BSCRC32_CRC_4Bytes(&newHash, bucket->key);
-                        Struct_1404e2d70_prevBucket* prevBucket = (Struct_1404e2d70_prevBucket*)(entries + 0x18LL * (newHash & (unsigned)(self->unk04 - 1)));  // src: GUESS (medium)
+                        Struct_1404e2d70_prevBucket* prevBucket = (Struct_1404e2d70_prevBucket*)(entries + 0x18LL * (newHash & (unsigned)(self->capacity - 1)));  // src: GUESS (medium)
                         if ((char*)bucket == (char*)prevBucket) {
                             if (freeSlot) {
                                 *(Pair16*)freeSlot = *(Pair16*)oldEntry;
@@ -157,15 +157,15 @@ extern "C" long long sub_1404e2d70(Struct_1404e2a80* self /* src: GUESS (medium)
                             prevBucket->next = (char*)freeSlot;
                             *(Pair16*)bucket = *(Pair16*)oldEntry;
                             *(unsigned long long*)&bucket->freeSlot = oldEntry->freeSlot;
-                            result = self->unk10;
+                            result = self->sentinel;
                             *(unsigned long long*)&bucket->freeSlot = result;
                         }
                     } else {
                         *(Pair16*)bucket = *(Pair16*)oldEntry;
                         *(unsigned long long*)&bucket->freeSlot = oldEntry->freeSlot;
-                        result = self->unk10;
+                        result = self->sentinel;
                         *(unsigned long long*)&bucket->freeSlot = result;
-                        (*(int*)&self->unk08)--;
+                        (*(int*)&self->freeCount)--;
                     }
                 }
             }

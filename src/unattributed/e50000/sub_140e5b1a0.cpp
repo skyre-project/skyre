@@ -22,12 +22,12 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140e5b1a0(Struct_140e5b0c0* recordBlock /* src: GUESS (medium) */) {
-    Struct_140e5b1a0_block* block = (Struct_140e5b1a0_block*)recordBlock->unk00;  // src: GUESS (medium) the record block base
-    if (recordBlock->unk00) {
+    Struct_140e5b1a0_block* block = (Struct_140e5b1a0_block*)recordBlock->table;  // src: GUESS (medium) the record block base
+    if (recordBlock->table) {
         s64 offset = 0;  // src: GUESS (high) byte offset into the 0x20-byte records
         long long remaining = block->unk08 + 1;  // src: GUESS (medium) count stored at +8, plus one
         do {
-            char* record = (char*)recordBlock->unk00;  // src: GUESS (medium) current record block
+            char* record = (char*)recordBlock->table;  // src: GUESS (medium) current record block
             if (*(long long*)(record + offset + 0x10) != -2) {  // -2 marks a record already released
                 Opaque_140e5b1a0_payload* payload = (Opaque_140e5b1a0_payload*)*(void**)(record + offset + 0x28);  // src: GUESS (medium) owned payload pointer
                 if (payload)
@@ -38,8 +38,8 @@ extern "C" long long sub_140e5b1a0(Struct_140e5b0c0* recordBlock /* src: GUESS (
             --remaining;
         } while (remaining);
         GMemoryHeap* manager = GMemory_pGlobalHeap;  // src: GUESS (medium) global manager whose slot 0x60 takes the block
-        block = (Struct_140e5b1a0_block*)((long long (*)(void*, void*))manager->vtbl->Free)(manager, (char*)recordBlock->unk00);
-        *(char**)&recordBlock->unk00 = 0;
+        block = (Struct_140e5b1a0_block*)((long long (*)(void*, void*))manager->vtbl->Free)(manager, (char*)recordBlock->table);
+        *(char**)&recordBlock->table = 0;
     }
     return (long long)block;  // src: GUESS (low)
 }

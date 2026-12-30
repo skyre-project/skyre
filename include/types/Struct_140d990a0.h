@@ -10,12 +10,12 @@
 
 
 struct Struct_140d990a0 {
-    void* unk00;                              // 00
-    int64_t unk08;                            // 08  std::int64_t
-    void* unk10;                              // 10
+    void* ranges;                             // 00  // src: GUESS (confidence: medium) (storage of the range array, entries are moved inside it)
+    int64_t rangeCount;                       // 08  std::int64_t  // src: GUESS (confidence: medium) (number of ranges, compared with an index)
+    void* rangeCapacity;                      // 10  // src: GUESS (confidence: medium) (capacity set by the reserve function)
 };
 
 static_assert(sizeof(Struct_140d990a0) == 0x18, "Struct_140d990a0 layout");
-static_assert(offsetof(Struct_140d990a0, unk00) == 0x00, "Struct_140d990a0 layout");
-static_assert(offsetof(Struct_140d990a0, unk08) == 0x08, "Struct_140d990a0 layout");
-static_assert(offsetof(Struct_140d990a0, unk10) == 0x10, "Struct_140d990a0 layout");
+static_assert(offsetof(Struct_140d990a0, ranges) == 0x00, "Struct_140d990a0 layout");
+static_assert(offsetof(Struct_140d990a0, rangeCount) == 0x08, "Struct_140d990a0 layout");
+static_assert(offsetof(Struct_140d990a0, rangeCapacity) == 0x10, "Struct_140d990a0 layout");

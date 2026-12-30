@@ -20,11 +20,11 @@ extern "C" long long* sub_1405759c0(GFxValue* a, Struct_1405759c0* b) {
             a->pObjectInterface = 0;
         }
         a->Type = b->unk08;
-        (*(long long*)&a->Value) = b->unk10;
+        (*(long long*)&a->Value) = b->managedObject;
         if (Bit6(b->unk08) & 1) {
             long long x = b->unk00;
             *(long long*)&a->pObjectInterface = x;
-            GFxValue_ObjectInterface_ObjectAddRef((void*)x, a, (void*)b->unk10);
+            GFxValue_ObjectInterface_ObjectAddRef((void*)x, a, (void*)b->managedObject);
         }
     }
     return (long long*)a;

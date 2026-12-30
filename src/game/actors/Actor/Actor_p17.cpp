@@ -1625,8 +1625,8 @@ bool Actor::IsAngryWithPlayer() {
                         } else {
                             handle = BSUntypedPointerHandle_16_10_hNull;
                         }
-                        for (; itemNode; itemNode = itemNode->unk08) {
-                            Opaque_140690eb0_inventoryItem* inventoryItem = (Opaque_140690eb0_inventoryItem*)itemNode->unk00;  // src: GUESS (medium) (list entry)
+                        for (; itemNode; itemNode = itemNode->next) {
+                            Opaque_140690eb0_inventoryItem* inventoryItem = (Opaque_140690eb0_inventoryItem*)itemNode->item;  // src: GUESS (medium) (list entry)
                             if (!inventoryItem) break;
                             unsigned itemHandle = handle;  // src: GUESS (low) (copy passed by pointer)
                             if (Crime_DoesActorKnowaboutCrime(inventoryItem, &itemHandle)) {

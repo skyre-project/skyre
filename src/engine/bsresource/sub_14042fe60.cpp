@@ -189,7 +189,7 @@ extern "C" unsigned int sub_14042fe60(EntryDB* db, const char* path, Entry* entr
     using namespace entry_db;
     int state = 0;
     const unsigned int result = sub_140430370(db, entry, &state);
-    Entry*& held = (Entry*&)holder->unk00;
+    Entry*& held = (Entry*&)holder->entry;
     if (entry != held) {
         Entry* const old = held;
         held = entry;

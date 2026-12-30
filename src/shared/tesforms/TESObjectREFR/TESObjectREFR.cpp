@@ -4484,14 +4484,14 @@ void TESObjectREFR::StopCurrentDialogue() {
     SKD_FN(1402e6eb0);
     // the lookup takes the extraList block (+0x70) and returns the owner of a BSSoundHandle at +0x28
     Struct_1402e6e50* soundOwner = (Struct_1402e6e50*)ExtraDataList_GetExtraDataByType(&this->extraList);  // src: GUESS (medium)
-    if (soundOwner && BSSoundHandle_IsValid((int*)&soundOwner->unk28)) {
-        if (BSSoundHandle_IsPlaying(&soundOwner->unk28))
-            BSSoundHandle_Stop(&soundOwner->unk28);
-        BSSoundHandle_NonForwardingRelease(&soundOwner->unk28);
-        soundOwner->unk28 = *(unsigned int*)BSSoundHandle_NullHandle;
-        soundOwner->unk2C = *(unsigned char*)g_PlayerCharacter_flag_3;
-        soundOwner->unk30 = *(unsigned int*)g_PlayerCharacter_int;
-        soundOwner->unk18 = 1;
+    if (soundOwner && BSSoundHandle_IsValid((int*)&soundOwner->soundId)) {
+        if (BSSoundHandle_IsPlaying(&soundOwner->soundId))
+            BSSoundHandle_Stop(&soundOwner->soundId);
+        BSSoundHandle_NonForwardingRelease(&soundOwner->soundId);
+        soundOwner->soundId = *(unsigned int*)BSSoundHandle_NullHandle;
+        soundOwner->assumeSuccess = *(unsigned char*)g_PlayerCharacter_flag_3;
+        soundOwner->soundState = *(unsigned int*)g_PlayerCharacter_int;
+        soundOwner->isVoicePaused = 1;
     }
 }
 
@@ -5744,10 +5744,10 @@ __forceinline void RemoveLight(TESObjectREFR* ref) {
     Struct_1402ddd00* light = ExtraDataList_GetLight((BaseExtraList*)&ref->extraList);
     if (!light)
         return;
-    if (light->unk00) {
-        ShadowSceneNode_RemoveLight_0cff0(g_pMainShadowSceneNode, light->unk00);
-        if (NiRefObject* old = (NiRefObject*)light->unk00) {
-            light->unk00 = nullptr;
+    if (light->light) {
+        ShadowSceneNode_RemoveLight_0cff0(g_pMainShadowSceneNode, light->light);
+        if (NiRefObject* old = (NiRefObject*)light->light) {
+            light->light = nullptr;
             refs::Release(old);
         }
     }
@@ -7367,15 +7367,15 @@ long long TESObjectREFR::ResetInventory(char isLeveledOnly /* src: GUESS (high) 
                         TESObjectREFR_TrySet3D(refObj, 0, false);
                     }
                 }
-                Struct_140676610* nextNode = list->unk08;  // src: GUESS (medium) next node in the list
+                Struct_140676610* nextNode = list->next;  // src: GUESS (medium) next node in the list
                 if (nextNode) {
-                    list->unk08 = nextNode->unk08;
-                    list->unk00 = nextNode->unk00;
-                    nextNode->unk08 = 0;
-                    nextNode->unk00 = 0;
+                    list->next = nextNode->next;
+                    list->itemHandle = nextNode->itemHandle;
+                    nextNode->next = 0;
+                    nextNode->itemHandle = 0;
                     operator_delete_sized(nextNode, 0x10);
                 } else {
-                    list->unk00 = 0;
+                    list->itemHandle = 0;
                 }
                 if (refObj) {
                     long newRefCount = _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) - 1;  // src: GUESS (medium) refcount after decrement

@@ -975,11 +975,11 @@ unsigned int BGSTerrainManager::KillSDM() {
 
     Struct_140516c90* singleton = (Struct_140516c90*)(*(void**)&BGSTerrainManager_pUpdateManager);  // src: GUESS (low) global object torn down below
     if (singleton) {
-        if (singleton->unk00 != 0) {
+        if (singleton->queuedUpdates != 0) {
             ((void (*)(void* holder /* src: GUESS (low) */))BSTArrayHeapAllocator_Deallocate)(singleton);
-            singleton->unk10 = 0;
+            singleton->queuedUpdateCount = 0;
         } else {
-            BSTArrayBase_dtor_e0ca0(&singleton->unk10);
+            BSTArrayBase_dtor_e0ca0(&singleton->queuedUpdateCount);
         }
         BSTArrayHeapAllocator_dtor(singleton);
         ((void (*)(void* block, unsigned long long size))operator_delete_sized)(singleton, 0x18);

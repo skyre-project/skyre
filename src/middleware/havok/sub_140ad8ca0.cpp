@@ -195,7 +195,7 @@ __forceinline char* TlsAlloc(unsigned sz) {
 }
 __forceinline void Push(char* self, char* obj) {
     hkReferencedObject_AddReference(obj);
-    ArrData* arr = (ArrData*)&((hkbWorld*)self)->unk10;
+    ArrData* arr = (ArrData*)&((hkbWorld*)self)->sceneModifiers;
     if (arr->count == (int)(arr->cap & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, arr, 8);
     void** slot = arr->data + arr->count;
@@ -215,15 +215,15 @@ extern "C" char* sub_140ad8ca0(hkbWorld* self, Struct_140ad8ca0_a2* cinfo /* nam
     char* unk10 = 0;
     *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;
     (*(void**)self) = hkbWorld_vftable;
-    self->unk10 = 0;
-    self->unk18 = 0;
-    self->unk1C = 0x80000000;
-    self->unk20 = 0;
-    self->unk28 = 0;
-    self->unk2C = 0x80000000;
-    self->unk30 = 0;
-    self->unk38 = 0;
-    self->unk3C = 0x80000000;
+    self->sceneModifiers = 0;
+    self->sceneModifierCount = 0;
+    self->sceneModifierCapacity = 0x80000000;
+    self->characters = 0;
+    self->characterCount = 0;
+    self->characterCapacity = 0x80000000;
+    self->listeners = 0;
+    self->listenerCount = 0;
+    self->listenerCapacity = 0x80000000;
     self->unk48 = 0;
     self->unk58 = 0;
     self->unk40 = 0;
@@ -253,9 +253,9 @@ extern "C" char* sub_140ad8ca0(hkbWorld* self, Struct_140ad8ca0_a2* cinfo /* nam
     hkCachedHashMap_ctor_b5560((void**)&self->unk108);
 
     (*(__m128*)&self->unk120) = *(__m128*)cinfo;
-    self->unk138 = cinfo->physicsInterface;
-    self->unk140 = 0;
-    self->unk148 = 0;
+    self->physicsInterface = cinfo->physicsInterface;
+    self->workingData = 0;
+    self->raycastInterface = 0;
     self->unk158 = cinfo->unk21;
     *(int*)((Struct_140ad8ca0_a1_2*)self)->unk159 = 0;
 
@@ -267,7 +267,7 @@ extern "C" char* sub_140ad8ca0(hkbWorld* self, Struct_140ad8ca0_a2* cinfo /* nam
     } else {
         unk130 = 0;
     }
-    self->unk130 = unk130;
+    self->attachmentManager = unk130;
 
     Struct_140ad8ca0_v8* unk150 = (Struct_140ad8ca0_v8*)TlsAlloc(0x38);
     if (unk150) {
@@ -286,26 +286,26 @@ extern "C" char* sub_140ad8ca0(hkbWorld* self, Struct_140ad8ca0_a2* cinfo /* nam
     }
     self->unk150 = unk150;
 
-    if (self->unk138) {
+    if (self->physicsInterface) {
         Struct_140ad8ca0_v10* managerMemory = (Struct_140ad8ca0_v10*)TlsAlloc(0x28);
         managerMemory->memorySize = 0x28;
-        Struct_140ad8ca0_v11* attachmentManager = (Struct_140ad8ca0_v11*)hkbDefaultRaycastInterface_ctor((char*)managerMemory, (char*)self->unk138);
+        Struct_140ad8ca0_v11* attachmentManager = (Struct_140ad8ca0_v11*)hkbDefaultRaycastInterface_ctor((char*)managerMemory, (char*)self->physicsInterface);
         if (attachmentManager)
             unk10 = (char*)&attachmentManager->raycastInterface;
-        self->unk148 = unk10;
+        self->raycastInterface = unk10;
     }
 
     if (cinfo->addDefaultModifiers) {
         Struct_140ad8ca0_v13* eventMemory = (Struct_140ad8ca0_v13*)TlsAlloc(0x18);
         eventMemory->memorySize = 0x18;
         Struct_140ad8ca0_v14* eventStage = (Struct_140ad8ca0_v14*)hkbAttachmentSceneModifier_ctor((char*)eventMemory);
-        eventStage->attachments = self->unk130;
+        eventStage->attachments = self->attachmentManager;
         Push((char*)self, (char*)eventStage);
 
         Struct_140ad8ca0_v17* physicsMemory = (Struct_140ad8ca0_v17*)TlsAlloc(0x28);
         physicsMemory->memorySize = 0x28;
         Struct_140ad8ca0_v18* physicsStage = (Struct_140ad8ca0_v18*)hkbCharacterControllerSceneModifier_ctor((char*)physicsMemory);
-        physicsStage->physicsInterface = self->unk138;
+        physicsStage->physicsInterface = self->physicsInterface;
         physicsStage->physicsWorld = cinfo->physicsWorld;
         physicsStage->unk20 = 1;
         Push((char*)self, (char*)physicsStage);
@@ -325,14 +325,14 @@ extern "C" char* sub_140ad8ca0(hkbWorld* self, Struct_140ad8ca0_a2* cinfo /* nam
         Struct_140ad8ca0_v27* animationMemory = (Struct_140ad8ca0_v27*)TlsAlloc(0x20);
         animationMemory->memorySize = 0x20;
         Struct_140ad8ca0_v28* animationStage = (Struct_140ad8ca0_v28*)hkbRagdollSceneModifier_ctor((char*)animationMemory);
-        animationStage->physicsInterface = self->unk138;
+        animationStage->physicsInterface = self->physicsInterface;
         animationStage->physicsWorld = cinfo->physicsWorld;
         Push((char*)self, (char*)animationStage);
 
         Struct_140ad8ca0_v30* finishMemory = (Struct_140ad8ca0_v30*)TlsAlloc(0x18);
         finishMemory->memorySize = 0x18;
         Struct_140ad8ca0_v32* finishStage = (Struct_140ad8ca0_v32*)hkbAttachmentFixupSceneModifier_ctor((char*)finishMemory);
-        finishStage->attachments = self->unk130;
+        finishStage->attachments = self->attachmentManager;
         Push((char*)self, (char*)finishStage);
 
         hkbHandIkFixupSceneModifier* fixupSceneModifier = (hkbHandIkFixupSceneModifier*)TlsAlloc(0x10);

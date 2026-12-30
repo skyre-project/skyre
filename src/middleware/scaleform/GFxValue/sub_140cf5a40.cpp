@@ -92,7 +92,7 @@ static __forceinline void ClearVar(char* var) {
 
 extern "C" bool sub_140cf5a40(Struct_140cf5a40* ctx, VObj* obj, void* x, char* var, bool flag) {
     if (flag) {
-        Struct_140cf5a40_r* r = (Struct_140cf5a40_r*)GFxCharacterHandle_ResolveCharacter(obj, ctx->unk00);
+        Struct_140cf5a40_r* r = (Struct_140cf5a40_r*)GFxCharacterHandle_ResolveCharacter(obj, ctx->movieRoot);
         if (r == 0 || (obj = (VObj*)&r->objectInterface) == 0) {
             ClearVar(var);
             return false;
@@ -100,7 +100,7 @@ extern "C" bool sub_140cf5a40(Struct_140cf5a40* ctx, VObj* obj, void* x, char* v
     }
     Out out;
     out.kind = 0;
-    VObj* q58 = (VObj*)((Struct_140cf5a40_unk00*)ctx->unk00)->rootCharacter;
+    VObj* q58 = (VObj*)((Struct_140cf5a40_unk00*)ctx->movieRoot)->rootCharacter;
     Struct_140cf5a40_owner* owner = (Struct_140cf5a40_owner*)((char* (*)(VObj*))q58->vt[0xe0 / 8])(q58);
     Struct_140cf5a40_rc* rc = (Struct_140cf5a40_rc*)GASStringManager_CreateStringNode_09c80(owner->globalContext->unk4F8, x);
     ++rc->refCount;
@@ -126,7 +126,7 @@ extern "C" bool sub_140cf5a40(Struct_140cf5a40* ctx, VObj* obj, void* x, char* v
             }
             GASValue_GetPropertyValue(&out, owner, fixup, &out);
         }
-        GFxMovieRoot_ASValue2GFxValue(ctx->unk00, owner, &out, var);
+        GFxMovieRoot_ASValue2GFxValue(ctx->movieRoot, owner, &out, var);
         ret = true;
     }
     GASValue_dtor(&out);

@@ -28,9 +28,9 @@ extern "C" void GArrayData_Resize_ce290(void* self, long long idx);  // 140dce29
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140dcdaf0(GASSharedObjectLoader* self) {
     GASSharedObjectLoader* p = self;
-    GArrayData_Resize_ce290(&p->unk20, (long long)p->unk28 - 1);
-    Struct_140dcdaf0_v2* lastObject = (Struct_140dcdaf0_v2*)*(char**)((char*)p->unk20 + (long long)p->unk28 * 8 - 8);
+    GArrayData_Resize_ce290(&p->objectStack, (long long)p->stackDepth - 1);
+    Struct_140dcdaf0_v2* lastObject = (Struct_140dcdaf0_v2*)*(char**)((char*)p->objectStack + (long long)p->stackDepth * 8 - 8);
     bool r = (*(int (**)(void*))(lastObject->objectInterface + 0x10))(&lastObject->objectInterface) == 7;
-    p->unk38 = r;
+    p->isParentArray = r;
     return r;
 }

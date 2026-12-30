@@ -73,13 +73,13 @@ char InfiniteList::HitTest(float* point /* src: GUESS (medium) */, Struct_141613
         elemFn = *(ElemFn*)(elem->unk00)->unk20;
         if ((void*)elemFn == (void*)UI_listEntry_HitTest) {
             if (pointX <= elem->right && pointX >= elem->left && pointY <= elem->bottom && pointY >= elem->top && pointX > 20.0f) {
-                result->unk00 = elem;
-                result->unk14 = elem->hitCode;
-                result->unk0C = this->focusedIndex;
+                result->hitElement = elem;
+                result->hitCode = elem->hitCode;
+                result->selectedIndex = this->focusedIndex;
                 return 1;
             }
         } else if (elemFn(elem, point, result)) {
-            result->unk0C = this->focusedIndex;
+            result->selectedIndex = this->focusedIndex;
             return 1;
         }
     }
@@ -101,14 +101,14 @@ char InfiniteList::HitTest(float* point /* src: GUESS (medium) */, Struct_141613
     if (pointX2 < elem2->left) goto next;
     pointY2 = point[1];
     if (pointY2 > elem2->bottom || pointY2 < elem2->top || pointX2 <= 20.0f) goto next;
-    result->unk00 = elem2;
-    result->unk14 = elem2->hitCode;
+    result->hitElement = elem2;
+    result->hitCode = elem2->hitCode;
 found:
-    result->unk0C = index;
+    result->selectedIndex = index;
     return 1;
 fail:
-    result->unk00 = 0;
-    result->unk14 = 0x10;
+    result->hitElement = 0;
+    result->hitCode = 0x10;
     return 0;
 }
 

@@ -47,7 +47,7 @@ extern "C" int sub_14020cec0(Struct_140197870* self, Struct_14020ca20* ppForm /*
         if (((loadBits + 0xD0000000u) & 0xEFFFFFFFu) == 0) return 0;
         if (loadBits == 0x50000000) return 1;
         if (yieldBudget == 0) {
-            BSQueuedResourceCollection_ProcessRequest(&self->unkD0, ppForm->unk00);
+            BSQueuedResourceCollection_ProcessRequest(&self->entryDatabase, ppForm->unk00);
         } else if (!noPump && BSResource_IEntryDB_bPrimaryLoadingThreadActive) {
             if (!((char (*)())(tlsSlot->threadBlock)->unk888)()) {
                 if (spinCount < 10000) {

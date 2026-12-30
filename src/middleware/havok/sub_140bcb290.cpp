@@ -140,7 +140,7 @@ extern "C" long long sub_140bcb290(BShkbAnimationGraph* self /* src: GUESS (medi
     Struct_140bccd60* outputHeader = (Struct_140bccd60*)self_->generatorOutputs[0];
     int i = 0;
     Struct_140bcab40* poseHeader = (Struct_140bcab40*)outputHeader->unk00;
-    if (poseHeader->unk04 > 0) {
+    if (poseHeader->trackCount > 0) {
         int64_t offset = 0;
         do {
             *(uint32_t*)&((Struct_140bcb290_v8*)((char*)poseHeader + offset))->onFraction = 0;
@@ -152,11 +152,11 @@ extern "C" long long sub_140bcb290(BShkbAnimationGraph* self /* src: GUESS (medi
             }
             ++i;
             offset += 0x10;
-        } while (i < poseHeader->unk04);
+        } while (i < poseHeader->trackCount);
         poseHeader = (Struct_140bcab40*)*(char**)self_->generatorOutputs[0];
     }
 
-    poseHeader->unk32 = *(uint16_t*)&self_->unk240;
+    poseHeader->boneCount = *(uint16_t*)&self_->poseBoneCount;
 
     Struct_140bcb290* g = (Struct_140bcb290*)bhkMultithreadedSystem_pInstance;
     if (useJobs && g && g->unk28 && g->unk30) {
@@ -181,7 +181,7 @@ extern "C" long long sub_140bcb290(BShkbAnimationGraph* self /* src: GUESS (medi
         job.arr0.capAndFlags = 0x8000000Au;
         job.buf0 = scratchBuf;
 
-        int32_t nodeCount = v10->activeNodes->unk08;
+        int32_t nodeCount = v10->activeNodes->count;
         job.arr1.data = nullptr;
         job.arr1.size = 0;
         job.arr1.capAndFlags = 0x80000000u;
@@ -226,7 +226,7 @@ extern "C" long long sub_140bcb290(BShkbAnimationGraph* self /* src: GUESS (medi
             nodeBuf = job.buf1;
         }
         job.arr1.size = jobSize;
-        hkString_memSet(nodeBuf, nullptr, (char*)(uintptr_t)(uint32_t)(8 * v10->activeNodes->unk08));
+        hkString_memSet(nodeBuf, nullptr, (char*)(uintptr_t)(uint32_t)(8 * v10->activeNodes->count));
         job.f7A = 0;
 
         JobDesc desc;
@@ -255,12 +255,12 @@ extern "C" long long sub_140bcb290(BShkbAnimationGraph* self /* src: GUESS (medi
 
     *(uint32_t*)&((Struct_140bcab40*)(*(char**)self_->generatorOutputs[0]))->unk38 = 0x3F800000u;
     BShkbAnimationGraph_UpdateFloatControllers(self, (long long)self_->generatorOutputs[0]);
-    BShkbAnimationGraph_InterpPose((char*)self, *(uint16_t*)&self_->unk240);
+    BShkbAnimationGraph_InterpPose((char*)self, *(uint16_t*)&self_->poseBoneCount);
 
     bool res = BShkbAnimationGraph_IsRagdollInWorld(self_);
     long long result = (unsigned char)res;
     if (!res) {
-        uint16_t numBones = *(uint16_t*)&self_->unk240;
+        uint16_t numBones = *(uint16_t*)&self_->poseBoneCount;
         if (numBones) {
             char* pose = (char*)hkbCharacter_accessPoseLocal((char*)&self->characterInstance);
             return SetBoneNodeTransforms(pose, (char*)&self->boneNodes, numBones);

@@ -58,8 +58,8 @@ extern "C" void sub_140514e60(Struct_140514e60_self* self, Struct_140514060* nod
     int state;  // src: GUESS (medium) (0 = done, 2 = checked, 3 = slot probing)
     if (_InterlockedCompareExchange((volatile long*)&self->lock, 0x80000000, 0) != 0) goto fallback;
     state = 2;
-    if (BGSBtrDB_DBTraits_IsReleasable(node, &node->unk28) &&
-        _InterlockedCompareExchange((volatile long*)&node->unk0C, 0x70000000, 0x40000000) == 0x40000000) {
+    if (BGSBtrDB_DBTraits_IsReleasable(node, &node->terrainChunk) &&
+        _InterlockedCompareExchange((volatile long*)&node->stateAndRefCount, 0x70000000, 0x40000000) == 0x40000000) {
         int cap = self->capacity;  // src: GUESS (medium) (probe budget)
         char** tbl = (char**)self->table;  // src: GUESS (medium) (open-addressing slot array)
         int mask = cap - 1;  // src: GUESS (high) (power-of-two mask)
@@ -78,18 +78,18 @@ extern "C" void sub_140514e60(Struct_140514e60_self* self, Struct_140514060* nod
     }
     self->lock = 0;  // release table lock
     if (state &&
-        (state != 3 || _InterlockedCompareExchange((volatile long*)&node->unk0C, 0x70000000, 0x40000000) != 0x40000000)) {
+        (state != 3 || _InterlockedCompareExchange((volatile long*)&node->stateAndRefCount, 0x70000000, 0x40000000) != 0x40000000)) {
     fallback:
         BSResource_EntryQueue_Push_14ca0(&self->pendingQueue, node, depth + 1);
     } else {
-        BGSTerrainChunk* payload = (BGSTerrainChunk*)node->unk28;  // src: GUESS (medium) (0x28-byte owned object)
+        BGSTerrainChunk* payload = (BGSTerrainChunk*)node->terrainChunk;  // src: GUESS (medium) (0x28-byte owned object)
         if (payload) {
             payload->Dtor();
             operator_delete_sized(payload, 0x28);
         }
-        node->unk28 = 0;
+        node->terrainChunk = 0;
         if (node) {
-            Struct_140514e60_holder* holder = (Struct_140514e60_holder*)node->unk20;  // src: GUESS (medium) (refcounted holder, released via CAS -0x1000)
+            Struct_140514e60_holder* holder = (Struct_140514e60_holder*)node->stream;  // src: GUESS (medium) (refcounted holder, released via CAS -0x1000)
             if (holder) {
                 long o = *(volatile long*)&holder->refCount;  // src: GUESS (low) (current refcount word for CAS loop)
                 long p;  // src: GUESS (low) (expected value for CAS loop)

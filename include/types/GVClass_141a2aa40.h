@@ -24,9 +24,9 @@ struct GVClass_141a2aa40 : public GVClass_141a2adb8 {
     unsigned char _pad_C[0x4];
     int32_t unk10;                            // 10
     int32_t unk14;                            // 14
-    void* unk18;                              // 18
-    uint64_t unk20;                           // 20
-    uint64_t unk28;                           // 28
+    void* loadStates;                         // 18  // src: GUESS (confidence: medium) (reference counted load states given to the constructor)
+    uint64_t levelPath;                       // 20  // src: GUESS (confidence: medium) (string copied from the level path parameter)
+    uint64_t url;                             // 28  // src: GUESS (confidence: medium) (string copied from the url parameter)
     void* unk30;                              // 30
     int32_t unk38;                            // 38
     unsigned char _pad_3C[0x4];
@@ -36,8 +36,8 @@ static_assert(sizeof(GVClass_141a2aa40) == 0x40, "GVClass_141a2aa40 layout");
 static_assert(offsetof(GVClass_141a2aa40, unk08) == 0x08, "GVClass_141a2aa40 layout");
 static_assert(offsetof(GVClass_141a2aa40, unk10) == 0x10, "GVClass_141a2aa40 layout");
 static_assert(offsetof(GVClass_141a2aa40, unk14) == 0x14, "GVClass_141a2aa40 layout");
-static_assert(offsetof(GVClass_141a2aa40, unk18) == 0x18, "GVClass_141a2aa40 layout");
-static_assert(offsetof(GVClass_141a2aa40, unk20) == 0x20, "GVClass_141a2aa40 layout");
-static_assert(offsetof(GVClass_141a2aa40, unk28) == 0x28, "GVClass_141a2aa40 layout");
+static_assert(offsetof(GVClass_141a2aa40, loadStates) == 0x18, "GVClass_141a2aa40 layout");
+static_assert(offsetof(GVClass_141a2aa40, levelPath) == 0x20, "GVClass_141a2aa40 layout");
+static_assert(offsetof(GVClass_141a2aa40, url) == 0x28, "GVClass_141a2aa40 layout");
 static_assert(offsetof(GVClass_141a2aa40, unk30) == 0x30, "GVClass_141a2aa40 layout");
 static_assert(offsetof(GVClass_141a2aa40, unk38) == 0x38, "GVClass_141a2aa40 layout");

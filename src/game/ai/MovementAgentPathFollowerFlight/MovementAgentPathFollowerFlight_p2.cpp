@@ -246,7 +246,7 @@ void MovementAgentPathFollowerFlight::LoadGame(PathingStreamLoadGame* stream /* 
     int streamedU32;  // src: GUESS (low) first value read from the stream, stored to unk38
     s64 skip;  // src: GUESS (low) retail rsp+0x70, skipped stream values
     ((void (*)(void*, int*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_4)(stream, &streamedU32);
-    this->unk38 = streamedU32;
+    this->followState = streamedU32;
     ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, &skip);
     ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, &skip);
     ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, &skip);

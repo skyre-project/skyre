@@ -110,7 +110,7 @@ struct Nodes {  // BSTArray<BSPathingNode>, of the solution
     __forceinline Node* Last() { return size ? &data[size - 1] : nullptr; }
 };
 
-__forceinline Nodes& NodesOf(CombatPathBuilderOpen* builder) { return *(Nodes*)&builder->solution->unk90; }
+__forceinline Nodes& NodesOf(CombatPathBuilderOpen* builder) { return *(Nodes*)&builder->solution->nodes; }
 
 __forceinline void RemoveAll(Nodes& nodes) {
     if (!nodes.data)

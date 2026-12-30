@@ -65,7 +65,7 @@ struct Impl : Base {
         PUSH_STR(psConstantNames, "RainVars");
         PUSH_STR(psConstantNames, "WadingVars");
         PUSH_STR(((char*)&base->samplerNames), "DisplaySampler");
-        *(unsigned char*)&base->unk88 = 0;
+        *(unsigned char*)&base->usesDynamicResolution = 0;
         BSImagespaceShader_LoadShaders(this);
     }
 };

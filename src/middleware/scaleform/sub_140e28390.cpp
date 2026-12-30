@@ -6,8 +6,8 @@
 #include <stdint.h>
 
 extern "C" void* sub_140e28390(GVClass_141a3e7f0* self, uint32_t* outCount) {
-    *outCount = *(volatile uint32_t*)&self->unkA8;
-    if (*(volatile uint32_t*)&self->unkA8 != 0)
-        return self->unkA0;
+    *outCount = *(volatile uint32_t*)&self->lineStyleCount;
+    if (*(volatile uint32_t*)&self->lineStyleCount != 0)
+        return self->lineStyles;
     return nullptr;
 }

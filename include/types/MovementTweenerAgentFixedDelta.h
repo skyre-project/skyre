@@ -51,37 +51,37 @@ struct MovementTweenerAgentFixedDelta : public MovementTweenerAgent, public IMov
 
     // flat union member was: const MovementTweenerAgentFixedDelta_vtbl* vtbl; // classhdr: vtable access
 
-    float unk28;                              // 28
-    float unk2C;                              // 2C
-    float unk30;                              // 30
-    float unk34;                              // 34
-    float unk38;                              // 38
-    float unk3C;                              // 3C
-    float unk40;                              // 40
-    float unk44;                              // 44
-    float unk48;                              // 48
-    float unk4C;                              // 4C
+    float currentTime;                        // 28  // src: GUESS (confidence: medium) (time inside the correction, reset when a new one is set)
+    float rotationXX;                         // 2C  // src: GUESS (confidence: medium) (rotation matrix, starts as identity, turned in every step)
+    float rotationXY;                         // 30  // src: GUESS (confidence: medium) (rotation matrix, starts as identity, turned in every step)
+    float rotationXZ;                         // 34  // src: GUESS (confidence: medium) (rotation matrix, starts as identity, turned in every step)
+    float rotationYX;                         // 38  // src: GUESS (confidence: medium) (rotation matrix, starts as identity, turned in every step)
+    float rotationYY;                         // 3C  // src: GUESS (confidence: medium) (rotation matrix, starts as identity, turned in every step)
+    float rotationYZ;                         // 40  // src: GUESS (confidence: medium) (rotation matrix, starts as identity, turned in every step)
+    float rotationZX;                         // 44  // src: GUESS (confidence: medium) (rotation matrix, starts as identity, turned in every step)
+    float rotationZY;                         // 48  // src: GUESS (confidence: medium) (rotation matrix, starts as identity, turned in every step)
+    float rotationZZ;                         // 4C  // src: GUESS (confidence: medium) (rotation matrix, starts as identity, turned in every step)
     int32_t unk50;                            // 50  std::int32_t
-    float unk54;                              // 54
-    float unk58;                              // 58
-    float unk5C;                              // 5C
-    float unk60;                              // 60
-    float unk64;                              // 64
-    float unk68;                              // 68
-    float unk6C;                              // 6C
-    float unk70;                              // 70
-    float unk74;                              // 74
-    float unk78;                              // 78
-    float unk7C;                              // 7C
-    float unk80;                              // 80
-    float unk84;                              // 84
-    float unk88;                              // 88
-    float unk8C;                              // 8C
+    float startLinearVelocityX;               // 54  // src: GUESS (confidence: medium) (point of the curve the movement is taken from)
+    float startLinearVelocityY;               // 58  // src: GUESS (confidence: medium) (point of the curve the movement is taken from)
+    float startLinearVelocityZ;               // 5C  // src: GUESS (confidence: medium) (point of the curve the movement is taken from)
+    float middleLinearVelocityX;              // 60  // src: GUESS (confidence: medium) (point of the curve the movement is taken from)
+    float middleLinearVelocityY;              // 64  // src: GUESS (confidence: medium) (point of the curve the movement is taken from)
+    float middleLinearVelocityZ;              // 68  // src: GUESS (confidence: medium) (point of the curve the movement is taken from)
+    float endLinearVelocityX;                 // 6C  // src: GUESS (confidence: medium) (point of the curve the movement is taken from)
+    float endLinearVelocityY;                 // 70  // src: GUESS (confidence: medium) (point of the curve the movement is taken from)
+    float endLinearVelocityZ;                 // 74  // src: GUESS (confidence: medium) (point of the curve the movement is taken from)
+    float startAngularVelocityX;              // 78  // src: GUESS (confidence: medium) (point of the curve the turn is taken from)
+    float startAngularVelocityY;              // 7C  // src: GUESS (confidence: medium) (point of the curve the turn is taken from)
+    float startAngularVelocityZ;              // 80  // src: GUESS (confidence: medium) (point of the curve the turn is taken from)
+    float middleAngularVelocityX;             // 84  // src: GUESS (confidence: medium) (point of the curve the turn is taken from)
+    float middleAngularVelocityY;             // 88  // src: GUESS (confidence: medium) (point of the curve the turn is taken from)
+    float middleAngularVelocityZ;             // 8C  // src: GUESS (confidence: medium) (point of the curve the turn is taken from)
     float endAngularVelocityX;                // 90  // src: GUESS (confidence: low) (last of three turn values the correction setter stores, used after blending)
     float endAngularVelocityY;                // 94  // src: GUESS (confidence: low) (last of three turn values the correction setter stores, used after blending)
     float endAngularVelocityZ;                // 98  // src: GUESS (confidence: low) (last of three turn values the correction setter stores, used after blending)
     float startTime;                          // 9C  // src: GUESS (confidence: low) (start time stored by the correction setter, blending begins there)
-    float unkA0;                              // A0
+    float middleTime;                         // A0  // src: GUESS (confidence: medium) (from here on the end values are used)
     float endTime;                            // A4  // src: GUESS (confidence: low) (end time stored by the correction setter)
     MovementControllerNPC* registerInterface;     // A8  (run time: MovementControllerNPC)  // src: FO4_PDB (confidence: high) MovementTweenerAgentFixedDelta::pRegisterInterface (old: movementControllerNPC)
 
@@ -104,36 +104,36 @@ static_assert(offsetof(MovementTweenerAgentFixedDelta, _refCount) == 0x08, "Move
 static_assert(offsetof(MovementTweenerAgentFixedDelta, movementState) == 0x10, "MovementTweenerAgentFixedDelta layout");
 static_assert(offsetof(MovementTweenerAgentFixedDelta, __vftable_IMovementTweenerAgent_) == 0x18, "MovementTweenerAgentFixedDelta layout");
 // inherit.py: base IMovementSetCorrectionData at 0x20 (was offsetof(MovementTweenerAgentFixedDelta, __vftable_IMovementSetCorrectionData_); `inherit.py verify` checks it)
-static_assert(offsetof(MovementTweenerAgentFixedDelta, unk28) == 0x28, "MovementTweenerAgentFixedDelta layout");
-static_assert(offsetof(MovementTweenerAgentFixedDelta, unk2C) == 0x2C, "MovementTweenerAgentFixedDelta layout");
-static_assert(offsetof(MovementTweenerAgentFixedDelta, unk30) == 0x30, "MovementTweenerAgentFixedDelta layout");
-static_assert(offsetof(MovementTweenerAgentFixedDelta, unk34) == 0x34, "MovementTweenerAgentFixedDelta layout");
-static_assert(offsetof(MovementTweenerAgentFixedDelta, unk38) == 0x38, "MovementTweenerAgentFixedDelta layout");
-static_assert(offsetof(MovementTweenerAgentFixedDelta, unk3C) == 0x3C, "MovementTweenerAgentFixedDelta layout");
-static_assert(offsetof(MovementTweenerAgentFixedDelta, unk40) == 0x40, "MovementTweenerAgentFixedDelta layout");
-static_assert(offsetof(MovementTweenerAgentFixedDelta, unk44) == 0x44, "MovementTweenerAgentFixedDelta layout");
-static_assert(offsetof(MovementTweenerAgentFixedDelta, unk48) == 0x48, "MovementTweenerAgentFixedDelta layout");
-static_assert(offsetof(MovementTweenerAgentFixedDelta, unk4C) == 0x4C, "MovementTweenerAgentFixedDelta layout");
+static_assert(offsetof(MovementTweenerAgentFixedDelta, currentTime) == 0x28, "MovementTweenerAgentFixedDelta layout");
+static_assert(offsetof(MovementTweenerAgentFixedDelta, rotationXX) == 0x2C, "MovementTweenerAgentFixedDelta layout");
+static_assert(offsetof(MovementTweenerAgentFixedDelta, rotationXY) == 0x30, "MovementTweenerAgentFixedDelta layout");
+static_assert(offsetof(MovementTweenerAgentFixedDelta, rotationXZ) == 0x34, "MovementTweenerAgentFixedDelta layout");
+static_assert(offsetof(MovementTweenerAgentFixedDelta, rotationYX) == 0x38, "MovementTweenerAgentFixedDelta layout");
+static_assert(offsetof(MovementTweenerAgentFixedDelta, rotationYY) == 0x3C, "MovementTweenerAgentFixedDelta layout");
+static_assert(offsetof(MovementTweenerAgentFixedDelta, rotationYZ) == 0x40, "MovementTweenerAgentFixedDelta layout");
+static_assert(offsetof(MovementTweenerAgentFixedDelta, rotationZX) == 0x44, "MovementTweenerAgentFixedDelta layout");
+static_assert(offsetof(MovementTweenerAgentFixedDelta, rotationZY) == 0x48, "MovementTweenerAgentFixedDelta layout");
+static_assert(offsetof(MovementTweenerAgentFixedDelta, rotationZZ) == 0x4C, "MovementTweenerAgentFixedDelta layout");
 static_assert(offsetof(MovementTweenerAgentFixedDelta, unk50) == 0x50, "MovementTweenerAgentFixedDelta layout");
-static_assert(offsetof(MovementTweenerAgentFixedDelta, unk54) == 0x54, "MovementTweenerAgentFixedDelta layout");
-static_assert(offsetof(MovementTweenerAgentFixedDelta, unk58) == 0x58, "MovementTweenerAgentFixedDelta layout");
-static_assert(offsetof(MovementTweenerAgentFixedDelta, unk5C) == 0x5C, "MovementTweenerAgentFixedDelta layout");
-static_assert(offsetof(MovementTweenerAgentFixedDelta, unk60) == 0x60, "MovementTweenerAgentFixedDelta layout");
-static_assert(offsetof(MovementTweenerAgentFixedDelta, unk64) == 0x64, "MovementTweenerAgentFixedDelta layout");
-static_assert(offsetof(MovementTweenerAgentFixedDelta, unk68) == 0x68, "MovementTweenerAgentFixedDelta layout");
-static_assert(offsetof(MovementTweenerAgentFixedDelta, unk6C) == 0x6C, "MovementTweenerAgentFixedDelta layout");
-static_assert(offsetof(MovementTweenerAgentFixedDelta, unk70) == 0x70, "MovementTweenerAgentFixedDelta layout");
-static_assert(offsetof(MovementTweenerAgentFixedDelta, unk74) == 0x74, "MovementTweenerAgentFixedDelta layout");
-static_assert(offsetof(MovementTweenerAgentFixedDelta, unk78) == 0x78, "MovementTweenerAgentFixedDelta layout");
-static_assert(offsetof(MovementTweenerAgentFixedDelta, unk7C) == 0x7C, "MovementTweenerAgentFixedDelta layout");
-static_assert(offsetof(MovementTweenerAgentFixedDelta, unk80) == 0x80, "MovementTweenerAgentFixedDelta layout");
-static_assert(offsetof(MovementTweenerAgentFixedDelta, unk84) == 0x84, "MovementTweenerAgentFixedDelta layout");
-static_assert(offsetof(MovementTweenerAgentFixedDelta, unk88) == 0x88, "MovementTweenerAgentFixedDelta layout");
-static_assert(offsetof(MovementTweenerAgentFixedDelta, unk8C) == 0x8C, "MovementTweenerAgentFixedDelta layout");
+static_assert(offsetof(MovementTweenerAgentFixedDelta, startLinearVelocityX) == 0x54, "MovementTweenerAgentFixedDelta layout");
+static_assert(offsetof(MovementTweenerAgentFixedDelta, startLinearVelocityY) == 0x58, "MovementTweenerAgentFixedDelta layout");
+static_assert(offsetof(MovementTweenerAgentFixedDelta, startLinearVelocityZ) == 0x5C, "MovementTweenerAgentFixedDelta layout");
+static_assert(offsetof(MovementTweenerAgentFixedDelta, middleLinearVelocityX) == 0x60, "MovementTweenerAgentFixedDelta layout");
+static_assert(offsetof(MovementTweenerAgentFixedDelta, middleLinearVelocityY) == 0x64, "MovementTweenerAgentFixedDelta layout");
+static_assert(offsetof(MovementTweenerAgentFixedDelta, middleLinearVelocityZ) == 0x68, "MovementTweenerAgentFixedDelta layout");
+static_assert(offsetof(MovementTweenerAgentFixedDelta, endLinearVelocityX) == 0x6C, "MovementTweenerAgentFixedDelta layout");
+static_assert(offsetof(MovementTweenerAgentFixedDelta, endLinearVelocityY) == 0x70, "MovementTweenerAgentFixedDelta layout");
+static_assert(offsetof(MovementTweenerAgentFixedDelta, endLinearVelocityZ) == 0x74, "MovementTweenerAgentFixedDelta layout");
+static_assert(offsetof(MovementTweenerAgentFixedDelta, startAngularVelocityX) == 0x78, "MovementTweenerAgentFixedDelta layout");
+static_assert(offsetof(MovementTweenerAgentFixedDelta, startAngularVelocityY) == 0x7C, "MovementTweenerAgentFixedDelta layout");
+static_assert(offsetof(MovementTweenerAgentFixedDelta, startAngularVelocityZ) == 0x80, "MovementTweenerAgentFixedDelta layout");
+static_assert(offsetof(MovementTweenerAgentFixedDelta, middleAngularVelocityX) == 0x84, "MovementTweenerAgentFixedDelta layout");
+static_assert(offsetof(MovementTweenerAgentFixedDelta, middleAngularVelocityY) == 0x88, "MovementTweenerAgentFixedDelta layout");
+static_assert(offsetof(MovementTweenerAgentFixedDelta, middleAngularVelocityZ) == 0x8C, "MovementTweenerAgentFixedDelta layout");
 static_assert(offsetof(MovementTweenerAgentFixedDelta, endAngularVelocityX) == 0x90, "MovementTweenerAgentFixedDelta layout");
 static_assert(offsetof(MovementTweenerAgentFixedDelta, endAngularVelocityY) == 0x94, "MovementTweenerAgentFixedDelta layout");
 static_assert(offsetof(MovementTweenerAgentFixedDelta, endAngularVelocityZ) == 0x98, "MovementTweenerAgentFixedDelta layout");
 static_assert(offsetof(MovementTweenerAgentFixedDelta, startTime) == 0x9C, "MovementTweenerAgentFixedDelta layout");
-static_assert(offsetof(MovementTweenerAgentFixedDelta, unkA0) == 0xA0, "MovementTweenerAgentFixedDelta layout");
+static_assert(offsetof(MovementTweenerAgentFixedDelta, middleTime) == 0xA0, "MovementTweenerAgentFixedDelta layout");
 static_assert(offsetof(MovementTweenerAgentFixedDelta, endTime) == 0xA4, "MovementTweenerAgentFixedDelta layout");
 static_assert(offsetof(MovementTweenerAgentFixedDelta, registerInterface) == 0xA8, "MovementTweenerAgentFixedDelta layout");

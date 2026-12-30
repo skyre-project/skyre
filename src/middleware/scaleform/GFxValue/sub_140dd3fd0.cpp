@@ -34,9 +34,9 @@ extern "C" void sub_140dd5800(char* a);
 
 extern "C" void sub_140dd3fd0(GFxIMEManager* self) {
     Struct_140dd3dc0* impl = (Struct_140dd3dc0*)self->pImpl;
-    if (impl->unk00) {
-        Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry(((Struct_140dd3fd0_unk00*)impl->unk00)->unk2510, 4);
-        Struct_140dd3fd0_v4* unk58 = ((Struct_140dd3fd0_unk00*)impl->unk00)->unk58;
+    if (impl->movieRoot) {
+        Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry(((Struct_140dd3fd0_unk00*)impl->movieRoot)->unk2510, 4);
+        Struct_140dd3fd0_v4* unk58 = ((Struct_140dd3fd0_unk00*)impl->movieRoot)->unk58;
         actionEntry->actionType = 4;
         if (unk58)
             ++unk58->unk08;

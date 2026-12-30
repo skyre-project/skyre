@@ -22,8 +22,8 @@ extern "C" void* crt_memset(void* dst, int c, unsigned long long n);  // 1415a97
 extern "C" void* DAT_143275ae0;
 
 namespace {
-inline unsigned char flagA(Struct_140eab040* a1) { return (a1->unkB8 == 1) + 1; }
-inline unsigned char flagB(Struct_140eab040* a1) { return (a1->unkB8 != 1) + 1; }
+inline unsigned char flagA(Struct_140eab040* a1) { return (a1->windingDirection == 1) + 1; }
+inline unsigned char flagB(Struct_140eab040* a1) { return (a1->windingDirection != 1) + 1; }
 }  // namespace
 
 // locals: src: GUESS (confidence: low) (named from their use)
@@ -31,46 +31,46 @@ extern "C" void sub_140eabc60(Struct_140eab040* self, int axis /* src: GUESS (lo
     int rangeStart;
     int top;
     if (axis == 1) {
-        rangeStart = self->unkB0;
-        top = self->unkB4;
+        rangeStart = self->minX;
+        top = self->maxX;
     } else {
-        rangeStart = self->unkB2;
-        top = self->unkB6;
+        rangeStart = self->minY;
+        top = self->maxY;
     }
     unsigned long long spanLength = (unsigned long long)(long long)(top - rangeStart + 1);
     void* scanBuffer;
     if (spanLength <= self->unk58) {
-        scanBuffer = self->unk48;
+        scanBuffer = self->scanBuffer;
     } else {
         void* heap = GMemory_pGlobalHeap;
-        ((GMemoryHeap*)heap)->vtbl->Free((GMemoryHeap*)heap, self->unk48);
+        ((GMemoryHeap*)heap)->vtbl->Free((GMemoryHeap*)heap, self->scanBuffer);
         self->unk58 = spanLength;
         if (spanLength) {
             int flags = 2;
             heap = GMemory_pGlobalHeap;
-            scanBuffer = ((void* (*)(void*, void*, unsigned long long, int*))(*(const GMemoryHeap_vtbl**)heap)->AllocAutoHeap_E)(heap, &self->unk48, spanLength, &flags);  // class: GUESS (confidence: medium) (read, not recorded)
-            self->unk48 = scanBuffer;
+            scanBuffer = ((void* (*)(void*, void*, unsigned long long, int*))(*(const GMemoryHeap_vtbl**)heap)->AllocAutoHeap_E)(heap, &self->scanBuffer, spanLength, &flags);  // class: GUESS (confidence: medium) (read, not recorded)
+            self->scanBuffer = scanBuffer;
         } else {
             scanBuffer = 0;
-            self->unk48 = 0;
+            self->scanBuffer = 0;
         }
     }
     self->unk50 = spanLength;
     crt_memset(scanBuffer, 0, spanLength);
 
     unsigned int entryIndex = 0;
-    if (*(unsigned int*)&self->unk08) {
+    if (*(unsigned int*)&self->contourCount) {
         do {
-            char* page = ((char**)self->unk20)[entryIndex >> 4];
+            char* page = ((char**)self->contourPages)[entryIndex >> 4];
             unsigned int* ent = (unsigned int*)&((Struct_140eabc60_page_el*)page)[(entryIndex & 0xF)];
             if (ent[1] > 2) {
-                *(unsigned char*)self->unk48 = 3;
+                *(unsigned char*)self->scanBuffer = 3;
                 unsigned int pointCount = ent[1];
                 unsigned int pointIndex = 0;
                 if (pointCount) {
                     do {
                         unsigned int startIndex = ent[0];
-                        char** pts = (char**)self->unk40;
+                        char** pts = (char**)self->pointPages;
                         unsigned int currentIndex = startIndex + pointIndex;
                         int currentPoint = *ARRAY_ELEMENT(int, (pts[currentIndex >> 6]), (currentIndex & 0x3F));
                         unsigned int nextIndex = startIndex + (pointIndex + 1) % pointCount;
@@ -114,7 +114,7 @@ extern "C" void sub_140eabc60(Struct_140eab040* self, int axis /* src: GUESS (lo
                                 bool second = true;
                                 if (leftCoord <= midCoord) {
                                     if (midCoord <= rightCoord) {
-                                        *((unsigned char*)self->unk48 + (long long)columnIndex) |= flagA(self);
+                                        *((unsigned char*)self->scanBuffer + (long long)columnIndex) |= flagA(self);
                                         al = 1;
                                     }
                                     if (leftCoord < midCoord) {
@@ -126,15 +126,15 @@ extern "C" void sub_140eabc60(Struct_140eab040* self, int axis /* src: GUESS (lo
                                     if (midCoord < rightCoord) {
                                         toL26 = true;
                                     } else {
-                                        *((unsigned char*)self->unk48 + (long long)columnIndex) |= flagB(self);
+                                        *((unsigned char*)self->scanBuffer + (long long)columnIndex) |= flagB(self);
                                     }
                                 }
                                 if (toL26 && !al) toL27 = true;
                             }
                             if (toL27 && leftLevel == midLevel) {
                                 s64 flagIndex = (int)midLevel - rangeStart;
-                                if (leftCoord < midCoord) *((unsigned char*)self->unk48 + flagIndex) |= flagA(self);
-                                if (leftCoord > midCoord) *((unsigned char*)self->unk48 + flagIndex) |= flagB(self);
+                                if (leftCoord < midCoord) *((unsigned char*)self->scanBuffer + flagIndex) |= flagA(self);
+                                if (leftCoord > midCoord) *((unsigned char*)self->scanBuffer + flagIndex) |= flagB(self);
                             }
                         }
                         pointCount = ent[1];
@@ -143,6 +143,6 @@ extern "C" void sub_140eabc60(Struct_140eab040* self, int axis /* src: GUESS (lo
                 }
             }
             ++entryIndex;
-        } while (entryIndex < *(unsigned int*)&self->unk08);
+        } while (entryIndex < *(unsigned int*)&self->contourCount);
     }
 }

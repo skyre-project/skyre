@@ -76,7 +76,7 @@ extern "C" __int64 __fastcall sub_14051ef40(
     RefGuard spGuard{&ownedRef};
 
     long long handle = fallback;  // src: GUESS (low) (reset on retry)
-    long state = entry->unk0C;  // src: GUESS (medium) (entry state word)
+    long state = entry->stateAndRefCount;  // src: GUESS (medium) (entry state word)
     unsigned int result = 0;  // src: GUESS (medium) (return value)
     RefObj* cur = nullptr;  // src: GUESS (medium) (mirror of ownedRef)
     unsigned int spins = 0;  // src: GUESS (medium) (spin counter)
@@ -101,13 +101,13 @@ extern "C" __int64 __fastcall sub_14051ef40(
                     sleepMs = 0;
                 }
                 Sleep(sleepMs);
-                state = entry->unk0C;
+                state = entry->stateAndRefCount;
                 cur = ownedRef;
                 handle = fallback;
             }
         }
 
-        RefObj* prevRef = (RefObj*)entry->unk20;  // src: GUESS (low)
+        RefObj* prevRef = (RefObj*)entry->stream;  // src: GUESS (low)
         if (cur != prevRef) {
             if (cur) {
                 long refCountSeen = cur->refCount;
@@ -118,7 +118,7 @@ extern "C" __int64 __fastcall sub_14051ef40(
                 } while (true);
                 cur = ownedRef;
             }
-            entry->unk20 = cur;
+            entry->stream = cur;
             if (prevRef) {
                 long prevCountSeen = prevRef->refCount;  // src: GUESS (low)
                 long countAfterRelease;
@@ -148,7 +148,7 @@ extern "C" __int64 __fastcall sub_14051ef40(
 
         newState = (state & 0x7FFFFFF) | 0xA0000000u;
         long expectedState = state & 0x7FFFFFFF;  // src: GUESS (medium) (expected value for CAS)
-        long actualState = _InterlockedCompareExchange(reinterpret_cast<volatile long*>((long long)&entry->unk0C), newState, expectedState);  // src: GUESS (low)
+        long actualState = _InterlockedCompareExchange(reinterpret_cast<volatile long*>((long long)&entry->stateAndRefCount), newState, expectedState);  // src: GUESS (low)
         state = actualState;
         if (actualState == expectedState)
             break;
@@ -158,9 +158,9 @@ extern "C" __int64 __fastcall sub_14051ef40(
 
     {
         StrGuard str;
-        unsigned long long slotVal = entry->unk10;  // src: GUESS (medium) (pending slot entry)
+        unsigned long long slotVal = entry->pendingRequest;  // src: GUESS (medium) (pending slot entry)
         if (slotVal) {
-            entry->unk10 = 0;
+            entry->pendingRequest = 0;
             unsigned long long slotBase = manager + 0x2B8;  // src: GUESS (medium) (pool base)
             if (slotVal >= slotBase && slotVal < slotBase + 0x400) {
                 reinterpret_cast<void(__fastcall*)(void*)>(&BSFixedString_Release)(reinterpret_cast<void*>(slotVal + 8));
@@ -197,7 +197,7 @@ extern "C" __int64 __fastcall sub_14051ef40(
         do {
             unsigned int oldState = newState;  // src: GUESS (medium) (state before CAS)
             newState = _InterlockedCompareExchange(
-                reinterpret_cast<volatile long*>((long long)&entry->unk0C),
+                reinterpret_cast<volatile long*>((long long)&entry->stateAndRefCount),
                 (newState & 0x7FFFFFF) | finalBits,
                 newState);
             if (newState == oldState) break;

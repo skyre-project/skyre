@@ -33,8 +33,8 @@ __forceinline void decref(BSResource__StreamBase* obj /* src: GUESS (medium) */)
 // Re-points the local owner ref at the node's current owner, taking/dropping refs as needed.
 __forceinline void swapin(char* nodeArg /* src: GUESS (medium) */, long long& owner /* src: GUESS (medium) */) {
     Struct_140fd6a60* node = (Struct_140fd6a60*)nodeArg;
-    long long cur = node->unk20;  // src: GUESS (medium)
-    long long seen = _InterlockedCompareExchange64((volatile long long*)(&node->unk20), cur, cur);  // src: GUESS (medium)
+    long long cur = node->stream;  // src: GUESS (medium)
+    long long seen = _InterlockedCompareExchange64((volatile long long*)(&node->stream), cur, cur);  // src: GUESS (medium)
     if (seen != owner) {
         long long old = owner;  // src: GUESS (medium)
         if (seen)
@@ -44,7 +44,7 @@ __forceinline void swapin(char* nodeArg /* src: GUESS (medium) */, long long& ow
             decref((BSResource__StreamBase*)old);
     }
     if (owner == cur) {
-        long long now = node->unk20;  // src: GUESS (medium)
+        long long now = node->stream;  // src: GUESS (medium)
         if (cur != now) {
             if (now)
                 incref((BSResource__StreamBase*)now);
@@ -56,7 +56,7 @@ __forceinline void swapin(char* nodeArg /* src: GUESS (medium) */, long long& ow
 }
 
 extern "C" unsigned sub_140fd5730(BSResourceLoaderContext* ctx /* src: GUESS (low) */, Struct_140fd6a60* task /* src: GUESS (medium) */, int* outTookOwnership /* src: GUESS (medium) */) {
-    long state = task->unk0C;  // src: GUESS (high)
+    long state = task->stateAndRefCount;  // src: GUESS (high)
     s64 owner = 0;  // src: GUESS (medium)
     unsigned spinCount = 0;  // src: GUESS (medium)
     unsigned result;  // src: GUESS (medium)
@@ -68,13 +68,13 @@ top: {
     if (state == 1) {
         swapin((char*)task, owner);
         if (owner) {
-            casPrev = _InterlockedCompareExchange((volatile long*)&task->unk0C, 0x20000001, 1);
+            casPrev = _InterlockedCompareExchange((volatile long*)&task->stateAndRefCount, 0x20000001, 1);
             casOk = casPrev == 1;
             goto L54;
         }
         if (!ctx->buffer)
             return 1;
-        state = _InterlockedCompareExchange((volatile long*)&task->unk0C, 0x10000001, 1);
+        state = _InterlockedCompareExchange((volatile long*)&task->stateAndRefCount, 0x10000001, 1);
         if (state == 1) {
             *outTookOwnership = 1;
             return 6;
@@ -89,14 +89,14 @@ top: {
             ++spinCount;
             Sleep(0);
         }
-        state = task->unk0C;
+        state = task->stateAndRefCount;
         goto top;
     }
     if (stateBits == 0x50000000) {
         swapin((char*)task, owner);
         if (!owner)
             return 1;
-        casPrev = _InterlockedCompareExchange((volatile long*)&task->unk0C, (state & 0x7FFFFFF) | 0x20000000, state);
+        casPrev = _InterlockedCompareExchange((volatile long*)&task->stateAndRefCount, (state & 0x7FFFFFF) | 0x20000000, state);
         casOk = casPrev == state;
     L54:
         state = casPrev;

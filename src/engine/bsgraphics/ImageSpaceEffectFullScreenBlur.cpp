@@ -313,27 +313,27 @@ void ImageSpaceEffectFullScreenBlur::Render(BSTriShape* shape /* src: GUESS (hig
             this->ApplyEffectTextures(pass);
             this->UpdateParams(param);
             ImageSpaceEffect* effect = (ImageSpaceEffect*)((char**)this->effects.data)[slot];  // src: GUESS (medium)
-            unsigned char savedFlag = *(unsigned char*)&effect->unk88;  // src: GUESS (medium)
-            unsigned char flagValue = pass ? *(unsigned char*)&this->unk88 : 0;  // src: GUESS (medium)
-            *(unsigned char*)&effect->unk88 = flagValue;
+            unsigned char savedFlag = *(unsigned char*)&effect->usesDynamicResolution;  // src: GUESS (medium)
+            unsigned char flagValue = pass ? *(unsigned char*)&this->usesDynamicResolution : 0;  // src: GUESS (medium)
+            *(unsigned char*)&effect->usesDynamicResolution = flagValue;
             ImageSpaceEffectParam* effectParam = (ImageSpaceEffectParam*)((void**)this->effectParams.data)[slot];  // src: GUESS (medium)
             effect->Render(shape, effectParam);
-            *(unsigned char*)&effect->unk88 = savedFlag;
+            *(unsigned char*)&effect->usesDynamicResolution = savedFlag;
         }
         ++pass;
         ++slot;
     } while (pass < 8);
 
     if (scale < kFloat_1_copy10) {
-        unsigned int idx = *(unsigned char*)&this->unk88 ? 9u : 10u;  // src: GUESS (medium)
+        unsigned int idx = *(unsigned char*)&this->usesDynamicResolution ? 9u : 10u;  // src: GUESS (medium)
         this->ApplyEffectTextures(idx);
         this->UpdateParams(param);
         ImageSpaceEffect* altEffect = (ImageSpaceEffect*)((char**)this->effects.data)[(uintptr_t)idx];  // src: GUESS (medium)
-        unsigned char saved = *(unsigned char*)&altEffect->unk88;
-        altEffect->unk88 = this->unk88;
+        unsigned char saved = *(unsigned char*)&altEffect->usesDynamicResolution;
+        altEffect->usesDynamicResolution = this->usesDynamicResolution;
         ImageSpaceEffectParam* altParam = (ImageSpaceEffectParam*)((void**)this->effectParams.data)[(uintptr_t)idx];  // src: GUESS (medium)
         altEffect->Render(shape, altParam);
-        *(unsigned char*)&altEffect->unk88 = saved;
+        *(unsigned char*)&altEffect->usesDynamicResolution = saved;
         if (g_BSGraphics_Renderer_Init_07b70_index_3 != 1) {
             g_BSGraphics_RenderLocalMap_pStateCache |= 0x80u;
             g_BSGraphics_Renderer_Init_07b70_index_3 = 1;
@@ -343,11 +343,11 @@ void ImageSpaceEffectFullScreenBlur::Render(BSTriShape* shape /* src: GUESS (hig
     this->ApplyEffectTextures(8u);
     this->UpdateParams(param);
     ImageSpaceEffect* finalEffect = (ImageSpaceEffect*)((Struct_141584580_data*)this->effects.data)->unk40;  // src: GUESS (medium)
-    unsigned char finalSaved = *(unsigned char*)&finalEffect->unk88;  // src: GUESS (medium)
-    finalEffect->unk88 = this->unk88;
+    unsigned char finalSaved = *(unsigned char*)&finalEffect->usesDynamicResolution;  // src: GUESS (medium)
+    finalEffect->usesDynamicResolution = this->usesDynamicResolution;
     Opaque_141584580_finalParam* finalParam = (Opaque_141584580_finalParam*)((Struct_141584580_data_2*)this->effectParams.data)->unk40;  // src: GUESS (medium)
     finalEffect->Render(shape, (ImageSpaceEffectParam*)finalParam);
-    *(unsigned char*)&finalEffect->unk88 = finalSaved;
+    *(unsigned char*)&finalEffect->usesDynamicResolution = finalSaved;
 
     if (scale < kFloat_1_copy10 && g_BSGraphics_Renderer_Init_07b70_index_3 != 0) {
         g_BSGraphics_RenderLocalMap_pStateCache |= 0x80u;

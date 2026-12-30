@@ -15,27 +15,27 @@ extern "C" void DeallocateFromScrapHeap(void* a, void* block);  // 140ce3f90
 
 // body: MUDCRAB (unmapped/support/Ownerce7590_ce7590.cpp)
 extern "C" void sub_140ce7590(Struct_140ce7470* self /* src: GUESS (medium) */, char selectPath /* src: GUESS (medium) */) {
-    unsigned long long* current = &self->unk08;  // src: GUESS (medium)
+    unsigned long long* current = &self->headBlock;  // src: GUESS (medium)
     Struct_140ce7590_block* head = (Struct_140ce7590_block*)*current;
     unsigned long long next = head->next;  // src: GUESS (medium)
     unsigned long long remembered;  // src: GUESS (medium)
-    if ((unsigned long long)head == self->unk18) {
-        self->unk10 = current;
-        self->unk28 = 0;
-        self->unk18 = 0;
+    if ((unsigned long long)head == self->tailBlock) {
+        self->tailLink = current;
+        self->tailCursor = 0;
+        self->tailBlock = 0;
         remembered = 0;
     } else {
         remembered = next;
     }
-    *(unsigned long long*)&self->unk30 = remembered;
+    *(unsigned long long*)&self->headCursor = remembered;
     Struct_140ce7590_block* first = (Struct_140ce7590_block*)*current;  // src: GUESS (medium)
     if (selectPath) {
         DeallocateFromScrapHeap(self, first);
         *current = next;
         return;
     }
-    first->next = self->unk20;
+    first->next = self->freeBlocks;
     unsigned long long old = *current;  // src: GUESS (medium)
     *current = next;
-    self->unk20 = old;
+    self->freeBlocks = old;
 }

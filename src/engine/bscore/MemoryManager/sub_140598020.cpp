@@ -110,14 +110,14 @@ extern "C" void sub_140598020(Struct_1405869a0* cfg /* src: GUESS (low) */, s64 
             MemoryManager_Instance_cbuffer.Deallocate(oldBuf, 0);
         }
     }
-    g_BSPlatform_ContentId = cfg->unk00;
-    g_ResetStringState_int = cfg->unk04;
+    g_BSPlatform_ContentId = cfg->contentKind;
+    g_ResetStringState_int = cfg->hasInnerFolder;
     str = str_Empty_19;
-    if (cfg->unk08)
-        str = (char*)cfg->unk08;
+    if (cfg->contentName)
+        str = (char*)cfg->contentName;
     BSString_Set_0d710(g_ResetStringState_data, str, 0);
-    if (cfg->unk18)
-        defStr = (char*)cfg->unk18;
+    if (cfg->contentPath)
+        defStr = (char*)cfg->contentPath;
     BSString_Set_0d710(g_strCSUNKNOWN, defStr, 0);
     g_MissingContent_CancelAndClear_qword = stamp;
     obj = FindMarketplaceContent(cfg);

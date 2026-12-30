@@ -39,7 +39,7 @@ extern "C" void GArray_GASValue_2_GArrayDefaultPolicy_dtor(char* p);  // 140d3f1
 extern "C" void crt_global_delete(char*);  // 141177a80
 
 extern "C" Struct_140d41ae0* sub_140d76e90(Struct_140d41ae0* self, char flags) {
-    int* unk60 = (int*)self->unk60;
+    int* unk60 = (int*)self->ownerHandle;
     if (unk60) {
         if (--*unk60 <= 0) {
             GFxCharacterHandle_dtor((char*)unk60);
@@ -47,18 +47,18 @@ extern "C" Struct_140d41ae0* sub_140d76e90(Struct_140d41ae0* self, char flags) {
             ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, unk60);
         }
     }
-    GArray_GASValue_2_GArrayDefaultPolicy_dtor((char*)&self->unk30);
-    Struct_140d76e90* unk28 = (Struct_140d76e90*)self->unk28;
+    GArray_GASValue_2_GArrayDefaultPolicy_dtor((char*)&self->arguments);
+    Struct_140d76e90* unk28 = (Struct_140d76e90*)self->methodName;
     if (--unk28->unk10 == 0)
         GASStringNode_ReleaseNode((Obj*)unk28);
-    Struct_140cf31f0* unk20 = (Struct_140cf31f0*)self->unk20;
+    Struct_140cf31f0* unk20 = (Struct_140cf31f0*)self->targetCharacterProxy;
     if (unk20) {
         if ((unk20->unk00)-- == 1) {
             void* mm = GMemory_pGlobalHeap;
             ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, unk20);
         }
     }
-    Struct_140d77680* unk18 = (Struct_140d77680*)self->unk18;
+    Struct_140d77680* unk18 = (Struct_140d77680*)self->targetObject;
     if (unk18) {
         int unk10 = unk18->unk10;
         if (unk10 & 0x3ffffff) {
@@ -66,9 +66,9 @@ extern "C" Struct_140d41ae0* sub_140d76e90(Struct_140d41ae0* self, char flags) {
             GRefCountBaseGC_323_ReleaseInternal((char*)unk18);
         }
     }
-    char refFlags = self->unk10;
+    char refFlags = self->ownershipFlags;
     if (!(refFlags & 2)) {
-        Struct_140d76e90_v11* unk00 = (Struct_140d76e90_v11*)self->unk00;
+        Struct_140d76e90_v11* unk00 = (Struct_140d76e90_v11*)self->function;
         if (unk00) {
             int unk10 = unk00->refCount;
             if (unk10 & 0x3ffffff) {
@@ -77,10 +77,10 @@ extern "C" Struct_140d41ae0* sub_140d76e90(Struct_140d41ae0* self, char flags) {
             }
         }
     }
-    refFlags = self->unk10;
-    self->unk00 = 0;
+    refFlags = self->ownershipFlags;
+    self->function = 0;
     if (!(refFlags & 1)) {
-        Struct_140d76e90_v14* unk08 = (Struct_140d76e90_v14*)self->unk08;
+        Struct_140d76e90_v14* unk08 = (Struct_140d76e90_v14*)self->localFrame;
         if (unk08) {
             int unk10 = unk08->refCount;
             if (unk10 & 0x3ffffff) {
@@ -89,7 +89,7 @@ extern "C" Struct_140d41ae0* sub_140d76e90(Struct_140d41ae0* self, char flags) {
             }
         }
     }
-    self->unk08 = 0;
+    self->localFrame = 0;
     if (flags & 1) {
         if (!(flags & 4)) {
             void* mm = GMemory_pGlobalHeap;

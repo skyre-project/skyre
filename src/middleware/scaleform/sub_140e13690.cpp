@@ -19,12 +19,12 @@ extern "C" GVClass_141a3dc40* sub_140e13690(GVClass_141a3dc40* self, unsigned ch
         p->unk10 = vtbl_141a3dce0;
         p->unk08 = a;
         p->unk18 = (long long)self;
-        p->unk0C = 0;
+        p->lockCount = 0;
         if ((char)p->unk08 != 0)
-            p->unk00 = (long long)CreateMutexW(0, 0, 0);
+            p->handle = (long long)CreateMutexW(0, 0, 0);
         else
-            p->unk00 = (long long)CreateSemaphoreW(0, 1, 1, 0);
+            p->handle = (long long)CreateSemaphoreW(0, 1, 1, 0);
     }
-    self->unk20 = p;
+    self->mutexState = p;
     return self;
 }

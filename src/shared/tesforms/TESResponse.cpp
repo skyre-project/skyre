@@ -219,15 +219,15 @@ void TESResponse::Load(TESFile* rec /* src: GUESS (high) */) {
     u64 dataEnd = reader.begin + reader.size;  // src: GUESS (high)
 
     if ((unsigned long long)reader.cur + 4 <= dataEnd) {
-        out->unk00 = *(unsigned int*)reader.cur;
+        out->animFaceArchType = *(unsigned int*)reader.cur;
         if (reader.swap)
-            out->unk00 = _byteswap_ulong(out->unk00);
+            out->animFaceArchType = _byteswap_ulong(out->animFaceArchType);
         reader.cur += 4;
     }
     if ((unsigned long long)reader.cur + 4 <= dataEnd) {
-        out->unk04 = *(unsigned int*)reader.cur;
+        out->percent = *(unsigned int*)reader.cur;
         if (reader.swap)
-            out->unk04 = _byteswap_ulong(out->unk04);
+            out->percent = _byteswap_ulong(out->percent);
         reader.cur += 4;
     }
     if ((unsigned long long)reader.cur + 4 <= dataEnd) {
@@ -238,7 +238,7 @@ void TESResponse::Load(TESFile* rec /* src: GUESS (high) */) {
         reader.cur += 4;
     }
     if ((unsigned long long)reader.cur + 1 <= dataEnd) {
-        out->unk10 = *reader.cur;
+        out->responseNumber = *reader.cur;
         reader.cur += 1;
     }
     if ((unsigned long long)reader.cur + 1 <= dataEnd)
@@ -252,11 +252,11 @@ void TESResponse::Load(TESFile* rec /* src: GUESS (high) */) {
         unsigned int value = *(unsigned int*)reader.cur;  // src: GUESS (medium)
         if (reader.swap)
             value = _byteswap_ulong(value);
-        *(unsigned long long*)&out->unk18 = value;
+        *(unsigned long long*)&out->voiceSound = value;
         reader.cur += 4;
     }
     if ((unsigned long long)reader.cur + 1 <= dataEnd) {
-        out->unk20 = *reader.cur;
+        out->useEmotion = *reader.cur;
         reader.cur += 1;
     }
     if ((unsigned long long)reader.cur + 1 <= dataEnd)
@@ -424,7 +424,7 @@ bool TESResponse::GetAudioFullPath(char* apDest /* name src: FO4_PDB */, TESForm
             info = origInfo;
             topic = origInfo->parentTopic;
         }
-        unsigned char respNum = responseBlock->unk10;  // src: GUESS (low)
+        unsigned char respNum = responseBlock->responseNumber;  // src: GUESS (low)
         if (respNum) {
             if (topic) {
                 TESQuest* quest = topic->ownerQuest;

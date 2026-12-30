@@ -29,11 +29,11 @@ struct Struct_140d3ada0_a1 {
 static_assert(sizeof(Struct_140d3ada0_a1) == 0x10, "Struct_140d3ada0_a1 layout");
 }
 extern "C" unsigned long long sub_140d3ada0(Struct_140d3b710* self, int depth) {
-    long long unk08 = self->unk08;
+    long long unk08 = self->entryCount;
     unsigned long long result = 0;
     long long sum = unk08;
     if (sum > 0) {
-        long long* arr = (long long*)self->unk00;
+        long long* arr = (long long*)self->entries;
         do {
             long long half = sum >> 1;
             unsigned long long middle = half + (long long)result;
@@ -47,7 +47,7 @@ extern "C" unsigned long long sub_140d3ada0(Struct_140d3b710* self, int depth) {
     }
     if (result >= (unsigned long long)unk08)
         return 0xFFFFFFFFFFFFFFFFull;
-    long long* arr = (long long*)self->unk00;
+    long long* arr = (long long*)self->entries;
     if (((Struct_140d3ada0_result*)arr[result])->depth != depth)
         return 0xFFFFFFFFFFFFFFFFull;
     return result;

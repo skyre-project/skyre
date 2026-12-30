@@ -60,9 +60,9 @@ unsigned BSFaceGenDB__TRI::Request(char* apNameText /* name src: FO4_PDB */, Str
     const char* prefixedPtr = ((char* (*)(char* dst, unsigned long long size, char* a, char* b))BSResource_PrepareName)(prefixedPath, 0x104, apNameText, "meshes\\");  // src: GUESS (medium)
     unsigned result = BSResource_ResolveAndLoad((*(char**)&g_BSResource_EntryDB_BSFaceGenDB_pInstance), (long long)prefixedPtr, arResult, 1, auiPriority, (long long)arArgs);  // src: GUESS (medium)
     if (result && result != 6) {
-        if (arResult->unk00) {
-            Struct_14042d8f0* released = arResult->unk00;  // src: GUESS (medium)
-            arResult->unk00 = 0;
+        if (arResult->entry) {
+            Struct_14042d8f0* released = arResult->entry;  // src: GUESS (medium)
+            arResult->entry = 0;
             BSResource_Entry_DecRef(released);  // retail 0x140427d7f: rcx = old *a2 (ref released)
             return result;
         }
@@ -76,9 +76,9 @@ unsigned BSFaceGenDB__TRI::Request(char* apNameText /* name src: FO4_PDB */, Str
 unsigned long long BSFaceGenDB__TRI::Demand(const char* path /* src: GUESS (high) */, Struct_140427d10* pout /* src: GUESS (medium) */, Struct_140428120* request /* src: GUESS (low) */) {
     SKD_FN(140427dc0);
     unsigned long long result = 1;  // src: GUESS (medium)
-    if (pout->unk00 != nullptr) {
-        Struct_14042d8f0* oldObj = pout->unk00;  // src: GUESS (medium)
-        pout->unk00 = 0;
+    if (pout->entry != nullptr) {
+        Struct_14042d8f0* oldObj = pout->entry;  // src: GUESS (medium)
+        pout->entry = 0;
         ((void (*)(void*))BSResource_Entry_DecRef)(oldObj);
     }
     if (path != 0 && *path != 0) {

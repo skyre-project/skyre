@@ -33,21 +33,21 @@ struct Tmp {
 extern "C" void** sub_1412a8280(void** out /* src: GUESS (medium) */, Struct_14127e770* object /* src: GUESS (low) */) {
     Struct_1412847d0* newCallback = (Struct_1412847d0*)g_bnet_ModDetails_dtor_pItem(0x4d0);
     newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Wallet_Balance_bnet_HttpResponseInfo_vftable;
-    newCallback->unk08 = 0;
-    newCallback->unk10 = 0;
-    void** unk08 = (void**)&object->unk08;
-    if ((char*)&newCallback->unk08 != (char*)&object->unk08) {
+    newCallback->callable = 0;
+    newCallback->callableDeleter = 0;
+    void** unk08 = (void**)&object->callable;
+    if ((char*)&newCallback->callable != (char*)&object->callable) {
         void* sourceCallable = *unk08;
-        if (sourceCallable && sourceCallable == (char*)&object->unk18) {
+        if (sourceCallable && sourceCallable == (char*)&object->inlineStorage) {
             Tmp t;
             void* ret = (*(void* (**)(void*, void*, void*, unsigned int))(*(char**)sourceCallable + 0x18))(sourceCallable, &t, ((Struct_1412a8280_v4*)newCallback)->unk18, 0x60);
-            bnet_std_Functional_assign_acc60((long long*)&newCallback->unk08, (long long*)ret);
+            bnet_std_Functional_assign_acc60((long long*)&newCallback->callable, (long long*)ret);
             if (t.fn)
                 t.fn(t.obj);
             t.fn = 0;
             t.obj = 0;
-            void (*unk10)(void*) = (void (*)(void*))object->unk10;
-            object->unk10 = 0;
+            void (*unk10)(void*) = (void (*)(void*))object->destroyFunction;
+            object->destroyFunction = 0;
             void* count = *unk08;
             *unk08 = 0;
             if (unk10) {
@@ -55,10 +55,10 @@ extern "C" void** sub_1412a8280(void** out /* src: GUESS (medium) */, Struct_141
                 unk10(0);
             }
         } else {
-            bnet_std_Functional_assign_acc60((long long*)&newCallback->unk08, (long long*)&object->unk08);
+            bnet_std_Functional_assign_acc60((long long*)&newCallback->callable, (long long*)&object->callable);
         }
     }
-    bnet_CallbackParams_ctor_ab970((char*)&newCallback->unk78, (char*)&object->unk78);
+    bnet_CallbackParams_ctor_ab970((char*)&newCallback->callbackParams, (char*)&object->params);
     newCallback->unk4C8 = object->unk4C8;
     newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Wallet_Balance_bnet_HttpResponseInfo_vftable;
     out[0] = newCallback;

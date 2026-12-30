@@ -25,7 +25,7 @@ extern "C" unsigned int sub_14051faa0(BSResourceManager* a1, void* a2, unsigned 
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
 extern "C" void sub_14051fc10(Struct_14051fc10_owner* owner /* src: GUESS (low) */, Struct_14051e690* entry /* src: GUESS (medium) */) {
-    volatile long* statePtr = (volatile long*)&entry->unk0C;
+    volatile long* statePtr = (volatile long*)&entry->stateAndRefCount;
     unsigned int state = *statePtr;  // src: GUESS (medium) current state word
     unsigned int typeBits;  // src: GUESS (medium) state bits 28..30
     unsigned int pendingState;  // src: GUESS (medium) state word while busy
@@ -50,10 +50,10 @@ extern "C" void sub_14051fc10(Struct_14051fc10_owner* owner /* src: GUESS (low) 
             unsigned int prev = _InterlockedCompareExchange(statePtr, 0xF0000000u, state);
             state = prev;
             if (prev == prevState) {
-                unsigned long long nodeLink = entry->unk10;  // src: GUESS (medium) queued node
+                unsigned long long nodeLink = entry->pendingRequest;  // src: GUESS (medium) queued node
                 unsigned long long poolBase = (unsigned long long)&owner->requestPool;  // src: GUESS (medium) node pool base
                 unsigned int spinCount = 0;  // src: GUESS (medium) backoff counter
-                entry->unk10 = 0;
+                entry->pendingRequest = 0;
                 if (nodeLink && nodeLink >= poolBase && nodeLink < poolBase + 0x400) {
                     BSFixedString_Release((char**)(nodeLink + 8));
                     unsigned int slotIndex = _InterlockedExchangeAdd((volatile long*)(poolBase + 0x600), 1);  // src: GUESS (medium)
@@ -90,8 +90,8 @@ extern "C" void sub_14051fc10(Struct_14051fc10_owner* owner /* src: GUESS (low) 
         }
     }
 
-    Struct_14051fc10* node = (Struct_14051fc10*)entry->unk10;  // src: GUESS (medium) detached node
-    entry->unk10 = 0;
+    Struct_14051fc10* node = (Struct_14051fc10*)entry->pendingRequest;  // src: GUESS (medium) detached node
+    entry->pendingRequest = 0;
     int needsRelease = sub_14051faa0((BSResourceManager*)owner, entry, node->unk08, node, typeBits);  // src: GUESS (low)
     BSResource_EntryDB_FreeLoadRequest_1eea0(&owner->requestPool, (unsigned long long)node);
     if (needsRelease) {

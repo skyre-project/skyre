@@ -8,8 +8,8 @@ extern "C" void GFxTextDocView_SetSelectionTextColor(void* p, int v);  // 140e4f
 extern "C" void GFxTextDocView_SetSelectionBackgroundColor(void* p, int v);  // 140e4ff10
 
 extern "C" int sub_140e53120(Struct_140d95db0* self) {
-    GFxTextDocView_SetSelectionTextColor(self->unk10, self->unk7C);  // SetOptionalValue(unk10, unk7C)
-    GFxTextDocView_SetSelectionBackgroundColor(self->unk10, self->unk78);  // SetFlagAndValue(unk10, unk78)
-    self->unk88 |= 0x400;  // flag word past the header's known prefix
+    GFxTextDocView_SetSelectionTextColor(self->docView, self->unk7C);  // SetOptionalValue(unk10, unk7C)
+    GFxTextDocView_SetSelectionBackgroundColor(self->docView, self->unk78);  // SetFlagAndValue(unk10, unk78)
+    self->editorFlags |= 0x400;  // flag word past the header's known prefix
     return 0x400;
 }

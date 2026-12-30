@@ -63,7 +63,7 @@ extern "C" float DAT_141829404;
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140ad0ea0(hkbBehaviorGraph* graph /* src: GUESS (low) */, float seconds /* src: GUESS (low) */, float* outTimes /* src: GUESS (medium) */) {
     Struct_140acbb50* arr = graph->activeNodes;
-    int size = arr->unk08;
+    int size = arr->count;
     long long last = size - 1;
     outTimes[last] = seconds;
     int idx = size - 2;
@@ -77,13 +77,13 @@ extern "C" void sub_140ad0ea0(hkbBehaviorGraph* graph /* src: GUESS (low) */, fl
             outTimes[i] = 0.0f;
             continue;
         }
-        Struct_140ad0ea0_node* node = (Struct_140ad0ea0_node*)((char*)arr->unk00 + off);
+        Struct_140ad0ea0_node* node = (Struct_140ad0ea0_node*)((char*)arr->nodes + off);
         if (node->isInactive) {
             outTimes[i] = 0.0f;
             continue;
         }
         long long p = node->parentIndex;
-        Struct_140ad0ea0_par* par = (Struct_140ad0ea0_par*)&((Struct_140acbb50_unk00_el*)arr->unk00)[p];
+        Struct_140ad0ea0_par* par = (Struct_140ad0ea0_par*)&((Struct_140acbb50_unk00_el*)arr->nodes)[p];
         if (((char*)par)[0x89])
             par = (Struct_140ad0ea0_par*)&((Struct_140acbb50_unk00_el*)(*(char**)graph->activeNodes))[par->leaderIndex];
         Struct_140ad0ea0_src* src;

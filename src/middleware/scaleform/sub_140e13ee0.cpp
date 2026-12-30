@@ -11,10 +11,10 @@ extern "C" void GMutexImpl_Unlock(GMutexImpl* a, void* b);  // 140e14e50
 extern "C" char sub_140e13ee0(GMutex* self /* src: GUESS (medium) */) {
     GMutexImpl* unk08 = (GMutexImpl*)self->RefCount;
     char* mutex = (char*)self - 0x18;
-    if (!unk08->unk0C)
+    if (!unk08->lockCount)
         return 1;
-    if (!WaitForSingleObject((HANDLE)unk08->unk00, 0)) {
-        ++unk08->unk0C;
+    if (!WaitForSingleObject((HANDLE)unk08->mutexHandle, 0)) {
+        ++unk08->lockCount;
         GMutexImpl_Unlock(unk08, mutex);
         return 1;
     }

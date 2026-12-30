@@ -39,19 +39,19 @@ struct GASSharedObjectLoader {
     // flat union member was: const GASSharedObjectLoader_vtbl* vtbl;       // classhdr: vtable access
 
     unsigned char _pad_8[0x8];
-    void* unk10;                              // 10
+    void* environment;                        // 10  // src: GUESS (confidence: medium) (script environment used for its string context)
     unsigned char unk18[0x8];                 // 18
-    void* unk20;                              // 20
-    uint64_t unk28;                           // 28
+    void* objectStack;                        // 20  // src: GUESS (confidence: medium) (stack of objects being filled, last entry is the parent)
+    uint64_t stackDepth;                      // 28  // src: GUESS (confidence: medium) (size of the object stack, raised and lowered by one)
     uint64_t unk30;                           // 30
-    uint8_t unk38;                            // 38
+    uint8_t isParentArray;                    // 38  // src: GUESS (confidence: medium) (set when the last stack object is an array)
     unsigned char _pad_39[0x7];
 };
 
 static_assert(sizeof(GASSharedObjectLoader) == 0x40, "GASSharedObjectLoader layout");
-static_assert(offsetof(GASSharedObjectLoader, unk10) == 0x10, "GASSharedObjectLoader layout");
-static_assert(offsetof(GASSharedObjectLoader, unk20) == 0x20, "GASSharedObjectLoader layout");
-static_assert(offsetof(GASSharedObjectLoader, unk28) == 0x28, "GASSharedObjectLoader layout");
-static_assert(offsetof(GASSharedObjectLoader, unk38) == 0x38, "GASSharedObjectLoader layout");
+static_assert(offsetof(GASSharedObjectLoader, environment) == 0x10, "GASSharedObjectLoader layout");
+static_assert(offsetof(GASSharedObjectLoader, objectStack) == 0x20, "GASSharedObjectLoader layout");
+static_assert(offsetof(GASSharedObjectLoader, stackDepth) == 0x28, "GASSharedObjectLoader layout");
+static_assert(offsetof(GASSharedObjectLoader, isParentArray) == 0x38, "GASSharedObjectLoader layout");
 static_assert(offsetof(GASSharedObjectLoader, unk18) == 0x18, "GASSharedObjectLoader layout");
 static_assert(offsetof(GASSharedObjectLoader, unk30) == 0x30, "GASSharedObjectLoader layout");

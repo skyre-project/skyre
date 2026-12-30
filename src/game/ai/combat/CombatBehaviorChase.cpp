@@ -485,12 +485,12 @@ void CombatBehaviorChase::Update() {
             BSCRC32_CRC_8Bytes(&hash, key);
 
             unsigned int offset = 0;  // src: GUESS (medium) byte offset into the value block
-            char* entries = (char*)tbl->unk28;  // src: GUESS (medium) bucket array
+            char* entries = (char*)tbl->entries;  // src: GUESS (medium) bucket array
             if (entries) {
-                unsigned int mask = tbl->unk0C - 1;  // src: GUESS (medium) bucket count mask
+                unsigned int mask = tbl->tableCapacity - 1;  // src: GUESS (medium) bucket count mask
                 Struct_1408980d0_cur* cur = &((Struct_1408980d0_cur*)entries)[(unsigned long long)(hash & mask)];  // src: GUESS (medium) current bucket node
                 if (cur->next != nullptr) {
-                    char* sentinel = (char*)tbl->unk18;  // src: GUESS (medium) end-of-chain marker
+                    char* sentinel = (char*)tbl->chainEnd;  // src: GUESS (medium) end-of-chain marker
                     do {
                         if (cur->key == key) {
                             offset = cur->offset;
@@ -503,14 +503,14 @@ void CombatBehaviorChase::Update() {
 
             {
                 Pair16 allocOut;  // src: GUESS (low) out-param of sub_14055f110
-                ByteBuffer_ReserveAdvance(&tbl->unk30, (void**)&allocOut, 4);
+                ByteBuffer_ReserveAdvance(&tbl->valueBuffer, (void**)&allocOut, 4);
                 offset = allocOut.offset;
                 u64 k = key;  // src: GUESS (low) copy of key passed by address
                 BSTHashMap_Insert_644c0(((Struct_1408980d0_vftable*)tbl)->offsetMap, &k, &offset);
             }
 
         found:
-            *(float*)((char*)tbl->unk30 + offset) = val;
+            *(float*)((char*)tbl->valueBuffer + offset) = val;
         }
         Struct_140882010* t = (Struct_140882010*)tls_6a0;  // src: GUESS (medium) TLS record passed to commit
         CombatBehaviorThread_SetStatus((char*)t, (char*)1);

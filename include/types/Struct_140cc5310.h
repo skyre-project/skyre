@@ -18,10 +18,10 @@ struct Struct_140cc5310 {
     void* unk60;                              // 60
     int32_t unk68;                            // 68
     unsigned char _pad_6C[0x4];
-    void* unk70;                              // 70
-    void* unk78;                              // 78
-    void* unk80;                              // 80
-    int32_t unk88;                            // 88
+    void* supportPointsA;                     // 70  // src: GUESS (confidence: low) (receives the second point of each face vertex)
+    void* supportPointsB;                     // 78  // src: GUESS (confidence: low) (receives the third point of each face vertex)
+    void* simplexVertices;                    // 80  // src: GUESS (confidence: low) (receives the main point of each face vertex)
+    int32_t simplexVertexCount;               // 88  // src: GUESS (confidence: low) (set to three after three vertices were written)
     unsigned char _pad_8C[0x4];
 };
 
@@ -31,7 +31,7 @@ static_assert(offsetof(Struct_140cc5310, unk50) == 0x50, "Struct_140cc5310 layou
 static_assert(offsetof(Struct_140cc5310, unk58) == 0x58, "Struct_140cc5310 layout");
 static_assert(offsetof(Struct_140cc5310, unk60) == 0x60, "Struct_140cc5310 layout");
 static_assert(offsetof(Struct_140cc5310, unk68) == 0x68, "Struct_140cc5310 layout");
-static_assert(offsetof(Struct_140cc5310, unk70) == 0x70, "Struct_140cc5310 layout");
-static_assert(offsetof(Struct_140cc5310, unk78) == 0x78, "Struct_140cc5310 layout");
-static_assert(offsetof(Struct_140cc5310, unk80) == 0x80, "Struct_140cc5310 layout");
-static_assert(offsetof(Struct_140cc5310, unk88) == 0x88, "Struct_140cc5310 layout");
+static_assert(offsetof(Struct_140cc5310, supportPointsA) == 0x70, "Struct_140cc5310 layout");
+static_assert(offsetof(Struct_140cc5310, supportPointsB) == 0x78, "Struct_140cc5310 layout");
+static_assert(offsetof(Struct_140cc5310, simplexVertices) == 0x80, "Struct_140cc5310 layout");
+static_assert(offsetof(Struct_140cc5310, simplexVertexCount) == 0x88, "Struct_140cc5310 layout");

@@ -752,11 +752,11 @@ long long* CombatBehaviorContextMagic::Construct_1408b3f80(CombatInventoryItemMa
         int h;
         long long p;
     } src;  // src: GUESS (low) handle-or-pointer pair
-    if (ctx->unkC8) {
-        src.p = (long long)ctx->unkD0;
+    if (ctx->isAttackerCached) {
+        src.p = (long long)ctx->cachedAttacker;
         src.h = 0;
     } else {
-        src.h = ctx->unk28;
+        src.h = ctx->attackerHandle;
         src.p = 0;
     }
     HRef ref;  // src: GUESS (low) ref-counted holder for resolved handle
@@ -881,11 +881,11 @@ bool CombatBehaviorContextMagic::CheckDualCastSpells() {
     Struct_140877130* ctx = (Struct_140877130*)((Struct_1408b4d00_unk158*)(((Struct_1408b4d00_tls_6a0*)tls_6a0)->unk158))->unk20;  // src: GUESS (medium) TLS context object
     Struct_1408b4d00_directPtr* directPtr;  // src: GUESS (medium) direct object pointer when no handle
     unsigned int handle;  // src: GUESS (medium) pointer-handle id
-    if (ctx->unkC8 != 0) {
-        directPtr = (Struct_1408b4d00_directPtr*)ctx->unkD0;
+    if (ctx->cacheCount != 0) {
+        directPtr = (Struct_1408b4d00_directPtr*)ctx->cachedAttacker;
         handle = 0;
     } else {
-        handle = ctx->unk28;
+        handle = ctx->attackerHandle;
         directPtr = nullptr;
     }
 

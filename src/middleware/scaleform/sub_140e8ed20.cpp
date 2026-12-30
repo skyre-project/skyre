@@ -9,7 +9,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void* sub_140e8ed20(Struct_140e8ed20* self, unsigned long long idx /* src: GUESS (low) */) {
     unsigned long long cap = self->unk10;
     if (idx >= cap) {
-        void* arr = self->unk18;
+        void* arr = self->pages;
         GMemoryHeap* mm = GMemory_pGlobalHeap;
         void* p;
         if (arr) {
@@ -18,13 +18,13 @@ extern "C" void* sub_140e8ed20(Struct_140e8ed20* self, unsigned long long idx /*
             int statId = 0x85;
             p = mm->vtbl->AllocAutoHeap_E(mm, self, 0x200, &statId);
         }
-        self->unk18 = p;
+        self->pages = p;
         self->unk10 += 0x40;
     }
     int statId = 0x85;
     GMemoryHeap* mm2 = GMemory_pGlobalHeap;
     void* result = mm2->vtbl->AllocAutoHeap_E(mm2, self, 0x6000, &statId);
-    ((void**)self->unk18)[idx] = result;
+    ((void**)self->pages)[idx] = result;
     ++self->unk08;
     return result;
 }

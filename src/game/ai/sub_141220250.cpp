@@ -92,12 +92,12 @@ extern "C" char sub_141220250(Struct_141220250* self /* src: GUESS (high) */, ch
     BSCRC32_GenerateCRC_e2510(&hash, key, 1);
     hashLow = hash;
 reload:
-    buckets = (char*)self->unk318;
+    buckets = (char*)self->entries;
     if (!buckets) {
         BSTScatterTableBase_unsigned_char_BSFixedString_Rehash(self);
         goto reload;
     }
-    mask = self->unk04 - 1;
+    mask = self->capacity - 1;
     bucketIdx = (unsigned long long)hashLow & (unsigned int)mask;
     bucket = (Struct_141220250_bucket*)(buckets + 0x18 * bucketIdx);
     keyByte = *key;
@@ -109,29 +109,29 @@ reload:
                 return 1;
             }
             node = node->next;
-        } while ((char*)node != (char*)self->unk10);
-        count = self->unk08;
+        } while ((char*)node != (char*)self->sentinel);
+        count = self->freeCount;
         freeNode = 0;
         if (!count) {
             BSTScatterTableBase_unsigned_char_BSFixedString_Rehash(self);
             goto reload;
         }
-        freeIdx = self->unk0C;
+        freeIdx = self->freeIndex;
         do {
             freeIdx = (unsigned int)mask & (freeIdx - 1);
-            self->unk0C = freeIdx;
+            self->freeIndex = freeIdx;
             cand = (Struct_141220250_cand*)(buckets + 0x18ULL * freeIdx);
             if (cand->next)
                 cand = (Struct_141220250_cand*)freeNode;
             freeNode = (Struct_141220250_freeNode*)cand;
         } while (!cand);
-        self->unk08 = count - 1;
+        self->freeCount = count - 1;
         if (!freeNode) {
             BSTScatterTableBase_unsigned_char_BSFixedString_Rehash(self);
             goto reload;
         }
         BSCRC32_GenerateCRC_e2510(&hash2, (char*)bucket, 1);
-        home = (Struct_141220250_home*)(buckets + 0x18ULL * ((unsigned long long)(unsigned int)hash2 & (unsigned int)(self->unk04 - 1)));
+        home = (Struct_141220250_home*)(buckets + 0x18ULL * ((unsigned long long)(unsigned int)hash2 & (unsigned int)(self->capacity - 1)));
         if ((char*)bucket == (char*)home) {
             next = (char*)bucket->next;
             freeNode->key = *key;
@@ -144,17 +144,17 @@ reload:
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)bucket));
             *(unsigned long long*)&freeNode->next = (unsigned long long)bucket->next;
             home->freeNode = (char*)freeNode;
-            head = (char*)self->unk10;
+            head = (char*)self->sentinel;
             bucket->keyByte = *key;
             BSFixedString_ctor_b1040((void**)&bucket->mappedName, (void* const*)value);
             *(char**)&bucket->next = head;
         }
     } else {
-        head = (char*)self->unk10;
+        head = (char*)self->sentinel;
         bucket->keyByte = keyByte;
         BSFixedString_ctor_b1040((void**)&bucket->mappedName, (void* const*)value);
         *(char**)&bucket->next = head;
-        --*(int*)&self->unk08;
+        --*(int*)&self->freeCount;
     }
     return 1;
 }

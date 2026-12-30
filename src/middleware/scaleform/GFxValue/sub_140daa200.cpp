@@ -45,9 +45,9 @@ extern "C" void** sub_140daa200(GASTransformObject* self, GASEnvironment* enviro
     GASObject* object = GASEnvironment_OperatorNew_2c5e0(environment, ((Struct_140daa200_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->geomPackage, ((Struct_140daa200_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->matrixName, 0, 0xFFFFFFFF);
     Struct_140cf42d0* matrix = (Struct_140cf42d0*)self->Matrix;
     if (matrix) {
-        int c = matrix->unk10;
+        int c = matrix->refCount;
         if (c & 0x3ffffff) {
-            matrix->unk10 = c - 1;
+            matrix->refCount = c - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)matrix);
         }
     }
@@ -56,9 +56,9 @@ extern "C" void** sub_140daa200(GASTransformObject* self, GASEnvironment* enviro
     GASObject* matrixObject = GASEnvironment_OperatorNew_2c5e0(environment, ((Struct_140daa200_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->geomPackage, ((Struct_140daa200_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->colorTransformName, 0, 0xFFFFFFFF);
     Struct_140cf42d0* oldColorTransform = (Struct_140cf42d0*)self->ColorTransform;
     if (oldColorTransform) {
-        int c = oldColorTransform->unk10;
+        int c = oldColorTransform->refCount;
         if (c & 0x3ffffff) {
-            oldColorTransform->unk10 = c - 1;
+            oldColorTransform->refCount = c - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)oldColorTransform);
         }
     }
@@ -67,9 +67,9 @@ extern "C" void** sub_140daa200(GASTransformObject* self, GASEnvironment* enviro
     GASObject* colorTransform = GASEnvironment_OperatorNew_2c5e0(environment, ((Struct_140daa200_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->geomPackage, ((Struct_140daa200_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->rectangleName, 0, 0xFFFFFFFF);
     Struct_140cf42d0* pixelBounds = (Struct_140cf42d0*)self->PixelBounds;
     if (pixelBounds) {
-        int c = pixelBounds->unk10;
+        int c = pixelBounds->refCount;
         if (c & 0x3ffffff) {
-            pixelBounds->unk10 = c - 1;
+            pixelBounds->refCount = c - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)pixelBounds);
         }
     }

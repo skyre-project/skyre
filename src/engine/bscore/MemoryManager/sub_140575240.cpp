@@ -87,7 +87,7 @@ extern "C" char sub_140575240(Struct_140575240_srcArr* srcArr /* src: GUESS (hig
             char* end = src + ((unsigned long long)srcCount << 6);
             if (src != end) {
                 do {
-                    sub_14125c530((char*)dstArr->unk00 + ((unsigned long long)copied++ << 6), src);
+                    sub_14125c530((char*)dstArr->records + ((unsigned long long)copied++ << 6), src);
                     src += 0x40;
                 } while (src != end);
                 srcCount = srcArr->count;
@@ -95,14 +95,14 @@ extern "C" char sub_140575240(Struct_140575240_srcArr* srcArr /* src: GUESS (hig
             if (srcCount) {
                 unsigned long long cur = *dstCount;
                 if (srcCount != (unsigned)cur) {
-                    unsigned cap = dstArr->unk08;
+                    unsigned cap = dstArr->capacity;
                     if (srcCount <= cap) {
                         if (srcCount < (unsigned)cur) {
                             sub_140575f40(dstArr, srcCount, (unsigned)cur - srcCount);
                             *dstCount = srcCount;
                             return 1;
                         }
-                        char* p = (char*)dstArr->unk00 + (cur << 6);
+                        char* p = (char*)dstArr->records + (cur << 6);
                         unsigned long long n = srcCount - (unsigned)cur;
                         do {
                             BSPlatform_LegalDocument_ctor(p);
@@ -115,7 +115,7 @@ extern "C" char sub_140575240(Struct_140575240_srcArr* srcArr /* src: GUESS (hig
                             return 1;
                         unsigned long long old = *dstCount;
                         unsigned n = srcCount - (unsigned)old;
-                        char* p = (char*)dstArr->unk00 + (old << 6);
+                        char* p = (char*)dstArr->records + (old << 6);
                         if (n) {
                             u64 cnt = n;
                             do {
@@ -132,8 +132,8 @@ extern "C" char sub_140575240(Struct_140575240_srcArr* srcArr /* src: GUESS (hig
             }
         }
         // source is empty: destroy every element of the destination
-        if (dstArr->unk00 && *dstCount) {
-            Struct_140575240_e* e = (Struct_140575240_e*)((Struct_140575240_unk00*)dstArr->unk00)->unk28;
+        if (dstArr->records && *dstCount) {
+            Struct_140575240_e* e = (Struct_140575240_e*)((Struct_140575240_unk00*)dstArr->records)->unk28;
             unsigned long long n = *dstCount;
             do {
                 Opaque_140575240_blk* blk = (Opaque_140575240_blk*)e->blk;
@@ -156,7 +156,7 @@ extern "C" char sub_140575240(Struct_140575240_srcArr* srcArr /* src: GUESS (hig
 
     ArrFunctor f;
     char result = 0;
-    unsigned cap = dstArr->unk08;
+    unsigned cap = dstArr->capacity;
     if (cap >= srcCount || (f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, f.arr = dstArr,
                             result = BSTArrayBase_SetAllocSize(dstCount, &f, cap, srcCount, 0x40), result != 0)) {
         unsigned have = *dstCount;
@@ -170,12 +170,12 @@ extern "C" char sub_140575240(Struct_140575240_srcArr* srcArr /* src: GUESS (hig
                     if (i >= have) {
                         f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                         f.arr = dstArr;
-                        unsigned idx = BSTArrayBase_AddUninitialized(dstCount, &f, dstArr->unk08, 0x40);
+                        unsigned idx = BSTArrayBase_AddUninitialized(dstCount, &f, dstArr->capacity, 0x40);
                         f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
                         if (idx != 0xFFFFFFFFu)
-                            BSPlatform_BSLegalDocument_ctor((char*)dstArr->unk00 + ((unsigned long long)idx << 6), src);
+                            BSPlatform_BSLegalDocument_ctor((char*)dstArr->records + ((unsigned long long)idx << 6), src);
                     } else {
-                        sub_14125c530((char*)dstArr->unk00 + ((unsigned long long)i++ << 6), src);
+                        sub_14125c530((char*)dstArr->records + ((unsigned long long)i++ << 6), src);
                     }
                     src += 0x40;
                 } while (src != end);

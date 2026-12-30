@@ -34,8 +34,8 @@ extern "C" hkpCompressedMeshShape* sub_1410e7000(hkpCompressedMeshShapeBuilder* 
     result->materialType = materialType;
     *(__m128*)&result->bounds = *(__m128*)kVec4_3p40282e38;
     *(__m128*)((Struct_1410e7000_result*)result)->unkE0 = *(__m128*)kVec4_Neg3p40282e38;
-    self->unk00 = quantizationError;
-    self->unkC8 = 0;
-    self->unkF8 = result;
+    self->quantizationError = quantizationError;
+    self->triangleKeyCount = 0;
+    self->meshShape = result;
     return result;
 }

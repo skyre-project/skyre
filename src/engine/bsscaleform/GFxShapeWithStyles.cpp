@@ -34,14 +34,14 @@ void GFxShapeWithStyles::GetFillAndLineStyles_140e282e0(void* dst__p) {
     SKD_FN(140e282e0);
     GVClass_141a3e7f0* src /* src: GUESS (high) */ = (GVClass_141a3e7f0*)this;
     Struct_140e282e0_dst* dst /* src: GUESS (high) */ = (Struct_140e282e0_dst*)dst__p;
-    unsigned count = src->unk90;  // src: GUESS (medium)
+    unsigned count = src->fillStyleCount;  // src: GUESS (medium)
     dst->count = count;
-    unsigned flag = src->unkA8;  // src: GUESS (low)
+    unsigned flag = src->lineStyleCount;  // src: GUESS (low)
     dst->lineStyleCount = flag;
     // Copy the first 8-byte pointer only when count is non-zero.
-    dst->fillStyles = count ? (unsigned long long)src->unk88 : 0;
+    dst->fillStyles = count ? (unsigned long long)src->fillStyles : 0;
     if (flag)
-        dst->lineStyles = (unsigned long long)src->unkA0;
+        dst->lineStyles = (unsigned long long)src->lineStyles;
     else
         dst->lineStyles = 0;
 }
@@ -51,8 +51,8 @@ void GFxShapeWithStyles::GetFillAndLineStyles_140e282e0(void* dst__p) {
 void* GFxShapeWithStyles::GetFillStyles(unsigned* outCount /* src: GUESS (medium) */) {
     SKD_FN(140e28350);
     GVClass_141a3e7f0* self /* src: GUESS (medium) */ = (GVClass_141a3e7f0*)this;
-    *outCount = self->unk90;
-    if (self->unk90 != 0)
-        return self->unk88;
+    *outCount = self->fillStyleCount;
+    if (self->fillStyleCount != 0)
+        return self->fillStyles;
     return 0;
 }

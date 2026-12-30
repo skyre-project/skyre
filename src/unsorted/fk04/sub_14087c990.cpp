@@ -58,8 +58,8 @@ struct Node28 {
 extern "C" long long sub_14087c990(CombatBehaviorTreeNodeObject2* treeNodeObject, Struct_14055ebd0* thread /* src: GUESS (medium) */) {
     OutPair out;
     ByteBuffer_ReserveAdvance(thread, &out, 0x28);
-    char* p = (char*)thread->unk00 + out.off;
+    char* p = (char*)thread->buffer + out.off;
     __assume(p != 0);
     new (p) Node28(((Struct_14087c990_a1*)treeNodeObject)->unk28, ((Struct_14087c990_a1*)treeNodeObject)->unk2C);
-    return CombatBehaviorTreeNodeObjectBase_CreateChildThreads((char*)thread->unk00 + thread->unk120);
+    return CombatBehaviorTreeNodeObjectBase_CreateChildThreads((char*)thread->buffer + thread->currentOffset);
 }

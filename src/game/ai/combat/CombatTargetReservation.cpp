@@ -523,7 +523,7 @@ void* CombatTargetReservation::ReserveTarget(int* targetIdPtr /* src: GUESS (med
     SKD_FN(14085b170);
     Struct_14085b510* actor /* src: GUESS (medium) */ = (Struct_14085b510*)this;
     ScrapArray_14085b170 arr;  // src: GUESS (medium) angle slot list
-    BSTArray_CombatSector_Assign_5f470(reinterpret_cast<__int64*>((int*)&actor->unk08), reinterpret_cast<char*>(&arr));
+    BSTArray_CombatSector_Assign_5f470(reinterpret_cast<__int64*>((int*)&actor->sectors), reinterpret_cast<char*>(&arr));
 
     int targetId = *targetIdPtr;  // src: GUESS (medium)
     unsigned int idx = 0;  // src: GUESS (high)
@@ -609,7 +609,7 @@ void* CombatTargetReservation::ReserveTarget(int* targetIdPtr /* src: GUESS (med
                 }
                 float absDiff = fabsf(diff);  // src: GUESS (medium)
                 if (data[i].a1 - (absDiff + absDiff) > angles[1]) {
-                    BSTArray_CombatSector_Assign_5f630(reinterpret_cast<char*>(&arr), reinterpret_cast<char*>((int*)&actor->unk08));
+                    BSTArray_CombatSector_Assign_5f630(reinterpret_cast<char*>(&arr), reinterpret_cast<char*>((int*)&actor->sectors));
                     result = new CombatTargetLocation_14085b170(*targetIdPtr, *(int*)actor, reinterpret_cast<const __m128*>(angles));
                     CombatTargetReservation_ReserveArc(actor, result, i);
                     break;
@@ -633,7 +633,7 @@ char CombatTargetReservation::ReserveTarget_14085b510(void* a2__p) {
     Struct_14085b510_req* request = (Struct_14085b510_req*)a2__p;
     Struct_14085b510* self = owner;  // src: GUESS (medium) record-array owner
     Struct_14085b510_req* req = request;  // src: GUESS (medium) query record
-    unsigned count = self->unk18;  // src: GUESS (high) loop bound
+    unsigned count = self->sectorCount;  // src: GUESS (high) loop bound
     unsigned idx = 0;  // src: GUESS (high) loop index
     if (!count) {
         // Array empty: build a seed record and append it.
@@ -653,18 +653,18 @@ char CombatTargetReservation::ReserveTarget_14085b510(void* a2__p) {
         }
         Functor alloc;  // src: GUESS (medium) allocator functor
         alloc.vft = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        alloc.data = (char*)&self->unk08;
-        size_t slot = 3ULL * ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&self->unk18, &alloc, self->unk10, 0x18);  // src: GUESS (medium) appended slot index
-        char* data = (char*)self->unk08;
+        alloc.data = (char*)&self->sectors;
+        size_t slot = 3ULL * ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&self->sectorCount, &alloc, self->unk10, 0x18);  // src: GUESS (medium) appended slot index
+        char* data = (char*)self->sectors;
         __m128 shuffled = _mm_shuffle_ps(seedVec, seedVec, 0xD2);  // src: GUESS (low)
         shuffled = _mm_move_ss(shuffled, _mm_set_ss(angle));
         *(__m128*)(data + 8 * slot) = _mm_shuffle_ps(shuffled, shuffled, 0xC9);
         *(unsigned long long*)(data + 8 * slot + 0x10) = seedTail;
-        count = self->unk18;
+        count = self->sectorCount;
         if (!count)
             return 0;
     }
-    char* records = (char*)self->unk08;  // src: GUESS (medium) 24-byte record array
+    char* records = (char*)self->sectors;  // src: GUESS (medium) 24-byte record array
     do {
         Struct_14085b510_rec* rec = (Struct_14085b510_rec*)(records + 24 * (size_t)idx);  // src: GUESS (medium) current record
         if (rec->targetLocation == 0) {
@@ -791,7 +791,7 @@ check_existing:
 void CombatTargetReservation::ReserveArc(CombatTargetLocation* entry /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */) {
     SKD_FN(14085b980);
     Struct_14085b510* owner /* src: GUESS (medium) */ = (Struct_14085b510*)this;  // src: GUESS (confidence: medium) (read off the code: entry -> CombatTargetLocation)
-    Struct_14085b980_arrHeader* arrHeader = (Struct_14085b980_arrHeader*)&owner->unk08;  // BSTArray header at +8 (src: GUESS (low))
+    Struct_14085b980_arrHeader* arrHeader = (Struct_14085b980_arrHeader*)&owner->sectors;  // BSTArray header at +8 (src: GUESS (low))
     IntervalEntry* data = (IntervalEntry*)arrHeader->entries;  // src: GUESS (low)
     float oldC = data[index].c;  // src: GUESS (medium)
     float oldD = data[index].d;  // src: GUESS (medium)
@@ -807,7 +807,7 @@ void CombatTargetReservation::ReserveArc(CombatTargetLocation* entry /* src: GUE
     float diffC = WrapAngle(newC - oldC);  // src: GUESS (low)
     float diffD = WrapAngle(oldD - newD);  // src: GUESS (low)
 
-    if (owner->unk18 == 1) {
+    if (owner->sectorCount == 1) {
         diffC = kFloat_6p283185 - entry->angleWidth;
     } else if (diffD > kFloat_0p01_copy3) {
         float half = diffD * kFloat_0p5_copy3;  // src: GUESS (low)
@@ -887,11 +887,11 @@ long long CombatTargetReservation::ClearReservation(Struct_14085bcc0* table /* s
     void* ctx /* src: GUESS (low) */ = (void*)this;
     unsigned int index = 0;  // src: GUESS (medium)
     long long keyVal = 0;  // src: GUESS (low)
-    unsigned int count = table->unk18;  // src: GUESS (medium)
+    unsigned int count = table->count;  // src: GUESS (medium)
     (void)ctx;
     if (count) {
         for (;;) {
-            Struct_14085bcc0_entry* entry = ((Struct_14085bcc0_unk08_el*)table->unk08)[(unsigned long long)index].unk10;  // src: GUESS (medium)
+            Struct_14085bcc0_entry* entry = ((Struct_14085bcc0_unk08_el*)table->entries)[(unsigned long long)index].unk10;  // src: GUESS (medium)
             if (entry) {
                 keyVal = *key;
                 // match on the entry's 32-bit key field

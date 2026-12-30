@@ -150,7 +150,7 @@ struct HandlePair {
 }  // namespace
 
 extern "C" void sub_14055d960(Struct_14055d960* objPtr /* src: GUESS (medium) */) {
-    Struct_14055e200* actor = objPtr->unk00;  // src: GUESS (medium)
+    Struct_14055e200* actor = objPtr->aimController;  // src: GUESS (medium)
     if (!actor)
         return;
 
@@ -158,7 +158,7 @@ extern "C" void sub_14055d960(Struct_14055d960* objPtr /* src: GUESS (medium) */
     actor->unk3C |= 0x100u;
 
     // only refresh the action value when it has decayed to ~zero
-    if (fabsf(((Struct_14055d960_unk00*)objPtr->unk00)->unk98) > 0.000099999997f)
+    if (fabsf(((Struct_14055d960_unk00*)objPtr->aimController)->unk98) > 0.000099999997f)
         return;
 
     CombatThreadContext* mgr = (CombatThreadContext*)((Struct_14055d960_unk158*)(((Struct_14055d960_ptr_tls6a0*)ptr_tls6a0)->unk158))->unk20;  // src: GUESS (low)
@@ -198,7 +198,7 @@ extern "C" void sub_14055d960(Struct_14055d960* objPtr /* src: GUESS (medium) */
             }
         }
         if (sub_14080e1d0(&actionData, g_Actor_UpdateMovementActionValue_data, &val)) {
-            ((Struct_14055d960_unk00*)objPtr->unk00)->unk98 = val;
+            ((Struct_14055d960_unk00*)objPtr->aimController)->unk98 = val;
         }
     }
 }

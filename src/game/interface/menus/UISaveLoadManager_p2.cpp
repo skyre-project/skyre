@@ -85,7 +85,7 @@ char UISaveLoadManager::UISaveLoadManager_Menu_HandleUIResponse(BSUIMessageData*
         fx.vtbl = FxResponseArgs_0_vftable;
         EHVectorConstructorIterator(fx.gfxArgs, 0x18, 1, GFxValue_ctor_75550, GFxValue_Release);
         fx.argCount = 1;
-        FxValue_AssignAndInvokeCall(target->unk00, msg->fixedStr.data, (Provider*)&fx, unusedArg);
+        FxValue_AssignAndInvokeCall(target->movieView, msg->fixedStr.data, (Provider*)&fx, unusedArg);
         CRT_EHVectorDestructorIterator(fx.gfxArgs, 0x18, 1, GFxValue_Release);
         handled = 1;
         break;

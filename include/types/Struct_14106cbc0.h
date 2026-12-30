@@ -17,9 +17,9 @@ struct Struct_14106cbc0 {
     uint8_t unk7C[16];                        // 7C  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
     uint8_t unk8C[16];                        // 8C  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
     int32_t unk9C;                            // 9C  std::int32_t
-    float unkA0;                              // A0
-    float unkA4;                              // A4
-    float unkA8;                              // A8
+    float translateX;                         // A0  // src: GUESS (confidence: medium) (copied as the x translation, also used for a distance)
+    float translateY;                         // A4  // src: GUESS (confidence: medium) (copied as the y translation, also used for a distance)
+    float translateZ;                         // A8  // src: GUESS (confidence: medium) (copied as the z translation, also used for a distance)
     unsigned char _pad_AC[0x4];
 };
 
@@ -29,6 +29,6 @@ static_assert(offsetof(Struct_14106cbc0, unk48) == 0x48, "Struct_14106cbc0 layou
 static_assert(offsetof(Struct_14106cbc0, unk7C) == 0x7C, "Struct_14106cbc0 layout");
 static_assert(offsetof(Struct_14106cbc0, unk8C) == 0x8C, "Struct_14106cbc0 layout");
 static_assert(offsetof(Struct_14106cbc0, unk9C) == 0x9C, "Struct_14106cbc0 layout");
-static_assert(offsetof(Struct_14106cbc0, unkA0) == 0xA0, "Struct_14106cbc0 layout");
-static_assert(offsetof(Struct_14106cbc0, unkA4) == 0xA4, "Struct_14106cbc0 layout");
-static_assert(offsetof(Struct_14106cbc0, unkA8) == 0xA8, "Struct_14106cbc0 layout");
+static_assert(offsetof(Struct_14106cbc0, translateX) == 0xA0, "Struct_14106cbc0 layout");
+static_assert(offsetof(Struct_14106cbc0, translateY) == 0xA4, "Struct_14106cbc0 layout");
+static_assert(offsetof(Struct_14106cbc0, translateZ) == 0xA8, "Struct_14106cbc0 layout");

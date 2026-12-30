@@ -24,7 +24,7 @@ void Struct_1415bf9b0::Construct() {
     std_string_assign_0d1b0(this, str_Empty_19, 0);
     std_string_assign_0d1b0(&this->unk20, str_Empty_19, 0);
     std_string_assign_0d1b0(&this->unk40, str_Empty_19, 0);
-    sub_140ce80e0(&this->unk70[0]);
+    sub_140ce80e0(&this->contentVersion[0]);
     this->unk88 = 0;
     this->unk8C = 0;
     this->unk90 = 0;

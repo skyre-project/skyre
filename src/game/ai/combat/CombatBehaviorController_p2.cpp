@@ -26,26 +26,26 @@ void CombatBehaviorController::UpdateThread(Struct_140872dd0* obj /* src: GUESS 
     *currentSlot = obj;
     do {
     } while (CombatBehaviorTreeNodeObjectBase_UpdateStateMachine(obj) == 0);
-    if (obj->unk138 == nullptr) {
+    if (obj->currentNode == nullptr) {
         // no owner: drop obj from self's pointer array
-        unsigned count = self->unk18;  // src: GUESS (medium)
+        unsigned count = self->threadCount;  // src: GUESS (medium)
         unsigned match = 0xffffffffu;  // src: GUESS (medium)
         unsigned i = 0;
         if (count != 0) {
             do {
                 if (match != 0xffffffffu) goto remove;
                 unsigned candidate = i;  // src: GUESS (low)
-                if (((void**)self->unk08)[i] != obj) candidate = 0xffffffffu;
+                if (((void**)self->threads)[i] != obj) candidate = 0xffffffffu;
                 ++i;
                 match = candidate;
             } while (i < count);
             if (match != 0xffffffffu) {
             remove:
                 if (count == 1) {
-                    if ((void*)self->unk08 != 0) self->unk18 = 0;
+                    if ((void*)self->threads != 0) self->threadCount = 0;
                 } else {
-                    BSTArrayBase_MoveItems(&self->unk18, (void*)self->unk08, match, match + 1, count - match - 1, 8);
-                    *(int*)&self->unk18 += -1;
+                    BSTArrayBase_MoveItems(&self->threadCount, (void*)self->threads, match, match + 1, count - match - 1, 8);
+                    *(int*)&self->threadCount += -1;
                 }
             }
         }

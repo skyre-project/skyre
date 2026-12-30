@@ -41,7 +41,7 @@ long long StructArrayImplementation::_findOrAdd(void* key /* src: GUESS (medium)
     unsigned int index = 0;  // src: GUESS (high)
     void* intern;  // src: GUESS (medium)
     if (key) {
-        Struct_140c5ec50_owner* owner = (Struct_140c5ec50_owner*)((Struct_140c5ec50_unk10*)(((Struct_140c5ec50_unk20*)this->unk20)->unk10))->unk10;  // src: GUESS (medium)
+        Struct_140c5ec50_owner* owner = (Struct_140c5ec50_owner*)((Struct_140c5ec50_unk10*)(((Struct_140c5ec50_unk20*)this->elementClass)->unk10))->unk10;  // src: GUESS (medium)
         intern = hkCachedHashMap_getWithDefault(&owner->unk78, key, 0);
         if (!intern) {
             intern = hkString_strDup_a5e80(key);

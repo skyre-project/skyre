@@ -32,21 +32,21 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" Struct_140d40980* sub_140d40980(Struct_140d40980* self, char flags /* src: GUESS (medium) */) {
     GArray_GASValue_2_GArrayDefaultPolicy_dtor(((Struct_140d40980_self*)self)->argArray);
-    unsigned char ownFlags = self->unk40;
+    unsigned char ownFlags = self->weakRefFlags;
     if ((ownFlags & 2) == 0) {
-        Struct_140d42df0* p = (Struct_140d42df0*)self->unk30;
+        Struct_140d42df0* p = (Struct_140d42df0*)self->function;
         if (p) {
             unsigned int v = p->unk10;
             if ((v & 0x3ffffff) != 0) {
                 p->unk10 = v - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)p);
-                ownFlags = self->unk40;
+                ownFlags = self->weakRefFlags;
             }
         }
     }
-    self->unk30 = 0;
+    self->function = 0;
     if ((ownFlags & 1) == 0) {
-        Struct_140d40980_q* q = (Struct_140d40980_q*)self->unk38;
+        Struct_140d40980_q* q = (Struct_140d40980_q*)self->localFrame;
         if (q) {
             unsigned int w = q->refCount;
             if ((w & 0x3ffffff) != 0) {
@@ -55,11 +55,11 @@ extern "C" Struct_140d40980* sub_140d40980(Struct_140d40980* self, char flags /*
             }
         }
     }
-    self->unk38 = 0;
-    char* r = (char*)self->unk18;
+    self->localFrame = 0;
+    char* r = (char*)self->actionBuffer;
     if (r)
         GRefCountNTSImpl_Release(r);
-    char* s = (char*)self->unk10;
+    char* s = (char*)self->character;
     if (s)
         GRefCountNTSImpl_Release(s);
     if ((flags & 1) != 0) {

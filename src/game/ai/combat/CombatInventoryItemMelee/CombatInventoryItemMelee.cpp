@@ -258,11 +258,11 @@ float CombatInventoryItemMelee::CalculateScore_14082d3c0(Struct_14082d3c0* self_
     TESObjectREFR* target;  // src: GUESS (low)
     unsigned handleId;  // src: GUESS (medium)
     TESObjectREFR* outRef = 0;  // src: GUESS (medium)
-    if (self_->unkC8) {
-        target = (TESObjectREFR*)*(char**)&self_->unkD0;
+    if (self_->isAttackerCached) {
+        target = (TESObjectREFR*)*(char**)&self_->cachedAttacker;
         handleId = 0;
     } else {
-        handleId = self_->unk28;
+        handleId = self_->attackerHandle;
         target = 0;
     }
     if (handleId) {

@@ -654,7 +654,7 @@ void BGSSynchronizedAnimationManager::LoadGame(BGSLoadGameBuffer* reader /* src:
             buf1 = rec->charactersData;
         if (buf1) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(&rec->charactersCapacity);
-            rec->unk60.size = 0;
+            rec->characters.size = 0;
         }
 
         void* buf2 = &rec->characterHandles;  // src: GUESS (low) inline or heap buffer
@@ -689,7 +689,7 @@ void BGSSynchronizedAnimationManager::LoadGame(BGSLoadGameBuffer* reader /* src:
             } while (j < subCount);
         }
 
-        rec->currentNumCharactersInScene = rec->unk60.size;
+        rec->currentNumCharactersInScene = rec->characters.size;
         rec->SetEntryOwners();
     }
 }

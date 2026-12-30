@@ -11,16 +11,16 @@
 
 struct Struct_140152b50 {
     unsigned char _pad_0[0xC];
-    uint32_t unk0C;                           // 0C  std::uint32_t
-    void* unk10;                              // 10
+    uint32_t refCountAndState;                // 0C  std::uint32_t  // src: GUESS (confidence: medium) (incremented as reference count, high bits hold the load state)
+    void* openContext;                        // 10  // src: GUESS (confidence: medium) (queued request's open context, taken and released on load)
     void* unk18;                              // 18  // src: SHAPE (gap member: 3 accesses in 2 functions, width from our code; no class evidence)
-    void* unk20;                              // 20
-    void* unk28;                              // 28
+    void* stream;                             // 20  // src: GUESS (confidence: medium) (resource stream the entry is loaded from)
+    void* resource;                           // 28  // src: GUESS (confidence: medium) (loaded result, used as model by the callers)
 };
 
 static_assert(sizeof(Struct_140152b50) == 0x30, "Struct_140152b50 layout");
-static_assert(offsetof(Struct_140152b50, unk0C) == 0x0C, "Struct_140152b50 layout");
-static_assert(offsetof(Struct_140152b50, unk10) == 0x10, "Struct_140152b50 layout");
+static_assert(offsetof(Struct_140152b50, refCountAndState) == 0x0C, "Struct_140152b50 layout");
+static_assert(offsetof(Struct_140152b50, openContext) == 0x10, "Struct_140152b50 layout");
 static_assert(offsetof(Struct_140152b50, unk18) == 0x18, "Struct_140152b50 layout");
-static_assert(offsetof(Struct_140152b50, unk20) == 0x20, "Struct_140152b50 layout");
-static_assert(offsetof(Struct_140152b50, unk28) == 0x28, "Struct_140152b50 layout");
+static_assert(offsetof(Struct_140152b50, stream) == 0x20, "Struct_140152b50 layout");
+static_assert(offsetof(Struct_140152b50, resource) == 0x28, "Struct_140152b50 layout");

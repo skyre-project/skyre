@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_1415c5620_self) == 0x210, "Struct_1415c5620_self lay
 extern "C" long long I_detailsPage_StartDownload(Struct_1415c6540* self);
 
 extern "C" long long sub_1415c5620(Struct_1415c6540* self /* src: GUESS (high) */) {
-    Struct_1415c5620_value* value = (Struct_1415c5620_value*)self->unk68;  // src: GUESS (low) (pointer at +0x68, later reused as return value)
+    Struct_1415c5620_value* value = (Struct_1415c5620_value*)self->marketplaceItem;  // src: GUESS (low) (pointer at +0x68, later reused as return value)
     if (!value->unkDF) {
         value = (Struct_1415c5620_value*)I_detailsPage_StartDownload(self);  // src: GUESS (low)
         self->unk20B = 0;

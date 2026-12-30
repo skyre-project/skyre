@@ -40,8 +40,8 @@ struct Struct_140d70d40_slot {
 static_assert(sizeof(Struct_140d70d40_slot) == 0x18, "Struct_140d70d40_slot layout");
 }
 extern "C" void sub_140d70d40(Struct_140d70d40* self, char* obj, unsigned char flag) {
-    unsigned long long n = self->unk18;
-    Struct_140d70d40_slot* slot = (Struct_140d70d40_slot*)((n < 0x10) ? (char*)&((Struct_140d70d40_unk60_el*)(((Struct_140d70d40_self*)self)->inlineRecords))[n] : (char*)((Struct_140d70d40_unk48_el*)self->unk48)[n - 0x10].extraRecords);
+    unsigned long long n = self->currentRecordIndex;
+    Struct_140d70d40_slot* slot = (Struct_140d70d40_slot*)((n < 0x10) ? (char*)&((Struct_140d70d40_unk60_el*)(((Struct_140d70d40_self*)self)->inlineRecords))[n] : (char*)((Struct_140d70d40_unk48_el*)self->heapRecords)[n - 0x10].extraRecords);
     struct {
         long long a;
         unsigned long long b;

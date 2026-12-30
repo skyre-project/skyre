@@ -35,12 +35,12 @@ extern "C" void BSTEventSource_enum_BSTaskManagerWaitAction_Notify(void* src, vo
 void BSTaskManager::Shutdown() {
     SKD_FN(140fc2bb0);
     for (unsigned i = 0; i < this->workerThreadCount; ++i) {  // src: GUESS (high)
-        Struct_140fc2bb0_entry* entry = (Struct_140fc2bb0_entry*)((char**)this->unk98)[i];  // src: GUESS (medium)
+        Struct_140fc2bb0_entry* entry = (Struct_140fc2bb0_entry*)((char**)this->workerThreads)[i];  // src: GUESS (medium)
         entry->unk60 = 1;
-        Struct_140fc2bb0_entryAgain* entryAgain = (Struct_140fc2bb0_entryAgain*)((char**)this->unk98)[i];  // src: GUESS (low)
+        Struct_140fc2bb0_entryAgain* entryAgain = (Struct_140fc2bb0_entryAgain*)((char**)this->workerThreads)[i];  // src: GUESS (low)
         SetEvent((HANDLE)entryAgain->unk50);
         ReleaseSemaphore((HANDLE)entryAgain->unk58, 1, nullptr);
-        BSThread_Close(((char**)this->unk98)[i]);  // src: GUESS (low)
+        BSThread_Close(((char**)this->workerThreads)[i]);  // src: GUESS (low)
     }
 }
 

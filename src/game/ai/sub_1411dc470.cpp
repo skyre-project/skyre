@@ -36,13 +36,13 @@ extern "C" char sub_1411dc470(Struct_1411dc470* self /* src: GUESS (high) */, un
     BSCRC32_CRC_4Bytes(&keyHash, *key);
     unsigned hashValue = keyHash;  // src: GUESS (medium)
     while (1) {
-        buckets = (Node*)self->unk618;
+        buckets = (Node*)self->entries;
         if (buckets)
             break;
     LABEL_13:
         BSTScatterTable_Resize_dcc00(self);
     }
-    bucketMask = self->unk04 - 1;
+    bucketMask = self->capacity - 1;
     bucket = buckets + (hashValue & (unsigned)bucketMask);
     if (bucket->next) {
         node = bucket;
@@ -52,23 +52,23 @@ extern "C" char sub_1411dc470(Struct_1411dc470* self /* src: GUESS (high) */, un
                 return 1;
             }
             node = node->next;
-        } while (node != (Node*)self->unk10);
-        freeSlots = self->unk08;
+        } while (node != (Node*)self->sentinel);
+        freeSlots = self->freeCount;
         freeNode = nullptr;
         if (!freeSlots)
             goto LABEL_13;
-        freeCursor = self->unk0C;
+        freeCursor = self->freeIndex;
         do {
             freeCursor = bucketMask & (freeCursor - 1);
-            self->unk0C = freeCursor;
+            self->freeIndex = freeCursor;
             candidate = buckets + freeCursor;
             if (candidate->next)
                 candidate = freeNode;
             freeNode = candidate;
         } while (!candidate);
-        self->unk08 = freeSlots - 1;
+        self->freeCount = freeSlots - 1;
         BSCRC32_CRC_4Bytes(&oldHash, bucket->key);
-        homeBucket = buckets + (oldHash & (unsigned)(self->unk04 - 1));
+        homeBucket = buckets + (oldHash & (unsigned)(self->capacity - 1));
         if (bucket == homeBucket) {
             nextLink = bucket->next;
             freeNode->key = *key;
@@ -80,17 +80,17 @@ extern "C" char sub_1411dc470(Struct_1411dc470* self /* src: GUESS (high) */, un
                 homeBucket = scan;
             *freeNode = *bucket;
             homeBucket->next = freeNode;
-            savedNext = (Node*)self->unk10;
+            savedNext = (Node*)self->sentinel;
             bucket->key = *key;
             bucket->val = *value;
             bucket->next = savedNext;
         }
     } else {
-        nextLink = (Node*)self->unk10;
+        nextLink = (Node*)self->sentinel;
         bucket->key = *key;
         bucket->val = *value;
         bucket->next = nextLink;
-        --*(int*)&self->unk08;
+        --*(int*)&self->freeCount;
     }
     return 1;
 }

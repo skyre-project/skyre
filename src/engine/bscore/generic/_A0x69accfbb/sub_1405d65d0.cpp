@@ -27,7 +27,7 @@ extern "C" __int64 sub_1405d65d0(_A0x69accfbb__nloadWornItemEnchantsVisitor* sel
         Struct_140231280* fallbackSlot = (Struct_140231280*)args->extraLists;  // src: GUESS (low)
         BaseExtraList* fallback;  // src: GUESS (low)
         if (fallbackSlot)
-            fallback = (BaseExtraList*)fallbackSlot->unk00;
+            fallback = (BaseExtraList*)fallbackSlot->extraList;
         else
             fallback = 0;
         TESForm* result = (TESForm*)TESEnchantableForm_GetFormEnchanting(form, fallback);  // src: GUESS (medium)

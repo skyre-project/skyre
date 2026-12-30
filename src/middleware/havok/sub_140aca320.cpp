@@ -26,7 +26,7 @@ extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long idx);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140aca320(hkbRagdollDriver* self, long long context /* src: GUESS (medium) */, long long output /* src: GUESS (medium) */, float dt /* src: GUESS (medium) */) {
-    if (*(char*)&self->unkC4) {
+    if (*(char*)&self->needsInit) {
         hkbRagdollDriver_initRagdollPoseAndVelocity(self, context, output, dt);
         if (!self->ragdollPoweredController ||
             sub_140bf1230((char*)self->ragdollPoweredController) != (unsigned long long)self->ragdoll) {
@@ -53,6 +53,6 @@ extern "C" void sub_140aca320(hkbRagdollDriver* self, long long context /* src: 
                 ((void (*)(long long))sub_140acb120)(context);
             }
         }
-        *(char*)&self->unkC4 = 0;
+        *(char*)&self->needsInit = 0;
     }
 }

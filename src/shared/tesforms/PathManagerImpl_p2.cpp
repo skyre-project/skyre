@@ -123,7 +123,7 @@ void PathManagerImpl::FlushPendingEntries() {
             }
             pend.size = 0;
         }
-        for (unsigned i = 0; i < self->unk20; ++i) {  // src: GUESS (medium) loop index
+        for (unsigned i = 0; i < self->pendingCount; ++i) {  // src: GUESS (medium) loop index
             Entry* e = &((Entry*)self->unk10)[i];  // src: GUESS (medium) entry
             if (e->state <= 1 && e->obj.p) {
                 unsigned slot;  // src: GUESS (medium) index returned by allocator
@@ -136,7 +136,7 @@ void PathManagerImpl::FlushPendingEntries() {
         }
         Entry* ed = (Entry*)self->unk10;  // src: GUESS (medium) entry array base
         if (ed) {
-            unsigned count = self->unk20;  // src: GUESS (medium)
+            unsigned count = self->pendingCount;  // src: GUESS (medium)
             if (count) {
                 ObjPtr* cur = &ed->obj;  // src: GUESS (low)
                 unsigned long long remaining = count;  // src: GUESS (low)
@@ -145,24 +145,24 @@ void PathManagerImpl::FlushPendingEntries() {
                     cur = (ObjPtr*)((char*)cur + sizeof(Entry));
                 } while (--remaining);
             }
-            self->unk20 = 0;
+            self->pendingCount = 0;
         }
     }
-    WriteGuard writeLock((char*)&self->unk1090[0]);  // src: GUESS (medium) write lock guard
+    WriteGuard writeLock((char*)&self->requestMapLock[0]);  // src: GUESS (medium) write lock guard
     if (pend.size)
         for (ObjPtr *it = pend.data, *end = pend.data + pend.size; it != end; ++it) {  // src: GUESS (medium) iterator over pending objects
             Opaque_1411f6910_key* key = (Opaque_1411f6910_key*)it->p->key;  // src: GUESS (medium) object map key
             unsigned hash;  // src: GUESS (medium)
             BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
-            MapEntry* buckets = (MapEntry*)self->unk10C0;  // src: GUESS (medium) map bucket array
+            MapEntry* buckets = (MapEntry*)self->requestMapEntries;  // src: GUESS (medium) map bucket array
             if (!buckets) continue;
-            MapEntry* e = &buckets[(self->unk10A4 - 1) & hash];  // src: GUESS (medium) bucket head
+            MapEntry* e = &buckets[(self->requestMapCapacity - 1) & hash];  // src: GUESS (medium) bucket head
             if (!e->next) continue;
             MapEntry* prev = 0;  // src: GUESS (medium) previous chain node
             for (;;) {
                 if (e->key == key) {
                     MapEntry* next = e->next;  // src: GUESS (medium) chain successor
-                    MapEntry* sentinel = (MapEntry*)self->unk10B0;  // src: GUESS (medium) chain end sentinel
+                    MapEntry* sentinel = (MapEntry*)self->requestMapSentinel;  // src: GUESS (medium) chain end sentinel
                     if (next == sentinel) {
                         if (prev) prev->next = sentinel;
                         e->next = 0;
@@ -178,7 +178,7 @@ void PathManagerImpl::FlushPendingEntries() {
                 }
                 prev = e;
                 e = e->next;
-                if (e == (MapEntry*)self->unk10B0) break;
+                if (e == (MapEntry*)self->requestMapSentinel) break;
             }
         }
 }

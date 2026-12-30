@@ -11,31 +11,31 @@ extern "C" char DAT_14209e9f0[];
 // slots[0]: object probed by sub_14041e5a0; slots[1]: dword flag target; slots[2]: data-pointer target
 extern "C" int sub_14041e3c0(Struct_14041e3c0* slots /* src: GUESS (low) */, BGSKeyword* probeCtx /* src: GUESS (low) */) {
     if (probeCtx) {
-        if (BGSDefaultObjectManager_IsDefaultObject(slots->unk00, probeCtx, 0x13d)) {
-            *(int*)slots->unk08 = 0;
+        if (BGSDefaultObjectManager_IsDefaultObject(slots->defaultObjectManager, probeCtx, 0x13d)) {
+            *(int*)slots->outFlags = 0;
             return 0;
         }
-        if (BGSDefaultObjectManager_IsDefaultObject(slots->unk00, probeCtx, 0x14f)) {
+        if (BGSDefaultObjectManager_IsDefaultObject(slots->defaultObjectManager, probeCtx, 0x14f)) {
             *(char**)slots->unk10 = g_ClassifyEntryFlagsAndDispatch_data_2;
             return 1;
         }
-        if (BGSDefaultObjectManager_IsDefaultObject(slots->unk00, probeCtx, 0x150)) {
+        if (BGSDefaultObjectManager_IsDefaultObject(slots->defaultObjectManager, probeCtx, 0x150)) {
             *(char**)slots->unk10 = g_ClassifyEntryFlagsAndDispatch_data;
             return 1;
         }
-        if (BGSDefaultObjectManager_IsDefaultObject(slots->unk00, probeCtx, 0x155) || BGSDefaultObjectManager_IsDefaultObject(slots->unk00, probeCtx, 0x156)) {
-            *(unsigned*)slots->unk08 |= 1u;
+        if (BGSDefaultObjectManager_IsDefaultObject(slots->defaultObjectManager, probeCtx, 0x155) || BGSDefaultObjectManager_IsDefaultObject(slots->defaultObjectManager, probeCtx, 0x156)) {
+            *(unsigned*)slots->outFlags |= 1u;
         } else {
-            if (BGSDefaultObjectManager_IsDefaultObject(slots->unk00, probeCtx, 0x157) || BGSDefaultObjectManager_IsDefaultObject(slots->unk00, probeCtx, 0x158)) {
-                *(unsigned*)slots->unk08 |= 2u;
+            if (BGSDefaultObjectManager_IsDefaultObject(slots->defaultObjectManager, probeCtx, 0x157) || BGSDefaultObjectManager_IsDefaultObject(slots->defaultObjectManager, probeCtx, 0x158)) {
+                *(unsigned*)slots->outFlags |= 2u;
                 return 1;
             }
-            if (BGSDefaultObjectManager_IsDefaultObject(slots->unk00, probeCtx, 0x151) || BGSDefaultObjectManager_IsDefaultObject(slots->unk00, probeCtx, 0x152)) {
-                *(unsigned*)slots->unk08 |= 4u;
+            if (BGSDefaultObjectManager_IsDefaultObject(slots->defaultObjectManager, probeCtx, 0x151) || BGSDefaultObjectManager_IsDefaultObject(slots->defaultObjectManager, probeCtx, 0x152)) {
+                *(unsigned*)slots->outFlags |= 4u;
                 return 1;
             }
-            if (BGSDefaultObjectManager_IsDefaultObject(slots->unk00, probeCtx, 0x153) || BGSDefaultObjectManager_IsDefaultObject(slots->unk00, probeCtx, 0x154)) {
-                *(unsigned*)slots->unk08 |= 8u;
+            if (BGSDefaultObjectManager_IsDefaultObject(slots->defaultObjectManager, probeCtx, 0x153) || BGSDefaultObjectManager_IsDefaultObject(slots->defaultObjectManager, probeCtx, 0x154)) {
+                *(unsigned*)slots->outFlags |= 8u;
                 return 1;
             }
         }

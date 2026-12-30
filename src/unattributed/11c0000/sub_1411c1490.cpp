@@ -51,7 +51,7 @@ struct HeapFunctor {
 }
 
 extern "C" unsigned sub_1411c1490(Struct_140502030* self, Struct_1411c1490_src* src) {
-    Struct_1411c1490_arr* arr = (Struct_1411c1490_arr*)&self->unk90;  // src: GUESS (medium) BSTArray header at +0x90
+    Struct_1411c1490_arr* arr = (Struct_1411c1490_arr*)&self->pathPoints;  // src: GUESS (medium) BSTArray header at +0x90
     unsigned requiredCount = src->count + arr->unk10;  // src: GUESS (medium) existing size + incoming count
     unsigned capacity = arr->capacity;  // src: GUESS (high) BSTArray capacity
     bool grown = true;  // src: GUESS (medium) false if the grow call fails
@@ -72,5 +72,5 @@ extern "C" unsigned sub_1411c1490(Struct_140502030* self, Struct_1411c1490_src* 
             }
         }
     }
-    return self->unkA0 - 1;
+    return self->pathPointCount - 1;
 }

@@ -49,21 +49,21 @@ extern "C" void GRadixTree_GHeapTreeSeg_GHeapGranulator_SegTreeAccessor_Remove(v
 extern "C" void GHeapAllocLite_ReleaseSegment(void* list, Struct_1411a4f30* node);  // 1411b1300
 
 extern "C" __int64 sub_1411a5700(Struct_1411a5700_a1* object /* src: GUESS (low) */, Struct_1411a4f30* node) {
-    Struct_1411a5700_v2* unk18 = (Struct_1411a5700_v2*)node->unk18;
+    Struct_1411a5700_v2* unk18 = (Struct_1411a5700_v2*)node->ownerPage;
     unsigned char result = 1;
-    if ((__int64*)((char*)object->segmentOffset + (__int64)unk18) != (long long*)node->unk20) {
+    if ((__int64*)((char*)object->segmentOffset + (__int64)unk18) != (long long*)node->segmentAddress) {
         GRadixTree_GHeapTreeSeg_GHeapGranulator_SegTreeAccessor_Remove(&object->segmentTree, node);
         Struct_1411a4f30* unk58 = (Struct_1411a4f30*)object->freeListLast;
-        node->unk08 = &object->freeList;
-        node->unk10 = unk58;
-        unk58->unk08 = node;
+        node->leftChild = &object->freeList;
+        node->rightChild = unk58;
+        unk58->leftChild = node;
         object->freeListLast = node;
         --unk18->useCount;
         __int64* unk10 = (long long*)object->segmentOffset;
-        if ((__int64*)((char*)unk10 + (long long)node->unk18) != (long long*)node->unk20)
+        if ((__int64*)((char*)unk10 + (long long)node->ownerPage) != (long long*)node->segmentAddress)
             unk10 = 0;
         __int64* unkA0;
-        if (node->unk3C)
+        if (node->alignmentPadding)
             unkA0 = (long long*)object->rootNode;
         else
             unkA0 = 0;
@@ -71,12 +71,12 @@ extern "C" __int64 sub_1411a5700(Struct_1411a5700_a1* object /* src: GUESS (low)
         GHeapAllocLite_ReleaseSegment(&object->liteAllocator, node);
         object->footprint = (char*)object->footprint - freedBytes;
         __int64* alignedStart = (long long*)object->segmentOffset;
-        __int64* unk20 = (long long*)node->unk20;
-        if ((__int64*)((char*)alignedStart + (long long)node->unk18) != unk20)
+        __int64* unk20 = (long long*)node->segmentAddress;
+        if ((__int64*)((char*)alignedStart + (long long)node->ownerPage) != unk20)
             alignedStart = 0;
         result = (*(unsigned char (**)(void*, __int64, __int64, __int64))(*(char**)(object->sysAllocator) + 0x28))(
             object->sysAllocator,
-            (char*)unk20 - (char*)alignedStart - node->unk3C,
+            (char*)unk20 - (char*)alignedStart - node->alignmentPadding,
             freedBytes,
             1LL << node->unk38);
     }
@@ -86,7 +86,7 @@ extern "C" __int64 sub_1411a5700(Struct_1411a5700_a1* object /* src: GUESS (low)
     unsigned __int64 addressBits = 0;
     __int64 i = (__int64)object->segmentOffset + (__int64)unk18;
     while (seg) {
-        if ((long long)seg->unk20 == (__int64)object->segmentOffset + (__int64)unk18)
+        if ((long long)seg->segmentAddress == (__int64)object->segmentOffset + (__int64)unk18)
             break;
         addressBits = i;
         i *= 2;
@@ -95,9 +95,9 @@ extern "C" __int64 sub_1411a5700(Struct_1411a5700_a1* object /* src: GUESS (low)
     if (seg->unk30)
         return result;
     GRadixTree_GHeapTreeSeg_GHeapGranulator_SegTreeAccessor_Remove(&object->segmentTree, seg);
-    seg->unk10 = object->freeListLast;
+    seg->rightChild = object->freeListLast;
     unsigned __int64 index = 0;
-    seg->unk08 = &object->freeList;
+    seg->leftChild = &object->freeList;
     ((__int64**)object->freeListLast)[1] = (__int64*)seg;
     object->freeListLast = seg;
     if (object->chunkCount) {
@@ -114,10 +114,10 @@ extern "C" __int64 sub_1411a5700(Struct_1411a5700_a1* object /* src: GUESS (low)
     ((Struct_1411a5700_unk00*)unk18->prev)->next = unk18->next;
     *(__int64*)unk18->next = unk18->prev;
     __int64* segmentStart = (long long*)object->segmentOffset;
-    if ((__int64*)((char*)segmentStart + (long long)seg->unk18) != (__int64*)seg->unk20)
+    if ((__int64*)((char*)segmentStart + (long long)seg->ownerPage) != (__int64*)seg->segmentAddress)
         segmentStart = 0;
     __int64* rootNode;
-    if (seg->unk3C)
+    if (seg->alignmentPadding)
         rootNode = (long long*)object->rootNode;
     else
         rootNode = 0;
@@ -125,12 +125,12 @@ extern "C" __int64 sub_1411a5700(Struct_1411a5700_a1* object /* src: GUESS (low)
     GHeapAllocLite_ReleaseSegment(&object->liteAllocator, seg);
     object->footprint = (char*)object->footprint - mergedEnd;
     __int64* mergedAlignedStart = (long long*)object->segmentOffset;
-    __int64* segmentAddress = (__int64*)seg->unk20;
-    if ((__int64*)((char*)mergedAlignedStart + (long long)seg->unk18) != segmentAddress)
+    __int64* segmentAddress = (__int64*)seg->segmentAddress;
+    if ((__int64*)((char*)mergedAlignedStart + (long long)seg->ownerPage) != segmentAddress)
         mergedAlignedStart = 0;
     return (*(long long (**)(void*, __int64, __int64, __int64))(*(char**)(object->sysAllocator) + 0x28))(
         object->sysAllocator,
-        (char*)segmentAddress - (char*)mergedAlignedStart - seg->unk3C,
+        (char*)segmentAddress - (char*)mergedAlignedStart - seg->alignmentPadding,
         mergedEnd,
         1LL << seg->unk38);
 }

@@ -102,7 +102,7 @@ unsigned int BSShaderPackageManager::LoadPackage(const char* path /* src: GUESS 
             }
             if (extraCount) {
                 do {
-                    BSShaderPackageManager_LoadPixelShader(((Struct_141562af0*)this), (BSIStream*)&pk, &((Struct_141562af0*)this)->unk08, ctx2);
+                    BSShaderPackageManager_LoadPixelShader(((Struct_141562af0*)this), (BSIStream*)&pk, &((Struct_141562af0*)this)->loadedShaderTail, ctx2);
                     ++recIdx;
                 } while (recIdx < extraCount);
             }

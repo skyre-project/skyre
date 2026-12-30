@@ -28,7 +28,7 @@ extern "C" void** sub_14127e350(void** outSlot /* src: GUESS (medium) */, Struct
         unsigned int flag;
         Slot* p;
         void* callable;
-        char* unk08 = object->unk08;
+        char* unk08 = object->callable;
         if (unk08) {
             void* r = (*(void* (**)(void*, void*, void*, unsigned int, int))(*(char**)unk08 + 0x10))(
                 unk08, &h2, &(*(unsigned char*)&newCallback->functionBuffer), 0x60, 0);

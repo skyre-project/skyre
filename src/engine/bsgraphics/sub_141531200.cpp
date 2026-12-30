@@ -40,14 +40,14 @@ extern "C" void* sub_1415325f0(Struct_141530e60*);
 
 extern "C" void* sub_141531200(Struct_141530e60* self /* src: GUESS (medium) teardown target */) {
     Struct_141530e60* base = self;  // src: GUESS (medium) alias of self used for field offsets
-    BSShader* held = (BSShader*)base->unk50;  // src: GUESS (medium) object at +0x50 [retyped held -> BSShader: GUESS (confidence: medium), read off the code]
+    BSShader* held = (BSShader*)base->generateShader;  // src: GUESS (medium) object at +0x50 [retyped held -> BSShader: GUESS (confidence: medium), read off the code]
     BSComputeShader_FreeComputeShaders(held);
-    held = (BSShader*)base->unk50;
+    held = (BSShader*)base->generateShader;
     if (held)
         ((void (*)(void*, int))(*(BSShader_vtbl**)held)->__vecDelDtor)(held, 1);  // release, slot 0 (dtor-style)
-    held = (BSShader*)base->unk58;  // src: GUESS (medium) object at +0x58
+    held = (BSShader*)base->raymarchShader;  // src: GUESS (medium) object at +0x58
     BSComputeShader_FreeComputeShaders(held);
-    held = (BSShader*)base->unk58;
+    held = (BSShader*)base->raymarchShader;
     if (held)
         ((void (*)(void*, int))(*(BSShader_vtbl**)held)->__vecDelDtor)(held, 1);  // release, slot 0 (dtor-style)
     sub_141532490(self);

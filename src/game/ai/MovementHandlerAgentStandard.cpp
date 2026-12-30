@@ -147,7 +147,7 @@ char MovementHandlerAgentStandard::BuildCorrectionData(void* target__p, void* ow
     Opaque_1412356c0_arg4* owner /* src: GUESS (low) */ = (Opaque_1412356c0_arg4*)owner__p;
     float rot[9];  // src: GUESS (medium) rotation of the object
     IMovementState_GetRotation(*((void**)self), rot);
-    float* offset = (float*)self->unk20;  // src: GUESS (medium) position vector
+    float* offset = (float*)self->movementVector;  // src: GUESS (medium) position vector
     float offX = offset[0], offY = offset[1], offZ = offset[2];  // src: GUESS (low)
     float pos[4];  // src: GUESS (medium) rotated position
     pos[0] = (offX * rot[0] + offY * rot[1]) + offZ * rot[2];
@@ -187,7 +187,7 @@ char MovementHandlerAgentStandard::BuildSelectionData(void* record__p) {
     extent[0] = FLT_MAX;
     extent[1] = FLT_MAX;
     extent[2] = FLT_MAX;
-    char ok = (*(char (**)(long long, float*))(*(char**)segment->unk00 + 0x80))((long long)segment->unk00, extent);  // src: GUESS (medium) query success
+    char ok = (*(char (**)(long long, float*))(*(char**)segment->movementState + 0x80))((long long)segment->movementState, extent);  // src: GUESS (medium) query success
     float tol = extent[1];  // src: GUESS (medium) length tolerance
     // Degenerate when the query failed or returned no extent at all.
     if (!ok || (extent[0] == FLT_MAX && tol == FLT_MAX && extent[2] == FLT_MAX)) {
@@ -196,7 +196,7 @@ char MovementHandlerAgentStandard::BuildSelectionData(void* record__p) {
     }
     record->selectionType = 2;
     float* endA = (float*)segment->unk10;  // src: GUESS (medium) first end-point
-    float* endB = (float*)segment->unk20;  // src: GUESS (medium) second end-point
+    float* endB = (float*)segment->movementVector;  // src: GUESS (medium) second end-point
     float lenA = sqrtf(endA[0] * endA[0] + endA[1] * endA[1] + endA[2] * endA[2]);  // src: GUESS (medium) |endA|
     float lenB = sqrtf(endB[0] * endB[0] + endB[1] * endB[1] + endB[2] * endB[2]);  // src: GUESS (medium) |endB|
     // Equal-length end-points that are also too close together count as degenerate.
@@ -211,7 +211,7 @@ char MovementHandlerAgentStandard::BuildSelectionData(void* record__p) {
     record->startX = endA2[0];
     record->startY = endA2[1];
     record->startZ = endA2[2];
-    record->unk18 = (*(float (**)(long long))(*(char**)segment->unk00 + 0x30))((long long)segment->unk00);
+    record->unk18 = (*(float (**)(long long))(*(char**)segment->movementState + 0x30))((long long)segment->movementState);
     record->unk10 = 0;
     float* defaultVec = (float*)NiPoint3_ZERO;  // src: GUESS (medium) shared default vector
     record->unk1C = defaultVec[0];
@@ -220,7 +220,7 @@ char MovementHandlerAgentStandard::BuildSelectionData(void* record__p) {
     float* basisSrc = (float*)segment->unk18;  // src: GUESS (medium) source for basis
     MovementUtils_ComputeRotationFromEulerAngles(basisSrc[2], basisSrc[0], basisSrc[1], basis);
     NiMatrix3_ToEulerAnglesZXY(basis, &record->angleZ, &record->angleX, &record->angleY);
-    float* endB2 = (float*)segment->unk20;  // src: GUESS (medium) second end-point again
+    float* endB2 = (float*)segment->movementVector;  // src: GUESS (medium) second end-point again
     float bx = endB2[0], by = endB2[1], bz = endB2[2];  // src: GUESS (low) end-point components
     // Transform the second end-point by the basis matrix (row-major 3x3).
     record->localEndX = (by * basis[3] + bx * basis[0]) + bz * basis[6];

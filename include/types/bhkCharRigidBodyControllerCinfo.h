@@ -79,7 +79,7 @@ static_assert(offsetof(bhkCharRigidBodyControllerCinfo, center) == 0x60, "bhkCha
 static_assert(offsetof(bhkCharRigidBodyControllerCinfo, height) == 0x64, "bhkCharRigidBodyControllerCinfo layout");
 static_assert(offsetof(bhkCharRigidBodyControllerCinfo, radius) == 0x68, "bhkCharRigidBodyControllerCinfo layout");
 static_assert(offsetof(bhkCharRigidBodyControllerCinfo, destRadius) == 0x6C, "bhkCharRigidBodyControllerCinfo layout");
-static_assert(offsetof(bhkCharRigidBodyControllerCinfo, unk74) == 0x74, "bhkCharRigidBodyControllerCinfo layout");
+static_assert(offsetof(bhkCharRigidBodyControllerCinfo, controllerFlags) == 0x74, "bhkCharRigidBodyControllerCinfo layout");
 static_assert(offsetof(bhkCharRigidBodyControllerCinfo, rotCenter) == 0x80, "bhkCharRigidBodyControllerCinfo layout");
 static_assert(offsetof(bhkCharRigidBodyControllerCinfo, shapes) == 0x90, "bhkCharRigidBodyControllerCinfo layout");
 static_assert(offsetof(bhkCharRigidBodyControllerCinfo, unkA0) == 0xA0, "bhkCharRigidBodyControllerCinfo layout");

@@ -34,7 +34,7 @@ struct Struct_140e325f0 {
     uint32_t unkB8;                           // B8  std::uint32_t
     uint8_t unkBC;                            // BC  std::uint8_t
     unsigned char _pad_BD[0x43];
-    void* unk100;                             // 100
+    void* drawingContext;                     // 100  // src: GUESS (confidence: medium) (created on first use, all lines are drawn through it)
     uint32_t unk108;                          // 108  std::uint32_t
     unsigned char _pad_10C[0x4];
 };
@@ -59,5 +59,5 @@ static_assert(offsetof(Struct_140e325f0, unkB4) == 0xB4, "Struct_140e325f0 layou
 static_assert(offsetof(Struct_140e325f0, unkB6) == 0xB6, "Struct_140e325f0 layout");
 static_assert(offsetof(Struct_140e325f0, unkB8) == 0xB8, "Struct_140e325f0 layout");
 static_assert(offsetof(Struct_140e325f0, unkBC) == 0xBC, "Struct_140e325f0 layout");
-static_assert(offsetof(Struct_140e325f0, unk100) == 0x100, "Struct_140e325f0 layout");
+static_assert(offsetof(Struct_140e325f0, drawingContext) == 0x100, "Struct_140e325f0 layout");
 static_assert(offsetof(Struct_140e325f0, unk108) == 0x108, "Struct_140e325f0 layout");

@@ -250,13 +250,13 @@ extern "C" long long sub_140d4e000(GFxMovieRoot* self, Struct_140d3f930* pentry,
     unsigned baseLoadFlags;
     Struct_140d3f930* curPentry = pentry;
 
-    GString_ctor_fc640(&urlStr, &pentry->unk10);
+    GString_ctor_fc640(&urlStr, &pentry->url);
     GString_ctor_fc9d0(&fileName);
     plog = (long long)pls->pLog;
     baseLoadFlags = *(unsigned*)&self->pLevel0Def->pBindData->LoadFlags;
 
-    if (pentry->unk20 != nullptr) {
-        object = (Struct_140d4e000_v7*)sub_140d33260((char*)pentry->unk20, (char*)self);
+    if (pentry->characterHandle != nullptr) {
+        object = (Struct_140d4e000_v7*)sub_140d33260((char*)pentry->characterHandle, (char*)self);
         if (!object)
             goto L128;
         ++object->refCount;
@@ -270,7 +270,7 @@ extern "C" long long sub_140d4e000(GFxMovieRoot* self, Struct_140d3f930* pentry,
             isSet = ((definitionFlags >> 4) & 1) != 0;
         }
     } else {
-        int unk18 = pentry->unk18;
+        int unk18 = pentry->levelIndex;
         if (unk18 == -1)
             goto L128;
         u64 cnt = self->MovieLevels_Size;
@@ -291,7 +291,7 @@ extern "C" long long sub_140d4e000(GFxMovieRoot* self, Struct_140d3f930* pentry,
             void* foundDefinition = (void*)(*(VfP*)(*(char**)foundCharacter + 0xB8))((void*)foundCharacter);
             isSet = (((*(VfP*)(*(char**)foundDefinition + 0x58))(foundDefinition) >> 4) & 1) != 0;
         }
-        GFxMovieRoot_ReleaseLevelMovie((char*)self, pentry->unk18);
+        GFxMovieRoot_ReleaseLevelMovie((char*)self, pentry->levelIndex);
         unk20 = 0x40000;
     }
 
@@ -318,7 +318,7 @@ extern "C" long long sub_140d4e000(GFxMovieRoot* self, Struct_140d3f930* pentry,
             while (true) {
                 Struct_140d4e000* olderEntry = (Struct_140d4e000*)loadQueueMTHead->olderEntry;
                 if (olderEntry->unk70 < curPentry->unk70) {
-                    int unk18 = curPentry->unk18;
+                    int unk18 = curPentry->levelIndex;
                     bool eq;
                     bool test = false;
                     if (unk18 != -1) {
@@ -329,7 +329,7 @@ extern "C" long long sub_140d4e000(GFxMovieRoot* self, Struct_140d3f930* pentry,
                         }
                     }
                     if (!test) {
-                        long long characterPath = (long long)curPentry->unk20;
+                        long long characterPath = (long long)curPentry->characterHandle;
                         if (characterPath) {
                             long long olderPath = olderEntry->unk20;
                             if (olderPath) {
@@ -431,7 +431,7 @@ extern "C" long long sub_140d4e000(GFxMovieRoot* self, Struct_140d3f930* pentry,
 
     // LABEL_91
     {
-        unsigned level = curPentry->unk18;
+        unsigned level = curPentry->levelIndex;
         GFxSprite* loadedSprite = sprite;
         GFxSprite* level0Movie;
         if (level == 0xFFFFFFFFu) {
@@ -473,7 +473,7 @@ extern "C" long long sub_140d4e000(GFxMovieRoot* self, Struct_140d3f930* pentry,
         }
         if (sprite) {
             GFxSprite_SetLevel(sprite, level);
-            GFxMovieRoot_SetLevelMovie((char*)self, curPentry->unk18, (int*)sprite);
+            GFxMovieRoot_SetLevelMovie((char*)self, curPentry->levelIndex, (int*)sprite);
             self->Flags &= ~0x100u;
             GFxMovieRoot_ResolveStickyVariables(self, (long long*)sprite);
         }

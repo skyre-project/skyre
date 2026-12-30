@@ -28,24 +28,24 @@ extern "C" __int64 GTextureImplNode_dtor(void*);  // 1411a3e60
 
 extern "C" __int64 sub_141187a20(GVClass_141ab7618* self) {
     *(void**)self = GTextureD3D1x_vftable;
-    void* unk70 = self->unk70;
+    void* unk70 = self->texture;
     if (unk70) {
-        if (self->unk68) {
-            GRendererD3D1xImpl_QueueForRelease(self->unk68, unk70);
-            GRendererD3D1xImpl_QueueForRelease(self->unk68, self->unk78);
+        if (self->renderer) {
+            GRendererD3D1xImpl_QueueForRelease(self->renderer, unk70);
+            GRendererD3D1xImpl_QueueForRelease(self->renderer, self->shaderResourceView);
         } else {
             (*(void (**)(void*))(*(char**)unk70 + 0x10))(unk70);
-            (*(void (**)(void*))(*(char**)self->unk78 + 0x10))(self->unk78);
+            (*(void (**)(void*))(*(char**)self->shaderResourceView + 0x10))(self->shaderResourceView);
         }
     }
-    Struct_141187a20_v3* unk68 = (Struct_141187a20_v3*)self->unk68;
+    Struct_141187a20_v3* unk68 = (Struct_141187a20_v3*)self->renderer;
     if (unk68) {
         EnterCriticalSection((LPCRITICAL_SECTION)&unk68->unk640);
-        if (self->unk18) {
-            ((Struct_141187a20_unk10*)self->unk10)->unk08 = self->unk18;
-            *(void**)self->unk18 = self->unk10;
+        if (self->prev) {
+            ((Struct_141187a20_unk10*)self->unk10)->unk08 = self->prev;
+            *(void**)self->prev = self->unk10;
             self->unk10 = 0;
-            self->unk18 = 0;
+            self->prev = 0;
         }
         LeaveCriticalSection((LPCRITICAL_SECTION)&unk68->unk640);
     }

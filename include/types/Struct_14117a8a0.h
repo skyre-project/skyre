@@ -11,10 +11,10 @@
 
 struct Struct_14117a8a0 {
     unsigned char _pad_0[0x18];
-    int64_t unk18;                            // 18  std::int64_t
-    void* unk20;                              // 20
+    int64_t menu;                             // 18  std::int64_t  // src: GUESS (confidence: medium) (used as the menu whose state answers the call)
+    void* movieView;                          // 20  // src: GUESS (confidence: medium) (movie view the response is invoked on)
 };
 
 static_assert(sizeof(Struct_14117a8a0) == 0x28, "Struct_14117a8a0 layout");
-static_assert(offsetof(Struct_14117a8a0, unk18) == 0x18, "Struct_14117a8a0 layout");
-static_assert(offsetof(Struct_14117a8a0, unk20) == 0x20, "Struct_14117a8a0 layout");
+static_assert(offsetof(Struct_14117a8a0, menu) == 0x18, "Struct_14117a8a0 layout");
+static_assert(offsetof(Struct_14117a8a0, movieView) == 0x20, "Struct_14117a8a0 layout");

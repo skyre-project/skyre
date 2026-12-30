@@ -66,10 +66,10 @@ extern "C" void sub_140dada00(GASFnCall* fnCall) {
         GASPointObject_SetProperties_af960((char*)pointObject, environment, &differenceX);
     } else {
         Struct_140d57e90* environment = (Struct_140d57e90*)fnCall->Env;
-        char* unk20 = (char*)pointObject->unk20;
+        char* unk20 = (char*)pointObject->objectInterface;
         char propertyFlags = 0;
-        (*(void (**)(char*, char*, long long, char*, char*))((Struct_140dada00_unk20*)pointObject->unk20)->unk50)(
-            (char*)&pointObject->unk20,
+        (*(void (**)(char*, char*, long long, char*, char*))((Struct_140dada00_unk20*)pointObject->objectInterface)->unk50)(
+            (char*)&pointObject->objectInterface,
             (char*)&environment->unkF0,
             (long long)environment->unkF0 + 0x418,
             g_StaticInit_CachedDoublePair_byte,
@@ -77,8 +77,8 @@ extern "C" void sub_140dada00(GASFnCall* fnCall) {
         (void)unk20;
         Struct_140d67b60* unkF0 = environment->unkF0;
         propertyFlags = 0;
-        (*(void (**)(char*, char*, long long, char*, char*))((Struct_140dada00_unk20*)pointObject->unk20)->unk50)(
-            (char*)&pointObject->unk20,
+        (*(void (**)(char*, char*, long long, char*, char*))((Struct_140dada00_unk20*)pointObject->objectInterface)->unk50)(
+            (char*)&pointObject->objectInterface,
             (char*)&environment->unkF0,
             (long long)unkF0 + 0x420,
             g_StaticInit_CachedDoublePair_byte_2,
@@ -87,9 +87,9 @@ extern "C" void sub_140dada00(GASFnCall* fnCall) {
     GASValue_SetAsObject((char*)fnCall->Result, (char*)pointObject);
 LABEL_13:
     if (pointObject) {
-        int unk10 = pointObject->unk10;
+        int unk10 = pointObject->refCount;
         if ((unk10 & 0x3ffffff) != 0) {
-            pointObject->unk10 = unk10 - 1;
+            pointObject->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)pointObject);
         }
     }

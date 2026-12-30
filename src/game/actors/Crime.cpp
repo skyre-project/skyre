@@ -350,10 +350,10 @@ unsigned* Crime::Construct_1407b6d60(unsigned id /* src: GUESS (medium) record i
 bool Crime::DoesActorKnowaboutCrime(int* key /* src: GUESS (high) */) {
     SKD_FN(1407b7180);
     Crime* self = (Crime*)this;
-    LockG lockGuard(((char*)&self->unk6C));  // src: GUESS (medium) -- RAII read lock held for the scan
+    LockG lockGuard(((char*)&self->witnessLock));  // src: GUESS (medium) -- RAII read lock held for the scan
     bool found = false;  // src: GUESS (high)
     unsigned count = self->unk38;  // src: GUESS (high) -- element count
-    int* arr = (int*)self->unk28;  // src: GUESS (high) -- dword array data
+    int* arr = (int*)self->witnessHandles;  // src: GUESS (high) -- dword array data
     for (unsigned i = 0; i < count; i++) {  // src: GUESS (high)
         if (arr[i] == *key) {
             found = true;
@@ -369,8 +369,8 @@ bool Crime::DoesActorKnowaboutCrime(int* key /* src: GUESS (high) */) {
 void Crime::AddtoActorKnowList(unsigned* value /* src: GUESS (medium) */) {
     SKD_FN(1407b7210);
     Crime* self = (Crime*)this;
-    Lk lockGuard(((unsigned char*)&self->unk6C));  // src: GUESS (medium)
-    Struct_1407b7210_list* list = (Struct_1407b7210_list*)&self->unk28;  // src: GUESS (medium)
+    Lk lockGuard(((unsigned char*)&self->witnessLock));  // src: GUESS (medium)
+    Struct_1407b7210_list* list = (Struct_1407b7210_list*)&self->witnessHandles;  // src: GUESS (medium)
     int matchIndex = -1;  // src: GUESS (medium)
     unsigned idx = 0;  // src: GUESS (medium)
     unsigned count = *(unsigned int*)&list->size;  // src: GUESS (medium)
@@ -418,28 +418,28 @@ void Crime::ClearActorKnowList() {
                 if (ownerLink && AIProcess_GetCrimeReaction(ownerLink) == (char*)self) AIProcess_SetCrimeReaction(refObj->ownerLink, 0);
                 Struct_140339670* chainHead = (Struct_140339670*)ExtraDataList_GetPlayerCrimeList(&refObj->extraList);  // src: GUESS (medium) list head
                 if (chainHead) {
-                    Struct_140339670* chainNext = chainHead->unk08;  // src: GUESS (medium) second node
-                    if (chainNext || chainHead->unk00) {
+                    Struct_140339670* chainNext = chainHead->next;  // src: GUESS (medium) second node
+                    if (chainNext || chainHead->item) {
                         Struct_140339670* node = chainHead;  // src: GUESS (medium) search cursor
                         Struct_140339670* prevNode = chainHead;  // src: GUESS (medium) node before cursor
-                        while ((char*)node->unk00 != (char*)self) {
+                        while ((char*)node->item != (char*)self) {
                             prevNode = node;
-                            node = node->unk08;
+                            node = node->next;
                             if (!node) goto done;
                         }
                         if (node != chainHead) {
-                            prevNode->unk08 = node->unk08;
-                            node->unk08 = 0;
+                            prevNode->next = node->next;
+                            node->next = 0;
                             BSSimpleList_RemoveAll_7f600(node, 0, 0);
                             operator_delete_sized(node, 0x10);
                         } else if (chainNext) {
-                            chainHead->unk08 = chainNext->unk08;
-                            chainHead->unk00 = chainNext->unk00;
-                            chainNext->unk08 = 0;
+                            chainHead->next = chainNext->next;
+                            chainHead->item = chainNext->item;
+                            chainNext->next = 0;
                             BSSimpleList_RemoveAll_7f600(chainNext, 0, 0);
                             operator_delete_sized(chainNext, 0x10);
                         } else {
-                            chainHead->unk00 = 0;
+                            chainHead->item = 0;
                         }
                     }
                 }
@@ -550,8 +550,8 @@ void Crime::SaveGame(BGSSaveGameBuffer* buf) {
     SaveForm(buf, (*(unsigned long long*)&self->ownership));
 
     {
-        LockGuard lg((unsigned*)&((Crime*)self)->unk6C);
-        HandleArr* arr = (HandleArr*)&((Crime*)self)->unk28;
+        LockGuard lg((unsigned*)&((Crime*)self)->witnessLock);
+        HandleArr* arr = (HandleArr*)&((Crime*)self)->witnessHandles;
         unsigned count = GetArrSize(arr);
         buf->SaveVariableSizedValue(count, nullptr, nullptr);
         for (unsigned i = 0; i < count; ++i) {

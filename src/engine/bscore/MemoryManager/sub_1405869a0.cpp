@@ -37,7 +37,7 @@ struct Node {
 extern "C" Node* DAT_143210e88;
 
 extern "C" MarketplaceContent* sub_1405869a0(Struct_1405869a0* obj /* src: GUESS (low) object whose +0x18 holds the lookup C string */) {
-    const char* cs = (const char*)obj->unk18;  // src: GUESS (medium) lookup key C string
+    const char* cs = (const char*)obj->contentPath;  // src: GUESS (medium) lookup key C string
     if (!cs) cs = str_Empty_19;
     Str s;  // src: GUESS (medium) temp std::string holding the key
     s.size = 0;

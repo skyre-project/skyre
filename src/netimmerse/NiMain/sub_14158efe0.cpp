@@ -74,11 +74,11 @@ extern "C" void sub_14158efe0(
             if (prop) {
                 (*(void (**)(RefObj*, u64))((Struct_14158efe0_vtbl*)prop->vtbl)->unk138)(prop, (u64)shape);
             }
-            RefObj* old = (RefObj*)shape->unk128;  // src: GUESS (medium)
+            RefObj* old = (RefObj*)shape->shaderProperty;  // src: GUESS (medium)
             if (old != prop) {
                 if (prop)
                     _InterlockedIncrement(&prop->refCount);
-                shape->unk128 = prop;
+                shape->shaderProperty = prop;
                 if (old) {
                     if (_InterlockedExchangeAdd(&old->refCount, -1) == 1) {
                         ((NiRefObject*)old)->DeleteThis();

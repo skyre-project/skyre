@@ -23,9 +23,9 @@ extern "C" int crt_memcmp(const void* a, const void* b, unsigned long long n);  
 
 extern "C" bool sub_140e67630(GFxMeshSet* self, unsigned keyCat, const void* keyData, unsigned length) {
     GFxMeshSet* p = self;
-    if (keyCat != *(uint8_t*)&p->unk98 || length != (((Struct_140e67630_p_2*)p)->unk99))
+    if (keyCat != *(uint8_t*)&p->keyCategory || length != (((Struct_140e67630_p_2*)p)->unk99))
         return false;
     if (length > 0xE)
-        return crt_memcmp(p->unkA0, keyData, length) == 0;
+        return crt_memcmp(p->keyStorage, keyData, length) == 0;
     return crt_memcmp(keyData, ((Struct_140e67630_p*)p)->unk9A, length) == 0;
 }

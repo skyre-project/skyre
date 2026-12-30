@@ -82,48 +82,48 @@ void hkPackedNiTriStripsData::LoadBinary_141085680(NiStream* streamOwner) {
 
     Stream* s = (Stream*)streamOwner->iStr;
     uint32_t stride = 4;
-    StreamRead(s, &self->unk10, 4, &stride, 1);
+    StreamRead(s, &self->triangleCount, 4, &stride, 1);
 
-    uint32_t count1 = self->unk10;
+    uint32_t count1 = self->triangleCount;
     Elem20* arr1 = new Elem20[count1];
-    self->unk20 = arr1;
+    self->triangles = arr1;
 
     uint32_t ver = streamOwner->header.version;
     if ((uint32_t)(ver - 0x21) <= 0x11) {
-        for (uint32_t i = 0; i < self->unk10; ++i) {
+        for (uint32_t i = 0; i < self->triangleCount; ++i) {
             double tmp;
             s = (Stream*)streamOwner->iStr;
             StreamRead(s, &tmp, 8, g_hkPackedNiTriStripsData_LoadBinary_data, 4);
-            *(double*)((char*)(self->unk20) + (size_t)i * 0x14) = tmp;
+            *(double*)((char*)(self->triangles) + (size_t)i * 0x14) = tmp;
         }
     } else {
         s = (Stream*)streamOwner->iStr;
-        StreamRead(s, arr1, self->unk10 * 0x14, g_hkPackedNiTriStripsData_LoadBinary_data, 7);
+        StreamRead(s, arr1, self->triangleCount * 0x14, g_hkPackedNiTriStripsData_LoadBinary_data, 7);
     }
 
     s = (Stream*)streamOwner->iStr;
     stride = 4;
-    StreamRead(s, &self->unk14, 4, &stride, 1);
+    StreamRead(s, &self->vertexCount, 4, &stride, 1);
 
     Elem12* arr2;
     if (streamOwner->header.version < 0x22u) {
-        arr2 = new Elem12[self->unk14];
+        arr2 = new Elem12[self->vertexCount];
     } else {
         s = (Stream*)streamOwner->iStr;
         uint32_t stride1 = 1;
         uint8_t dummy;
         StreamRead(s, &dummy, 1, &stride1, 1);
-        arr2 = new Elem12[self->unk14];
+        arr2 = new Elem12[self->vertexCount];
     }
 
-    uint32_t count2 = self->unk14;
-    self->unk28 = arr2;
+    uint32_t count2 = self->vertexCount;
+    self->vertices = arr2;
     s = (Stream*)streamOwner->iStr;
     StreamRead(s, arr2, count2 * 0xC, g_hkPackedNiTriStripsData_LoadBinary_data_2, 1);
 
-    if (streamOwner->header.version < 0x2Fu && self->unk14 > 0) {
-        for (uint32_t i = 0; i < self->unk14; ++i) {
-            Elem12* base = (Elem12*)self->unk28;
+    if (streamOwner->header.version < 0x2Fu && self->vertexCount > 0) {
+        for (uint32_t i = 0; i < self->vertexCount; ++i) {
+            Elem12* base = (Elem12*)self->vertices;
             base[i].x *= 0.1f;
             base[i].y *= 0.1f;
             base[i].z *= 0.1f;

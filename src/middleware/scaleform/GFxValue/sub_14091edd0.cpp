@@ -87,7 +87,7 @@ struct FxResponseArgs1 : FxResponseArgsBase {
 }  // namespace
 
 extern "C" void sub_14091edd0(Struct_14117a8a0* self /* src: GUESS (medium) */) {
-    Struct_14091edd0_v2* unk18 = (Struct_14091edd0_v2*)self->unk18;
+    Struct_14091edd0_v2* unk18 = (Struct_14091edd0_v2*)self->menu;
     FxResponseArgs1 args;
     args.Add(GFxValue(unk18->unk170 == 0));
     FxDelegateArgs_Respond(self, (long long*)&args);

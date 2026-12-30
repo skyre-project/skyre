@@ -50,12 +50,12 @@ struct UI_bannerEntry : public UI_listEntry {
 
     // flat union member was: const UI_bannerEntry_vtbl* vtbl;              // classhdr: vtable access
 
-    UI_Text* unk148;                          // 148  (retail code: UI_Text)
-    void* unk150;                             // 150
-    void* unk158;                             // 158
+    UI_Text* authorText;                      // 148  (retail code: UI_Text)  // src: GUESS (confidence: medium) (gets the by whom author line)
+    void* tagsBegin;                          // 150  // src: GUESS (confidence: medium) (start of the tag widget list)
+    void* tagsEnd;                            // 158  // src: GUESS (confidence: medium) (end of the tag widget list)
     uint64_t unk160;                          // 160  std::uint64_t
     UI_image* unk168;                         // 168  (retail code: UI_image)
-    UI_image* unk170;                         // 170  (retail code: UI_image)
+    UI_image* titleUnderline;                 // 170  (retail code: UI_image)  // src: GUESS (confidence: medium) (underline picture placed below the title text)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Render();                           // sub_1416264e0
@@ -81,7 +81,7 @@ static_assert(offsetof(UI_bannerEntry, childrenBegin) == 0x38, "UI_bannerEntry l
 static_assert(offsetof(UI_bannerEntry, childrenEnd) == 0x40, "UI_bannerEntry layout");
 static_assert(offsetof(UI_bannerEntry, childrenCapacityEnd) == 0x48, "UI_bannerEntry layout");
 static_assert(offsetof(UI_bannerEntry, kind) == 0x50, "UI_bannerEntry layout");
-static_assert(offsetof(UI_bannerEntry, unk58) == 0x58, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, itemInfo) == 0x58, "UI_bannerEntry layout");
 static_assert(offsetof(UI_bannerEntry, unk60) == 0x60, "UI_bannerEntry layout");
 static_assert(offsetof(UI_bannerEntry, unk68) == 0x68, "UI_bannerEntry layout");
 static_assert(offsetof(UI_bannerEntry, unk70) == 0x70, "UI_bannerEntry layout");
@@ -124,9 +124,9 @@ static_assert(offsetof(UI_bannerEntry, unk13C) == 0x13C, "UI_bannerEntry layout"
 static_assert(offsetof(UI_bannerEntry, unk140) == 0x140, "UI_bannerEntry layout");
 static_assert(offsetof(UI_bannerEntry, unk144) == 0x144, "UI_bannerEntry layout");
 static_assert(offsetof(UI_bannerEntry, isOnSale) == 0x145, "UI_bannerEntry layout");
-static_assert(offsetof(UI_bannerEntry, unk148) == 0x148, "UI_bannerEntry layout");
-static_assert(offsetof(UI_bannerEntry, unk150) == 0x150, "UI_bannerEntry layout");
-static_assert(offsetof(UI_bannerEntry, unk158) == 0x158, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, authorText) == 0x148, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, tagsBegin) == 0x150, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, tagsEnd) == 0x158, "UI_bannerEntry layout");
 static_assert(offsetof(UI_bannerEntry, unk160) == 0x160, "UI_bannerEntry layout");
 static_assert(offsetof(UI_bannerEntry, unk168) == 0x168, "UI_bannerEntry layout");
-static_assert(offsetof(UI_bannerEntry, unk170) == 0x170, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, titleUnderline) == 0x170, "UI_bannerEntry layout");

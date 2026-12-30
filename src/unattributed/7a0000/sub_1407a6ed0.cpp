@@ -16,16 +16,16 @@ struct Node {
 }
 
 extern "C" unsigned long long sub_1407a6ed0(Struct_1407a6be0* self /* src: GUESS (medium) hash table object */) {
-    int oldCap = self->unk04;  // src: GUESS (medium) current capacity
-    Node* oldNodes = (Node*)self->unk618;  // src: GUESS (medium) old bucket array
+    int oldCap = self->capacity;  // src: GUESS (medium) current capacity
+    Node* oldNodes = (Node*)self->entries;  // src: GUESS (medium) old bucket array
     unsigned long long ret = (unsigned)(2 * oldCap);  // src: GUESS (medium) new capacity / return value
     if (!oldCap)
         ret = 0x40;  // initial capacity when table is empty
-    self->unk04 = ret;
+    self->capacity = ret;
     Node* newNodes = (Node*)&self->unk18;  // src: GUESS (low) inline bucket storage
-    self->unk08 = ret;
-    *(Node**)&self->unk618 = newNodes;
-    self->unk0C = ret;
+    self->freeCount = ret;
+    *(Node**)&self->entries = newNodes;
+    self->freeIndex = ret;
     if (((char*)self) != (char*)0xFFFFFFFFFFFFFFE8ULL && (unsigned)ret) {
         Node* cur = newNodes;  // src: GUESS (low) cursor over new buckets
         unsigned remaining = ret;  // src: GUESS (low) buckets left to clear
@@ -41,28 +41,28 @@ extern "C" unsigned long long sub_1407a6ed0(Struct_1407a6be0* self /* src: GUESS
             if (oldNodes->next) {
                 unsigned hash;  // src: GUESS (low) hash of old key
                 BSCRC32_CRC_4Bytes(&hash, oldNodes->key);
-                Node* nodes = (Node*)self->unk618;  // src: GUESS (medium) current bucket array
+                Node* nodes = (Node*)self->entries;  // src: GUESS (medium) current bucket array
                 if (nodes) {
-                    unsigned mask = self->unk04 - 1;  // src: GUESS (medium) bucket index mask
+                    unsigned mask = self->capacity - 1;  // src: GUESS (medium) bucket index mask
                     Node* slot = nodes + (hash & mask);  // src: GUESS (medium) target bucket
                     if (slot->next) {
-                        int freeCount = self->unk08;  // src: GUESS (low) free slot count
+                        int freeCount = self->freeCount;  // src: GUESS (low) free slot count
                         Node* freeSlot = nullptr;  // src: GUESS (low) free slot found by scan
                         if (freeCount) {
-                            unsigned freeIdx = self->unk0C;  // src: GUESS (low) free scan index
+                            unsigned freeIdx = self->freeIndex;  // src: GUESS (low) free scan index
                             Node* cand;  // src: GUESS (low) candidate slot
                             do {
                                 freeIdx = mask & (freeIdx - 1);
-                                self->unk0C = freeIdx;
+                                self->freeIndex = freeIdx;
                                 cand = nodes + freeIdx;
                                 if (cand->next) cand = freeSlot;
                                 freeSlot = cand;
                             } while (!cand);
-                            self->unk08 = freeCount - 1;
+                            self->freeCount = freeCount - 1;
                         }
                         unsigned hash2;  // src: GUESS (low) hash of occupant key
                         BSCRC32_CRC_4Bytes(&hash2, slot->key);
-                        Node* home = nodes + (hash2 & (unsigned)(self->unk04 - 1));  // src: GUESS (low) occupant's home bucket
+                        Node* home = nodes + (hash2 & (unsigned)(self->capacity - 1));  // src: GUESS (low) occupant's home bucket
                         if (slot == home) {
                             if (freeSlot) {
                                 *freeSlot = *oldNodes;
@@ -88,14 +88,14 @@ extern "C" unsigned long long sub_1407a6ed0(Struct_1407a6be0* self /* src: GUESS
                             }
                             home->next = freeSlot;
                             *slot = *oldNodes;
-                            ret = (unsigned long long)*(Node**)&self->unk10;
+                            ret = (unsigned long long)*(Node**)&self->sentinel;
                             slot->next = (Node*)ret;
                         }
                     } else {
                         *slot = *oldNodes;
-                        ret = (unsigned long long)*(Node**)&self->unk10;
+                        ret = (unsigned long long)*(Node**)&self->sentinel;
                         slot->next = (Node*)ret;
-                        --*(int*)&self->unk08;
+                        --*(int*)&self->freeCount;
                     }
                 }
             }

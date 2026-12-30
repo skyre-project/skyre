@@ -205,7 +205,7 @@ extern "C" void sub_1415c6540(Struct_1415c6540* self) {
     Struct_1415c6540_item1* item2 = (Struct_1415c6540_item1*)FindSizerItem((char*)self->unk148, (void*)self->unkF8);
     item2->boolFlags |= 0x400u;
 
-    Struct_1415c6540_ev* ev = (Struct_1415c6540_ev*)self->unk68;
+    Struct_1415c6540_ev* ev = (Struct_1415c6540_ev*)self->marketplaceItem;
     Struct_1415c6540_bar* bar = (Struct_1415c6540_bar*)self->unk188;
     uint64_t total = ev->totalSize;
     bar->totalSize = total;
@@ -248,6 +248,6 @@ extern "C" void sub_1415c6540(Struct_1415c6540* self) {
     }
 
     bar->isDirty = 1;
-    SendMarketplaceItemEvent(0xAu, (char*)self->unk68);
-    ((Struct_1415c6540_unk68*)self->unk68)->isEventSent = 1;
+    SendMarketplaceItemEvent(0xAu, (char*)self->marketplaceItem);
+    ((Struct_1415c6540_unk68*)self->marketplaceItem)->isEventSent = 1;
 }

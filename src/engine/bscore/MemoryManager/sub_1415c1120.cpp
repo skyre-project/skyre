@@ -53,9 +53,9 @@ extern "C" void sub_1415c1120(void) {
     Struct_1415c1120* heapBlock = (Struct_1415c1120*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (low)
     Struct_1415c1120* prioSlot = heapBlock;  // src: GUESS (medium)
     if (heapBlock) {
-        heapBlock->unk00 = 0;
-        heapBlock->unk08 = 0;
-        heapBlock->unk10 = 0;
+        heapBlock->begin = 0;
+        heapBlock->end = 0;
+        heapBlock->capacityEnd = 0;
     }
     g_Marketplace_Initialize_ptr_3 = heapBlock;
     struct alignas(8) v6_frame {  // frame_fix: retail frame object v6 (v6,v7), class 25

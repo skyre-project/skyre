@@ -11,8 +11,8 @@
 struct ScaleformHashSetTable;
 
 struct Struct_140deb840 {
-    ScaleformHashSetTable* unk00;             // 00
+    ScaleformHashSetTable* table;             // 00  // src: GUESS (confidence: medium) (storage of the hash set, replaced on growth, null when empty)
 };
 
 static_assert(sizeof(Struct_140deb840) == 0x8, "Struct_140deb840 layout");
-static_assert(offsetof(Struct_140deb840, unk00) == 0x00, "Struct_140deb840 layout");
+static_assert(offsetof(Struct_140deb840, table) == 0x00, "Struct_140deb840 layout");

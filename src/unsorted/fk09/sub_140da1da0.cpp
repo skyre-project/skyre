@@ -173,9 +173,9 @@ extern "C" void sub_140da1da0(GASFnCall* call /* src: GUESS (medium) */) {
     }
 
     if (newPt) {
-        int rc = newPt->unk10;
+        int rc = newPt->refCount;
         if ((rc & 0x3FFFFFF) != 0) {
-            newPt->unk10 = rc - 1;
+            newPt->refCount = rc - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)newPt);
         }
     }

@@ -77,7 +77,7 @@ extern "C" unsigned sub_1403fc940(Struct_1403fcbb0* slots /* src: GUESS (medium)
     Struct_1403fc940_entryTarget* entryTarget = slotEntry->entryTarget;  // src: GUESS (medium) -- object referenced by the record
     if (entryTarget) entryTarget = entryTarget->next;
     if ((slotEntry->unk2C & 0x7f) == 0x11) {
-        float* vec = (float*)slots->unk28;  // src: GUESS (medium) -- float triple being forwarded
+        float* vec = (float*)slots->contactPoint;  // src: GUESS (medium) -- float triple being forwarded
         float scaledPos[4];  // src: GUESS (medium) -- retail: {x, y, z} at rsp+0x30; the 4th dword is never written
         *(long long*)&scaledPos[0] = 0;
         *(int*)&scaledPos[2] = 0;
@@ -92,7 +92,7 @@ extern "C" unsigned sub_1403fc940(Struct_1403fcbb0* slots /* src: GUESS (medium)
     if (shapeData) {
         unsigned count = ((Struct_1403fc940_idx64*)(((long long*)slots)[idx64 + 1]))->unk139;  // src: GUESS (low) -- entry count
         if (count) {
-            unsigned* idList = &((unsigned*)slots->unk50)[(int)((int)idx64 * (unsigned)((Struct_1403fc940_unk08*)slots->unk08)->unk139)];  // src: GUESS (low) -- id list
+            unsigned* idList = &((unsigned*)slots->unk50)[(int)((int)idx64 * (unsigned)((Struct_1403fc940_unk08*)slots->bodyA)->unk139)];  // src: GUESS (low) -- id list
             if (idList) {
                 char lookupBuf[0x200];  // src: GUESS (low) -- scratch buffer for the lookup
                 hkpTriangleShape* found = bhkUtilFunctions_GetChildShape(shapeData, idList, count, lookupBuf, 1);  // src: GUESS (low) -- lookup hit

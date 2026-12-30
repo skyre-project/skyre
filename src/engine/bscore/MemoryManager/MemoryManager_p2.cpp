@@ -612,8 +612,8 @@ int MemoryManager::ProcessMemoryProblemImpl(IMemoryStoreBase* unusedArg /* src: 
                 uint bucket;  // src: GUESS (low)
                 bool swapped;  // src: GUESS (low)
                 do {
-                    bucket = queueBase->unk228;
-                    swapped = (uint)_InterlockedCompareExchange((long*)&queueBase->unk228, (bucket - 1) & 1, bucket) == bucket;
+                    bucket = queueBase->activeQueueIndex;
+                    swapped = (uint)_InterlockedCompareExchange((long*)&queueBase->activeQueueIndex, (bucket - 1) & 1, bucket) == bucket;
                 } while (!swapped);
                 Struct_14063b4b0_lockWord* lockWord = (Struct_14063b4b0_lockWord*)((longlong)queueBase + 0x1f8 + (ulonglong)bucket * 0x18);  // src: GUESS (medium)
                 longlong* headPtr = (longlong*)((int*)lockWord + 2);  // src: GUESS (medium)

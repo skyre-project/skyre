@@ -44,7 +44,7 @@ extern "C" long long* sub_140e3b9a0(Struct_140e42450* cursor /* src: GUESS (medi
         Struct_140e3b9a0_fallback* fallback = (Struct_140e3b9a0_fallback*)cursor->unk38;  // src: GUESS (low)
         pos = cursor->unk40;
         spanLen = fallback->spanLength;
-        cursor->unk00 = fallback->textStart + 2 * (long long)pos;
+        cursor->text = fallback->textStart + 2 * (long long)pos;
     } else {
         long long* table = (long long*)cursor->unk28;  // src: GUESS (low)
         Struct_140e3b9a0_entry* entry = &((Struct_140e3b9a0_entry*)(*table))[index];  // src: GUESS (medium)
@@ -54,11 +54,11 @@ extern "C" long long* sub_140e3b9a0(Struct_140e42450* cursor /* src: GUESS (medi
         // pos is past the span end: rebuild the record via sub_140e45020 (InitRecord).
         if (pos >= spanLen)
             return GFxTextParagraph_StyledTextRun_Set(cursor, spanBase + 2 * (long long)spanLen, spanLen, entry->length, (unsigned*)entry->format);  // src: GUESS (low)
-        cursor->unk00 = spanBase + 2 * (long long)pos;
+        cursor->text = spanBase + 2 * (long long)pos;
     }
     cursor->unk08 = pos;
-    cursor->unk10 = spanLen - pos;
-    char* refObj = (char*)cursor->unk18;  // src: GUESS (medium)
+    cursor->length = spanLen - pos;
+    char* refObj = (char*)cursor->format;  // src: GUESS (medium)
     if (refObj) {
         // Last reference dropped: destroy the object, then release it via the global's vtable slot 0x60.
         if (--*(int*)refObj == 0) {
@@ -66,6 +66,6 @@ extern "C" long long* sub_140e3b9a0(Struct_140e42450* cursor /* src: GUESS (medi
             (*(void (**)(char*, char*))(*(char**)GMemory_pGlobalHeap + 0x60))(GMemory_pGlobalHeap, refObj);
         }
     }
-    cursor->unk18 = 0;
+    cursor->format = 0;
     return (long long*)cursor;  // src: GUESS (low)
 }

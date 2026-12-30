@@ -19,19 +19,19 @@ extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
 extern "C" void sub_1415cbf60(Struct_1415cbf60_unused* unused, Struct_1415cbf60* obj, Opaque_1415cbf60_unused2* unused2, int a, int b) {
     UI_Text_SetStartMenuFont(obj);
     float fa = a;
-    if (fa != obj->unkA8) {
-        if (obj->unkD8) GRefCountNTSImpl_Release(obj->unkD8);
-        obj->unkD8 = 0;
-        obj->unkA8 = fa;
+    if (fa != obj->fontSize) {
+        if (obj->cachedText) GRefCountNTSImpl_Release(obj->cachedText);
+        obj->cachedText = 0;
+        obj->fontSize = fa;
     }
-    if (obj->unk9C != b) {
-        if (obj->unkD8) GRefCountNTSImpl_Release(obj->unkD8);
-        obj->unkD8 = 0;
-        obj->unk9C = b;
+    if (obj->alignment != b) {
+        if (obj->cachedText) GRefCountNTSImpl_Release(obj->cachedText);
+        obj->cachedText = 0;
+        obj->alignment = b;
     }
     if (obj->unkA4 != 0) {
-        if (obj->unkD8) GRefCountNTSImpl_Release(obj->unkD8);
-        obj->unkD8 = 0;
+        if (obj->cachedText) GRefCountNTSImpl_Release(obj->cachedText);
+        obj->cachedText = 0;
         obj->unkA4 = 0;
     }
 }

@@ -736,10 +736,10 @@ void TESObjectREFR::UpdateAnimation_GraphManager(float delta /* src: GUESS (medi
 
     // biped array slot; the entry array is loaded through it
     Struct_1401944d0* entriesPtr = (Struct_1401944d0*)this->GetBiped2();  // src: GUESS (low)
-    if (entriesPtr->unk00) {
+    if (entriesPtr->biped) {
         Opaque_1402fdeb0_iter* iter;  // src: GUESS (low)
         UpdateAnimationBIPObjectVisitor_ctor((char*)&iter, (char*)&ctx);
-        char* entries = (char*)entriesPtr->unk00;  // src: GUESS (medium)
+        char* entries = (char*)entriesPtr->biped;  // src: GUESS (medium)
         bool ok = true;
         unsigned int i = 0;
         do {
@@ -771,8 +771,8 @@ Struct_1402ddd00* TESObjectREFR::SetLightDimmer(float value /* src: GUESS (mediu
         ((void (*)(void*, float))TESObjectREFR_SetLightScale)(subobj, value);
         result = ExtraDataList_GetLight(subobj);
         if (result) {
-            if (result->unk00) {
-                BSLight* lookup = g_pMainShadowSceneNode->FindLightRecord((NiPointLight*)result->unk00);  // retail rdx = *result (src: GUESS (low))
+            if (result->light) {
+                BSLight* lookup = g_pMainShadowSceneNode->FindLightRecord((NiPointLight*)result->light);  // retail rdx = *result (src: GUESS (low))
                 BSLight* target = lookup;  // src: GUESS (low)
                 if (lookup) {
                     bool isValid = lookup->IsShadowLight();  // src: GUESS (low)

@@ -141,12 +141,12 @@ extern "C" void sub_1410ea6e0(hkpCompressedMeshShapeBuilder* builder /* src: GUE
     extraOut.capAndFlags = 0x80000000;
 
     int triIdx = 0;
-    if (builder->unkF0 > 0) {
+    if (builder->geometryTriangleCount > 0) {
         int64_t triByteOff = 0;
         int64_t extraByteOff = 0;
         float maxScale = DAT_141a9714c;
         do {
-            char* verts = (char*)builder->unkD8;
+            char* verts = (char*)builder->geometryVertices;
             Struct_1410ea6e0_triBase* triBase = (Struct_1410ea6e0_triBase*)((char*)tris->data + triByteOff);
             int64_t i0 = triBase->indexA;
             int64_t i1 = triBase->indexB;
@@ -174,7 +174,7 @@ extern "C" void sub_1410ea6e0(hkpCompressedMeshShapeBuilder* builder /* src: GUE
                     __m128 m2 = _mm_max_ps(m1, _mm_shuffle_ps(m1, m1, 0xB1));
                     int mask = _mm_movemask_ps(_mm_cmple_ps(m2, masked));
                     int axis = (0xAA50 >> (mask * 2)) & 3;
-                    float threshold = builder->unk00 * maxScale;
+                    float threshold = builder->quantizationError * maxScale;
 
                     alignas(16) float diffArr[4];
                     _mm_store_ps(diffArr, diff);
@@ -203,7 +203,7 @@ extern "C" void sub_1410ea6e0(hkpCompressedMeshShapeBuilder* builder /* src: GUE
             triByteOff += 0x10;
             extraByteOff += 0x14;
             ++triIdx;
-        } while (triIdx < builder->unkF0);
+        } while (triIdx < builder->geometryTriangleCount);
     }
 
     int newTriCount = ((__int64)triWrite - (__int64)tris->data) >> 4;
@@ -220,7 +220,7 @@ extern "C" void sub_1410ea6e0(hkpCompressedMeshShapeBuilder* builder /* src: GUE
     }
 
     if (builder->unk0D != 0) {
-        ArrData* vertsArr = (ArrData*)&builder->unkD8;
+        ArrData* vertsArr = (ArrData*)&builder->geometryVertices;
         __m128* vertWrite = (__m128*)vertsArr->data;
         int outVertIdx = 0;
         int inVertIdx = 0;

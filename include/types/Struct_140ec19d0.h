@@ -11,11 +11,11 @@
 
 struct Struct_140ec19d0 {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
-    uint32_t unk10;                           // 10  std::uint32_t
+    void* stageGroups;                        // 08  // src: GUESS (confidence: medium) (array of pointers to the thread stage groups)
+    uint32_t stageGroupCount;                 // 10  std::uint32_t  // src: GUESS (confidence: medium) (bounds the loop over the stage groups)
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(Struct_140ec19d0) == 0x18, "Struct_140ec19d0 layout");
-static_assert(offsetof(Struct_140ec19d0, unk08) == 0x08, "Struct_140ec19d0 layout");
-static_assert(offsetof(Struct_140ec19d0, unk10) == 0x10, "Struct_140ec19d0 layout");
+static_assert(offsetof(Struct_140ec19d0, stageGroups) == 0x08, "Struct_140ec19d0 layout");
+static_assert(offsetof(Struct_140ec19d0, stageGroupCount) == 0x10, "Struct_140ec19d0 layout");

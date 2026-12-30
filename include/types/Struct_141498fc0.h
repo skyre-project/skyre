@@ -12,14 +12,14 @@ struct Struct_141499650;
 
 struct Struct_141498fc0 {
     unsigned char _pad_0[0x8];
-    uint32_t unk08;                           // 08  std::uint32_t
-    uint32_t unk0C;                           // 0C  std::uint32_t
-    Struct_141499650* unk10;                  // 10  (retail code: Struct_141499650)
-    void* unk18;                              // 18
+    uint32_t count;                           // 08  std::uint32_t  // src: GUESS (confidence: medium) (raised at insertion, zero after clearing)
+    uint32_t allocatedSize;                   // 0C  std::uint32_t  // src: GUESS (confidence: low) (moves by a fixed amount per node allocated)
+    Struct_141499650* root;                   // 10  (retail code: Struct_141499650)  // src: GUESS (confidence: medium) (top node where searches start)
+    void* freeNodes;                          // 18  // src: GUESS (confidence: medium) (list of nodes ready for reuse)
 };
 
 static_assert(sizeof(Struct_141498fc0) == 0x20, "Struct_141498fc0 layout");
-static_assert(offsetof(Struct_141498fc0, unk08) == 0x08, "Struct_141498fc0 layout");
-static_assert(offsetof(Struct_141498fc0, unk0C) == 0x0C, "Struct_141498fc0 layout");
-static_assert(offsetof(Struct_141498fc0, unk10) == 0x10, "Struct_141498fc0 layout");
-static_assert(offsetof(Struct_141498fc0, unk18) == 0x18, "Struct_141498fc0 layout");
+static_assert(offsetof(Struct_141498fc0, count) == 0x08, "Struct_141498fc0 layout");
+static_assert(offsetof(Struct_141498fc0, allocatedSize) == 0x0C, "Struct_141498fc0 layout");
+static_assert(offsetof(Struct_141498fc0, root) == 0x10, "Struct_141498fc0 layout");
+static_assert(offsetof(Struct_141498fc0, freeNodes) == 0x18, "Struct_141498fc0 layout");

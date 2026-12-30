@@ -114,22 +114,22 @@ extern "C" void sub_1415f8ca0(UI_DialogMessage* unusedArg /* src: GUESS (low) */
     }
     UI_Text2* mem = (UI_Text2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xE8, 0, false);  // src: GUESS (medium)
     UI_Text2* control = (UI_Text2*)(mem ? mem->Init() : nullptr);  // src: GUESS (medium)
-    dialog->unkA8 = control;
+    dialog->messageText = control;
 
     {
         float rect[4] = {rect0, rect1, rect2, rect3};
         control->vf8(rect);
     }
 
-    UI_Text2* button = dialog->unkA8;  // src: GUESS (medium)
-    if ((int)button->unk9C != 2) {
+    UI_Text2* button = dialog->messageText;  // src: GUESS (medium)
+    if ((int)button->alignment != 2) {
         DebugText* p = button->debugText;
         if (p) GRefCountNTSImpl_Release(p);
         button->debugText = nullptr;
-        button->unk9C = 2;
+        button->alignment = 2;
     }
 
-    button = dialog->unkA8;
+    button = dialog->messageText;
     if (button->unkA0 != 1) {
         DebugText* p = button->debugText;
         if (p) GRefCountNTSImpl_Release(p);
@@ -137,33 +137,33 @@ extern "C" void sub_1415f8ca0(UI_DialogMessage* unusedArg /* src: GUESS (low) */
         button->unkA0 = 1;
     }
 
-    button = dialog->unkA8;
-    if ((*(float*)&button->unkA8) != kFloat_75) {
+    button = dialog->messageText;
+    if ((*(float*)&button->fontSize) != kFloat_75) {
         DebugText* p = button->debugText;
         if (p) GRefCountNTSImpl_Release(p);
         button->debugText = nullptr;
-        button->unkA8 = 0x42960000;
+        button->fontSize = 0x42960000;
     }
 
-    button = dialog->unkA8;
-    if ((char)button->unkE0 != 0) {
+    button = dialog->messageText;
+    if ((char)button->isUpperCase != 0) {
         DebugText* p = button->debugText;
         if (p) GRefCountNTSImpl_Release(p);
         button->debugText = nullptr;
-        button->unkE0 = 0;
+        button->isUpperCase = 0;
     }
 
-    button = dialog->unkA8;
+    button = dialog->messageText;
     {
         TempString tmp;
         UI_Text2_SetText(button, &tmp);
     }
 
     if (text) {
-        UI_Text2_SetText_08c20(dialog->unkA8, text);
+        UI_Text2_SetText_08c20(dialog->messageText, text);
     }
 
-    UI_Text2* item = dialog->unkA8;  // src: GUESS (medium)
+    UI_Text2* item = dialog->messageText;  // src: GUESS (medium)
     item->vf9(dialog);
 
     char** listEnd = (char**)dialog->childrenEnd;  // src: GUESS (medium)

@@ -2608,9 +2608,9 @@ void Main::PerformGameReset() {
         pSaveLoadGame->globalFlags |= 1u;
 
         Struct_14067d590* mgr = (Struct_14067d590*)VATS_pInstance;
-        ReleaseRef1024((char**)&mgr->unkA8);
+        ReleaseRef1024((char**)&mgr->attacker);
         ReleaseRef1024((char**)&mgr->unkB0);
-        ReleaseRef1024((char**)&mgr->unk98);
+        ReleaseRef1024((char**)&mgr->target);
 
         for (unsigned int i = 0; i < g_BSCullingProcess_GatherRenderableRoots_index; ++i) {
             BSCullingProcess_Reset((*(char***)&g_pBSCullingProcess)[i]);

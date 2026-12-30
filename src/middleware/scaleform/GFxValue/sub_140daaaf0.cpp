@@ -111,9 +111,9 @@ struct Cxform {
 extern "C" bool sub_140daaaf0(GASTransformObject__GASObjectInterface* interfaceBase /* src: GUESS (low) */, GASEnvironment* environment /* src: GUESS (medium) */, const char*** namePtr /* src: GUESS (low) */, GASValue* dst /* src: GUESS (medium) */) {
     const char* name = **namePtr;
     if (!strcmp(name, "pixelBounds")) {
-        void* h = interfaceBase->unk48;
+        void* h = interfaceBase->movieRoot;
         if (h) {
-            Struct_140daaaf0_ch* ch = (Struct_140daaaf0_ch*)GFxCharacterHandle_ResolveCharacter(interfaceBase->unk50, h);
+            Struct_140daaaf0_ch* ch = (Struct_140daaaf0_ch*)GFxCharacterHandle_ResolveCharacter(interfaceBase->characterHandle, h);
             if (ch) {
                 ++ch->refCount;
                 RectF r;
@@ -136,9 +136,9 @@ extern "C" bool sub_140daaaf0(GASTransformObject__GASObjectInterface* interfaceB
     }
 
     if (!strcmp(name, "colorTransform")) {
-        void* h = interfaceBase->unk48;
+        void* h = interfaceBase->movieRoot;
         if (h) {
-            Struct_140daaaf0_ch* ch = (Struct_140daaaf0_ch*)GFxCharacterHandle_ResolveCharacter(interfaceBase->unk50, h);
+            Struct_140daaaf0_ch* ch = (Struct_140daaaf0_ch*)GFxCharacterHandle_ResolveCharacter(interfaceBase->characterHandle, h);
             if (ch) {
                 ++ch->refCount;
                 Struct_140daaaf0_ct* ct = (Struct_140daaaf0_ct*)interfaceBase->unk60;
@@ -154,9 +154,9 @@ extern "C" bool sub_140daaaf0(GASTransformObject__GASObjectInterface* interfaceB
     }
 
     if (!strcmp(name, "matrix")) {
-        void* h = interfaceBase->unk48;
+        void* h = interfaceBase->movieRoot;
         if (h) {
-            Struct_140daaaf0_ch* ch = (Struct_140daaaf0_ch*)GFxCharacterHandle_ResolveCharacter(interfaceBase->unk50, h);
+            Struct_140daaaf0_ch* ch = (Struct_140daaaf0_ch*)GFxCharacterHandle_ResolveCharacter(interfaceBase->characterHandle, h);
             if (ch) {
                 ++ch->refCount;
                 char* matObj = (char*)interfaceBase->unk58;
@@ -177,9 +177,9 @@ extern "C" bool sub_140daaaf0(GASTransformObject__GASObjectInterface* interfaceB
     if (!strcmp(name, "concatenatedColorTransform")) {
         Cxform cx;
         GRenderer_Cxform_ctor((char*)&cx);
-        void* h = interfaceBase->unk48;
+        void* h = interfaceBase->movieRoot;
         if (h) {
-            Struct_140daaaf0_ch* ch = (Struct_140daaaf0_ch*)GFxCharacterHandle_ResolveCharacter(interfaceBase->unk50, h);
+            Struct_140daaaf0_ch* ch = (Struct_140daaaf0_ch*)GFxCharacterHandle_ResolveCharacter(interfaceBase->characterHandle, h);
             if (ch) {
                 Struct_140daaaf0_cur* cur = (Struct_140daaaf0_cur*)ch;
                 ++ch->refCount;
@@ -203,9 +203,9 @@ extern "C" bool sub_140daaaf0(GASTransformObject__GASObjectInterface* interfaceB
     } else if (!strcmp(name, "concatenatedMatrix")) {
         float m[6];
         GFxMatrix2D_SetIdentity((unsigned long long*)m);
-        void* h = interfaceBase->unk48;
+        void* h = interfaceBase->movieRoot;
         if (h) {
-            Struct_140daaaf0_ch* ch = (Struct_140daaaf0_ch*)GFxCharacterHandle_ResolveCharacter(interfaceBase->unk50, h);
+            Struct_140daaaf0_ch* ch = (Struct_140daaaf0_ch*)GFxCharacterHandle_ResolveCharacter(interfaceBase->characterHandle, h);
             if (ch) {
                 Struct_140daaaf0_cur* cur = (Struct_140daaaf0_cur*)ch;
                 ++ch->refCount;

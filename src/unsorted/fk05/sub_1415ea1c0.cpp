@@ -123,8 +123,8 @@ extern "C" void sub_1415ea1c0(DescriptionBox* self) {
     if ((void**)*(uint64_t*)tagField == vtbl_141b59a38) {
         tagField->viewport = stylePtr;
         size_t i = 0;
-        uint64_t** tagsBegin = (uint64_t**)tagField->unk58;
-        uint64_t** tagsEnd = (uint64_t**)tagField->unk60;
+        uint64_t** tagsBegin = (uint64_t**)tagField->tagsBegin;
+        uint64_t** tagsEnd = (uint64_t**)tagField->tagsEnd;
         if (tagsEnd - tagsBegin != 0) {
             do {
                 Struct_1415ea1c0_tag* tag = (Struct_1415ea1c0_tag*)tagsBegin[i];
@@ -143,8 +143,8 @@ extern "C" void sub_1415ea1c0(DescriptionBox* self) {
                 } else {
                     tagFn(tag, curStyle);
                 }
-                tagsBegin = (uint64_t**)tagField->unk58;
-                tagsEnd = (uint64_t**)tagField->unk60;
+                tagsBegin = (uint64_t**)tagField->tagsBegin;
+                tagsEnd = (uint64_t**)tagField->tagsEnd;
                 ++i;
             } while (i < (uint64_t)(tagsEnd - tagsBegin));
         }

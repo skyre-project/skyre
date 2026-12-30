@@ -51,18 +51,18 @@ extern "C" char sub_14098e860(Struct_14098e860* self /* src: GUESS (high) */, cl
     LABEL_13:
         BSScatterTable_Resize_8ebe0(self);
     }
-    mask = self->unk04 - 1;
+    mask = self->bucketCount - 1;
     bucket = (MapNode*)((Struct_14098e860_buckets_el*)buckets)[(hash & (unsigned)mask)].unk00;
     if (bucket->next) {
-        cur = (MapNode*)((Struct_14098e860_buckets_el*)buckets)[(hash & (unsigned)(self->unk04 - 1))].unk00;
+        cur = (MapNode*)((Struct_14098e860_buckets_el*)buckets)[(hash & (unsigned)(self->bucketCount - 1))].unk00;
         do {
             if (cur->key == (unsigned long long)keyPtr->data) {
                 cur->val = *valPtr;
                 return 1;
             }
             cur = cur->next;
-        } while (cur != (MapNode*)self->unk10);
-        count = self->unk08;
+        } while (cur != (MapNode*)self->endMarker);
+        count = self->freeCount;
         freeNode = 0;
         if (!count)
             goto LABEL_13;
@@ -75,9 +75,9 @@ extern "C" char sub_14098e860(Struct_14098e860* self /* src: GUESS (high) */, cl
                 cand = freeNode;
             freeNode = cand;
         } while (!cand);
-        self->unk08 = count - 1;
+        self->freeCount = count - 1;
         BSCRC32_CRC_8Bytes(hashOut2, bucket->key);
-        prevBucket = (MapNode*)((Struct_14098e860_buckets_el*)buckets)[(hashOut2[0] & (unsigned)(self->unk04 - 1))].unk00;
+        prevBucket = (MapNode*)((Struct_14098e860_buckets_el*)buckets)[(hashOut2[0] & (unsigned)(self->bucketCount - 1))].unk00;
         if (bucket == prevBucket) {
             oldNext = bucket->next;
             BSFixedString_ctor_b1040(freeNode, keyPtr);
@@ -93,17 +93,17 @@ extern "C" char sub_14098e860(Struct_14098e860* self /* src: GUESS (high) */, cl
             *freeNode = *bucket;
             freeNode->next = bucket->next;
             prevBucket->next = freeNode;
-            oldHead = (MapNode*)self->unk10;
+            oldHead = (MapNode*)self->endMarker;
             BSFixedString_ctor_b1040(bucket, keyPtr);
             bucket->val = *valPtr;
             bucket->next = oldHead;
         }
     } else {
-        oldHead = (MapNode*)self->unk10;
+        oldHead = (MapNode*)self->endMarker;
         BSFixedString_ctor_b1040(bucket, keyPtr);
         bucket->val = *valPtr;
         bucket->next = oldHead;
-        --*(int*)&self->unk08;
+        --*(int*)&self->freeCount;
     }
     return 1;
 }

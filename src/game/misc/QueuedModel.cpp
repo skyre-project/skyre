@@ -145,9 +145,9 @@ long long QueuedModel::RequestBaseModel(void* apTESModel__p, void* arArgs__p) {
     TESModelDB__TESQueuedHandles* self /* src: GUESS (medium) */ = (TESModelDB__TESQueuedHandles*)this;
     Opaque_140192ff0_obj* apTESModel /* name src: FO4_PDB */ = (Opaque_140192ff0_obj*)apTESModel__p;
     Opaque_140192ff0_x* arArgs /* name src: FO4_PDB */ = (Opaque_140192ff0_x*)arArgs__p;
-    unsigned int snapshotBefore = self->unk80;  // src: GUESS (medium)
+    unsigned int snapshotBefore = self->entryCount;  // src: GUESS (medium)
     long long result = ((long long (*)(void*, void*, void*))TESModelDB_TESQueuedHandles_AddRequest)(self, apTESModel, arArgs);  // src: GUESS (high)
-    if (snapshotBefore < self->unk80)
+    if (snapshotBefore < self->entryCount)
         ((Struct_140192ff0_self*)self)->unk88 = snapshotBefore;
     return result;
 }

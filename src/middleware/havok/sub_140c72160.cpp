@@ -77,13 +77,13 @@ extern "C" void** sub_140c72160(Struct_140c71e60* self /* src: GUESS (medium) */
         void** objectClass = hkDataObject_getClass(&currentObject, buffer);
         char* rdi = ((char* (*)(void**))hkDataClass_getName)(objectClass);
         hkDataClass_dtor(buffer);
-        hkOstream_printf(stream, str_objectIdType, self->unk00, esi, rdi);
+        hkOstream_printf(stream, str_objectIdType, self->indent, esi, rdi);
         Context_writeObjectMembers((char*)self, &currentObject, stream);
-        hkOstream_printf(stream, str_object, self->unk00);
+        hkOstream_printf(stream, str_object, self->indent);
         hkRefPtr_Release(&currentObject);
     }
-    *(char*)((long long)self->unk00 + (long long)(self->unk08 - self->unk10)) = 0;
-    int unk08 = self->unk08 - self->unk10;
+    *(char*)((long long)self->indent + (long long)(self->indentSize - self->indentStep)) = 0;
+    int unk08 = self->indentSize - self->indentStep;
     int capacity = self->unk0C & 0x3FFFFFFF;
     if (capacity < unk08) {
         int doubledCapacity = 2 * capacity;
@@ -92,7 +92,7 @@ extern "C" void** sub_140c72160(Struct_140c71e60* self /* src: GUESS (medium) */
             reserveSize = doubledCapacity;
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)self, reserveSize, 1);
     }
-    self->unk08 = unk08;
+    self->indentSize = unk08;
     hkOstream_printf(stream, str_hktagfile);
     return ((void** (*)(void**))hkOstream_dtor_aeed0)(stream);
 }

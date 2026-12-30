@@ -110,7 +110,7 @@ extern "C" void sub_140c6c9d0(Struct_140c6b6c0* writer /* src: GUESS (medium) */
         uint64_t high = *(uint64_t*)&((Struct_140c6c9d0_id*)(&item.id))->unk08;
         if (low != 0 || high != 0) {
             (*(void (**)(void*, void**, WorkItem*))(*(char**)world + 0x50))(world, &curObj, &item);
-            sub_140c6b8f0((char*)&writer->unk88, (char*)&objRef, (char*)&curObj);
+            sub_140c6b8f0((char*)&writer->listener, (char*)&objRef, (char*)&curObj);
             if (!hkDataObject_isNull(&objRef)) {
                 handleKey = *hkDataObject_getHandle(&objRef, &lookupHandle);
                 if (hkMapBase_getWithDefault_6bf10((char*)((Struct_140c6c9d0_a1*)writer)->unk58, (long long*)&handleKey, 0xFFFFFFFFu) == 0xFFFFFFFFu) {
@@ -132,7 +132,7 @@ extern "C" void sub_140c6c9d0(Struct_140c6b6c0* writer /* src: GUESS (medium) */
                     handleKey = *hkDataObject_getHandle(&objRef, &insertHandle);
                     hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert((char*)((Struct_140c6c9d0_a1*)writer)->unk58, &hkContainerHeapAllocator_s_alloc, &handleKey, objIndex);
 
-                    ArrData* outArr = (ArrData*)&writer->unk78;
+                    ArrData* outArr = (ArrData*)&writer->objectDetails;
                     if (outArr->size == (outArr->capAndFlags & 0x3FFFFFFF)) {
                         hkArrayUtil_reserveMore((void***)&hkContainerTempAllocator_s_alloc, outArr, 0x18);
                     }
@@ -140,7 +140,7 @@ extern "C" void sub_140c6c9d0(Struct_140c6b6c0* writer /* src: GUESS (medium) */
                     OutEntry* entry = (OutEntry*)outArr->data + outIdx;
                     outArr->size = outIdx + 1;
                     entry->id = *hkDataObject_getHandle(&objRef, &entryHandle);
-                    entry->offset = writer->unk70;
+                    entry->offset = writer->memberBitsSize;
                     uint32_t entryIndex;
                     if (item.flag != 0) {
                         entryIndex = 0xFFFFFFFFu;
@@ -150,8 +150,8 @@ extern "C" void sub_140c6c9d0(Struct_140c6b6c0* writer /* src: GUESS (medium) */
                     }
                     entry->index = entryIndex;
 
-                    intptr_t oldBytes = writer->unk70;
-                    int curCap = writer->unk74 & 0x3FFFFFFF;
+                    intptr_t oldBytes = writer->memberBitsSize;
+                    int curCap = writer->memberBitsCapacity & 0x3FFFFFFF;
                     int addBytes = ((bitArr.size + 7) & ~7) / 8;
                     int reqCap = (int)oldBytes + addBytes;
                     if (curCap < reqCap) {
@@ -159,10 +159,10 @@ extern "C" void sub_140c6c9d0(Struct_140c6b6c0* writer /* src: GUESS (medium) */
                         if (reqCap < doubleCap) {
                             reqCap = doubleCap;
                         }
-                        hkArrayUtil_reserve((void***)&hkContainerTempAllocator_s_alloc, (ArrData*)&writer->unk68, reqCap, 1);
+                        hkArrayUtil_reserve((void***)&hkContainerTempAllocator_s_alloc, (ArrData*)&writer->memberBits, reqCap, 1);
                     }
-                    writer->unk70 += addBytes;
-                    PackBitField((char*)&bitArr, (char*)writer->unk68 + oldBytes);
+                    writer->memberBitsSize += addBytes;
+                    PackBitField((char*)&bitArr, (char*)writer->memberBits + oldBytes);
                     Writer_scanObjectMembers((char*)writer, &objRef, &stackArr, 0);
 
                     int bCap = bitArr.capAndFlags;

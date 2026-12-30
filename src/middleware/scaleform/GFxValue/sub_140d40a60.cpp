@@ -12,13 +12,13 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void** sub_140d40a60(GVClass_141a2ac20* self, char flags) {
     void* v;
-    v = self->unk30;
+    v = self->fontTable;
     if (v) RefCountImpl_Release(v);
-    v = self->unk28;
+    v = self->translator;
     if (v) RefCountImpl_Release(v);
-    v = self->unk20;
+    v = self->fontMap;
     if (v) RefCountImpl_Release(v);
-    v = self->unk18;
+    v = self->fontLib;
     if (v) RefCountImpl_Release(v);
     self->unk10 = GFxStateBag_vftable;
     GRefCountImplCore_dtor_f3100((void**)self);

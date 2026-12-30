@@ -124,7 +124,7 @@ static __forceinline ActiveNodeInfo& FindNodeInfo(const hkbBehaviorGraph& graph,
     constexpr char kCloneStateClone = 2;
     char* nodeTemplate = node->cloneState == kCloneStateClone ? hkbBehaviorGraph_getNodeClone_ce660((char*)&graph, (char*)node) : (char*)node;
     const int index = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(graph.activeNodeTemplateToIndexMap.unk00, nodeTemplate, 0);
-    auto* infos = (ActiveNodeInfo*)graph.activeNodes->unk00;
+    auto* infos = (ActiveNodeInfo*)graph.activeNodes->nodes;
     return infos[index].usesSharedInfo ? infos[infos[index].sharedInfoIndex] : infos[index];
 }
 

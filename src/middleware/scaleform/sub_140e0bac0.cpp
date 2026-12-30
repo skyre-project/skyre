@@ -27,23 +27,23 @@ extern "C" long long BSScaleform_AppendArrayElement(void*, void*);  // 140e0e8c0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140e0bac0(GFxSwfLoadContext* swfLoadContext) {
-    GFxLogBase_LogParse_2b8b0(&swfLoadContext->unk20, str_PlaceObject3);
-    char* pin = (char*)swfLoadContext->unk3E8;
+    GFxLogBase_LogParse_2b8b0(&swfLoadContext->parseLog, str_PlaceObject3);
+    char* pin = (char*)swfLoadContext->overrideStream;
     if (!pin)
-        pin = (char*)swfLoadContext->unk48;
+        pin = (char*)swfLoadContext->ownStream;
     unsigned long long dataSize = sub_140d456b0(pin);
     bool hasEventHandlers = GFxPlaceObject2_HasEventHandlers(pin);
     if (hasEventHandlers)
         dataSize += 8;
-    char** unk10 = (char**)&swfLoadContext->inputStream->unk10;
+    char** unk10 = (char**)&swfLoadContext->inputStream->nextFree;
     unsigned long long bytes = (dataSize + 0x16) & 0xFFFFFFFFFFFFFFF8ULL;
-    unsigned long long blockEnd = swfLoadContext->inputStream->unk18;
+    unsigned long long blockEnd = swfLoadContext->inputStream->freeBytes;
     Struct_140e0bac0_v8* object;
     if (bytes > blockEnd) {
         object = (Struct_140e0bac0_v8*)GFxDataAllocator_OverflowAlloc(unk10, bytes);
     } else {
         object = (Struct_140e0bac0_v8*)*unk10;
-        swfLoadContext->inputStream->unk18 = blockEnd - bytes;
+        swfLoadContext->inputStream->freeBytes = blockEnd - bytes;
         *unk10 = (char*)object + bytes;
     }
     object->unk00 = DAT_141a2abc0;

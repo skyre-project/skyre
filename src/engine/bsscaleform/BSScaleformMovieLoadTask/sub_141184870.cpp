@@ -106,7 +106,7 @@ struct DescB {  // 0x24 bytes
 }
 
 extern "C" void sub_141184870(Struct_141181100* self, GFxTextDocView* field, Struct_141184870_style* style, Struct_140dff030* base, Struct_140dfd750* extra) {
-    void* poolCtx = (self->unk20);  // src: GUESS (high) (string-pool context at +0x20)
+    void* poolCtx = (self->heap);  // src: GUESS (high) (string-pool context at +0x20)
     DescA descA;  // src: GUESS (medium) (descriptor A, 0x48 bytes)
     descA.mode = 1;
     GFxValue_ctor_fcc30(descA.s1, poolCtx);
@@ -125,7 +125,7 @@ extern "C" void sub_141184870(Struct_141181100* self, GFxTextDocView* field, Str
     descB.d = 0;
     if (base) {
         descA.mode = base->unk00;
-        GString_assign_fd1f0(descA.s1, &base->unk08);
+        GString_assign_fd1f0(descA.s1, &base->fontName);
         descA.s1[1] = (base->unk10);
         GString_assign_fd1f0(descA.s2, &base->unk18[0]);
         descA.s2[1] = (base->unk20);
@@ -133,15 +133,15 @@ extern "C" void sub_141184870(Struct_141181100* self, GFxTextDocView* field, Str
         if (handle) *(volatile int*)&handle->refCount = *(volatile int*)&handle->refCount + 1;
         if (descA.h28) GRefCountNTSImpl_Release(descA.h28);
         descA.h28 = ((void*)base->unk28);
-        int* strRef = (int*)base->unk30;  // src: GUESS (medium) (ref count of pooled string)
+        int* strRef = (int*)base->fontHandle;  // src: GUESS (medium) (ref count of pooled string)
         if (strRef) ++*strRef;
         if (descA.h30) GFxFontHandle_Release(descA.h30);
-        descA.h30 = base->unk30;
-        unsigned short savedF42 = base->unk42;  // src: GUESS (low)
-        descA.f38 = base->unk38;
+        descA.h30 = base->fontHandle;
+        unsigned short savedF42 = base->presentFlags;  // src: GUESS (low)
+        descA.f38 = base->color;
         descA.f3c = base->unk3C;
         descA.f3e = base->unk3E;
-        descA.f40 = base->unk40;
+        descA.f40 = base->styleFlags;
         descA.f42 = savedF42;
     }
     if (extra) GFxTextParagraphFormat_assign(&descB, extra);

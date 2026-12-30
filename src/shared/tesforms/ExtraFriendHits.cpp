@@ -86,12 +86,12 @@ void ExtraFriendHits::AddHit() {
     ExtraFriendHits_RemoveOldHits(self);
     float now = AITimer_fTimer;  // src: GUESS (medium) current time global
     // Append a timestamp only when the array is empty or enough time has passed since the last entry.
-    if (*(int*)&self->unk20 < 1 || fFriendMinimumLastHitTime <= now - *(float*)((char*)self->unk10 + (unsigned long long)(*(int*)&self->unk20 - 1) * 4)) {
+    if (*(int*)&self->hitCount < 1 || fFriendMinimumLastHitTime <= now - *(float*)((char*)self->hitTimes + (unsigned long long)(*(int*)&self->hitCount - 1) * 4)) {
         Functor searchFunctor;  // src: GUESS (medium) functor passed to the array-grow helper
         searchFunctor.vt = vtbl_1417e16e8;
-        searchFunctor.arr = &self->unk10;
-        unsigned slot = BSTArrayBase_AddUninitialized(&self->unk20, &searchFunctor, self->unk18, 4);  // src: GUESS (medium) index of the written element
-        if (slot != 0xffffffffu) *(float*)((char*)self->unk10 + (unsigned long long)slot * 4) = now;
+        searchFunctor.arr = &self->hitTimes;
+        unsigned slot = BSTArrayBase_AddUninitialized(&self->hitCount, &searchFunctor, self->unk18, 4);  // src: GUESS (medium) index of the written element
+        if (slot != 0xffffffffu) *(float*)((char*)self->hitTimes + (unsigned long long)slot * 4) = now;
     }
 }
 
@@ -102,5 +102,5 @@ unsigned ExtraFriendHits::GetHitCount() {
     Struct_140185180* self = (Struct_140185180*)this;
     TagScope tag(0x61);
     ((void (*)(Struct_140185180* self))ExtraFriendHits_RemoveOldHits)(self);
-    return self->unk20;
+    return self->hitCount;
 }

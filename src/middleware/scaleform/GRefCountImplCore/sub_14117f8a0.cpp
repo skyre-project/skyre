@@ -160,10 +160,10 @@ extern "C" GFxDrawTextManager* sub_14117f8a0(GFxDrawTextManager* textManager /* 
     Struct_14117f8a0* impl = (Struct_14117f8a0*)(mem1 ? (char*)sub_1411805c0(mem1) : nullptr);
     textManager->pImpl = impl;
 
-    void** pField8 = (void**)impl->unk08;
+    void** pField8 = (void**)impl->movieDefinition;
     if (pField8)
         GFxResource_Release_07fb0(pField8);
-    impl->unk08 = nullptr;
+    impl->movieDefinition = nullptr;
 
     GMemoryHeap* gHeap1 = GMemory_pGlobalHeap;
     Struct_14117f8a0_stateBag* stateBag = (Struct_14117f8a0_stateBag*)gHeap1->vtbl->Alloc_A(gHeap1, 0x60, nullptr);
@@ -222,9 +222,9 @@ extern "C" GFxDrawTextManager* sub_14117f8a0(GFxDrawTextManager* textManager /* 
     void* obj10 = mem2 ? GFxTextAllocator_ctor(mem2, textManager->pHeap, false) : nullptr;
 
     Struct_14117f8a0* impl3 = (Struct_14117f8a0*)textManager->pImpl;
-    if (impl3->unk10)
-        GRefCountNTSImpl_Release(impl3->unk10);
-    impl3->unk10 = obj10;
+    if (impl3->textAllocator)
+        GRefCountNTSImpl_Release(impl3->textAllocator);
+    impl3->textAllocator = obj10;
 
     GMemoryHeap* gHeap3 = GMemory_pGlobalHeap;
     Struct_14117f8a0_obj20* obj20 = (Struct_14117f8a0_obj20*)gHeap3->vtbl->Alloc_A(gHeap3, 0x40, nullptr);
@@ -245,9 +245,9 @@ extern "C" GFxDrawTextManager* sub_14117f8a0(GFxDrawTextManager* textManager /* 
     }
 
     Struct_14117f8a0* impl4 = (Struct_14117f8a0*)textManager->pImpl;
-    if (impl4->unk20)
-        GRefCountNTSImpl_Release(impl4->unk20);
-    impl4->unk20 = obj20;
+    if (impl4->fontManagerStates)
+        GRefCountNTSImpl_Release(impl4->fontManagerStates);
+    impl4->fontManagerStates = obj20;
 
     RefObj* st12Check = (*(RefObj * (**)(char*, uint32_t))(*(char**)stateSource + 0x18))(stateSource, 0x12);
     RefObj* st12;
@@ -351,22 +351,22 @@ extern "C" GFxDrawTextManager* sub_14117f8a0(GFxDrawTextManager* textManager /* 
         impl5 = (Struct_14117f8a0*)textManager->pImpl;
     }
 
-    if (impl5->unk28)
-        RefCountImpl_Release((RefObj*)impl5->unk28);
-    impl5->unk28 = obj28;
+    if (impl5->weakLibrary)
+        RefCountImpl_Release((RefObj*)impl5->weakLibrary);
+    impl5->weakLibrary = obj28;
 
     GMemoryHeap* pHeap3 = textManager->pHeap;
     void* mem58 = pHeap3->vtbl->Alloc_A(pHeap3, 0x58, nullptr);
     void* obj18 = nullptr;
     if (mem58) {
         Struct_14117f8a0* curImpl = (Struct_14117f8a0*)textManager->pImpl;
-        obj18 = GRefCountImplCore_derived_ctor2(mem58, curImpl->unk28, curImpl->unk20);
+        obj18 = GRefCountImplCore_derived_ctor2(mem58, curImpl->weakLibrary, curImpl->fontManagerStates);
     }
 
     Struct_14117f8a0* impl6 = (Struct_14117f8a0*)textManager->pImpl;
-    if (impl6->unk18)
-        GRefCountNTSImpl_Release(impl6->unk18);
-    impl6->unk18 = (GFxFontManager*)obj18;
+    if (impl6->fontManager)
+        GRefCountNTSImpl_Release(impl6->fontManager);
+    impl6->fontManager = (GFxFontManager*)obj18;
 
     RefObj* s10 = (*(RefObj * (**)(char*, uint32_t))(*(char**)stateSource + 0x18))(stateSource, 0x10);
     char* sb3 = *(char**)textManager->pImpl + 0x10;

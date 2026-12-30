@@ -6,10 +6,10 @@
 extern "C" void GFxLoaderTask_dtor(void* task);  // 140df3b80: the destructor of the base
 
 extern "C" GFxMovieImageLoadTask* sub_140df4060(GFxMovieImageLoadTask* self, unsigned flags) {
-    gfx::ReleaseResource(self->unk40);  // the image
-    gfx::ReleaseShared(self->unk30);
-    gfx::ReleaseResource(self->unk28);
-    gfx::ReleaseResource(self->unk20);
+    gfx::ReleaseResource(self->imageResource);  // the image
+    gfx::ReleaseShared(self->fileInfo);
+    gfx::ReleaseResource(self->movieDefImpl);
+    gfx::ReleaseResource(self->movieDataDef);
     GFxLoaderTask_dtor(self);
     gfx::FinishDelete(self, flags, 0x48);
     return self;

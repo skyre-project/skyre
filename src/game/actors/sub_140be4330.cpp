@@ -87,7 +87,7 @@ extern "C" long long sub_140be4330(Struct_140be4330_queue* queue /* src: GUESS (
     Struct_140be4330* const self_ = (Struct_140be4330*)queue;
     if (self_->unk38) {
         do {
-            Struct_140be4330_page* page = (Struct_140be4330_page*)((Struct_140be4330_unk30*)self_->unk30)->entry;  // src: GUESS (medium)
+            Struct_140be4330_page* page = (Struct_140be4330_page*)((Struct_140be4330_unk30*)self_->readCursor)->entry;  // src: GUESS (medium)
             if (page) {
                 Struct_140be4330_pool* pool = (Struct_140be4330_pool*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (medium)
                 long count = page->count;  // src: GUESS (medium)
@@ -111,49 +111,49 @@ extern "C" long long sub_140be4330(Struct_140be4330_queue* queue /* src: GUESS (
                 if (!released)
                     BSResource_EntryQueue_Push_c8620(&pool->releaseQueue, page, pool->releaseStamp + 1);
             }
-            Struct_140be4330_headPage* headPage = (Struct_140be4330_headPage*)*(char**)&self_->unk08;  // src: GUESS (medium)
-            *(char**)&self_->unk30 += 0x10;
-            if ((unsigned long long)*(char**)&self_->unk30 >= (unsigned long long)&headPage->pageEnd)
+            Struct_140be4330_headPage* headPage = (Struct_140be4330_headPage*)*(char**)&self_->headPage;  // src: GUESS (medium)
+            *(char**)&self_->readCursor += 0x10;
+            if ((unsigned long long)*(char**)&self_->readCursor >= (unsigned long long)&headPage->pageEnd)
                 sub_140be6e90(self_, freePages);
         } while ((*(int*)&self_->unk38)-- != 1);
     }
-    long long cur = (long long)self_->unk08;  // src: GUESS (medium)
+    long long cur = (long long)self_->headPage;  // src: GUESS (medium)
     Struct_140be6e90* headLink = (Struct_140be6e90*)&queue->headPage;  // src: GUESS (medium)
     long long nextPage = 0;  // src: GUESS (medium)
     if (cur) {
         do {
             nextPage = ((Struct_140be4330_cur*)cur)->next;
             long long newCursor;  // src: GUESS (low)
-            if (cur == self_->unk18) {
-                self_->unk28 = 0;
+            if (cur == self_->tailPage) {
+                self_->writeCursor = 0;
                 newCursor = 0;
-                *(long long**)&self_->unk10 = (long long*)headLink;
-                self_->unk18 = 0;
+                *(long long**)&self_->tailLink = (long long*)headLink;
+                self_->tailPage = 0;
             } else {
                 newCursor = nextPage;
             }
-            *(long long*)&self_->unk30 = newCursor;
+            *(long long*)&self_->readCursor = newCursor;
             if (freePages) {
-                DeallocateFromScrapHeap((char*)queue, (char*)headLink->unk00);
+                DeallocateFromScrapHeap((char*)queue, (char*)headLink->page);
             } else {
-                ((Struct_140be4330_unk00*)headLink->unk00)->next = (long long)self_->unk20;
-                *(long long*)&self_->unk20 = headLink->unk00;
+                ((Struct_140be4330_unk00*)headLink->page)->next = (long long)self_->freePages;
+                *(long long*)&self_->freePages = headLink->page;
             }
-            headLink->unk00 = nextPage;
+            headLink->page = nextPage;
             cur = nextPage;
         } while (nextPage);
     }
-    *(long long**)&self_->unk10 = (long long*)headLink;
-    self_->unk18 = 0;
-    self_->unk28 = 0;
-    self_->unk30 = nullptr;
-    if (freePages && self_->unk20) {
+    *(long long**)&self_->tailLink = (long long*)headLink;
+    self_->tailPage = 0;
+    self_->writeCursor = 0;
+    self_->readCursor = nullptr;
+    if (freePages && self_->freePages) {
         long long next;  // src: GUESS (medium)
         do {
-            Struct_140be4330_head* head = (Struct_140be4330_head*)*(char**)&self_->unk20;  // src: GUESS (medium)
+            Struct_140be4330_head* head = (Struct_140be4330_head*)*(char**)&self_->freePages;  // src: GUESS (medium)
             next = head->next;
             cur = DeallocateFromScrapHeap((char*)queue, (char*)head);  // src: GUESS (low)
-            *(long long*)&self_->unk20 = next;
+            *(long long*)&self_->freePages = next;
         } while (next);
     }
     return cur;  // src: GUESS (low)

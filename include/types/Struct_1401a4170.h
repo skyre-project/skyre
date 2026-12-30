@@ -15,7 +15,7 @@ struct Struct_1401a4170 {
     unsigned char _pad_18[0x8];
     void* unk20;                              // 20
     unsigned char _pad_28[0x18];
-    char unk40;                               // 40
+    char cellFlags;                           // 40  // src: GUESS (confidence: medium) (lowest bit tells an interior cell)
     unsigned char _pad_41[0xE7];
     void* unk128;                             // 128
 };
@@ -23,5 +23,5 @@ struct Struct_1401a4170 {
 static_assert(sizeof(Struct_1401a4170) == 0x130, "Struct_1401a4170 layout");
 static_assert(offsetof(Struct_1401a4170, unk14) == 0x14, "Struct_1401a4170 layout");
 static_assert(offsetof(Struct_1401a4170, unk20) == 0x20, "Struct_1401a4170 layout");
-static_assert(offsetof(Struct_1401a4170, unk40) == 0x40, "Struct_1401a4170 layout");
+static_assert(offsetof(Struct_1401a4170, cellFlags) == 0x40, "Struct_1401a4170 layout");
 static_assert(offsetof(Struct_1401a4170, unk128) == 0x128, "Struct_1401a4170 layout");

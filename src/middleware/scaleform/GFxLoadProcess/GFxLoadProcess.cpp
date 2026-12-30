@@ -23,7 +23,7 @@ extern "C" bool GFxStream_PopulateBuffer(void* stream /* src: GUESS (medium) */,
 unsigned int GFxLoadProcess::ReadU32() {
     SKD_FN(140e0ec50);
     Struct_140e0ec50* self /* src: GUESS (high) */ = (Struct_140e0ec50*)this;  // src: GUESS (confidence: low) (read off the code: self -> Struct_140e0ec50)
-    Struct_140d271d0* stream = (Struct_140d271d0*)self->unk3E8;  // src: GUESS (medium) (pointer at 0x3e8, falls back to inline member)
+    Struct_140d271d0* stream = (Struct_140d271d0*)self->overrideStream;  // src: GUESS (medium) (pointer at 0x3e8, falls back to inline member)
     if (stream != 0)
         goto common;
     stream = (Struct_140d271d0*)&self->unk48;

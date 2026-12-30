@@ -36,8 +36,8 @@ struct Struct_1401952c0 {
     uint8_t unk98[8];                         // 98  std::uint8_t [0x8]
     uint8_t unkA0[8];                         // A0  std::uint8_t [0x8]
     SynchronizedQueue* unkA8;                 // A8  (retail code: SynchronizedQueue)
-    SynchronizedPriorityQueue* unkB0;         // B0  (retail code: SynchronizedPriorityQueue)
-    uint8_t unkB8;                            // B8  std::uint8_t
+    SynchronizedPriorityQueue* backgroundThread; // B0  (retail code: SynchronizedPriorityQueue)  // src: GUESS (confidence: medium) (thread made with the name background process thread)
+    uint8_t isWorkDelayed;                    // B8  std::uint8_t  // src: GUESS (confidence: medium) (set when clearing is put off during a save or load)
     unsigned char _pad_B9[0x7];
 };
 
@@ -57,5 +57,5 @@ static_assert(offsetof(Struct_1401952c0, unk90) == 0x90, "Struct_1401952c0 layou
 static_assert(offsetof(Struct_1401952c0, unk98) == 0x98, "Struct_1401952c0 layout");
 static_assert(offsetof(Struct_1401952c0, unkA0) == 0xA0, "Struct_1401952c0 layout");
 static_assert(offsetof(Struct_1401952c0, unkA8) == 0xA8, "Struct_1401952c0 layout");
-static_assert(offsetof(Struct_1401952c0, unkB0) == 0xB0, "Struct_1401952c0 layout");
-static_assert(offsetof(Struct_1401952c0, unkB8) == 0xB8, "Struct_1401952c0 layout");
+static_assert(offsetof(Struct_1401952c0, backgroundThread) == 0xB0, "Struct_1401952c0 layout");
+static_assert(offsetof(Struct_1401952c0, isWorkDelayed) == 0xB8, "Struct_1401952c0 layout");

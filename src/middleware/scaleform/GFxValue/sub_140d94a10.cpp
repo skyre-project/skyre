@@ -28,15 +28,15 @@ extern "C" void GArray_Resize(Struct_140d99140* self, unsigned long long newCoun
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_140d94a10(Struct_140d99140* self, unsigned long long idx, Struct_140d94a10_src* src) {
     Struct_140d99140* arrayRef = self;
-    GArray_Resize(self, (unsigned long long)arrayRef->unk08 + 1);
-    unsigned long long n = arrayRef->unk08;
+    GArray_Resize(self, (unsigned long long)arrayRef->count + 1);
+    unsigned long long n = arrayRef->count;
     if (idx < n - 1) {
-        memmove((char*)self->unk00 + (idx << 5) + 0x20,
-                (char*)self->unk00 + (idx << 5),
+        memmove((char*)self->entries + (idx << 5) + 0x20,
+                (char*)self->entries + (idx << 5),
                 (n - idx) * 0x20 - 0x20);
     }
     unsigned long long copiedLength = src->length;
-    Struct_140d94a10_src* copyDest = (Struct_140d94a10_src*)((char*)self->unk00 + (idx << 5));
+    Struct_140d94a10_src* copyDest = (Struct_140d94a10_src*)((char*)self->entries + (idx << 5));
     copyDest->unk00 = src->unk00;
     copyDest->length = copiedLength;
     Struct_140d94a10_v9* sourceRef = (Struct_140d94a10_v9*)src->ref;

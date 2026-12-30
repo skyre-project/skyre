@@ -112,8 +112,8 @@ extern "C" char sub_140d0d810(GASValue* self /* src: GUESS (medium) */, char* ob
             self->T = 6;
             self->payload = unk08;
             if (unk08) {
-                unk10 = ((unsigned int)unk08->unk10 + 1) & 0x8fffffffu;
-                unk08->unk10 = unk10;
+                unk10 = ((unsigned int)unk08->refCount + 1) & 0x8fffffffu;
+                unk08->refCount = unk10;
             }
         }
     } else {

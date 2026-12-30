@@ -53,16 +53,16 @@ extern "C" unsigned sub_14058f0e0(clib::BSTArray<void>* self, Struct_1405869a0* 
     f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != 0xFFFFFFFFu) {
         Struct_14058f0e0_entry* entry = &((Struct_14058f0e0_entry*)(*(char**)self))[(size_t)index];  // src: GUESS (medium) (new 0x28-byte slot)
-        entry->unk00 = rec->unk00;
-        entry->unk04 = rec->unk04;
+        entry->unk00 = rec->contentKind;
+        entry->unk04 = rec->hasInnerFolder;
         entry->unk08 = 0;
         entry->unk10 = 0;
         char* defaultStr = str_Empty_19;  // src: GUESS (low) (fallback string when field is null)
-        const char* srcStr = rec->unk08 ? *(char**)&rec->unk08 : defaultStr;  // src: GUESS (medium)
+        const char* srcStr = rec->contentName ? *(char**)&rec->contentName : defaultStr;  // src: GUESS (medium)
         BSString_Set_0d710(&entry->unk08, srcStr, 0);
         entry->unk18 = 0;
         entry->unk20 = 0;
-        char* src2 = rec->unk18 ? *(char**)&rec->unk18 : defaultStr;  // src: GUESS (medium)
+        char* src2 = rec->contentPath ? *(char**)&rec->contentPath : defaultStr;  // src: GUESS (medium)
         BSString_Set_0d710(&entry->unk18, src2, 0);
     }
     return index;  // src: GUESS (low)

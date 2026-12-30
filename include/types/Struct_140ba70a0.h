@@ -10,16 +10,16 @@
 
 
 struct Struct_140ba70a0 {
-    void* unk00;                              // 00
-    int32_t unk08;                            // 08  std::int32_t
-    int32_t unk0C;                            // 0C  std::int32_t
-    int32_t unk10;                            // 10  std::int32_t
-    int32_t unk14;                            // 14  std::int32_t
+    void* entries;                            // 00  // src: GUESS (confidence: medium) (ring storage of the added bodies)
+    int32_t capacity;                         // 08  std::int32_t  // src: GUESS (confidence: medium) (indices wrap at it, doubled when full)
+    int32_t head;                             // 0C  std::int32_t  // src: GUESS (confidence: medium) (index of the oldest body, advanced on removal)
+    int32_t tail;                             // 10  std::int32_t  // src: GUESS (confidence: medium) (index where the next body is written, wraps to zero)
+    int32_t count;                            // 14  std::int32_t  // src: GUESS (confidence: medium) (bodies in the queue, up on add, down on removal)
 };
 
 static_assert(sizeof(Struct_140ba70a0) == 0x18, "Struct_140ba70a0 layout");
-static_assert(offsetof(Struct_140ba70a0, unk00) == 0x00, "Struct_140ba70a0 layout");
-static_assert(offsetof(Struct_140ba70a0, unk08) == 0x08, "Struct_140ba70a0 layout");
-static_assert(offsetof(Struct_140ba70a0, unk0C) == 0x0C, "Struct_140ba70a0 layout");
-static_assert(offsetof(Struct_140ba70a0, unk10) == 0x10, "Struct_140ba70a0 layout");
-static_assert(offsetof(Struct_140ba70a0, unk14) == 0x14, "Struct_140ba70a0 layout");
+static_assert(offsetof(Struct_140ba70a0, entries) == 0x00, "Struct_140ba70a0 layout");
+static_assert(offsetof(Struct_140ba70a0, capacity) == 0x08, "Struct_140ba70a0 layout");
+static_assert(offsetof(Struct_140ba70a0, head) == 0x0C, "Struct_140ba70a0 layout");
+static_assert(offsetof(Struct_140ba70a0, tail) == 0x10, "Struct_140ba70a0 layout");
+static_assert(offsetof(Struct_140ba70a0, count) == 0x14, "Struct_140ba70a0 layout");

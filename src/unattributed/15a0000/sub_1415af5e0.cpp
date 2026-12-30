@@ -280,27 +280,27 @@ done:
 extern "C" int sub_1415af5e0(Struct_1415af5e0* ctx /* src: GUESS (high) */, const U8* source /* src: GUESS (high) */,
                              U8* dest /* src: GUESS (high) */, int inputSize /* src: GUESS (high) */,
                              unsigned maxOutput /* src: GUESS (high) */, int acceleration /* src: GUESS (high) */) {
-    const U8* dictEnd = (const U8*)ctx->unk4008 + (U32)ctx->unk4018;  // src: GUESS (medium)
+    const U8* dictEnd = (const U8*)ctx->dictionary + (U32)ctx->dictionarySize;  // src: GUESS (medium)
     if (ctx->unk4004)
         return 0;
 
     const U8* smallest = source;  // src: GUESS (medium)
-    if (ctx->unk4018 && source > dictEnd)
+    if (ctx->dictionarySize && source > dictEnd)
         smallest = dictEnd;
     LZ4_renormDictT(ctx, smallest);
 
     int accel = acceleration < 1 ? 1 : acceleration;  // src: GUESS (medium)
     const U8* sourceEnd = source + inputSize;  // src: GUESS (medium)
 
-    if (sourceEnd > (const U8*)ctx->unk4008 && sourceEnd < dictEnd) {
+    if (sourceEnd > (const U8*)ctx->dictionary && sourceEnd < dictEnd) {
         U32 ds = dictEnd - sourceEnd;  // src: GUESS (medium)
         if (ds > 0x10000) ds = 0x10000;
         if (ds < 4) ds = 0;
-        ctx->unk4018 = ds;
-        *(const U8**)&ctx->unk4008 = dictEnd - ds;
+        ctx->dictionarySize = ds;
+        *(const U8**)&ctx->dictionary = dictEnd - ds;
     }
 
-    U32 dictSize = ctx->unk4018;  // src: GUESS (medium)
+    U32 dictSize = ctx->dictionarySize;  // src: GUESS (medium)
     U32 currentOffset = ctx->unk4000;  // src: GUESS (medium)
     bool small = !(dictSize >= 0x10000 || dictSize >= currentOffset);  // src: GUESS (medium)
 

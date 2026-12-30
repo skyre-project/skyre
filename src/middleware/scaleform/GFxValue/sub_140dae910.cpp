@@ -25,16 +25,16 @@ extern "C" void** sub_140dae910(GVClass_141a327d8* self, char* environment /* sr
     GASObject_ctor_10f50((void**)self, environment);
     stringContext += 0xf0;
     *(void**)self = GASPointObject_vftable;
-    self->unk20 = GASPointObject_vftable_GASObjectInterface;
+    self->objectInterface = GASPointObject_vftable_GASObjectInterface;
     unsigned long long r = GASGlobalContext_GetPrototype(*(char**)stringContext, 0xE);
-    GASObject_Set_proto(&self->unk20, (long long*)stringContext, (char*)r);
+    GASObject_Set_proto(&self->objectInterface, (long long*)stringContext, (char*)r);
     unsigned char propertyFlags = 0;
     long long xName = *(long long*)stringContext + 0x418;
-    (*(void (**)(void*, long long*, long long, char*, unsigned char*))((Struct_140dae910_unk20*)self->unk20)->unk50)(
-        &self->unk20, (long long*)stringContext, xName, DAT_1420cde20, &propertyFlags);
+    (*(void (**)(void*, long long*, long long, char*, unsigned char*))((Struct_140dae910_unk20*)self->objectInterface)->unk50)(
+        &self->objectInterface, (long long*)stringContext, xName, DAT_1420cde20, &propertyFlags);
     propertyFlags = 0;
     long long yName = *(long long*)stringContext + 0x420;
-    (*(void (**)(void*, long long*, long long, char*, unsigned char*))((Struct_140dae910_unk20*)self->unk20)->unk50)(
-        &self->unk20, (long long*)stringContext, yName, DAT_1420cde40, &propertyFlags);
+    (*(void (**)(void*, long long*, long long, char*, unsigned char*))((Struct_140dae910_unk20*)self->objectInterface)->unk50)(
+        &self->objectInterface, (long long*)stringContext, yName, DAT_1420cde40, &propertyFlags);
     return (void**)self;
 }

@@ -12,9 +12,9 @@ extern "C" unsigned long long UIPageManager_NavigateToPage_ee420(const void* obj
 // sub_1416048b0: reads a1+0x60 vector; calls sub_1415ee420 with its last 4-byte element (or 0) and flags.
 extern "C" unsigned long long sub_1416048b0(Options* self /* src: GUESS (high) */) {
     unsigned long long buf[5];  // src: GUESS (medium) scratch buffer for sub_14011cc90
-    Opaque_1416048b0_res* res = (Opaque_1416048b0_res*)std_vector_ctor_1cc90(buf, &self->unk68);  // src: GUESS (medium) result handle
+    Opaque_1416048b0_res* res = (Opaque_1416048b0_res*)std_vector_ctor_1cc90(buf, &self->reportedEntries);  // src: GUESS (medium) result handle
     CollectAndReportEntryNames(0x1a, res);
-    OptionsValueList* vec = self->unk60;  // src: GUESS (medium) begin pointer of element vector
+    OptionsValueList* vec = self->pageStack;  // src: GUESS (medium) begin pointer of element vector
     unsigned long long n = (unsigned long long)((long long)vec->count - (long long)vec->data) >> 2;  // src: GUESS (medium) element count
     if (n <= 1)
         return UIPageManager_NavigateToPage_ee420(vec, 0, 0, true);

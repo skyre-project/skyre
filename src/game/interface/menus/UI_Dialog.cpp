@@ -54,11 +54,11 @@ UI_Dialog* UI_Dialog::Construct() {
     fields->unk58 = 0;
     fields->unk60 = 0;
     fields->unk68 = 0;
-    fields->unk70 = 0;
-    fields->unk78 = 0;
-    fields->unk80 = 0xFFFFFFFFu;  // -1 sentinel
-    fields->unk88 = 0;
-    fields->unk90 = 0;
+    fields->leftArrow = 0;
+    fields->rightArrow = 0;
+    fields->selectedIndex = 0xFFFFFFFFu;  // -1 sentinel
+    fields->buttonsBegin = 0;
+    fields->buttonsEnd = 0;
     fields->unk98 = 0;
     fields->unkA0 = 1;
     fields->unk50 = 7;

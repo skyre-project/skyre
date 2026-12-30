@@ -74,7 +74,7 @@ static_assert(offsetof(BSImagespaceShaderISSAOCompositeSAOFog, effectParams) == 
 static_assert(offsetof(BSImagespaceShaderISSAOCompositeSAOFog, effectTextures) == 0xD0, "BSImagespaceShaderISSAOCompositeSAOFog layout");
 static_assert(offsetof(BSImagespaceShaderISSAOCompositeSAOFog, effectInputs) == 0xE8, "BSImagespaceShaderISSAOCompositeSAOFog layout");
 static_assert(offsetof(BSImagespaceShaderISSAOCompositeSAOFog, effectOutput) == 0x100, "BSImagespaceShaderISSAOCompositeSAOFog layout");
-static_assert(offsetof(BSImagespaceShaderISSAOCompositeSAOFog, unk88) == 0x118, "BSImagespaceShaderISSAOCompositeSAOFog layout");
+static_assert(offsetof(BSImagespaceShaderISSAOCompositeSAOFog, usesDynamicResolution) == 0x118, "BSImagespaceShaderISSAOCompositeSAOFog layout");
 static_assert(offsetof(BSImagespaceShaderISSAOCompositeSAOFog, pad89) == 0x119, "BSImagespaceShaderISSAOCompositeSAOFog layout");
 static_assert(offsetof(BSImagespaceShaderISSAOCompositeSAOFog, pad8A) == 0x11A, "BSImagespaceShaderISSAOCompositeSAOFog layout");
 static_assert(offsetof(BSImagespaceShaderISSAOCompositeSAOFog, pad8C) == 0x11C, "BSImagespaceShaderISSAOCompositeSAOFog layout");

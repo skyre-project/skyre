@@ -35,16 +35,16 @@ static_assert(sizeof(Struct_140df1ac0_v4) == 0x18, "Struct_140df1ac0_v4 layout")
 // sub_140df1ac0: lock this+0xB8, if node(a2+0x28) exists relink it at head of list this+0xA8, unlock.
 extern "C" void sub_140df1ac0(GFxMeshCache* self, GFxShapeBase* shape) {
     GFxShapeBase* p = shape;
-    EnterCriticalSection((LPCRITICAL_SECTION)&self->unkB8);
+    EnterCriticalSection((LPCRITICAL_SECTION)&self->lock);
     Struct_140df1ac0_v4* unk28 = (Struct_140df1ac0_v4*)p->cachedMeshSets;
     if (unk28) {
         p->cachedMeshSets = 0;
         p->meshCache = 0;
         unk28->owner = 0;
-        unk28->next = self->unkA8;
-        unk28->prev = &self->unkA8;
-        ((Struct_140df1ac0_unkA8*)self->unkA8)->prev = unk28;
-        self->unkA8 = unk28;
+        unk28->next = self->killList;
+        unk28->prev = &self->killList;
+        ((Struct_140df1ac0_unkA8*)self->killList)->prev = unk28;
+        self->killList = unk28;
     }
-    LeaveCriticalSection((LPCRITICAL_SECTION)&self->unkB8);
+    LeaveCriticalSection((LPCRITICAL_SECTION)&self->lock);
 }

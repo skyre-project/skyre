@@ -11,10 +11,10 @@ extern "C" char DAT_141a25360[];
 extern "C" void sub_140e46ac0(GFxSGMLParser_wchar_t* stateObj /* src: GUESS (medium) */) {
     GFxSGMLParser_wchar_t* state = stateObj;  // src: GUESS (medium)
     unsigned short* charTable = (unsigned short*)Table_IsUnicodeWordChar;  // src: GUESS (medium)
-    if (state->unk08 == 2 && (unsigned long long)state->unk10 < (unsigned long long)state->unk20) {
+    if (state->unk08 == 2 && (unsigned long long)state->cursor < (unsigned long long)state->textEnd) {
         s64 end;  // src: GUESS (medium)
         do {
-            int ch = state->unk28;  // src: GUESS (medium)
+            int ch = state->currentChar;  // src: GUESS (medium)
             if ((unsigned)(ch - 0x3C) <= 2)
                 break;
             if (ch == 0x2F)
@@ -25,23 +25,23 @@ extern "C" void sub_140e46ac0(GFxSGMLParser_wchar_t* stateObj /* src: GUESS (med
                 if (tblEntry == 1)
                     break;
                 long mask = charTable[tblEntry + ((unsigned char)ch >> 4)];  // src: GUESS (low)
-                if (_bittest(&mask, state->unk28 & 0xF))
+                if (_bittest(&mask, state->currentChar & 0xF))
                     break;
             }
-            bool handlerDisabled = state->unk2C == 0;  // src: GUESS (low)
+            bool handlerDisabled = state->decodesReferences == 0;  // src: GUESS (low)
             unsigned short* cursor = (unsigned short*)state->unk18;  // src: GUESS (medium)
-            state->unk10 = cursor;
+            state->cursor = cursor;
             if (handlerDisabled || *cursor != 0x26) {
-                end = (unsigned long long)state->unk20;
+                end = (unsigned long long)state->textEnd;
                 if ((unsigned long long)cursor < end) {
-                    state->unk28 = (unsigned short)*cursor;
+                    state->currentChar = (unsigned short)*cursor;
                     state->unk18 = cursor + 1;
                 }
             } else {
                 // '&' entity reference: hand off to ParseXMLCharacterReference (sub_140e3e040)
-                ParseXMLCharacterReference(&state->unk10);
-                end = (unsigned long long)state->unk20;
+                ParseXMLCharacterReference(&state->cursor);
+                end = (unsigned long long)state->textEnd;
             }
-        } while ((unsigned long long)state->unk10 < end);
+        } while ((unsigned long long)state->cursor < end);
     }
 }

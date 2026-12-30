@@ -113,8 +113,8 @@ extern "C" void sub_140dd3e50(GFxIMEManager* imeManager /* src: GUESS (low) */, 
     Struct_140dd3dc0* impl = (Struct_140dd3dc0*)imeManager->pImpl;
     unsigned long long rawHandle = stringHandle & ~3ULL;
     Arr24 arr = {0, 0, 0};
-    if (impl->unk00) {
-        char* disp = ((Struct_140dd3e50_unk00*)impl->unk00)->mainMovie;
+    if (impl->movieRoot) {
+        char* disp = ((Struct_140dd3e50_unk00*)impl->movieRoot)->mainMovie;
         Struct_140dd3e50_v5* environment = (Struct_140dd3e50_v5*)(*(long long (**)(char*))(*(char**)disp + 0xE0))(disp);
         Struct_140dd3e50_v6* stringNode = (Struct_140dd3e50_v6*)GASStringManager_CreateStringNode_09c80(environment->StringContext_pContext->unk4F8, rawHandle + 0xC);
         Val24 val;
@@ -124,8 +124,8 @@ extern "C" void sub_140dd3e50(GFxIMEManager* imeManager /* src: GUESS (low) */, 
         GArrayDataBase_GASValue_ResizeNoConstruct((long long*)&arr, (long long)&arr, 1);
         GASValue_ctor_0b700((char*)(arr.data - 0x20 + (arr.size << 5)), (char*)&val);
         GASValue_dtor((char*)&val);
-        Struct_140dd3e50_entry* entry = (Struct_140dd3e50_entry*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)((Struct_140dd3e50_unk00*)impl->unk00)->ActionQueue, 4);
-        Struct_140dd3e50_target* target = (Struct_140dd3e50_target*)((Struct_140dd3e50_unk00*)impl->unk00)->mainMovie;
+        Struct_140dd3e50_entry* entry = (Struct_140dd3e50_entry*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)((Struct_140dd3e50_unk00*)impl->movieRoot)->ActionQueue, 4);
+        Struct_140dd3e50_target* target = (Struct_140dd3e50_target*)((Struct_140dd3e50_unk00*)impl->movieRoot)->mainMovie;
         entry->entryType = 4;
         if (target) {
             (target->refCount)++;

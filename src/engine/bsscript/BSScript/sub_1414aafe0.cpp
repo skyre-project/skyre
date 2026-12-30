@@ -45,7 +45,7 @@ extern "C" void BSScript_Container_dtor(void* a, void* old);  // 1414ae630
 extern "C" char sub_1414adee0(void* self, void* key, void* pv18, void* pv17);
 
 extern "C" unsigned long long sub_1414aafe0(Struct_1414aafe0* container /* src: GUESS (low) */, unsigned long long* key /* src: GUESS (medium) */) {
-    u64* table = (u64*)container->unk08;  // src: GUESS (medium) current hash table
+    u64* table = (u64*)container->lookupTable;  // src: GUESS (medium) current hash table
     void* hashOut;  // src: GUESS (low) hash output slot
     u64 tmp;  // src: GUESS (low) scratch pointer for callee
     u64* tableData;  // src: GUESS (low) table payload start
@@ -80,12 +80,12 @@ extern "C" unsigned long long sub_1414aafe0(Struct_1414aafe0* container /* src: 
         } else {
             table = nullptr;
         }
-        oldTable = (u64*)container->unk08;
-        container->unk08 = table;
+        oldTable = (u64*)container->lookupTable;
+        container->lookupTable = table;
         if (oldTable) {
             BSTScatterTable_Clear_ae2e0(oldTable + 1);
             ScrapHeap_Deallocate((ScrapHeap*)oldTable[-1], oldTable - 1);
-            table = (u64*)container->unk08;
+            table = (u64*)container->lookupTable;
         }
     }
     tableData = table + 1;
@@ -100,7 +100,7 @@ extern "C" unsigned long long sub_1414aafe0(Struct_1414aafe0* container /* src: 
         return found;  // src: GUESS (low)
     }
 LABEL_18:
-    list = (u64*)container->unk00;
+    list = (u64*)container->stringTable;
     if (!list) {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         list = (u64*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
@@ -117,11 +117,11 @@ LABEL_18:
         } else {
             list = nullptr;
         }
-        oldList = (u64*)container->unk00;
-        container->unk00 = list;
+        oldList = (u64*)container->stringTable;
+        container->stringTable = list;
         if (oldList) {
             BSScript_Container_dtor(container, oldList);
-            list = (u64*)container->unk00;
+            list = (u64*)container->stringTable;
         }
     }
     *(unsigned*)&tmp = ((Struct_1414aafe0_list*)list)->count;

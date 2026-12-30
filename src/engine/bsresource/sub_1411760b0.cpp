@@ -84,7 +84,7 @@ __forceinline unsigned SleepStep(unsigned& n) {
 extern "C" unsigned long long sub_1411760b0(Struct_1411760b0_mgr* mgr /* src: GUESS (low) */, long long flag /* src: GUESS (low) */,
                                             Struct_1411760b0* entry /* src: GUESS (medium) */, s64* slotRef /* src: GUESS (medium) */,
                                             Opaque_1411760b0_src* src /* src: GUESS (low) */) {
-    unsigned state = entry->unk0C;  // src: GUESS (medium)
+    unsigned state = entry->stateAndRefCount;  // src: GUESS (medium)
     unsigned failed = 0;  // src: GUESS (medium)
     unsigned* provider = 0;  // src: GUESS (medium)
     unsigned sleepCount = 0;  // src: GUESS (medium)
@@ -101,15 +101,15 @@ extern "C" unsigned long long sub_1411760b0(Struct_1411760b0_mgr* mgr /* src: GU
                 goto L58;
             if (stateField == 0x70000000) {
                 Sleep(SleepStep(sleepCount));
-                state = entry->unk0C;
+                state = entry->stateAndRefCount;
             }
         }
         {
-            unsigned* oldProv = (unsigned int*)entry->unk20;  // src: GUESS (low)
+            unsigned* oldProv = (unsigned int*)entry->stream;  // src: GUESS (low)
             if (provider != oldProv) {
                 if (provider)
                     RefAdd(provider);
-                entry->unk20 = provider;
+                entry->stream = provider;
                 if (oldProv) {
                     if (RefSub(oldProv))
                         ((PolymorphicObject*)oldProv)->DeletingDtor(1);
@@ -126,7 +126,7 @@ extern "C" unsigned long long sub_1411760b0(Struct_1411760b0_mgr* mgr /* src: GU
         newState = (state & 0x7FFFFFF) | 0xA0000000;
         {
             unsigned expect = state & 0x7FFFFFFF;
-            unsigned r = _InterlockedCompareExchange((volatile long*)&entry->unk0C, newState, expect);
+            unsigned r = _InterlockedCompareExchange((volatile long*)&entry->stateAndRefCount, newState, expect);
             state = r;
             if (r == expect)
                 break;
@@ -188,7 +188,7 @@ extern "C" unsigned long long sub_1411760b0(Struct_1411760b0_mgr* mgr /* src: GU
             ((VCall)((const BSResource__Stream_vtbl*)(VT(provider)))->DoClose)(provider, dataBytes);  // class: GUESS (confidence: medium) (read, not recorded)
             *buffer = bytesRead;
         }
-        entry->unk28 = buffer;
+        entry->loadedFile = buffer;
         *tlsTag = savedTag;
         unsigned resultBits = 0x38000000;
         if (((stateBits - 0x10000000) & 0xEFFFFFFF) != 0)
@@ -197,7 +197,7 @@ extern "C" unsigned long long sub_1411760b0(Struct_1411760b0_mgr* mgr /* src: GU
             unsigned observedState;
             do {
                 observedState = newState;
-                newState = _InterlockedCompareExchange((volatile long*)&entry->unk0C, resultBits | (newState & 0x7FFFFFF), newState);
+                newState = _InterlockedCompareExchange((volatile long*)&entry->stateAndRefCount, resultBits | (newState & 0x7FFFFFF), newState);
             } while (newState != observedState);
         }
         BSFixedString_Release(&resourceName);

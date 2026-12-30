@@ -17,15 +17,15 @@ extern "C" void GRendererNode_LinkIntoList(void* self, void* p);  // 1411a3d60
 extern "C" char DAT_141ab7618[];
 extern "C" GVClass_141ab7618* sub_1411871c0(GVClass_141ab7618* self, Struct_1411871c0_a2* textureOwner /* src: GUESS (low) */) {
     GRendererNode_LinkIntoList(self, &textureOwner->unk620);
-    self->unk68 = (GVClass_141ab7768*)textureOwner;
+    self->renderer = (GVClass_141ab7768*)textureOwner;
     *(char**)self = GTextureD3D1x_vftable;
-    self->unk70 = 0;
-    self->unk78 = 0;
-    *(uint64_t*)&self->unk38 = 0;
-    self->unk40 = 0;
-    *(uint64_t*)&self->unk48 = 0;
+    self->texture = 0;
+    self->shaderResourceView = 0;
+    *(uint64_t*)&self->width = 0;
+    self->mipLevels = 0;
+    *(uint64_t*)&self->format = 0;
     self->unk50 = 0;
-    *(uint64_t*)&self->unk58 = 0;
+    *(uint64_t*)&self->bindFlags = 0;
     self->unk60 = 0;
     return self;
 }

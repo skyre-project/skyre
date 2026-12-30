@@ -11,15 +11,15 @@
 
 struct Struct_140926900 {
     unsigned char _pad_0[0x8];
-    uint32_t unk08;                           // 08  std::uint32_t
+    uint32_t valueType;                       // 08  std::uint32_t  // src: GUESS (confidence: medium) (masked type code, three means a number)
     unsigned char _pad_C[0x4];
-    double unk10;                             // 10
+    double numberValue;                       // 10  // src: GUESS (confidence: medium) (double read from the menu argument)
     unsigned char _pad_18[0x10];
     uint8_t unk28;                            // 28  std::uint8_t
     unsigned char _pad_29[0x7];
 };
 
 static_assert(sizeof(Struct_140926900) == 0x30, "Struct_140926900 layout");
-static_assert(offsetof(Struct_140926900, unk08) == 0x08, "Struct_140926900 layout");
-static_assert(offsetof(Struct_140926900, unk10) == 0x10, "Struct_140926900 layout");
+static_assert(offsetof(Struct_140926900, valueType) == 0x08, "Struct_140926900 layout");
+static_assert(offsetof(Struct_140926900, numberValue) == 0x10, "Struct_140926900 layout");
 static_assert(offsetof(Struct_140926900, unk28) == 0x28, "Struct_140926900 layout");

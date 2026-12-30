@@ -86,7 +86,7 @@ MessageHandler* MessageHandler::Construct(char flag /* src: GUESS (medium) */) {
         BSCoreMessage_ctor(this /* src: GUESS (low) */);
     } catch (...) { throw; }
     *(char**)this = MessageHandler_vftable;
-    Struct_140fdc660_subobject* subobject = (Struct_140fdc660_subobject*)&this->unk08;  // src: GUESS (medium) // member at +8
+    Struct_140fdc660_subobject* subobject = (Struct_140fdc660_subobject*)&this->handlers;  // src: GUESS (medium) // member at +8
     try {
         BSTArrayHeapAllocator_ctor(subobject);
     } catch (...) { throw; }
@@ -109,12 +109,12 @@ void MessageHandler::Destruct() {
     cur = (Opaque_140fdc970_cur*)(g_pMessageHandler);
     if (cur == (void*)this) cur = 0;
     g_pMessageHandler = cur;
-    if (*(void**)&this->unk08) {
-        BSTArrayHeapAllocator_Deallocate(&this->unk08);  // src: GUESS (low)
-        this->unk08.size = 0;
+    if (*(void**)&this->handlers) {
+        BSTArrayHeapAllocator_Deallocate(&this->handlers);  // src: GUESS (low)
+        this->handlers.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&this->unk08.size);  // src: GUESS (low)
-    BSTArrayHeapAllocator_dtor(&this->unk08);  // src: GUESS (low)
+    BSTArrayBase_dtor_e0ca0(&this->handlers.size);  // src: GUESS (low)
+    BSTArrayHeapAllocator_dtor(&this->handlers);  // src: GUESS (low)
     BSCoreMessage_dtor_e16e0(this);
 }
 

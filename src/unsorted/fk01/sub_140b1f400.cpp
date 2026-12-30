@@ -27,7 +27,7 @@ extern "C" void sub_140b1f400(
     bool clampToRange /* src: GUESS (low) */,
     bool isRead /* src: GUESS (low) */) {
     int32_t val;
-    switch ((uint8_t)descriptor->unk22) {
+    switch ((uint8_t)descriptor->memberType) {
     case 1:
         if (isRead) {
             *valueSlot = *reinterpret_cast<uint8_t*>(storage) != 0;

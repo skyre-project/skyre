@@ -6,9 +6,9 @@
 extern "C" void GASStringNode_ReleaseNode(void*);  // 140d0a7e0
 extern "C" void sub_140d30920(GFxCharacterHandle* p) {
     Struct_140d30470* a = (Struct_140d30470*)p->OriginalName;
-    if (--*(unsigned int*)&a->unk10 == 0) GASStringNode_ReleaseNode(a);
+    if (--*(unsigned int*)&a->refCount == 0) GASStringNode_ReleaseNode(a);
     Struct_140d30470* b = (Struct_140d30470*)p->NamePath;
-    if (--*(unsigned int*)&b->unk10 == 0) GASStringNode_ReleaseNode(b);
+    if (--*(unsigned int*)&b->refCount == 0) GASStringNode_ReleaseNode(b);
     Struct_140d30470* c = (Struct_140d30470*)p->Name;
-    if (--*(unsigned int*)&c->unk10 == 0) GASStringNode_ReleaseNode(c);
+    if (--*(unsigned int*)&c->refCount == 0) GASStringNode_ReleaseNode(c);
 }

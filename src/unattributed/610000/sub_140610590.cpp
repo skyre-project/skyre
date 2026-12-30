@@ -12,23 +12,23 @@ extern "C" float DAT_141b5bdc4;
 extern "C" float DAT_141b5be6c;
 
 extern "C" long long sub_140610590(Struct_140610230* self /* src: GUESS (medium) */) {
-    long long now = BSTimer_GetHighPrecisionTime(&self->unk78[0], 0);  // src: GUESS (medium)
-    long long ret = FrameTimer_Update(&self->unk78[0],  // src: GUESS (low)
+    long long now = BSTimer_GetHighPrecisionTime(&self->timer[0], 0);  // src: GUESS (medium)
+    long long ret = FrameTimer_Update(&self->timer[0],  // src: GUESS (low)
                                       (double)(now - (long long)self->unk80) / (double)g_fTimerTicksPerMs);  // src: GUESS (medium)
-    float timer = self->unk70;  // src: GUESS (medium)
+    float timer = self->expireTime;  // src: GUESS (medium)
     if (timer > 0.0f) {
-        ret = self->unk98;
+        ret = self->elapsedMilliseconds;
         if (timer <= (float)((float)(long long)(unsigned int)ret * kFloat_0p001)) {
             // timer expired: mark it stopped (-1.0f), then queue the callback
-            *(unsigned int*)&self->unk70 = 0xBF800000u;
+            *(unsigned int*)&self->expireTime = 0xBF800000u;
             void* lambdaArgs[9];  // src: GUESS (low)
             lambdaArgs[0] = std_BSEntitlement_BSTArrayHeapAllocator_Ref_vftable;
             lambdaArgs[7] = lambdaArgs;
             lambdaArgs[1] = self;
             BSPlatform_BSBethesdaPlatform_Entitlements_List(g_pBSPlatform_BSBethesdaPlatform, lambdaArgs);
-            ret = self->unk98;
+            ret = self->elapsedMilliseconds;
             // re-arm the timer with the next interval
-            self->unk70 = (float)((float)(long long)(unsigned int)ret * kFloat_0p001) + kFloat_5_copy2;
+            self->expireTime = (float)((float)(long long)(unsigned int)ret * kFloat_0p001) + kFloat_5_copy2;
         }
     }
     return ret;  // src: GUESS (low)

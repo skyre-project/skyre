@@ -106,7 +106,7 @@ extern "C" void sub_140d73010(GDoubleFormatter* doubleFmt /* src: GUESS (medium)
 
         if (isdigit(*tokenPtr)) {
             StringDataPtr tok = {tokenPtr, i};
-            GNumericBase_ReadPrintFormat(&doubleFmt->unk20, &tok);
+            GNumericBase_ReadPrintFormat(&doubleFmt->precisionAndWidth, &tok);
             continue;
         }
 
@@ -117,32 +117,32 @@ extern "C" void sub_140d73010(GDoubleFormatter* doubleFmt /* src: GUESS (medium)
         case '-':
         case '.': {
             StringDataPtr tok = {tokenPtr, i};
-            GNumericBase_ReadPrintFormat(&doubleFmt->unk20, &tok);
+            GNumericBase_ReadPrintFormat(&doubleFmt->precisionAndWidth, &tok);
             break;
         }
         case 'f': {
             doubleFmt->Type = 0;
             size_t len = FindColon(str);
             StringDataPtr tok = {str.pStr, len};
-            GNumericBase_ReadPrintFormat(&doubleFmt->unk20, &tok);
+            GNumericBase_ReadPrintFormat(&doubleFmt->precisionAndWidth, &tok);
             break;
         }
         case 'e':
-            doubleFmt->unk26 &= ~1u;
+            doubleFmt->formatFlags &= ~1u;
         case 'E': {
             doubleFmt->Type = 1;
             size_t len = FindColon(str);
             StringDataPtr tok = {str.pStr, len};
-            GNumericBase_ReadPrintFormat(&doubleFmt->unk20, &tok);
+            GNumericBase_ReadPrintFormat(&doubleFmt->precisionAndWidth, &tok);
             break;
         }
         case 'g':
-            doubleFmt->unk26 &= ~1u;
+            doubleFmt->formatFlags &= ~1u;
         case 'G': {
             doubleFmt->Type = 2;
             size_t len = FindColon(str);
             StringDataPtr tok = {str.pStr, len};
-            GNumericBase_ReadPrintFormat(&doubleFmt->unk20, &tok);
+            GNumericBase_ReadPrintFormat(&doubleFmt->precisionAndWidth, &tok);
             break;
         }
         case 's':
@@ -171,7 +171,7 @@ extern "C" void sub_140d73010(GDoubleFormatter* doubleFmt /* src: GUESS (medium)
                 if (!str.Size)
                     goto done;
                 if (len) {
-                    doubleFmt->unk25 ^= (*str.pStr ^ doubleFmt->unk25) & 0x7F;
+                    doubleFmt->separatorAndPlusSign ^= (*str.pStr ^ doubleFmt->separatorAndPlusSign) & 0x7F;
                 }
             }
             break;

@@ -644,7 +644,7 @@ int BGSProjectile::GetPreCloneCount(TESObjectWEAP* ammo /* src: GUESS (medium) *
     int count;  // src: GUESS (low)
     if (ammoData) {
         scale = ammoData->unk04;
-        count = ammoData->unk18;
+        count = ammoData->projectileCount;
     } else {
         // no ammo data: fall back to retail defaults
         scale = *(float*)g_TESFile_LoadDNAMData_float;

@@ -105,33 +105,33 @@ extern "C" char sub_140d12240(GASObject* self, Struct_140d12240_a2* stringContex
     if (!lo)
         return 0;
     Struct_140d12190* tableData = (Struct_140d12190*)*(unsigned long long*)lo;
-    if (!tableData || (long long)hi > (long long)tableData->unk08 ||
+    if (!tableData || (long long)hi > (long long)tableData->name ||
         (((Struct_140d12190_unk00_el*)tableData)[hi].unk21 & 2) != 0)
         return 0;
     if (*name == stringContext->globalContext->unk340)
         sub_140d2b1f0((char*)stringContext);
-    Struct_140d12240_v9* unk00 = (Struct_140d12240_v9*)unk18->unk00;
+    Struct_140d12240_v9* unk00 = (Struct_140d12240_v9*)unk18->nextInChain;
     if (unk00) {
         Struct_140d10e80* searchedNode = (Struct_140d10e80*)*name;
         unsigned long long unk08 = unk00->sizeMask;
         unsigned long long slotIndex = (unsigned int)unk08 & searchedNode->unk14;
         Struct_140d12190* unk10 = (Struct_140d12190*)&((Struct_140d12190_unk00_el*)unk00)[slotIndex].unk10[0];
-        if ((unsigned long long)unk10->unk00 != 0xFFFFFFFFFFFFFFFEULL &&
-            ((unsigned int)unk08 & unk10->unk08->unk14) == slotIndex) {
+        if ((unsigned long long)unk10->nextInChain != 0xFFFFFFFFFFFFFFFEULL &&
+            ((unsigned int)unk08 & unk10->name->unk14) == slotIndex) {
             unsigned long long naturalIndex = (unsigned int)unk08 & searchedNode->unk14;
             unsigned long long previousIndex = 0xFFFFFFFFFFFFFFFFULL;
             while (1) {
-                Struct_140d10e80* entryNode = unk10->unk08;
+                Struct_140d10e80* entryNode = unk10->name;
                 if ((((unsigned int)unk08) & entryNode->unk14) == naturalIndex &&
                     ((unsigned long long)entryNode) == (unsigned long long)searchedNode)
                     break;
                 previousIndex = slotIndex;
-                slotIndex = (unsigned long long)unk10->unk00;
-                if ((unsigned long long)unk10->unk00 == 0xFFFFFFFFFFFFFFFFULL)
+                slotIndex = (unsigned long long)unk10->nextInChain;
+                if ((unsigned long long)unk10->nextInChain == 0xFFFFFFFFFFFFFFFFULL)
                     return 1;
                 unk10 = (Struct_140d12190*)&((Struct_140d12190_unk00_el*)unk00)[slotIndex].unk10[0];
             }
-            unsigned long long nextIndex = (unsigned long long)unk10->unk00;
+            unsigned long long nextIndex = (unsigned long long)unk10->nextInChain;
             if (naturalIndex == slotIndex) {
                 if (nextIndex != 0xFFFFFFFFFFFFFFFFULL) {
                     Struct_140d12240_v18* nextEntry = (Struct_140d12240_v18*)((Struct_140d12240_v9_el*)unk00)[nextIndex].entry;
@@ -143,7 +143,7 @@ extern "C" char sub_140d12240(GASObject* self, Struct_140d12240_a2* stringContex
                 ((Struct_140d12240_v9_el*)unk00)[previousIndex].nextInChain = nextIndex;
             }
             GHashsetNodeEntry_GHashNode_GASString_GASMember_Clear(unk10);
-            --*(unsigned long long*)unk18->unk00;
+            --*(unsigned long long*)unk18->nextInChain;
         }
     }
     return 1;

@@ -66,10 +66,10 @@ extern "C" void* HashMap_SetCapacity(void* a1, void* a2, unsigned long long a3, 
 
 extern "C" unsigned long long sub_140e73fa0(Struct_140e743f0* table /* src: GUESS (medium) */, Struct_140e743f0* heap /* src: GUESS (low) */, Struct_140e73fa0_keyValue* keyValue /* src: GUESS (medium) */, unsigned long long hash /* src: GUESS (medium) */) {
     unsigned long long newCap;  // src: GUESS (medium)
-    Struct_140e73fa0* header = table->unk00;  // src: GUESS (medium)
-    if (table->unk00) {
-        unsigned long long mask = header->unk08;  // src: GUESS (medium)
-        if (5ULL * header->unk00 <= (unsigned long long)(4 * mask + 4))
+    Struct_140e73fa0* header = table->table;  // src: GUESS (medium)
+    if (table->table) {
+        unsigned long long mask = header->sizeMask;  // src: GUESS (medium)
+        if (5ULL * header->entryCount <= (unsigned long long)(4 * mask + 4))
             goto LABEL_6;
         newCap = 2 * mask + 2;
     } else {
@@ -78,9 +78,9 @@ extern "C" unsigned long long sub_140e73fa0(Struct_140e743f0* table /* src: GUES
     HashMap_SetCapacity(table, heap, newCap, heap);
 LABEL_6: {
     // bucket index = hash & mask
-    unsigned long long bucket = table->unk00->unk08 & hash;  // src: GUESS (high)
-    ++*(unsigned long long*)table->unk00;
-    char* base = (char*)table->unk00;
+    unsigned long long bucket = table->table->sizeMask & hash;  // src: GUESS (high)
+    ++*(unsigned long long*)table->table;
+    char* base = (char*)table->table;
     Struct_140e73fa0_node* node = (Struct_140e73fa0_node*)&((Struct_140e743f0_unk00_el*)base)[bucket];  // src: GUESS (medium)
     unsigned int result;
     if (node->freeSlot == 0xFFFFFFFFFFFFFFFEULL) {

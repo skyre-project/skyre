@@ -149,7 +149,7 @@ char ScriptRunManager::Run(Script* ctx0 /* src: GUESS (low) */, TESForm* ctx1 /*
     char ret;  // src: GUESS (medium)
     // Interlocked counter: only the outermost caller owns the slot's cached object.
     if (_InterlockedIncrement(&ScriptRunManager_Run_irunningscripts) == 1) {
-        ScriptExecutionContext* obj = (ScriptExecutionContext*)slot->unk00;  // src: GUESS (medium) [retyped obj -> ScriptExecutionContext: GUESS (confidence: medium), read off the code]
+        ScriptExecutionContext* obj = (ScriptExecutionContext*)slot->scriptRunner;  // src: GUESS (medium) [retyped obj -> ScriptExecutionContext: GUESS (confidence: medium), read off the code]
         if (!obj) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -160,12 +160,12 @@ char ScriptRunManager::Run(Script* ctx0 /* src: GUESS (low) */, TESForm* ctx1 /*
             } else {
                 obj = 0;
             }
-            slot->unk00 = (__int64)obj;
+            slot->scriptRunner = (__int64)obj;
         }
-        slot->unk08 = (__int64)obj;
+        slot->activeRunner = (__int64)obj;
         // sub_140385b40 is Script::ExecuteScript (known name from the call map).
         ret = ScriptRunner_Run(obj, ctx0, (__int64)ctx1, (__int64)ctx2, ctx3, flagA, flagB, flagC, scale);  // src: GUESS (low)
-        slot->unk08 = 0;
+        slot->activeRunner = 0;
     } else {
         // Nested call: allocate a temporary object and restore the slot's previous pointer afterwards.
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -178,10 +178,10 @@ char ScriptRunManager::Run(Script* ctx0 /* src: GUESS (low) */, TESForm* ctx1 /*
         } else {
             tmp = 0;
         }
-        __int64 savedCur = slot->unk08;  // src: GUESS (medium)
-        slot->unk08 = (__int64)tmp;
+        __int64 savedCur = slot->activeRunner;  // src: GUESS (medium)
+        slot->activeRunner = (__int64)tmp;
         char callRet = ScriptRunner_Run(tmp, ctx0, (__int64)ctx1, (__int64)ctx2, ctx3, flagA, flagB, flagC, scale);  // src: GUESS (medium)
-        slot->unk08 = savedCur;
+        slot->activeRunner = savedCur;
         char kept = callRet;  // src: GUESS (medium)
         operator_delete_sized(tmp, 0x60);
         ret = kept;
@@ -195,7 +195,7 @@ char ScriptRunManager::Run(Script* ctx0 /* src: GUESS (low) */, TESForm* ctx1 /*
 char ScriptRunManager::InitActionList(Script* script, TESObjectREFR* reference, ScriptLocals* scriptLocals) {
     SKD_FN(140387170);
     Struct_140386f20* state_slot /* src: GUESS (high) */ = (Struct_140386f20*)this;
-    Struct_140385e90* obj = (Struct_140385e90*)state_slot->unk00;  // src: GUESS (medium)
+    Struct_140385e90* obj = (Struct_140385e90*)state_slot->scriptRunner;  // src: GUESS (medium)
     if (!obj) {
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
@@ -204,7 +204,7 @@ char ScriptRunManager::InitActionList(Script* script, TESObjectREFR* reference, 
             init_obj((char*)obj);
         else
             obj = 0;
-        state_slot->unk00 = (__int64)obj;
+        state_slot->scriptRunner = (__int64)obj;
     }
     if (obj->script) {
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)

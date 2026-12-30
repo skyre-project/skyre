@@ -7,9 +7,9 @@ struct Opaque_140588f30_a2;
 extern "C" void BSPlatform_ContentId_SetFromPath(void* a, void* b);  // 14125ad40
 
 extern "C" char sub_140588f30(Struct_140588f30* p, Opaque_140588f30_a2* key /* src: GUESS (low) */) {
-    s64 n = ((char*)p->unk08 - (char*)p->unk00) >> 3;
+    s64 n = ((char*)p->end - (char*)p->begin) >> 3;
     if ((unsigned long long)n < 1)
         return 0;
-    BSPlatform_ContentId_SetFromPath(key, *(void**)p->unk00);
+    BSPlatform_ContentId_SetFromPath(key, *(void**)p->begin);
     return 1;
 }

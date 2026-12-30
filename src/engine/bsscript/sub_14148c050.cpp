@@ -32,9 +32,9 @@ extern "C" long long sub_14148c050(Struct_14148c050_srcVec* srcVec /* src: GUESS
     idx = 0;
     // Source is empty: release every destination entry, then clear the size.
     if (!srcCount) {
-        dstItems = (volatile int**)dstVec->unk08;
+        dstItems = (volatile int**)dstVec->items;
         if (dstItems) {
-            dstCount = dstVec->unk18;
+            dstCount = dstVec->count;
             if (dstCount) {
                 remaining = dstCount;
                 do {
@@ -45,7 +45,7 @@ extern "C" long long sub_14148c050(Struct_14148c050_srcVec* srcVec /* src: GUESS
         }
         goto L19;
     }
-    oldCount = dstVec->unk18;
+    oldCount = dstVec->count;
     if (srcCount == (unsigned int)oldCount)
         goto L19;
     oldCap = dstVec->unk10;
@@ -65,7 +65,7 @@ extern "C" long long sub_14148c050(Struct_14148c050_srcVec* srcVec /* src: GUESS
     else
         grew = BSScrapArrayAllocator_Allocate(dstVec, srcCount, 8);
     if (grew) {
-        zeroFrom = dstVec->unk18;
+        zeroFrom = dstVec->count;
         zeroCount = srcCount - (unsigned int)zeroFrom;
         goto L17;
     }
@@ -73,9 +73,9 @@ extern "C" long long sub_14148c050(Struct_14148c050_srcVec* srcVec /* src: GUESS
 L17:
     // Null the newly exposed slots.
     if (zeroCount)
-        __stosq((unsigned long long*)(dstVec->unk08) + zeroFrom, 0, zeroCount);
+        __stosq((unsigned long long*)(dstVec->items) + zeroFrom, 0, zeroCount);
 L19:
-    dstVec->unk18 = srcCount;
+    dstVec->count = srcCount;
 L20:
     retVal = srcVec->unk00;
     // Inline storage holds one element; larger arrays store a data pointer at +8.
@@ -86,7 +86,7 @@ L20:
     // Copy each pointer, addref the new one and release the old one.
     if ((unsigned int)retVal) {
         do {
-            dstSlot = (volatile int**)(&((unsigned long long*)dstVec->unk08)[idx]);
+            dstSlot = (volatile int**)(&((unsigned long long*)dstVec->items)[idx]);
             retVal = ((unsigned long long*)srcItems)[idx];
             oldPtr = *dstSlot;
             if ((volatile int*)retVal != oldPtr) {

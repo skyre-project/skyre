@@ -73,7 +73,7 @@ extern "C" uint16_t sub_140bccd60(BShkbAnimationGraph* self, float blendWeight /
 
         char** firstOut = (char**)self->generatorOutputs[0];
         Struct_140bcab40* d2 = (Struct_140bcab40*)*firstOut;
-        int c2 = (d2->unk04 > 2) ? (int16_t)d2->unk32 : 0;
+        int c2 = (d2->trackCount > 2) ? (int16_t)d2->boneCount : 0;
 
         uint16_t count = (c2 < c1) ? c2 : c1;
         if (maxBones < count)

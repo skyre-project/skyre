@@ -1815,13 +1815,13 @@ __int64 InventoryChanges::HasMatchingOwnerEntry(TESObjectREFR* ref /* src: GUESS
     if (!this->entryList)
         return 0;
     do {
-        if (!node->unk08 && !node->unk00)
+        if (!node->next && !node->item)
             break;
         if (matchEntry)
             goto LABEL_9;
-        matchEntry = (TESBoundObject*)node->unk00;
-        if (*(unsigned long long*)node->unk00 != (unsigned long long)ref->data.objectReference) {
-            node = node->unk08;
+        matchEntry = (TESBoundObject*)node->item;
+        if (*(unsigned long long*)node->item != (unsigned long long)ref->data.objectReference) {
+            node = node->next;
             matchEntry = 0;
         }
     } while (node);
@@ -1860,12 +1860,12 @@ bool InventoryChanges::RemoveReference(TESObjectREFR* obj /* src: GUESS (medium)
     char buf[16];  // src: GUESS (low) (out-buffer passed to RemoveItem)
     if (outer != 0) {
         do {
-            if ((long long)outer->unk08 == 0 && outer->unk00 == nullptr) break;
+            if ((long long)outer->next == 0 && outer->item == nullptr) break;
             if (it != 0) goto second;
-            it = (Struct_140230cc0_in*)outer->unk00;
+            it = (Struct_140230cc0_in*)outer->item;
             if (it->hit != (long long)obj->data.objectReference) {
                 it = (Struct_140230cc0_in*)inner;
-                outer = outer->unk08;
+                outer = outer->next;
             }
         } while (outer != 0);
         if (it != 0) {
@@ -1997,11 +1997,11 @@ void InventoryChanges::RemoveItem_140231280(TESBoundObject* baseForm /* src: GUE
         if (listNode) {
             int listSum = 0;  // src: GUESS (medium)
             do {
-                Opaque_140231280_cand* ext = (Opaque_140231280_cand*)listNode->unk00;  // src: GUESS (low)
+                Opaque_140231280_cand* ext = (Opaque_140231280_cand*)listNode->extraList;  // src: GUESS (low)
                 if (!ext) break;
                 if (!ExtraDataList_IsInventoryStackable(ext, 1))
                     listSum += (short)((short (*)(void*))ExtraDataList_GetCount_648f0)(ext);
-                listNode = listNode->unk08;
+                listNode = listNode->next;
             } while (listNode);
             listedCount = listSum + ItemChange_GetExtraTotalDefaultCount(entry);
         }
@@ -2013,7 +2013,7 @@ void InventoryChanges::RemoveItem_140231280(TESBoundObject* baseForm /* src: GUE
     {
         Struct_140231280* firstList;  // src: GUESS (medium)
         if (entry && (firstList = (Struct_140231280*)entry->extraLists) != 0) {
-            if (firstList->unk00 && ExtraDataList_HasLeveledItem(firstList->unk00))
+            if (firstList->extraList && ExtraDataList_HasLeveledItem(firstList->extraList))
                 available = ownerCount - listedCount;
             removeList = extraList;
             if (extraList) {
@@ -2022,22 +2022,22 @@ void InventoryChanges::RemoveItem_140231280(TESBoundObject* baseForm /* src: GUE
                 if (scan) {
                     bool found = false;
                     while (scanNode) {
-                        if ((void**)scanNode->unk00 == extraList) {
+                        if ((void**)scanNode->extraList == extraList) {
                             found = true;
                             break;
                         }
-                        scanNode = scanNode->unk08;
+                        scanNode = scanNode->next;
                     }
                     if (!found) {
                         removeList = 0;
                         for (;;) {
-                            void** cand = (void**)scan->unk00;  // src: GUESS (low)
+                            void** cand = (void**)scan->extraList;  // src: GUESS (low)
                             if (!cand) break;
                             if (!BaseExtraList_differs(cand, extraList)) {
                                 removeList = cand;
                                 break;
                             }
-                            scan = scan->unk08;
+                            scan = scan->next;
                             if (!scan) break;
                         }
                     }
@@ -2118,10 +2118,10 @@ void InventoryChanges::RemoveItem_140231280(TESBoundObject* baseForm /* src: GUE
         if (walk) {
             for (;;) {
                 if (!needMore) break;
-                removedList = (void**)walk->unk00;
+                removedList = (void**)walk->extraList;
                 if (!removeList || removeList != removedList) {
-                    if (!removedList || ((char (*)(void*, int, int))ExtraDataList_IsWorn)(walk->unk00, 1, 0) || removeList) {
-                        walk = walk->unk08;
+                    if (!removedList || ((char (*)(void*, int, int))ExtraDataList_IsWorn)(walk->extraList, 1, 0) || removeList) {
+                        walk = walk->next;
                         if (!walk) break;
                         continue;
                     }
@@ -2761,10 +2761,10 @@ unsigned long long InventoryChanges::RechargeAll() {
         return 0;
     }
     do {
-        if (outerNode->unk08 == nullptr && outerNode->unk00 == nullptr) {
+        if (outerNode->next == nullptr && outerNode->item == nullptr) {
             return anyProcessed;  // src: GUESS (low)
         }
-        InventoryEntryData* entry = (InventoryEntryData*)(outerNode->unk00);  // src: GUESS (medium)
+        InventoryEntryData* entry = (InventoryEntryData*)(outerNode->item);  // src: GUESS (medium)
         if (entry == nullptr) {
             return anyProcessed;  // src: GUESS (low)
         }
@@ -2819,11 +2819,11 @@ unsigned long long InventoryChanges::RechargeAll() {
         innerNode = (Struct_140237e10_innerNode*)*(void***)&entry->extraLists;
         if (!(innerNode == nullptr || innerNode->innerNextLink != nullptr || innerNode->walkNext != nullptr || entry->countDelta != 0)) {
             Struct_140230bf0* outerHeadNode = (Struct_140230bf0*)this->entryList;  // src: GUESS (low)
-            innerNode = (Struct_140237e10_innerNode*)outerHeadNode->unk08;  // src: GUESS (low)
+            innerNode = (Struct_140237e10_innerNode*)outerHeadNode->next;  // src: GUESS (low)
             void** outerCursor = (void**)outerHeadNode;  // src: GUESS (low)
             void** outerLink = (void**)outerHeadNode;  // src: GUESS (low)
             void** outerWalker = (void**)outerHeadNode;  // src: GUESS (low)
-            void** outerWalkNext = (void**)outerHeadNode->unk00;  // src: GUESS (low)
+            void** outerWalkNext = (void**)outerHeadNode->item;  // src: GUESS (low)
             if (innerNode != nullptr) {
                 goto LAB_outer;
             }
@@ -2832,11 +2832,11 @@ unsigned long long InventoryChanges::RechargeAll() {
                 if (*outerCursor == (void*)entry) {
                     if (outerCursor == (void**)outerHeadNode) {
                         if (innerNode == nullptr) {
-                            outerHeadNode->unk00 = nullptr;
+                            outerHeadNode->item = nullptr;
                             break;
                         }
-                        *(void**)&outerHeadNode->unk08 = innerNode->innerNextLink;
-                        outerHeadNode->unk00 = innerNode->walkNext;
+                        *(void**)&outerHeadNode->next = innerNode->innerNextLink;
+                        outerHeadNode->item = innerNode->walkNext;
                         innerNode->innerNextLink = nullptr;
                         outerCursor = (void**)innerNode;
                     } else {
@@ -2855,7 +2855,7 @@ unsigned long long InventoryChanges::RechargeAll() {
             operator_delete_sized(entry, 0x20);
             outerNode = (Struct_140230bf0*)this->entryList;
         } else {
-            outerNode = outerNode->unk08;
+            outerNode = outerNode->next;
         }
         if (outerNode == nullptr) {
             return anyProcessed;  // src: GUESS (low)

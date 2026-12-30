@@ -79,7 +79,7 @@ extern "C" long long sub_140dfc5a0(GFxFontManager* owner /* src: GUESS (low) */)
 
     Struct_140df9f10* oldRec = (Struct_140df9f10*)owner->pEmptyFont;  // src: GUESS (medium)
     if (oldRec) {
-        if ((*(unsigned int*)&oldRec->unk00)-- == 1) {  // refcount release
+        if ((*(unsigned int*)&oldRec->refCount)-- == 1) {  // refcount release
             GFxFontHandle_dtor(oldRec);  // GFx::NamedEntry::Teardown
             GMemoryHeap* mm = GMemory_pGlobalHeap;  // src: GUESS (medium)
             ret = (char*)((void* (*)(void*, void*))mm->vtbl->Free)(mm, oldRec);

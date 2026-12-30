@@ -10,10 +10,10 @@
 
 
 struct Struct_1404a2c50 {
-    void* unk00;                              // 00
-    Struct_1404a2c50* unk08;                  // 08
+    void* package;                            // 00  // src: GUESS (confidence: medium) (package held by the list node, passed to package visitors)
+    Struct_1404a2c50* next;                   // 08  // src: GUESS (confidence: medium) (loops walk along it until null)
 };
 
 static_assert(sizeof(Struct_1404a2c50) == 0x10, "Struct_1404a2c50 layout");
-static_assert(offsetof(Struct_1404a2c50, unk00) == 0x00, "Struct_1404a2c50 layout");
-static_assert(offsetof(Struct_1404a2c50, unk08) == 0x08, "Struct_1404a2c50 layout");
+static_assert(offsetof(Struct_1404a2c50, package) == 0x00, "Struct_1404a2c50 layout");
+static_assert(offsetof(Struct_1404a2c50, next) == 0x08, "Struct_1404a2c50 layout");

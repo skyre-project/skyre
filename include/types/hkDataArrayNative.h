@@ -82,13 +82,13 @@ struct hkDataArrayNative : public hkDataArrayImpl {
 
     // flat union member was: const hkDataArrayNative_vtbl* vtbl;           // classhdr: vtable access
 
-    void* unk10;                              // 10
-    void* unk18;                              // 18
+    void* world;                              // 10  // src: GUESS (confidence: medium) (data world handed on to child arrays and objects)
+    void* elements;                           // 18  // src: GUESS (confidence: medium) (start of storage, indexed with the stride)
     int32_t unk20;                            // 20
-    int32_t unk24;                            // 24
-    uint32_t unk28;                           // 28
+    int32_t stride;                           // 24  // src: GUESS (confidence: medium) (byte step between elements)
+    uint32_t elementType;                     // 28  // src: GUESS (confidence: medium) (class member type of the elements)
     unsigned char _pad_2C[0x4];
-    void* unk30;                              // 30
+    void* elementClass;                       // 30  // src: GUESS (confidence: medium) (class of the elements when they are structs)
     unsigned char _pad_38[0x4];
     int32_t unk3C;                            // 3C
 
@@ -103,10 +103,10 @@ static_assert(sizeof(hkDataArrayNative) == 0x40, "hkDataArrayNative layout");
 static_assert(offsetof(hkDataArrayNative, memSize) == 0x08, "hkDataArrayNative layout");
 static_assert(offsetof(hkDataArrayNative, externalCount) == 0x0A, "hkDataArrayNative layout");
 static_assert(offsetof(hkDataArrayNative, count) == 0x0C, "hkDataArrayNative layout");
-static_assert(offsetof(hkDataArrayNative, unk10) == 0x10, "hkDataArrayNative layout");
-static_assert(offsetof(hkDataArrayNative, unk18) == 0x18, "hkDataArrayNative layout");
+static_assert(offsetof(hkDataArrayNative, world) == 0x10, "hkDataArrayNative layout");
+static_assert(offsetof(hkDataArrayNative, elements) == 0x18, "hkDataArrayNative layout");
 static_assert(offsetof(hkDataArrayNative, unk20) == 0x20, "hkDataArrayNative layout");
-static_assert(offsetof(hkDataArrayNative, unk24) == 0x24, "hkDataArrayNative layout");
-static_assert(offsetof(hkDataArrayNative, unk28) == 0x28, "hkDataArrayNative layout");
-static_assert(offsetof(hkDataArrayNative, unk30) == 0x30, "hkDataArrayNative layout");
+static_assert(offsetof(hkDataArrayNative, stride) == 0x24, "hkDataArrayNative layout");
+static_assert(offsetof(hkDataArrayNative, elementType) == 0x28, "hkDataArrayNative layout");
+static_assert(offsetof(hkDataArrayNative, elementClass) == 0x30, "hkDataArrayNative layout");
 static_assert(offsetof(hkDataArrayNative, unk3C) == 0x3C, "hkDataArrayNative layout");

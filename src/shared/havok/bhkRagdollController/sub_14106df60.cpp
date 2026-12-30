@@ -41,7 +41,7 @@ extern "C" long long sub_14106df60(bhkRagdollController* self /* src: GUESS (hig
         Struct_14106df60* srcObj = self->ragdollInstance;  // src: GUESS (medium) source object reloaded
         long long remaining = srcObj->unk18;  // src: GUESS (medium) elements left to copy
         if (remaining > 0) {
-            long long srcDelta = (long long)srcObj->unk10 - cur;  // src: GUESS (low) offset from dst to src buffer
+            long long srcDelta = (long long)srcObj->rigidBodies - cur;  // src: GUESS (low) offset from dst to src buffer
             do {
                 *(long long*)cur = *(long long*)(srcDelta + cur);
                 cur += 8;

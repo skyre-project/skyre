@@ -1731,7 +1731,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
         if (hit) {
             BGSLocation_FinishLoadingLocation_9bd10((char*)&hit->refHandles, (char*)&((Struct_1403d5ef0_f_v*)f)->refHandles[0]);
             BSTArray_QuestAliasRecord_Assign((char*)&hit->unloadedRefs, (char*)&((Struct_1403d5ef0_f_v*)f)->unloadedRefs[0]);
-            *(unsigned short*)&((ConditionCheckParams*)f)->unkA1 = 0x101;
+            *(unsigned short*)&((ConditionCheckParams*)f)->searchStageFlags = 0x101;
             ((Struct_1403d5ef0_f_v*)f)->isSearchDone = 1;
         } else {
             ((Struct_1403d5ef0_f_v*)f)->needsCaching = 1;
@@ -1743,7 +1743,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
         char* cell = 0;
         TESWorldSpace* wi = 0;
         unsigned coords = 0x7fff7fff;
-        unsigned id = ((ConditionCheckParams*)f)->unk50;
+        unsigned id = ((ConditionCheckParams*)f)->resumeRefID;
         if (id) {
             char* ref = 0;
             TESForm* form = TESForm_GetFormByNumericID(id);
@@ -1754,7 +1754,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                     ref = r;
                 }
             }
-            ((ConditionCheckParams*)f)->unk58 = ref;
+            ((ConditionCheckParams*)f)->resumeRef = ref;
             if (ref) {
                 got = true;
                 ((Struct_1403d5ef0_f_v*)f)->isMatched = 0;
@@ -1767,7 +1767,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
         }
         if (!got)
             ResetState((TESTopic*)f, (char*)aliasDef, (char*)this);
-        ((ConditionCheckParams*)f)->unk40 = timerPair;
+        ((ConditionCheckParams*)f)->searchTimer = timerPair;
         if (!((Struct_1403d5ef0_f_v*)f)->isWideSearch) {
             TES* tes = g_tes;
             char* ctx = f;
@@ -1821,7 +1821,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
             ResetState((TESTopic*)f, (char*)aliasDef, (char*)this);
             continue;
         }
-        if (((ConditionCheckParams*)f)->unk50)
+        if (((ConditionCheckParams*)f)->resumeRefID)
             break;
         if (!((Struct_1403d5ef0_f_v*)f)->isWideSearch) {
             ((Struct_1403d5ef0_f_v*)f)->isWideSearch = 1;
@@ -1873,13 +1873,13 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
     if (aliasDef->flags & 0x2000) {
         float best = *(float*)kFloat_Max;
         unsigned pick = INVALID_HANDLE;
-        for (unsigned i = 0; i < ((ConditionCheckParams*)f)->unk78; ++i) {
+        for (unsigned i = 0; i < ((ConditionCheckParams*)f)->refHandleCount; ++i) {
             char* ref = 0;
-            BSPointerHandleManagerInterface_GetSmartPointer((unsigned int*)((ConditionCheckParams*)f)->unk68 + i, &ref);
+            BSPointerHandleManagerInterface_GetSmartPointer((unsigned int*)((ConditionCheckParams*)f)->refHandles + i, &ref);
             if (ref && ((aliasDef->flags & 8) || !this->HasAliasWithFormID(((Struct_1403d5ef0_ref*)ref)->formID))) {
                 float d = TESObjectREFR_GetDistanceSqFromReference(ref, (char*)g_pPlayer, false, false);
                 if (!(d >= best)) {
-                    pick = ((unsigned int*)((ConditionCheckParams*)f)->unk68)[i];
+                    pick = ((unsigned int*)((ConditionCheckParams*)f)->refHandles)[i];
                     best = d;
                 }
             }
@@ -1890,14 +1890,14 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
         return outHandle;
     }
 
-    unsigned n = ((ConditionCheckParams*)f)->unk90 + ((ConditionCheckParams*)f)->unk78;
+    unsigned n = ((ConditionCheckParams*)f)->unloadedRefCount + ((ConditionCheckParams*)f)->refHandleCount;
     while (n) {
         if (*outHandle != INVALID_HANDLE)
             break;
         unsigned idx = BSRandom_UnsignedInt(GetSharedRandomGenerator(), n);
-        unsigned hc = ((ConditionCheckParams*)f)->unk78;
+        unsigned hc = ((ConditionCheckParams*)f)->refHandleCount;
         if (idx < hc) {
-            *outHandle = ((unsigned int*)((ConditionCheckParams*)f)->unk68)[idx];
+            *outHandle = ((unsigned int*)((ConditionCheckParams*)f)->refHandles)[idx];
             char* ref = 0;
             BSPointerHandleManagerInterface_GetSmartPointer(outHandle, &ref);
             if (!(ref && ((aliasDef->flags & 8) || !this->HasAliasWithFormID(((Struct_1403d5ef0_ref*)ref)->formID)))) {
@@ -1908,7 +1908,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
             ReleaseRef(ref);
         } else {
             unsigned j = idx - hc;
-            Struct_1403d5ef0_e* e = (Struct_1403d5ef0_e*)&((TESForm*)(((ConditionCheckParams*)f)->unk80))[(unsigned long long)j];
+            Struct_1403d5ef0_e* e = (Struct_1403d5ef0_e*)&((TESForm*)(((ConditionCheckParams*)f)->unloadedRefs))[(unsigned long long)j];
             if ((aliasDef->flags & 8) || !this->HasAliasWithFormID(*(int*)e)) {
                 unsigned saved = core1_tlsAllocTag;
                 core1_tlsAllocTag = 0x67;
@@ -1927,11 +1927,11 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                 FinishTempRef(r, e->next, outHandle, &h, &cell, &out);
                 core1_tlsAllocTag = saved;
             } else {
-                unsigned size = ((ConditionCheckParams*)f)->unk90;
+                unsigned size = ((ConditionCheckParams*)f)->unloadedRefCount;
                 unsigned rem = size - j - 1;
                 unsigned c = rem < 1 ? rem : 1;
-                BSTArrayBase_MoveItems((char*)&((Struct_1403d5ef0_f_v*)f)->unloadedRefCount[0], ((ConditionCheckParams*)f)->unk80, j, size - c, c, 0x20);
-                --((ConditionCheckParams*)f)->unk90;
+                BSTArrayBase_MoveItems((char*)&((Struct_1403d5ef0_f_v*)f)->unloadedRefCount[0], ((ConditionCheckParams*)f)->unloadedRefs, j, size - c, c, 0x20);
+                --((ConditionCheckParams*)f)->unloadedRefCount;
                 --n;
             }
         }
@@ -2390,40 +2390,40 @@ void TESQuest::ClearConditionalAliasStateData() {
     SKD_FN(1403d89a0);
     ((unsigned int (*)(char* block /* src: GUESS (medium) */))ConditionCheckParams_Clear)(g_ConditionCheckParams);
     ((ConditionCheckParams*)g_ConditionCheckParams)->unk48 = 0;
-    (*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams)->unk40) = 0;
-    ((ConditionCheckParams*)g_ConditionCheckParams)->unk50 = 0;
-    (*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams)->unk58) = 0;
+    (*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams)->searchTimer) = 0;
+    ((ConditionCheckParams*)g_ConditionCheckParams)->resumeRefID = 0;
+    (*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams)->resumeRef) = 0;
     ((ConditionCheckParams*)g_ConditionCheckParams)->unk60 = 0;
     ((ConditionCheckParams*)g_ConditionCheckParams)->unk64 = 0;
-    *(unsigned short*)&((ConditionCheckParams*)g_ConditionCheckParams)->unkA1 = 0;
+    *(unsigned short*)&((ConditionCheckParams*)g_ConditionCheckParams)->searchStageFlags = 0;
     ((ConditionCheckParams*)g_ConditionCheckParams)->unkA0 = 0;
     ((ConditionCheckParams*)g_ConditionCheckParams)->unkA3 = 0;
-    if ((*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams)->unk68)) {
-        ((void (*)(void** holder /* src: GUESS (medium) */))BSTArrayHeapAllocator_Deallocate)((void**)&(*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams)->unk68));
-        ((ConditionCheckParams*)g_ConditionCheckParams)->unk78 = 0;
+    if ((*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams)->refHandles)) {
+        ((void (*)(void** holder /* src: GUESS (medium) */))BSTArrayHeapAllocator_Deallocate)((void**)&(*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams)->refHandles));
+        ((ConditionCheckParams*)g_ConditionCheckParams)->refHandleCount = 0;
     }
-    if ((*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams)->unk80)) {
-        ((void (*)(void** holder /* src: GUESS (medium) */))BSTArrayHeapAllocator_Deallocate)((void**)&(*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams)->unk80));
-        ((ConditionCheckParams*)g_ConditionCheckParams)->unk90 = 0;
+    if ((*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams)->unloadedRefs)) {
+        ((void (*)(void** holder /* src: GUESS (medium) */))BSTArrayHeapAllocator_Deallocate)((void**)&(*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams)->unloadedRefs));
+        ((ConditionCheckParams*)g_ConditionCheckParams)->unloadedRefCount = 0;
     }
     (*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams)->unk98) = 0;
     ((unsigned int (*)(char* block /* src: GUESS (medium) */))ConditionCheckParams_Clear)(g_ConditionCheckParams_2);
     ((ConditionCheckParams*)g_ConditionCheckParams_2)->unk48 = 0;
-    (*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams_2)->unk40) = 0;
-    ((ConditionCheckParams*)g_ConditionCheckParams_2)->unk50 = 0;
-    (*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams_2)->unk58) = 0;
+    (*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams_2)->searchTimer) = 0;
+    ((ConditionCheckParams*)g_ConditionCheckParams_2)->resumeRefID = 0;
+    (*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams_2)->resumeRef) = 0;
     ((ConditionCheckParams*)g_ConditionCheckParams_2)->unk60 = 0;
     ((ConditionCheckParams*)g_ConditionCheckParams_2)->unk64 = 0;
-    *(unsigned short*)&((ConditionCheckParams*)g_ConditionCheckParams_2)->unkA1 = 0;
+    *(unsigned short*)&((ConditionCheckParams*)g_ConditionCheckParams_2)->searchStageFlags = 0;
     ((ConditionCheckParams*)g_ConditionCheckParams_2)->unkA0 = 0;
     ((ConditionCheckParams*)g_ConditionCheckParams_2)->unkA3 = 0;
-    if ((*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams_2)->unk68)) {
-        ((void (*)(void** holder /* src: GUESS (medium) */))BSTArrayHeapAllocator_Deallocate)((void**)&(*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams_2)->unk68));
-        ((ConditionCheckParams*)g_ConditionCheckParams_2)->unk78 = 0;
+    if ((*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams_2)->refHandles)) {
+        ((void (*)(void** holder /* src: GUESS (medium) */))BSTArrayHeapAllocator_Deallocate)((void**)&(*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams_2)->refHandles));
+        ((ConditionCheckParams*)g_ConditionCheckParams_2)->refHandleCount = 0;
     }
-    if ((*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams_2)->unk80)) {
-        ((void (*)(void** holder /* src: GUESS (medium) */))BSTArrayHeapAllocator_Deallocate)((void**)&(*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams_2)->unk80));
-        ((ConditionCheckParams*)g_ConditionCheckParams_2)->unk90 = 0;
+    if ((*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams_2)->unloadedRefs)) {
+        ((void (*)(void** holder /* src: GUESS (medium) */))BSTArrayHeapAllocator_Deallocate)((void**)&(*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams_2)->unloadedRefs));
+        ((ConditionCheckParams*)g_ConditionCheckParams_2)->unloadedRefCount = 0;
     }
     (*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams_2)->unk98) = 0;
 }
@@ -2531,11 +2531,11 @@ L10:
     allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocArgs[1] = container;
     {
-        unsigned index = BSTArrayBase_AddUninitialized(&container->unk10, allocArgs,  // src: GUESS (low)
+        unsigned index = BSTArrayBase_AddUninitialized(&container->entryCount, allocArgs,  // src: GUESS (low)
                                                        container->unk08, 8u);
         ret = index;
         if ((int)index != -1) {
-            ((void**)container->unk00)[index] = topic;
+            ((void**)container->entries)[index] = topic;
         }
     }
     topic->ownerQuest = this;  // back-link from topic to its owning quest

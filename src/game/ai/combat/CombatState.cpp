@@ -50,14 +50,14 @@ long long CombatState::UpdateLow() {
     SKD_FN(140856070);
     Struct_140855c70* self /* src: GUESS (high) */ = (Struct_140855c70*)this;
     s64 retval;  // src: GUESS (low) (returned uninitialised)
-    if (AITimer_fTimer - self->unkA4 > self->combatStrengthUpdateTime) {
+    if (AITimer_fTimer - self->lastStrengthUpdateTime > self->combatStrengthUpdateTime) {
         sub_140856ac0(self);  // Actor::UpdateCachedTargetValues
-        *(int*)&self->unkA4 = *(int*)&AITimer_fTimer;
+        *(int*)&self->lastStrengthUpdateTime = *(int*)&AITimer_fTimer;
         *(int*)&self->combatStrengthUpdateTime = fCombatStrengthUpdateTime;
     }
-    if (AITimer_fTimer - self->unkAC > self->combatThreatRatioUpdateTime) {
+    if (AITimer_fTimer - self->lastThreatRatioUpdateTime > self->combatThreatRatioUpdateTime) {
         CombatState_UpdateThreatRatio(self);  // Actor::UpdateTimeToReachTarget
-        *(int*)&self->unkAC = *(int*)&AITimer_fTimer;
+        *(int*)&self->lastThreatRatioUpdateTime = *(int*)&AITimer_fTimer;
         *(int*)&self->combatThreatRatioUpdateTime = fCombatThreatRatioUpdateTime;
     }
     return retval;  // src: GUESS (low)

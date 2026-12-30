@@ -10,8 +10,8 @@
 
 
 struct Struct_14067f1d0 {
-    void* unk00;                              // 00
-    void* unk08;                              // 08
+    void* nodeName;                           // 00  // src: GUESS (confidence: medium) (name of the body part node looked up in the model)
+    void* targetNodeName;                     // 08  // src: GUESS (confidence: low) (second node name, looked up for the head and torso nodes)
     unsigned char _pad_10[0x18];
     void* unk28;                              // 28  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     unsigned char _pad_30[0x4C];
@@ -32,8 +32,8 @@ struct Struct_14067f1d0 {
 };
 
 static_assert(sizeof(Struct_14067f1d0) == 0xE0, "Struct_14067f1d0 layout");
-static_assert(offsetof(Struct_14067f1d0, unk00) == 0x00, "Struct_14067f1d0 layout");
-static_assert(offsetof(Struct_14067f1d0, unk08) == 0x08, "Struct_14067f1d0 layout");
+static_assert(offsetof(Struct_14067f1d0, nodeName) == 0x00, "Struct_14067f1d0 layout");
+static_assert(offsetof(Struct_14067f1d0, targetNodeName) == 0x08, "Struct_14067f1d0 layout");
 static_assert(offsetof(Struct_14067f1d0, unk28) == 0x28, "Struct_14067f1d0 layout");
 static_assert(offsetof(Struct_14067f1d0, unk7C) == 0x7C, "Struct_14067f1d0 layout");
 static_assert(offsetof(Struct_14067f1d0, unk7E) == 0x7E, "Struct_14067f1d0 layout");

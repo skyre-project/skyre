@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1405adb70_unk08_el) == 0x28, "Struct_1405adb70_unk08
 extern "C" void sub_1405adb70(Struct_1405adaf0* owner /* src: GUESS (medium) */, unsigned int startIndex /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     if (count) {
         u64 remaining = count;  // src: GUESS (medium)
-        char* record = (char*)((Struct_1405adb70_unk08_el*)owner->unk08)[startIndex].unk00;  // src: GUESS (medium)
+        char* record = (char*)((Struct_1405adb70_unk08_el*)owner->entries)[startIndex].unk00;  // src: GUESS (medium)
         do {
             BSPlatform_ContentId_dtor(record);
             record += 0x28;

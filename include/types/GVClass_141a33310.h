@@ -30,10 +30,10 @@ struct GVClass_141a33310 {
     unsigned char _pad_8[0x18];
     void* unk20;                              // 20
     unsigned char _pad_28[0x40];
-    void* unk68;                              // 68
+    void* stringNode;                         // 68  // src: GUESS (confidence: medium) (counted string node that holds the text)
 };
 
 static_assert(sizeof(GVClass_141a33310) == 0x70, "GVClass_141a33310 layout");
 static_assert(offsetof(GVClass_141a33310, __vftable) == 0x00, "GVClass_141a33310 layout");
 static_assert(offsetof(GVClass_141a33310, unk20) == 0x20, "GVClass_141a33310 layout");
-static_assert(offsetof(GVClass_141a33310, unk68) == 0x68, "GVClass_141a33310 layout");
+static_assert(offsetof(GVClass_141a33310, stringNode) == 0x68, "GVClass_141a33310 layout");

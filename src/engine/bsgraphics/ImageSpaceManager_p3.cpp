@@ -89,7 +89,7 @@ void ImageSpaceManager::RenderEffectPasses(unsigned int rtA /* src: GUESS (low) 
         hasScale = true;
     }
 
-    bool doneAfterMain = !(((Struct_14101e4e0*)this->BSImagespaceShaderISTemporalAA))->unk18 && lastLateIdx == 0xFFFFFFFF && !hasScale;
+    bool doneAfterMain = !(((Struct_14101e4e0*)this->BSImagespaceShaderISTemporalAA))->isEnabled && lastLateIdx == 0xFFFFFFFF && !hasScale;
     unsigned int curTarget = doneAfterMain ? finalTarget : 0x29;
     ImageSpaceManager* mainOwner = (ImageSpaceManager*)(g_ToggleHDR_Execute_flag ? (char*)ImageSpaceManager_pInstance : (char*)this);
     unsigned int mainPass = g_ToggleHDR_Execute_flag ? 0x1E : 0x22;
@@ -98,11 +98,11 @@ void ImageSpaceManager::RenderEffectPasses(unsigned int rtA /* src: GUESS (low) 
     if (!doneAfterMain) {
         Struct_14101e4e0* p1f0 = ((Struct_14101e4e0*)this->BSImagespaceShaderISTemporalAA);
         unsigned int nextTarget = 0x2A;
-        if (p1f0->unk18) {
+        if (p1f0->isEnabled) {
             bool doneAfterSub = (lastLateIdx == 0xFFFFFFFF && !hasScale);
             nextTarget = doneAfterSub ? finalTarget : 0x2A;
             if (finalTarget == 0xE) {
-                p1f0->unk30 = 1;
+                p1f0->clearFlags = 1;
                 p1f0 = ((Struct_14101e4e0*)this->BSImagespaceShaderISTemporalAA);
             }
             sub_141544da0(p1f0, curTarget, nextTarget);

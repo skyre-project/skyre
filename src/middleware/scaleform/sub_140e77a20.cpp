@@ -6,31 +6,31 @@
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void sub_140e77a20(Struct_140e77a20* block /* src: GUESS (medium) */, long long allocHint /* src: GUESS (low) */, unsigned long long newCount /* src: GUESS (medium) */) {
-    long long oldPtr = block->unk00;  // src: GUESS (medium)
+    long long oldPtr = block->items;  // src: GUESS (medium)
     if (newCount) {
         // Count rounded up to a multiple of 4 entries.
         unsigned long long count = (newCount + 3) & ~3ULL;  // src: GUESS (medium)
         unsigned long long byteSize = count << 6;  // src: GUESS (medium)
         if (oldPtr) {
             // vtable +0x58: realloc existing block.
-            block->unk00 = (long long)GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, (void*)oldPtr, byteSize);
-            block->unk10 = count;
+            block->items = (long long)GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, (void*)oldPtr, byteSize);
+            block->capacity = count;
             return;
         }
         // No existing block: allocate with flag 2.
         int statId = 2;  // src: GUESS (medium)
         // vtable +0x70: allocate new block.
-        block->unk00 = (long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (const void*)allocHint, byteSize, &statId);
-        block->unk10 = count;
+        block->items = (long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (const void*)allocHint, byteSize, &statId);
+        block->capacity = count;
         return;
     } else {
         if (oldPtr) {
             // vtable +0x60: free existing block.
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)oldPtr);
-            block->unk00 = 0;
-            block->unk10 = 0;
+            block->items = 0;
+            block->capacity = 0;
             return;
         }
-        block->unk10 = 0;
+        block->capacity = 0;
     }
 }

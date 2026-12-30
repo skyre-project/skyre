@@ -10,10 +10,10 @@
 
 
 struct Struct_140588f30 {
-    void* unk00;                              // 00
-    void* unk08;                              // 08
+    void* begin;                              // 00  // src: GUESS (confidence: medium) (start of the vector buffer)
+    void* end;                                // 08  // src: GUESS (confidence: medium) (end of the used part of the vector)
 };
 
 static_assert(sizeof(Struct_140588f30) == 0x10, "Struct_140588f30 layout");
-static_assert(offsetof(Struct_140588f30, unk00) == 0x00, "Struct_140588f30 layout");
-static_assert(offsetof(Struct_140588f30, unk08) == 0x08, "Struct_140588f30 layout");
+static_assert(offsetof(Struct_140588f30, begin) == 0x00, "Struct_140588f30 layout");
+static_assert(offsetof(Struct_140588f30, end) == 0x08, "Struct_140588f30 layout");

@@ -125,11 +125,11 @@ unsigned int GFxGlyphFitter::MoveTo(short lo /* src: GUESS (low) */, short hi /*
     span.count = 1;
     span.start = (unsigned int)points->count;
     Point_140eab2f0 point = {lo, hi};
-    unsigned long long spanPage = spans->unk00 >> 4;  // src: GUESS (medium)
+    unsigned long long spanPage = spans->count >> 4;  // src: GUESS (medium)
     if (spanPage >= spans->unk08)
         GArrayPagedBase_allocatePage_ab3a0(spans, spanPage);
-    ((Span_140eab2f0**)spans->unk18)[spanPage][spans->unk00 & 0xF] = span;
-    ++spans->unk00;
+    ((Span_140eab2f0**)spans->pages)[spanPage][spans->count & 0xF] = span;
+    ++spans->count;
     unsigned long long pointPage = points->count >> 6;  // src: GUESS (medium)
     if (pointPage >= points->pageCount)
         GArrayPagedBase_GFxGlyphFitter_VertexType_allocatePage((char*)&this->Vertices, pointPage);

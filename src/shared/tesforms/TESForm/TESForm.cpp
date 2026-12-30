@@ -2187,7 +2187,7 @@ char TESForm::IsTorchOut_Condition(Opaque_140334a80_reserved1* reserved1 /* src:
         if (target) {
             // vfunc 0x3F8 is outside the header vtbl range, so it is called raw
             Struct_1401944d0* refSlot = (Struct_1401944d0*)((TESObjectREFR*)target)->GetBiped2();  // src: GUESS (low)
-            refCount = (volatile long*)refSlot->unk00;
+            refCount = (volatile long*)refSlot->biped;
             if (refCount) {
                 // hold a reference while the two probes run
                 _InterlockedIncrement(refCount);

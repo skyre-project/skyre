@@ -228,7 +228,7 @@ void ActorValueStorage::CopyFourByteArray(void* other__p) {
     u64 allocSize = (unsigned long long)count * 4u;  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
       MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    self->unk08 = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);
+    self->baseValues = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);
     unsigned int copied = 0;  // src: GUESS (medium)
     if (count >= 4) {
       unsigned long long offset = 0;  // src: GUESS (medium)
@@ -237,10 +237,10 @@ void ActorValueStorage::CopyFourByteArray(void* other__p) {
       copied = 4 * quadCount;
       do {
         offset += 0x10;
-        *(unsigned int*)(offset + (char*)self->unk08 - 0x10) = *(unsigned int*)(offset + (char*)other->modifiers - 0x10);
-        *(unsigned int*)((char*)self->unk08 + offset - 0xC) = *(unsigned int*)((char*)other->modifiers + offset - 0xC);
-        *(unsigned int*)(offset + (char*)self->unk08 - 8) = *(unsigned int*)(offset + (char*)other->modifiers - 8);
-        *(unsigned int*)(offset + (char*)self->unk08 - 4) = *(unsigned int*)(offset + (char*)other->modifiers - 4);
+        *(unsigned int*)(offset + (char*)self->baseValues - 0x10) = *(unsigned int*)(offset + (char*)other->modifiers - 0x10);
+        *(unsigned int*)((char*)self->baseValues + offset - 0xC) = *(unsigned int*)((char*)other->modifiers + offset - 0xC);
+        *(unsigned int*)(offset + (char*)self->baseValues - 8) = *(unsigned int*)(offset + (char*)other->modifiers - 8);
+        *(unsigned int*)(offset + (char*)self->baseValues - 4) = *(unsigned int*)(offset + (char*)other->modifiers - 4);
         --loopLeft;
       } while (loopLeft);
     }
@@ -250,7 +250,7 @@ void ActorValueStorage::CopyFourByteArray(void* other__p) {
       unsigned long long byteOffset = 4 * copiedIdx;  // src: GUESS (medium)
       do {
         byteOffset += 4;
-        *(unsigned int*)(byteOffset + (char*)self->unk08 - 4) = *(unsigned int*)(byteOffset + (char*)other->modifiers - 4);
+        *(unsigned int*)(byteOffset + (char*)self->baseValues - 4) = *(unsigned int*)(byteOffset + (char*)other->modifiers - 4);
         --remaining;
       } while (remaining);
     }

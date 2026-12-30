@@ -15,19 +15,19 @@ extern "C" void GArrayPagedBase_allocatePage_87d10(Struct_140e87bf0* self, unsig
 
 extern "C" unsigned int sub_140e87bf0(GStrokerAA* self, float x /* src: GUESS (medium) */, float y /* src: GUESS (medium) */, int id) {
     Struct_140e87bf0* vertices = (Struct_140e87bf0*)&self->Vertices;
-    unsigned long long unk00 = vertices->unk00;
+    unsigned long long unk00 = vertices->count;
     unsigned long long pageIndex = unk00 >> 8;
     if (pageIndex >= vertices->unk08) {
         GArrayPagedBase_allocatePage_87d10(vertices, pageIndex);
-        unk00 = vertices->unk00;
+        unk00 = vertices->count;
     }
     unsigned long long wordIndex = 3ull * (unsigned char)unk00;
-    char* vertexPage = (char*)((unsigned long long*)vertices->unk18)[pageIndex];
+    char* vertexPage = (char*)((unsigned long long*)vertices->pages)[pageIndex];
     float pr[2];
     pr[0] = x;
     pr[1] = y;
     ((Struct_140e87bf0_vertexPage*)(&((unsigned int*)vertexPage)[wordIndex]))->position = *(double*)pr;
     ((Struct_140e87bf0_vertexPage*)(&((unsigned int*)vertexPage)[wordIndex]))->vertexId = id;
-    (vertices->unk00)++;
-    return (unsigned int)vertices->unk00 - 1;
+    (vertices->count)++;
+    return (unsigned int)vertices->count - 1;
 }

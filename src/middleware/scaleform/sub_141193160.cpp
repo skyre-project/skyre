@@ -3,6 +3,6 @@
 #include "types/Struct_141193160.h"
 #include "types/GVClass_141ab7960.h"
 extern "C" unsigned long long sub_141193160(GVClass_141ab7960* self) {
-    Struct_141193160* w = (Struct_141193160*)self->unk08;
-    return w->unk90 + self->unk30;
+    Struct_141193160* w = (Struct_141193160*)self->granulator;
+    return w->unk90 + self->directAllocSize;
 }

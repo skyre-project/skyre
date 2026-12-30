@@ -19,9 +19,9 @@ extern "C" long long sub_141194650(GHeapAllocEngine* self, char* visitor) {
         (*(void (**)(char*, unsigned int, long long, long long, unsigned long long))(*(char**)visitor + 8))(
             visitor, 5u,
             unk660->unk28,
-            unk660->unk38,
+            unk660->memoryStart,
             (unk660->unk30 + 0xFFFull) & 0xFFFFFFFFFFFFF000ull);
-        unk660 = unk660->unk08;
+        unk660 = unk660->next;
     }
     return GHeapFreeBin_VisitUnused(((Struct_141194650_a1*)self)->unk38, visitor, self->Allocator_MinAlignShift, 0x85u);
 }

@@ -342,11 +342,11 @@ char BGSProcedureHover::InitExecState(char* context /* src: GUESS (low) */) {
     SKD_FN(140474830);
     // context -> +8 -> +8 is the predicate object chain
     Struct_140462800* node = (Struct_140462800*)((Struct_140474830_a2*)context)->unk08;  // src: GUESS (medium)
-    IAIWorldLocation* pred = node->unk08;  // src: GUESS (medium)
+    IAIWorldLocation* pred = node->location;  // src: GUESS (medium)
     char ok = 0;  // src: GUESS (high)
     if (!pred || (ok = ((char (*)(char*))(*(IAIWorldLocation_vtbl**)pred)->IsValid)((char*)pred), !ok)) {
-        this->AllocateLocation((Struct_1404696e0*)context, 0, (s64*)&node->unk08);
-        IAIWorldLocation* next = node->unk08;  // src: GUESS (medium)
+        this->AllocateLocation((Struct_1404696e0*)context, 0, (s64*)&node->location);
+        IAIWorldLocation* next = node->location;  // src: GUESS (medium)
         if (!next) {
             BGSProcessContext_SetNodeFailed(context);
             return ok;  // src: GUESS (low)
@@ -441,12 +441,12 @@ long long BGSProcedureHover::Process(char** arContext /* name src: FO4_PDB */) {
     SKD_FN(140474b30);
     Struct_140474d60* subData = (Struct_140474d60*)arContext[1];  // src: GUESS (medium) second slot of ctx
     Actor* actor = (Actor*)(*(char**)arContext[0]);  // src: GUESS (medium) object held in ctx[0]
-    IAIWorldLocation* probeObj = (IAIWorldLocation*)subData->unk08;  // src: GUESS (medium) sub-object's first child
+    IAIWorldLocation* probeObj = (IAIWorldLocation*)subData->hoverLocation;  // src: GUESS (medium) sub-object's first child
     AIProcess* process = actor->currentProcess;  // src: GUESS (medium) AI process gate
     long long returnValue;  // src: GUESS (medium) value returned to the caller
     if (!probeObj || !(char)((long long (*)(void*))(*(const IAIWorldLocation_vtbl**)probeObj)->IsValid)(probeObj))
         ((void (*)(void*, void*))(*(const BGSProcedureHover_vtbl**)this)->InitExecState)(this, arContext);
-    IAIWorldLocation* fallbackObj = (IAIWorldLocation*)subData->unk08;  // src: GUESS (medium) re-read after the probe
+    IAIWorldLocation* fallbackObj = (IAIWorldLocation*)subData->hoverLocation;  // src: GUESS (medium) re-read after the probe
     if (!fallbackObj) {
         BGSProcessContext_SetNodeFailed((char*)arContext);
         return 0;
@@ -549,7 +549,7 @@ void BGSProcedureHover::ProcessHigh(Struct_140474b30* hoverContext /* src: GUESS
         return;
     }
 
-    char* hoverTarget = (char*)hoverState->unk08;
+    char* hoverTarget = (char*)hoverState->hoverLocation;
     float* posPtr = (float*)((IAIWorldLocation*)hoverTarget)->GetLocationCoord();  // class: GUESS (confidence: medium) (read, not recorded)
     Vec3 pos;
     pos.x = posPtr[0];
@@ -574,7 +574,7 @@ void BGSProcedureHover::ProcessHigh(Struct_140474b30* hoverContext /* src: GUESS
     }
 
     bool shouldUpdate = true;
-    if (hoverState->unk10) {
+    if (hoverState->pathRequest) {
         RefObj* mgr = *(RefObj**)Actor_QMovementControllerNPC((char*)hoverActor);
         SmartPtr1 mgrGuard(mgr);
         if (mgrGuard.p) {
@@ -582,7 +582,7 @@ void BGSProcedureHover::ProcessHigh(Struct_140474b30* hoverContext /* src: GUESS
             if (iface) {
                 RefObj* curObj = nullptr;
                 iface->GetCurrentRequest(&curObj);
-                if (curObj && (RefObj*)hoverState->unk10 == curObj) {
+                if (curObj && (RefObj*)hoverState->pathRequest == curObj) {
                     int st = ((int (*)(void*, RefObj**))(*(const IMovementQueryPathingState_vtbl**)iface)->DidRequestComplete)(iface, &curObj);
                     if (st == 1) {
                         shouldUpdate = false;
@@ -644,10 +644,10 @@ void BGSProcedureHover::ProcessHigh(Struct_140474b30* hoverContext /* src: GUESS
         }
 
         if (added) {
-            RefObj* oldObj = (RefObj*)hoverState->unk10;
+            RefObj* oldObj = (RefObj*)hoverState->pathRequest;
             if (newObj)
                 _InterlockedIncrement((volatile long*)&newObj->_refCount);
-            hoverState->unk10 = newObj;
+            hoverState->pathRequest = newObj;
             ReleaseRef1(oldObj);
         }
     } else {
@@ -675,7 +675,7 @@ void BGSProcedureHover::ProcessLow(Struct_140474b30* args /* src: GUESS (low) */
         return;
     }
 
-    char* target = (char*)state->unk08;  // src: GUESS (low)
+    char* target = (char*)state->hoverLocation;  // src: GUESS (low)
     float* targetPos = (*(float* (**)(char*))(*(void***)target + 7))(target);  // src: GUESS (medium)
     Vec3_1404751f0 vPos;
     vPos.x = targetPos[0];
@@ -708,7 +708,7 @@ void BGSProcedureHover::ProcessLow(Struct_140474b30* args /* src: GUESS (low) */
     }
 
     bool needCreate = true;
-    char** slot = (char**)&state->unk10;  // src: GUESS (medium)
+    char** slot = (char**)&state->pathRequest;  // src: GUESS (medium)
     if (*slot != nullptr) {
         RefObj_1404751f0* mgr = *(RefObj_1404751f0**)Actor_QMovementControllerNPC((char*)actor);
         SmartPtr spMgr(mgr);

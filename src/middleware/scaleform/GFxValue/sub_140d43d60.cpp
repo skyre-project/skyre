@@ -508,25 +508,25 @@ extern "C" float sub_140d43d60(GFxMovieRoot* self, float deltaT, int frameCatchU
                     unsigned long long playerOffset = 0x50ULL * index;
                     if (U8(self, playerOffset + 0x2648) & 1) {
                         Struct_140d5f1e0* object = (Struct_140d5f1e0*)((char*)self + playerOffset + 0x2650);
-                        unsigned long long unk08 = object->unk08;
+                        unsigned long long unk08 = object->count;
                         if (unk08) {
-                            unsigned long long* cursor = &((unsigned long long*)object->unk00)[(unk08 - 1)];
+                            unsigned long long* cursor = &((unsigned long long*)object->characters)[(unk08 - 1)];
                             do {
                                 if (*cursor) GRefCountNTSImpl_Release((void*)*cursor);
                                 cursor -= 1;
                                 --unk08;
                             } while (unk08);
-                            if ((object->unk10 & 0xFFFFFFFFFFFFFFFEULL) != 0) {
-                                if (object->unk00) {
-                                    freeBlock(object->unk00);
-                                    object->unk00 = 0;
+                            if ((object->capacity & 0xFFFFFFFFFFFFFFFEULL) != 0) {
+                                if (object->characters) {
+                                    freeBlock(object->characters);
+                                    object->characters = 0;
                                 }
-                                object->unk10 = 0;
+                                object->capacity = 0;
                             }
-                        } else if (!object->unk10) {
-                            GArrayDataBase_Reserve_50380(object, (char*)object->unk18, 0);
+                        } else if (!object->capacity) {
+                            GArrayDataBase_Reserve_50380(object, (char*)object->heapAddress, 0);
                         }
-                        object->unk08 = 0;
+                        object->count = 0;
                         U8(self, playerOffset + 0x2648) = 0;
                     }
                     ++index;

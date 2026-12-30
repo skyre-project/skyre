@@ -10,8 +10,8 @@ extern "C" long long sub_1411930c0(GVClass_141ab7960* self, unsigned long long b
     unsigned long long seg = g >= extra ? baseSize : baseSize + extra;
     *outSize = seg;
     *outGranted = g;
-    self->unk30 += seg;
-    char* sys = *(char**)self->unk08;
+    self->directAllocSize += seg;
+    char* sys = *(char**)self->granulator;
     return (*(long long (**)(char*, unsigned long long, unsigned long long, unsigned long long,
                              unsigned long long*))(*(char**)sys + 0x20))(sys, seg, g, g, outGranted);
 }

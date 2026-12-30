@@ -48,13 +48,13 @@ struct UI_MarkdownText : public UI_element {
     // flat union member was: const UI_MarkdownText_vtbl* vtbl;             // classhdr: vtable access
 
     unsigned char _pad_50[0x8];
-    void* unk58;                              // 58
-    void* unk60;                              // 60
-    int64_t unk68;                            // 68  std::int64_t
+    void* recordsBegin;                       // 58  // src: GUESS (confidence: medium) (start of the record vector, elements counted from it)
+    void* recordsEnd;                         // 60  // src: GUESS (confidence: medium) (end of the record vector, reset to start when cleared)
+    int64_t recordsCapacityEnd;               // 68  std::int64_t  // src: GUESS (confidence: medium) (third vector pointer, cleared together with start and end)
     uint8_t unk70;                            // 70  std::uint8_t
     unsigned char _pad_71[0xF];
     uint64_t unk80;                           // 80  std::uint64_t
-    uint64_t unk88;                           // 88  std::uint64_t
+    uint64_t textCapacity;                    // 88  std::uint64_t  // src: GUESS (confidence: medium) (capacity of the inline string, reset to fifteen)
     uint32_t unk90;                           // 90  std::uint32_t
     unsigned char _pad_94[0x4];
 
@@ -81,10 +81,10 @@ static_assert(offsetof(UI_MarkdownText, button3) == 0x30, "UI_MarkdownText layou
 static_assert(offsetof(UI_MarkdownText, childrenBegin) == 0x38, "UI_MarkdownText layout");
 static_assert(offsetof(UI_MarkdownText, childrenEnd) == 0x40, "UI_MarkdownText layout");
 static_assert(offsetof(UI_MarkdownText, childrenCapacityEnd) == 0x48, "UI_MarkdownText layout");
-static_assert(offsetof(UI_MarkdownText, unk58) == 0x58, "UI_MarkdownText layout");
-static_assert(offsetof(UI_MarkdownText, unk60) == 0x60, "UI_MarkdownText layout");
-static_assert(offsetof(UI_MarkdownText, unk68) == 0x68, "UI_MarkdownText layout");
+static_assert(offsetof(UI_MarkdownText, recordsBegin) == 0x58, "UI_MarkdownText layout");
+static_assert(offsetof(UI_MarkdownText, recordsEnd) == 0x60, "UI_MarkdownText layout");
+static_assert(offsetof(UI_MarkdownText, recordsCapacityEnd) == 0x68, "UI_MarkdownText layout");
 static_assert(offsetof(UI_MarkdownText, unk70) == 0x70, "UI_MarkdownText layout");
 static_assert(offsetof(UI_MarkdownText, unk80) == 0x80, "UI_MarkdownText layout");
-static_assert(offsetof(UI_MarkdownText, unk88) == 0x88, "UI_MarkdownText layout");
+static_assert(offsetof(UI_MarkdownText, textCapacity) == 0x88, "UI_MarkdownText layout");
 static_assert(offsetof(UI_MarkdownText, unk90) == 0x90, "UI_MarkdownText layout");

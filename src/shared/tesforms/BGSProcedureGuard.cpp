@@ -190,10 +190,10 @@ void BGSProcedureGuard::Process(void** arContext /* name src: FO4_PDB */) {
     if (Main_iSceneIsComplex)
         return;
     Struct_140473620* entry = (Struct_140473620*)((Struct_140473390_a1*)arContext)->unk08;  // src: GUESS (low) (pointer read from a2[1])
-    IAIWorldLocation* target = entry->unk08;  // src: GUESS (low) (object at entry+8, tested by vfunc +0x90)
+    IAIWorldLocation* target = entry->guardLocation;  // src: GUESS (low) (object at entry+8, tested by vfunc +0x90)
     if (!(target && ((unsigned char (*)(void*))(*(IAIWorldLocation_vtbl**)target)->IsValid)(target))) {
         ((void (*)(void*, void*))(*(const BGSProcedureGuard_vtbl**)(this))->InitExecState)(this, arContext);  // fallback vcall (slot 9 = +0x48)
-        target = entry->unk08;
+        target = entry->guardLocation;
         if (!(target && ((unsigned char (*)(void*))(*(IAIWorldLocation_vtbl**)target)->IsValid)(target)))
             return;
     }
@@ -309,14 +309,14 @@ void BGSProcedureGuard::ProcessTargetMovement(char*** context /* src: GUESS (med
     const Struct_140473620_actorData* const procedure = (Struct_140473620_actorData*)context[0];
     Struct_140473620* const state = (Struct_140473620*)context[1];
     Actor* const guard = (Actor*)procedure->params;
-    IAIWorldLocation* const post = state->unk08;
+    IAIWorldLocation* const post = state->guardLocation;
     AIProcess* const process = guard->currentProcess;
     if (!process || guard->GetProcessLevel() || !post->IsInSameSpaceAs(guard)) return;
 
     const auto parameter = [&](unsigned index) { return BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, index, (long long)procedure->package); };
     const Struct_140473620_r* const targetParameter = (Struct_140473620_r*)parameter(1);
-    state->unk10 = targetParameter ? targetParameter->target : nullptr;
-    if (state->unk10 && !Exists((char*)state->unk10, guard)) state->unk10 = nullptr;
+    state->target = targetParameter ? targetParameter->target : nullptr;
+    if (state->target && !Exists((char*)state->target, guard)) state->target = nullptr;
 
     unsigned guardedHandle;
     ((void (*)(IAIWorldLocation*, unsigned int*))(*(const IAIWorldLocation_vtbl**)post)->GetAsRef)(post, &guardedHandle);
@@ -330,8 +330,8 @@ void BGSProcedureGuard::ProcessTargetMovement(char*** context /* src: GUESS (med
     const Struct_140473620_q* const attackParameter = (Struct_140473620_q*)parameter(3);
     const float attackRadius = attackParameter ? attackParameter->radius : 0.0f;
     IntruderSearch search;
-    GuardUtils_FindActorToWarn_ctor((long long*)&search, guard, (long long)procedure->owner, (long long)guarded.object, (long long)state->unk10,
-                                    Larger(Larger(warnRadius, postRadius), attackRadius), (float*)state->unk08->GetLocationCoord(), 0);
+    GuardUtils_FindActorToWarn_ctor((long long*)&search, guard, (long long)procedure->owner, (long long)guarded.object, (long long)state->target,
+                                    Larger(Larger(warnRadius, postRadius), attackRadius), (float*)state->guardLocation->GetLocationCoord(), 0);
     if (process->high) LookAtKnownActors(&search, process);
     if (!AIProcess_GetMiddleHigh_HostileGuard((char*)process) && GuardUtils_FindActorToWarn_CheckSuspicions(&search, (char*)g_pPlayer))
         AIProcess_SetMiddleHigh_HostileGuard((char*)process, 1);
@@ -342,7 +342,7 @@ void BGSProcedureGuard::ProcessTargetMovement(char*** context /* src: GUESS (med
         clib::NiPoint3 location = intruder->data.location;
         Actor_RequestRotate_a5bf0(guard, &location.x, -1.0f);
         unsigned who = intruderHandle, what = guardedHandle;
-        guard->InitiateImmediateWarningGuardPackage(&who, post, &what, warnRadius, postRadius, attackRadius, (Struct_1404a5840*)state->unk10);
+        guard->InitiateImmediateWarningGuardPackage(&who, post, &what, warnRadius, postRadius, attackRadius, (Struct_1404a5840*)state->target);
     }
 }
 

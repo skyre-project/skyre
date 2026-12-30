@@ -8,11 +8,11 @@ extern "C" char DAT_1432309e0[];
 
 extern "C" Struct_141562af0* sub_141562410(Struct_141562af0* self) {
     *(char**)g_BSShaderManager_Free_ptr = (char*)self;
-    self->unk04 = 0;
-    self->unk08 = &self->unk10;
-    self->unk10 = 0;
-    self->unk18 = &self->unk20;
-    self->unk20 = 0;
+    self->lock = 0;
+    self->loadedShaderTail = &self->loadedShaderHead;
+    self->loadedShaderHead = 0;
+    self->requestTail = &self->requestHead;
+    self->requestHead = 0;
     self->unk28 = 0;
     return self;
 }

@@ -2424,7 +2424,7 @@ __int64 TESRace::RemoveDefaultHeadPart(int slotIndex /* src: GUESS (medium) */, 
         Struct_140391110* entries = (Struct_140391110*)slotList->entries;  // src: GUESS (medium)
         if (entries) {
             int foundIdx = -1;  // src: GUESS (medium)
-            unsigned int count = entries->unk10;  // src: GUESS (medium)
+            unsigned int count = entries->count;  // src: GUESS (medium)
             unsigned int i = 0;  // src: GUESS (medium)
             if (count) {
                 do {
@@ -2438,13 +2438,13 @@ __int64 TESRace::RemoveDefaultHeadPart(int slotIndex /* src: GUESS (medium) */, 
             }
             retval = (Struct_1403e6b80_retval*)slot->unk4A8;
             Struct_140391110* emptyList = (Struct_140391110*)retval->emptyList;  // src: GUESS (medium)
-            if (!emptyList->unk10) {
+            if (!emptyList->count) {
                 if (emptyList) {
                     if (emptyList->unk00) {
                         ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(emptyList);
-                        emptyList->unk10 = 0;
+                        emptyList->count = 0;
                     }
-                    BSTArrayBase_dtor_e0ca0(&emptyList->unk10);
+                    BSTArrayBase_dtor_e0ca0(&emptyList->count);
                     BSTArrayHeapAllocator_dtor(emptyList);
                     ((void (*)(void* block, unsigned long long size))operator_delete_sized)(emptyList, 0x18);
                 }

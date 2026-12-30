@@ -12,10 +12,10 @@ struct IAIWorldLocation;
 
 struct Struct_140473620 {
     unsigned char _pad_0[0x8];
-    IAIWorldLocation* unk08;                  // 08  (run time: IAIWorldLocation)
-    void* unk10;                              // 10
+    IAIWorldLocation* guardLocation;          // 08  (run time: IAIWorldLocation)  // src: GUESS (confidence: medium) (location of the guard post, checked for being valid and near)
+    void* target;                             // 10  // src: GUESS (confidence: medium) (target taken from the procedure parameter)
 };
 
 static_assert(sizeof(Struct_140473620) == 0x18, "Struct_140473620 layout");
-static_assert(offsetof(Struct_140473620, unk08) == 0x08, "Struct_140473620 layout");
-static_assert(offsetof(Struct_140473620, unk10) == 0x10, "Struct_140473620 layout");
+static_assert(offsetof(Struct_140473620, guardLocation) == 0x08, "Struct_140473620 layout");
+static_assert(offsetof(Struct_140473620, target) == 0x10, "Struct_140473620 layout");

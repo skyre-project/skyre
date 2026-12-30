@@ -9,17 +9,17 @@
 
 
 struct Struct_140e13690 {
-    int64_t unk00;                            // 00
+    int64_t handle;                           // 00  // src: GUESS (confidence: medium) (mutex or semaphore handle, waited on and closed)
     uint8_t unk08;                            // 08
     unsigned char _pad_9[0x3];
-    int32_t unk0C;                            // 0C
+    int32_t lockCount;                        // 0C  // src: GUESS (confidence: medium) (counted up on every successful lock)
     void* unk10;                              // 10
     int64_t unk18;                            // 18
 };
 
 static_assert(sizeof(Struct_140e13690) == 0x20, "Struct_140e13690 layout");
-static_assert(offsetof(Struct_140e13690, unk00) == 0x00, "Struct_140e13690 layout");
+static_assert(offsetof(Struct_140e13690, handle) == 0x00, "Struct_140e13690 layout");
 static_assert(offsetof(Struct_140e13690, unk08) == 0x08, "Struct_140e13690 layout");
-static_assert(offsetof(Struct_140e13690, unk0C) == 0x0C, "Struct_140e13690 layout");
+static_assert(offsetof(Struct_140e13690, lockCount) == 0x0C, "Struct_140e13690 layout");
 static_assert(offsetof(Struct_140e13690, unk10) == 0x10, "Struct_140e13690 layout");
 static_assert(offsetof(Struct_140e13690, unk18) == 0x18, "Struct_140e13690 layout");

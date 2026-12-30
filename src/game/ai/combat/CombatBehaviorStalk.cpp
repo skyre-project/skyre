@@ -286,7 +286,7 @@ void CombatBehaviorStalk::Update() {
     SKD_FN(140898650);
     volatile long** ctrlSlot /* src: GUESS (medium) */ = (volatile long**)this;
     Struct_140898650* tlsA = (Struct_140898650*)combat_tls6a0;  // src: GUESS (medium)
-    CombatBehaviorContext* rootCtx = (CombatBehaviorContext*)*reinterpret_cast<char**>((char*)((Struct_140898650_unk158*)tlsA->unk158)->unk20);  // src: GUESS (medium)
+    CombatBehaviorContext* rootCtx = (CombatBehaviorContext*)*reinterpret_cast<char**>((char*)((Struct_140898650_unk158*)tlsA->activeBehavior)->unk20);  // src: GUESS (medium)
 
     HandlePair pairA;  // src: GUESS (medium)
     if (rootCtx->state) {

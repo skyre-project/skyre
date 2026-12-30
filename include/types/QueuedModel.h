@@ -82,5 +82,5 @@ static_assert(offsetof(QueuedModel, entryCapacity) == 0x58, "QueuedModel layout"
 static_assert(offsetof(QueuedModel, entryData) == 0x60, "QueuedModel layout");
 static_assert(offsetof(QueuedModel, unk70) == 0x70, "QueuedModel layout");
 static_assert(offsetof(QueuedModel, artObject) == 0x78, "QueuedModel layout");
-static_assert(offsetof(QueuedModel, unk80) == 0x80, "QueuedModel layout");
+static_assert(offsetof(QueuedModel, entryCount) == 0x80, "QueuedModel layout");
 static_assert(offsetof(QueuedModel, baseModelIndex) == 0x88, "QueuedModel layout");

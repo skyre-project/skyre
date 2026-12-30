@@ -181,7 +181,7 @@ extern "C" void sub_140bccea0(Struct_140bccea0_a1* self /* src: GUESS (medium) *
     BShkbAnimationGraph* const self_ = (BShkbAnimationGraph*)self;
     Struct_140bccea0_v6* queue = (Struct_140bccea0_v6*)(long long)context->unk18;
     if (!queue) {
-        queue = (Struct_140bccea0_v6*)((Struct_140bccea0_unk00*)context->unk00)->eventQueue;
+        queue = (Struct_140bccea0_v6*)((Struct_140bccea0_unk00*)context->character)->eventQueue;
         if (!queue)
             return;
     }

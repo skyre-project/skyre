@@ -72,17 +72,17 @@ extern "C" unsigned char sub_141256c10(void* queryCtx /* src: GUESS (low) */, vo
 extern "C" void sub_140a6d360(Struct_140a6caa0* self /* src: GUESS (high) */) {
     bool changed = false;  // src: GUESS (medium)
     unsigned index = 0;  // src: GUESS (medium)
-    if ((self->unk128) != 0) {
+    if ((self->recordCount) != 0) {
         do {
             // each element is 0x80 bytes
-            const char* elem = (char*)&((Struct_140a6d360_unk118_el*)(*(void**)&self->unk118))[(size_t)index];  // src: GUESS (medium)
+            const char* elem = (char*)&((Struct_140a6d360_unk118_el*)(*(void**)&self->records))[(size_t)index];  // src: GUESS (medium)
             Rec rec(elem);  // src: GUESS (medium)
             if (sub_141256c10(g_pBSPlatform_BSBethesdaPlatform, &rec)) {
-                BSTArray_RemoveRange_74b70(&((*(void**)&self->unk118)), index, 1);
+                BSTArray_RemoveRange_74b70(&((*(void**)&self->records)), index, 1);
                 changed = true;
             }
             ++index;
-        } while (index < (self->unk128));
+        } while (index < (self->recordCount));
         if (changed) {
             ContentCatalog_Load(self);
         }

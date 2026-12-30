@@ -40,7 +40,7 @@ extern "C" __int64 sub_1405f56d0(Struct_1405f3c30* self /* src: GUESS (medium) *
         if (resultId == -1)
             BNETRequester_QueueRequestResponse(self, id, resolvedName, 2);
         else
-            BNETRequestList_Add((char*)&self->unk08, id, resolvedName, (void*)resultId);  // src: GUESS (low)
+            BNETRequestList_Add((char*)&self->pendingRequests, id, resolvedName, (void*)resultId);  // src: GUESS (low)
         return resultId;  // src: GUESS (low)
     } else {
         BNETRequester_QueueRequestResponse(self, id, resolvedName, 0x30);

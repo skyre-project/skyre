@@ -109,7 +109,7 @@ inline void push(char* a1Arg, char* v) {
     Functor f;
     f.vt = vtbl_1417e16e8;
     f.arr = (char*)a1;
-    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&a1->unk10, &f, a1->unk08, 8);
+    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&a1->queuedUpdateCount, &f, a1->unk08, 8);
     if (idx != 0xFFFFFFFFu)
         (*(char***)a1)[idx] = v;
 }
@@ -199,13 +199,13 @@ void Queue(Struct_140516c90* updates, QueuedUpdate* update) {
         const char* vtable;
         void* array;
     } allocator = {vtbl_1417e16e8, updates};
-    const unsigned index = BSTArrayBase_AddUninitialized((unsigned*)&updates->unk10, &allocator, ((Struct_140516c90*)updates)->unk08, sizeof(void*));
+    const unsigned index = BSTArrayBase_AddUninitialized((unsigned*)&updates->queuedUpdateCount, &allocator, ((Struct_140516c90*)updates)->unk08, sizeof(void*));
     if (index != 0xFFFFFFFF) (*(QueuedUpdate***)updates)[index] = update;
 }
 
 // An update for the parent that isn't finished brings the node's objects as well.
 __forceinline bool IsOnItsWay(const Struct_140516c90* updates, const BGSTerrainNode* node) {
-    for (unsigned i = 0; i < updates->unk10; ++i) {
+    for (unsigned i = 0; i < updates->queuedUpdateCount; ++i) {
         QueuedUpdate* const update = (*(QueuedUpdate***)updates)[i];
         if (update->kind != kObjects) continue;
         typedef unsigned (*GetState)(QueuedUpdate*);
@@ -341,10 +341,10 @@ void BGSTerrainUpdateManager::ProcessUpdates() {
     Struct_140516c90* list /* src: GUESS (medium) */ = (Struct_140516c90*)this;
     char flushNeeded = 0;  // src: GUESS (medium) set when an element was released
     unsigned index = 0;  // src: GUESS (medium) current element index
-    if (list->unk10) {
+    if (list->queuedUpdateCount) {
         for (;;) {
             size_t byteOffset = 8 * (size_t)index;  // src: GUESS (medium) element pointer slot offset
-            BGSQueuedTerrainUpdate* elem = (BGSQueuedTerrainUpdate*)*(char**)((char*)list->unk00 + byteOffset);  // src: GUESS (medium) element object
+            BGSQueuedTerrainUpdate* elem = (BGSQueuedTerrainUpdate*)*(char**)((char*)list->queuedUpdates + byteOffset);  // src: GUESS (medium) element object
             char probeResult = ((char (*)(char*))(*(BGSQueuedTerrainUpdate_vtbl**)elem)->CheckValid)((char*)elem);  // src: GUESS (low) virtual probe
             Struct_14051b560_vtbl* vtbl = (Struct_14051b560_vtbl*)*(char**)elem;  // src: GUESS (low) element vtable
             if (probeResult) {
@@ -358,23 +358,23 @@ void BGSTerrainUpdateManager::ProcessUpdates() {
                 elem->Cancel();
             }
             {
-                char* current = *(char**)((char*)list->unk00 + byteOffset);  // src: GUESS (medium) reloaded element
+                char* current = *(char**)((char*)list->queuedUpdates + byteOffset);  // src: GUESS (medium) reloaded element
                 if (current)
                     ((PolymorphicObject*)current)->DeletingDtor(1);
             }
             {
-                unsigned count = list->unk10;  // src: GUESS (medium) element count
+                unsigned count = list->queuedUpdateCount;  // src: GUESS (medium) element count
                 if (count == 1) {
-                    if (list->unk00) {
-                        list->unk10 = 0;
+                    if (list->queuedUpdates) {
+                        list->queuedUpdateCount = 0;
                     }
                     goto done;
                 }
-                BSTArrayBase_MoveItems(&list->unk10, list->unk00, index, index + 1, count - index - 1, 8);
-                --list->unk10;
+                BSTArrayBase_MoveItems(&list->queuedUpdateCount, list->queuedUpdates, index, index + 1, count - index - 1, 8);
+                --list->queuedUpdateCount;
             }
         reload: {
-            unsigned count = list->unk10;  // src: GUESS (medium) element count
+            unsigned count = list->queuedUpdateCount;  // src: GUESS (medium) element count
             if (index >= count)
                 goto done;
         }
@@ -411,10 +411,10 @@ char BGSTerrainUpdateManager::RequestTerrainExistence(BGSTerrainNode* terrainNod
     SKD_FN(14051b6d0);
     Struct_140516c90* queue /* src: GUESS (medium) */ = (Struct_140516c90*)this;
     char result = 1;  // src: GUESS (medium) 0 = a task was refused
-    unsigned* taskCount = &queue->unk10;  // src: GUESS (medium)
+    unsigned* taskCount = &queue->queuedUpdateCount;  // src: GUESS (medium)
 
     for (unsigned i = 0; i < *taskCount; i++) {
-        Struct_14051b6d0_pending* pending = (Struct_14051b6d0_pending*)((char**)queue->unk00)[i];  // src: GUESS (medium)
+        Struct_14051b6d0_pending* pending = (Struct_14051b6d0_pending*)((char**)queue->queuedUpdates)[i];  // src: GUESS (medium)
         if (pending->taskState == 1) {
             typedef unsigned (*Fn)(char*);
             Fn getState = ((Fn)((const BGSQueuedObjectInitialLoad_vtbl*)pending->unk00)->QUpdateType);  // src: GUESS (medium) vslot 5; class: GUESS (confidence: medium) (read, not recorded)
@@ -463,7 +463,7 @@ char BGSTerrainUpdateManager::RequestTerrainExistence(BGSTerrainNode* terrainNod
                 for (int q = 0; q < 4; q++) {
                     BGSTerrainNode* base = node->children;
                     Struct_140510210* e = (Struct_140510210*)(base ? (char*)(off + (uint64_t)base) : nullptr);
-                    BGSBtrDB_Request(slot, e, (e->unk40 >> 0x15) & 0x3FC, e->baseCellX, e->unk4A);
+                    BGSBtrDB_Request(slot, e, (e->levelAndFlags >> 0x15) & 0x3FC, e->baseCellX, e->baseCellY);
                     off += 0x50;
                     slot += 1;
                 }

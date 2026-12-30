@@ -23,8 +23,8 @@ namespace {
 // reads one 4-byte value through the stream's read slot and adds the byte count to the stream counter
 inline int ReadValue_1410cfe30(Struct_1410cfe30* stream, void* value) {
     int readSize = 4;
-    int read = ((int (*)(char*, char*, uint32_t, int*, int))stream->unk18)((char*)stream, (char*)value, 4, &readSize, 1);
-    stream->unk08 += read;
+    int read = ((int (*)(char*, char*, uint32_t, int*, int))stream->transferFunction)((char*)stream, (char*)value, 4, &readSize, 1);
+    stream->processedSize += read;
     return read;
 }
 }

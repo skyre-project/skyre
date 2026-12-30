@@ -47,13 +47,13 @@ struct GFxFontDataCompactedSwf {
     unsigned char unk28[0x20];                // 28
     void* CompactedFont;                      // 48  // src: SCALEFORM_SDK +0x48 (old: unk48)
     unsigned char _pad_50[0x8];
-    void* unk58;                              // 58
-    uint32_t unk60;                           // 60
-    uint32_t unk64;                           // 64
+    void* fontBytes;                          // 58  // src: GUESS (confidence: medium) (paged bytes the glyph entries are read from)
+    uint32_t glyphCount;                      // 60  // src: GUESS (confidence: medium) (limit for the glyph index and for the code search)
+    uint32_t glyphTableOffset;                // 64  // src: GUESS (confidence: medium) (position of the eight byte glyph entries in the bytes)
     unsigned char _pad_68[0x8];
     void* unk70;                              // 70
     unsigned char _pad_78[0x14];
-    uint32_t unk8C;                           // 8C
+    uint32_t unitsPerEm;                      // 8C  // src: GUESS (confidence: medium) (divides every glyph measure after scaling to the em size)
     unsigned char _pad_90[0x10];
     uint32_t NumGlyphs;                       // A0  // src: SCALEFORM_SDK +0xA0 (old: unkA0)
     unsigned char _pad_A4[0x4];
@@ -63,11 +63,11 @@ static_assert(sizeof(GFxFontDataCompactedSwf) == 0xA8, "GFxFontDataCompactedSwf 
 static_assert(offsetof(GFxFontDataCompactedSwf, __vftable) == 0x00, "GFxFontDataCompactedSwf layout");
 static_assert(offsetof(GFxFontDataCompactedSwf, pTextureGlyphData) == 0x20, "GFxFontDataCompactedSwf layout");
 static_assert(offsetof(GFxFontDataCompactedSwf, CompactedFont) == 0x48, "GFxFontDataCompactedSwf layout");
-static_assert(offsetof(GFxFontDataCompactedSwf, unk58) == 0x58, "GFxFontDataCompactedSwf layout");
-static_assert(offsetof(GFxFontDataCompactedSwf, unk60) == 0x60, "GFxFontDataCompactedSwf layout");
-static_assert(offsetof(GFxFontDataCompactedSwf, unk64) == 0x64, "GFxFontDataCompactedSwf layout");
+static_assert(offsetof(GFxFontDataCompactedSwf, fontBytes) == 0x58, "GFxFontDataCompactedSwf layout");
+static_assert(offsetof(GFxFontDataCompactedSwf, glyphCount) == 0x60, "GFxFontDataCompactedSwf layout");
+static_assert(offsetof(GFxFontDataCompactedSwf, glyphTableOffset) == 0x64, "GFxFontDataCompactedSwf layout");
 static_assert(offsetof(GFxFontDataCompactedSwf, unk70) == 0x70, "GFxFontDataCompactedSwf layout");
-static_assert(offsetof(GFxFontDataCompactedSwf, unk8C) == 0x8C, "GFxFontDataCompactedSwf layout");
+static_assert(offsetof(GFxFontDataCompactedSwf, unitsPerEm) == 0x8C, "GFxFontDataCompactedSwf layout");
 static_assert(offsetof(GFxFontDataCompactedSwf, Ascent) == 0x10, "GFxFontDataCompactedSwf layout");
 static_assert(offsetof(GFxFontDataCompactedSwf, Descent) == 0x14, "GFxFontDataCompactedSwf layout");
 static_assert(offsetof(GFxFontDataCompactedSwf, Leading) == 0x18, "GFxFontDataCompactedSwf layout");

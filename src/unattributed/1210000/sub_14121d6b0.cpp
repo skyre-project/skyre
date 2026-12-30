@@ -18,14 +18,14 @@ extern "C" bool sub_14121d6b0(Struct_14121d510* self /* src: GUESS (medium) */, 
     unsigned* zeroCursor;  // src: GUESS (low) (secondary cursor for zero fill)
     if (!newCount)
         goto LABEL_15;
-    oldCount = self->unk30;
+    oldCount = self->entryCount;
     if (newCount == oldCount)
         goto LABEL_15;
-    flags = self->unk00;
-    capacity = self->unk00 & 0x7FFFFFFF;
+    flags = self->capacityAndFlags;
+    capacity = self->capacityAndFlags & 0x7FFFFFFF;
     if (newCount <= capacity) {
         if (newCount >= oldCount) {
-            data = (unsigned long long*)&self->unk08;
+            data = (unsigned long long*)&self->entries;
             n = target - oldCount;
             if ((int)flags >= 0)
                 data = (unsigned long long*)*data;
@@ -51,9 +51,9 @@ extern "C" bool sub_14121d6b0(Struct_14121d510* self /* src: GUESS (medium) */, 
         grew = BSTSmallArrayHeapAllocatorCore_Allocate(self, newCount, 0x24, 0x24);
     success = grew;
     if (grew) {
-        ClearElementRange(self, self->unk30, target - self->unk30);
+        ClearElementRange(self, self->entryCount, target - self->entryCount);
     LABEL_15:
-        self->unk30 = target;
+        self->entryCount = target;
     }
     return success;  // src: GUESS (low)
 }

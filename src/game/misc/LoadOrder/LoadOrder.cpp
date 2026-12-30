@@ -577,10 +577,10 @@ long long LoadOrder::RefreshIndicators() {
     UI_element* obj;  // src: GUESS (low)
     if (*(char**)indicator == LoadOrder_SSB_vftable) {
         // wrapper type: flush its three sub-objects, then use the inner one
-        vcall2(indicator->unk58);
-        vcall2(indicator->unk60);
-        vcall2(indicator->unk68);
-        obj = indicator->unk70;
+        vcall2(indicator->backgroundImage);
+        vcall2(indicator->usedBar);
+        vcall2(indicator->pendingBar);
+        obj = indicator->usedLabel;
     } else {
         obj = indicator;
     }
@@ -865,17 +865,17 @@ void LoadOrder::RefreshList() {
                                   cur->card->unkD5);
         sb = this->storageBar;
         long long pos = cur->card->unkB0;  // src: GUESS (low) scroll position
-        sb->unk88 = pos;
-        more = (unsigned long long)pos < (unsigned long long)sb->unk90;
+        sb->selectedSize = pos;
+        more = (unsigned long long)pos < (unsigned long long)sb->freeSpace;
     } else {
         items.a = nullptr;
         items.b = nullptr;
         items.c = nullptr;
         DescriptionBox_SetContent(this->descriptionBox, Str_1415f8a10(((const char* (*)(const char*))StringInternMap_GetOrInsert)(str_NoContentFound)), &items, true, false);
         sb = this->storageBar;
-        sb->unk88 = 0;
-        more = 0 < (unsigned long long)sb->unk90;
+        sb->selectedSize = 0;
+        more = 0 < (unsigned long long)sb->freeSpace;
     }
-    sb->unk98 = more;
+    sb->hasEnoughSpace = more;
     ((Scroll*)sb)->f14();
 }

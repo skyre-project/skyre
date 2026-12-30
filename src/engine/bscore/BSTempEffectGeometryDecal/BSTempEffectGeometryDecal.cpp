@@ -255,9 +255,9 @@ BSTempEffectGeometryDecal* BSTempEffectGeometryDecal::Construct_1404aaed0(TESObj
 
     __declspec(align(16)) __m128 bMat[4];  // src: GUESS (low)
     bMat[3] = kVec4_0_0_0_1_copy4;
-    bMat[0] = LoadVec3((char*)&((Struct_1401ff3d0*)request)->unk58[0]);
-    bMat[1] = LoadVec3((char*)&((Struct_1401ff3d0*)request)->unk58[12]);
-    bMat[2] = LoadVec3((char*)&((Struct_1401ff3d0*)request)->unk58[24]);
+    bMat[0] = LoadVec3((char*)&((Struct_1401ff3d0*)request)->rotation[0]);
+    bMat[1] = LoadVec3((char*)&((Struct_1401ff3d0*)request)->rotation[12]);
+    bMat[2] = LoadVec3((char*)&((Struct_1401ff3d0*)request)->rotation[24]);
 
     Mat a;  // src: GUESS (low)
     a.r[0] = inv.r0;

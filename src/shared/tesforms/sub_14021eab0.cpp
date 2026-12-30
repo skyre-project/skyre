@@ -16,8 +16,8 @@ extern "C" void sub_14021eab0(Struct_14021eab0* self) noexcept {
             // the cursor moves on to the next element pointer
             self->readCursor = (Struct_140218000*)((char*)self->readCursor + 8);
             Struct_140218000* page = self->headBlock;  // src: GUESS (medium) (front block) [retyped block -> Struct_140218000: GUESS (confidence: low), read off the code]
-            if ((char*)self->readCursor >= (char*)&page->unk80) {
-                Struct_140218000* next = page->unk80;  // src: GUESS (high) (next pointer at +0x80)
+            if ((char*)self->readCursor >= (char*)&page->nextPage) {
+                Struct_140218000* next = page->nextPage;  // src: GUESS (high) (next pointer at +0x80)
                 if (page == (Struct_140218000*)self->tailBlock) {
                     self->unk20 = 0;
                     self->readCursor = nullptr;
@@ -34,7 +34,7 @@ extern "C" void sub_14021eab0(Struct_14021eab0* self) noexcept {
     }
     Struct_140218000* page = self->headBlock;
     while (page) {
-        Struct_140218000* next = page->unk80;  // src: GUESS (high) (next pointer at +0x80)
+        Struct_140218000* next = page->nextPage;  // src: GUESS (high) (next pointer at +0x80)
         if (page == (Struct_140218000*)self->tailBlock) {
             self->unk20 = 0;
             self->readCursor = nullptr;
@@ -53,7 +53,7 @@ extern "C" void sub_14021eab0(Struct_14021eab0* self) noexcept {
     self->readCursor = nullptr;
     while (self->freeBlocks) {
         Struct_140218000* spent = self->freeBlocks;  // src: GUESS (medium) (free-list head being drained)
-        Struct_140218000* next = spent->unk80;  // src: GUESS (medium) (next node on the free list)
+        Struct_140218000* next = spent->nextPage;  // src: GUESS (medium) (next node on the free list)
         Free_e3eb0(self, spent);
         self->freeBlocks = next;
     }

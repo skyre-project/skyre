@@ -557,7 +557,7 @@ Struct_1411b6600* BSPathingLocation::Construct_1411b6600(void* src__p) {
         _InterlockedIncrement((volatile long*)&refObj->_refCount);
     dst->unk28 = srcBytes->triangle;
     dst->unk2A = srcBytes->flags;
-    dst->unk2B = srcBytes->clientData;
+    dst->clientData = srcBytes->clientData;
     return dst;
 }
 
@@ -579,21 +579,21 @@ unsigned* BSPathingLocation::ctor(unsigned* arLocation /* name src: FO4_PDB */, 
     *(unsigned*)&self->triangle = 0xffff;
     if (aspCell->cell == nullptr) {
         base->navMesh = 0;
-        *(void**)&base->unk18 = 0;
+        *(void**)&base->potentialNavMeshInfos = 0;
     } else {
         Struct_1411b6810_resolved* resolved;  // src: GUESS (medium)
         try {
             resolved = (Struct_1411b6810_resolved*)(void**)((Pathing*)(*(void***)&BSPathing_pInstance))->GetPotentialNavMeshInfoForLocation((PathingCell*)aspCell->cell);
         } catch (...) { throw; }
-        *(void**)&base->unk18 = resolved;
+        *(void**)&base->potentialNavMeshInfos = resolved;
         // single-entry block: inline its value and free the block
         if (resolved && resolved->count == 1) {
             base->navMesh = *(void**)resolved->entries;
-            *(void**)&base->unk18 = 0;
-            *(char*)&base->unk2A |= 1;
+            *(void**)&base->potentialNavMeshInfos = 0;
+            *(char*)&base->locationFlags |= 1;
         } else {
             base->navMesh = 0;
-            *(char*)&base->unk2A &= 0xfe;
+            *(char*)&base->locationFlags &= 0xfe;
         }
     }
     return (unsigned*)self;
@@ -1291,10 +1291,10 @@ void BSPathingLocation::Write(PathingStreamSaveGame* aStream /* name src: FO4_PD
     aStream->DoWrite_1(fields->unk00);
     aStream->DoWrite_1(fields->unk04);
     aStream->DoWrite_1(fields->unk08);
-    if (fields->unk20) {
-        unsigned value = (*(unsigned (**)(void*))(*(char**)fields->unk20 + 0x8))(fields->unk20);  // src: GUESS (low)
+    if (fields->pathingCell) {
+        unsigned value = (*(unsigned (**)(void*))(*(char**)fields->pathingCell + 0x8))(fields->pathingCell);  // src: GUESS (low)
         aStream->DoWrite_4(value);
-        ((BSPathingCell*)fields->unk20)->Write(aStream);
+        ((BSPathingCell*)fields->pathingCell)->Write(aStream);
     } else {
         aStream->DoWrite_4(0);
     }

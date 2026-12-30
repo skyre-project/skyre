@@ -58,15 +58,15 @@ extern "C" void sub_140db5b00(long long objectBase /* src: GUESS (medium) */, lo
         for (unsigned long long i = 0; i < n; ++i) {
             Struct_140db5930* nodeEntry = (Struct_140db5930*)((char**)(*(char**)(self->nodeArray)))[i];
             if (nodeEntry) {
-                unsigned bumpedCount = ++nodeEntry->unk10;
+                unsigned bumpedCount = ++nodeEntry->refCountAndFlags;
                 if (bumpedCount & 0x70000000) {
                     unsigned maskedCount = bumpedCount & 0x8fffffff;
-                    nodeEntry->unk10 = maskedCount;
+                    nodeEntry->refCountAndFlags = maskedCount;
                     if (maskedCount & 0x8000000) {
-                        ((Struct_140db5b00_unk18*)nodeEntry->unk18)->next = nodeEntry->unk08;
-                        ((Struct_140db5b00_unk08*)nodeEntry->unk08)->prev = nodeEntry->unk18;
-                        nodeEntry->unk18 = (void*)((GRefCountBaseGC_323*)((char*)a->pLastPtr->pNext))->pPrev;
-                        nodeEntry->unk08 = (char*)a->pLastPtr->pNext;
+                        ((Struct_140db5b00_unk18*)nodeEntry->prev)->next = nodeEntry->next;
+                        ((Struct_140db5b00_unk08*)nodeEntry->next)->prev = nodeEntry->prev;
+                        nodeEntry->prev = (void*)((GRefCountBaseGC_323*)((char*)a->pLastPtr->pNext))->pPrev;
+                        nodeEntry->next = (char*)a->pLastPtr->pNext;
                         *(void**)&((GRefCountBaseGC_323*)((char*)a->pLastPtr->pNext))->pPrev = nodeEntry;
                         *(void**)(char**)&a->pLastPtr->pNext = nodeEntry;
                     }

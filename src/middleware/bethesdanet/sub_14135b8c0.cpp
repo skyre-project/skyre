@@ -92,9 +92,9 @@ extern "C" void** sub_14135b8c0(Struct_14135b8c0_a1* client /* src: GUESS (mediu
     sub_14135bc70(client, reply);
 
     long long status = bnet_Mods_MapError(
-        reply->unk0C,
-        reply->unk10,
-        reply->unk1E30);
+        reply->status,
+        reply->errorCode,
+        reply->errorContext);
 
     if (bnet_HttpResponse_HasError((char*)reply)) {
         (*(void (**)(void*, void**, long long))(*(char**)client + 0x20))(client, out, status);

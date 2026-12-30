@@ -86,9 +86,9 @@ void BGSConstructFormsInAllFilesMap::AddForm(TESFaction* form /* src: GUESS (hig
     } u;  // src: GUESS (high) (hash out, then the new node; retail: one slot rsp+0x78, passed as the 4th argument)
     BSCRC32_CRC_8Bytes(&u.hash, formKey);
     Struct_1401fb790_node* node;  // src: GUESS (medium) (bucket found or allocated for this file)
-    Bucket* buckets = (Bucket*)((Struct_1401fb790*)this)->unk28;  // src: GUESS (medium)
+    Bucket* buckets = (Bucket*)((Struct_1401fb790*)this)->fileTableEntries;  // src: GUESS (medium)
     if (buckets) {
-        Bucket* cur = &buckets[(unsigned long long)(((Struct_1401fb790*)this)->unk0C - 1) & u.hash];  // src: GUESS (medium)
+        Bucket* cur = &buckets[(unsigned long long)(((Struct_1401fb790*)this)->fileTableCapacity - 1) & u.hash];  // src: GUESS (medium)
         if (cur->next) {
             do {
                 if (cur->key == formKey) {
@@ -96,7 +96,7 @@ void BGSConstructFormsInAllFilesMap::AddForm(TESFaction* form /* src: GUESS (hig
                     goto found;
                 }
                 cur = cur->next;
-            } while (cur != (Bucket*)((Struct_1401fb790*)this)->unk18);
+            } while (cur != (Bucket*)((Struct_1401fb790*)this)->fileTableChainEnd);
         }
     }
     {
@@ -116,9 +116,9 @@ void BGSConstructFormsInAllFilesMap::AddForm(TESFaction* form /* src: GUESS (hig
             node = nullptr;
         }
         Struct_1401fb790_val* val = (Struct_1401fb790_val*)node;  // src: GUESS (medium)
-        BSScatterTable_InsertOrAssign(&((Struct_1401fb790*)this)->unk08[0], &formKey, &val, &u);
+        BSScatterTable_InsertOrAssign(&((Struct_1401fb790*)this)->fileTable[0], &formKey, &val, &u);
     }
 found:
     BGSConstructFormsInFileMap_AddForm(node, form, flags);
-    ++((Struct_1401fb790*)this)->unk78;
+    ++((Struct_1401fb790*)this)->addedFormCount;
 }

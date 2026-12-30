@@ -1002,10 +1002,10 @@ unsigned long UI::GetTopMenu(s64* outRef /* src: GUESS (low) */, int minPriority
     if (*outRef)
         RefCountImpl_Release((void*)(*outRef));
     *outRef = 0;
-    int count = self->unk120;  // src: GUESS (medium)
+    int count = self->menuCount;  // src: GUESS (medium)
     __int64* cursor;  // src: GUESS (low)
     if (count)
-        cursor = &((__int64*)self->unk110)[(unsigned)(count - 1)];
+        cursor = &((__int64*)self->menuStack)[(unsigned)(count - 1)];
     else
         cursor = nullptr;
     __int64 prevEntry = 0;  // src: GUESS (low)
@@ -1016,7 +1016,7 @@ unsigned long UI::GetTopMenu(s64* outRef /* src: GUESS (low) */, int minPriority
         char keepGoing;  // src: GUESS (low)
         __int64 endEntry;  // src: GUESS (low)
         if (prevEntry || ((flags |= 1u, prevEntry = lastEntry,
-                     (self->unk120) ? (endEntry = (long long)self->unk110 - 8) : (endEntry = 0)),
+                     (self->menuCount) ? (endEntry = (long long)self->menuStack - 8) : (endEntry = 0)),
                     curEntry = 0, cursor == (__int64*)endEntry)) {
             keepGoing = 0;
             prevEntry = lastEntry;
@@ -1106,12 +1106,12 @@ void UI::AdvanceMenus() {
   EHCALL(BSTArrayBase_ctor(arr));
 
   ScrapFunctor f = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, &scrap};  // src: GUESS (medium)
-  EHCALL(BSTArrayBase_InitialReserve(arr, &f, self->unk120, 8));
+  EHCALL(BSTArrayBase_InitialReserve(arr, &f, self->menuCount, 8));
   f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
 
-  unsigned count = self->unk120;  // src: GUESS (medium)
+  unsigned count = self->menuCount;  // src: GUESS (medium)
   if (count) {
-    void** cursor = (void**)self->unk110;  // src: GUESS (medium)
+    void** cursor = (void**)self->menuStack;  // src: GUESS (medium)
     void** cursorEnd = cursor + count;  // src: GUESS (low)
     while (cursor != cursorEnd) {
       ScrapFunctor g = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, &scrap};  // src: GUESS (medium)
@@ -1229,16 +1229,16 @@ char UI::UpdateMenuMode(Struct_141169d20* key /* src: GUESS (high) */, bool flag
         int entryFlags = entry->entryFlags;  // src: GUESS (medium) flags word of the entry
         result = (entryFlags & 1) != 0;
         if ((bool)result != flag) {
-            int oldCount = self->unk160;  // src: GUESS (medium) counter before update
+            int oldCount = self->menuModeCount;  // src: GUESS (medium) counter before update
             char newState;  // src: GUESS (medium) zero-crossing state for notify
             if (flag) {
                 entry->entryFlags = entryFlags | 1;
-                ++*(int*)&self->unk160;
+                ++*(int*)&self->menuModeCount;
             } else {
                 entry->entryFlags = entryFlags & 0xFFFFFFFE;
-                --*(int*)&self->unk160;
+                --*(int*)&self->menuModeCount;
             }
-            result = (char)(int)self->unk160;
+            result = (char)(int)self->menuModeCount;
             if (oldCount) {
                 if (result) goto L12;
                 newState = 0;
@@ -1315,8 +1315,8 @@ bool UI::GetMenuOpen_14116ba60(void* menu__p, void* position__p) {
     Struct_1411693c0* self = (Struct_1411693c0*)this;
     Menu* menu = (Menu*)menu__p;
     Menu*** position = (Menu***)position__p;
-    auto& menus = (clib::BSTArray<Menu*>&)self->unk110;
-    static_assert(offsetof(Struct_1411693c0, unk120) == offsetof(Struct_1411693c0, unk110) + offsetof(clib::BSTArray<Menu*>, size), "array layout");
+    auto& menus = (clib::BSTArray<Menu*>&)self->menuStack;
+    static_assert(offsetof(Struct_1411693c0, menuCount) == offsetof(Struct_1411693c0, menuStack) + offsetof(clib::BSTArray<Menu*>, size), "array layout");
 
     spinlock::Lock(&(*(clib::BSSpinLock*)&g_UI_pFastSpinLock));
     bool isFound = false;
@@ -1510,12 +1510,12 @@ void UI::RenderMenus_1415ef5b0() {
     void (*tbFn)(void*) = *(void (**)(void*))tbVtbl->unk10;
     if (tbVtbl == (void*)vtbl_141b5b818) {
         size_t n = 0;
-        if ((((int64_t)topBar->unk40 - (int64_t)topBar->unk38) >> 3) != 0) {
+        if ((((int64_t)topBar->unk40 - (int64_t)topBar->children) >> 3) != 0) {
             do {
-                void* child = ((void**)topBar->unk38)[n];
+                void* child = ((void**)topBar->children)[n];
                 VCall10(child);
                 ++n;
-            } while (n < (uint64_t)(((int64_t)topBar->unk40 - (int64_t)topBar->unk38) >> 3));
+            } while (n < (uint64_t)(((int64_t)topBar->unk40 - (int64_t)topBar->children) >> 3));
         }
     } else {
         tbFn(topBar);
@@ -1567,7 +1567,7 @@ long long UI::RemoveMenuEntry(Struct_141169d20* key /* src: GUESS (medium) */) {
     try {
         found[0] = 0;
         found[1] = 0;
-        try { BSTCRC32Map_Find(&self->unk128[0], key, found); } catch (...) { throw; }
+        try { BSTCRC32Map_Find(&self->menuMap[0], key, found); } catch (...) { throw; }
         if (found[0]) {
             try { sub_14116f0e0((char*)found[0]); } catch (...) { throw; }
             try { ((long long (*)(void* p))RefCountImpl_Release)((void*)found[0]); } catch (...) { throw; }

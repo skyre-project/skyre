@@ -217,7 +217,7 @@ void CombatBehaviorBackoff::Enter() {
     SKD_FN(1408854b0);
     clib::BSTArray<void>* pathOut /* src: GUESS (low) */ = (clib::BSTArray<void>*)this;
     Struct_140898650* tlsCtx = (Struct_140898650*)combat_tls6a0;  // src: GUESS (medium)
-    CombatBehaviorContext* combatState = (CombatBehaviorContext*)((Struct_1408854b0_unk158*)tlsCtx->unk158)->context;  // src: GUESS (medium)
+    CombatBehaviorContext* combatState = (CombatBehaviorContext*)((Struct_1408854b0_unk158*)tlsCtx->activeBehavior)->context;  // src: GUESS (medium)
 
     // Pick the first actor: a direct pointer when flagged, otherwise a handle to resolve.
     Actor* actor1;  // src: GUESS (medium)
@@ -245,7 +245,7 @@ void CombatBehaviorBackoff::Enter() {
     guard1.cached = (char*)actor1;
 
     // Pick the second actor the same way, using the other state offsets.
-    CombatBehaviorContext* combatState2 = (CombatBehaviorContext*)((Struct_1408854b0_unk158*)tlsCtx->unk158)->context;  // src: GUESS (medium)
+    CombatBehaviorContext* combatState2 = (CombatBehaviorContext*)((Struct_1408854b0_unk158*)tlsCtx->activeBehavior)->context;  // src: GUESS (medium)
     Actor* actor2;  // src: GUESS (medium)
     unsigned handle2;  // src: GUESS (medium)
     if (combatState2->state != 0) {
@@ -276,7 +276,7 @@ void CombatBehaviorBackoff::Enter() {
         !actor1->IsMovementAnimationDriven() &&
         actor1->IsPointInViewCone(&actor2->data.location.x, kFloat_1p047198)) {
         Struct_140898650* curCtx = (Struct_140898650*)combat_tls6a0;  // src: GUESS (medium)
-        Struct_1408854b0_subObj* subObj = (Struct_1408854b0_subObj*)*(char**)&((CombatBehaviorContext*)(((Struct_1408854b0_unk158*)curCtx->unk158)->context))->unk10;  // src: GUESS (medium)
+        Struct_1408854b0_subObj* subObj = (Struct_1408854b0_subObj*)*(char**)&((CombatBehaviorContext*)(((Struct_1408854b0_unk158*)curCtx->activeBehavior)->context))->unk10;  // src: GUESS (medium)
         float dist = subObj->dist;  // src: GUESS (medium)
 
         float extraDist = 0.0f;  // src: GUESS (medium)

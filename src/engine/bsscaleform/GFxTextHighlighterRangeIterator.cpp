@@ -10,19 +10,19 @@ extern "C" unsigned long long Scaleform_Render_Text_HighlighterRangeIterator_Ini
 Struct_140e75f30* GFxTextHighlighterRangeIterator::Construct_140e75f30(long long vtblPtr /* src: GUESS (low) */, s64 owner /* src: GUESS (low) */, int flags /* src: GUESS (low) */) {
     SKD_FN(140e75f30);
     Struct_140e75f30* self /* src: GUESS (high) */ = (Struct_140e75f30*)this;
-    *(long long*)&self->unk00 = vtblPtr;
+    *(long long*)&self->ranges = vtblPtr;
     self->unk10 = 0;
-    self->unk08 = owner;
+    self->nextPosition = owner;
     // sentinel -1 marks "unset" slots
     self->unk18 = 0xFFFFFFFFFFFFFFFFull;
     self->unk20 = 0;
     self->unk28 = 0xFFFFFFFFFFFFFFFFull;
-    self->unk30 = 0;
-    self->unk38 = 0;
+    self->currentStart = 0;
+    self->currentLength = 0;
     self->unk40 = 0;
     self->unk48 = 0;
-    self->unk50 = 0;
-    self->unk58 = flags;
+    self->currentFlags = 0;
+    self->flagMask = flags;
     Scaleform_Render_Text_HighlighterRangeIterator_InitCurDesc(self);
     return self;
 }

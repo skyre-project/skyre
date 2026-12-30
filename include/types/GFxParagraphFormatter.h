@@ -10,19 +10,19 @@
 
 
 struct GFxParagraphFormatter {
-    void* unk00;                              // 00
-    void* unk08;                              // 08
+    void* documentView;                       // 00  // src: GUESS (confidence: low) (owner with editor state, styled text and line allocator)
+    void* paragraph;                          // 08  // src: GUESS (confidence: medium) (text with start index and length being formatted)
     unsigned char _pad_10[0x8];
     void* unk18;                              // 18
-    void* unk20;                              // 20
+    void* lineCursor;                         // 20  // src: GUESS (confidence: medium) (start of the embedded line cursor that is stepped and destroyed)
     unsigned char _pad_28[0x8];
     int32_t unk30;                            // 30
     unsigned char _pad_34[0x4];
     int32_t unk38;                            // 38
     unsigned char _pad_3C[0xC];
     void* unk48;                              // 48
-    uint64_t unk50;                           // 50
-    uint64_t unk58;                           // 58
+    uint64_t compositionPosition;             // 50  // src: GUESS (confidence: medium) (where in the text the composition string is spliced in)
+    uint64_t compositionLength;               // 58  // src: GUESS (confidence: medium) (number of characters copied from the composition string)
     unsigned char _pad_60[0x18];
     int32_t unk78;                            // 78
     int32_t unk7C;                            // 7C
@@ -41,7 +41,7 @@ struct GFxParagraphFormatter {
     unsigned char _pad_130[0x28];
     void* unk158;                             // 158
     unsigned char _pad_160[0x220];
-    void* unk380;                             // 380
+    void* savedCursor;                        // 380  // src: GUESS (confidence: medium) (line cursor copy, assigned back to go back in the line)
     unsigned char _pad_388[0x98];
     void* unk420;                             // 420
     uint64_t unk428;                          // 428
@@ -77,15 +77,15 @@ struct GFxParagraphFormatter {
 };
 
 static_assert(sizeof(GFxParagraphFormatter) == 0xB08, "GFxParagraphFormatter layout");
-static_assert(offsetof(GFxParagraphFormatter, unk00) == 0x00, "GFxParagraphFormatter layout");
-static_assert(offsetof(GFxParagraphFormatter, unk08) == 0x08, "GFxParagraphFormatter layout");
+static_assert(offsetof(GFxParagraphFormatter, documentView) == 0x00, "GFxParagraphFormatter layout");
+static_assert(offsetof(GFxParagraphFormatter, paragraph) == 0x08, "GFxParagraphFormatter layout");
 static_assert(offsetof(GFxParagraphFormatter, unk18) == 0x18, "GFxParagraphFormatter layout");
-static_assert(offsetof(GFxParagraphFormatter, unk20) == 0x20, "GFxParagraphFormatter layout");
+static_assert(offsetof(GFxParagraphFormatter, lineCursor) == 0x20, "GFxParagraphFormatter layout");
 static_assert(offsetof(GFxParagraphFormatter, unk30) == 0x30, "GFxParagraphFormatter layout");
 static_assert(offsetof(GFxParagraphFormatter, unk38) == 0x38, "GFxParagraphFormatter layout");
 static_assert(offsetof(GFxParagraphFormatter, unk48) == 0x48, "GFxParagraphFormatter layout");
-static_assert(offsetof(GFxParagraphFormatter, unk50) == 0x50, "GFxParagraphFormatter layout");
-static_assert(offsetof(GFxParagraphFormatter, unk58) == 0x58, "GFxParagraphFormatter layout");
+static_assert(offsetof(GFxParagraphFormatter, compositionPosition) == 0x50, "GFxParagraphFormatter layout");
+static_assert(offsetof(GFxParagraphFormatter, compositionLength) == 0x58, "GFxParagraphFormatter layout");
 static_assert(offsetof(GFxParagraphFormatter, unk78) == 0x78, "GFxParagraphFormatter layout");
 static_assert(offsetof(GFxParagraphFormatter, unk7C) == 0x7C, "GFxParagraphFormatter layout");
 static_assert(offsetof(GFxParagraphFormatter, unk80) == 0x80, "GFxParagraphFormatter layout");
@@ -97,7 +97,7 @@ static_assert(offsetof(GFxParagraphFormatter, unk118) == 0x118, "GFxParagraphFor
 static_assert(offsetof(GFxParagraphFormatter, unk124) == 0x124, "GFxParagraphFormatter layout");
 static_assert(offsetof(GFxParagraphFormatter, unk128) == 0x128, "GFxParagraphFormatter layout");
 static_assert(offsetof(GFxParagraphFormatter, unk158) == 0x158, "GFxParagraphFormatter layout");
-static_assert(offsetof(GFxParagraphFormatter, unk380) == 0x380, "GFxParagraphFormatter layout");
+static_assert(offsetof(GFxParagraphFormatter, savedCursor) == 0x380, "GFxParagraphFormatter layout");
 static_assert(offsetof(GFxParagraphFormatter, unk420) == 0x420, "GFxParagraphFormatter layout");
 static_assert(offsetof(GFxParagraphFormatter, unk428) == 0x428, "GFxParagraphFormatter layout");
 static_assert(offsetof(GFxParagraphFormatter, unk458) == 0x458, "GFxParagraphFormatter layout");

@@ -44,18 +44,18 @@ extern "C" void sub_140aa2770(RefObj* obj) {
     }
     Struct_140aa26b0* mgr = (Struct_140aa26b0*)hkSingleton_hkReferencedObjectLock_s_instance;
     short old;
-    if (mgr->unk10 == 1 && (int)(size_t)TlsGetValue(hkReferencedObjectLock_s_lockedAll) != 0x23DF4554) {
+    if (mgr->lockMode == 1 && (int)(size_t)TlsGetValue(hkReferencedObjectLock_s_lockedAll) != 0x23DF4554) {
         if ((int)(size_t)TlsGetValue(hkReferencedObjectLock_s_lockedAll) == 0x23DF4554) {
-            ++mgr->unk14;
+            ++mgr->lockCount;
         } else {
             EnterCriticalSection((PCS)((Struct_140aa2770_mgr*)mgr)->unk28);
-            mgr->unk14 = 1;
+            mgr->lockCount = 1;
             TlsSetValue(hkReferencedObjectLock_s_lockedAll, (void*)0x23DF4554);
         }
         old = obj->refCount;
         obj->refCount = old - 1;
-        --mgr->unk14;
-        if (mgr->unk14 <= 0) {
+        --mgr->lockCount;
+        if (mgr->lockCount <= 0) {
             TlsSetValue(hkReferencedObjectLock_s_lockedAll, 0);
             LeaveCriticalSection((PCS)((Struct_140aa2770_mgr*)mgr)->unk28);
         }

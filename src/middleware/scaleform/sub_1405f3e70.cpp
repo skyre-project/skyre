@@ -19,8 +19,8 @@ extern "C" unsigned int sub_1405f3e70(Struct_1405f3e70_a1* requester /* src: GUE
     Struct_1405f3e70* node = (Struct_1405f3e70*)requester->unk08;
     unsigned int r;
     if (node) {
-        while ((long long)node->unk30 != operation) {
-            node = (Struct_1405f3e70*)node->unk48;
+        while ((long long)node->request != operation) {
+            node = (Struct_1405f3e70*)node->next;
             if (!node)
                 goto miss;
         }

@@ -2325,10 +2325,10 @@ unsigned long ProcessLists::ProcessInitPackageLocationsQueue_14077d7b0() {
 
     char* handleIt = 0;  // src: GUESS (medium) (handle list iterator)
     if (this->initPackageLocationsQueue.size)
-        handleIt = *(char**)&self_->unk180;
+        handleIt = *(char**)&self_->emotionTimer;
     for (;;) {
         unsigned n = this->initPackageLocationsQueue.size;  // src: GUESS (medium) (handle count)
-        char* handleEnd = n ? (char*)&((Struct_Actor_unk180_el*)(*(char**)&self_->unk180))[n] : 0;  // src: GUESS (medium)
+        char* handleEnd = n ? (char*)&((Struct_Actor_unk180_el*)(*(char**)&self_->emotionTimer))[n] : 0;  // src: GUESS (medium)
         if (handleIt == handleEnd)
             break;
         char* moverOut = 0;  // src: GUESS (medium)
@@ -2418,7 +2418,7 @@ unsigned long ProcessLists::ProcessInitPackageLocationsQueue_14077d7b0() {
         }
         // LABEL_85: erase the handle at handleIt from the list
         {
-            char* handleBase = *(char**)&self_->unk180;  // src: GUESS (medium)
+            char* handleBase = *(char**)&self_->emotionTimer;  // src: GUESS (medium)
             unsigned handleIdx = (handleIt - handleBase) >> 2;       // src: GUESS (medium)
             unsigned* countPtr = &this->initPackageLocationsQueue.size;                        // src: GUESS (medium)
             unsigned countVal = *countPtr;                                       // src: GUESS (medium)
@@ -2432,7 +2432,7 @@ unsigned long ProcessLists::ProcessInitPackageLocationsQueue_14077d7b0() {
                 countVal = --*countPtr;
             }
             if (countVal)
-                handleIt = (char*)&((Struct_Actor_unk180_el*)(*(char**)&self_->unk180))[handleIdx];
+                handleIt = (char*)&((Struct_Actor_unk180_el*)(*(char**)&self_->emotionTimer))[handleIdx];
             else
                 handleIt = 0;
         }
@@ -2824,8 +2824,8 @@ void* ProcessLists::RemoveCrimesForYieldCheck(float maxAge /* src: GUESS (medium
                         if (ch) {
                             Struct_140339670* head = ExtraDataList_GetPlayerCrimeList(&ch->extraList);  // src: GUESS (medium) per-owner list head
                             if (head) {
-                                ListNode* headNext = (ListNode*)head->unk08;  // src: GUESS (medium) second node of owner list
-                                if (headNext || head->unk00) {
+                                ListNode* headNext = (ListNode*)head->next;  // src: GUESS (medium) second node of owner list
+                                if (headNext || head->item) {
                                     ListNode* it = (ListNode*)head;  // src: GUESS (medium) search cursor
                                     ListNode* itPrev = (ListNode*)head;  // src: GUESS (medium) predecessor of cursor
                                     while (it->item != (char*)entry) {
@@ -2836,12 +2836,12 @@ void* ProcessLists::RemoveCrimesForYieldCheck(float maxAge /* src: GUESS (medium
                                     }
                                     if (it == (ListNode*)head) {
                                         if (headNext) {
-                                            *(ListNode**)&head->unk08 = headNext->next;
-                                            head->unk00 = headNext->item;
+                                            *(ListNode**)&head->next = headNext->next;
+                                            head->item = headNext->item;
                                             headNext->next = nullptr;
                                             ((void* (*)(char* self, unsigned flags))BSSimpleList_delete_7bfd0)((char*)headNext, 1);
                                         } else {
-                                            head->unk00 = nullptr;
+                                            head->item = nullptr;
                                         }
                                     } else {
                                         itPrev->next = it->next;

@@ -69,7 +69,7 @@ __int64 BSTask::DecRefHandle() {
     if (this)
         _InterlockedIncrement(refCount);
     SynchronizedPriorityQueue* manager = ioManager->postProcessQueue;  // src: GUESS (medium)
-    long long owner = ((long long*)manager->queues)[(unsigned char)(this->unk10 >> 16)];  // src: GUESS (medium)
+    long long owner = ((long long*)manager->queues)[(unsigned char)(this->priority >> 16)];  // src: GUESS (medium)
     long long ownerLock;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor(&ownerLock, (void*)&((SynchronizedQueue*)owner)->queueLock);
     void* handler = SynchronizedQueue_GetThreadInterface_9cdb0((SynchronizedQueue*)owner);  // src: GUESS (low)

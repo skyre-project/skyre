@@ -161,7 +161,7 @@ ImageSpaceEffect* ImageSpaceEffect::Construct() {
         initPrimArray((char* volatile*)&((void*)this), (Struct_141553950_initPrimArray_data*)&obj->effectTextures, NiTPrimitiveArray_ImageSpaceTexture_Ptr_vftable);
         initPrimArray((char* volatile*)&((void*)this), (Struct_141553950_initPrimArray_data*)&obj->effectInputs, NiTPrimitiveArray_ImageSpaceEffect_EffectInput_Ptr_vftable);
         initPrimArray((char* volatile*)&((void*)this), (Struct_141553950_initPrimArray_data*)&obj->effectOutput, NiTPrimitiveArray_int_vftable_2);
-        obj->unk88 = 1;
+        obj->usesDynamicResolution = 1;
     } catch (...) {
         throw;
     }
@@ -374,7 +374,7 @@ long long ImageSpaceEffect::Render_141553b90(BSTriShape* shape, ImageSpaceShader
         ImageSpaceEffectParam* param = ((ImageSpaceEffectParam**)this->effectParams.data)[(unsigned long long)i];  // src: GUESS (medium)
         this->SetRenderStates(param);
         ImageSpaceEffect* effect = ((ImageSpaceEffect**)this->effects.data)[(unsigned long long)i];  // src: GUESS (medium)
-        effect->unk88 = this->unk88;
+        effect->usesDynamicResolution = this->usesDynamicResolution;
         effect->Render(shape, param);
         this->RestoreRenderStates(param);
         BSGraphics_State_FlushDeferredState(0);

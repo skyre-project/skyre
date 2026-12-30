@@ -59,13 +59,13 @@ extern "C" void sub_140917ba0(CraftingSubMenus__SmithingMenu* menu /* src: GUESS
         GFxValue_ObjectInterface_SetArraySize((long long)menu->entryList.objectInterface, menu->entryList.value, 0);
 
         char* cur = nullptr;
-        if (snapshot->unk10 != 0) {
-            cur = (char*)snapshot->unk00;
+        if (snapshot->entryCount != 0) {
+            cur = (char*)snapshot->entries;
         }
         double one = kDouble_1;
         while (true) {
-            unsigned int count = snapshot->unk10;
-            char* end = count ? ((char*)((Struct_140917ba0_unk00_el*)snapshot->unk00)[count].unk00) : nullptr;
+            unsigned int count = snapshot->entryCount;
+            char* end = count ? ((char*)((Struct_140917ba0_unk00_el*)snapshot->entries)[count].unk00) : nullptr;
             if (cur == end)
                 break;
 

@@ -35,9 +35,9 @@ extern "C" unsigned long long sub_1405f6640(Struct_1405f3c30* self /* src: GUESS
         if (r == -1LL) {
             BNETRequester_QueueRequestResponse(self, requestCode, srcName, 2);
         } else {
-            BNETRequestList_Add((char*)&self->unk08, requestCode, srcName, (void*)r);
+            BNETRequestList_Add((char*)&self->pendingRequests, requestCode, srcName, (void*)r);
             self->unk78 = r;
-            BSString_Set_0d710((BSStr*)&self->unk80, (const char*)srcName, 0);
+            BSString_Set_0d710((BSStr*)&self->activeRequestName, (const char*)srcName, 0);
         }
         return r;
     }

@@ -33,7 +33,7 @@ __int64 ImageSpaceManager::RenderEffect_1414ee060(unsigned index /* src: GUESS (
     SKD_FN(1414ee060);
     TagScope tag((int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768));
     ImageSpaceEffect* slot = (ImageSpaceEffect*)((char**)this->effects.data)[index];  // src: GUESS (medium)
-    char savedFlag = *(char*)&slot->unk88;  // src: GUESS (medium)
+    char savedFlag = *(char*)&slot->usesDynamicResolution;  // src: GUESS (medium)
     struct alignas(16) v14_frame {  // frame_fix: retail frame object firstRef (firstRef,bitMask,firstFlag), class 14, object at +0x8
         unsigned char _pad_0[0x8];
         long long v14;                  // 08
@@ -81,6 +81,6 @@ __int64 ImageSpaceManager::RenderEffect_1414ee060(unsigned index /* src: GUESS (
     slot->SetEffectTexture(1, 0, 0);
     ReleaseRefCountedSlot_54ed0(&secondRef);
     s64 retValue = ReleaseRefCountedSlot_54ed0(&firstRef);  // src: GUESS (medium)
-    *(char*)&slot->unk88 = savedFlag;
+    *(char*)&slot->usesDynamicResolution = savedFlag;
     return retValue;  // src: GUESS (low)
 }

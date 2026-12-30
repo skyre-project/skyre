@@ -25,10 +25,10 @@ struct hkDataWorldNative {
     unsigned char _pad_1[0x7];
     uint32_t unk08;                           // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                              // 10
-    void* unk18;                              // 18
-    unsigned char unk20[0x18];                // 20
-    void* unk38;                              // 38
+    void* classNameRegistry;                  // 10  // src: GUESS (confidence: medium) (looks classes up by their name)
+    void* vtableClassRegistry;                // 18  // src: GUESS (confidence: medium) (finds the class of an instance by its virtual table)
+    unsigned char classMap[0x18];             // 20  // src: GUESS (confidence: low) (embedded hash map whose owned entries are deleted with the world)
+    void* rootObject;                         // 38  // src: GUESS (confidence: low) (object handed in with its class, cleared if class not found)
     void* unk40;                              // 40
     uint8_t unk48;                            // 48
     unsigned char _pad_49[0x7];
@@ -36,9 +36,9 @@ struct hkDataWorldNative {
 
 static_assert(sizeof(hkDataWorldNative) == 0x50, "hkDataWorldNative layout");
 static_assert(offsetof(hkDataWorldNative, unk08) == 0x08, "hkDataWorldNative layout");
-static_assert(offsetof(hkDataWorldNative, unk10) == 0x10, "hkDataWorldNative layout");
-static_assert(offsetof(hkDataWorldNative, unk18) == 0x18, "hkDataWorldNative layout");
-static_assert(offsetof(hkDataWorldNative, unk20) == 0x20, "hkDataWorldNative layout");
-static_assert(offsetof(hkDataWorldNative, unk38) == 0x38, "hkDataWorldNative layout");
+static_assert(offsetof(hkDataWorldNative, classNameRegistry) == 0x10, "hkDataWorldNative layout");
+static_assert(offsetof(hkDataWorldNative, vtableClassRegistry) == 0x18, "hkDataWorldNative layout");
+static_assert(offsetof(hkDataWorldNative, classMap) == 0x20, "hkDataWorldNative layout");
+static_assert(offsetof(hkDataWorldNative, rootObject) == 0x38, "hkDataWorldNative layout");
 static_assert(offsetof(hkDataWorldNative, unk40) == 0x40, "hkDataWorldNative layout");
 static_assert(offsetof(hkDataWorldNative, unk48) == 0x48, "hkDataWorldNative layout");

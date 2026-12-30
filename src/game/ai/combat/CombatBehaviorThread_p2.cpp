@@ -381,31 +381,31 @@ void CombatBehaviorThread::Save(BGSSaveGameBuffer* self, Struct_1408732f0* job /
     long long prevTls = *tlsCurrent;  // src: GUESS (medium)
     *tlsCurrent = (long long)job;
     s64 savedQword = prevTls;  // src: GUESS (low)
-    int savedDword = job->unk120;  // src: GUESS (low)
-    long long savedEntry = (long long)job->unk138;  // src: GUESS (medium)
-    BGSSaveGameBuffer_SaveVariableSizedValue(self, job->unk118);
-    if (job->unk118) {
+    int savedDword = job->currentFrameOffset;  // src: GUESS (low)
+    long long savedEntry = (long long)job->currentNode;  // src: GUESS (medium)
+    BGSSaveGameBuffer_SaveVariableSizedValue(self, job->frameCount);
+    if (job->frameCount) {
         do {
             char* entryTable = (char*)((Struct_1408732f0_job*)job)->stackFrames;  // src: GUESS (medium)
             if (job->unk10 >= 0)
                 entryTable = *(char**)entryTable;
             Struct_1408732f0_entry* entry = (Struct_1408732f0_entry*)((long long*)entryTable)[2 * idx];  // src: GUESS (medium)
-            job->unk138 = entry;
+            job->currentNode = entry;
             BGSSaveGameBuffer_SaveString(self, entry->name, 0);
             char* entryTable2 = (char*)((Struct_1408732f0_job*)job)->stackFrames;  // src: GUESS (medium)
             if (job->unk10 >= 0)
                 entryTable2 = *(char**)entryTable2;
-            char* curEntry = (char*)job->unk138;  // src: GUESS (medium)
-            job->unk120 = *(int*)&((long long*)entryTable2)[2 * idx + 1];
+            char* curEntry = (char*)job->currentNode;  // src: GUESS (medium)
+            job->currentFrameOffset = *(int*)&((long long*)entryTable2)[2 * idx + 1];
             (*(void (**)(char*, char*, char*))(*(char**)curEntry + 0x30))(curEntry, (char*)job, (char*)self);
             ++idx;
-        } while (idx < job->unk118);
+        } while (idx < job->frameCount);
     }
-    *(long long*)&job->unk138 = savedEntry;
-    job->unk120 = savedDword;
+    *(long long*)&job->currentNode = savedEntry;
+    job->currentFrameOffset = savedDword;
     *tlsCurrent = savedQword;
     if (job->unk14C == 2)
-        BGSSaveGameBuffer_SaveString(self, ((Struct_1408732f0_unk138*)job->unk138)->name, 0);
+        BGSSaveGameBuffer_SaveString(self, ((Struct_1408732f0_unk138*)job->currentNode)->name, 0);
     self->WriteVariableSizedInt(self->bufferPosition - (unsigned)startPos, savedMarker);
 }
 

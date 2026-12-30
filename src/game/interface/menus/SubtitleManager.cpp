@@ -442,13 +442,13 @@ unsigned int SubtitleManager::UpdateSubtitles() {
     unsigned int prevValue;  // src: GUESS (medium) (snapshot of field +0x28 before the update)
     Struct_1409843b0_guard* guard = 0;  // src: GUESS (medium) (lock guard object filled by BSAutoLock)
     try {
-        ret = (unsigned int)(size_t)((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)((void**)&guard, (volatile unsigned long*)&self->unk20[0]);  // src: GUESS (low)
-        if (self->unk18) {
+        ret = (unsigned int)(size_t)((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)((void**)&guard, (volatile unsigned long*)&self->lock[0]);  // src: GUESS (low)
+        if (self->subtitleCount) {
             prevValue = self->currentSpeakerHandle;
             SubtitleManager_ApplyDistanceCheck(self);
-            unsigned int count = self->unk18;  // src: GUESS (medium) (element count at +0x18)
+            unsigned int count = self->subtitleCount;  // src: GUESS (medium) (element count at +0x18)
             if (count > 1)
-                QuickSortEntries_84aa0((char*)&self->unk08, (char*)self, 0, count - 1);
+                QuickSortEntries_84aa0((char*)&self->subtitles, (char*)self, 0, count - 1);
             ret = SubtitleManager_DisplayNextSubtitle(self);  // src: GUESS (low)
             if (!(unsigned char)ret) {
                 UIMessageQueue* target = g_pUIMessageQueue;  // src: GUESS (low) (global message target)
@@ -489,10 +489,10 @@ bool SubtitleManager::DisplayNextSubtitle() {
     SKD_FN(140984530);
     Struct_1409843b0* notifier /* src: GUESS (low) */ = (Struct_1409843b0*)this;
     bool res = true;  // src: GUESS (medium)
-    SpinLockGuard lockGuard((volatile unsigned long*)&notifier->unk20[0]);  // src: GUESS (medium)
+    SpinLockGuard lockGuard((volatile unsigned long*)&notifier->lock[0]);  // src: GUESS (medium)
 
-    if (notifier->unk18 != 0) {
-        Struct_140984530_entry* entry = (Struct_140984530_entry*)notifier->unk08;  // src: GUESS (medium)
+    if (notifier->subtitleCount != 0) {
+        Struct_140984530_entry* entry = (Struct_140984530_entry*)notifier->subtitles;  // src: GUESS (medium)
         RefGuard refGuard;  // src: GUESS (medium)
         ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)((unsigned int*)entry, &refGuard.p);
         TESForm* ref = (TESForm*)(refGuard.p);  // src: GUESS (medium)
@@ -558,16 +558,16 @@ bool SubtitleManager::DisplayNextSubtitle() {
 void SubtitleManager::ApplyDistanceCheck() {
     SKD_FN(1409847c0);
     Struct_1409843b0* subtitles = (Struct_1409843b0*)this;
-    SpinLockGuard_1409847c0 lockGuard((volatile unsigned long*)&subtitles->unk20);  // src: GUESS (confidence: low) (read off the code: member none)
+    SpinLockGuard_1409847c0 lockGuard((volatile unsigned long*)&subtitles->lock);  // src: GUESS (confidence: low) (read off the code: member none)
 
     Struct_1409847c0_it* it = 0;
-    if (subtitles->unk18 != 0) {
-        it = (Struct_1409847c0_it*)subtitles->unk08;
+    if (subtitles->subtitleCount != 0) {
+        it = (Struct_1409847c0_it*)subtitles->subtitles;
     }
 
     while (true) {
-        unsigned int count = subtitles->unk18;
-        char* end = count ? ((char*)&((Struct_1409843b0_unk08_el*)subtitles->unk08)[(uint64_t)count]) : 0;
+        unsigned int count = subtitles->subtitleCount;
+        char* end = count ? ((char*)&((Struct_1409843b0_unk08_el*)subtitles->subtitles)[(uint64_t)count]) : 0;
         if ((char*)it == end) {
             break;
         }
@@ -587,7 +587,7 @@ void SubtitleManager::ApplyDistanceCheck() {
             }
             Struct_1409847c0_cur* cur = (Struct_1409847c0_cur*)it;
             Opaque_1409847c0_outIt* outIt;
-            it = (Struct_1409847c0_it*)*((char** (*)(void* arr, char** out, char** it))BSTArray_EraseIter)(&subtitles->unk08, (char**)&outIt, (char**)&cur);
+            it = (Struct_1409847c0_it*)*((char** (*)(void* arr, char** out, char** it))BSTArray_EraseIter)(&subtitles->subtitles, (char**)&outIt, (char**)&cur);
         } else {
             if (ptr) {
                 union {

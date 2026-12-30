@@ -61,7 +61,7 @@ extern "C" char sub_140336ec0(TESObjectREFR* self /* src: GUESS (low) */, Opaque
     if (manager) {
         RefGuard g = {0};
         TESObjectREFR* resolved = 0;  // src: GUESS (medium)
-        BSPointerHandleManagerInterface_GetSmartPointer(&manager->unk0C, (char**)&resolved);
+        BSPointerHandleManagerInterface_GetSmartPointer(&manager->targetHandle, (char**)&resolved);
         int slot = manager->unk10;  // src: GUESS (low)
         TESObjectREFR* target = resolved;  // src: GUESS (medium)
         g.p = (char*)target;

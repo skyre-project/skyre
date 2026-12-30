@@ -34,24 +34,24 @@ extern "C" void GArray_Resize(Struct_140d99140* arr, unsigned long long);  // 14
 extern "C" void* crt_memmove(void* dst, const void* src, unsigned long long n);  // 1415a97f2
 
 extern "C" void sub_140d98e30(Struct_140d99140* self) {
-    long long idx = self->unk08;
+    long long idx = self->count;
     if (idx < 0)
         return;
-    Struct_140d99140* arr = (Struct_140d99140*)self->unk00;
-    long long n = arr->unk08;
+    Struct_140d99140* arr = (Struct_140d99140*)self->entries;
+    long long n = arr->count;
     if (idx >= n)
         return;
     if (n == 1) {
         GArray_Resize(arr, 0);
         return;
     }
-    char* data = (char*)arr->unk00;
+    char* data = (char*)arr->entries;
     long long off = idx << 5;
     void* p = ((Struct_140d98e30_data*)((char*)data + off))->target;
     if (p)
         GRefCountNTSImpl_Release(p);
-    data = (char*)arr->unk00;
-    n = arr->unk08;
+    data = (char*)arr->entries;
+    n = arr->count;
     crt_memmove(data + off, (char*)&((Struct_140d98e30_data*)((char*)data + off))->nextEntries[0], ((n - idx) << 5) - 0x20);
-    --arr->unk08;
+    --arr->count;
 }

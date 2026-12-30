@@ -8,8 +8,8 @@ extern "C" void* DAT_143275ae0;
 
 extern "C" void* sub_140e3bfe0(GFxSGMLParser_wchar_t* list /* src: GUESS (low) */, uint16_t value /* src: GUESS (medium) */) {
     uint64_t cap = (uint64_t)list->unk38;  // src: GUESS (medium)
-    if (list->unk40 + 6 > cap) {
-        void* oldBuf = list->unk30;  // src: GUESS (medium)
+    if (list->charCount + 6 > cap) {
+        void* oldBuf = list->charBuffer;  // src: GUESS (medium)
         uint64_t newCap = cap + 6;  // src: GUESS (medium)
         *(uint64_t*)&list->unk38 = newCap;
         uint64_t bytes = newCap * 2;  // src: GUESS (medium)
@@ -21,11 +21,11 @@ extern "C" void* sub_140e3bfe0(GFxSGMLParser_wchar_t* list /* src: GUESS (low) *
             void* alloc = GMemory_pGlobalHeap;  // src: GUESS (medium)
             newBuf = (*(void* (**)(void*, void*, uint64_t))(*(char**)alloc + 0x58))(alloc, oldBuf, bytes);
         }
-        list->unk30 = newBuf;
+        list->charBuffer = newBuf;
     }
-    uint64_t idx = list->unk40;  // src: GUESS (medium)
-    uint16_t* buf = (uint16_t*)list->unk30;  // src: GUESS (medium)
+    uint64_t idx = list->charCount;  // src: GUESS (medium)
+    uint16_t* buf = (uint16_t*)list->charBuffer;  // src: GUESS (medium)
     buf[idx] = value;
-    list->unk40++;
+    list->charCount++;
     return buf;
 }

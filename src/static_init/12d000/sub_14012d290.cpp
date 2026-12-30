@@ -22,15 +22,15 @@ extern "C" void* sub_14012d290(UI_DialogYesNo* uiDialogYesNo, unsigned int flags
     Struct_14012d290_self* self = (Struct_14012d290_self*)uiDialogYesNo;
     self->unk00 = (void*)UI_DialogYesNo_vftable;
     char* d = (char*)&self->unk108;
-    void* unk140 = uiDialogYesNo->unk140;
+    void* unk140 = uiDialogYesNo->noHandler;
     if (unk140) {
         (*(void (**)(void*, bool))(*(char**)unk140 + 0x20))(unk140, unk140 != (void*)d);
-        uiDialogYesNo->unk140 = 0;
+        uiDialogYesNo->noHandler = 0;
     }
-    void* unk100 = uiDialogYesNo->unk100;
+    void* unk100 = uiDialogYesNo->yesHandler;
     if (unk100) {
         (*(void (**)(void*, bool))(*(char**)unk100 + 0x20))(unk100, unk100 != (void*)&self->unkC8);
-        uiDialogYesNo->unk100 = 0;
+        uiDialogYesNo->yesHandler = 0;
     }
     UI_Dialog_dtor(self);
     if (flags & 1)

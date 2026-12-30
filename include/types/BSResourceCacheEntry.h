@@ -14,7 +14,7 @@ struct BSResourceCacheEntry {
     uint32_t hash;                            // 00  std::uint32_t  // src: GUESS (confidence: high) (masked with the table capacity to find the entry's slot)
     unsigned char _pad_4[0x8];
     int32_t refCount;                         // 0C  std::int32_t  // src: GUESS (confidence: medium) +0xC (old: unk0C)
-    void* unk10;                              // 10
+    void* poolSlot;                           // 10  // src: GUESS (confidence: medium) (slot in the cache pool that is given back on release)
     unsigned char _pad_18[0x8];
     void* stream;                             // 20  // src: GUESS (confidence: medium) (refcounted stream found or loaded for the entry and asked for its name)
     void* havokObject;                        // 28  // src: GUESS (confidence: medium) (created by the hkx DB traits and released with RemoveReference)
@@ -23,6 +23,6 @@ struct BSResourceCacheEntry {
 static_assert(sizeof(BSResourceCacheEntry) == 0x30, "BSResourceCacheEntry layout");
 static_assert(offsetof(BSResourceCacheEntry, hash) == 0x00, "BSResourceCacheEntry layout");
 static_assert(offsetof(BSResourceCacheEntry, refCount) == 0x0C, "BSResourceCacheEntry layout");
-static_assert(offsetof(BSResourceCacheEntry, unk10) == 0x10, "BSResourceCacheEntry layout");
+static_assert(offsetof(BSResourceCacheEntry, poolSlot) == 0x10, "BSResourceCacheEntry layout");
 static_assert(offsetof(BSResourceCacheEntry, stream) == 0x20, "BSResourceCacheEntry layout");
 static_assert(offsetof(BSResourceCacheEntry, havokObject) == 0x28, "BSResourceCacheEntry layout");

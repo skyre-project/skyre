@@ -10,14 +10,14 @@
 
 
 struct Struct_1401c9d00 {
-    void* unk00;                              // 00
+    void* entries;                            // 00  // src: GUESS (confidence: medium) (pairs of cell form id and file offset)
     uint32_t unk08;                           // 08  std::uint32_t
     unsigned char _pad_C[0x4];
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t count;                           // 10  std::uint32_t  // src: GUESS (confidence: medium) (number of entries searched)
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(Struct_1401c9d00) == 0x18, "Struct_1401c9d00 layout");
-static_assert(offsetof(Struct_1401c9d00, unk00) == 0x00, "Struct_1401c9d00 layout");
+static_assert(offsetof(Struct_1401c9d00, entries) == 0x00, "Struct_1401c9d00 layout");
 static_assert(offsetof(Struct_1401c9d00, unk08) == 0x08, "Struct_1401c9d00 layout");
-static_assert(offsetof(Struct_1401c9d00, unk10) == 0x10, "Struct_1401c9d00 layout");
+static_assert(offsetof(Struct_1401c9d00, count) == 0x10, "Struct_1401c9d00 layout");

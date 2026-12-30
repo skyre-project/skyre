@@ -29,10 +29,10 @@ extern "C" void* sub_140e34650(Struct_140e34650_dstBytes* dst /* src: GUESS (med
     Struct_140e34a20* dstBytes = (Struct_140e34a20*)dst;  // src: GUESS (low)
     Struct_140e34650_dstBytes* srcBytes = src;  // src: GUESS (low)
     // 0x28-byte object; the 0x10 sub-object needs its own assign call, not a plain copy
-    dstBytes->unk00 = srcBytes->nextInChain;
+    dstBytes->nextInChain = srcBytes->nextInChain;
     dstBytes->unk08 = srcBytes->styleType;
-    GStringLH_CopyConstructHelper(&dstBytes->unk10, &srcBytes->styleName);
-    dstBytes->unk18 = srcBytes->hashValue;
+    GStringLH_CopyConstructHelper(&dstBytes->styleName, &srcBytes->styleName);
+    dstBytes->hashValue = srcBytes->hashValue;
     (((Struct_140e34650_dstBytes_2*)dstBytes)->style) = srcBytes->style;
     return dst;  // src: GUESS (low)
 }

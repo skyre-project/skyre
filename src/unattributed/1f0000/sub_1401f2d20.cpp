@@ -20,7 +20,7 @@ extern "C" const char* sub_1401f2d20(clib::BSString* out /* src: GUESS (high) */
     Struct_1401f2c80* ext = (Struct_1401f2c80*)crt_strrchr_a97fe(pathCopy, 0x2E);  // src: GUESS (high) (strchr for '.')
     if (!ext)
         return nullptr;
-    ext->unk00 = 0;  // strip the extension
+    ext->separatorChar = 0;  // strip the extension
     crt_sprintf_s_18990(ddsPath, 0x104u, str_SNDds, pathCopy);
     BSString_Set_0d710(out, ddsPath, 0);
     const char* fallback = str_Empty_19;  // src: GUESS (medium) (default when *out is empty)

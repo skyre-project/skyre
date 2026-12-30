@@ -7,7 +7,7 @@ extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" void sub_1412242a0(Struct_1412242a0* container /* src: GUESS (low) */, unsigned startIndex /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
     if (count) {
         u64 remaining = count;  // src: GUESS (medium)
-        char* slot = (char*)&((unsigned long long*)container->unk08)[(unsigned long long)startIndex];  // src: GUESS (medium)
+        char* slot = (char*)&((unsigned long long*)container->strings)[(unsigned long long)startIndex];  // src: GUESS (medium)
         do {
             BSFixedString_Release(slot);
             slot += 8;

@@ -81,5 +81,5 @@ extern "C" void sub_140e45f60(styled_text::StyledText* self, Struct_140d403b0* f
         }
     }
     const unsigned kHasUrl = 1 << 8;
-    if ((format->unk42 & kHasUrl) != 0 && GString_GetLength(&format->unk18) != 0) self->flags |= 1;
+    if ((format->presentMask & kHasUrl) != 0 && GString_GetLength(&format->unk18) != 0) self->flags |= 1;
 }

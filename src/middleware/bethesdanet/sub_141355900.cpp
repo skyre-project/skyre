@@ -98,7 +98,7 @@ struct MsgBuf {
 extern "C" void** sub_141355900(uint64_t* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14134a900* response /* src: GUESS (medium) */) {
     const char* jsonNode = (const char*)out;
     bnet_Request_KeepResponse_55ca0(self, response);
-    long long err = bnet_Mods_MapError(response->unk0C, response->unk10, response->unk1E30);
+    long long err = bnet_Mods_MapError(response->status, response->errorCode, response->errorContext);
     if (bnet_HttpResponse_HasError((char*)response)) {
         (*(void (**)(uint64_t*, void**, long long))(*self + 0x20))(self, out, err);
     } else {

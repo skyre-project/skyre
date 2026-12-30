@@ -93,14 +93,14 @@ struct BSGameSound {
     unsigned char pad6E[2];                   // 6E  std::byte [2]
     float volume;                             // 70
     float maxDistance;                        // 74  // src: GUESS (confidence: high) (audible only while the distance is below it; stops the sound beyond it)
-    float unk78;                              // 78
+    float minDistance;                        // 78  // src: GUESS (confidence: low) (pair of the maximum distance, replaced by the attenuation of the model)
     uint32_t audioBytes;                      // 7C  std::uint32_t  // src: GUESS (confidence: high) +0x7C (old: unk7C)
     float listenerDistance;                   // 80
     uint32_t unk84;                           // 84  std::uint32_t
     uint64_t destroyCallback;                 // 88  std::uint64_t  // src: GUESS (confidence: medium) (function pointer called by DeleteSound when the sound is removed)
-    void* unk90;                              // 90  UnkCallbackFunc*
-    uint64_t unk98;                           // 98  std::uint64_t
-    void* unkA0;                              // A0
+    void* completionCallback;                 // 90  UnkCallbackFunc*  // src: GUESS (confidence: medium) (called with the duration before playing, then cleared)
+    uint64_t destroyCallbackContext;          // 98  std::uint64_t  // src: GUESS (confidence: medium) (first argument of the destroy callback)
+    void* completionCallbackContext;          // A0  // src: GUESS (confidence: medium) (first argument of the completion callback)
     uint32_t priority;                        // A8  std::uint32_t
     uint32_t tickCount;                       // AC  std::uint32_t  // src: GUESS (confidence: medium) +0xAC (old: unkAC)
     BSISoundCategory* category;               // B0
@@ -147,14 +147,14 @@ static_assert(offsetof(BSGameSound, faderAttenuation) == 0x6C, "BSGameSound layo
 static_assert(offsetof(BSGameSound, pad6E) == 0x6E, "BSGameSound layout");
 static_assert(offsetof(BSGameSound, volume) == 0x70, "BSGameSound layout");
 static_assert(offsetof(BSGameSound, maxDistance) == 0x74, "BSGameSound layout");
-static_assert(offsetof(BSGameSound, unk78) == 0x78, "BSGameSound layout");
+static_assert(offsetof(BSGameSound, minDistance) == 0x78, "BSGameSound layout");
 static_assert(offsetof(BSGameSound, audioBytes) == 0x7C, "BSGameSound layout");
 static_assert(offsetof(BSGameSound, listenerDistance) == 0x80, "BSGameSound layout");
 static_assert(offsetof(BSGameSound, unk84) == 0x84, "BSGameSound layout");
 static_assert(offsetof(BSGameSound, destroyCallback) == 0x88, "BSGameSound layout");
-static_assert(offsetof(BSGameSound, unk90) == 0x90, "BSGameSound layout");
-static_assert(offsetof(BSGameSound, unk98) == 0x98, "BSGameSound layout");
-static_assert(offsetof(BSGameSound, unkA0) == 0xA0, "BSGameSound layout");
+static_assert(offsetof(BSGameSound, completionCallback) == 0x90, "BSGameSound layout");
+static_assert(offsetof(BSGameSound, destroyCallbackContext) == 0x98, "BSGameSound layout");
+static_assert(offsetof(BSGameSound, completionCallbackContext) == 0xA0, "BSGameSound layout");
 static_assert(offsetof(BSGameSound, priority) == 0xA8, "BSGameSound layout");
 static_assert(offsetof(BSGameSound, tickCount) == 0xAC, "BSGameSound layout");
 static_assert(offsetof(BSGameSound, category) == 0xB0, "BSGameSound layout");

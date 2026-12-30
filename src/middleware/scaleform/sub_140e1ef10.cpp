@@ -4,17 +4,17 @@ extern "C" void GArrayDataBase_GFxFontData_AdvanceEntry_Reserve(Struct_140e1ed30
 
 extern "C" void sub_140e1ef10(Struct_140e1ed30* self, unsigned long long n) {
     Struct_140e1ed30* a = self;
-    unsigned long long cap = (unsigned long long)a->unk10;
-    if (n >= a->unk08) {
+    unsigned long long cap = (unsigned long long)a->capacity;
+    if (n >= a->count) {
         if (n >= cap) {
             GArrayDataBase_GFxFontData_AdvanceEntry_Reserve(self, self, n + (n >> 2));
-            a->unk08 = n;
+            a->count = n;
             return;
         }
     } else if (n < (cap >> 1)) {
         GArrayDataBase_GFxFontData_AdvanceEntry_Reserve(self, self, n);
-        a->unk08 = n;
+        a->count = n;
         return;
     }
-    a->unk08 = n;
+    a->count = n;
 }

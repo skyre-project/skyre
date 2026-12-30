@@ -150,9 +150,9 @@ extern "C" unsigned sub_140bc7980(Struct_140bc7980_mgr* mgr /* src: GUESS (mediu
     }
     {
         Out36 nameHolder;
-        u64 prevHandle = (u64)slot->unk10;  // src: GUESS (medium) (handle previously held by slot)
+        u64 prevHandle = (u64)slot->poolSlot;  // src: GUESS (medium) (handle previously held by slot)
         if (prevHandle) {
-            slot->unk10 = 0;
+            slot->poolSlot = 0;
             u64 poolBase = (u64)((Struct_140bc7980_mgr_2*)mgr)->unk168;  // src: GUESS (medium) (handle table base)
             if (prevHandle >= poolBase && prevHandle < poolBase + 0x6000) {
                 BSFixedString_Release((void*)&((Struct_140546ee0*)prevHandle)->unk10);
@@ -174,7 +174,7 @@ extern "C" unsigned sub_140bc7980(Struct_140bc7980_mgr* mgr /* src: GUESS (mediu
         void* resolvedTarget = target;
         if (!target && ((bool (*)(void*, void*))(*(const BSResource__Stream_vtbl**)g.p)->DoGetName)(g.p, &nameHolder.v))  // class: RECORDED (receiver seen in the original game)
             resolvedTarget = nameHolder.v;
-        BShkbHkxDB_DBTraits_Create(&g.p, resolvedTarget, ctx, &slot->havokObject, &slot->unk10);
+        BShkbHkxDB_DBTraits_Create(&g.p, resolvedTarget, ctx, &slot->havokObject, &slot->poolSlot);
         unsigned finalState = 0x38000000;
         if (((stateBits - 0x10000000) & 0xEFFFFFFF) != 0)
             finalState = 0x30000000;

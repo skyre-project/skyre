@@ -37,7 +37,7 @@ extern "C" void sub_140af4e40(hkbStateMachine* self, hkStatisticsCollector* coll
         hkStatisticsCollector_addNormalChunk(collector, "activeTransitionInfo", (char*)ARRAY_ELEMENT(Struct_140af4e40_activeTransitions_data_el, self->activeTransitions.data, i), 0x28, 0);
     Struct_140af1980* stateIdToIndexMap = (Struct_140af1980*)self->stateIdToIndexMap;
     unsigned mapBytes = sub_140aa68c0((char*)stateIdToIndexMap);
-    unsigned allocatedSize = hkStatisticsCollector_getAllocatedSize((char*)stateIdToIndexMap->unk00, mapBytes);
-    collector->addChunk(1, "stateIdToIndexMap", (char*)stateIdToIndexMap->unk00, mapBytes, allocatedSize);
+    unsigned allocatedSize = hkStatisticsCollector_getAllocatedSize((char*)stateIdToIndexMap->entries, mapBytes);
+    collector->addChunk(1, "stateIdToIndexMap", (char*)stateIdToIndexMap->entries, mapBytes, allocatedSize);
     self->hkReferencedObject::calcContentStatistics(collector, hkbGeneratorClass);
 }

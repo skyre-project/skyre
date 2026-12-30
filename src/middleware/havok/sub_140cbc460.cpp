@@ -79,8 +79,8 @@ extern "C" int sub_140cbc460(Opaque_140cbc460_a1* nativeCtx /* src: GUESS (low) 
         return 0;
     }
 
-    const int flag = ((unsigned)(unsigned short)~member->unk1C >> 9) & 1;
-    const unsigned char type = member->unk19;
+    const int flag = ((unsigned)(unsigned short)~member->memberFlags >> 9) & 1;
+    const unsigned char type = member->memberSubtype;
     if (type > 0x21)
         return 1;
 
@@ -280,7 +280,7 @@ extern "C" int sub_140cbc460(Opaque_140cbc460_a1* nativeCtx /* src: GUESS (low) 
                 do {
                     if (status != 0)
                         break;
-                    const int t = member->unk19;
+                    const int t = member->memberSubtype;
                     char* dst = *cursor + off;
                     char* v = hkDataArray_at_const(arr, vb.b, i);
                     status = CopyValueToNative(nativeCtx, dst, t, v, 0, flag, pending);
@@ -298,7 +298,7 @@ extern "C" int sub_140cbc460(Opaque_140cbc460_a1* nativeCtx /* src: GUESS (low) 
             do {
                 if (err)
                     break;
-                const int t = member->unk19;
+                const int t = member->memberSubtype;
                 char* dst = *cursor + off;
                 char* v = hkDataArray_at_const(arr, vb.b, i);
                 status = CopyValueToNative(nativeCtx, dst, t, v, 0, flag, pending);

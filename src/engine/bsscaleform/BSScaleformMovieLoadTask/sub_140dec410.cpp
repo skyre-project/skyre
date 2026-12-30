@@ -76,12 +76,12 @@ extern "C" void* sub_140dec410(Struct_140de8280* table /* src: GUESS (medium) */
                 --n;
             } while (n);
         }
-        Struct_140de6a70* oldTab = table->unk00;  // src: GUESS (medium)
+        Struct_140de6a70* oldTab = table->table;  // src: GUESS (medium)
         if (oldTab) {
             unsigned long long off = 0;  // src: GUESS (medium)
             unsigned long long cnt = oldTab->unk08 + 1;  // src: GUESS (medium)
             do {
-                char* t = (char*)table->unk00;  // src: GUESS (low)
+                char* t = (char*)table->table;  // src: GUESS (low)
                 if (((Struct_140dec410_t*)((char*)t + off))->probe != -2) {
                     Opaque_140dec410_kp* kp = (Opaque_140dec410_kp*)(off + t + 0x20);  // src: GUESS (medium)
                     GHashSet_Insert(&tab, heap, kp, Sdbm8((unsigned char*)kp));
@@ -93,17 +93,17 @@ extern "C" void* sub_140dec410(Struct_140de8280* table /* src: GUESS (medium) */
                 off += 0x20;
                 --cnt;
             } while (cnt);
-            FreeFn()(GMemory_pGlobalHeap, table->unk00);
+            FreeFn()(GMemory_pGlobalHeap, table->table);
         }
-        table->unk00 = tab;
+        table->table = tab;
         return tab;
     }
-    Struct_140de6a70* currentTable = table->unk00;  // src: GUESS (medium)
+    Struct_140de6a70* currentTable = table->table;  // src: GUESS (medium)
     if (currentTable) {
         unsigned long long off = 0;  // src: GUESS (medium)
         unsigned long long cnt = currentTable->unk08 + 1;  // src: GUESS (medium)
         do {
-            char* t = (char*)table->unk00;  // src: GUESS (low)
+            char* t = (char*)table->table;  // src: GUESS (low)
             if (((Struct_140dec410_t*)((char*)t + off))->probe != -2) {
                 void* val = ((Struct_140dec410_t*)((char*)t + off))->unk28;  // src: GUESS (medium)
                 if (val)
@@ -113,8 +113,8 @@ extern "C" void* sub_140dec410(Struct_140de8280* table /* src: GUESS (medium) */
             off += 0x20;
             --cnt;
         } while (cnt);
-        Opaque_140dec410_r* r = (Opaque_140dec410_r*)FreeFn()(GMemory_pGlobalHeap, table->unk00);  // src: GUESS (low)
-        table->unk00 = 0;
+        Opaque_140dec410_r* r = (Opaque_140dec410_r*)FreeFn()(GMemory_pGlobalHeap, table->table);  // src: GUESS (low)
+        table->table = 0;
         return r;
     }
     return currentTable;

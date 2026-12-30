@@ -11,24 +11,24 @@
 
 struct Struct_14134ee40 {
     unsigned char _pad_0[0x98];
-    int unk98;                                // 98
-    int unk9C;                                // 9C
-    unsigned char unkA0[8];                   // A0
-    unsigned long long unkA8;                 // A8
-    char unkB0;                               // B0
+    int httpStatus;                           // 98  // src: GUESS (confidence: medium) (status of the answer)
+    int errorCode;                            // 9C  // src: GUESS (confidence: medium) (code of the answer)
+    unsigned char errorMessage[8];            // A0  // src: GUESS (confidence: medium) (fixed text that gets the unescaped error message)
+    unsigned long long errorMessageLength;    // A8  // src: GUESS (confidence: medium) (length of the error message text)
+    char errorMessageText;                    // B0  // src: GUESS (confidence: medium) (characters of the error message)
     unsigned char _pad_B1[0x1FF];
-    unsigned char unk2B0[8];                  // 2B0
-    unsigned long long unk2B8;                // 2B8
-    char unk2C0;                              // 2C0
+    unsigned char errorDetails[8];            // 2B0  // src: GUESS (confidence: low) (second fixed text, always written empty here)
+    unsigned long long errorDetailsLength;    // 2B8  // src: GUESS (confidence: low) (length of the second text)
+    char errorDetailsText;                    // 2C0  // src: GUESS (confidence: low) (characters of the second text)
     unsigned char _pad_2C1[0x7];
 };
 
 static_assert(sizeof(Struct_14134ee40) == 0x2C8, "Struct_14134ee40 layout");
-static_assert(offsetof(Struct_14134ee40, unk98) == 0x98, "Struct_14134ee40 layout");
-static_assert(offsetof(Struct_14134ee40, unk9C) == 0x9C, "Struct_14134ee40 layout");
-static_assert(offsetof(Struct_14134ee40, unkA0) == 0xA0, "Struct_14134ee40 layout");
-static_assert(offsetof(Struct_14134ee40, unkA8) == 0xA8, "Struct_14134ee40 layout");
-static_assert(offsetof(Struct_14134ee40, unkB0) == 0xB0, "Struct_14134ee40 layout");
-static_assert(offsetof(Struct_14134ee40, unk2B0) == 0x2B0, "Struct_14134ee40 layout");
-static_assert(offsetof(Struct_14134ee40, unk2B8) == 0x2B8, "Struct_14134ee40 layout");
-static_assert(offsetof(Struct_14134ee40, unk2C0) == 0x2C0, "Struct_14134ee40 layout");
+static_assert(offsetof(Struct_14134ee40, httpStatus) == 0x98, "Struct_14134ee40 layout");
+static_assert(offsetof(Struct_14134ee40, errorCode) == 0x9C, "Struct_14134ee40 layout");
+static_assert(offsetof(Struct_14134ee40, errorMessage) == 0xA0, "Struct_14134ee40 layout");
+static_assert(offsetof(Struct_14134ee40, errorMessageLength) == 0xA8, "Struct_14134ee40 layout");
+static_assert(offsetof(Struct_14134ee40, errorMessageText) == 0xB0, "Struct_14134ee40 layout");
+static_assert(offsetof(Struct_14134ee40, errorDetails) == 0x2B0, "Struct_14134ee40 layout");
+static_assert(offsetof(Struct_14134ee40, errorDetailsLength) == 0x2B8, "Struct_14134ee40 layout");
+static_assert(offsetof(Struct_14134ee40, errorDetailsText) == 0x2C0, "Struct_14134ee40 layout");

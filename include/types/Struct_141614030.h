@@ -10,11 +10,11 @@
 
 
 struct Struct_141614030 {
-    void* unk00;                              // 00
+    void* hitElement;                         // 00  // src: GUESS (confidence: medium) (child whose rectangle contains the point)
     unsigned char _pad_8[0xC];
-    int32_t unk14;                            // 14  std::int32_t
+    int32_t hitCode;                          // 14  std::int32_t  // src: GUESS (confidence: medium) (code copied from the hit child)
 };
 
 static_assert(sizeof(Struct_141614030) == 0x18, "Struct_141614030 layout");
-static_assert(offsetof(Struct_141614030, unk00) == 0x00, "Struct_141614030 layout");
-static_assert(offsetof(Struct_141614030, unk14) == 0x14, "Struct_141614030 layout");
+static_assert(offsetof(Struct_141614030, hitElement) == 0x00, "Struct_141614030 layout");
+static_assert(offsetof(Struct_141614030, hitCode) == 0x14, "Struct_141614030 layout");

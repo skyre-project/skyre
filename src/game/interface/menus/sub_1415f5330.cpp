@@ -9,8 +9,8 @@ extern "C" char str_141b584c8[];
 extern "C" void sub_1415f5330(Struct_1415cbf60* self /* src: GUESS (medium) */) {
     if (crt_strcmp((const char*)((self->unkB0 & 0xfffffffffffffffcULL) + 0xc), str_StartMenuFont) != 0) {
         // Release the object at +0xd8 before clearing the slot.
-        if (self->unkD8 != 0) GRefCountNTSImpl_Release(self->unkD8);
-        self->unkD8 = 0;
+        if (self->cachedText != 0) GRefCountNTSImpl_Release(self->cachedText);
+        self->cachedText = 0;
         BSFixedString_Set(&self->unkB0, str_StartMenuFont);
     }
 }

@@ -52,7 +52,7 @@ __forceinline void release_old(void* e) {
 extern "C" GFxCharacterHandle* sub_140d31c90(GFxASCharacter* p) {
     if (p->pNameHandle == 0) {
         GFxMovieRoot* src = (GFxMovieRoot*)(*(VfGetSrc*)((char*)(*(void**)p) + 0xa8))(p);
-        char* sub = (char*)&p->unk98;
+        char* sub = (char*)&p->objectInterface;
         unsigned int kind = (*(VfGetKind*)(*(char**)sub + 0x10))(sub);
         if (kind == 2 && (((p->Flags) >> 4) & 1) != 0) {
             void* iface = (void*)src->pHeap;

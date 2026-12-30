@@ -67,11 +67,11 @@ extern "C" long long sub_14090f870(Struct_14090f870_a1* object /* src: GUESS (lo
     bool canAfford = price <= 0.0f || (float)(price + unk00) <= unk04;
     fr.v14 = 2;
     *(unsigned char*)&fr.v15 = canAfford;
-    GFxValue_ObjectInterface_SetMember(containerMenuItemEntry->unk18, containerMenuItemEntry->unk28, str_enabled, &fr, (containerMenuItemEntry->refHandle & 0x8f) == 8);
+    GFxValue_ObjectInterface_SetMember(containerMenuItemEntry->objectInterface, containerMenuItemEntry->menuObject, str_enabled, &fr, (containerMenuItemEntry->refHandle & 0x8f) == 8);
     Out out;
     out.v16 = 0;
     out.v17 = 0;
-    GFxValue_ObjectInterface_GetMember(containerMenuItemEntry->unk18, (VObj*)containerMenuItemEntry->unk28, str_equipState, (char*)&out, (containerMenuItemEntry->refHandle & 0x8f) == 8);
+    GFxValue_ObjectInterface_GetMember(containerMenuItemEntry->objectInterface, (VObj*)containerMenuItemEntry->menuObject, str_equipState, (char*)&out, (containerMenuItemEntry->refHandle & 0x8f) == 8);
     long long menuMode;
     if ((out.v17 & 0x8f) == 3)
         menuMode = out.v18;
@@ -87,7 +87,7 @@ extern "C" long long sub_14090f870(Struct_14090f870_a1* object /* src: GUESS (lo
         }
         fr.v14 = 3;
         fr.v15 = 0x3FF0000000000000ULL;
-        GFxValue_ObjectInterface_SetMember(containerMenuItemEntry->unk18, containerMenuItemEntry->unk28, str_equipState, &fr, (containerMenuItemEntry->refHandle & 0x8f) == 8);
+        GFxValue_ObjectInterface_SetMember(containerMenuItemEntry->objectInterface, containerMenuItemEntry->menuObject, str_equipState, &fr, (containerMenuItemEntry->refHandle & 0x8f) == 8);
     }
     return 1;
 }

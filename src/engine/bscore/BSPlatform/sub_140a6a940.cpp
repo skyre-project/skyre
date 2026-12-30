@@ -61,20 +61,20 @@ extern "C" long long sub_140a6a940(char* owner /* src: GUESS (high) */) {
     void* allocFunctor[2];  // src: GUESS (medium) allocator functor: vtable + &arr
     BSTArrayHeapAllocator_ctor(&arr);
     BSTArrayBase_ctor(&arr.size);
-    for (unsigned i = 0; i < self_->unk20; ++i) {
-        Struct_140a762e0* entry = (Struct_140a762e0*)((char**)*(char**)&self_->unk10)[i];  // src: GUESS (medium) per-entry object
+    for (unsigned i = 0; i < self_->entryCount; ++i) {
+        Struct_140a762e0* entry = (Struct_140a762e0*)((char**)*(char**)&self_->entries)[i];  // src: GUESS (medium) per-entry object
         const char* name = str_Empty_19;  // src: GUESS (medium) lookup name, empty string fallback
-        if (entry->unk00)
-            name = (const char*)entry->unk00;
+        if (entry->fileName)
+            name = (const char*)entry->fileName;
         TESFile* match = g_pTESDataHandler->GetListFile(name);  // src: GUESS (medium) matched object
         if (match) {
             char flag;  // src: GUESS (medium) derived from entry flags at +0xa9/+0xaa
-            if (!entry->unkA9 || entry->unkAA)
+            if (!entry->isEnabled || entry->unkAA)
                 flag = 0;
             else
                 flag = 1;
             SetContentEntryEnabled(entry, flag);
-            TESFile_SetChecked(match, (void*)entry->unkA9);
+            TESFile_SetChecked(match, (void*)entry->isEnabled);
             allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             allocFunctor[1] = &arr;
             unsigned index = BSTArrayBase_AddUninitialized(&arr.size, allocFunctor, arr.cap, 8);  // src: GUESS (medium) slot index
@@ -85,7 +85,7 @@ extern "C" long long sub_140a6a940(char* owner /* src: GUESS (high) */) {
     }
     WritePluginsFile(&arr);
     TESDataHandler_SortAndLoadPluginsFromPluginsFile(g_pTESDataHandler, 1);
-    TESDataHandler_SortFilesByLoadOrder((char*)&((Struct_140a67fa0*)owner)->unk10);
+    TESDataHandler_SortFilesByLoadOrder((char*)&((Struct_140a67fa0*)owner)->entries);
     sub_14057f8e0();
     if (arr.data) {
         BSTArrayHeapAllocator_Deallocate(&arr);

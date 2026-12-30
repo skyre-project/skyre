@@ -10,12 +10,12 @@
 
 
 struct Struct_140ddafb0 {
-    int64_t unk00;                            // 00  std::int64_t
-    uint64_t unk08;                           // 08  std::uint64_t
-    int64_t unk10;                            // 10  std::int64_t
+    int64_t entries;                          // 00  std::int64_t  // src: GUESS (confidence: medium) (array memory, resized and freed)
+    uint64_t entryCount;                      // 08  std::uint64_t  // src: GUESS (confidence: low) (size part of the array header, starts at zero)
+    int64_t entryCapacity;                    // 10  std::int64_t  // src: GUESS (confidence: medium) (capacity set by the reserve function)
 };
 
 static_assert(sizeof(Struct_140ddafb0) == 0x18, "Struct_140ddafb0 layout");
-static_assert(offsetof(Struct_140ddafb0, unk00) == 0x00, "Struct_140ddafb0 layout");
-static_assert(offsetof(Struct_140ddafb0, unk08) == 0x08, "Struct_140ddafb0 layout");
-static_assert(offsetof(Struct_140ddafb0, unk10) == 0x10, "Struct_140ddafb0 layout");
+static_assert(offsetof(Struct_140ddafb0, entries) == 0x00, "Struct_140ddafb0 layout");
+static_assert(offsetof(Struct_140ddafb0, entryCount) == 0x08, "Struct_140ddafb0 layout");
+static_assert(offsetof(Struct_140ddafb0, entryCapacity) == 0x10, "Struct_140ddafb0 layout");

@@ -21,6 +21,20 @@ struct Struct_141222ea0_block_2 {
     unsigned char unk24[0x4];           // 24  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141222ea0_block_2) == 0x28, "Struct_141222ea0_block_2 layout");
+
+struct Struct_141222ea0_correction {
+    unsigned char _pad_0[0x34];
+    float positionA[3];                 // 34  src: GUESS (low)
+    float positionB[3];                 // 40  src: GUESS (low)
+    float tangentA[3];                  // 4C  src: GUESS (low)
+    float velocityA[3];                 // 58  src: GUESS (low)
+    float tangentB[3];                  // 64  src: GUESS (low)
+    float velocityB[3];                 // 70  src: GUESS (low)
+    float startTime;                    // 7C  src: GUESS (medium)
+    float middleTime;                   // 80  src: GUESS (medium)
+    float endTime;                      // 84  src: GUESS (medium)
+};
+static_assert(sizeof(Struct_141222ea0_correction) == 0x88, "Struct_141222ea0_correction layout");
 }
 
 namespace {
@@ -95,28 +109,28 @@ MovementTweenerAgentFixedDelta* MovementTweenerAgentFixedDelta::Construct_141221
     (*(void**)this) = MovementTweenerAgentFixedDelta_vftable;
     this->__vftable_IMovementTweenerAgent_ = MovementTweenerAgentFixedDelta_vftable_IMovementTweenerAgent;
     (*(void**)&static_cast<IMovementSetCorrectionData&>(*this)) = MovementTweenerAgentFixedDelta_vftable_IMovementSetCorrectionData;
-    this->unk28 = 0;
+    this->currentTime = 0;
     // 8-byte stores zero or fill two adjacent fields at once (0x3F800000 = 1.0f pair)
-    *(unsigned long long*)&this->unk34 = 0;
-    *(unsigned long long*)&this->unk44 = 0;
-    *(unsigned long long*)&this->unk2C = 0x3F800000ULL;
-    *(unsigned long long*)&this->unk3C = 0x3F800000ULL;
-    *(unsigned long long*)&this->unk4C = 0x3F800000ULL;
-    this->unk54 = *(float*)NiPoint3_ZERO;
-    this->unk58 = *(float*)g_HighProcessData_ctor_float;
-    this->unk5C = *(float*)g_HighProcessData_ctor_float_2;
-    this->unk60 = *(float*)NiPoint3_ZERO;
-    this->unk64 = *(float*)g_HighProcessData_ctor_float;
-    this->unk68 = *(float*)g_HighProcessData_ctor_float_2;
-    this->unk6C = *(float*)NiPoint3_ZERO;
-    this->unk70 = *(float*)g_HighProcessData_ctor_float;
-    this->unk74 = *(float*)g_HighProcessData_ctor_float_2;
-    this->unk78 = *(float*)NiPoint3_ZERO;
-    this->unk7C = *(float*)g_HighProcessData_ctor_float;
-    this->unk80 = *(float*)g_HighProcessData_ctor_float_2;
-    this->unk84 = *(float*)NiPoint3_ZERO;
-    this->unk88 = *(float*)g_HighProcessData_ctor_float;
-    this->unk8C = *(float*)g_HighProcessData_ctor_float_2;
+    *(unsigned long long*)&this->rotationXZ = 0;
+    *(unsigned long long*)&this->rotationZX = 0;
+    *(unsigned long long*)&this->rotationXX = 0x3F800000ULL;
+    *(unsigned long long*)&this->rotationYY = 0x3F800000ULL;
+    *(unsigned long long*)&this->rotationZZ = 0x3F800000ULL;
+    this->startLinearVelocityX = *(float*)NiPoint3_ZERO;
+    this->startLinearVelocityY = *(float*)g_HighProcessData_ctor_float;
+    this->startLinearVelocityZ = *(float*)g_HighProcessData_ctor_float_2;
+    this->middleLinearVelocityX = *(float*)NiPoint3_ZERO;
+    this->middleLinearVelocityY = *(float*)g_HighProcessData_ctor_float;
+    this->middleLinearVelocityZ = *(float*)g_HighProcessData_ctor_float_2;
+    this->endLinearVelocityX = *(float*)NiPoint3_ZERO;
+    this->endLinearVelocityY = *(float*)g_HighProcessData_ctor_float;
+    this->endLinearVelocityZ = *(float*)g_HighProcessData_ctor_float_2;
+    this->startAngularVelocityX = *(float*)NiPoint3_ZERO;
+    this->startAngularVelocityY = *(float*)g_HighProcessData_ctor_float;
+    this->startAngularVelocityZ = *(float*)g_HighProcessData_ctor_float_2;
+    this->middleAngularVelocityX = *(float*)NiPoint3_ZERO;
+    this->middleAngularVelocityY = *(float*)g_HighProcessData_ctor_float;
+    this->middleAngularVelocityZ = *(float*)g_HighProcessData_ctor_float_2;
     this->endAngularVelocityX = *(float*)NiPoint3_ZERO;
     this->endAngularVelocityY = *(float*)g_HighProcessData_ctor_float;
     this->endAngularVelocityZ = *(float*)g_HighProcessData_ctor_float_2;
@@ -153,38 +167,38 @@ void MovementTweenerAgentFixedDelta::ClearMovementController() {
 long long MovementTweenerAgentFixedDelta::SaveGame(PathingStreamSaveGame* stream /* src: GUESS (low) */) {
     SKD_FN(141222a20);
     // slot 1 of the stream vtable is the float writer
-    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk54);
-    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk58);
-    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk5C);
-    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk60);
-    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk64);
-    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk68);
-    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk6C);
-    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk70);
-    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk74);
-    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk78);
-    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk7C);
-    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk80);
-    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk84);
-    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk88);
-    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk8C);
+    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->startLinearVelocityX);
+    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->startLinearVelocityY);
+    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->startLinearVelocityZ);
+    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->middleLinearVelocityX);
+    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->middleLinearVelocityY);
+    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->middleLinearVelocityZ);
+    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->endLinearVelocityX);
+    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->endLinearVelocityY);
+    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->endLinearVelocityZ);
+    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->startAngularVelocityX);
+    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->startAngularVelocityY);
+    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->startAngularVelocityZ);
+    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->middleAngularVelocityX);
+    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->middleAngularVelocityY);
+    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->middleAngularVelocityZ);
     ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->endAngularVelocityX);
     ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->endAngularVelocityY);
     ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->endAngularVelocityZ);
     ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->startTime);
-    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unkA0);
-    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk28);
+    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->middleTime);
+    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->currentTime);
     ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->endTime);
-    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk2C);
-    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk38);
-    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk44);
-    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk30);
-    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk3C);
-    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk48);
-    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk34);
-    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk40);
+    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->rotationXX);
+    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->rotationYX);
+    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->rotationZX);
+    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->rotationXY);
+    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->rotationYY);
+    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->rotationZY);
+    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->rotationXZ);
+    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->rotationYZ);
     // retail: 30 calls + the tail jmp [rax+8] = 31 floats (sub_141222c40 reads 31); +0x4C was written twice here
-    return ((VFr)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk4C);
+    return ((VFr)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->rotationZZ);
 }
 
 // sub_141222c40  name: MovementTweenerAgentFixedDelta::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0xc of MovementAgent; the LE vtable of the class has the same number of slots and this function there; 13 of 13 other sourced functions in this slot have the name)
@@ -193,28 +207,28 @@ long long MovementTweenerAgentFixedDelta::SaveGame(PathingStreamSaveGame* stream
 void MovementTweenerAgentFixedDelta::LoadGame(Opaque_141222c40_stream__p* stream__p) {
     SKD_FN(141222c40);
     Stream* stream /* src: GUESS (medium) */ = (Stream*)stream__p;
-    stream->readFloat(&this->unk54);
-    stream->readFloat(&this->unk58);
-    stream->readFloat(&this->unk5C);
-    stream->readFloat(&this->unk60);
-    stream->readFloat(&this->unk64);
-    stream->readFloat(&this->unk68);
-    stream->readFloat(&this->unk6C);
-    stream->readFloat(&this->unk70);
-    stream->readFloat(&this->unk74);
-    stream->readFloat(&this->unk78);
-    stream->readFloat(&this->unk7C);
-    stream->readFloat(&this->unk80);
-    stream->readFloat(&this->unk84);
-    stream->readFloat(&this->unk88);
-    stream->readFloat(&this->unk8C);
+    stream->readFloat(&this->startLinearVelocityX);
+    stream->readFloat(&this->startLinearVelocityY);
+    stream->readFloat(&this->startLinearVelocityZ);
+    stream->readFloat(&this->middleLinearVelocityX);
+    stream->readFloat(&this->middleLinearVelocityY);
+    stream->readFloat(&this->middleLinearVelocityZ);
+    stream->readFloat(&this->endLinearVelocityX);
+    stream->readFloat(&this->endLinearVelocityY);
+    stream->readFloat(&this->endLinearVelocityZ);
+    stream->readFloat(&this->startAngularVelocityX);
+    stream->readFloat(&this->startAngularVelocityY);
+    stream->readFloat(&this->startAngularVelocityZ);
+    stream->readFloat(&this->middleAngularVelocityX);
+    stream->readFloat(&this->middleAngularVelocityY);
+    stream->readFloat(&this->middleAngularVelocityZ);
     stream->readFloat(&this->endAngularVelocityX);
     stream->readFloat(&this->endAngularVelocityY);
     stream->readFloat(&this->endAngularVelocityZ);
     stream->readFloat(&this->startTime);
-    stream->readFloat(&this->unkA0);
+    stream->readFloat(&this->middleTime);
     // unk28 is typed uint32 in the header but is loaded as a float bit pattern
-    stream->readFloat(&this->unk28);
+    stream->readFloat(&this->currentTime);
     stream->readFloat(&this->endTime);
 
     Vec3 col;  // src: GUESS (medium) per-row scratch vector
@@ -222,41 +236,43 @@ void MovementTweenerAgentFixedDelta::LoadGame(Opaque_141222c40_stream__p* stream
     stream->readFloat(&col.y);
     stream->readFloat(&col.z);
     float rowFirst = col.y;  // src: GUESS (medium) middle element of row 0
-    this->unk2C = col.x;
-    this->unk44 = col.z;
-    this->unk38 = rowFirst;
+    this->rotationXX = col.x;
+    this->rotationZX = col.z;
+    this->rotationYX = rowFirst;
 
     stream->readFloat(&col.x);
     stream->readFloat(&col.y);
     stream->readFloat(&col.z);
     float rowSecond = col.y;  // src: GUESS (medium) middle element of row 1
-    this->unk30 = col.x;
-    this->unk48 = col.z;
-    this->unk3C = rowSecond;
+    this->rotationXY = col.x;
+    this->rotationZY = col.z;
+    this->rotationYY = rowSecond;
 
     stream->readFloat(&col.x);
     stream->readFloat(&col.y);
     stream->readFloat(&col.z);
     float rowThird = col.y;  // src: GUESS (medium) middle element of row 2
-    this->unk34 = col.x;
-    this->unk4C = col.z;
-    this->unk40 = rowThird;
+    this->rotationXZ = col.x;
+    this->rotationZZ = col.z;
+    this->rotationYZ = rowThird;
 }
 
 // sub_141222ea0  name: MovementTweenerAgentFixedDelta::SetCorrectionData  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1 of IMovementSetCorrectionData; the only method of this interface in FO4, 2 slots in both)
 // sub_141222ea0: init 0x1C-byte float block in a1 from a2 fields, then call sub_141222f30.
 long long MovementTweenerAgentFixedDelta::SetCorrectionData(MovementTweenerAgentFixedDelta* agent /* src: GUESS (medium) */) {
     SKD_FN(141222ea0);
+    // the function belongs to the part of the class at 0x20, so "this" is that part; the parameter is a record of its own
     MovementTweenerAgentFixedDelta* block /* src: GUESS (low) */ = this;
+    Struct_141222ea0_correction* correction /* src: GUESS (medium) */ = (Struct_141222ea0_correction*)agent;
     *(long long*)(*(unsigned char(*)[8])((Struct_141222ea0_block_2*)block)->unk0C) = 0x3F800000LL;
     *(long long*)(*(unsigned char(*)[8])((Struct_141222ea0_block_2*)block)->unk1C) = 0x3F800000LL;
-    *(int*)&block->unk2C = 0x3F800000;
+    *(int*)((char*)block + 0x2C) = 0x3F800000;
     *(long long*)(*(unsigned char(*)[8])((Struct_141222ea0_block_2*)block)->unk14) = 0;
     *(long long*)(*(unsigned char(*)[8])((Struct_141222ea0_block_2*)block)->unk24) = 0;
-    return MovementTweenerAgentFixedDelta_SetCorrection((char*)block - 0x20, &agent->unk34, &agent->unk40,
-                                                        &agent->unk4C, &agent->unk58, &agent->unk64,
-                                                        &agent->unk70, agent->unk7C, agent->unk80,
-                                                        agent->unk84);
+    return MovementTweenerAgentFixedDelta_SetCorrection((char*)block - 0x20, correction->positionA, correction->positionB,
+                                                        correction->tangentA, correction->velocityA, correction->tangentB,
+                                                        correction->velocityB, correction->startTime, correction->middleTime,
+                                                        correction->endTime);
 }
 
 // sub_141223300  name: MovementTweenerAgentFixedDelta::~MovementTweenerAgentFixedDelta  // src: GUESS (confidence: high) (resets vtables, releases +0xa8 controller, calls base dtor, conditional sized delete 0xb0 on flags&1)
@@ -284,38 +300,38 @@ MovementTweenerAgentFixedDelta* MovementTweenerAgentFixedDelta::DeletingDtor(uns
 // sub_141222190: resets transform and vector fields on an object
 void MovementTweenerAgentFixedDelta::Init() {
     SKD_FN(141222190);
-    *(uint32_t*)&this->unk28 = 0;
-    *(uint64_t*)&this->unk2C = 0x3F800000ULL;
-    *(uint64_t*)&this->unk34 = 0;
-    *(uint64_t*)&this->unk3C = 0x3F800000ULL;
-    *(uint64_t*)&this->unk44 = 0;
-    *(uint32_t*)&this->unk4C = 0x3F800000U;
+    *(uint32_t*)&this->currentTime = 0;
+    *(uint64_t*)&this->rotationXX = 0x3F800000ULL;
+    *(uint64_t*)&this->rotationXZ = 0;
+    *(uint64_t*)&this->rotationYY = 0x3F800000ULL;
+    *(uint64_t*)&this->rotationZX = 0;
+    *(uint32_t*)&this->rotationZZ = 0x3F800000U;
 
     _ReadWriteBarrier();
 
-    this->unk78 = (*(float*)&NiPoint3_ZERO);
-    this->unk7C = (*(float*)&g_HighProcessData_ctor_float);
-    this->unk80 = (*(float*)&g_HighProcessData_ctor_float_2);
+    this->startAngularVelocityX = (*(float*)&NiPoint3_ZERO);
+    this->startAngularVelocityY = (*(float*)&g_HighProcessData_ctor_float);
+    this->startAngularVelocityZ = (*(float*)&g_HighProcessData_ctor_float_2);
     _ReadWriteBarrier();
 
-    this->unk54 = (*(float*)&NiPoint3_ZERO);
-    this->unk58 = (*(float*)&g_HighProcessData_ctor_float);
-    this->unk5C = (*(float*)&g_HighProcessData_ctor_float_2);
+    this->startLinearVelocityX = (*(float*)&NiPoint3_ZERO);
+    this->startLinearVelocityY = (*(float*)&g_HighProcessData_ctor_float);
+    this->startLinearVelocityZ = (*(float*)&g_HighProcessData_ctor_float_2);
     _ReadWriteBarrier();
 
-    this->unk60 = (*(float*)&NiPoint3_ZERO);
-    this->unk64 = (*(float*)&g_HighProcessData_ctor_float);
-    this->unk68 = (*(float*)&g_HighProcessData_ctor_float_2);
+    this->middleLinearVelocityX = (*(float*)&NiPoint3_ZERO);
+    this->middleLinearVelocityY = (*(float*)&g_HighProcessData_ctor_float);
+    this->middleLinearVelocityZ = (*(float*)&g_HighProcessData_ctor_float_2);
     _ReadWriteBarrier();
 
-    this->unk6C = (*(float*)&NiPoint3_ZERO);
-    this->unk70 = (*(float*)&g_HighProcessData_ctor_float);
-    this->unk74 = (*(float*)&g_HighProcessData_ctor_float_2);
+    this->endLinearVelocityX = (*(float*)&NiPoint3_ZERO);
+    this->endLinearVelocityY = (*(float*)&g_HighProcessData_ctor_float);
+    this->endLinearVelocityZ = (*(float*)&g_HighProcessData_ctor_float_2);
     _ReadWriteBarrier();
 
-    this->unk84 = (*(float*)&NiPoint3_ZERO);
-    this->unk88 = (*(float*)&g_HighProcessData_ctor_float);
-    this->unk8C = (*(float*)&g_HighProcessData_ctor_float_2);
+    this->middleAngularVelocityX = (*(float*)&NiPoint3_ZERO);
+    this->middleAngularVelocityY = (*(float*)&g_HighProcessData_ctor_float);
+    this->middleAngularVelocityZ = (*(float*)&g_HighProcessData_ctor_float_2);
     _ReadWriteBarrier();
 
     this->endAngularVelocityX = (*(float*)&NiPoint3_ZERO);

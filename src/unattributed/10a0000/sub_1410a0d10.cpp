@@ -41,30 +41,30 @@ extern "C" Struct_1410a1030* sub_1410a0d10(Struct_1410a1030* self /* src: GUESS 
     EhHold hold{guard};  // src: GUESS (low) unwind holder
     guard[1] = (void*)0xFFFFFFFFFFFFFFFEull;
     self->unk00 = 0;
-    hkThreadMemory_ctor_e10d0(&self->unk08);  // src: GUESS (low)
-    hkMemoryRouter_ctor(&self->unk1C0[0]);  // src: GUESS (low)
-    self->unk238 = mode;
-    BSFixedString_ctor_b1040(&self->unk240, (void*)src);  // src: GUESS (low)
+    hkThreadMemory_ctor_e10d0(&self->threadMemory);  // src: GUESS (low)
+    hkMemoryRouter_ctor(&self->memoryRouter[0]);  // src: GUESS (low)
+    self->initFlags = mode;
+    BSFixedString_ctor_b1040(&self->threadName, (void*)src);  // src: GUESS (low)
     self->unk248 = flags;
-    self->unk24C = 0;
-    self->unk250 = 0;
+    self->threadId = 0;
+    self->isInitialized = 0;
     if (!skipWait) {
         // Wait until the global init flag is published before taking the lock.
         if (uibhkSystemMainThreadInitCalled == 0) {
             do {
                 Sleep(1);
             } while (uibhkSystemMainThreadInitCalled == 0);
-            if (self->unk250 != 0)
+            if (self->isInitialized != 0)
                 return self;  // src: GUESS (low)
         }
         if (!TlsGetValue(hkMemoryRouter_s_memoryRouter)) {
             BSAutoLock_BSSpinLock_ctor(guard, (void*)&g_HavokThread_dtor_data);
-            if ((*(unsigned char*)&self->unk238 & 1) != 0)
-                self->unk230 = &self->unk08;
+            if ((*(unsigned char*)&self->initFlags & 1) != 0)
+                self->unk230 = &self->threadMemory;
             hkMemorySystem* notifier = (hkMemorySystem*)hkMemorySystem_getInstance();  // src: GUESS (medium) notify target [retyped notifier -> hkMemorySystem: GUESS (confidence: medium), read off the code]
             ((void (*)(void*, void*, unsigned long long))(*(hkMemorySystem_vtbl**)notifier)->threadInit)(
-                notifier, &self->unk1C0[0], self->unk240);
-            hkBaseSystem_initThread(&self->unk1C0[0]);  // src: GUESS (low)
+                notifier, &self->memoryRouter[0], self->threadName);
+            hkBaseSystem_initThread(&self->memoryRouter[0]);  // src: GUESS (low)
             Struct_1410a0d10_owner* owner = (Struct_1410a0d10_owner*)guard[0];  // src: GUESS (medium) lock owner record
             if (owner) {
                 _mm_lfence();
@@ -78,8 +78,8 @@ extern "C" Struct_1410a1030* sub_1410a0d10(Struct_1410a1030* self /* src: GUESS 
                     }
                 }
             }
-            self->unk24C = GetCurrentThreadId();
-            self->unk250 = 1;
+            self->threadId = GetCurrentThreadId();
+            self->isInitialized = 1;
         }
     }
     return self;  // src: GUESS (low)

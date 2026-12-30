@@ -98,7 +98,7 @@ unsigned long long NiPath::ConvertToRelative(char* Destination, size_t SizeInByt
             remainder[0] = 0;
             break;
         }
-        sep->unk00 = 0;
+        sep->separatorChar = 0;
     }
     u64 lastLen = 0xFFFFFFFFFFFFFFFFULL;  // src: GUESS (medium)
     do

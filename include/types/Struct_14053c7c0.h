@@ -10,12 +10,12 @@
 
 
 struct Struct_14053c7c0 {
-    void* unk00;                              // 00
+    void* entries;                            // 00  // src: GUESS (confidence: medium) (pointer array of the heap that entries sift through)
     unsigned char _pad_8[0x8];
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t count;                           // 10  std::uint32_t  // src: GUESS (confidence: medium) (number of heap entries, halved to start building the heap)
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(Struct_14053c7c0) == 0x18, "Struct_14053c7c0 layout");
-static_assert(offsetof(Struct_14053c7c0, unk00) == 0x00, "Struct_14053c7c0 layout");
-static_assert(offsetof(Struct_14053c7c0, unk10) == 0x10, "Struct_14053c7c0 layout");
+static_assert(offsetof(Struct_14053c7c0, entries) == 0x00, "Struct_14053c7c0 layout");
+static_assert(offsetof(Struct_14053c7c0, count) == 0x10, "Struct_14053c7c0 layout");

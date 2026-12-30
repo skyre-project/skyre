@@ -10,16 +10,16 @@
 
 
 struct Struct_1404041b0 {
-    void* unk00;                              // 00
-    uint32_t unk08;                           // 08  std::uint32_t
+    void* contactListeners;                   // 00  // src: GUESS (confidence: medium) (small array the contact listener is added to)
+    uint32_t contactListenerCount;            // 08  std::uint32_t  // src: GUESS (confidence: medium) (size of the first small array, starts empty)
     unsigned char _pad_C[0x4];
-    void* unk10;                              // 10
-    uint32_t unk18;                           // 18  std::uint32_t
+    void* entityListeners;                    // 10  // src: GUESS (confidence: medium) (small array returned as the entity listeners)
+    uint32_t entityListenerCount;             // 18  std::uint32_t  // src: GUESS (confidence: medium) (append index of the entity listener array)
     unsigned char _pad_1C[0x4];
 };
 
 static_assert(sizeof(Struct_1404041b0) == 0x20, "Struct_1404041b0 layout");
-static_assert(offsetof(Struct_1404041b0, unk00) == 0x00, "Struct_1404041b0 layout");
-static_assert(offsetof(Struct_1404041b0, unk08) == 0x08, "Struct_1404041b0 layout");
-static_assert(offsetof(Struct_1404041b0, unk10) == 0x10, "Struct_1404041b0 layout");
-static_assert(offsetof(Struct_1404041b0, unk18) == 0x18, "Struct_1404041b0 layout");
+static_assert(offsetof(Struct_1404041b0, contactListeners) == 0x00, "Struct_1404041b0 layout");
+static_assert(offsetof(Struct_1404041b0, contactListenerCount) == 0x08, "Struct_1404041b0 layout");
+static_assert(offsetof(Struct_1404041b0, entityListeners) == 0x10, "Struct_1404041b0 layout");
+static_assert(offsetof(Struct_1404041b0, entityListenerCount) == 0x18, "Struct_1404041b0 layout");

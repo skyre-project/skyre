@@ -164,7 +164,7 @@ static_assert(sizeof(Struct_1406460b0_owner) == 0x38, "Struct_1406460b0_owner la
 float Calendar::GetDaysPassedExact() {
     SKD_FN(140646020);
     Struct_140645ef0* self /* src: GUESS (medium) */ = (Struct_140645ef0*)this;
-    Struct_140646020_inner* inner = (Struct_140646020_inner*)self->unk28;  // src: GUESS (low) (pointer at +0x28, float read at +0x34)
+    Struct_140646020_inner* inner = (Struct_140646020_inner*)self->gameDaysPassed;  // src: GUESS (low) (pointer at +0x28, float read at +0x34)
     if (inner) return inner->unk34;
     return *(float*)kFloat_1_copy10;
 }
@@ -203,7 +203,7 @@ void Calendar::GetTimeDateStringForValue(const clib::BSFixedString* part /* src:
 int Calendar::GetDay() {
     SKD_FN(140645fc0);
     Struct_140645ef0* owner /* src: GUESS (low) */ = (Struct_140645ef0*)this;
-    Struct_140645fc0_node* node = (Struct_140645fc0_node*)owner->unk18;  // src: GUESS (low)
+    Struct_140645fc0_node* node = (Struct_140645fc0_node*)owner->gameDay;  // src: GUESS (low)
     // Fall back to the global float when the sub-object is absent.
     if (node) return node->unk34;
     return *(float*)kFloat_17;
@@ -213,7 +213,7 @@ int Calendar::GetDay() {
 long long Calendar::GetDaysPassed() {
     SKD_FN(140646000);
     Struct_140645ef0* self /* src: GUESS (low) */ = (Struct_140645ef0*)this;
-    Struct_140646000_ext* ext = (Struct_140646000_ext*)self->unk28;  // src: GUESS (low)
+    Struct_140646000_ext* ext = (Struct_140646000_ext*)self->gameDaysPassed;  // src: GUESS (low)
     if (ext) return ext->unk34;
     return *(float*)kFloat_1_copy10;
 }
@@ -222,7 +222,7 @@ long long Calendar::GetDaysPassed() {
 int Calendar::GetDayOfTheWeek() {
     SKD_FN(1406460b0);
     Struct_140645ef0* self /* src: GUESS (high) */ = (Struct_140645ef0*)this;
-    Struct_1406460b0_owner* owner = (Struct_1406460b0_owner*)self->unk28;  // src: GUESS (medium)
+    Struct_1406460b0_owner* owner = (Struct_1406460b0_owner*)self->gameDaysPassed;  // src: GUESS (medium)
     // Falls back to the global float when there is no owner.
     float value = owner ? owner->unk34 : *(float*)kFloat_1_copy10;  // src: GUESS (medium)
     return (unsigned)(long long)value % 7u;

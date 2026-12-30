@@ -73,7 +73,7 @@ static_assert(offsetof(BSImagespaceShaderDepthOfField, effectParams) == 0xB8, "B
 static_assert(offsetof(BSImagespaceShaderDepthOfField, effectTextures) == 0xD0, "BSImagespaceShaderDepthOfField layout");
 static_assert(offsetof(BSImagespaceShaderDepthOfField, effectInputs) == 0xE8, "BSImagespaceShaderDepthOfField layout");
 static_assert(offsetof(BSImagespaceShaderDepthOfField, effectOutput) == 0x100, "BSImagespaceShaderDepthOfField layout");
-static_assert(offsetof(BSImagespaceShaderDepthOfField, unk88) == 0x118, "BSImagespaceShaderDepthOfField layout");
+static_assert(offsetof(BSImagespaceShaderDepthOfField, usesDynamicResolution) == 0x118, "BSImagespaceShaderDepthOfField layout");
 static_assert(offsetof(BSImagespaceShaderDepthOfField, pad89) == 0x119, "BSImagespaceShaderDepthOfField layout");
 static_assert(offsetof(BSImagespaceShaderDepthOfField, pad8A) == 0x11A, "BSImagespaceShaderDepthOfField layout");
 static_assert(offsetof(BSImagespaceShaderDepthOfField, pad8C) == 0x11C, "BSImagespaceShaderDepthOfField layout");

@@ -121,7 +121,7 @@ extern "C" float* sub_141181d70(
     Struct_141181d70_src* src /* src: GUESS (medium) */) {
     GFxDrawTextManager_CheckFontStatesChange(self);
 
-    unsigned long long packedKey = (unsigned long long)((self->unk20));  // src: GUESS (medium)
+    unsigned long long packedKey = (unsigned long long)((self->heap));  // src: GUESS (medium)
     BaseConfig base;
     base.f00 = 1;
     GFxValue_ctor_fcc30(&base.f08, (GMemoryHeap*)packedKey);
@@ -164,9 +164,9 @@ extern "C" float* sub_141181d70(
     cfg.f22 = 0;
     ApplyTextStyle(self, (GFxTextDocView*)field, &cfg, &base, &extra);
 
-    unsigned long long rawStr = text->unk00;  // src: GUESS (medium)
+    unsigned long long rawStr = text->taggedText;  // src: GUESS (medium)
     ArrayData arr;
-    arr.f18 = (unsigned long long)((self->unk20));
+    arr.f18 = (unsigned long long)((self->heap));
     arr.f00 = 0;
     arr.f08 = 0;
     arr.f10 = 0;

@@ -87,7 +87,7 @@ extern "C" void sub_14124cd60(Struct_14124b080* self /* src: GUESS (medium) */, 
                 continue;
             unsigned n = out->unk10;  // src: GUESS (medium) current output record count
             for (unsigned j = 0; j < n; ++j) {
-                if (((Struct_14124cd60_unk00_el*)out->unk00)[j].unk00 == nb) {
+                if (((Struct_14124cd60_unk00_el*)out->entries)[j].unk00 == nb) {
                     found = true;
                     break;
                 }
@@ -104,15 +104,15 @@ extern "C" void sub_14124cd60(Struct_14124b080* self /* src: GUESS (medium) */, 
                 ok = BSTArrayHeapAllocator_Allocate((void**)out, want, 0xc);
             if (ok)
                 out->unk10 = want;
-            Struct_14124cd60_rec* rec = (Struct_14124cd60_rec*)(&((Struct_14124cd60_unk00_el*)out->unk00)[n].unk00);  // src: GUESS (medium) new output record
+            Struct_14124cd60_rec* rec = (Struct_14124cd60_rec*)(&((Struct_14124cd60_unk00_el*)out->entries)[n].unk00);  // src: GUESS (medium) new output record
             rec->unk00 = nb;
             *(unsigned*)&(*(unsigned char*)&nbTri->triangleFlags) |= 0x100;  // mark neighbour as queued
-            ((Struct_14124cd60_unk00_el*)out->unk00)[n].unk02 = ((*(unsigned char*)&nbTri->triangleFlags) & 1) != 0;
-            ((Struct_14124cd60_unk00_el*)out->unk00)[n].unk06 = nbTri->triangles[0];
-            ((Struct_14124cd60_unk00_el*)out->unk00)[n].unk03 = ((*(unsigned char*)&nbTri->triangleFlags) & 2) != 0;
-            ((Struct_14124cd60_unk00_el*)out->unk00)[n].unk08 = nbTri->triangles[1];
-            ((Struct_14124cd60_unk00_el*)out->unk00)[n].unk04 = ((*(unsigned char*)&nbTri->triangleFlags) & 4) != 0;
-            ((Struct_14124cd60_unk00_el*)out->unk00)[n].unk0A = nbTri->triangles[2];
+            ((Struct_14124cd60_unk00_el*)out->entries)[n].unk02 = ((*(unsigned char*)&nbTri->triangleFlags) & 1) != 0;
+            ((Struct_14124cd60_unk00_el*)out->entries)[n].unk06 = nbTri->triangles[0];
+            ((Struct_14124cd60_unk00_el*)out->entries)[n].unk03 = ((*(unsigned char*)&nbTri->triangleFlags) & 2) != 0;
+            ((Struct_14124cd60_unk00_el*)out->entries)[n].unk08 = nbTri->triangles[1];
+            ((Struct_14124cd60_unk00_el*)out->entries)[n].unk04 = ((*(unsigned char*)&nbTri->triangleFlags) & 4) != 0;
+            ((Struct_14124cd60_unk00_el*)out->entries)[n].unk0A = nbTri->triangles[2];
         }
     }
 }

@@ -40,11 +40,11 @@ extern "C" GFxGlyphNode* sub_140e9f0e0(Struct_140ea0760* self, GRenderer* ren, G
     if (!result)
         return GFxGlyphRasterCache_rasterizeAndPack(self, ren, glyphParam, canUseRaster, shape, subpixelSize, log);
     Struct_140e9f0e0* unk10 = (Struct_140e9f0e0*)result->unk10;
-    ((Struct_140e9f0e0_unk00*)unk10->unk00)->prev = unk10->unk08;
-    *(void**)unk10->unk08 = unk10->unk00;
-    unk10->unk00 = self->unkAD0;
-    unk10->unk08 = &self->unkAD0;
-    ((Struct_140e9f0e0_unk00*)self->unkAD0)->prev = unk10;
-    self->unkAD0 = unk10;
+    ((Struct_140e9f0e0_unk00*)unk10->next)->prev = unk10->prev;
+    *(void**)unk10->prev = unk10->next;
+    unk10->next = self->slotList;
+    unk10->prev = &self->slotList;
+    ((Struct_140e9f0e0_unk00*)self->slotList)->prev = unk10;
+    self->slotList = unk10;
     return (GFxGlyphNode*)result;
 }

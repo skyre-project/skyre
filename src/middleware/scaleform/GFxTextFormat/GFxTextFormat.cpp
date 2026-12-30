@@ -275,37 +275,37 @@ char* GFxTextFormat::sub_140d8e400(GFxTextFormatRecord* src /* src: GUESS (high)
 void GFxTextFormat::InitByDefaultValues() {
     SKD_FN(140dff030);
     Struct_140dff030* self = (Struct_140dff030*)this;
-    self->unk42 |= 1;
-    self->unk38 &= 0xff000000;
-    if (Bit16(self->unk42, 0xb)) {
-        u64 len = GString_GetLength(&self->unk08);  // src: GUESS (medium) (length of the current font name)
-        if (len != 0xf || StrNICmp(StrData((Struct_140dff030_StrData_s*)&self->unk08), "Times New Roman", len) != 0) {
-            if (self->unk30) ((void (*)(void*))GFxFontHandle_Release)(self->unk30);
-            self->unk30 = 0;
-            self->unk42 &= 0xf7ff;
+    self->presentFlags |= 1;
+    self->color &= 0xff000000;
+    if (Bit16(self->presentFlags, 0xb)) {
+        u64 len = GString_GetLength(&self->fontName);  // src: GUESS (medium) (length of the current font name)
+        if (len != 0xf || StrNICmp(StrData((Struct_140dff030_StrData_s*)&self->fontName), "Times New Roman", len) != 0) {
+            if (self->fontHandle) ((void (*)(void*))GFxFontHandle_Release)(self->fontHandle);
+            self->fontHandle = 0;
+            self->presentFlags &= 0xf7ff;
         }
     }
-    GString_Clear(&self->unk08);
-    GString_AppendString_fdd30(&self->unk08, "Times New Roman", 0xf);
-    self->unk42 |= 4;
-    char* comma = crt_strchr_a97e0(StrData((Struct_140dff030_StrData_s*)&self->unk08), ',');  // src: GUESS (high) (strchr result for ',')
-    u16 f = self->unk42;  // src: GUESS (medium) (working copy of the flags word)
+    GString_Clear(&self->fontName);
+    GString_AppendString_fdd30(&self->fontName, "Times New Roman", 0xf);
+    self->presentFlags |= 4;
+    char* comma = crt_strchr_a97e0(StrData((Struct_140dff030_StrData_s*)&self->fontName), ',');  // src: GUESS (high) (strchr result for ',')
+    u16 f = self->presentFlags;  // src: GUESS (medium) (working copy of the flags word)
     u16 withList = f | 0x1000;  // src: GUESS (medium) (flags with the font-list bit set)
     f &= 0xefff;
     self->unk3E = 0xf0;
     if (!comma) f = withList;
-    self->unk42 = f | 8;
+    self->presentFlags = f | 8;
     GFxTextFormat_SetEnabled(self, 0);
     GFxTextFormat_SetItalic(self, 0);
-    u16 g = self->unk42;  // src: GUESS (medium) (working copy of the flags word)
-    self->unk40 &= 0xf3;
+    u16 g = self->presentFlags;  // src: GUESS (medium) (working copy of the flags word)
+    self->styleFlags &= 0xf3;
     g &= 0xfbfd;
-    self->unk38 |= 0xff000000;
+    self->color |= 0xff000000;
     g |= 0xc0;
     self->unk3C = 0;
-    self->unk42 = g;
+    self->presentFlags = g;
     GString_Clear(&self->unk18[0]);
-    self->unk42 &= 0xfeff;
+    self->presentFlags &= 0xfeff;
 }
 
 // sub_140dffb60  name: GFxTextFormat::Merge  // src: LE_MAP (?Merge@GFxTextFormat@@QBE?AV1@ABV1@@Z, matched within its source file (tools: small pool), confidence: medium: score 14.3, gap 7.5)
@@ -363,7 +363,7 @@ void GFxTextFormat::SetFontList(Struct_140cfea00* src /* src: GUESS (high) */) {
         void* nameKeyB = ((void* (*)(Struct_140cfea00* p))GString_GetLength)(src);  // src: GUESS (medium) (cached key of incoming name)
         if (nameKeyA != nameKeyB ||
             GString_CompareNoCase((const char*)((self->FontList_pData & ~3ull) + 0xc),
-                                  (const char*)((src->unk00 & ~3ull) + 0xc)) != 0) {
+                                  (const char*)((src->taggedText & ~3ull) + 0xc)) != 0) {
             if (self->pFontHandle != 0) ((void (*)(void* p))GFxFontHandle_Release)(self->pFontHandle);
             self->pFontHandle = 0;
             *flags = *flags & 0xf7ff;
@@ -399,6 +399,6 @@ void GFxTextFormat::SetUnderline(bool enable /* src: GUESS (low) */) {
     Struct_140d403b0* self = (Struct_140d403b0*)this;
     uint8_t v = (uint8_t)(char)self->unk40;
     uint8_t next = enable ? (uint8_t)(v | 4) : (uint8_t)(v & 0xFB);
-    self->unk42 |= 0x40;
+    self->presentMask |= 0x40;
     self->unk40 = (char)next;
 }

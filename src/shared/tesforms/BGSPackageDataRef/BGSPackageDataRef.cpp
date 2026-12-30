@@ -231,7 +231,7 @@ __int64 BGSPackageDataRef::AllocateLocation(Struct_1404539e0* refs /* src: GUESS
     lookupCtx[0] = inRef;
     lookupCtx[1] = refCtx;
     unsigned lookupOut[2];  // src: GUESS (low)
-    unsigned* handle = PackageTarget_GetRef((char*)this->unk18, lookupOut, lookupCtx);  // src: GUESS (medium)
+    unsigned* handle = PackageTarget_GetRef((char*)this->packageTarget, lookupOut, lookupCtx);  // src: GUESS (medium)
 
     TESObjectREFR* target = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, (char**)&target);
@@ -266,7 +266,7 @@ __int64 BGSPackageDataRef::AllocateLocation(Struct_1404539e0* refs /* src: GUESS
 // sub_140453b40  name: BGSPackageDataRef::GetObjectA  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of IAITarget; the LE vtables of the classes with this slot have it there)
 unsigned* BGSPackageDataRef::GetObjectA(unsigned* out /* src: GUESS (high) */, Struct_1404a5a30* ctx /* src: GUESS (medium) */) {
     SKD_FN(140453b40);
-    PackageTarget_GetRef((char*)this->unk18, out, (void**)ctx);
+    PackageTarget_GetRef((char*)this->packageTarget, out, (void**)ctx);
     return out;
 }
 
@@ -276,7 +276,7 @@ long long BGSPackageDataRef::GetAcquireType(Struct_1404a5a30* ctx /* src: GUESS 
     long long result = 0;  // src: GUESS (medium) (returned value)
     RefGuard guard;  // src: GUESS (medium) (scope-owned refcounted pointer)
     unsigned handle;  // src: GUESS (high) (dword handle written via out param)
-    unsigned* resolvedHandle = PackageTarget_GetRef((char*)this->unk18, &handle, (void**)ctx);  // src: GUESS (medium) (handle returned by resolver)
+    unsigned* resolvedHandle = PackageTarget_GetRef((char*)this->packageTarget, &handle, (void**)ctx);  // src: GUESS (medium) (handle returned by resolver)
     guard.p = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(resolvedHandle, &guard.p);
     if (guard.p) {
@@ -291,7 +291,7 @@ unsigned int BGSPackageDataRef::IsValidTarget(Struct_1404a5a30* ctx /* src: GUES
     SKD_FN(140453c00);
     RelGuard guard = {0};  // src: GUESS (medium)
     unsigned handleOut = 0;  // src: GUESS (medium)
-    unsigned* handle = PackageTarget_GetRef((char*)this->unk18, &handleOut, (void**)ctx);  // src: GUESS (medium)
+    unsigned* handle = PackageTarget_GetRef((char*)this->packageTarget, &handleOut, (void**)ctx);  // src: GUESS (medium)
     char* resolved = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &resolved);
     guard.p = resolved;
@@ -323,13 +323,13 @@ unsigned int BGSPackageDataRef::RemapInterruptData(unsigned int expected /* src:
     // `this` is the IPackageData sub-object at +0x8 (retail: BGSPackageDataRef's vtable for IPackageData, slot 0x6); the object is `outer`
     BGSPackageDataRef* outer = reinterpret_cast<BGSPackageDataRef*>(reinterpret_cast<char*>(this) - 0x8);
     // +0x10 holds the inner object that every callee below operates on
-    unsigned int result = PackageTarget_GetTargType((char*)outer->unk18);  // src: GUESS (medium)
+    unsigned int result = PackageTarget_GetTargType((char*)outer->packageTarget);  // src: GUESS (medium)
     if (result == 5) {
-        result = sub_1404a5b80((char*)outer->unk18);
+        result = sub_1404a5b80((char*)outer->packageTarget);
         if (result == expected) {
-            PackageTarget_SetTargType((char*)outer->unk18, 0);
+            PackageTarget_SetTargType((char*)outer->packageTarget, 0);
             int value = *valuePtr;  // src: GUESS (medium)
-            PackageTarget_SetTargReferenceHandle((char*)outer->unk18, (char*)&value);
+            PackageTarget_SetTargReferenceHandle((char*)outer->packageTarget, (char*)&value);
             return expected;  // src: GUESS (low)
         }
     }
@@ -355,7 +355,7 @@ unsigned int BGSPackageDataRef::IsRefAtLocation(Struct_140453db0* args /* src: G
     targContext[1] = args->unk10;
 
     unsigned handleOut = 0;  // src: GUESS (medium) out-param for the handle lookup
-    unsigned* handle = PackageTarget_GetRef((char*)this->unk18, &handleOut, targContext);  // src: GUESS (medium)
+    unsigned* handle = PackageTarget_GetRef((char*)this->packageTarget, &handleOut, targContext);  // src: GUESS (medium)
 
     TESForm* actor = nullptr;  // src: GUESS (medium)
     TESForm* pickedRef = nullptr;  // src: GUESS (low)
@@ -410,7 +410,7 @@ long long BGSPackageDataRef::InternalLoad(TESFile* tesFile /* src: GUESS (medium
         tesFile->NextChunk();
         recordData = (Struct_140453f60_recordData*)TESPackage_CopyPackageTarget(resultBuf, &ptdtChunk);
     }
-    Struct_140453f60_dst* dst = (Struct_140453f60_dst*)this->unk18;  // src: GUESS (medium) (destination record stored at +0x18)
+    Struct_140453f60_dst* dst = (Struct_140453f60_dst*)this->packageTarget;  // src: GUESS (medium) (destination record stored at +0x18)
     _mm_storeu_ps((float*)dst, _mm_loadu_ps((float*)recordData));
     dst->unk10 = recordData->unk10;
     return ((long long (*)(void*))PackageTarget_dtor)(resultBuf);
@@ -440,14 +440,14 @@ void BGSPackageDataRef::AddTagEntry() {
     Struct_1404524f0* manager = BSTSingletonImplicit_QInstance_50ac0();  // src: GUESS (low) global manager singleton
     unsigned hash;  // src: GUESS (medium) low 32 bits of the CRC of the key
     BSCRC32_CRC_8Bytes(&hash, kPackageDataRef2TypeName);
-    char* buckets = (char*)manager->unk1820;  // src: GUESS (medium) bucket array
+    char* buckets = (char*)manager->buckets;  // src: GUESS (medium) bucket array
     if (buckets) {
         // 0x18-byte buckets; index is hash masked by (bucket count - 1)
-        node = (Struct_140454090_node*)(buckets + 0x18ULL * (unsigned long long)(hash & (manager->unk0C - 1)));
+        node = (Struct_140454090_node*)(buckets + 0x18ULL * (unsigned long long)(hash & (manager->bucketCount - 1)));
         if (node->next) {
             while (node->unk00 != kPackageDataRef2TypeName) {
                 node = (Struct_140454090_node*)node->next;
-                if ((char*)node == (char*)manager->unk18)
+                if ((char*)node == (char*)manager->endMarker)
                     goto done;
             }
             {

@@ -5,7 +5,7 @@
 #include <windows.h>
 
 extern "C" long long sub_140575800(Struct_140575800* self /* src: GUESS (medium) */) {
-    volatile long* ctrlBlock = (volatile long*)self->unk08;  // src: GUESS (medium) (pointer at +8 is the control block)
+    volatile long* ctrlBlock = (volatile long*)self->controlBlock;  // src: GUESS (medium) (pointer at +8 is the control block)
     long long released = 0;  // src: GUESS (medium) (value returned by the last dispose step, or 0)
     if (ctrlBlock) {
         released = (unsigned int)_InterlockedExchangeAdd(ctrlBlock + 2, -1);

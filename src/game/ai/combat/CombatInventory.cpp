@@ -1593,11 +1593,11 @@ void CombatInventory::Init() {
     Struct_140823ef0* owner = (Struct_140823ef0*)self->combatController;  // src: GUESS (low)
     Struct_140823ef0_actor* actor;
     unsigned int handle;
-    if (owner->unkC8 != 0) {
-        actor = (Struct_140823ef0_actor*)owner->unkD0;
+    if (owner->hasCachedActor != 0) {
+        actor = (Struct_140823ef0_actor*)owner->cachedActor;
         handle = 0;
     } else {
-        handle = owner->unk28;
+        handle = owner->actorHandle;
         actor = nullptr;
     }
 
@@ -1805,7 +1805,7 @@ float CombatInventory::CalculateMaximumDPS() {
     if (query->unk18 == 0)
         return 0.0f;
     Struct_140824a00_refSlot* refSlot = (Struct_140824a00_refSlot*)query->unk08;  // src: GUESS (low)
-    Struct_140824a00_owner* owner = (Struct_140824a00_owner*)query->unk00;  // src: GUESS (medium)
+    Struct_140824a00_owner* owner = (Struct_140824a00_owner*)query->combatController;  // src: GUESS (medium)
     unsigned keyIdx;  // src: GUESS (medium)
     TESObjectREFR* keyPtr;  // src: GUESS (medium) [retyped keyPtr -> TESObjectREFR: GUESS (confidence: medium), read off the code]
     if (owner->cacheCount) {
@@ -1888,30 +1888,30 @@ float CombatInventory::CalculateItemScore(TESObjectWEAP* self /* src: GUESS (hig
     Struct_140824a00* ctxPtr /* src: GUESS (low) */ = (Struct_140824a00*)this;
     switch (self->formType) {
     case FormType::kSpell:
-        return CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)ctxPtr->unk00, (MagicItem*)self, 4);
+        return CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)ctxPtr->combatController, (MagicItem*)self, 4);
     case FormType::kScroll:
-        return CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)ctxPtr->unk00, (MagicItem*)self, 8);
+        return CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)ctxPtr->combatController, (MagicItem*)self, 8);
     case FormType::kArmor:
-        return CombatInventoryItemShield_CalculateScore_2ddd0((CombatController*)ctxPtr->unk00, self);
+        return CombatInventoryItemShield_CalculateScore_2ddd0((CombatController*)ctxPtr->combatController, self);
     case FormType::kLight:
-        return CombatInventoryItemTorch_CalculateScore_2e420((char*)ctxPtr->unk00);
+        return CombatInventoryItemTorch_CalculateScore_2e420((char*)ctxPtr->combatController);
     case FormType::kWeapon:
         // 0x19D is inside the weaponData blob; no named member covers it
         switch (*(int8_t*)&self->weaponData.animationType) {
         case 7:
         case 9:
-            return CombatInventoryItemRanged_CalculateScore_2d7b0((CombatController*)ctxPtr->unk00, self, extra);
+            return CombatInventoryItemRanged_CalculateScore_2d7b0((CombatController*)ctxPtr->combatController, self, extra);
         case 8:
-            return CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)ctxPtr->unk00, (MagicItem*)self->formEnchanting, 6);
+            return CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)ctxPtr->combatController, (MagicItem*)self->formEnchanting, 6);
         default:
-            return CombatInventoryItemMelee_CalculateScore_2d3c0((CombatController*)ctxPtr->unk00, self);
+            return CombatInventoryItemMelee_CalculateScore_2d3c0((CombatController*)ctxPtr->combatController, self);
         }
     case FormType::kAlchemyItem:
-        return CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)ctxPtr->unk00, (MagicItem*)self, 7);
+        return CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)ctxPtr->combatController, (MagicItem*)self, 7);
     case FormType::kShout: {
         int idx = TESShout_GetHighestVariation((TESShout*)self);  // src: GUESS (medium)
-        CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)ctxPtr->unk00, (MagicItem*)(((Struct_140824f90_self_el*)((Struct_140824f90_self_h*)self)->variations)[(intptr_t)idx].unk00), 5);
-        return CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)ctxPtr->unk00, (MagicItem*)self, 8);
+        CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)ctxPtr->combatController, (MagicItem*)(((Struct_140824f90_self_el*)((Struct_140824f90_self_h*)self)->variations)[(intptr_t)idx].unk00), 5);
+        return CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)ctxPtr->combatController, (MagicItem*)self, 8);
     }
     default:
         return 0.0f;
@@ -2363,12 +2363,12 @@ void CombatInventory::UpdateInventory() {
     Struct_140823ef0* baseForm = (Struct_140823ef0*)j->combatController;  // src: GUESS (medium)
     char* actor;
     uint32_t handle;
-    if (baseForm->unkC8) {
-        actor = (char*)baseForm->unkD0;
+    if (baseForm->hasCachedActor) {
+        actor = (char*)baseForm->cachedActor;
         chosenActor = (Struct_140825f10_actorCopy*)actor;
         handle = 0;
     } else {
-        handle = baseForm->unk28;
+        handle = baseForm->actorHandle;
         actor = nullptr;
         chosenActor = 0;
     }
@@ -2860,11 +2860,11 @@ bool CombatInventory::AddMeleeWeapon(TESObjectWEAP* target /* src: GUESS (low) *
     unsigned handleKey;  // src: GUESS (low)
     char* handleOut[2];  // src: GUESS (low)
 
-    if (owner->unkC8) {
-        targetRef = (Actor*)owner->unkD0;
+    if (owner->hasCachedActor) {
+        targetRef = (Actor*)owner->cachedActor;
         handleId = 0;
     } else {
-        handleId = owner->unk28;
+        handleId = owner->actorHandle;
         targetRef = 0;
     }
     handleKey = handleId;
@@ -2912,11 +2912,11 @@ bool CombatInventory::AddRangedWeapon(TESObjectWEAP* target /* src: GUESS (low) 
     volatile CombatInventoryItemRanged* signal = 0;  // src: GUESS (medium)
     char* refObj;  // src: GUESS (medium)
     int handleId;  // src: GUESS (medium)
-    if (obj->unkC8) {
-        refObj = (char*)obj->unkD0;
+    if (obj->hasCachedActor) {
+        refObj = (char*)obj->cachedActor;
         handleId = 0;
     } else {
-        handleId = obj->unk28;
+        handleId = obj->actorHandle;
         refObj = 0;
     }
     // splitlocal_fix: retail stack record rsp+0x50..0x60 {handleKey +0x0, heldRef +0x8} as ONE object (were separate locals)
@@ -2977,11 +2977,11 @@ __int64 CombatInventory::AddArmor(TESObjectARMO* target /* src: GUESS (medium) *
     char* holder[2];  // src: GUESS (low)
     unsigned handleIdCopy;  // src: GUESS (low) (copy of handleId for sub_1402676c0)
 
-    if (owner->unkC8) {
-        refObj = (char*)owner->unkD0;
+    if (owner->hasCachedActor) {
+        refObj = (char*)owner->cachedActor;
         handleIdCopy = 0;
     } else {
-        handleIdCopy = owner->unk28;
+        handleIdCopy = owner->actorHandle;
         refObj = 0;
     }
     handleId = handleIdCopy;
@@ -3026,11 +3026,11 @@ char CombatInventory::AddTorch(TESObjectLIGH* target /* src: GUESS (low) */) {
     volatile int* torchItem = 0;  // src: GUESS (medium) CombatInventoryItemTorch built by the factory
     unsigned handleId;  // src: GUESS (low) handle id from actor
     char* handleObj;  // src: GUESS (low) object paired with handleId
-    if (actor->unkC8) {
-        handleObj = (char*)actor->unkD0;
+    if (actor->isAttackerCached) {
+        handleObj = (char*)actor->cachedAttacker;
         handleId = 0;
     } else {
-        handleId = actor->unk28;
+        handleId = actor->attackerHandle;
         handleObj = 0;
     }
     HandleSlot handle;  // src: GUESS (medium) handle passed to BSPointerHandle::get
@@ -3073,11 +3073,11 @@ unsigned char CombatInventory::AddSpell(MagicItem* target /* src: GUESS (medium)
             char* guardRef = 0;  // src: GUESS (low)
             char* hpBase;  // src: GUESS (low)
             int hpCount;  // src: GUESS (low)
-            if (itemData->unkC8) {
-                hpBase = (char*)itemData->unkD0;
+            if (itemData->isAttackerCached) {
+                hpBase = (char*)itemData->cachedAttacker;
                 hpCount = 0;
             } else {
-                hpCount = itemData->unk28;
+                hpCount = itemData->attackerHandle;
                 hpBase = 0;
             }
             Pair_140827cd0 hp;
@@ -3128,11 +3128,11 @@ bool CombatInventory::AddStaff(TESObjectWEAP* target /* src: GUESS (medium) */) 
     char* resolved = 0;  // src: GUESS (medium) helper output held by RefHold_140827fb0
     Actor* obj;  // src: GUESS (medium) object used for the flag check [retyped obj -> Actor: GUESS (confidence: medium), read off the code]
     unsigned formId;  // src: GUESS (medium) id copied into Key
-    if (holder->unkC8) {
-        obj = (Actor*)holder->unkD0;
+    if (holder->isAttackerCached) {
+        obj = (Actor*)holder->cachedAttacker;
         formId = 0;
     } else {
-        formId = holder->unk28;
+        formId = holder->attackerHandle;
         obj = 0;
     }
     Key k;  // src: GUESS (medium) lookup key passed by address
@@ -3187,11 +3187,11 @@ float* CombatInventory::CreateMagicInventoryItem(unsigned clipFlags /* src: GUES
     CombatMagicItemData_ctor((CombatMagicItemData*)rec.head, owner, (CombatController*)*((char**)this));
     if (CombatMagicItemData_GatherData((CombatMagicItemData*)rec.head)) {
         Struct_140827b50* actor = (Struct_140827b50*)*((char**)this);  // src: GUESS (medium) (actor object accessed by offset)
-        if (actor->unkC8) {
-            helper = (Struct_140828180_helper*)actor->unkD0;
+        if (actor->isAttackerCached) {
+            helper = (Struct_140828180_helper*)actor->cachedAttacker;
             handle = 0;
         } else {
-            handle = actor->unk28;
+            handle = actor->attackerHandle;
             helper = nullptr;
         }
         if (handle) {
@@ -3225,11 +3225,11 @@ void CombatInventory::DetermineEquipment() {
     Struct_140823ef0* owner = (Struct_140823ef0*)*object;  // src: GUESS (medium) (object read from a1)
     char* refA;  // src: GUESS (medium) (first handle's resolved ref)
     unsigned int handleA;  // src: GUESS (medium) (first handle id)
-    if (owner->unkC8) {
-        refA = (char*)owner->unkD0;
+    if (owner->hasCachedActor) {
+        refA = (char*)owner->cachedActor;
         handleA = 0;
     } else {
-        handleA = owner->unk28;
+        handleA = owner->actorHandle;
         refA = nullptr;
     }
     HandleLookup lookup1 = {handleA, 0, refA};
@@ -3243,7 +3243,7 @@ void CombatInventory::DetermineEquipment() {
 
     char* refB;  // src: GUESS (medium) (second handle's resolved ref)
     unsigned int handleB;  // src: GUESS (medium) (second handle id)
-    if (owner->unkC8) {
+    if (owner->hasCachedActor) {
         refB = (char*)owner->unkD8;
         handleB = 0;
     } else {
@@ -3386,13 +3386,13 @@ void CombatInventory::DetermineEquipment() {
                                 CostInfo ci = {0xFFFFFFFF, 0.0f};
                                 if (((CombatInventoryItem*)item)->GetResource((void*)&ci)) {
                                     Struct_140824bb0* entry = CombatInventoryResourceManager_GetActorValueEntry((char*)&ctx1, (char*)item, ci.id);
-                                    float unk08 = entry->unk08;
-                                    if (ci.cost * ctx1.mult1 >= unk08 && ci.cost >= ctx1.mult2 * entry->unk0C) {
+                                    float unk08 = entry->remainingAmount;
+                                    if (ci.cost * ctx1.mult1 >= unk08 && ci.cost >= ctx1.mult2 * entry->maxAmount) {
                                         IAllocatorFunctor_1408283a0 f;
                                         PushScrapArray(arr2, item, f);
                                         goto next_item_1;
                                     }
-                                    entry->unk08 = unk08 - ci.cost;
+                                    entry->remainingAmount = unk08 - ci.cost;
                                 }
                                 CombatEquipment_AddItem(slot1, (char*)item);
                                 uint64_t keySlot;
@@ -3424,13 +3424,13 @@ void CombatInventory::DetermineEquipment() {
                 CostInfo ci = {0xFFFFFFFF, 0.0f};
                 if (((CombatInventoryItem*)item)->GetResource((void*)&ci)) {
                     Struct_140824bb0* resourceEntry = CombatInventoryResourceManager_GetActorValueEntry((char*)&ctx1, (char*)item, ci.id);
-                    float unk08 = resourceEntry->unk08;
-                    if (ci.cost * ctx1.mult1 >= unk08 && ci.cost >= ctx1.mult2 * resourceEntry->unk0C) {
+                    float unk08 = resourceEntry->remainingAmount;
+                    if (ci.cost * ctx1.mult1 >= unk08 && ci.cost >= ctx1.mult2 * resourceEntry->maxAmount) {
                         IAllocatorFunctor_1408283a0 f;
                         PushScrapArray(arr2, item, f);
                         continue;
                     }
-                    resourceEntry->unk08 = unk08 - ci.cost;
+                    resourceEntry->remainingAmount = unk08 - ci.cost;
                 }
                 CombatEquipment_AddItem(slot1, (char*)item);
                 uint64_t keySlot;
@@ -3449,10 +3449,10 @@ void CombatInventory::DetermineEquipment() {
                 CostInfo ci = {0xFFFFFFFF, 0.0f};
                 if (((CombatInventoryItem*)item)->GetResource((void*)&ci)) {
                     Struct_140824bb0* lastResourceEntry = CombatInventoryResourceManager_GetActorValueEntry((char*)&ctx1, (char*)item, ci.id);
-                    float unk08 = lastResourceEntry->unk08;
-                    if (unk08 != lastResourceEntry->unk04)
+                    float unk08 = lastResourceEntry->remainingAmount;
+                    if (unk08 != lastResourceEntry->initialAmount)
                         continue;
-                    lastResourceEntry->unk08 = unk08 - ci.cost;
+                    lastResourceEntry->remainingAmount = unk08 - ci.cost;
                 }
                 CombatEquipment_AddItem(slot1, (char*)item);
                 uint64_t keySlot;
@@ -3509,13 +3509,13 @@ void CombatInventory::DetermineEquipment() {
                                 CostInfo ci = {0xFFFFFFFF, 0.0f};
                                 if (((CombatInventoryItem*)item)->GetResource((void*)&ci)) {
                                     Struct_140824bb0* scoredResourceEntry = CombatInventoryResourceManager_GetActorValueEntry((char*)&ctx2, (char*)item, ci.id);
-                                    float unk08 = scoredResourceEntry->unk08;
-                                    if (ci.cost * ctx2.mult1 >= unk08 && ci.cost >= ctx2.mult2 * scoredResourceEntry->unk0C) {
+                                    float unk08 = scoredResourceEntry->remainingAmount;
+                                    if (ci.cost * ctx2.mult1 >= unk08 && ci.cost >= ctx2.mult2 * scoredResourceEntry->maxAmount) {
                                         IAllocatorFunctor_1408283a0 f;
                                         PushScrapArray(arr2, item, f);
                                         goto next_item_2;
                                     }
-                                    scoredResourceEntry->unk08 = unk08 - ci.cost;
+                                    scoredResourceEntry->remainingAmount = unk08 - ci.cost;
                                 }
                                 CombatEquipment_AddItem(slot2, (char*)item);
                                 uint64_t keySlot;
@@ -3547,13 +3547,13 @@ void CombatInventory::DetermineEquipment() {
                 CostInfo ci = {0xFFFFFFFF, 0.0f};
                 if (((CombatInventoryItem*)item)->GetResource((void*)&ci)) {
                     Struct_140824bb0* scoredResourceLater = CombatInventoryResourceManager_GetActorValueEntry((char*)&ctx2, (char*)item, ci.id);
-                    float unk08 = scoredResourceLater->unk08;
-                    if (ci.cost * ctx2.mult1 >= unk08 && ci.cost >= ctx2.mult2 * scoredResourceLater->unk0C) {
+                    float unk08 = scoredResourceLater->remainingAmount;
+                    if (ci.cost * ctx2.mult1 >= unk08 && ci.cost >= ctx2.mult2 * scoredResourceLater->maxAmount) {
                         IAllocatorFunctor_1408283a0 f;
                         PushScrapArray(arr2, item, f);
                         continue;
                     }
-                    scoredResourceLater->unk08 = unk08 - ci.cost;
+                    scoredResourceLater->remainingAmount = unk08 - ci.cost;
                 }
                 CombatEquipment_AddItem(slot2, (char*)item);
                 uint64_t keySlot;
@@ -3572,10 +3572,10 @@ void CombatInventory::DetermineEquipment() {
                 CostInfo ci = {0xFFFFFFFF, 0.0f};
                 if (((CombatInventoryItem*)item)->GetResource((void*)&ci)) {
                     Struct_140824bb0* lastScoredEntry = CombatInventoryResourceManager_GetActorValueEntry((char*)&ctx2, (char*)item, ci.id);
-                    float unk08 = lastScoredEntry->unk08;
-                    if (unk08 != lastScoredEntry->unk04)
+                    float unk08 = lastScoredEntry->remainingAmount;
+                    if (unk08 != lastScoredEntry->initialAmount)
                         continue;
-                    lastScoredEntry->unk08 = unk08 - ci.cost;
+                    lastScoredEntry->remainingAmount = unk08 - ci.cost;
                 }
                 CombatEquipment_AddItem(slot2, (char*)item);
                 uint64_t keySlot;

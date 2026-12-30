@@ -73,7 +73,7 @@ static_assert(offsetof(BSImagespaceShaderWaterSmoothHeightmap, effectParams) == 
 static_assert(offsetof(BSImagespaceShaderWaterSmoothHeightmap, effectTextures) == 0xD0, "BSImagespaceShaderWaterSmoothHeightmap layout");
 static_assert(offsetof(BSImagespaceShaderWaterSmoothHeightmap, effectInputs) == 0xE8, "BSImagespaceShaderWaterSmoothHeightmap layout");
 static_assert(offsetof(BSImagespaceShaderWaterSmoothHeightmap, effectOutput) == 0x100, "BSImagespaceShaderWaterSmoothHeightmap layout");
-static_assert(offsetof(BSImagespaceShaderWaterSmoothHeightmap, unk88) == 0x118, "BSImagespaceShaderWaterSmoothHeightmap layout");
+static_assert(offsetof(BSImagespaceShaderWaterSmoothHeightmap, usesDynamicResolution) == 0x118, "BSImagespaceShaderWaterSmoothHeightmap layout");
 static_assert(offsetof(BSImagespaceShaderWaterSmoothHeightmap, pad89) == 0x119, "BSImagespaceShaderWaterSmoothHeightmap layout");
 static_assert(offsetof(BSImagespaceShaderWaterSmoothHeightmap, pad8A) == 0x11A, "BSImagespaceShaderWaterSmoothHeightmap layout");
 static_assert(offsetof(BSImagespaceShaderWaterSmoothHeightmap, pad8C) == 0x11C, "BSImagespaceShaderWaterSmoothHeightmap layout");

@@ -332,7 +332,7 @@ char ImageSpaceEffectVolumetricLighting::SetupConstantBuffer() {
     float nearDist = settings->viewFrustum.fNear;
     float farDist = settings->viewFrustum.fFar;
 
-    float invCount = one / (float)shadowScene->unk140;
+    float invCount = one / (float)shadowScene->splitCount;
     float p = crt_powf(maxDist / nearDist, invCount);
     float half = kFloat_0p5_copy2;
     float split = (p * nearDist) * (one - half) + (((maxDist - nearDist) * invCount + nearDist) * half);
@@ -344,7 +344,7 @@ char ImageSpaceEffectVolumetricLighting::SetupConstantBuffer() {
     float offY = g_HighProcessData_ctor_float + g_BSGraphics_UpdateCameraState_float_2;
     float offZ = g_HighProcessData_ctor_float_2 + g_BSGraphics_UpdateCameraState_float_3;
 
-    uint32_t count = shadowScene->unk140;
+    uint32_t count = shadowScene->splitCount;
     uint32_t limit = count < 2u ? count : 2u;
     if (limit != 0) {
         uint32_t i = 0;
@@ -382,7 +382,7 @@ char ImageSpaceEffectVolumetricLighting::SetupConstantBuffer() {
             memcpy_s(dst, 0x30, &matB, 0x30);
 
             ++i;
-            uint32_t curCount = shadowScene->unk140;
+            uint32_t curCount = shadowScene->splitCount;
             uint32_t curLimit = curCount < 2u ? curCount : 2u;
             if (i >= curLimit)
                 break;

@@ -109,7 +109,7 @@ char** BSScript__Internal__AutoPropSetFunction::GetPropertyValue(int useGlobal /
 unsigned BSScript__Internal__AutoPropSetFunction::Call(long long* stack /* src: GUESS (low) */, SkyrimScript__Logger* outResult /* src: GUESS (low) */, char* vm) {
     SKD_FN(1414d6f00);
     bool ok = false;  // src: GUESS (medium) set when the object variable was found and written
-    Struct_1414d6f00_varBase* varBase = (Struct_1414d6f00_varBase*)*(char**)&((Struct_14149e920*)(*stack))->unk60;  // src: GUESS (medium)
+    Struct_1414d6f00_varBase* varBase = (Struct_1414d6f00_varBase*)*(char**)&((Struct_14149e920*)(*stack))->topFrame;  // src: GUESS (medium)
     Var* var = (Var*)&varBase->unk28;  // src: GUESS (medium) variable slot inside the frame
 
     if (var->IsObject() && var->IsNotNull()) {

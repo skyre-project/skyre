@@ -212,7 +212,7 @@ MovementAgentActorState* MovementAgentActorState::Construct_1411ca500() {
     this->__vftable_IMovementPlannerAgent_ = MovementAgentActorState_vftable_IMovementPlannerAgent;
     (*(void**)&static_cast<IMovementSetState&>(*this)) = MovementAgentActorState_vftable_IMovementSetState;
     (*(void**)&static_cast<IMovementQueryState&>(*this)) = MovementAgentActorState_vftable_IMovementQueryState;
-    this->unk30 = 0;
+    this->currentFaceTargetType = 0;
     this->currentFaceTargetPoint.x = NiPoint3_INFINITY_POINT3;
     this->currentFaceTargetPoint.y = g_ConstructElem34Range_float;
     this->currentFaceTargetPoint.z = g_ConstructElem34Range_float_2;
@@ -379,7 +379,7 @@ void MovementAgentActorState::SetFaceTarget(int* arNewFaceTargetC /* name src: F
     BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
     LockRelease g;
     g.p = lock;
-    *(int*)(uint64_t*)&((MovementAgentActorState*)&((Struct_1411cac80_a1_b*)agentState)[-1].unk00[0])->unk30 = arNewFaceTargetC[0];
+    *(int*)(uint64_t*)&((MovementAgentActorState*)&((Struct_1411cac80_a1_b*)agentState)[-1].unk00[0])->currentFaceTargetType = arNewFaceTargetC[0];
     ((Struct_1411cac80_a1*)agentState)->unk20 = arNewFaceTargetC[4];
     ((Struct_1411cac80_a1*)agentState)->unk14 = arNewFaceTargetC[1];
     ((Struct_1411cac80_a1*)agentState)->unk18 = arNewFaceTargetC[2];
@@ -388,7 +388,7 @@ void MovementAgentActorState::SetFaceTarget(int* arNewFaceTargetC /* name src: F
     ((Struct_1411cac80_unk40*)(((Struct_1411cac80_a1*)agentState)->rotationParameters))->maxRotationSpeedMult = afMaxRotationSpeedMultC;
     ((Struct_1411cac80_unk40*)(((Struct_1411cac80_a1*)agentState)->rotationParameters))->rotationAcceleration = afNormalizedRotationAccelerationC;
     if (((Struct_1411cac80_a1*)agentState)->faceState != 2) {
-        if (!BSPathingFaceTarget_HasFaceTarget((char*)(uint64_t*)&((MovementAgentActorState*)&((Struct_1411cac80_a1_b*)agentState)[-1].unk00[0])->unk30))
+        if (!BSPathingFaceTarget_HasFaceTarget((char*)(uint64_t*)&((MovementAgentActorState*)&((Struct_1411cac80_a1_b*)agentState)[-1].unk00[0])->currentFaceTargetType))
             *(int*)(float*)&((MovementAgentActorState*)&((Struct_1411cac80_a1_b*)agentState)[-1].unk00[0])->state = 0;
     }
 }
@@ -427,7 +427,7 @@ bool MovementAgentActorState::IsMovementBlocked() {
 // sub_1411cade0: calls sub_1412441c0(a1+0x30), two float vcalls (slot 1) from a1->[0x60], then two uint vcalls (slot 4)
 long long MovementAgentActorState::SaveGame(PathingStreamSaveGame* target /* src: GUESS (low) */) {
     SKD_FN(1411cade0);
-    BSPathingFaceTarget_Write(&this->unk30, target);
+    BSPathingFaceTarget_Write(&this->currentFaceTargetType, target);
     ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(target))->DoWrite_1)(target, this->parameters->maxRotationSpeed);
     ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(target))->DoWrite_1)(target, this->parameters->angleAcceleration);
     ((void (*)(void*, unsigned))(*(PathingStreamSaveGame_vtbl**)(target))->DoWrite_4)(target, this->state);
@@ -439,7 +439,7 @@ long long MovementAgentActorState::SaveGame(PathingStreamSaveGame* target /* src
 unsigned int MovementAgentActorState::LoadGame(PathingStreamLoadGame* query /* src: GUESS (medium) */) {
     SKD_FN(1411cae50);
     PathingStreamLoadGame* obj = query;  // src: GUESS (medium)
-    BSPathingFaceTarget_Read(&this->unk30, query);
+    BSPathingFaceTarget_Read(&this->currentFaceTargetType, query);
     // slot 1 (+0x8) takes a pointer derived from unk60 treated as an integer; the raw arithmetic is kept as-is
     ((void (*)(void*, long long))(*(PathingStreamLoadGame_vtbl**)obj)->DoRead_1)(obj, (long long)this->parameters + 0x1c);
     // query count at slot 0x98 gates the second fetch

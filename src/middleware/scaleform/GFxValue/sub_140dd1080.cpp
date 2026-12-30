@@ -23,7 +23,7 @@ extern "C" void sub_140dd1080(GASFnCall* fnCall) {
         void* imeManager = (*(void* (**)(void*, unsigned))((char*)movieRoot->unk10 + 0x18))(&movieRoot->unk10, 0x1b);
         Struct_140d0cbf0* constStringNode = (Struct_140d0cbf0*)GASStringManager_CreateConstStringNode(
             *(char**)&fnCall->Env->StringContext_pContext->StringManager, "UNKNOWN", 7, 0);
-        ++constStringNode->unk10;
+        ++constStringNode->refCount;
         if (imeManager) {
             void* manager = (*(void* (**)(void*))(*(char**)imeManager + 0x10))(imeManager);
             GASString_assign((long long*)&constStringNode, (char*)manager);
@@ -33,8 +33,8 @@ extern "C" void sub_140dd1080(GASFnCall* fnCall) {
             GASValue_DropRefs(resultValue);
         resultValue->T = 5;
         resultValue->payload = constStringNode;
-        ++constStringNode->unk10;
-        if (--constStringNode->unk10 == 0)
+        ++constStringNode->refCount;
+        if (--constStringNode->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)constStringNode);
         if (imeManager)
             RefCountImpl_Release(imeManager);

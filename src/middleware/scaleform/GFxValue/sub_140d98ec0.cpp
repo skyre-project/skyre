@@ -26,8 +26,8 @@ extern "C" void sub_140d98ec0(GFxEditTextCharacter* self, const unsigned short* 
     if (unk118->unk180) {
         GDocView_ReplaceTextA((char*)unk118, text, startPos, endPos, strLen);
         Struct_140d8f0a0* documentView = (Struct_140d8f0a0*)self->textDocView;
-        if (documentView->unk180) {
-            unsigned long long textLength = StyledText_GetTextLength((char*)documentView->unk10);
+        if (documentView->editorKit) {
+            unsigned long long textLength = StyledText_GetTextLength((char*)documentView->styledText);
             if (GFxTextEditorKit_GetCursorPos(((Struct_140d98ec0_unk118*)self->textDocView)->unk180) > textLength)
                 GFxTextEditorKit_SetCursorPos(((Struct_140d98ec0_unk118*)self->textDocView)->unk180, textLength, 0);
         }

@@ -1257,10 +1257,10 @@ long long InventoryMenu::ItemSelect(FxDelegateArgs* self /* src: GUESS (low) */)
     if (!self->_numArgs)
         return InventoryMenu_DoItemSelect(target, 0);
     Struct_140926900* data = (Struct_140926900*)*(char**)&self->_args;  // src: GUESS (medium)
-    unsigned int flags = data->unk08 & 0x8f;  // src: GUESS (medium)
+    unsigned int flags = data->valueType & 0x8f;  // src: GUESS (medium)
     if ((unsigned char)flags != 3)
         return InventoryMenu_DoItemSelect(target, 0);
-    double value = data->unk10;  // src: GUESS (medium)
+    double value = data->numberValue;  // src: GUESS (medium)
     // Exact 0.0 and 1.0 select the two special callees.
     if (value == 0.0)
         return InventoryMenu_DoItemSelect(target, ((long long (*)())BGSEquipSlot_GetRightHandSlot)());
@@ -1425,8 +1425,8 @@ void InventoryMenu::ItemCardListCallback(FxDelegateArgs* self) {
     sub_140946260(menu->itemList, &removeHandle);
 
     Struct_140926900* firstArg = (Struct_140926900*)(*(char**)&self->_args);
-    if ((firstArg->unk08 & 0x8F) == 3) {
-        double unk10 = firstArg->unk10;
+    if ((firstArg->valueType & 0x8F) == 3) {
+        double unk10 = firstArg->numberValue;
         if (unk10 < (double)(unsigned int)arr.size) {
             InventoryEntryData* soulGem = (InventoryEntryData*)arr.data[(uint32_t)unk10];  // src: GUESS (confidence: low) (read off the code: v7 -> InventoryEntryData)
             InventoryEntryData* innerPointer = ((InventoryEntryData * (*)(void* a1)) ItemList_GetSelectedEntry)(menu->itemList);

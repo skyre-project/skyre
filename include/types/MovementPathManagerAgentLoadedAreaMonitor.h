@@ -48,7 +48,7 @@ struct MovementPathManagerAgentLoadedAreaMonitor : public MovementPathManagerAge
 
     int32_t myID;                             // 20  std::int32_t  // src: FO4_PDB (confidence: high) MovementPathManagerAgentLoadedAreaMonitor::MyID (Activate stores the movement state numeric ID in it in both games)
     unsigned char _pad_24[0x4];
-    void* unk28;                              // 28
+    void* pathingSolution;                    // 28  // src: GUESS (confidence: medium) (reference to the path solution, written to the save as such)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD MovementPathManagerAgentLoadedAreaMonitor* Construct();           // sub_141227560
@@ -69,4 +69,4 @@ static_assert(offsetof(MovementPathManagerAgentLoadedAreaMonitor, _refCount) == 
 static_assert(offsetof(MovementPathManagerAgentLoadedAreaMonitor, movementState) == 0x10, "MovementPathManagerAgentLoadedAreaMonitor layout");
 static_assert(offsetof(MovementPathManagerAgentLoadedAreaMonitor, __vftable_IMovementPathManagerAgent_) == 0x18, "MovementPathManagerAgentLoadedAreaMonitor layout");
 static_assert(offsetof(MovementPathManagerAgentLoadedAreaMonitor, myID) == 0x20, "MovementPathManagerAgentLoadedAreaMonitor layout");
-static_assert(offsetof(MovementPathManagerAgentLoadedAreaMonitor, unk28) == 0x28, "MovementPathManagerAgentLoadedAreaMonitor layout");
+static_assert(offsetof(MovementPathManagerAgentLoadedAreaMonitor, pathingSolution) == 0x28, "MovementPathManagerAgentLoadedAreaMonitor layout");

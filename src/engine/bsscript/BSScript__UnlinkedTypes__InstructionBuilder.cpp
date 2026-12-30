@@ -122,9 +122,9 @@ void BSScript__UnlinkedTypes__InstructionBuilder::Destruct_1414d8fc0() {
     Struct_1414d8fc0* self /* src: GUESS (high) */ = (Struct_1414d8fc0*)this;
     char active = self->unk20;  // src: GUESS (medium) (+0x20 active flag)
     if (active) {
-        if (self->unk0C) {
-            self->unk0C = 0;
-            Opaque_1414d8fc0_pending* pendingHolder = (Opaque_1414d8fc0_pending*)*(void**)&self->unk28;  // src: GUESS (medium) (+0x28 pending array)
+        if (self->mayBePropertyCall) {
+            self->mayBePropertyCall = 0;
+            Opaque_1414d8fc0_pending* pendingHolder = (Opaque_1414d8fc0_pending*)*(void**)&self->pendingArguments;  // src: GUESS (medium) (+0x28 pending array)
             FS fname;
             BSFixedString_ctor_b1040(&fname.h, InputEvent_QUserEvent_7eed0());
             BSScript_ByteCode_Argument_GetStringLiteral(pendingHolder, &fname.h);
@@ -136,11 +136,11 @@ void BSScript__UnlinkedTypes__InstructionBuilder::Destruct_1414d8fc0() {
                 int propLen = (int)nameLen - 4;  // src: GUESS (medium) (length without "::" and suffix)
                 const char* suffix = opName + (unsigned)propLen;  // src: GUESS (medium) (_get/_set suffix)
                 if (!_stricmp(suffix, "_get")) {
-                    self->unk08 = 0x1C;
+                    self->opcode = 0x1C;
                 } else if (!_stricmp(suffix, "_set")) {
-                    self->unk08 = 0x1D;
+                    self->opcode = 0x1D;
                 }
-                if (self->unk08 != 0x17) {
+                if (self->opcode != 0x17) {
                     BSScript_UnlinkedTypes_InstructionBuilder_RevertAllArguments(self);
                     char propBuf[1048];  // src: GUESS (medium) (property name copy)
                     strncpy_s(propBuf, (unsigned)(propLen - 2) + 1ULL, opName + 2, (unsigned)(propLen - 2));
@@ -151,21 +151,21 @@ void BSScript__UnlinkedTypes__InstructionBuilder::Destruct_1414d8fc0() {
                         ValueTmp propVal;  // src: GUESS (low) (temporary value for the arg)
                         InstructionStream_AppendArg(self, BSScript_ByteCode_Argument_CreateStringLiteral(&propVal, &propName.h));  // src: GUESS (low)
                     }
-                    InstructionStream_AppendArg(self, ((Struct_1414d8fc0_unk28*)self->unk28)->objectArgument);
-                    Struct_1414d8fc0_pending* pending = (Struct_1414d8fc0_pending*)*(char**)&self->unk28;  // src: GUESS (medium) (pending array base)
-                    InstructionStream_AppendArg(self, self->unk08 == 0x1C ? (char*)&pending->destArgument : (char*)&pending->valueArgument);
+                    InstructionStream_AppendArg(self, ((Struct_1414d8fc0_unk28*)self->pendingArguments)->objectArgument);
+                    Struct_1414d8fc0_pending* pending = (Struct_1414d8fc0_pending*)*(char**)&self->pendingArguments;  // src: GUESS (medium) (pending array base)
+                    InstructionStream_AppendArg(self, self->opcode == 0x1C ? (char*)&pending->destArgument : (char*)&pending->valueArgument);
                 }
             }
             active = self->unk20;
         }
     }
     if (!active) {
-        self->unk08 = 0;
+        self->opcode = 0;
         BSScript_UnlinkedTypes_InstructionBuilder_RevertAllArguments(self);
     }
-    *(int*)self->unk18 = self->unk08;
-    ((Struct_1414d8fc0_unk18*)self->unk18)->argumentCount = *(unsigned short*)&self->unk10;
-    BSTArray_Value_Destroy(&self->unk28);
+    *(int*)self->unk18 = self->opcode;
+    ((Struct_1414d8fc0_unk18*)self->unk18)->argumentCount = *(unsigned short*)&self->argumentCount;
+    BSTArray_Value_Destroy(&self->pendingArguments);
 }
 
 // sub_1414d92b0  name: BSScript::UnlinkedTypes::InstructionBuilder::RevertAllArguments  // src: LE_MAP (?RevertAllArguments@InstructionBuilder@UnlinkedTypes@BSScript@@AAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -178,8 +178,8 @@ void BSScript__UnlinkedTypes__InstructionBuilder::RevertAllArguments() {
     Struct_1414d92b0_argList* argList = (Struct_1414d92b0_argList*)cursor->builder;  // src: GUESS (medium)
     Struct_1414d92b0_block* block = argList->tailBlock;  // src: GUESS (medium)
     if (block) {
-        argList->argumentCount -= cursor->unk10;
-        unsigned pendingLeft = cursor->unk10;  // src: GUESS (medium)
+        argList->argumentCount -= cursor->argumentCount;
+        unsigned pendingLeft = cursor->argumentCount;  // src: GUESS (medium)
         unsigned long long* dropBlock = 0;  // src: GUESS (medium)
         while (pendingLeft) {
             if (dropBlock) {
@@ -189,7 +189,7 @@ void BSScript__UnlinkedTypes__InstructionBuilder::RevertAllArguments() {
                 ((Struct_1414d92b0_unk00*)cursor->builder)->tailNextLink = &block->next;
                 ScrapHeap_Deallocate(*(void**)cursor->builder, dropBlock);
                 ((Struct_1414d92b0_unk00*)cursor->builder)->tailBlock = (char*)block;
-                pendingLeft = cursor->unk10;
+                pendingLeft = cursor->argumentCount;
             }
             unsigned blockUsed = block->blockUsed;  // src: GUESS (medium)
             unsigned long long* keepBlock = (unsigned long long*)block;  // src: GUESS (medium)
@@ -201,8 +201,8 @@ void BSScript__UnlinkedTypes__InstructionBuilder::RevertAllArguments() {
             dropBlock = keepBlock;
             block->blockUsed = blockUsed - take;
             char* entries = (char*)block->entries;  // src: GUESS (medium)
-            cursor->unk10 -= take;
-            pendingLeft = cursor->unk10;
+            cursor->argumentCount -= take;
+            pendingLeft = cursor->argumentCount;
             unsigned* entry = (unsigned*)(entries + 0xCull * (blockUsed - 1));  // src: GUESS (low)
             if (take) {
                 do {
@@ -211,7 +211,7 @@ void BSScript__UnlinkedTypes__InstructionBuilder::RevertAllArguments() {
                     if ((unsigned)(*entry - 1) <= 1) BSFixedString_Release(entry + 1);
                     entry -= 3;
                 } while (take);
-                pendingLeft = cursor->unk10;
+                pendingLeft = cursor->argumentCount;
             }
         }
     }

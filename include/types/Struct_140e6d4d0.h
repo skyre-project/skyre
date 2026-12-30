@@ -11,9 +11,9 @@
 
 struct Struct_140e6d4d0 {
     int64_t unk00;                            // 00  std::int64_t
-    int64_t unk08;                            // 08  std::int64_t
+    int64_t hashMask;                         // 08  std::int64_t  // src: GUESS (confidence: medium) (table size minus one)
 };
 
 static_assert(sizeof(Struct_140e6d4d0) == 0x10, "Struct_140e6d4d0 layout");
 static_assert(offsetof(Struct_140e6d4d0, unk00) == 0x00, "Struct_140e6d4d0 layout");
-static_assert(offsetof(Struct_140e6d4d0, unk08) == 0x08, "Struct_140e6d4d0 layout");
+static_assert(offsetof(Struct_140e6d4d0, hashMask) == 0x08, "Struct_140e6d4d0 layout");

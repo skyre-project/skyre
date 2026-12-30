@@ -74,7 +74,7 @@ static_assert(offsetof(BSImagespaceShaderISWaterBlend, effectParams) == 0xB8, "B
 static_assert(offsetof(BSImagespaceShaderISWaterBlend, effectTextures) == 0xD0, "BSImagespaceShaderISWaterBlend layout");
 static_assert(offsetof(BSImagespaceShaderISWaterBlend, effectInputs) == 0xE8, "BSImagespaceShaderISWaterBlend layout");
 static_assert(offsetof(BSImagespaceShaderISWaterBlend, effectOutput) == 0x100, "BSImagespaceShaderISWaterBlend layout");
-static_assert(offsetof(BSImagespaceShaderISWaterBlend, unk88) == 0x118, "BSImagespaceShaderISWaterBlend layout");
+static_assert(offsetof(BSImagespaceShaderISWaterBlend, usesDynamicResolution) == 0x118, "BSImagespaceShaderISWaterBlend layout");
 static_assert(offsetof(BSImagespaceShaderISWaterBlend, pad89) == 0x119, "BSImagespaceShaderISWaterBlend layout");
 static_assert(offsetof(BSImagespaceShaderISWaterBlend, pad8A) == 0x11A, "BSImagespaceShaderISWaterBlend layout");
 static_assert(offsetof(BSImagespaceShaderISWaterBlend, pad8C) == 0x11C, "BSImagespaceShaderISWaterBlend layout");

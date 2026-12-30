@@ -415,7 +415,7 @@ void BSLimbIKModifier::modify_140bb8930(hkbContext* ctx /* src: FO4_PDB */ /* sr
     if (skel && nb > 0 && *(short*)&this->startBoneIndex >= 0 && *(short*)&this->endBoneIndex >= 0 &&
         ((short)this->startBoneIndex < nb || (short)this->endBoneIndex < nb) && BSILimbIKModifierSingleton_pInstanceS) {
         // hkaPose storage on the LIFO stack
-        int bytes = ((((skel->unk30 + 3) & ~3) * 0x19 + ((skel->unk60 + 3) & ~3)) * 4 + 0xf) & ~0xf;
+        int bytes = ((((skel->boneCount + 3) & ~3) * 0x19 + ((skel->floatSlotCount + 3) & ~3)) * 4 + 0xf) & ~0xf;
         Struct_140bb8930_t* t = (Struct_140bb8930_t*)Lifo();
         int psz = (bytes + 0x7f) & ~0x7f;
         char* pmem = (char*)t->cursor;
@@ -425,8 +425,8 @@ void BSLimbIKModifier::modify_140bb8930(hkbContext* ctx /* src: FO4_PDB */ /* sr
         else
             t->cursor = pend;
         Pose pose;
-        long long nbl = skel->unk30;
-        unsigned nbc = (unsigned)skel->unk30 | 0x80000000;
+        long long nbl = skel->boneCount;
+        unsigned nbc = (unsigned)skel->boneCount | 0x80000000;
         pose.skel = skel;
         pose.local = pmem;
         pose.ls = nbl;
@@ -439,7 +439,7 @@ void BSLimbIKModifier::modify_140bb8930(hkbContext* ctx /* src: FO4_PDB */ /* sr
         pose.flags = (unsigned*)&((Struct_140bb8930_model_el*)pose.model)[nbl];
         pose.sync = 0;
         pose.floats = (char*)&((unsigned int*)pose.flags)[nbl];
-        pose.fls = skel->unk60;
+        pose.fls = skel->floatSlotCount;
         pose.flc = ((unsigned)(pose.fls + 3) & 0x7ffffffc) | 0x80000000;
         hkbGeneratorOutputUtils_getPoseLocalSpace(out, skel, *(void**)hkaPose_accessUnsyncedPoseLocalSpace(&pose));
 

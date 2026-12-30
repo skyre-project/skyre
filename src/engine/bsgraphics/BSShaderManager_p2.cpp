@@ -373,7 +373,7 @@ void BSShaderManager::Initialize() {
         NiStream_RegisterLoader("BSLeafAnimNode", (void*)BSLeafAnimNode_Create_e8a90);
 
         Struct_14043c9d0* rootNode = (Struct_14043c9d0*)ImageSpaceManager_pInstance;  // src: GUESS (low)
-        Struct_1414ea2d0* rootChild = rootNode->unk28;  // src: GUESS (low)
+        Struct_1414ea2d0* rootChild = rootNode->effects;  // src: GUESS (low)
         Struct_1414edb70* rootLeaf = (Struct_1414edb70*)rootChild->unk10;  // src: GUESS (low)
         rootLeaf->unk08 = bFXAAEnabled_Display;
         g_BSShaderManager_Initialize_flag = bShadowsOnGrass_Display;

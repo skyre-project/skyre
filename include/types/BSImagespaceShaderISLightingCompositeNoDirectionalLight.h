@@ -73,7 +73,7 @@ static_assert(offsetof(BSImagespaceShaderISLightingCompositeNoDirectionalLight, 
 static_assert(offsetof(BSImagespaceShaderISLightingCompositeNoDirectionalLight, effectTextures) == 0xD0, "BSImagespaceShaderISLightingCompositeNoDirectionalLight layout");
 static_assert(offsetof(BSImagespaceShaderISLightingCompositeNoDirectionalLight, effectInputs) == 0xE8, "BSImagespaceShaderISLightingCompositeNoDirectionalLight layout");
 static_assert(offsetof(BSImagespaceShaderISLightingCompositeNoDirectionalLight, effectOutput) == 0x100, "BSImagespaceShaderISLightingCompositeNoDirectionalLight layout");
-static_assert(offsetof(BSImagespaceShaderISLightingCompositeNoDirectionalLight, unk88) == 0x118, "BSImagespaceShaderISLightingCompositeNoDirectionalLight layout");
+static_assert(offsetof(BSImagespaceShaderISLightingCompositeNoDirectionalLight, usesDynamicResolution) == 0x118, "BSImagespaceShaderISLightingCompositeNoDirectionalLight layout");
 static_assert(offsetof(BSImagespaceShaderISLightingCompositeNoDirectionalLight, pad89) == 0x119, "BSImagespaceShaderISLightingCompositeNoDirectionalLight layout");
 static_assert(offsetof(BSImagespaceShaderISLightingCompositeNoDirectionalLight, pad8A) == 0x11A, "BSImagespaceShaderISLightingCompositeNoDirectionalLight layout");
 static_assert(offsetof(BSImagespaceShaderISLightingCompositeNoDirectionalLight, pad8C) == 0x11C, "BSImagespaceShaderISLightingCompositeNoDirectionalLight layout");

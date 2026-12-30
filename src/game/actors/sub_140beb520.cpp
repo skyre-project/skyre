@@ -52,8 +52,8 @@ extern "C" bool sub_140beb520(Struct_140beb520_owner* owner /* src: GUESS (low) 
     if (entry) {
         Struct_140bc6940* node = (Struct_140bc6940*)*entry;  // src: GUESS (medium)
         if (node) {
-            if ((long long)node != (long long)g_BSResource_EntryDB_GetOrCreateEntry_c70d0_pEntry && node->unk08 == key[2] && (long long)node->unk00 == *(long long*)key && (((node->unk0C & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0) {
-                _InterlockedIncrement((volatile long*)&node->unk0C);
+            if ((long long)node != (long long)g_BSResource_EntryDB_GetOrCreateEntry_c70d0_pEntry && node->unk08 == key[2] && (long long)node->unk00 == *(long long*)key && (((node->stateAndRefCount & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0) {
+                _InterlockedIncrement((volatile long*)&node->stateAndRefCount);
                 ++*(long*)&table->unk14;
                 found = node;
             }

@@ -91,9 +91,9 @@ extern "C" uint64_t* sub_1413b9870(uint64_t* client /* src: GUESS (medium) */, u
     void* respNode = out;
     sub_1413b9d00(client, reply);
     long long status = bnet_ResultFromCoreError(
-        reply->unk0C,
-        reply->unk10,
-        reply->unk1E30);
+        reply->httpStatus,
+        reply->errorCode,
+        reply->errorBody);
 
     if (bnet_HttpResponse_HasError((char*)reply)) {
         (*(void (**)(uint64_t*, uint64_t*, long long))(*client + 0x20))(client, out, status);

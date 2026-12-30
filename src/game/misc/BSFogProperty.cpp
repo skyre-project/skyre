@@ -43,12 +43,12 @@ NiObject* BSFogProperty::CreateClone(NiCloningProcess* cloning /* src: GUESS (me
         *(long long*)&fog->farColor.red = NiColor_BLACK;
         *(int*)&fog->farColor.blue = g_TESObjectLIGH_GenDynamic_float;
         *(void**)fog = BSFogProperty_vftable;
-        NiPlane_ctor_f7430(&fog->unk60);  // src: GUESS (low)
+        NiPlane_ctor_f7430(&fog->fogPlane);  // src: GUESS (low)
         fog->waterColorR = 0;
         *(int*)&fog->waterColorB = 0;
         fog->nearDistance = kFloat_163840 - (fog->depth * kFloat_135987p2);
         fog->farDistance = 163840.0f;
-        fog->unk60 = 0;
+        fog->fogPlane = 0;
         fog->unk68 = 0;
         fog->power = 1.0f;
         fog->clamp = 1.0f;
@@ -88,12 +88,12 @@ NiObjectNET* BSFogProperty::Construct_14155c300() {
     *(unsigned long long*)&((BSFogProperty*)self)->farColor = (*(unsigned long long*)&NiColor_BLACK);
     (*(unsigned int*)&((BSFogProperty*)self)->farColor.blue) = (*(unsigned int*)&g_TESObjectLIGH_GenDynamic_float);
     (*(void**)self) = BSFogProperty_vftable;  // second vtable set, same slot
-    NiPlane_ctor_f7430(&((BSFogProperty*)self)->unk60);  // src: GUESS (low)
+    NiPlane_ctor_f7430(&((BSFogProperty*)self)->fogPlane);  // src: GUESS (low)
     ((BSFogProperty*)self)->waterColorR = 0;
     (*(unsigned int*)&((BSFogProperty*)self)->waterColorB) = 0;
     ((BSFogProperty*)self)->nearDistance = kFloat_163840 - (*(float*)&(*(unsigned int*)&((BSFogProperty*)self)->depth) * kFloat_135987p2);
     (*(unsigned int*)&((BSFogProperty*)self)->farDistance) = 0x48200000u;
-    ((BSFogProperty*)self)->unk60 = 0;
+    ((BSFogProperty*)self)->fogPlane = 0;
     ((BSFogProperty*)self)->unk68 = 0;
     (*(unsigned int*)&((BSFogProperty*)self)->power) = 0x3f800000u;
     (*(unsigned int*)&((BSFogProperty*)self)->clamp) = 0x3f800000u;

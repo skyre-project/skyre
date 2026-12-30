@@ -113,43 +113,43 @@ __forceinline void mulInv(const __m128* P, const __m128* L, __m128* out) {
 }
 
 extern "C" __m128* sub_140a9fc60(Struct_140aa0a10* self, int boneIdx, int propagateOrNot) {
-    Struct_140a9fc60_skel* skel = (Struct_140a9fc60_skel*)self->unk00;
+    Struct_140a9fc60_skel* skel = (Struct_140a9fc60_skel*)self->skeleton;
     long long savedBoneIdx = boneIdx;
     if (!propagateOrNot) {
         long long unk30 = skel->boneCount;
         int innerIndex = boneIdx + 1;
         for (long long i = boneIdx + 1; i < unk30; ++i) {
-            if (((short*)(((Struct_140a9fc60_unk00*)self->unk00)->parentIndices))[i] == boneIdx) {
-                if (*(unsigned char*)&((Struct_140aa0a10_unk28_el*)self->unk28)[i].unk00 & 2)
+            if (((short*)(((Struct_140a9fc60_unk00*)self->skeleton)->parentIndices))[i] == boneIdx) {
+                if (*(unsigned char*)&((Struct_140aa0a10_unk28_el*)self->boneFlags)[i].unk00 & 2)
                     hkaPose_calculateBoneModelSpace(self, innerIndex);
-                *(unsigned*)&((Struct_140aa0a10_unk28_el*)self->unk28)[i].unk00 = 1;
+                *(unsigned*)&((Struct_140aa0a10_unk28_el*)self->boneFlags)[i].unk00 = 1;
                 self->unk39 = 0;
             }
             ++innerIndex;
         }
     } else {
         long long unk30 = skel->boneCount;
-        *(unsigned*)&((Struct_140aa0a10_unk28_el*)self->unk28)[savedBoneIdx].unk00 |= 4u;
+        *(unsigned*)&((Struct_140aa0a10_unk28_el*)self->boneFlags)[savedBoneIdx].unk00 |= 4u;
         long long position = boneIdx + 1;
         long long chainIndex = position;
         if (position < unk30) {
             long long boneOffset = 0x30 * (boneIdx + 1);
             do {
-                short par = ((short*)(((Struct_140a9fc60_unk00*)self->unk00)->parentIndices))[chainIndex];
+                short par = ((short*)(((Struct_140a9fc60_unk00*)self->skeleton)->parentIndices))[chainIndex];
                 if (par != -1) {
-                    char* flags = (char*)self->unk28;
+                    char* flags = (char*)self->boneFlags;
                     if (*(unsigned char*)&((Struct_140aa0a10_unk28_el*)flags)[par].unk00 & 4) {
                         if (*(unsigned char*)&((Struct_140aa0a10_unk28_el*)flags)[chainIndex].unk00 & 1) {
-                            long long base = (long long)self->unk18;
+                            long long base = (long long)self->modelSpacePose;
                             __m128* P;
                             if (*(unsigned char*)&((Struct_140aa0a10_unk28_el*)flags)[par].unk00 & 2)
                                 P = hkaPose_calculateBoneModelSpace(self, par);
                             else
                                 P = (__m128*)&((Struct_hkpCdBody_motion_el*)base)[par];
                             mulInv(P, (const __m128*)(boneOffset + base), (__m128*)(boneOffset + (long long)self->unk08));
-                            *(unsigned*)&((Struct_140aa0a10_unk28_el*)self->unk28)[chainIndex].unk00 &= ~1u;
+                            *(unsigned*)&((Struct_140aa0a10_unk28_el*)self->boneFlags)[chainIndex].unk00 &= ~1u;
                         }
-                        *(unsigned*)&((Struct_140aa0a10_unk28_el*)self->unk28)[chainIndex].unk00 |= 4u;
+                        *(unsigned*)&((Struct_140aa0a10_unk28_el*)self->boneFlags)[chainIndex].unk00 |= 4u;
                         self->unk38 = 0;
                     }
                 }
@@ -158,14 +158,14 @@ extern "C" __m128* sub_140a9fc60(Struct_140aa0a10* self, int boneIdx, int propag
             } while (chainIndex < unk30);
         }
         for (; position < unk30; ++position) {
-            unsigned* p = (unsigned*)&((Struct_140aa0a10_unk28_el*)self->unk28)[position];
+            unsigned* p = (unsigned*)&((Struct_140aa0a10_unk28_el*)self->boneFlags)[position];
             if (*p & 4)
                 *p = (*p & 0xFFFFFFF9u) | 2u;
         }
     }
-    if (*(unsigned char*)&((Struct_140aa0a10_unk28_el*)self->unk28)[savedBoneIdx].unk00 & 2)
+    if (*(unsigned char*)&((Struct_140aa0a10_unk28_el*)self->boneFlags)[savedBoneIdx].unk00 & 2)
         hkaPose_calculateBoneModelSpace(self, boneIdx);
-    *(unsigned*)&((Struct_140aa0a10_unk28_el*)self->unk28)[savedBoneIdx].unk00 = 1;
+    *(unsigned*)&((Struct_140aa0a10_unk28_el*)self->boneFlags)[savedBoneIdx].unk00 = 1;
     self->unk39 = 0;
-    return (__m128*)&((Struct_hkpCdBody_motion_el*)self->unk18)[savedBoneIdx];
+    return (__m128*)&((Struct_hkpCdBody_motion_el*)self->modelSpacePose)[savedBoneIdx];
 }

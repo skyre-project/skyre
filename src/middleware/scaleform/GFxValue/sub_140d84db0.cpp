@@ -20,31 +20,31 @@ extern "C" void GASFunctionRefBase_ForEachChild_GC_159d0(char** p, char* pool); 
 
 extern "C" void sub_140d84db0(Struct_140d84db0* self, GRefCountCollector_323* pool) {
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)self, pool);
-    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk78, (char*)pool);
-    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk90, (char*)pool);
-    Struct_140d84db0_h* h = (Struct_140d84db0_h*)self->unkA8;
+    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->constructorFunction, (char*)pool);
+    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->innerConstructor, (char*)pool);
+    Struct_140d84db0_h* h = (Struct_140d84db0_h*)self->interfaces;
     if (h) {
         unsigned long long n = h->unk08;
         if (n) {
             for (unsigned long long i = 0; i < n; ++i) {
-                char* a = self->unkA8;
+                char* a = self->interfaces;
                 Struct_140d84cf0* e = (Struct_140d84cf0*)((char**)(*(char**)a))[i];
                 if (e) {
-                    if ((--e->unk10 & 0x3ffffff) != 0) {
+                    if ((--e->refCountAndFlags & 0x3ffffff) != 0) {
                         GRefCountBaseGC_323_ReleaseInternal((char*)e);
                     } else {
                         GRefCountCollector_323_RemoveFromRoots(pool, (char*)e);
-                        unsigned v = e->unk10 | 0x4000000u;
-                        e->unk10 = v;
+                        unsigned v = e->refCountAndFlags | 0x4000000u;
+                        e->refCountAndFlags = v;
                         if (((v >> 0x1b) & 1) == 0) {
                             char* p = (char*)pool->pLastPtr;
-                            e->unk18 = (char*)&pool->pLastPtr->pNext->RootIndex;
-                            e->unk08 = (char*)((unsigned char*)&pool->pLastPtr->unk00) + 0;
-                            e->unk08 = (char*)pool->pLastPtr->pNext;
+                            e->prev = (char*)&pool->pLastPtr->pNext->RootIndex;
+                            e->next = (char*)((unsigned char*)&pool->pLastPtr->unk00) + 0;
+                            e->next = (char*)pool->pLastPtr->pNext;
                             *(char**)&((GRefCountBaseGC_323*)((char*)pool->pLastPtr->pNext))->pPrev = (char*)e;
                             *(char**)&pool->pLastPtr->pNext = (char*)e;
                             pool->pLastPtr = (GRefCountBaseGC_323*)e;
-                            e->unk10 |= 0x8000000u;
+                            e->refCountAndFlags |= 0x8000000u;
                         }
                     }
                 }

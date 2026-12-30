@@ -10,8 +10,8 @@
 
 
 struct Struct_140be6e90 {
-    int64_t unk00;                            // 00  std::int64_t
+    int64_t page;                             // 00  std::int64_t  // src: GUESS (confidence: low) (page of the queue, unlinked and then freed or recycled)
 };
 
 static_assert(sizeof(Struct_140be6e90) == 0x8, "Struct_140be6e90 layout");
-static_assert(offsetof(Struct_140be6e90, unk00) == 0x00, "Struct_140be6e90 layout");
+static_assert(offsetof(Struct_140be6e90, page) == 0x00, "Struct_140be6e90 layout");

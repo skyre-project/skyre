@@ -95,16 +95,16 @@ extern "C" void sub_140b1ecb0(Struct_140b1ecb0_s* s, Struct_140aff450* o, unsign
     if (o->unk21 == 0) {
         unk18 = s->variableIdHashMap;
         unk10 = s->variableIdMap;
-        variableIndex = o->unk1C;
+        variableIndex = o->variableIndex;
         if (unk10 != unk18) {
             if (unk10 != 0 && -1 < variableIndex) variableIndex = ((int*)(((Struct_140b1ecb0_lVar9*)unk10)->idArray))[(long long)variableIndex];
             if (variableIndex != -1 && unk18 != 0 && -1 < variableIndex) variableIndex = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(unk18 + 0x20, variableIndex + 1, -1);
         }
-        unk1C = o->unk1C;
+        unk1C = o->variableIndex;
         unk18 = s->variableSet;
         unk10 = s->variableInfos;
     } else {
-        variableIndex = o->unk1C;
+        variableIndex = o->variableIndex;
         unk18 = s->propertyIdMap;
         unk10 = s->propertyIdHashMap;
         if (unk18 != unk10) {
@@ -112,7 +112,7 @@ extern "C" void sub_140b1ecb0(Struct_140b1ecb0_s* s, Struct_140aff450* o, unsign
             if (variableIndex != -1 && unk10 != 0 && -1 < variableIndex) variableIndex = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(unk10 + 0x20, variableIndex + 1, -1);
         }
         unk18 = s->propertySet;
-        unk1C = o->unk1C;
+        unk1C = o->variableIndex;
         unk10 = s->propertyInfos;
     }
     unk1C = *(char*)&((Struct_140b1ecb0_unk10_el_2*)unk10)[(long long)unk1C].variableType;
@@ -131,7 +131,7 @@ extern "C" void sub_140b1ecb0(Struct_140b1ecb0_s* s, Struct_140aff450* o, unsign
             if (unk20 == 0xff) {
                 sub_140b1f750(s, o, puVar16, variableIndex, &memberAddress->lowPart, same, 0, flagRead);
             } else {
-                char unk22 = o->unk22;
+                char unk22 = o->memberType;
                 unsigned bitMask = 1u << (unk20 & 0x1f);
                 unsigned unk00 = 0;
                 if (unk22 == 3)

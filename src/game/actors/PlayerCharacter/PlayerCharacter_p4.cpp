@@ -2419,13 +2419,13 @@ void** PlayerCharacter::Destruct_140740690() {
 
     ((Struct_140740690_ret*)(sub_14076f700(this)))->unk08 = nullptr;
 
-    Struct_140747d60* attachedObject = (Struct_140747d60*)*(char**)&this->unk738;
+    Struct_140747d60* attachedObject = (Struct_140747d60*)*(char**)&this->cellAttachedModel;
     if (attachedObject) {
         NiNode* sub = (NiNode*)attachedObject->unk30;
         sub->DetachChild2((NiAVObject*)attachedObject);
-        NiRefObject* refObject = (NiRefObject*)*(char**)&this->unk738;
+        NiRefObject* refObject = (NiRefObject*)*(char**)&this->cellAttachedModel;
         if (refObject) {
-            this->unk738 = nullptr;
+            this->cellAttachedModel = nullptr;
             if (_InterlockedExchangeAdd((volatile long*)&refObject->_refCount, -1) == 1) {
                 refObject->DeleteThis();
             }
@@ -2732,7 +2732,7 @@ void** PlayerCharacter::Destruct_140740690() {
     BSTSmallArray_NiPointer_bhkMouseSpringAction_4_Clear((int*)&this->grabSpring, 1);
     BSTArrayBase_dtor_e0ca0(&this->grabSpringsSize);
 
-    ReleaseRefObj((char*)this->unk738);
+    ReleaseRefObj((char*)this->cellAttachedModel);
 
     this->randomDoorSpaceMap.unk00 = vtbl_141929680;
     NiTMapBase_DFALL_unsigned_int_unsigned_char_RemoveAll(&this->randomDoorSpaceMap);

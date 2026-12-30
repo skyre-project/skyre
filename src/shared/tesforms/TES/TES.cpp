@@ -363,8 +363,8 @@ TES* TES::Construct(void* apPathname /* name src: FO4_PDB */, NiNode* apRoot /* 
     self->preloadedDefaultModels = 0;
     *(u64*)&self->unk284 = 0;
     ((u16*)&self->particleCacheHead)[2] = 0x100;
-    self->unk290.__vftable = 0;
-    SystemEventAdapter* adapter = (SystemEventAdapter*)&self->unk290.unk08;
+    self->systemEventAdapter.__vftable = 0;
+    SystemEventAdapter* adapter = (SystemEventAdapter*)&self->systemEventAdapter.unk08;
     *(void**)adapter = vtbl_1417f3e88;
     ((TES__SystemEventAdapter*)adapter)->unk08 = 0;
     // BSWin32SystemUtility::func (sub_141598ef0) supplies the system-event object
@@ -480,7 +480,7 @@ TES* TES::Construct(void* apPathname /* name src: FO4_PDB */, NiNode* apRoot /* 
     if (skyObject != 0 && (void*)((Sky*)skyObject)->atmosphere != 0) res = (Opaque_14019ef60_res*)Atmosphere_GetFog((void*)((Sky*)skyObject)->atmosphere);
     *(u64*)&self->objFog = (u64)res;
     self->worldSpace = 0;
-    self->unk290.__vftable = 0;
+    self->systemEventAdapter.__vftable = 0;
     self->fadeWhenLoading = 1;
     unsigned sq = uGridsToLoad_General * uGridsToLoad_General;
     if (g_TES_ctor_int_2 < sq) g_TES_ctor_int_2 = sq;

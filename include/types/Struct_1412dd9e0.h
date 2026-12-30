@@ -11,13 +11,13 @@
 
 struct Struct_1412dd9e0 {
     unsigned char _pad_0[0x8];
-    int unk08;                                // 08
+    int activeQueueIndex;                     // 08  // src: GUESS (confidence: medium) (selects which of the two 64-byte queues is used)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[64];                  // 10
+    unsigned char queues[64];                 // 10  // src: GUESS (confidence: medium) (two 64-byte queues, each starting with its lock)
     unsigned char unk50[8];                   // 50
 };
 
 static_assert(sizeof(Struct_1412dd9e0) == 0x58, "Struct_1412dd9e0 layout");
-static_assert(offsetof(Struct_1412dd9e0, unk08) == 0x08, "Struct_1412dd9e0 layout");
-static_assert(offsetof(Struct_1412dd9e0, unk10) == 0x10, "Struct_1412dd9e0 layout");
+static_assert(offsetof(Struct_1412dd9e0, activeQueueIndex) == 0x08, "Struct_1412dd9e0 layout");
+static_assert(offsetof(Struct_1412dd9e0, queues) == 0x10, "Struct_1412dd9e0 layout");
 static_assert(offsetof(Struct_1412dd9e0, unk50) == 0x50, "Struct_1412dd9e0 layout");

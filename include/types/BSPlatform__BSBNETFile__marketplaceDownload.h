@@ -36,11 +36,11 @@ struct BSPlatform__BSBNETFile__marketplaceDownload : public BSPlatform__BSBNETFi
 static_assert(sizeof(BSPlatform__BSBNETFile__marketplaceDownload) == 0xB0, "BSPlatform__BSBNETFile__marketplaceDownload layout");
 static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload, fileName) == 0x08, "BSPlatform__BSBNETFile__marketplaceDownload layout");
 static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload, contentId) == 0x18, "BSPlatform__BSBNETFile__marketplaceDownload layout");
-static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload, unk30) == 0x30, "BSPlatform__BSBNETFile__marketplaceDownload layout");
+static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload, contentIdText) == 0x30, "BSPlatform__BSBNETFile__marketplaceDownload layout");
 static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload, unk40) == 0x40, "BSPlatform__BSBNETFile__marketplaceDownload layout");
 static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload, unk48) == 0x48, "BSPlatform__BSBNETFile__marketplaceDownload layout");
 static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload, unk58) == 0x58, "BSPlatform__BSBNETFile__marketplaceDownload layout");
-static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload, unk68) == 0x68, "BSPlatform__BSBNETFile__marketplaceDownload layout");
+static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload, fileSize) == 0x68, "BSPlatform__BSBNETFile__marketplaceDownload layout");
 static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload, unk70) == 0x70, "BSPlatform__BSBNETFile__marketplaceDownload layout");
 static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload, unk80) == 0x80, "BSPlatform__BSBNETFile__marketplaceDownload layout");
 static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload, unk90) == 0x90, "BSPlatform__BSBNETFile__marketplaceDownload layout");

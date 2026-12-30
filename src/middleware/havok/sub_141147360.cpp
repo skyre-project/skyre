@@ -68,7 +68,7 @@ extern "C" void* crt_memset(void* p, int c, unsigned __int64 n);  // 1415a97f8
 extern "C" void* sub_141147360(hkgpMesh* self, Struct_141147360_a2* vertexA /* src: GUESS (low) */, Struct_141147360_a3* vertexB /* src: GUESS (low) */, Struct_141147360_a4* vertexC /* src: GUESS (medium) */) {
     char buffer[112];
     crt_memset(buffer, 0, 0x70);
-    Struct_141152400* result = hkgpAbstractMeshDefinitions_List_allocate_520d0(&self->unk28, buffer);
+    Struct_141152400* result = hkgpAbstractMeshDefinitions_List_allocate_520d0(&self->faceList, buffer);
     result->unk50 = -1;
     (((Struct_141147360_v8_2*)result)->unk28) = 0;
     (((Struct_141147360_v8_2*)result)->unk30) = 0;

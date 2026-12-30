@@ -11,8 +11,8 @@
 
 struct Struct_140898650 {
     unsigned char _pad_0[0x158];
-    void* unk158;                             // 158
+    void* activeBehavior;                     // 158  // src: GUESS (confidence: low) (running behavior thread from which the context is read)
 };
 
 static_assert(sizeof(Struct_140898650) == 0x160, "Struct_140898650 layout");
-static_assert(offsetof(Struct_140898650, unk158) == 0x158, "Struct_140898650 layout");
+static_assert(offsetof(Struct_140898650, activeBehavior) == 0x158, "Struct_140898650 layout");

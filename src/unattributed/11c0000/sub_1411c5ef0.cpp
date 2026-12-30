@@ -26,16 +26,16 @@ __forceinline float MaxSS(float a, float b) { return a > b ? a : b; }
 extern "C" long long sub_1411c5ef0(Struct_1411c69d0* ctx, Struct_1411c57d0* object /* src: GUESS (low) */, CombatNavmeshSearchLocation* combatNavmeshSearchLocation) {
     const float* G = (const float*)NiPoint3_ZERO;
     float unk20 = object->unk20;
-    if (EqU(unk20, G[0]) && EqU(G[1], object->unk24) && EqU(G[2], object->unk28) && EqU(G[0], combatNavmeshSearchLocation->direction.x) && EqU(G[1], combatNavmeshSearchLocation->direction.y) && EqU(G[2], combatNavmeshSearchLocation->direction.z))
+    if (EqU(unk20, G[0]) && EqU(G[1], object->directionY) && EqU(G[2], object->directionZ) && EqU(G[0], combatNavmeshSearchLocation->direction.x) && EqU(G[1], combatNavmeshSearchLocation->direction.y) && EqU(G[2], combatNavmeshSearchLocation->direction.z))
         return 0;
 
-    float unk10 = object->unk10;
-    float unk14 = object->unk14;
-    float unk18 = object->unk18;
-    float unk2C = object->unk2C;
+    float unk10 = object->positionX;
+    float unk14 = object->positionY;
+    float unk18 = object->positionZ;
+    float unk2C = object->tangentLength;
     float shiftedY = unk20;
-    float unk24 = object->unk24;
-    float unk28 = object->unk28;
+    float unk24 = object->directionY;
+    float unk28 = object->directionZ;
     bool has2;
     if (EqU(unk2C, 3.4028234663852886e+38f)) {
         has2 = false;
@@ -43,11 +43,11 @@ extern "C" long long sub_1411c5ef0(Struct_1411c69d0* ctx, Struct_1411c57d0* obje
         has2 = true;
         float s = unk2C * 0.3333f;
         shiftedY = s * unk20;
-        unk10 = shiftedY + object->unk10;
-        unk24 = s * object->unk24;
-        unk14 = unk24 + object->unk14;
-        unk28 = s * object->unk28;
-        unk18 = unk28 + object->unk18;
+        unk10 = shiftedY + object->positionX;
+        unk24 = s * object->directionY;
+        unk14 = unk24 + object->positionY;
+        unk28 = s * object->directionZ;
+        unk18 = unk28 + object->positionZ;
     }
 
     float normalY = combatNavmeshSearchLocation->direction.y;
@@ -78,9 +78,9 @@ extern "C" long long sub_1411c5ef0(Struct_1411c69d0* ctx, Struct_1411c57d0* obje
         curPosZ = offsetZ + posZ;
     }
 
-    float deltaX = posX - object->unk10;
-    float deltaY = posY - object->unk14;
-    float deltaZ = posZ - object->unk18;
+    float deltaX = posX - object->positionX;
+    float deltaY = posY - object->positionY;
+    float deltaZ = posZ - object->positionZ;
 
     float reach;
     float sideReach;
@@ -94,7 +94,7 @@ extern "C" long long sub_1411c5ef0(Struct_1411c69d0* ctx, Struct_1411c57d0* obje
             if (has3) {
                 tangentBound = &combatNavmeshSearchLocation->tangentLength;
                 reach = unk2C;
-                sideBound = &object->unk2C;
+                sideBound = &object->tangentLength;
                 sideReach = clearance;
             } else {
                 float alongDot = (normalY * deltaY + deltaX * combatNavmeshSearchLocation->direction.x) + deltaZ * combatNavmeshSearchLocation->direction.z;
@@ -112,7 +112,7 @@ extern "C" long long sub_1411c5ef0(Struct_1411c69d0* ctx, Struct_1411c57d0* obje
                 sideReach = MinSS(unk2C, alongCost);
             }
         } else {
-            float alongPrev = (deltaY * object->unk24 + deltaX * unk20) + deltaZ * object->unk28;
+            float alongPrev = (deltaY * object->directionY + deltaX * unk20) + deltaZ * object->directionZ;
             float alongBest = MaxSS(alongPrev * 3.0f, 0.0f);
             if (alongPrev > 0.010000001f) {
                 float totalDistSq = (deltaX * deltaX + deltaY * deltaY) + deltaZ * deltaZ;
@@ -122,16 +122,16 @@ extern "C" long long sub_1411c5ef0(Struct_1411c69d0* ctx, Struct_1411c57d0* obje
             }
             zero = 0.0f;
             tangentBound = &zero;
-            sideBound = &object->unk2C;
+            sideBound = &object->tangentLength;
             sideReach = 0.0f;
             reach = MinSS(clearance, alongBest);
         }
     } else {
         tangentBound = &combatNavmeshSearchLocation->tangentLength;
-        sideBound = &object->unk2C;
+        sideBound = &object->tangentLength;
         float deltaProjX = deltaX * combatNavmeshSearchLocation->direction.x;
         float length = sqrtf((deltaY * deltaY + deltaX * deltaX) + deltaZ * deltaZ);
-        reach = MinSS(MaxSS(((deltaX * unk20 + deltaY * object->unk24) + deltaZ * object->unk28) * 3.0f, 0.0f), length);
+        reach = MinSS(MaxSS(((deltaX * unk20 + deltaY * object->directionY) + deltaZ * object->directionZ) * 3.0f, 0.0f), length);
         sideReach = MinSS(MaxSS(((deltaY * normalY + deltaProjX) + deltaZ * combatNavmeshSearchLocation->direction.z) * 3.0f, 0.0f), length);
     }
 

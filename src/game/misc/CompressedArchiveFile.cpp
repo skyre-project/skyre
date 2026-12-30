@@ -227,11 +227,11 @@ unsigned CompressedArchiveFile::StandardReadF(char* dst, unsigned n) {
     *(u64*)&self->readPos = 0;  // src: GUESS (confidence: medium) (read off the code: member u64)
     while (remaining) {
         unsigned chunkSize = self->chunkSize;  // src: GUESS (low)
-        zstream->unk18 = chunkSize;
-        *(char**)&zstream->unk10 = (char*)self->uncompressedBuffer;
-        while (zstream->unk18) {
+        zstream->availableOutput = chunkSize;
+        *(char**)&zstream->outputCursor = (char*)self->uncompressedBuffer;
+        while (zstream->availableOutput) {
             unsigned rawAvail = self->bufferReadSize - self->pos;  // src: GUESS (medium)
-            zstream->unk08 = rawAvail;
+            zstream->availableInput = rawAvail;
             *(char**)zstream = (char*)self->buffer + self->pos;
             if (rawAvail) {
                 int inflateRc = inflate_95710(zstream, 2);  // src: GUESS (medium)
@@ -242,14 +242,14 @@ unsigned CompressedArchiveFile::StandardReadF(char* dst, unsigned n) {
                 }
                 if (inflateRc == 1) break;
             }
-            self->pos += rawAvail - zstream->unk08;
-            self->trueFilePos += rawAvail - zstream->unk08;
-            if (zstream->unk08 == 0) {
+            self->pos += rawAvail - zstream->availableInput;
+            self->trueFilePos += rawAvail - zstream->availableInput;
+            if (zstream->availableInput == 0) {
                 NiFile_Flush((NiFile*)self);
                 self->bufferReadSize = ArchiveFile_ReadFromArchive((ArchiveFile*)self, self->buffer, self->bufferAllocSize, 0);
             }
         }
-        unsigned produced = self->chunkSize - zstream->unk18;  // src: GUESS (medium)
+        unsigned produced = self->chunkSize - zstream->availableOutput;  // src: GUESS (medium)
         self->produced = produced;
         if (!produced) break;
         if (remaining <= produced) {

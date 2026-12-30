@@ -13,7 +13,7 @@ extern "C" void sub_140fdcae0(MessageHandler* handler /* src: GUESS (medium) */)
     MessageHandler* list = (MessageHandler*)g_pCondDelObj;  // src: GUESS (low)
     if (!list)
         return;
-    unsigned count = list->unk08.size;  // src: GUESS (medium)
+    unsigned count = list->handlers.size;  // src: GUESS (medium)
     if (count) {
         void** entries;  // src: GUESS (medium)
         int foundIdx = -1;  // src: GUESS (medium)
@@ -21,7 +21,7 @@ extern "C" void sub_140fdcae0(MessageHandler* handler /* src: GUESS (medium) */)
         while (foundIdx == -1) {
             foundIdx = i;
             unsigned idx = i++;  // src: GUESS (medium)
-            entries = *(void***)&list->unk08;
+            entries = *(void***)&list->handlers;
             if (entries[idx] != handler)
                 foundIdx = -1;
             if (i >= count) {
@@ -30,14 +30,14 @@ extern "C" void sub_140fdcae0(MessageHandler* handler /* src: GUESS (medium) */)
                 break;
             }
         }
-        entries = *(void***)&list->unk08;
+        entries = *(void***)&list->handlers;
         if (count == 1) {
             if (entries)
-                list->unk08.size = 0;
+                list->handlers.size = 0;
         } else {
             // Shift the tail down over the removed slot, then drop the count.
-            BSTArrayBase_MoveItems(&list->unk08.size, entries, foundIdx, foundIdx + 1, (int)count - foundIdx - 1, 8);
-            list->unk08.size -= 1;
+            BSTArrayBase_MoveItems(&list->handlers.size, entries, foundIdx, foundIdx + 1, (int)count - foundIdx - 1, 8);
+            list->handlers.size -= 1;
         }
     }
 }

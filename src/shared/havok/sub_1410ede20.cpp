@@ -28,7 +28,7 @@ extern "C" void sub_141093370(bhkRefObject* self, void* output);
 extern "C" void sub_1410ede20(bhkRefObject* self, Struct_141093370* outExtents /* src: GUESS (low) */) {
     sub_141093370(self, outExtents);
     Struct_1410ede20_refBase* refBase = (Struct_1410ede20_refBase*)self->referencedObject;  // src: GUESS (low)
-    outExtents->unk08 = refBase ? refBase->unk30 : 0;
+    outExtents->entity = refBase ? refBase->unk30 : 0;
     Struct_1410ede20_refObj* refObj = (Struct_1410ede20_refObj*)self->referencedObject;  // src: GUESS (low)
     if (refObj) {
         outExtents->unk10 = refObj->unk38;

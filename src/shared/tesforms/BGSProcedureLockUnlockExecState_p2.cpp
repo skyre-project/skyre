@@ -148,7 +148,7 @@ void BGSProcedureLockUnlockExecState::Process(void*** pkgData /* src: GUESS (low
         TESObjectCELL* cell = (TESObjectCELL*)refObj->GetParentCell();  // src: GUESS (medium) cell from owner
         if (cell && (*(unsigned char*)&cell->cellFlags & 1) != 0) {
             Struct_14045c650* pkgRef = (Struct_14045c650*)*pkgData;  // src: GUESS (low)
-            Actor* actor = (Actor*)(pkgRef->unk00);  // src: GUESS (medium) actor from package ref
+            Actor* actor = (Actor*)(pkgRef->actor);  // src: GUESS (medium) actor from package ref
             int pkgFlag = pkgRef->unk34;  // src: GUESS (low)
             AIProcess* procList = actor->currentProcess;  // src: GUESS (low)
 

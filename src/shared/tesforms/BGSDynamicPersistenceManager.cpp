@@ -657,10 +657,10 @@ void BGSDynamicPersistenceManager::CleanupUnusedReferences() {
         Struct_14036efb0* tbl = (Struct_14036efb0*)TESForm_pAllForms;
         Struct_14062eb90_cur* cur = nullptr;
         char* end = nullptr;
-        char* entries = (char*)tbl->unk28;
+        char* entries = (char*)tbl->buckets;
         char* stop;
         if (entries) {
-            end = entries + 0x18ULL * tbl->unk0C;
+            end = entries + 0x18ULL * tbl->bucketCount;
             bool found = false;
             cur = (Struct_14062eb90_cur*)entries;
             do {
@@ -671,7 +671,7 @@ void BGSDynamicPersistenceManager::CleanupUnusedReferences() {
                 else
                     ++cur;
             } while (!found);
-            stop = entries + 0x18ULL * tbl->unk0C;
+            stop = entries + 0x18ULL * tbl->bucketCount;
         } else {
             stop = nullptr;
         }
@@ -842,7 +842,7 @@ unsigned BGSDynamicPersistenceManager::Pause() {
     if (count != 1)
         return count;
 
-    unsigned pendingCount = self_->unk10;  // src: GUESS (medium)
+    unsigned pendingCount = self_->taskCount;  // src: GUESS (medium)
     SA keepList;  // src: GUESS (medium) SA1, entries to release after the walk
     keepList.heap = 0;
     keepList.data = 0;
@@ -1013,9 +1013,9 @@ unsigned BGSDynamicPersistenceManager::Release() {
     unsigned prevLockCount = _InterlockedExchangeAdd((volatile long*)&self->unk20, -1);  // src: GUESS (medium)
     unsigned status = prevLockCount;
     if (status == 1) {
-        ((void (*)(void* lock /* src: GUESS (medium) */, unsigned int spins /* src: GUESS (medium) */))BSRecursiveLock_Lock)(&self->unk18, 0);
+        ((void (*)(void* lock /* src: GUESS (medium) */, unsigned int spins /* src: GUESS (medium) */))BSRecursiveLock_Lock)(&self->lockOwnerThread, 0);
         unsigned i = 0;  // src: GUESS (high)
-        for (; i < self->unk10; ++i) {
+        for (; i < self->taskCount; ++i) {
             // Hold a temporary reference on each entry while it is processed.
             Struct_140205410_entry* entry = (Struct_140205410_entry*)*ARRAY_ELEMENT(char*, self->unk00, i);  // src: GUESS (medium)
             volatile long* entryRefCount = (volatile long*)&entry->unk08;  // src: GUESS (medium)
@@ -1031,13 +1031,13 @@ unsigned BGSDynamicPersistenceManager::Release() {
         _mm_lfence();
         // Reuses the status variable to hold the current thread id for the owner check.
         status = GetCurrentThreadId();
-        if (self->unk18 == status) {
-            if (self->unk1C == 1) {
-                self->unk18 = 0;
+        if (self->lockOwnerThread == status) {
+            if (self->lockCount == 1) {
+                self->lockOwnerThread = 0;
                 _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&self->unk1C, 0, 1);
+                return _InterlockedCompareExchange((volatile long*)&self->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&self->unk1C);
+                _InterlockedDecrement((volatile long*)&self->lockCount);
             }
         }
     }

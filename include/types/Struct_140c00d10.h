@@ -9,17 +9,17 @@
 
 
 struct Struct_140c00d10 {
-    void* unk00;                              // 00
-    int32_t unk08;                            // 08
-    uint32_t unk0C;                           // 0C
+    void* names;                              // 00  // src: GUESS (confidence: medium) (array of string pointers that new names are appended to)
+    int32_t nameCount;                        // 08  // src: GUESS (confidence: medium) (index of the next free name slot)
+    uint32_t nameCapacity;                    // 0C  // src: GUESS (confidence: medium) (masked and compared with the count before growing)
     void* unk10;                              // 10
     uint32_t unk18;                           // 18
     unsigned char _pad_1C[0x4];
 };
 
 static_assert(sizeof(Struct_140c00d10) == 0x20, "Struct_140c00d10 layout");
-static_assert(offsetof(Struct_140c00d10, unk00) == 0x00, "Struct_140c00d10 layout");
-static_assert(offsetof(Struct_140c00d10, unk08) == 0x08, "Struct_140c00d10 layout");
-static_assert(offsetof(Struct_140c00d10, unk0C) == 0x0C, "Struct_140c00d10 layout");
+static_assert(offsetof(Struct_140c00d10, names) == 0x00, "Struct_140c00d10 layout");
+static_assert(offsetof(Struct_140c00d10, nameCount) == 0x08, "Struct_140c00d10 layout");
+static_assert(offsetof(Struct_140c00d10, nameCapacity) == 0x0C, "Struct_140c00d10 layout");
 static_assert(offsetof(Struct_140c00d10, unk10) == 0x10, "Struct_140c00d10 layout");
 static_assert(offsetof(Struct_140c00d10, unk18) == 0x18, "Struct_140c00d10 layout");

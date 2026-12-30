@@ -73,7 +73,7 @@ static_assert(offsetof(BSImagespaceShaderNonHDRBlur11, effectParams) == 0xB8, "B
 static_assert(offsetof(BSImagespaceShaderNonHDRBlur11, effectTextures) == 0xD0, "BSImagespaceShaderNonHDRBlur11 layout");
 static_assert(offsetof(BSImagespaceShaderNonHDRBlur11, effectInputs) == 0xE8, "BSImagespaceShaderNonHDRBlur11 layout");
 static_assert(offsetof(BSImagespaceShaderNonHDRBlur11, effectOutput) == 0x100, "BSImagespaceShaderNonHDRBlur11 layout");
-static_assert(offsetof(BSImagespaceShaderNonHDRBlur11, unk88) == 0x118, "BSImagespaceShaderNonHDRBlur11 layout");
+static_assert(offsetof(BSImagespaceShaderNonHDRBlur11, usesDynamicResolution) == 0x118, "BSImagespaceShaderNonHDRBlur11 layout");
 static_assert(offsetof(BSImagespaceShaderNonHDRBlur11, pad89) == 0x119, "BSImagespaceShaderNonHDRBlur11 layout");
 static_assert(offsetof(BSImagespaceShaderNonHDRBlur11, pad8A) == 0x11A, "BSImagespaceShaderNonHDRBlur11 layout");
 static_assert(offsetof(BSImagespaceShaderNonHDRBlur11, pad8C) == 0x11C, "BSImagespaceShaderNonHDRBlur11 layout");

@@ -62,7 +62,7 @@ extern "C" char sub_140d956a0(GFxEditTextCharacter* self, const GFxEventId* even
 
     if (((*(unsigned char*)&self->textFieldFlags >> 1) & 1) != 0) {
         Struct_140d8f0a0* v_118 = (Struct_140d8f0a0*)self->textDocView;
-        Struct_140d956a0* v_10 = v_118->unk10;
+        Struct_140d956a0* v_10 = v_118->styledText;
         if ((v_10->unk40 & 1) != 0) {
             float pt[2];
             if ((unsigned char)GFxEditTextCharacter_IsUrlUnderMouseCursor(self, (unsigned int)(int)((const char*)eventId)[0xB], pt, 0)) {

@@ -2066,7 +2066,7 @@ unsigned int TESObjectCELL::ForEachReference(long long* ctx /* src: GUESS (low) 
         do {
             if ((unsigned long long)cur >= tableEnd)
                 break;
-            if (*(long long*)&((Struct_1401ace20*)cur)->unk08)
+            if (*(long long*)&((Struct_1401ace20*)cur)->next)
                 foundLive = 1;
             else
                 cur += 2;
@@ -2079,7 +2079,7 @@ unsigned int TESObjectCELL::ForEachReference(long long* ctx /* src: GUESS (low) 
         ret = PrepareRefrForSettlePassFunctor_call(ctx, (long long*)*cur);  // src: GUESS (low)
         do
             cur += 2;
-        while ((unsigned long long)cur < tableEnd && !*(long long*)&((Struct_1401ace20*)cur)->unk08);
+        while ((unsigned long long)cur < tableEnd && !*(long long*)&((Struct_1401ace20*)cur)->next);
     }
     return ret;  // src: GUESS (low)
 }
@@ -2437,7 +2437,7 @@ void TESObjectCELL::UpdateLightingAndProximity(float deltaTime /* src: GUESS (me
     BGSLightingTemplate* lightingTpl = (BGSLightingTemplate*)this->loadedData;  // src: GUESS (low)
     if (lightingTpl) {
         Struct_1401d3420* sourceData = (Struct_1401d3420*)*(char**)&lightingTpl->sourceFiles.array;  // src: GUESS (low) (array data pointer)
-        if (sourceData && sourceData->unk124 > 4) {
+        if (sourceData && sourceData->childCount > 4) {
             Struct_1402b9750_arr* arr = (Struct_1402b9750_arr*)sourceData->unk118;  // src: GUESS (low) (sub-array base)
             NiAVObject* nodeObj = (NiAVObject*)arr->nodeObj;  // src: GUESS (medium) (node passed to ref-tracked list)
             if (nodeObj) {
@@ -2981,7 +2981,7 @@ void TESObjectCELL::AttachToPortalGraph() {
             BGSLightingTemplate* wp = (BGSLightingTemplate*)this->loadedData;
             if (wp) {
                 Struct_1401d3420* ownerTable = (Struct_1401d3420*)*(char**)&wp->sourceFiles.array;  // src: GUESS (low) (table of the template)
-                if (ownerTable && ownerTable->unk124 > 2) {
+                if (ownerTable && ownerTable->childCount > 2) {
                     Struct_1402bd290_innerTable* innerTable = ((Struct_1402bd290_unk118*)ownerTable->unk118)->unk10;  // src: GUESS (low) (nested slot table)
                     if (innerTable)
                         slotEntry = (NiNode*)((char**)innerTable->children)[(size_t)slotIndex];

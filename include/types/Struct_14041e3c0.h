@@ -10,12 +10,12 @@
 
 
 struct Struct_14041e3c0 {
-    void* unk00;                              // 00
-    void* unk08;                              // 08
+    void* defaultObjectManager;               // 00  // src: GUESS (confidence: medium) (manager asked whether the keyword is a default object)
+    void* outFlags;                           // 08  // src: GUESS (confidence: medium) (points at flags that are cleared or get a bit set)
     void* unk10;                              // 10
 };
 
 static_assert(sizeof(Struct_14041e3c0) == 0x18, "Struct_14041e3c0 layout");
-static_assert(offsetof(Struct_14041e3c0, unk00) == 0x00, "Struct_14041e3c0 layout");
-static_assert(offsetof(Struct_14041e3c0, unk08) == 0x08, "Struct_14041e3c0 layout");
+static_assert(offsetof(Struct_14041e3c0, defaultObjectManager) == 0x00, "Struct_14041e3c0 layout");
+static_assert(offsetof(Struct_14041e3c0, outFlags) == 0x08, "Struct_14041e3c0 layout");
 static_assert(offsetof(Struct_14041e3c0, unk10) == 0x10, "Struct_14041e3c0 layout");

@@ -10,16 +10,16 @@
 
 
 struct Struct_140f8c360 {
-    uint32_t unk00;                           // 00  std::uint32_t
-    uint32_t unk04;                           // 04  std::uint32_t
-    uint32_t unk08;                           // 08  std::uint32_t
-    uint8_t unk0C[16];                        // 0C  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 3 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint32_t unk1C;                           // 1C  std::uint32_t
+    uint32_t translateX;                      // 00  std::uint32_t  // src: GUESS (confidence: medium) (first component of the translation)
+    uint32_t translateY;                      // 04  std::uint32_t  // src: GUESS (confidence: medium) (second component of the translation)
+    uint32_t translateZ;                      // 08  std::uint32_t  // src: GUESS (confidence: medium) (third component of the translation)
+    uint8_t rotation[16];                     // 0C  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 3 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (rotation part of the transform)
+    uint32_t scale;                           // 1C  std::uint32_t  // src: GUESS (confidence: medium) (scale part of the transform)
 };
 
 static_assert(sizeof(Struct_140f8c360) == 0x20, "Struct_140f8c360 layout");
-static_assert(offsetof(Struct_140f8c360, unk00) == 0x00, "Struct_140f8c360 layout");
-static_assert(offsetof(Struct_140f8c360, unk04) == 0x04, "Struct_140f8c360 layout");
-static_assert(offsetof(Struct_140f8c360, unk08) == 0x08, "Struct_140f8c360 layout");
-static_assert(offsetof(Struct_140f8c360, unk0C) == 0x0C, "Struct_140f8c360 layout");
-static_assert(offsetof(Struct_140f8c360, unk1C) == 0x1C, "Struct_140f8c360 layout");
+static_assert(offsetof(Struct_140f8c360, translateX) == 0x00, "Struct_140f8c360 layout");
+static_assert(offsetof(Struct_140f8c360, translateY) == 0x04, "Struct_140f8c360 layout");
+static_assert(offsetof(Struct_140f8c360, translateZ) == 0x08, "Struct_140f8c360 layout");
+static_assert(offsetof(Struct_140f8c360, rotation) == 0x0C, "Struct_140f8c360 layout");
+static_assert(offsetof(Struct_140f8c360, scale) == 0x1C, "Struct_140f8c360 layout");

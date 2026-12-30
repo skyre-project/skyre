@@ -10,11 +10,11 @@
 
 
 struct Struct_140b21150 {
-    void* unk00;                              // 00
-    int32_t unk08;                            // 08  std::int32_t
+    void* expressionText;                     // 00  // src: GUESS (confidence: medium) (text of the expression)
+    int32_t textSize;                         // 08  std::int32_t  // src: GUESS (confidence: medium) (size of the text including the terminator)
     unsigned char _pad_C[0x4];
 };
 
 static_assert(sizeof(Struct_140b21150) == 0x10, "Struct_140b21150 layout");
-static_assert(offsetof(Struct_140b21150, unk00) == 0x00, "Struct_140b21150 layout");
-static_assert(offsetof(Struct_140b21150, unk08) == 0x08, "Struct_140b21150 layout");
+static_assert(offsetof(Struct_140b21150, expressionText) == 0x00, "Struct_140b21150 layout");
+static_assert(offsetof(Struct_140b21150, textSize) == 0x08, "Struct_140b21150 layout");

@@ -476,7 +476,7 @@ long long BSWin32SystemUtility::DispatchGatedRequest(unsigned requestId /* src: 
     functor[7] = functor;
     long long dispatchResult = sub_141255d90(g_pBSPlatform_BSBethesdaPlatform, dispatchArg3, dispatchArg4, dispatchArg5, functor);  // src: GUESS (medium) return of dispatch call
     if (dispatchResult != -1) {
-        BNETRequestList_AddWithValue(&requestBlock->unk08, requestId, (void*)dispatchArg3, (void*)dispatchResult, requestFlags);  // src: GUESS (low)
+        BNETRequestList_AddWithValue(&requestBlock->pendingRequests, requestId, (void*)dispatchArg3, (void*)dispatchResult, requestFlags);  // src: GUESS (low)
     } else {
         BNETRequester_QueueRequestResponse(requestBlock, requestId, 0, 0xBE);
     }

@@ -30,7 +30,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
 extern "C" void* sub_1410eacf0(hkpCompressedMeshShapeBuilder* self, hkpCompressedMeshShape__Chunk* chunk, int material) {
-    Struct_1410eacf0_v3* unkF8 = (Struct_1410eacf0_v3*)(char*)self->unkF8;
+    Struct_1410eacf0_v3* unkF8 = (Struct_1410eacf0_v3*)(char*)self->meshShape;
     unsigned char tag = unkF8->materialType;
     void* result = (void*)(uintptr_t)tag;
     switch (tag) {

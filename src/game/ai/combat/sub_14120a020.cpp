@@ -40,11 +40,11 @@ extern "C" unsigned sub_14120a020(Struct_1411f6c20* self, Struct_141207fd0* hit_
     functor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.self = self;
     unsigned slot_index = BSTArrayBase_AddUninitialized(&((Struct_14120a020_self*)self)->unk18, &functor,  // src: GUESS (medium)
-                                                        self->unk10, 0x30);  // src: GUESS (medium)
+                                                        self->locationCapacity, 0x30);  // src: GUESS (medium)
     unsigned result = slot_index;  // src: GUESS (medium)
     // Swap the functor vtable before the element is initialized (reset to the second table).
     functor.vt = BSTArrayBase_IAllocatorFunctor_vftable;
     if (slot_index != 0xFFFFFFFFu)
-        BSPathingLocation_ctor_b6600(((Struct_14120a020_unk08_el*)self->unk08)[(unsigned long long)slot_index].unk00, hit_arg);  // src: GUESS (low)
+        BSPathingLocation_ctor_b6600(((Struct_14120a020_unk08_el*)self->locations)[(unsigned long long)slot_index].unk00, hit_arg);  // src: GUESS (low)
     return result;
 }

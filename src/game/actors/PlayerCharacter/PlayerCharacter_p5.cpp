@@ -3453,7 +3453,7 @@ void PlayerCharacter::RemoveNote(__int64 key) {
 void PlayerCharacter::UpdatePickRef() {
     SKD_FN(140757700);
     Struct_140352f10* g = (Struct_140352f10*)(*(char**)&UI_pInstance);  // src: GUESS (low) global state block
-    if (g->unk160 > 0 || g->unk170 > 0)
+    if (g->menuModeCount > 0 || g->unk170 > 0)
         return;
 
     if (!sub_1408fb2a0((char*)PlayerCamera_pInstance) || !PlayerControls_IsActivateDisabled(PlayerControls_pInstance)) {
@@ -5368,7 +5368,7 @@ char PlayerCharacter::UpdatePlayerCombat(float delta /* src: GUESS (medium) */) 
     // Offsets are raw byte offsets: PlayerCharacter members at these offsets are not named in the shown header.
     Struct_140818d90* cachedObj = (Struct_140818d90*)*(char**)&this->combatGroup;  // src: GUESS (medium)
     Struct_140818d90* active = cachedObj;  // src: GUESS (medium)
-    if (cachedObj && !cachedObj->unk18) {
+    if (cachedObj && !cachedObj->targetCount) {
         CombatGroup_RemoveMember(cachedObj, this);
         active = 0;
         this->combatGroup = nullptr;
@@ -5381,7 +5381,7 @@ char PlayerCharacter::UpdatePlayerCombat(float delta /* src: GUESS (medium) */) 
     sub_140779090(pCombatManager, &pairOut);
     this->attackingCombatantCount = (int)pairOut;
     char ret;  // src: GUESS (low)
-    if (*((int*)&pairOut + 1) != 0 || ((active = (Struct_140818d90*)*(char**)&this->combatGroup) != 0 && (int)active->unk18 != 0)) {
+    if (*((int*)&pairOut + 1) != 0 || ((active = (Struct_140818d90*)*(char**)&this->combatGroup) != 0 && (int)active->targetCount != 0)) {
         char flags = *(char*)&this->playerFlags.attemptedYieldInCurrentCombat;  // src: GUESS (low)
         if (!(flags & 0x20))
             *(unsigned char*)&this->playerFlags.goToJailQueued |= 2;

@@ -161,8 +161,8 @@ bool BSTerrainEffect::InitializeModel(char* request /* src: GUESS (medium) */) {
         Struct_140197870* mgr = (Struct_140197870*)BSResource_EntryDB_BSModelDB_D_pInstance;  // src: GUESS (medium)
         status = 1;
         Struct_140152b50* found = nullptr;  // src: GUESS (medium)
-        if (BSResource_EntryDB_GetOrCreateEntry_0bd20(&mgr->unkD0, &this->modelID, &found, 0)) {
-            status = BSModelDB_DemandEntry(&mgr->unkD0, nullptr, found, &nodeGuard.p, (BSResourceOpenContext*)params2);
+        if (BSResource_EntryDB_GetOrCreateEntry_0bd20(&mgr->entryDatabase, &this->modelID, &found, 0)) {
+            status = BSModelDB_DemandEntry(&mgr->entryDatabase, nullptr, found, &nodeGuard.p, (BSResourceOpenContext*)params2);
         }
     }
 

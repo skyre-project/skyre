@@ -151,7 +151,7 @@ extern "C" void sub_1410db630(
     int numGroups /* src: GUESS (low) */,
     char* collisionIn /* src: GUESS (medium) */,
     int collisionQualityOverride /* src: GUESS (medium) */) {
-    if (sim->unk128 != nullptr && totalCount > ((hkpWorld*)((void*)sim->world))->maxNumToiCollisionPairsSinglethreaded) {
+    if (sim->jobQueue != nullptr && totalCount > ((hkpWorld*)((void*)sim->world))->maxNumToiCollisionPairsSinglethreaded) {
         Entry* special = nullptr;
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int allocSize = ((numGroups << 6) + 0x7F) & ~0x7F;
@@ -179,7 +179,7 @@ extern "C" void sub_1410db630(
             } while (count);
         }
 
-        hkJobQueue_processAllJobs((char*)sim->unk128);
+        hkJobQueue_processAllJobs((char*)sim->jobQueue);
 
         hkpWorld* v18 = (hkpWorld*)(void*)sim->world;
         BatchContext ctx;

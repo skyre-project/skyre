@@ -80,13 +80,13 @@ struct ThirdPersonState : public TESCameraState {
     float currentYaw;                         // 80
     float savedZoomOffset;                    // 84
     float pitchZoomOffset;                    // 88
-    float unk8C;                              // 8C
+    float zoomTravel;                         // 8C  // src: GUESS (confidence: medium) (sum of the zoom changes since the state began)
     clib::NiPoint3 collisionPos;              // 90  NiPoint3
     float collisionPosValid;                  // 9C
     void* animatedBoneNode;                     // A0  // src: GUESS (confidence: high) (ref-counted node set by SetAnimatedBone beside animatedBoneName)
     clib::BSFixedString animatedBoneName;     // A8  BSFixedString
     clib::NiQuaternion animationRotation;     // B0  NiQuaternion
-    uint64_t unkC0;                           // C0  std::uint64_t
+    uint64_t animationTranslationX;           // C0  std::uint64_t  // src: GUESS (confidence: medium) (first component of the cached bone translation)
     float animationTranslationZ;              // C8  // src: GUESS (confidence: medium) (third component of the cached bone translation that starts at C0)
     float animationBlend;                     // CC  // src: FO4_PDB (confidence: high) ThirdPersonState::fAnimationBlend (old: unkCC)
     uint32_t animationBlendRate;              // D0  std::uint32_t  // src: GUESS (confidence: medium) (signed rate that moves animationBlend between 0 and 1)
@@ -141,13 +141,13 @@ static_assert(offsetof(ThirdPersonState, targetYaw) == 0x7C, "ThirdPersonState l
 static_assert(offsetof(ThirdPersonState, currentYaw) == 0x80, "ThirdPersonState layout");
 static_assert(offsetof(ThirdPersonState, savedZoomOffset) == 0x84, "ThirdPersonState layout");
 static_assert(offsetof(ThirdPersonState, pitchZoomOffset) == 0x88, "ThirdPersonState layout");
-static_assert(offsetof(ThirdPersonState, unk8C) == 0x8C, "ThirdPersonState layout");
+static_assert(offsetof(ThirdPersonState, zoomTravel) == 0x8C, "ThirdPersonState layout");
 static_assert(offsetof(ThirdPersonState, collisionPos) == 0x90, "ThirdPersonState layout");
 static_assert(offsetof(ThirdPersonState, collisionPosValid) == 0x9C, "ThirdPersonState layout");
 static_assert(offsetof(ThirdPersonState, animatedBoneNode) == 0xA0, "ThirdPersonState layout");
 static_assert(offsetof(ThirdPersonState, animatedBoneName) == 0xA8, "ThirdPersonState layout");
 static_assert(offsetof(ThirdPersonState, animationRotation) == 0xB0, "ThirdPersonState layout");
-static_assert(offsetof(ThirdPersonState, unkC0) == 0xC0, "ThirdPersonState layout");
+static_assert(offsetof(ThirdPersonState, animationTranslationX) == 0xC0, "ThirdPersonState layout");
 static_assert(offsetof(ThirdPersonState, animationTranslationZ) == 0xC8, "ThirdPersonState layout");
 static_assert(offsetof(ThirdPersonState, animationBlend) == 0xCC, "ThirdPersonState layout");
 static_assert(offsetof(ThirdPersonState, animationBlendRate) == 0xD0, "ThirdPersonState layout");

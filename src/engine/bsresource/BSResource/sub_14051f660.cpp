@@ -102,12 +102,12 @@ extern "C" uint32_t sub_14051f660(
     uint32_t status = 1;  // src: GUESS (medium) (return status: 1 = not found, 0 = found, 2 = no create arg)
     Ptr pPrev;  // src: GUESS (medium) (previously cached object swapped out)
     Ptr pCreated;  // src: GUESS (medium) (object produced by FindById or factory)
-    Ptr pCur((RefObj*)cacheSlot->unk20);
+    Ptr pCur((RefObj*)cacheSlot->stream);
 
     for (;;) {
-        RefObj* expected = (RefObj*)cacheSlot->unk20;  // src: GUESS (medium) (snapshot for compare-exchange)
+        RefObj* expected = (RefObj*)cacheSlot->stream;  // src: GUESS (medium) (snapshot for compare-exchange)
         RefObj* prev = (RefObj*)_InterlockedCompareExchange64(  // src: GUESS (medium) (value returned by the CAS)
-            (volatile long long*)&cacheSlot->unk20,
+            (volatile long long*)&cacheSlot->stream,
             (long long)pCur.p,
             (long long)expected);
         if (prev) {

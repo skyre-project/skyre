@@ -78,9 +78,9 @@ extern "C" void sub_141618230(Struct_141617420* self, Struct_141618230_nameSrc* 
         BSString_Set_0d710(&tmpName, nameCStr, 0);
         srcEntry = (Struct_141618230_srcEntry*)FindMarketplaceItem_e2cc0(&tmpName);
         if (srcEntry) {
-            tableVecPtr = (long long*)&self->unk80;
-            tableBegin = self->unk80;
-            if ((*(long long*)&self->unk88 - tableBegin) / 0x170) {
+            tableVecPtr = (long long*)&self->contents;
+            tableBegin = self->contents;
+            if ((*(long long*)&self->contentsEnd - tableBegin) / 0x170) {
                 scanOffset = 0;
                 // case-insensitive scan for an existing entry with the same name
                 while (1) {
@@ -97,7 +97,7 @@ extern "C" void sub_141618230(Struct_141617420* self, Struct_141618230_nameSrc* 
                     ++entryIndex;
                     scanOffset += 0x170;
                     if ((unsigned long long)(long long)entryIndex >=
-                        (unsigned long long)((*(long long*)&self->unk88 - *(long long*)&self->unk80) / 0x170))
+                        (unsigned long long)((*(long long*)&self->contentsEnd - *(long long*)&self->contents) / 0x170))
                         goto LABEL_16;
                 }
                 // found: copy the name into the existing slot and refresh its flag
@@ -115,20 +115,20 @@ extern "C" void sub_141618230(Struct_141617420* self, Struct_141618230_nameSrc* 
             LABEL_16:
                 // not found: mark as new and append (reallocate if full)
                 srcEntry->unkE1 = 1;
-                if (self->unk90 == self->unk88) {
-                    vector_Emplace_reallocate_1de30(&self->unk80, (MarketplaceContent*)self->unk88, (MarketplaceContent*)srcEntry);
+                if (self->unk90 == self->contentsEnd) {
+                    vector_Emplace_reallocate_1de30(&self->contents, (MarketplaceContent*)self->contentsEnd, (MarketplaceContent*)srcEntry);
                 } else {
-                    MarketplaceContent_ctor((MarketplaceContent*)self->unk88, (char*)srcEntry);
-                    *(long long*)&self->unk88 += 0x170LL;
+                    MarketplaceContent_ctor((MarketplaceContent*)self->contentsEnd, (char*)srcEntry);
+                    *(long long*)&self->contentsEnd += 0x170LL;
                 }
             }
         }
     }
     // finalize once the state flag at +0xE0 is clear
-    if (!self->unkE0) {
+    if (!self->pendingCount) {
         LoadOrderArchive_ApplyOrder(self);
-        if (self->unk68 != self->unk70)
-            SubmitLoadOrder(&self->unk68);
-        self->unkE0 = -1;
+        if (self->loadOrder != self->unk70)
+            SubmitLoadOrder(&self->loadOrder);
+        self->pendingCount = -1;
     }
 }

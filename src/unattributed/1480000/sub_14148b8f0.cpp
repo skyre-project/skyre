@@ -54,11 +54,11 @@ extern "C" void SerializeVMValue(void* a, void* b);  // 14148bb00
 extern "C" long long sub_14148b8f0(Struct_14148b8f0* streamRef /* src: GUESS (medium) */, void* const* src /* src: GUESS (medium) */, char* rec /* src: GUESS (medium) */) {
     Guard g;
     Opaque_14148b8f0_r* r = (Opaque_14148b8f0_r*)BSFixedString_ctor_b1040(g.p, (void*)src);
-    Struct_14148b8f0_o3* s = (Struct_14148b8f0_o3*)streamRef->unk00;
+    Struct_14148b8f0_o3* s = (Struct_14148b8f0_o3*)streamRef->stream;
     BSScript_ObjectBindPolicy_WriteString(s, r);  // BSScript_CheckNameAvailable
     BSFixedString_Release(&g);  // BSFixedString::Release
     char byteVal = *rec;  // src: GUESS (medium) first byte field
-    SaveStorageWrapper* o = (SaveStorageWrapper*)streamRef->unk00;  // src: GUESS (medium) output stream
+    SaveStorageWrapper* o = (SaveStorageWrapper*)streamRef->stream;  // src: GUESS (medium) output stream
     if (o->useStreamBuffer && o->streamBuffer) {
         if (!BSStorage_PrepareStreamBuffer(o, 1)) {  // BufferedWriter::EnsureWriteSpace
             SaveBufferedWriter* ws = (SaveBufferedWriter*)(o->streamBuffer);  // src: GUESS (low) write-cursor owner
@@ -70,7 +70,7 @@ extern "C" long long sub_14148b8f0(Struct_14148b8f0* streamRef /* src: GUESS (me
         o->Write(1, &byteVal);  // src: GUESS (confidence: low) (read off the code: vcall SaveStorageWrapper)
     }
     char byteVal2 = rec[2];  // src: GUESS (medium) second byte field
-    SaveStorageWrapper* secondStorage = (SaveStorageWrapper*)streamRef->unk00;  // src: GUESS (medium) output stream
+    SaveStorageWrapper* secondStorage = (SaveStorageWrapper*)streamRef->stream;  // src: GUESS (medium) output stream
     if (secondStorage->useStreamBuffer && secondStorage->streamBuffer) {
         if (!BSStorage_PrepareStreamBuffer(secondStorage, 1)) {  // BufferedWriter::EnsureWriteSpace
             SaveBufferedWriter* ws = (SaveBufferedWriter*)(secondStorage->streamBuffer);  // src: GUESS (low) write-cursor owner
@@ -93,7 +93,7 @@ extern "C" long long sub_14148b8f0(Struct_14148b8f0* streamRef /* src: GUESS (me
     BSTArrayBase_ctor(&arr.count);
     BSScript_BoundScript_SimpleValue_AsArray(rec, (ScriptVariableRange*)&arr);  // BSScript_ConvertTypedArrayToVariableArray
     unsigned count = arr.count;  // src: GUESS (medium) child count
-    SaveStorageWrapper* arrayStorage = (SaveStorageWrapper*)streamRef->unk00;  // src: GUESS (medium) output stream
+    SaveStorageWrapper* arrayStorage = (SaveStorageWrapper*)streamRef->stream;  // src: GUESS (medium) output stream
     if (arrayStorage->swapBytes)
         count = _byteswap_ulong(count);
     if (arrayStorage->useStreamBuffer && arrayStorage->streamBuffer) {

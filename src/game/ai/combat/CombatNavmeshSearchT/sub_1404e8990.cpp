@@ -103,8 +103,8 @@ extern "C" void sub_1404e8990(NavMeshSearchClosePoint* self, NavMeshSearchNode* 
 
     if ((long long)hitArray->nodes.data != 0)
         hitArray->nodes.size = 0;
-    if ((long long)contactArray->unk08 != 0)
-        contactArray->unk18 = 0;
+    if ((long long)contactArray->entries != 0)
+        contactArray->entryCount = 0;
 
     unsigned newCount /* src: GUESS (medium) */ = (int)hitArray->nodes.size + 0x20;
     if (hitArray->nodes.capacity < newCount) {
@@ -112,11 +112,11 @@ extern "C" void sub_1404e8990(NavMeshSearchClosePoint* self, NavMeshSearchNode* 
         contactFunctor[1] = hitArray;
         BSTArrayBase_SetAllocSize(&hitArray->nodes.size, &contactFunctor, hitArray->nodes.capacity, newCount, 0x20);
     }
-    newCount = (int)contactArray->unk18 + 0x20;
-    if (contactArray->unk10 < newCount) {
+    newCount = (int)contactArray->entryCount + 0x20;
+    if (contactArray->entryCapacity < newCount) {
         contactFunctor[0] = vtbl_1417efb40;
         contactFunctor[1] = contactArray;
-        BSTArrayBase_SetAllocSize(&contactArray->unk18, &contactFunctor, contactArray->unk10, newCount, 0x18);
+        BSTArrayBase_SetAllocSize(&contactArray->entryCount, &contactFunctor, contactArray->entryCapacity, newCount, 0x18);
     }
 
     long long* nextPtr /* src: GUESS (medium) */ = (long long*)&hitList->next;
@@ -136,10 +136,10 @@ extern "C" void sub_1404e8990(NavMeshSearchClosePoint* self, NavMeshSearchNode* 
         }
         contactFunctor[0] = vtbl_1417efb40;
         contactFunctor[1] = contactArray;
-        slot = BSTArrayBase_AddUninitialized(&contactArray->unk18, &contactFunctor, contactArray->unk10, 0x18);
+        slot = BSTArrayBase_AddUninitialized(&contactArray->entryCount, &contactFunctor, contactArray->entryCapacity, 0x18);
         contactFunctor[0] = vtbl_1417e1408;
         if (slot != 0xffffffff) {
-            long long b /* src: GUESS (medium) */ = contactArray->unk08;
+            long long b /* src: GUESS (medium) */ = contactArray->entries;
             unsigned long long i /* src: GUESS (medium) */ = slot;
             ((Struct_1404f01e0_unk08_el*)b)[i].unk00 = hitList->unk28;
             ((Struct_1404f01e0_unk08_el*)b)[i].unk08 = hitList->unk30;
@@ -164,11 +164,11 @@ extern "C" void sub_1404e8990(NavMeshSearchClosePoint* self, NavMeshSearchNode* 
             lo = hi;
         } while (hi < newCount);
     }
-    if (1 < contactArray->unk18 && (newCount = contactArray->unk18 - 1, newCount != 0)) {
+    if (1 < contactArray->entryCount && (newCount = contactArray->entryCount - 1, newCount != 0)) {
         unsigned step /* src: GUESS (medium) */;
         do {
-            MemSwapViaTemp((void*)&((Struct_140beb790_unk00_el*)contactArray->unk08)[contactIdx],
-                           (void*)&((Struct_140beb790_unk00_el*)contactArray->unk08)[(unsigned long long)newCount], &contactFunctor, 0x18);
+            MemSwapViaTemp((void*)&((Struct_140beb790_unk00_el*)contactArray->entries)[contactIdx],
+                           (void*)&((Struct_140beb790_unk00_el*)contactArray->entries)[(unsigned long long)newCount], &contactFunctor, 0x18);
             step = (int)contactIdx + 1;
             contactIdx = step;
             newCount = newCount - 1;

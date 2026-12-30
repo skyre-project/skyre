@@ -4,7 +4,7 @@
 #include "skd_ints.h"
 
 extern "C" long long sub_140e4a220(Struct_140d90780* table /* src: GUESS (medium) */, long long wstr /* src: GUESS (medium) */, long long nameLen /* src: GUESS (medium) */, u64* outLen /* src: GUESS (medium) */) {
-    unsigned long long entryCount = (long long)table->unk08;  // src: GUESS (medium)
+    unsigned long long entryCount = (long long)table->imageDescCount;  // src: GUESS (medium)
     unsigned long long lowIdx = 0;  // src: GUESS (medium)
     int iLen = nameLen;  // src: GUESS (low)
     unsigned long long span;  // src: GUESS (low)
@@ -22,7 +22,7 @@ extern "C" long long sub_140e4a220(Struct_140d90780* table /* src: GUESS (medium
         span = entryCount;
         do {
             half = (long long)span >> 1;
-            p = (unsigned short*)((half + lowIdx) * 0x38 + (long long)table->unk00);
+            p = (unsigned short*)((half + lowIdx) * 0x38 + (long long)table->imageDescs);
             rem = (unsigned char)p[0x18];
             c = (unsigned char)p[0x18];
             if (nameLen != 0) {
@@ -53,7 +53,7 @@ extern "C" long long sub_140e4a220(Struct_140d90780* table /* src: GUESS (medium
         } while (0 < (long long)half);
     }
     if (lowIdx < entryCount) {
-        p = (unsigned short*)((long long)table->unk00 + lowIdx * 0x38);
+        p = (unsigned short*)((long long)table->imageDescs + lowIdx * 0x38);
         unsigned char bb = p[0x18];  // src: GUESS (medium)
         int r;  // src: GUESS (low)
         if (nameLen == 0) {
@@ -79,7 +79,7 @@ extern "C" long long sub_140e4a220(Struct_140d90780* table /* src: GUESS (medium
         }
         if (r == 0) {
             if (outLen != 0) (*outLen) = bb;
-            return *(long long*)((long long)table->unk00 + lowIdx * 0x38 + 0x28);
+            return *(long long*)((long long)table->imageDescs + lowIdx * 0x38 + 0x28);
         }
     }
     return 0;

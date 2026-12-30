@@ -7,7 +7,7 @@
 extern "C" char DAT_141a2d350[];
 
 extern "C" void* sub_140e13a70(GMutexImpl* self /* src: GUESS (high) */) {
-    CloseHandle((HANDLE)self->unk00);
+    CloseHandle((HANDLE)self->mutexHandle);
     self->unk10 = GAcquireInterface_vftable;
     return GAcquireInterface_vftable;
 }

@@ -309,15 +309,15 @@ MovementPathManagerAgentAvoidBox* MovementPathManagerAgentAvoidBox::Construct() 
         _ReadWriteBarrier();
         (*(void**)this) = vtbl_141ac9450;
         this->__vftable_IMovementPathManagerAgent_ = vtbl_141ac94c0;
-        this->unk20 = 0;
+        this->operationId = 0;
         this->registerInterface = nullptr;
         *(uint64_t*)&this->state = 0;
-        Struct_14122f370_sub38Ptr* sub38Ptr = (Struct_14122f370_sub38Ptr*)&this->unk38;  // src: GUESS (medium) embedded Sub38 member at 0x38
+        Struct_14122f370_sub38Ptr* sub38Ptr = (Struct_14122f370_sub38Ptr*)&this->avoidBoxQueryLocationX;  // src: GUESS (medium) embedded Sub38 member at 0x38
         BSPathingLocation_ctor_b65c0(sub38Ptr);
         sub38Ptr->unk30 = 0x7F7FFFFFu;
         sub38Ptr->unk34 = 0x7F7FFFFFu;
         sub38Ptr->unk38 = 0x7F7FFFFFu;
-        this->unk78 = 0xFFFFFFFFu;
+        this->avoidBoxResultSignal = 0xFFFFFFFFu;
         this->avoidBoxResultDoor = nullptr;
         this->avoidBoxResultState = 0;
         BSReadWriteLock_ctor((unsigned int*)&this->lock);
@@ -348,10 +348,10 @@ void MovementPathManagerAgentAvoidBox::Destruct() {
         BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
         if (this->state == 1) {
             if (MovementAvoidBoxManager_pInstance) {
-                if (!MovementAvoidBoxManager_RemoveOperation((char*)MovementAvoidBoxManager_pInstance, this->unk20)) {
+                if (!MovementAvoidBoxManager_RemoveOperation((char*)MovementAvoidBoxManager_pInstance, this->operationId)) {
                     handleId = 0xFFFFFFFF;
                     lockRef = 0;
-                    MovementAvoidBoxResultSignal_TryGet((char*)&this->unk78, (char*)&o);
+                    MovementAvoidBoxResultSignal_TryGet((char*)&this->avoidBoxResultSignal, (char*)&o);
                     if (lockRef) {
                         if (_InterlockedExchangeAdd((volatile long*)&lockRef->_refCount, -1) == 1)
                             ((PolymorphicObject*)lockRef)->DeletingDtor(1);
@@ -383,7 +383,7 @@ void MovementPathManagerAgentAvoidBox::Destruct() {
         if (prevCount == 1)
             ((PolymorphicObject*)unk80Ref)->DeletingDtor(prevCount);
     }
-    BSPathingLocation_dtor_b6ab0(&this->unk38);
+    BSPathingLocation_dtor_b6ab0(&this->avoidBoxQueryLocationX);
     this->MovementPathManagerAgent::Destruct();
 }
 
@@ -393,7 +393,7 @@ __int64 MovementPathManagerAgentAvoidBox::ReleaseLock() {
     __int64 value;  // src: GUESS (low) vtable-call return value, reused for refcount result
     char* provider = (char*)this->movementState;  // src: GUESS (low) object at +0x10, called via vslot 1
     value = ((long long (*)(void*))(*(const IMovementState_vtbl**)provider)->DoGetNumericID)(provider);
-    this->unk20 = (int)value;
+    this->operationId = (int)value;
     Struct_14122f5f0_lockRef* lockRef = (Struct_14122f5f0_lockRef*)this->lastDoor;  // src: GUESS (medium) refcounted object at +0x98
     if (lockRef) {
         this->lastDoor = 0;
@@ -455,7 +455,7 @@ void MovementPathManagerAgentAvoidBox::PathManagerUpdate(long long request /* sr
         *outResult = result;
         if (result == 4) {
             // code 4 carries a record copy and a float payload
-            BSPathingLocation_assign((Rec*)((Struct_14122f840_outResult*)outResult)->location, (const Rec*)(uint32_t*)&((MovementPathManagerAgentAvoidBox*)&((Struct_14122f840_this*)this)[-1].ownerBytes[0])->unk38);
+            BSPathingLocation_assign((Rec*)((Struct_14122f840_outResult*)outResult)->location, (const Rec*)(uint32_t*)&((MovementPathManagerAgentAvoidBox*)&((Struct_14122f840_this*)this)[-1].ownerBytes[0])->avoidBoxQueryLocationX);
             ((Struct_14122f840_outResult*)outResult)->radius = fDefaultAvoidBoxAvoidNodeRadius_Pathfinding;
         }
     }
@@ -470,11 +470,11 @@ void MovementPathManagerAgentAvoidBox::ClearPath() {
         BSReadWriteLock_LockForWrite((volatile unsigned long*)guard.p);  // src: GUESS (low)
         if (((Struct_14122f8f0_this*)this)->state == 1) {
             if (MovementAvoidBoxManager_pInstance) {
-                if (!MovementAvoidBoxManager_RemoveOperation((char*)MovementAvoidBoxManager_pInstance, ((MovementPathManagerAgentAvoidBox*)&((Struct_14122f8f0_this_b*)this)[-1].ownerBytes[0])->unk20)) {
+                if (!MovementAvoidBoxManager_RemoveOperation((char*)MovementAvoidBoxManager_pInstance, ((MovementPathManagerAgentAvoidBox*)&((Struct_14122f8f0_this_b*)this)[-1].ownerBytes[0])->operationId)) {
                     Out out;  // src: GUESS (low)
                     out.v3 = 0xFFFFFFFF;
                     out.v4 = 0;
-                    MovementAvoidBoxResultSignal_TryGet((char*)&((MovementPathManagerAgentAvoidBox*)&((Struct_14122f8f0_this_b*)this)[-1].ownerBytes[0])->unk78, (char*)&out);  // src: GUESS (low)
+                    MovementAvoidBoxResultSignal_TryGet((char*)&((MovementPathManagerAgentAvoidBox*)&((Struct_14122f8f0_this_b*)this)[-1].ownerBytes[0])->avoidBoxResultSignal, (char*)&out);  // src: GUESS (low)
                     if (out.v4) {
                         if (_InterlockedExchangeAdd((volatile long*)(out.v4)->unk08, -1) == 1)
                             ((PolymorphicObject*)out.v4)->DeletingDtor(1);
@@ -501,7 +501,7 @@ __int64 MovementPathManagerAgentAvoidBox::SaveGame(PathingStreamSaveGame* visito
     visitor->DoWrite_4(this->state);
     // retail: movss xmm1,[rdi+0x34] (float argument)
     visitor->DoWrite_1(this->normalizedDeceleration);
-    MovementAvoidBoxQuery_Write(&this->unk38, visitor);
+    MovementAvoidBoxQuery_Write(&this->avoidBoxQueryLocationX, visitor);
     ((void (*)(void*, unsigned char))(*(const PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_A)(visitor, this->canOpenDoors);
     char* agent = (char*)this->lastDoor;  // src: GUESS (medium)
     if (agent) {
@@ -531,7 +531,7 @@ void MovementPathManagerAgentAvoidBox::LoadGame(PathingStreamLoadGame* arStream 
     arStream->DoRead_4(&readState);
     this->state = readState;
     ((void (*)(void*, void*))(*(const PathingStreamLoadGame_vtbl**)(arStream))->DoRead_1)(arStream, &this->normalizedDeceleration);
-    MovementAvoidBoxQuery_Read(&this->unk38, arStream);
+    MovementAvoidBoxQuery_Read(&this->avoidBoxQueryLocationX, arStream);
     if (this->state == 1)
         this->state = 0;
     arStream->DoRead_A(&this->canOpenDoors);

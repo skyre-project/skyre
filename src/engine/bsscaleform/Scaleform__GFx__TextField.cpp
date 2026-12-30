@@ -30,7 +30,7 @@ int* Scaleform__GFx__TextField::UpdateAndGetGeomData(int* outPoint /* src: GUESS
         double px = xform[0];  // src: GUESS (medium)
         double py = xform[1];  // src: GUESS (medium)
         double sx = (((Struct_140d9e080_self*)self)->unk5C) * py + (((Struct_140d9e080_self*)self)->unk58) * px + (((Struct_140d9e080_self*)self)->unk60);  // src: GUESS (medium)
-        double sy = (((Struct_140d9e080_self*)self)->unk64) * px + self->unk68 * py + self->unk6C;  // src: GUESS (medium)
+        double sy = (((Struct_140d9e080_self*)self)->unk64) * px + self->matrixScaleY * py + self->matrixTranslateY;  // src: GUESS (medium)
         double rx;  // src: GUESS (medium)
         if (sx <= 0.0)
             rx = sx - 0.5;

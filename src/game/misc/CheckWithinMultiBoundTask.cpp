@@ -309,7 +309,7 @@ long long CheckWithinMultiBoundTask::Finish_1402f69f0() {
     if (this)
         _InterlockedIncrement((volatile long*)&this->refCount);
     SynchronizedPriorityQueue* slotPool = ioManager->postProcessQueue;  // src: GUESS (medium)
-    unsigned slotIndex = (((int)this->unk10) >> 16) & 0xff;  // src: GUESS (low)
+    unsigned slotIndex = (((int)this->priority) >> 16) & 0xff;  // src: GUESS (low)
     Struct_1402f69f0_slot* slot = (Struct_1402f69f0_slot*)((void**)slotPool->queues)[slotIndex];  // src: GUESS (medium)
     Struct_1402f69f0_node* guardNode;  // src: GUESS (low)
     BSAutoLock_BSSpinLock_ctor((void**)&guardNode, &slot->lock);

@@ -70,9 +70,9 @@ struct Opaque_140ad8860_a4;  // src: SHAPE (opaque placeholder: the pointer is o
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140ad8860(Opaque_140ad8860_a1* poseA /* src: GUESS (medium) */, Struct_140ad84b0** outputRef /* src: GUESS (medium) */, hkaSkeletonMapper* mapper /* src: GUESS (medium) */, Opaque_140ad8860_a4* poseOut /* src: GUESS (medium) */) {
     Struct_140ad84b0* v7 = *outputRef;
-    int keyCount = (v7->unk04 > 2) ? (int16_t)(unsigned short)v7->unk32 : 0;
+    int keyCount = (v7->trackCount > 2) ? (int16_t)(unsigned short)v7->boneCount : 0;
     hkaSkeleton* skeleton = mapper->mapping.skeletonB;
-    char* poseBLocal = (char*)v7 + (int16_t)v7->unk34;
+    char* poseBLocal = (char*)v7 + (int16_t)v7->poseOffset;
 
     BitFieldStorage bf;
     int words = (keyCount + 1 + 0x1F) >> 5;

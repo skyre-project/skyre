@@ -521,12 +521,12 @@ static_assert(sizeof(Struct_140525090_node) == 0x30, "Struct_140525090_node layo
 BGSWaterCollisionManager__BGSWaterUpdateI* BGSWaterCollisionManager__BGSWaterUpdateI::BGSWaterCollisionManager() {
     SKD_FN(1402f7af0);
     (*(void**)this) = vtbl_141827600;
-    this->unk08 = 0;
-    BSTArrayHeapAllocator_ctor((char*)&this->unk10);
-    BSTArrayBase_ctor((char*)&this->unk10.size);
+    this->updateFlags = 0;
+    BSTArrayHeapAllocator_ctor((char*)&this->collisionEntries);
+    BSTArrayBase_ctor((char*)&this->collisionEntries.size);
     this->next = 0;
     this->waterType = nullptr;
-    this->unk38 = nullptr;
+    this->currentActions = nullptr;
     BGSWaterCollisionManager_BGSWaterUpdateI_AddToList(this);
     return this;
 }
@@ -555,8 +555,8 @@ void BGSWaterCollisionManager__BGSWaterUpdateI::Destruct_140524ee0() {
     Struct_140524ee0_node* prev;  // src: GUESS (medium) previous node while unlinking
 
     *(void**)this = BGSWaterCollisionManager_BGSWaterUpdateI_vftable;
-    for (index = 0; index < this->unk10.size; ++index) {
-        entry = (Struct_140524ee0_entry*)((char**)(*(void**)&this->unk10))[index];
+    for (index = 0; index < this->collisionEntries.size; ++index) {
+        entry = (Struct_140524ee0_entry*)((char**)(*(void**)&this->collisionEntries))[index];
         smartObj = 0;
         // resolve the smart pointer held by this entry
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&entry->refHandle, (char**)&smartObj);
@@ -592,9 +592,9 @@ void BGSWaterCollisionManager__BGSWaterUpdateI::Destruct_140524ee0() {
         *(void**)&this->next = 0;
     }
 LABEL_17:
-    if (*(void**)&this->unk10) {
-        BSTArrayHeapAllocator_Deallocate((void**)&this->unk10);
-        this->unk10.size = 0;
+    if (*(void**)&this->collisionEntries) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->collisionEntries);
+        this->collisionEntries.size = 0;
     }
     BSTArrayBase_dtor_e0ca0();
     BSTArrayHeapAllocator_dtor();
@@ -604,12 +604,12 @@ LABEL_17:
 // sub_140525010: set/clear bit 0 of flags at +8; when set, tail-call vfunc[5].
 void BGSWaterCollisionManager__BGSWaterUpdateI::SetDisabledInternal(char set /* src: GUESS (medium) */) {
     SKD_FN(140525010);
-    unsigned flags = this->unk08;  // src: GUESS (high)
+    unsigned flags = this->updateFlags;  // src: GUESS (high)
     if (set) {
-        this->unk08 = flags | 1;
+        this->updateFlags = flags | 1;
         this->ResetPendingWaterUpdates();
     } else {
-        this->unk08 = flags & 0xFFFFFFFEu;
+        this->updateFlags = flags & 0xFFFFFFFEu;
     }
 }
 
@@ -651,15 +651,15 @@ void BGSWaterCollisionManager__BGSWaterUpdateI::RegisterCollisionNode() {
 void BGSWaterCollisionManager__BGSWaterUpdateI::ProcessWaterCollisions(float deltaTime /* src: GUESS (medium) */) {
     SKD_FN(140525280);
     float levelValue = ((float (*)(char*))(*(const BGSWaterCollisionManager__BGSWaterUpdateI_vtbl**)this)->GetWaterHeight)((char*)this);  // src: GUESS (low)
-    u64 count = this->unk10.size;  // src: GUESS (medium)
+    u64 count = this->collisionEntries.size;  // src: GUESS (medium)
     if (count) {
         u64 entryOffset = 0;  // src: GUESS (medium)
         do {
-            char* entryTable = (char*)(*(void**)&this->unk10);  // src: GUESS (low)
+            char* entryTable = (char*)(*(void**)&this->collisionEntries);  // src: GUESS (low)
             Struct_140525280_entry* entry = (Struct_140525280_entry*)*(char**)(entryTable + entryOffset);  // src: GUESS (medium)
             char* unk30Val = (char*)this->waterType;  // src: GUESS (low)
             unsigned char isWaterUpdate = ((unsigned char (*)(char*))(*(const BGSWaterCollisionManager__BGSWaterUpdateI_vtbl**)this)->vf6)((char*)this);  // src: GUESS (low)
-            Struct_140fcca40* callbackCtx = (Struct_140fcca40*)this->unk38;  // src: GUESS (low)
+            Struct_140fcca40* callbackCtx = (Struct_140fcca40*)this->currentActions;  // src: GUESS (low)
             TESObjectREFR* refRaw = 0;  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&entry->refHandle, (char**)&refRaw);
             unsigned char anyHit = 0;  // src: GUESS (medium)
@@ -718,8 +718,8 @@ void BGSWaterCollisionManager__BGSWaterUpdateI::ProcessWaterCollisions(float del
 void BGSWaterCollisionManager__BGSWaterUpdateI::ResetPendingWaterUpdates_140525740() {
     SKD_FN(140525740);
     unsigned i = 0;  // src: GUESS (high) (loop index over pending entries)
-    for (i = 0; i < this->unk10.size; ++i) {
-        Struct_140525740_obj* obj = (Struct_140525740_obj*)((char**)(*(void**)&this->unk10))[(size_t)i];  // src: GUESS (medium) (array element pointer)
+    for (i = 0; i < this->collisionEntries.size; ++i) {
+        Struct_140525740_obj* obj = (Struct_140525740_obj*)((char**)(*(void**)&this->collisionEntries))[(size_t)i];  // src: GUESS (medium) (array element pointer)
         Struct_140525740_resolved* resolved = 0;  // src: GUESS (medium) (out param of sub_14017ed00, the smart-pointer target)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&obj->unk20, (char**)&resolved);
         RefGuard g;  // src: GUESS (medium) (scope guard releasing resolved)
@@ -866,17 +866,17 @@ unsigned int BGSWaterCollisionManager__BGSWaterUpdateI::RegisterCollisionRef(cha
 
     int handle;
     reference->GetHandle((unsigned*)&handle);
-    if (WaterEntry* entry = FindEntry(this->unk10, handle)) {
+    if (WaterEntry* entry = FindEntry(this->collisionEntries, handle)) {
         if (entry->Contains(collidable))
             return false;
         sub_140527b60(entry, (void*)collidable);
         return true;
     }
     WaterEntry* entry = NewEntry(handle, kind, collidable);
-    AllocFunctor functor = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, &this->unk10};
-    const unsigned int index = BSTArrayBase_AddUninitialized(&this->unk10.size, &functor, this->unk10.capacity, sizeof(WaterEntry*));
+    AllocFunctor functor = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, &this->collisionEntries};
+    const unsigned int index = BSTArrayBase_AddUninitialized(&this->collisionEntries.size, &functor, this->collisionEntries.capacity, sizeof(WaterEntry*));
     if (index != 0xFFFFFFFF)
-        ((WaterEntry**)this->unk10.data)[index] = entry;
+        ((WaterEntry**)this->collisionEntries.data)[index] = entry;
     return true;
 }
 
@@ -893,7 +893,7 @@ unsigned int BGSWaterCollisionManager__BGSWaterUpdateI::RemoveCollisionEntry(cha
             for (Struct_140525b10_node* node = (Struct_140525b10_node*)*(char**)&((hkpCdBody*)entry)->parent; node; node = node->parent)
                 root = (char*)node;
             unsigned slotIdx = 0xFFFFFFFF;  // src: GUESS (medium) (index of the record owning root)
-            unsigned recCount = this->unk10.size;  // src: GUESS (medium) (record array count)
+            unsigned recCount = this->collisionEntries.size;  // src: GUESS (medium) (record array count)
             TESObjectREFR* actorRef = 0;  // src: GUESS (low) (actor whose state needs notification)
             unsigned scanIdx = 0;  // src: GUESS (medium) (scan index over records)
             if (recCount) {
@@ -903,7 +903,7 @@ unsigned int BGSWaterCollisionManager__BGSWaterUpdateI::RemoveCollisionEntry(cha
                     if (slotIdx != 0xFFFFFFFF)
                         break;
                     slotIdx = scanIdx;
-                    if (!BGSWaterCollisionManager_FindByBodyId(*(void**)(byteOff + *(unsigned long long*)&this->unk10), root))
+                    if (!BGSWaterCollisionManager_FindByBodyId(*(void**)(byteOff + *(unsigned long long*)&this->collisionEntries), root))
                         slotIdx = prevSlot;
                     ++scanIdx;
                     byteOff += 8;
@@ -913,7 +913,7 @@ unsigned int BGSWaterCollisionManager__BGSWaterUpdateI::RemoveCollisionEntry(cha
                         break;
                     }
                 }
-                Struct_140525b10_record* record = (Struct_140525b10_record*)((int**)(*(unsigned long long*)&this->unk10))[slotIdx];  // src: GUESS (medium) (owning record)
+                Struct_140525b10_record* record = (Struct_140525b10_record*)((int**)(*(unsigned long long*)&this->collisionEntries))[slotIdx];  // src: GUESS (medium) (owning record)
                 unsigned payloadIdx = 0xFFFFFFFF;  // src: GUESS (medium)
                 void* shiftBase = record->entryCount;  // src: GUESS (low) (base for the slot-erase move)
                 unsigned payloadCount = *(int*)&record->entryCount;  // src: GUESS (medium) (count of payload slots)
@@ -987,10 +987,10 @@ unsigned int BGSWaterCollisionManager__BGSWaterUpdateI::RemoveCollisionEntry(cha
                         }
                         ((void (*)(TESObjectREFR* ref, int a))TESObjectREFR_SetUnderwater)(ref, 0);
                     }
-                    if (this->unk10.size - slotIdx == 1)
-                        moveCount = this->unk10.size - slotIdx - 1;
-                    BSTArrayBase_MoveItems(&this->unk10.size, *(void**)&this->unk10, slotIdx, this->unk10.size - moveCount, moveCount, 8);
-                    --this->unk10.size;
+                    if (this->collisionEntries.size - slotIdx == 1)
+                        moveCount = this->collisionEntries.size - slotIdx - 1;
+                    BSTArrayBase_MoveItems(&this->collisionEntries.size, *(void**)&this->collisionEntries, slotIdx, this->collisionEntries.size - moveCount, moveCount, 8);
+                    --this->collisionEntries.size;
                     ReleaseRefObjArray(record);
                     operator_delete_sized(record, 0x28);
                     if (ref && (_InterlockedDecrement((volatile long*)&ref->_refCount) & 0x3FF) == 0)
@@ -1017,7 +1017,7 @@ unsigned int BGSWaterCollisionManager__BGSWaterUpdateI::RemoveCollisionEntry(cha
 // virtual: its callers may test eax). The value in al is unchanged.
 unsigned int BGSWaterCollisionManager__BGSWaterUpdateI::IsActive() {
     SKD_FN(140527440);
-    if ((*(unsigned char*)&this->unk08) & 1)
+    if ((*(unsigned char*)&this->updateFlags) & 1)
         return (unsigned int)(bool)(false);
     Struct_140527440_prim* prim = (Struct_140527440_prim*)((char*)this - 0x130);  // src: GUESS (medium) (primary object owning this secondary base)
     if (!prim)
@@ -1053,14 +1053,14 @@ void BGSWaterCollisionManager__BGSWaterUpdateI::UpdateCollisionPairs(bhkRefObjec
     }
 
     unsigned int count = collector.size;
-    unsigned int numItems = this->unk10.size;
+    unsigned int numItems = this->collisionEntries.size;
     ScrapArray arr(numItems);
 
     if (numItems) {
         size_t offset = 0;
         size_t rem = numItems;
         do {
-            sub_1405276f0(*(void**)((char*)(*(void**)&this->unk10) + offset), &arr);
+            sub_1405276f0(*(void**)((char*)(*(void**)&this->collisionEntries) + offset), &arr);
             offset += 8;
             --rem;
         } while (rem);

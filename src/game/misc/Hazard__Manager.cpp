@@ -169,10 +169,10 @@ void Hazard__Manager::Update(float dt /* src: GUESS (medium) */) {
     Struct_1407ed000* self /* src: GUESS (high) */ = (Struct_1407ed000*)this;
     LockGuard guard((volatile unsigned long*)((Struct_1407ed3b0_self*)self)->unk04);
     unsigned int entryIdx = 0;  // src: GUESS (medium)
-    if (self->unk20 > 0) {
+    if (self->handleCount > 0) {
         do {
             HandleRef ref;
-            unsigned int* handles = (unsigned int*)self->unk10;  // src: GUESS (medium)
+            unsigned int* handles = (unsigned int*)self->handles;  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer_c8c10(handles + entryIdx, &ref.p);
             Hazard* obj = (Hazard*)ref.p;
             bool keepEntry = false;  // src: GUESS (medium)
@@ -190,17 +190,17 @@ void Hazard__Manager::Update(float dt /* src: GUESS (medium) */) {
                 }
             }
             if (!keepEntry) {
-                unsigned int count = self->unk20;  // src: GUESS (medium)
+                unsigned int count = self->handleCount;  // src: GUESS (medium)
                 unsigned int remaining = count - entryIdx - 1;  // src: GUESS (low)
                 unsigned int moveCount = 1;  // src: GUESS (low)
                 if (remaining < 1) {
                     moveCount = remaining;
                 }
-                BSTArrayBase_MoveItems(&self->unk20, (char*)self->unk10, entryIdx, count - moveCount, moveCount, 4);
-                --self->unk20;
+                BSTArrayBase_MoveItems(&self->handleCount, (char*)self->handles, entryIdx, count - moveCount, moveCount, 4);
+                --self->handleCount;
                 --entryIdx;
             }
             ++entryIdx;
-        } while (entryIdx < self->unk20);
+        } while (entryIdx < self->handleCount);
     }
 }

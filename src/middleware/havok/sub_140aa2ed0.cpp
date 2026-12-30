@@ -24,13 +24,13 @@ extern "C" __int64 sub_140aa2ed0(hkLifoAllocator* self) {
     }
     Struct_140aa2e30* impl = (Struct_140aa2e30*)self->impl;
     alloc = self->internalAllocator;
-    int unk1C = impl->unk1C;
+    int unk1C = impl->slabCapacity;
     impl->unk18 = 0;
     if (unk1C >= 0) {
-        alloc->bufFree(impl->unk10, ((unsigned)unk1C & 0x3fffffffu) << 3);
+        alloc->bufFree(impl->slabs, ((unsigned)unk1C & 0x3fffffffu) << 3);
     }
-    impl->unk10 = 0;
-    impl->unk1C = 0x80000000u;
+    impl->slabs = 0;
+    impl->slabCapacity = 0x80000000u;
     Struct_140aa2e30* reloadedImpl = (Struct_140aa2e30*)self->impl;
     alloc = self->internalAllocator;
     int unk0C = reloadedImpl->unk0C;

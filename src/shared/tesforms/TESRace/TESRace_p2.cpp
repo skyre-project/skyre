@@ -621,9 +621,9 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                         sp = (Struct_1401f1440*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
                         if (sp) {
                             sp->spellsA = 0;
-                            sp->unk08 = 0;
-                            sp->unk10 = 0;
-                            sp->unk18 = 0;
+                            sp->leveledSpells = 0;
+                            sp->shouts = 0;
+                            sp->spellCount = 0;
                             sp->unk20 = 0;
                         }
                         this->actorEffects = sp;

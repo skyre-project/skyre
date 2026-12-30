@@ -47,5 +47,5 @@ extern "C" void sub_1411a2ac0(long long png, Struct_1411a3740* info, int whiteX,
     stored.asFloat[5] = (float)(greenY / 100000.0);
     stored.asFloat[6] = (float)(blueX / 100000.0);
     stored.asFloat[7] = (float)(blueY / 100000.0);
-    info->unk08 |= kHasChromaticities;
+    info->validChunks |= kHasChromaticities;
 }

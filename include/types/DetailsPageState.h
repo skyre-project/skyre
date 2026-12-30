@@ -26,7 +26,7 @@ struct DetailsPageState {
     unsigned char _pad_D8[0xB0];
     void* downloadBar;                        // 188  // src: GUESS (confidence: high) (receives the newly built download bar, which is then initialized)
     unsigned char _pad_190[0x7A];
-    uint8_t unk20A;                           // 20A  std::uint8_t
+    uint8_t isDownloadActive;                 // 20A  std::uint8_t  // src: GUESS (confidence: low) (set while a download runs, else nothing to clear)
     unsigned char _pad_20B[0x5];
 };
 
@@ -39,4 +39,4 @@ static_assert(offsetof(DetailsPageState, unk92) == 0x92, "DetailsPageState layou
 static_assert(offsetof(DetailsPageState, unkD0) == 0xD0, "DetailsPageState layout");
 static_assert(offsetof(DetailsPageState, buttonCount) == 0xD4, "DetailsPageState layout");
 static_assert(offsetof(DetailsPageState, downloadBar) == 0x188, "DetailsPageState layout");
-static_assert(offsetof(DetailsPageState, unk20A) == 0x20A, "DetailsPageState layout");
+static_assert(offsetof(DetailsPageState, isDownloadActive) == 0x20A, "DetailsPageState layout");

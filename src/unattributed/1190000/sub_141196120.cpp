@@ -36,39 +36,39 @@ extern "C" int inflate_95710(void* z, int flush);  // 140a95710
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_141196120(Struct_141196120* self /* src: GUESS (medium) */, int targetPos /* src: GUESS (medium) */) {
     unsigned char Src[4096];
-    int outEnd = self->unk64;  // src: GUESS (medium)
+    int outEnd = self->decodedLength;  // src: GUESS (medium)
     int goalPos = targetPos;
     if (targetPos >= outEnd) {
         if (targetPos > outEnd)
-            self->unk70 = outEnd;
+            self->position = outEnd;
     } else {
-        if (targetPos >= outEnd - self->unk78) {
+        if (targetPos >= outEnd - self->windowLength) {
             // target lies inside the sliding window: just move the position
-            self->unk70 = targetPos;
+            self->position = targetPos;
             return (unsigned)targetPos;
         }
-        self->unk6C = 0;
+        self->hasError = 0;
         self->unk68 = 0;
-        if (inflateReset(&self->unk08)) {
-            self->unk6C = 1;
+        if (inflateReset(&self->nextInput)) {
+            self->hasError = 1;
         } else {
-            char* source = (char*)self->unk00;  // src: GUESS (medium)
+            char* source = (char*)self->sourceFile;  // src: GUESS (medium)
             long long sourceSize = self->unk60;  // src: GUESS (low)
-            self->unk08 = 0;
-            self->unk10 = 0;
+            self->nextInput = 0;
+            self->inputRemaining = 0;
             self->unk18 = 0;
-            self->unk20 = 0;
+            self->outputRemaining = 0;
             ((void (*)(char*, long long, long long))(*(GFile_vtbl**)source)->Seek)(source, sourceSize, 0);  // class: GUESS (confidence: medium) (read, not recorded)
-            self->unk64 = 0;
-            *(long long*)&self->unk74 = 0;
-            self->unk70 = 0;
+            self->decodedLength = 0;
+            *(long long*)&self->windowPosition = 0;
+            self->position = 0;
         }
     }
-    long long result = (unsigned int)self->unk70;
+    long long result = (unsigned int)self->position;
     if ((int)result < goalPos) {
-        int pos = self->unk70;  // src: GUESS (medium)
+        int pos = self->position;  // src: GUESS (medium)
         do {
-            int bufEnd = self->unk64;  // src: GUESS (medium)
+            int bufEnd = self->decodedLength;  // src: GUESS (medium)
             unsigned char* dst = Src;  // src: GUESS (medium)
             int chunkLen = 0x1000;  // src: GUESS (medium)
             unsigned char* dstCur = Src;  // src: GUESS (medium)
@@ -76,7 +76,7 @@ extern "C" long long sub_141196120(Struct_141196120* self /* src: GUESS (medium)
                 chunkLen = goalPos - pos;
             int produced = 0;  // src: GUESS (medium)
             if (pos < bufEnd) {
-                int winPos = self->unk74;  // src: GUESS (medium)
+                int winPos = self->windowPosition;  // src: GUESS (medium)
                 int avail = bufEnd - pos;  // src: GUESS (medium)
                 int n = avail;  // src: GUESS (medium)
                 if (avail > chunkLen)
@@ -88,7 +88,7 @@ extern "C" long long sub_141196120(Struct_141196120* self /* src: GUESS (medium)
                     if (avail - winPos <= n)
                         copyLen = avail - winPos;
                     s64 copied = copyLen;  // src: GUESS (low)
-                    memcpy(Src, (char*)((Struct_141196120_history*)self)->window + self->unk78 + winPos - avail, copyLen);
+                    memcpy(Src, (char*)((Struct_141196120_history*)self)->window + self->windowLength + winPos - avail, copyLen);
                     n -= copyLen;
                     avail -= copyLen;
                     copyLen = clampedLen;
@@ -98,75 +98,75 @@ extern "C" long long sub_141196120(Struct_141196120* self /* src: GUESS (medium)
                     dst = dstCur;
                 } else {
                     memcpy(dstCur, (char*)((Struct_141196120_history*)self)->window + winPos - avail, n);
-                    pos = self->unk70;
+                    pos = self->position;
                     dst = &dstCur[n];
                 }
                 produced = replayLen;
                 chunkLen -= copyLen;
                 pos += copyLen;
-                self->unk70 = pos;
+                self->position = pos;
             }
             if (chunkLen > 0) {
                 int inflated;  // src: GUESS (medium)
-                if (self->unk6C) {
+                if (self->hasError) {
                     inflated = 0;
                 } else {
                     self->unk18 = dst;
-                    self->unk20 = chunkLen;
+                    self->outputRemaining = chunkLen;
                     for (;;) {
-                        if (!self->unk10) {
-                            int readLen = ((int (*)(char*, char*, int))(*(const GFile_vtbl**)((char*)self->unk00))->Read)((char*)self->unk00, (char*)((Struct_141196120_self*)self)->inputBuffer, 0x1000);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
+                        if (!self->inputRemaining) {
+                            int readLen = ((int (*)(char*, char*, int))(*(const GFile_vtbl**)((char*)self->sourceFile))->Read)((char*)self->sourceFile, (char*)((Struct_141196120_self*)self)->inputBuffer, 0x1000);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
                             if (!readLen)
                                 goto LABEL_37;
-                            self->unk08 = ((Struct_141196120_self*)self)->inputBuffer;
-                            self->unk10 = readLen;
+                            self->nextInput = ((Struct_141196120_self*)self)->inputBuffer;
+                            self->inputRemaining = readLen;
                         }
-                        int zret = inflate_95710(&self->unk08, 2);  // src: GUESS (medium)
+                        int zret = inflate_95710(&self->nextInput, 2);  // src: GUESS (medium)
                         if (zret == 1)
                             break;
                         if (zret) {
-                            self->unk6C = 1;
+                            self->hasError = 1;
                             goto LABEL_37;
                         }
-                        if (!self->unk20)
+                        if (!self->outputRemaining)
                             goto LABEL_37;
                     }
                     self->unk68 = 1;
                 LABEL_37:
-                    inflated = chunkLen - self->unk20;
-                    self->unk64 += inflated;
+                    inflated = chunkLen - self->outputRemaining;
+                    self->decodedLength += inflated;
                     if (inflated < 0x800) {
                         if (inflated > 0) {
-                            long long winPos64 = self->unk74;  // src: GUESS (low)
+                            long long winPos64 = self->windowPosition;  // src: GUESS (low)
                             int toWindow = inflated;  // src: GUESS (low)
                             if (0x800 - (int)winPos64 < inflated)
                                 toWindow = 0x800 - (int)winPos64;
                             if (toWindow > 0) {
                                 memcpy((char*)&((Struct_141196120_self_b*)((char*)self + winPos64))->window[0], dst, toWindow);
                                 dst += toWindow;
-                                self->unk74 += toWindow;
+                                self->windowPosition += toWindow;
                             }
                             if (inflated > toWindow) {
-                                self->unk74 = inflated - toWindow;
+                                self->windowPosition = inflated - toWindow;
                                 memcpy(&self->unk7C, dst, inflated - toWindow);
                             }
-                            int winLen = self->unk78;  // src: GUESS (medium)
+                            int winLen = self->windowLength;  // src: GUESS (medium)
                             if (winLen < 0x800) {
                                 int newWinLen = inflated + winLen;  // src: GUESS (medium)
                                 if (newWinLen > 0x800)
                                     newWinLen = 0x800;
-                                self->unk78 = newWinLen;
+                                self->windowLength = newWinLen;
                             }
                         }
                     } else {
-                        self->unk74 = 0x800;
-                        self->unk78 = 0x800;
+                        self->windowPosition = 0x800;
+                        self->windowLength = 0x800;
                         memcpy(&self->unk7C, &dst[inflated - 0x800], 0x800u);
                     }
                 }
-                pos = self->unk64;
+                pos = self->decodedLength;
                 produced += inflated;
-                self->unk70 = pos;
+                self->position = pos;
             }
             result = (unsigned)pos;
             if (!produced)

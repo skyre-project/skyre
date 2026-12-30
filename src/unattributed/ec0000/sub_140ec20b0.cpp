@@ -11,7 +11,7 @@ extern "C" __int64 sub_140ec20b0(s64* containerSlot /* src: GUESS (medium) */) {
     Struct_140ec2020* container = (Struct_140ec2020*)(*containerSlot);  // src: GUESS (medium)
     if (container) {
         // Close every handle in the container's handle array.
-        for (unsigned i = 0; i < container->unk08; ++i)  // src: GUESS (medium)
+        for (unsigned i = 0; i < container->handleCount; ++i)  // src: GUESS (medium)
             CloseHandle(((HANDLE*)container->unk00)[i]);
         FreeAndNullifySlot(container);
         __int64 result = ((__int64 (*)(void*, int))operator_delete_sized)(container, 16);  // src: GUESS (low)

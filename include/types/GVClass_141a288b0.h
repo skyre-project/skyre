@@ -32,14 +32,14 @@ struct GVClass_141a288b0 {
     unsigned char _pad_14[0xC];
     void* unk20;                              // 20
     unsigned char _pad_28[0x8];
-    void* unk30;                              // 30
+    void* prototype;                          // 30  // src: GUESS (confidence: medium) (counted prototype reference, replaced when the prototype changes)
     unsigned char _pad_38[0x30];
-    void* unk68;                              // 68
-    void* unk70;                              // 70
+    void* superPrototype;                     // 68  // src: GUESS (confidence: low) (prototype given at construction, copied back to the main one)
+    void* savedPrototype;                     // 70  // src: GUESS (confidence: medium) (when set it is moved back into both prototype references)
     void* unk78;                              // 78
-    void* unk80;                              // 80
-    void* unk88;                              // 88
-    uint8_t unk90;                            // 90
+    void* function;                           // 80  // src: GUESS (confidence: medium) (function object of the embedded function reference)
+    void* localFrame;                         // 88  // src: GUESS (confidence: medium) (set through the function reference's local frame setter)
+    uint8_t weakFlags;                        // 90  // src: GUESS (confidence: medium) (bits telling that function or frame are not counted)
     unsigned char _pad_91[0x7];
 };
 
@@ -47,10 +47,10 @@ static_assert(sizeof(GVClass_141a288b0) == 0x98, "GVClass_141a288b0 layout");
 static_assert(offsetof(GVClass_141a288b0, __vftable) == 0x00, "GVClass_141a288b0 layout");
 static_assert(offsetof(GVClass_141a288b0, unk10) == 0x10, "GVClass_141a288b0 layout");
 static_assert(offsetof(GVClass_141a288b0, unk20) == 0x20, "GVClass_141a288b0 layout");
-static_assert(offsetof(GVClass_141a288b0, unk30) == 0x30, "GVClass_141a288b0 layout");
-static_assert(offsetof(GVClass_141a288b0, unk68) == 0x68, "GVClass_141a288b0 layout");
-static_assert(offsetof(GVClass_141a288b0, unk70) == 0x70, "GVClass_141a288b0 layout");
+static_assert(offsetof(GVClass_141a288b0, prototype) == 0x30, "GVClass_141a288b0 layout");
+static_assert(offsetof(GVClass_141a288b0, superPrototype) == 0x68, "GVClass_141a288b0 layout");
+static_assert(offsetof(GVClass_141a288b0, savedPrototype) == 0x70, "GVClass_141a288b0 layout");
 static_assert(offsetof(GVClass_141a288b0, unk78) == 0x78, "GVClass_141a288b0 layout");
-static_assert(offsetof(GVClass_141a288b0, unk80) == 0x80, "GVClass_141a288b0 layout");
-static_assert(offsetof(GVClass_141a288b0, unk88) == 0x88, "GVClass_141a288b0 layout");
-static_assert(offsetof(GVClass_141a288b0, unk90) == 0x90, "GVClass_141a288b0 layout");
+static_assert(offsetof(GVClass_141a288b0, function) == 0x80, "GVClass_141a288b0 layout");
+static_assert(offsetof(GVClass_141a288b0, localFrame) == 0x88, "GVClass_141a288b0 layout");
+static_assert(offsetof(GVClass_141a288b0, weakFlags) == 0x90, "GVClass_141a288b0 layout");

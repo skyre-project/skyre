@@ -11,8 +11,8 @@
 struct Struct_140e73fa0;
 
 struct Struct_140e743f0 {
-    Struct_140e73fa0* unk00;                  // 00
+    Struct_140e73fa0* table;                  // 00  // src: GUESS (confidence: medium) (hash table memory, null while empty)
 };
 
 static_assert(sizeof(Struct_140e743f0) == 0x8, "Struct_140e743f0 layout");
-static_assert(offsetof(Struct_140e743f0, unk00) == 0x00, "Struct_140e743f0 layout");
+static_assert(offsetof(Struct_140e743f0, table) == 0x00, "Struct_140e743f0 layout");

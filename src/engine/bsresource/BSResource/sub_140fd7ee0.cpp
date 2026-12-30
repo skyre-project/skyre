@@ -36,7 +36,7 @@ const Handle_140fd7ee0* HandleAt_140fd7ee0(const BSQueuedResourceCollection* sel
 // body: MUDCRAB (bssystem/BSQueuedResourceCollection_152ad0.cpp)
 extern "C" int sub_140fd7ee0(BSQueuedResourceCollection* self) {
     int inProgress = 0;  // src: GUESS (medium)
-    const uint32_t handleCount = self->unk80;  // src: GUESS (medium)
+    const uint32_t handleCount = self->entryCount;  // src: GUESS (medium)
     for (uint32_t i = 0; i < handleCount; ++i) {  // src: GUESS (high)
         bool counted = false;
         const Entry_140fd7ee0* entry = HandleAt_140fd7ee0(self, i)->entry;

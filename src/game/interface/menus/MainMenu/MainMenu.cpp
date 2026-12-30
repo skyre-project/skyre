@@ -1564,23 +1564,23 @@ void MainMenu::LoadDLC() {
     GFxValue_140959310 dlcEntry;
     GFxValue_140959310 nameText;
 
-    GFxMovieView_140959310* view = (GFxMovieView_140959310*)delegateArgs->unk20;
+    GFxMovieView_140959310* view = (GFxMovieView_140959310*)delegateArgs->movieView;
     view->CreateObject(&dlcEntry, nullptr, nullptr, 0);
-    view = (GFxMovieView_140959310*)delegateArgs->unk20;
+    view = (GFxMovieView_140959310*)delegateArgs->movieView;
     view->CreateString(&nameText, str_DAWNGUARDESMName);
     GFxValue_ObjectInterface_SetMember(dlcEntry.obj, dlcEntry.val, str_text, &nameText, (dlcEntry.type & 0x8F) == 8);
     GFxValue_ObjectInterface_PushBack(dlcList.obj, dlcList.val, &dlcEntry);
 
-    view = (GFxMovieView_140959310*)delegateArgs->unk20;
+    view = (GFxMovieView_140959310*)delegateArgs->movieView;
     view->CreateObject(&dlcEntry, nullptr, nullptr, 0);
-    view = (GFxMovieView_140959310*)delegateArgs->unk20;
+    view = (GFxMovieView_140959310*)delegateArgs->movieView;
     view->CreateString(&nameText, str_HEARTHFIRESESMName);
     GFxValue_ObjectInterface_SetMember(dlcEntry.obj, dlcEntry.val, str_text, &nameText, (dlcEntry.type & 0x8F) == 8);
     GFxValue_ObjectInterface_PushBack(dlcList.obj, dlcList.val, &dlcEntry);
 
-    view = (GFxMovieView_140959310*)delegateArgs->unk20;
+    view = (GFxMovieView_140959310*)delegateArgs->movieView;
     view->CreateObject(&dlcEntry, nullptr, nullptr, 0);
-    view = (GFxMovieView_140959310*)delegateArgs->unk20;
+    view = (GFxMovieView_140959310*)delegateArgs->movieView;
     view->CreateString(&nameText, str_DRAGONBORNESMName);
     GFxValue_ObjectInterface_SetMember(dlcEntry.obj, dlcEntry.val, str_text, &nameText, (dlcEntry.type & 0x8F) == 8);
     GFxValue_ObjectInterface_PushBack(dlcList.obj, dlcList.val, &dlcEntry);

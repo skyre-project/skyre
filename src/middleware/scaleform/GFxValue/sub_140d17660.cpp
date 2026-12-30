@@ -7,38 +7,38 @@
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 
 extern "C" void sub_140d17660(GVClass_141a288b0* p) {
-    Struct_140d17660* unk70 = (Struct_140d17660*)p->unk70;
+    Struct_140d17660* unk70 = (Struct_140d17660*)p->savedPrototype;
     if (unk70) {
-        unk70->unk10 = (unk70->unk10 + 1) & 0x8fffffffu;
-        Struct_140d17660* unk68 = (Struct_140d17660*)p->unk68;
+        unk70->refCountAndFlags = (unk70->refCountAndFlags + 1) & 0x8fffffffu;
+        Struct_140d17660* unk68 = (Struct_140d17660*)p->superPrototype;
         if (unk68) {
-            unsigned unk10 = unk68->unk10;
+            unsigned unk10 = unk68->refCountAndFlags;
             if ((unk10 & 0x3ffffffu) != 0) {
-                unk68->unk10 = unk10 - 1;
+                unk68->refCountAndFlags = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)unk68);
             }
         }
-        p->unk68 = p->unk70;
-        Struct_140d17660* oldProto = (Struct_140d17660*)p->unk70;
+        p->superPrototype = p->savedPrototype;
+        Struct_140d17660* oldProto = (Struct_140d17660*)p->savedPrototype;
         if (oldProto) {
-            unsigned unk10 = oldProto->unk10;
+            unsigned unk10 = oldProto->refCountAndFlags;
             if ((unk10 & 0x3ffffffu) != 0) {
-                oldProto->unk10 = unk10 - 1;
+                oldProto->refCountAndFlags = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)oldProto);
             }
         }
-        p->unk70 = 0;
-        Struct_140d17660* savedProto = (Struct_140d17660*)p->unk68;
+        p->savedPrototype = 0;
+        Struct_140d17660* savedProto = (Struct_140d17660*)p->superPrototype;
         if (savedProto)
-            savedProto->unk10 = (savedProto->unk10 + 1) & 0x8fffffffu;
-        Struct_140d17660* unk30 = (Struct_140d17660*)p->unk30;
+            savedProto->refCountAndFlags = (savedProto->refCountAndFlags + 1) & 0x8fffffffu;
+        Struct_140d17660* unk30 = (Struct_140d17660*)p->prototype;
         if (unk30) {
-            unsigned unk10 = unk30->unk10;
+            unsigned unk10 = unk30->refCountAndFlags;
             if ((unk10 & 0x3ffffffu) != 0) {
-                unk30->unk10 = unk10 - 1;
+                unk30->refCountAndFlags = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)unk30);
             }
         }
-        p->unk30 = p->unk68;
+        p->prototype = p->superPrototype;
     }
 }

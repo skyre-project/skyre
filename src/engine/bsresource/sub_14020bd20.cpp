@@ -83,10 +83,10 @@ extern "C" bool sub_14020bd20(Struct_14020b970* cacheBase /* src: GUESS (medium)
     if (skipLock == 0) {
         unsigned spinCount = 0;  // src: GUESS (low)
         result = 0;
-        unsigned seq = cacheBase->unk5C;  // src: GUESS (low)
+        unsigned seq = cacheBase->lock;  // src: GUESS (low)
         for (;;) {
             unsigned seqEven = seq & 0x7fffffff;  // src: GUESS (low)
-            unsigned prevSeq = _InterlockedCompareExchange((long*)&cacheBase->unk5C,  // src: GUESS (low)
+            unsigned prevSeq = _InterlockedCompareExchange((long*)&cacheBase->lock,  // src: GUESS (low)
                                                            seqEven + 1, seqEven);
             bool casOk = (seqEven == prevSeq);  // src: GUESS (low)
             seq = casOk ? seqEven : prevSeq;
@@ -98,7 +98,7 @@ extern "C" bool sub_14020bd20(Struct_14020b970* cacheBase /* src: GUESS (medium)
                 Sleep(1);
         }
 
-        Struct_14020bd20_slot* slot = (Struct_14020bd20_slot*)BSScatterTable_FindKeyOrFreeSlot((void*)&cacheBase->unk40[0], key, g_BSResource_EntryDB_FindOrCreateEntry_0b450_pEntry);  // src: GUESS (medium)
+        Struct_14020bd20_slot* slot = (Struct_14020bd20_slot*)BSScatterTable_FindKeyOrFreeSlot((void*)&cacheBase->entryMap[0], key, g_BSResource_EntryDB_FindOrCreateEntry_0b450_pEntry);  // src: GUESS (medium)
         Struct_14020bd20_entry_2* entry;  // src: GUESS (medium)
         if (slot != 0 && (entry = (Struct_14020bd20_entry_2*)slot->entry) != 0 && (long long*)entry != (long long*)g_BSResource_EntryDB_FindOrCreateEntry_0b450_pEntry &&
             (result = 0, (int)((Struct_14020bd20_entry_b*)entry)->directoryHash == (int)((Struct_14020bd20_a0*)key)->directoryHash && *(long long*)entry == *key)) {
@@ -106,7 +106,7 @@ extern "C" bool sub_14020bd20(Struct_14020b970* cacheBase /* src: GUESS (medium)
             cacheBase->unk54 = cacheBase->unk54 + 1;
             result = (long long*)entry;
         }
-        _InterlockedExchangeAdd((long*)&cacheBase->unk5C, -1);
+        _InterlockedExchangeAdd((long*)&cacheBase->lock, -1);
 
         if (result == 0) {
             // ONE 0xc0 object (retail rsp0-0xe8): sub_140ec7ef0 initialises it to +0xc0; loaderBase is its +0x8 part
@@ -118,7 +118,7 @@ extern "C" bool sub_14020bd20(Struct_14020b970* cacheBase /* src: GUESS (medium)
             loaderEntry = (Struct_14020bd20_loaderEntry*)result;
             char loaded = BSResource_BPlusTree_Cursor_RefreshEntry(loaderBase, key, &loaderEntry);  // src: GUESS (medium)
             if (loaded != 0) {
-                result = (long long*)BSResource_EntryDB_FindOrCreateEntry_0b450((void*)&cacheBase->unk40[0], key);
+                result = (long long*)BSResource_EntryDB_FindOrCreateEntry_0b450((void*)&cacheBase->entryMap[0], key);
                 if (*(long long*)&((Struct_140ec8d00*)result)->unk20 == 0) {
                     BSResource_CreateEntryStream(loaderBase, loaderEntry, result + 4, unusedOut);
                 }
@@ -126,7 +126,7 @@ extern "C" bool sub_14020bd20(Struct_14020b970* cacheBase /* src: GUESS (medium)
             sub_140eca220(loaderObj);
         }
     } else {
-        result = (long long*)BSResource_EntryDB_FindOrCreateEntry_0b450((void*)&cacheBase->unk40[0], key);
+        result = (long long*)BSResource_EntryDB_FindOrCreateEntry_0b450((void*)&cacheBase->entryMap[0], key);
     }
     *(void**)&outEntry->entry = result;
     return result != 0;

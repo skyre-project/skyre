@@ -21,9 +21,9 @@ struct Struct_1415d5db0 {
     int32_t unk34;                            // 34  std::int32_t
     uint8_t unk38;                            // 38  std::uint8_t
     uint8_t unk39[127];                       // 39  std::uint8_t [0x7F]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    void* unkB8;                              // B8
-    void* unkC0;                              // C0
-    void* unkC8;                              // C8
+    void* readCursor;                         // B8  // src: GUESS (confidence: medium) (next byte to read, set back to the start)
+    void* bufferEnd;                          // C0  // src: GUESS (confidence: medium) (reading refills the buffer when the cursor reaches it)
+    void* bufferStart;                        // C8  // src: GUESS (confidence: medium) (the read cursor is reset to it)
 };
 
 static_assert(sizeof(Struct_1415d5db0) == 0xD0, "Struct_1415d5db0 layout");
@@ -36,6 +36,6 @@ static_assert(offsetof(Struct_1415d5db0, unk30) == 0x30, "Struct_1415d5db0 layou
 static_assert(offsetof(Struct_1415d5db0, unk34) == 0x34, "Struct_1415d5db0 layout");
 static_assert(offsetof(Struct_1415d5db0, unk38) == 0x38, "Struct_1415d5db0 layout");
 static_assert(offsetof(Struct_1415d5db0, unk39) == 0x39, "Struct_1415d5db0 layout");
-static_assert(offsetof(Struct_1415d5db0, unkB8) == 0xB8, "Struct_1415d5db0 layout");
-static_assert(offsetof(Struct_1415d5db0, unkC0) == 0xC0, "Struct_1415d5db0 layout");
-static_assert(offsetof(Struct_1415d5db0, unkC8) == 0xC8, "Struct_1415d5db0 layout");
+static_assert(offsetof(Struct_1415d5db0, readCursor) == 0xB8, "Struct_1415d5db0 layout");
+static_assert(offsetof(Struct_1415d5db0, bufferEnd) == 0xC0, "Struct_1415d5db0 layout");
+static_assert(offsetof(Struct_1415d5db0, bufferStart) == 0xC8, "Struct_1415d5db0 layout");

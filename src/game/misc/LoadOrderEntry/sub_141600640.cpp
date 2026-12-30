@@ -19,13 +19,13 @@ static __forceinline void Invalidate(char* o) {
 extern "C" void sub_141600640(Opaque_141600640_a* a, Struct_1415cbf60* o, Opaque_141600640_b* b, int v) {
     UI_Text_SetStartMenuFont(o);
     float f = v;
-    if (f != o->unkA8) {
+    if (f != o->fontSize) {
         Invalidate((char*)o);
-        o->unkA8 = f;
+        o->fontSize = f;
     }
-    if (o->unk9C != 0) {
+    if (o->alignment != 0) {
         Invalidate((char*)o);
-        o->unk9C = 0;
+        o->alignment = 0;
     }
     if (o->unkA4 != 0) {
         Invalidate((char*)o);

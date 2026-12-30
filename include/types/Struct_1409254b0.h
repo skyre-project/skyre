@@ -17,15 +17,15 @@ struct Struct_1409254b0 {
     unsigned char _pad_EC[0x4];
     int64_t unkF0;                            // F0
     unsigned char _pad_F8[0x8];
-    void* unk100;                             // 100
+    void* ingredients;                        // 100  // src: GUESS (confidence: medium) (array of ingredient slots with a selected mark)
     unsigned char _pad_108[0x8];
-    uint32_t unk110;                          // 110
+    uint32_t ingredientCount;                 // 110  // src: GUESS (confidence: medium) (upper limit of the ingredient index)
     unsigned char _pad_114[0x4];
     int32_t unk118;                           // 118
     unsigned char _pad_11C[0x4];
     void* unk120;                             // 120
     unsigned char _pad_128[0x8];
-    uint32_t unk130;                          // 130
+    uint32_t selectedCount;                   // 130  // src: GUESS (confidence: medium) (number of selected ingredients)
     unsigned char _pad_134[0x54];
     uint32_t unk188;                          // 188
     unsigned char _pad_18C[0x4];
@@ -36,9 +36,9 @@ static_assert(offsetof(Struct_1409254b0, unk18) == 0x18, "Struct_1409254b0 layou
 static_assert(offsetof(Struct_1409254b0, unkE0) == 0xE0, "Struct_1409254b0 layout");
 static_assert(offsetof(Struct_1409254b0, unkE8) == 0xE8, "Struct_1409254b0 layout");
 static_assert(offsetof(Struct_1409254b0, unkF0) == 0xF0, "Struct_1409254b0 layout");
-static_assert(offsetof(Struct_1409254b0, unk100) == 0x100, "Struct_1409254b0 layout");
-static_assert(offsetof(Struct_1409254b0, unk110) == 0x110, "Struct_1409254b0 layout");
+static_assert(offsetof(Struct_1409254b0, ingredients) == 0x100, "Struct_1409254b0 layout");
+static_assert(offsetof(Struct_1409254b0, ingredientCount) == 0x110, "Struct_1409254b0 layout");
 static_assert(offsetof(Struct_1409254b0, unk118) == 0x118, "Struct_1409254b0 layout");
 static_assert(offsetof(Struct_1409254b0, unk120) == 0x120, "Struct_1409254b0 layout");
-static_assert(offsetof(Struct_1409254b0, unk130) == 0x130, "Struct_1409254b0 layout");
+static_assert(offsetof(Struct_1409254b0, selectedCount) == 0x130, "Struct_1409254b0 layout");
 static_assert(offsetof(Struct_1409254b0, unk188) == 0x188, "Struct_1409254b0 layout");

@@ -96,10 +96,10 @@ extern "C" void sub_140acfe90(hkbBehaviorGraph* self, Struct_140acfc70* ctx, int
                         long long base = *p;
                         long long v;
                         if (ent->owningGraph == 0)
-                            v = ((Struct_140acfe90_unk00_b*)ctx->unk00)->rootGenerator;
+                            v = ((Struct_140acfe90_unk00_b*)ctx->character)->rootGenerator;
                         else
                             v = hkbBehaviorGraph_getOrCreateNodeClone(self, ent->owningGraph);
-                        ctx->unk08 = v;
+                        ctx->behavior = v;
                         long long* rule = *(long long**)&((Struct_140acfe90_base_el*)base)[(long long)idx].condition;
                         bool ok;
                         if (rule == 0) {
@@ -109,7 +109,7 @@ extern "C" void sub_140acfe90(hkbBehaviorGraph* self, Struct_140acfc70* ctx, int
                             ok = false;
                             if (c != 0) ok = true;
                         }
-                        ctx->unk08 = 0;
+                        ctx->behavior = 0;
                         if (ok) hkbBehaviorGraph_doGlobalTransition(self, ctx, ent, idx);
                     }
                 }

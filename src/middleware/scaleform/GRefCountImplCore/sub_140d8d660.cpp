@@ -222,11 +222,11 @@ extern "C" GFxEditTextCharacter* sub_140d8d660(GFxEditTextCharacter* self, Struc
     *(long long*)&self->resourceBinding = resourceTable;
     self->focusedController = -1;
     self->unk128 = object->unk74;
-    unsigned short unk70 = object->unk70;
+    unsigned short unk70 = object->textFieldFlags;
     short unk160 = 4 * ((unk70 >> 2) & 1);
     self->textFieldFlags = unk160;
     short newFlags = unk160 | 2;
-    bool isSelectable = (*(unsigned char*)&object->unk70 >> 7) == 0;
+    bool isSelectable = (*(unsigned char*)&object->textFieldFlags >> 7) == 0;
     self->shadowStyle = 0;
     self->allowedCharRanges = 0;
     if (isSelectable)
@@ -234,7 +234,7 @@ extern "C" GFxEditTextCharacter* sub_140d8d660(GFxEditTextCharacter* self, Struc
     self->textFieldFlags = newFlags | 0x80;
     self->unk12C = 0x00FFFFFF;
     self->unk130 = 0;
-    if ((*(unsigned char*)&object->unk70 & 0x40) != 0) {
+    if ((*(unsigned char*)&object->textFieldFlags & 0x40) != 0) {
         ((Struct_140d8d660_a1*)self)->backgroundAlpha = 0xFF;
         ((Struct_140d8d660_a1*)self)->borderAlpha = 0xFF;
     }
@@ -284,24 +284,24 @@ extern "C" GFxEditTextCharacter* sub_140d8d660(GFxEditTextCharacter* self, Struc
     if (unk4C > 0)
         *(int*)((long long)self->textDocView + 0x170) = unk4C;
     Scaleform_Render_Text_DocView_SetViewRect((long long)self->textDocView, (char*)((Struct_140d8d660_a2*)object)->textRect, 1);
-    short definitionFlags = object->unk70;
+    short definitionFlags = object->textFieldFlags;
     if ((definitionFlags & 0x100) != 0) {
         ((Struct_140d8d660_unk118*)self->textDocView)->Flags |= 0x20;
         ((Struct_140d8d660_unk118*)self->textDocView)->Flags |= 0x40;
-        definitionFlags = object->unk70;
+        definitionFlags = object->textFieldFlags;
     }
     Struct_140d8f0a0* documentView = (Struct_140d8f0a0*)self->textDocView;
     if ((definitionFlags & 2) != 0)
         documentView->unk1C6 |= 4;
     else
         documentView->unk1C6 &= ~4;
-    short reloadedFlags = object->unk70;
+    short reloadedFlags = object->textFieldFlags;
     bool isMultiline = (reloadedFlags & 0x10) != 0;
     if ((reloadedFlags & 0x10) != 0 && (reloadedFlags & 3) != 3)
         GDocView_SetAutoSizeX((long long)self->textDocView);
     if (isMultiline)
         GDocView_SetAutoSizeY((long long)self->textDocView);
-    if ((*(unsigned char*)&object->unk70 & 1) != 0)
+    if ((*(unsigned char*)&object->textFieldFlags & 1) != 0)
         GFxTextDocView_SetWordWrap((long long)self->textDocView);
     if ((*(unsigned char*)&self->textFieldFlags & 4) != 0)
         *(unsigned char*)((long long)self->textDocView + 0x1C6) |= 0x10;

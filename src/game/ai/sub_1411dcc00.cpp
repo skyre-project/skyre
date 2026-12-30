@@ -69,15 +69,15 @@ extern "C" int* _errno(void);
 extern "C" void _invalid_parameter_noinfo(void);
 
 extern "C" unsigned long long sub_1411dcc00(Struct_1411dc470* self /* src: GUESS (medium) */) {
-    int oldBucketCount = self->unk04;  // src: GUESS (medium)
-    Struct_1411dcc00_oldEntries* oldEntries = (Struct_1411dcc00_oldEntries*)*(char**)&self->unk618;  // src: GUESS (medium)
+    int oldBucketCount = self->capacity;  // src: GUESS (medium)
+    Struct_1411dcc00_oldEntries* oldEntries = (Struct_1411dcc00_oldEntries*)*(char**)&self->entries;  // src: GUESS (medium)
     unsigned long long ret = (unsigned)(2 * oldBucketCount);  // src: GUESS (medium)
     if (!oldBucketCount)
         ret = 0x40;
-    self->unk04 = ret;
-    self->unk08 = ret;
-    *(char**)&self->unk618 = (char*)&self->unk18;
-    self->unk0C = ret;
+    self->capacity = ret;
+    self->freeCount = ret;
+    *(char**)&self->entries = (char*)&self->unk18;
+    self->freeIndex = ret;
     if ((&self->unk18) != nullptr && (unsigned)ret) {
         char* bucket = (char*)&self->unk28;  // src: GUESS (low)
         unsigned remaining = ret;  // src: GUESS (low)
@@ -92,29 +92,29 @@ extern "C" unsigned long long sub_1411dcc00(Struct_1411dc470* self /* src: GUESS
             if (oldEntries->freeSlot) {
                 unsigned oldHash;  // src: GUESS (low)
                 BSCRC32_CRC_4Bytes(&oldHash, *(unsigned*)oldEntries);
-                char* newBuckets = (char*)self->unk618;  // src: GUESS (medium)
+                char* newBuckets = (char*)self->entries;  // src: GUESS (medium)
                 if (newBuckets) {
-                    int mask = self->unk04 - 1;  // src: GUESS (medium)
+                    int mask = self->capacity - 1;  // src: GUESS (medium)
                     Struct_1411dcc00_slot* slot = (Struct_1411dcc00_slot*)(newBuckets + 0x18ULL * (oldHash & (unsigned)mask));  // src: GUESS (medium)
                     if (slot->freeSlot) {
-                        int freeCount = self->unk08;  // src: GUESS (medium)
+                        int freeCount = self->freeCount;  // src: GUESS (medium)
                         Struct_1411dcc00_cursor* freeSlot = 0;  // src: GUESS (medium)
                         if (freeCount) {
-                            unsigned freeIdx = self->unk0C;  // src: GUESS (medium)
+                            unsigned freeIdx = self->freeIndex;  // src: GUESS (medium)
                             Struct_1411dcc00_cand* cand;  // src: GUESS (low)
                             do {
                                 freeIdx = (unsigned)mask & (freeIdx - 1);
-                                self->unk0C = freeIdx;
+                                self->freeIndex = freeIdx;
                                 cand = (Struct_1411dcc00_cand*)(newBuckets + 0x18ULL * freeIdx);
                                 if (cand->next)
                                     cand = (Struct_1411dcc00_cand*)freeSlot;
                                 freeSlot = (Struct_1411dcc00_cursor*)cand;
                             } while (!cand);
-                            self->unk08 = freeCount - 1;
+                            self->freeCount = freeCount - 1;
                         }
                         unsigned slotHash;  // src: GUESS (low)
                         BSCRC32_CRC_4Bytes(&slotHash, slot->key);
-                        Struct_1411dcc00_home* home = (Struct_1411dcc00_home*)(newBuckets + 0x18ULL * (slotHash & (unsigned)(self->unk04 - 1)));  // src: GUESS (medium)
+                        Struct_1411dcc00_home* home = (Struct_1411dcc00_home*)(newBuckets + 0x18ULL * (slotHash & (unsigned)(self->capacity - 1)));  // src: GUESS (medium)
                         if ((char*)slot == (char*)home) {
                             if (freeSlot) {
                                 _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((__m128i*)oldEntries));
@@ -142,15 +142,15 @@ extern "C" unsigned long long sub_1411dcc00(Struct_1411dc470* self /* src: GUESS
                             home->freeSlot = (char*)freeSlot;
                             _mm_storeu_si128((__m128i*)slot, _mm_loadu_si128((__m128i*)oldEntries));
                             slot->freeSlot = oldEntries->freeSlot;
-                            ret = self->unk10;
+                            ret = self->sentinel;
                             slot->freeSlot = ret;
                         }
                     } else {
                         _mm_storeu_si128((__m128i*)slot, _mm_loadu_si128((__m128i*)oldEntries));
                         slot->freeSlot = oldEntries->freeSlot;
-                        ret = self->unk10;
+                        ret = self->sentinel;
                         slot->freeSlot = ret;
-                        --*(int*)&self->unk08;
+                        --*(int*)&self->freeCount;
                     }
                 }
             }

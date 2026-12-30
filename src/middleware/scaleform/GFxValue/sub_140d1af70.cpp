@@ -113,9 +113,9 @@ extern "C" long long GHashNode_assign_1ccd0(void*, void*);  // 140d1ccd0
 extern "C" long long sub_140d1af70(Struct_140d1e7a0* self /* src: GUESS (medium) */, long long pmemAddr /* src: GUESS (medium) */, long long* pair /* src: GUESS (medium) */, unsigned long long hashValue /* src: GUESS (medium) */) {
     long long result;
     GHashSetBase_GHashNode_GASString_GPtr_GASObject_CheckExpand((long long**)self, pmemAddr);
-    unsigned long long slotIndex = *(unsigned long long*)((long long*)self->unk00 + 1) & hashValue;
-    ++*(long long*)self->unk00;
-    Struct_140d2f370* unk00 = self->unk00;
+    unsigned long long slotIndex = *(unsigned long long*)((long long*)self->table + 1) & hashValue;
+    ++*(long long*)self->table;
+    Struct_140d2f370* unk00 = self->table;
     Struct_140d1af70_v16* occupiedEntry = (Struct_140d1af70_v16*)((Struct_140d1af70_v8_el*)unk00)[slotIndex].entry;
     long long unk10 = occupiedEntry->freeIndex;
     if (unk10 == -2) {
@@ -133,7 +133,7 @@ extern "C" long long sub_140d1af70(Struct_140d1e7a0* self /* src: GUESS (medium)
         }
         occupiedEntry->memberObject = (long long)unk28;
     } else {
-        unsigned long long unk08 = unk00->unk08;
+        unsigned long long unk08 = unk00->sizeMask;
         unsigned long long freeIndex = slotIndex;
         do
             freeIndex = unk08 & (freeIndex + 1);
@@ -156,10 +156,10 @@ extern "C" long long sub_140d1af70(Struct_140d1e7a0* self /* src: GUESS (medium)
             occupiedEntry->freeIndex = freeIndex;
         } else {
             Struct_140d2f370* chainEntry = (Struct_140d2f370*)&((Struct_140d1af70_unk10_el*)(((Struct_140d1af70_v8*)unk00)->entries))[naturalIndex];
-            long long i = chainEntry->unk00;
-            while ((unsigned long long)chainEntry->unk00 != slotIndex) {
+            long long i = chainEntry->entryCount;
+            while ((unsigned long long)chainEntry->entryCount != slotIndex) {
                 chainEntry = (Struct_140d2f370*)&((Struct_140d1af70_unk10_el*)(((Struct_140d1af70_v8*)unk00)->entries))[i];
-                i = chainEntry->unk00;
+                i = chainEntry->entryCount;
             }
             freeEntry->freeIndex = unk10;
             Struct_140d1af70_v22* unk18 = (Struct_140d1af70_v22*)occupiedEntry->name;
@@ -172,7 +172,7 @@ extern "C" long long sub_140d1af70(Struct_140d1e7a0* self /* src: GUESS (medium)
                 unk28 = (Struct_140d1af70_v23*)occupiedEntry->memberObject;
             }
             freeEntry->memberObject = (long long)unk28;
-            chainEntry->unk00 = (long long)freeIndex;
+            chainEntry->entryCount = (long long)freeIndex;
             result = GHashNode_assign_1ccd0(&occupiedEntry->name, pair);
             occupiedEntry->freeIndex = -1;
         }

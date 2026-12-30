@@ -63,7 +63,7 @@ extern "C" void sub_14114def0(hkgpMesh* self, const __m128* a /* name src: FO4_P
 
     __m128 aabb[2];
     ComputeAABBFromPoints(triA, 3, aabb);
-    hkAabbTreeQueryUtils_queryAabb(&self->unk50, aabb, (long long)(&collector));
+    hkAabbTreeQueryUtils_queryAabb(&self->faceTree, aabb, (long long)(&collector));
 
     int i = 0;
     if (collector.size > 0) {

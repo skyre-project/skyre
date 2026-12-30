@@ -74,15 +74,15 @@ static_assert(sizeof(Struct_140cd6610_home) == 0x18, "Struct_140cd6610_home layo
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 
 extern "C" void sub_140cd6610(Struct_140cd6440* self /* src: GUESS (high) */) {
-    unsigned oldCap = self->unk04;  // src: GUESS (high) (capacity before grow)
-    Struct_140cd6610_oldNodes* oldNodes = (Struct_140cd6610_oldNodes*)*(char**)&self->unkD8;  // src: GUESS (high) (node array before grow)
+    unsigned oldCap = self->capacity;  // src: GUESS (high) (capacity before grow)
+    Struct_140cd6610_oldNodes* oldNodes = (Struct_140cd6610_oldNodes*)*(char**)&self->entries;  // src: GUESS (high) (node array before grow)
     unsigned newCap = 2u * oldCap;  // src: GUESS (high) (doubled capacity)
     if (!oldCap) newCap = 8;  // empty table starts at 8 buckets
-    self->unk04 = newCap;
+    self->capacity = newCap;
     Struct_140cd6610_inlineNodes* inlineNodes = (Struct_140cd6610_inlineNodes*)&self->unk18;  // src: GUESS (medium) (inline node storage)
-    self->unk08 = newCap;
-    *(char**)&self->unkD8 = (char*)inlineNodes;
-    self->unk0C = newCap;
+    self->freeCount = newCap;
+    *(char**)&self->entries = (char*)inlineNodes;
+    self->freeIndex = newCap;
     if (inlineNodes && newCap) {
         char* slot = (char*)&inlineNodes->next;  // src: GUESS (medium) (next/occupancy field of node)
         do {
@@ -97,27 +97,27 @@ extern "C" void sub_140cd6610(Struct_140cd6440* self /* src: GUESS (high) */) {
             if (oldNodes->next) {
                 unsigned hash;  // src: GUESS (medium) (hash of the node key)
                 BSCRC32_CRC_8Bytes(&hash, *(unsigned long long*)oldNodes);
-                char* nodes = (char*)self->unkD8;  // src: GUESS (high) (new node array)
+                char* nodes = (char*)self->entries;  // src: GUESS (high) (new node array)
                 if (nodes) {
-                    unsigned mask = self->unk04 - 1;  // src: GUESS (high) (bucket mask)
+                    unsigned mask = self->capacity - 1;  // src: GUESS (high) (bucket mask)
                     Struct_140cd6610_home* home = (Struct_140cd6610_home*)(nodes + 0x18ull * (hash & mask));  // src: GUESS (medium) (home bucket)
                     if (home->freeSlot) {
-                        unsigned freeCount = self->unk08;  // src: GUESS (medium) (free slots)
+                        unsigned freeCount = self->freeCount;  // src: GUESS (medium) (free slots)
                         Struct_140cd6610_freeSlot* freeSlot = 0;  // src: GUESS (medium) (free node found by scanning down)
                         if (freeCount) {
-                            unsigned freeCursor = self->unk0C;  // src: GUESS (medium) (scan cursor)
+                            unsigned freeCursor = self->freeIndex;  // src: GUESS (medium) (scan cursor)
                             do {
                                 freeCursor = (freeCursor - 1) & mask;
-                                self->unk0C = freeCursor;
+                                self->freeIndex = freeCursor;
                                 Struct_140cd6610_cand* cand = (Struct_140cd6610_cand*)(nodes + 0x18ull * freeCursor);  // src: GUESS (low) (candidate node)
                                 if (cand->next) cand = (Struct_140cd6610_cand*)freeSlot;
                                 freeSlot = (Struct_140cd6610_freeSlot*)cand;
                             } while (!freeSlot);
-                            self->unk08 = freeCount - 1;
+                            self->freeCount = freeCount - 1;
                         }
                         unsigned homeHash;  // src: GUESS (medium) (hash of the colliding node)
                         BSCRC32_CRC_8Bytes(&homeHash, home->key);
-                        char* mainPos = nodes + 0x18ull * ((self->unk04 - 1) & homeHash);  // src: GUESS (medium) (that node's own home bucket)
+                        char* mainPos = nodes + 0x18ull * ((self->capacity - 1) & homeHash);  // src: GUESS (medium) (that node's own home bucket)
                         if ((char*)home == mainPos) {
                             if (freeSlot) {
                                 memcpy(freeSlot, oldNodes, 0x18);
@@ -142,12 +142,12 @@ extern "C" void sub_140cd6610(Struct_140cd6440* self /* src: GUESS (high) */) {
                             }
                             prev->next = (char*)freeSlot;
                             memcpy(home, oldNodes, 0x18);
-                            *(unsigned long long*)&home->freeSlot = self->unk10;
+                            *(unsigned long long*)&home->freeSlot = self->sentinel;
                         }
                     } else {
                         memcpy(home, oldNodes, 0x18);
-                        *(unsigned long long*)&home->freeSlot = self->unk10;
-                        --*(int*)&self->unk08;
+                        *(unsigned long long*)&home->freeSlot = self->sentinel;
+                        --*(int*)&self->freeCount;
                     }
                 }
             }

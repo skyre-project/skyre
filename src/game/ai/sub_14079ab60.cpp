@@ -8,7 +8,7 @@ extern "C" long long BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
 extern "C" long long sub_14079ab60(Struct_1407992d0* self /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     long long result;  // src: GUESS (medium)
     if (count) {
-        char* entry = (char*)self->unk08 + ((unsigned long long)index << 6);  // src: GUESS (medium)
+        char* entry = (char*)self->locations + ((unsigned long long)index << 6);  // src: GUESS (medium)
         u64 remaining = count;  // src: GUESS (high)
         do {
             result = BSPathingLocation_dtor_b6ab0(entry);

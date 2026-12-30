@@ -87,7 +87,7 @@ extern "C" unsigned long long sub_14117ae60(Struct_14117acc0* table /* src: GUES
     unsigned long long oldVal;  // src: GUESS (medium)
 
     // Grow when the load factor is too high (or the table is empty).
-    tableHdr = (Struct_14117ae60*)table->unk00;
+    tableHdr = (Struct_14117ae60*)table->table;
     if (tableHdr) {
         capacity = tableHdr->unk08;
         if (5ULL * tableHdr->unk00 <= 4 * capacity + 4)
@@ -98,9 +98,9 @@ extern "C" unsigned long long sub_14117ae60(Struct_14117acc0* table /* src: GUES
     }
     BSScaleformImageLoader_LoadProtocolImage(table, growHint, newCapacity);
 LABEL_6:
-    slot = hash & ((Struct_14117ae60_unk00*)table->unk00)->sizeMask;
-    ++((unsigned long long*)table->unk00)[0];
-    entries = (unsigned long long*)table->unk00;
+    slot = hash & ((Struct_14117ae60_unk00*)table->table)->sizeMask;
+    ++((unsigned long long*)table->table)[0];
+    entries = (unsigned long long*)table->table;
     entry = (Struct_14117ae60_entry*)&((Struct_14117ae60_entries_el*)entries)[slot];
     if (entry->probe == 0xFFFFFFFFFFFFFFFEULL) {
         // Home slot is empty: write directly.

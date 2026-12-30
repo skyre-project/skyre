@@ -222,12 +222,12 @@ BSEventNotifyControl LoadWaitSpinner::ProcessEvent(const BSSystemEvent* event_ /
     BSSystemEvent* event = (BSSystemEvent*)event_;  // EVID1 w10: the typed parameter, read as before
     Struct_1405b9020_self* self /* src: GUESS (high) */ = (Struct_1405b9020_self*)(&static_cast<BSTEventSinkT<BSSystemEvent>&>(*this));
     int type;  // src: GUESS (medium)
-    if ((event->unk10) == 5) {
+    if ((event->eventType) == 5) {
         // refcount of self incremented; only the 0->1 transition dispatches
         if (_InterlockedIncrement((volatile long*)&self->unk30) != 1)
             return BSEventNotifyControl::kContinue;
         type = 1;
-    } else if ((event->unk10) == 6) {
+    } else if ((event->eventType) == 6) {
         // refcount decremented; only the 1->0 transition dispatches
         if (_InterlockedExchangeAdd((volatile long*)&self->unk30, -1) != 1)
             return BSEventNotifyControl::kContinue;

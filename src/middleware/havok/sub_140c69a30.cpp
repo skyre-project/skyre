@@ -46,7 +46,7 @@ extern "C" unsigned int sub_140c69a30(Struct_140c68730* reader /* src: GUESS (me
     desc.name = Reader_readString((char*)reader);
     desc.version = ReadPackedInt((char*)reader);
 
-    void* ctx = reader->unk28;
+    void* ctx = reader->objectFactory;
     long long dummy;  // home-slot out param (rsp+0x70), 8 bytes
     int* check = (*(int*(__fastcall**)(void*, long long*))(*(uintptr_t*)ctx + 0x30))(ctx, &dummy);
 
@@ -56,7 +56,7 @@ extern "C" unsigned int sub_140c69a30(Struct_140c68730* reader /* src: GUESS (me
     } else {
         int parentIdx = ReadPackedInt((char*)reader);
         void* parentObj;
-        if (parentIdx >= 0 && (parentObj = ((void**)reader->unk38)[parentIdx]) != nullptr) {
+        if (parentIdx >= 0 && (parentObj = ((void**)reader->dataClasses)[parentIdx]) != nullptr) {
             desc.parent = (*(void*(__fastcall**)(void*))(*(uintptr_t*)parentObj + 0x10))(parentObj);
         } else {
             desc.parent = nullptr;
@@ -92,7 +92,7 @@ extern "C" unsigned int sub_140c69a30(Struct_140c68730* reader /* src: GUESS (me
                 }
                 m->typeName = tname;
                 if (tname) {
-                    void* c = reader->unk28;
+                    void* c = reader->objectFactory;
                     (*(void(__fastcall**)(void*, void*))(*(uintptr_t*)c + 0x48))(c, tname);
                 }
                 ++i;
@@ -100,10 +100,10 @@ extern "C" unsigned int sub_140c69a30(Struct_140c68730* reader /* src: GUESS (me
             } while (i < desc.members.size);
         }
 
-        void* c = reader->unk28;
+        void* c = reader->objectFactory;
         void* created = (*(void*(__fastcall**)(void*, ClassDesc*))(*(uintptr_t*)c + 0x18))(c, &desc);
 
-        ArrData* arr = (ArrData*)&reader->unk38;
+        ArrData* arr = (ArrData*)&reader->dataClasses;
         if (arr->size == (arr->capAndFlags & 0x3FFFFFFF)) {
             hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, arr, 8);
         }

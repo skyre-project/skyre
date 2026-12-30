@@ -149,8 +149,8 @@ extern "C" void sub_1415e0c60(OfflineLoadOrder* self) {
     if (selected) {
         LoadOrder_SSB* scrollBar = self->storageBar;  // src: GUESS (medium)
         long long pos = selected->widget->unkB0;  // src: GUESS (low)
-        scrollBar->unk88 = pos;
-        scrollBar->unk98 = (unsigned long long)pos < (unsigned long long)scrollBar->unk90;
+        scrollBar->selectedSize = pos;
+        scrollBar->hasEnoughSpace = (unsigned long long)pos < (unsigned long long)scrollBar->freeSpace;
         ((Scroll*)scrollBar)->f14();
     }
 }

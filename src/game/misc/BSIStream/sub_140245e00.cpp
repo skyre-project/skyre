@@ -124,7 +124,7 @@ extern "C" unsigned sub_140245e00(Struct_140245e00* mgr /* src: GUESS (medium) *
             }
         }
         if (!ref.p) {
-            BSResource_AcquireOrCreateEntry(mgr, (BSResourceEntry*)job, (void*)noRun, mgr->unk160, &ref.p);
+            BSResource_AcquireOrCreateEntry(mgr, (BSResourceEntry*)job, (void*)noRun, mgr->streamLocation, &ref.p);
             if (!ref.p) {
                 result = 1;
                 goto done;

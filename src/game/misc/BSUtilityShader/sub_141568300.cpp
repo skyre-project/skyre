@@ -98,7 +98,7 @@ extern "C" void sub_141568300(Struct_1415673f0* self /* src: GUESS (medium) */,
                         !entry->GetIsParabolicLight();  // src: GUESS (medium)
 
     BSPixelShaderState* shaderCfg = (BSPixelShaderState*)g_BSGraphics_SetPixelShader_pBSPixelShaderState;  // src: GUESS (low)
-    float* buf = (float*)cbuf->unk08;  // src: GUESS (medium)
+    float* buf = (float*)cbuf->mappedMemory;  // src: GUESS (medium)
     float* dstBase = buf + shaderCfg->unk46;  // src: GUESS (medium)
 
     float mtx[16];  // src: GUESS (low)
@@ -134,7 +134,7 @@ extern "C" void sub_141568300(Struct_1415673f0* self /* src: GUESS (medium) */,
     }
 
     unsigned int slot = shaderCfg->unk40;  // src: GUESS (medium)
-    float* out = (float*)cbuf->unk08;  // src: GUESS (medium)
+    float* out = (float*)cbuf->mappedMemory;  // src: GUESS (medium)
     float scale = useInstanced ? fShadowDirectionalBiasScale_Display : kFloat_1_copy10;  // src: GUESS (low)
     float depthBias = (entry->shadowBiasScale * kFloat_0p00025) * scale;  // src: GUESS (low)
     out[slot + 1] = depthBias;

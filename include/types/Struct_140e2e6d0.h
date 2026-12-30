@@ -10,14 +10,14 @@
 
 
 struct Struct_140e2e6d0 {
-    void* unk00;                              // 00
-    uint64_t unk08;                           // 08  std::uint64_t
+    void* chars;                              // 00  // src: GUESS (confidence: medium) (wide character storage text is copied into)
+    uint64_t length;                          // 08  std::uint64_t  // src: GUESS (confidence: medium) (set to the new size, terminator is written there)
     void* unk10;                              // 10
     uint64_t unk18;                           // 18  std::uint64_t
 };
 
 static_assert(sizeof(Struct_140e2e6d0) == 0x20, "Struct_140e2e6d0 layout");
-static_assert(offsetof(Struct_140e2e6d0, unk00) == 0x00, "Struct_140e2e6d0 layout");
-static_assert(offsetof(Struct_140e2e6d0, unk08) == 0x08, "Struct_140e2e6d0 layout");
+static_assert(offsetof(Struct_140e2e6d0, chars) == 0x00, "Struct_140e2e6d0 layout");
+static_assert(offsetof(Struct_140e2e6d0, length) == 0x08, "Struct_140e2e6d0 layout");
 static_assert(offsetof(Struct_140e2e6d0, unk10) == 0x10, "Struct_140e2e6d0 layout");
 static_assert(offsetof(Struct_140e2e6d0, unk18) == 0x18, "Struct_140e2e6d0 layout");

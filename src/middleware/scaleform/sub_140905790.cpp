@@ -67,7 +67,7 @@ LABEL_7: {
     *(void**)&e->unk00 = 0;
     e->unk08 = val->valueType;
     unsigned long long q = val->objectValue;
-    e->unk10 = q;
+    e->managedObject = q;
     unsigned long long result = val->valueType >> 6;
     if ((val->valueType & 0x40) != 0) {
         void* unk00 = val->objectInterface;

@@ -62,7 +62,7 @@ extern "C" void sub_141562db0(Struct_141562af0* table /* src: GUESS (low) */, BS
     u64* node = BSGraphics_Renderer_CreatePixelShaderFromStream(BSGraphics_gRenderer, (char*)key);  // src: GUESS (medium) (newly allocated entry)
     if (node) {
         if ((char*)owner == (char*)table->unk28) {
-            SpinLockGuard guard((volatile long*)&table->unk04);  // src: GUESS (medium) (RAII lock on table+4)
+            SpinLockGuard guard((volatile long*)&table->lock);  // src: GUESS (medium) (RAII lock on table+4)
             **headSlot = node;
             *headSlot = (u64**)ReturnZero_104d0();
         } else {

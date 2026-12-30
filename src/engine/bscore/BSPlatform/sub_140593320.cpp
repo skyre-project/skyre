@@ -18,8 +18,8 @@ extern "C" long long ReleaseSharedControlBlock_75800(void*);
 
 extern "C" char sub_140593320(void* unused /* src: GUESS (high) */, Struct_140575800* owner /* src: GUESS (medium) */) {
     (void)unused;
-    Struct_140593320* obj = owner->unk00;  // src: GUESS (medium)
-    long long typeId = obj->unk18;  // src: GUESS (medium)
+    Struct_140593320* obj = owner->response;  // src: GUESS (medium)
+    long long typeId = obj->resultCode;  // src: GUESS (medium)
     char isKnownType;  // src: GUESS (medium)
     switch (typeId) {
     case 0LL:
@@ -42,7 +42,7 @@ extern "C" char sub_140593320(void* unused /* src: GUESS (high) */, Struct_14057
         break;
     }
     if (!(int)typeId) {
-        Struct_140593320_subObj* subObj = (Struct_140593320_subObj*)&obj->unk38;  // src: GUESS (low)
+        Struct_140593320_subObj* subObj = (Struct_140593320_subObj*)&obj->userContent;  // src: GUESS (low)
         unsigned int subKey = obj->unk24;  // src: GUESS (low)
         if (!subObj->unk10) {
             BSPlatform_NotifyUserContentEvent(0x25, subObj, subKey, 0);
@@ -51,7 +51,7 @@ extern "C" char sub_140593320(void* unused /* src: GUESS (high) */, Struct_14057
         }
         BSPlatform_NotifyUserContentEvent(0x25, subObj, subKey, 0);
     }
-    NiRefObject* refCounted = (NiRefObject*)owner->unk08;  // src: GUESS (medium)
+    NiRefObject* refCounted = (NiRefObject*)owner->controlBlock;  // src: GUESS (medium)
     // Drop the reference on owner[1]; destroy it when the last ref goes.
     if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1) {
         ((void (*)(void*))(*(NiRefObject_vtbl**)refCounted)->__vecDelDtor)(refCounted);

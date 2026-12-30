@@ -17,13 +17,13 @@ typedef int (*StreamWriteFn_1411040e0)(void* stream, const void* buffer, int byt
 
 // writes one 4-byte value of the record to the backing stream of the context and counts the bytes in the stream
 static __forceinline int WriteElements_1411040e0(Struct_1410cfe30* stream, const void* value, int bytes, int size, int count) {
-    return ((StreamWriteFn_1411040e0)stream->unk18)(stream, value, bytes, &size, count);
+    return ((StreamWriteFn_1411040e0)stream->transferFunction)(stream, value, bytes, &size, count);
 }
 int WriteValue_1411040e0(HavokSerializeContext* self, const void* value) {
     int size = 4;  // src: GUESS (medium) element size passed by pointer
     Struct_1410cfe30* stream = self->stream;  // src: GUESS (medium) sub-object at +0x2a0, read again on every call
     int written = WriteElements_1411040e0(stream, value, 4, size, 1);  // src: GUESS (low)
-    stream->unk08 += written;
+    stream->processedSize += written;
     return written;
 }
 }

@@ -116,11 +116,11 @@ extern "C" void sub_14160e350(void* layoutState);
 void UI_MarkdownText::sub_14160e910() {
     SKD_FN(14160e910);
     UI_MarkdownText* container /* src: GUESS (high) */ = this;
-    size_t count = (Elem58*)container->unk60 - (Elem58*)container->unk58;  // src: GUESS (medium)
+    size_t count = (Elem58*)container->recordsEnd - (Elem58*)container->recordsBegin;  // src: GUESS (medium)
     for (size_t index = 0; index < count; ++index) {  // src: GUESS (medium)
-        sub_14160e5f0((unsigned int*)&((Elem58*)container->unk58)[index]);
+        sub_14160e5f0((unsigned int*)&((Elem58*)container->recordsBegin)[index]);
         // Callee may resize the vector, so the bound is re-read each pass.
-        count = (Elem58*)container->unk60 - (Elem58*)container->unk58;
+        count = (Elem58*)container->recordsEnd - (Elem58*)container->recordsBegin;
     }
 }
 
@@ -130,9 +130,9 @@ void UI_MarkdownText::sub_14160e9b0(Opaque_14160e9b0_context* context /* src: GU
     SKD_FN(14160e9b0);
     UI_MarkdownText* self /* src: GUESS (high) */ = this;
     *(void**)&self->viewport = context;
-    size_t count = (Elem58_14160e9b0*)self->unk60 - (Elem58_14160e9b0*)self->unk58;  // src: GUESS (medium)
+    size_t count = (Elem58_14160e9b0*)self->recordsEnd - (Elem58_14160e9b0*)self->recordsBegin;  // src: GUESS (medium)
     for (size_t i = 0; i < count; ++i) {  // src: GUESS (medium)
-        Elem58_14160e9b0* elem = &((Elem58_14160e9b0*)self->unk58)[i];  // src: GUESS (medium)
+        Elem58_14160e9b0* elem = &((Elem58_14160e9b0*)self->recordsBegin)[i];  // src: GUESS (medium)
         elem->field48 = context;
         size_t sub_count = elem->end - elem->begin;  // src: GUESS (medium)
         for (size_t j = 0; j < sub_count; ++j) {  // src: GUESS (medium)
@@ -154,7 +154,7 @@ void UI_MarkdownText::sub_14160e9b0(Opaque_14160e9b0_context* context /* src: GU
             }
             sub_count = elem->end - elem->begin;
         }
-        count = (Elem58_14160e9b0*)self->unk60 - (Elem58_14160e9b0*)self->unk58;
+        count = (Elem58_14160e9b0*)self->recordsEnd - (Elem58_14160e9b0*)self->recordsBegin;
     }
 }
 
@@ -170,7 +170,7 @@ void UI_MarkdownText::UpdateLayout() {
         curY += ancestor->y;
     }
 
-    size_t groupCount = (GroupElem*)self->unk60 - (GroupElem*)self->unk58;  // src: GUESS (medium)
+    size_t groupCount = (GroupElem*)self->recordsEnd - (GroupElem*)self->recordsBegin;  // src: GUESS (medium)
     if (groupCount == 0) {
         return;
     }
@@ -182,7 +182,7 @@ void UI_MarkdownText::UpdateLayout() {
             curX += ancestor->x;
         }
 
-        GroupElem* grp = &((GroupElem*)self->unk58)[i];  // src: GUESS (medium)
+        GroupElem* grp = &((GroupElem*)self->recordsBegin)[i];  // src: GUESS (medium)
         float h = grp->y1 - grp->y0;  // src: GUESS (low)
         float w = grp->x1 - grp->x0;  // src: GUESS (low)
         grp->x0 = curX;
@@ -222,9 +222,9 @@ void UI_MarkdownText::UpdateLayout() {
             children = grp->childrenBegin;
         }
 
-        GroupElem* curGrp = &((GroupElem*)self->unk58)[i];  // src: GUESS (medium)
+        GroupElem* curGrp = &((GroupElem*)self->recordsBegin)[i];  // src: GUESS (medium)
         curY += (curGrp->y1 - curGrp->y0) + 40.0f;  // 40.0f is the gap between groups
         sub_14160e350(curGrp);
-        groupCount = (GroupElem*)self->unk60 - (GroupElem*)self->unk58;
+        groupCount = (GroupElem*)self->recordsEnd - (GroupElem*)self->recordsBegin;
     }
 }

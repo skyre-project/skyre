@@ -11,10 +11,10 @@
 
 struct Struct_140aa26b0 {
     unsigned char _pad_0[0x10];
-    int32_t unk10;                            // 10  std::int32_t
-    int32_t unk14;                            // 14  std::int32_t
+    int32_t lockMode;                         // 10  std::int32_t  // src: GUESS (confidence: medium) (decides whether reference counting takes the lock)
+    int32_t lockCount;                        // 14  std::int32_t  // src: GUESS (confidence: medium) (recursion count of the lock)
 };
 
 static_assert(sizeof(Struct_140aa26b0) == 0x18, "Struct_140aa26b0 layout");
-static_assert(offsetof(Struct_140aa26b0, unk10) == 0x10, "Struct_140aa26b0 layout");
-static_assert(offsetof(Struct_140aa26b0, unk14) == 0x14, "Struct_140aa26b0 layout");
+static_assert(offsetof(Struct_140aa26b0, lockMode) == 0x10, "Struct_140aa26b0 layout");
+static_assert(offsetof(Struct_140aa26b0, lockCount) == 0x14, "Struct_140aa26b0 layout");

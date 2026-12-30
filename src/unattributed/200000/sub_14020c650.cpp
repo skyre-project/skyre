@@ -23,20 +23,20 @@ struct Bucket {
 extern "C" void sub_14020c650(Struct_140152b50* node /* src: GUESS (high) */) {
     if (!node) return;
     Struct_140152970* pool = (Struct_140152970*)BSResource_EntryDB_BSModelDB_D_pInstance;  // src: GUESS (medium)
-    long observedState = node->unk0C;  // src: GUESS (medium)
+    long observedState = node->refCountAndState;  // src: GUESS (medium)
     for (;;) {
         long expected = observedState;  // src: GUESS (medium)
         if (expected == 0x30000001) {
             // last reference on a pooled node: move it to the released state
-            observedState = _InterlockedCompareExchange((volatile long*)&node->unk0C, 0x40000000, expected);
+            observedState = _InterlockedCompareExchange((volatile long*)&node->refCountAndState, 0x40000000, expected);
             if (observedState == expected) break;
         } else {
-            observedState = _InterlockedCompareExchange((volatile long*)&node->unk0C, expected - 1, expected);
+            observedState = _InterlockedCompareExchange((volatile long*)&node->refCountAndState, expected - 1, expected);
             if (observedState == expected) return;
         }
     }
     // bucket index picked from the pool's parity word at +0x228
-    Bucket* bucket = (Bucket*)pool + ((unsigned long long)((pool->unk228 + 1u) & 1u) + 0x15);  // src: GUESS (medium)
+    Bucket* bucket = (Bucket*)pool + ((unsigned long long)((pool->activeQueueIndex + 1u) & 1u) + 0x15);  // src: GUESS (medium)
     bool locked = _InterlockedCompareExchange(&bucket->lock, 1, 0) == 0;  // src: GUESS (medium)
     while (!locked) {
         Sleep(0);

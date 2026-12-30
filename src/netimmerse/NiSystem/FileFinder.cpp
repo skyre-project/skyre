@@ -201,8 +201,8 @@ void* FileFinder::BuildFileList(char* Str, char* pattern /* src: GUESS (medium) 
         node = (Struct_140eb3600*)MemoryManager_Allocate_0b9f0(0x10);
         result = node;
         if (node) {
-            node->unk00 = 0;
-            node->unk08 = 0;
+            node->fileName = 0;
+            node->next = 0;
         } else {
             result = 0;
         }
@@ -210,7 +210,7 @@ void* FileFinder::BuildFileList(char* Str, char* pattern /* src: GUESS (medium) 
     if (!ArchiveManager_bUseArchives || ArchiveManager_bInvalidateOlderFiles)
         FileFinder_PlatformBuildFileList(Str, pattern, (void**)result);
     ArchiveManager_AddToFileList(result, Str, pattern, flags);
-    if (!result->unk08 && !result->unk00) {
+    if (!result->next && !result->fileName) {
         // Empty result: release the node (sub_140eb40b0 = BSSimpleList::~BSSimpleList) and return null.
         BSSimpleList_char_const_ptr64_dtor(result, 1);
         return 0;
@@ -252,7 +252,7 @@ unsigned long long* FileFinder::BuildSingleFileList(char* path /* src: GUESS (me
                     ++tailLen;
                 while (dirSep[tailLen + 1]);
                 u64 prefixLen /* src: GUESS (medium) */ = dirLen - tailLen;
-                const char* fileName /* src: GUESS (medium) */ = &pathSep->unk01;
+                const char* fileName /* src: GUESS (medium) */ = &pathSep->textAfterSeparator;
                 do
                     ++fileNameLen;
                 while (fileName[fileNameLen]);
@@ -486,7 +486,7 @@ unsigned int FileFinder::PlatformBuildFileList(const char* searchPattern /* src:
             path[(int)dirPrefixLen] = 0;
             Struct_1401f2c80* fileNameStart = (Struct_1401f2c80*)crt_strrchr_a97fe(path, 0x5c);  // src: GUESS (medium)
             if (fileNameStart) {
-                strcpy_s(&fileNameStart->unk01, (size_t)path + bufSize - (size_t)&fileNameStart->unk01, findData.cFileName);
+                strcpy_s(&fileNameStart->textAfterSeparator, (size_t)path + bufSize - (size_t)&fileNameStart->textAfterSeparator, findData.cFileName);
                 if (path) {
                     if (listHead->path) {
                         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

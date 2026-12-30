@@ -10,17 +10,17 @@
 
 
 struct Struct_1407bb190 {
-    void* unk00;                              // 00
+    void* avoidNodes;                         // 00  // src: GUESS (confidence: medium) (storage of avoid node records holding positions)
     uint32_t unk08;                           // 08  std::uint32_t
     unsigned char _pad_C[0x4];
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t avoidNodeCount;                  // 10  std::uint32_t  // src: GUESS (confidence: medium) (count of the array, loop limit over the avoid nodes)
     unsigned char _pad_14[0x4];
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t refCount;                        // 18  std::uint32_t  // src: GUESS (confidence: medium) (interlocked increment and decrement, freed at the last one)
     unsigned char _pad_1C[0x4];
 };
 
 static_assert(sizeof(Struct_1407bb190) == 0x20, "Struct_1407bb190 layout");
-static_assert(offsetof(Struct_1407bb190, unk00) == 0x00, "Struct_1407bb190 layout");
+static_assert(offsetof(Struct_1407bb190, avoidNodes) == 0x00, "Struct_1407bb190 layout");
 static_assert(offsetof(Struct_1407bb190, unk08) == 0x08, "Struct_1407bb190 layout");
-static_assert(offsetof(Struct_1407bb190, unk10) == 0x10, "Struct_1407bb190 layout");
-static_assert(offsetof(Struct_1407bb190, unk18) == 0x18, "Struct_1407bb190 layout");
+static_assert(offsetof(Struct_1407bb190, avoidNodeCount) == 0x10, "Struct_1407bb190 layout");
+static_assert(offsetof(Struct_1407bb190, refCount) == 0x18, "Struct_1407bb190 layout");

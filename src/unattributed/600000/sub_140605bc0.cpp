@@ -94,10 +94,10 @@ LABEL_15:
         }
     }
     if (clonedB != tmpBuf) {
-        prevB = (char*)self->unk80;
-        if (prevB != (char*)&self->unk48[0]) {
-            held = (char*)self->unk80;
-            self->unk80 = clonedB;
+        prevB = (char*)self->itemCallback;
+        if (prevB != (char*)&self->itemCallbackStorage[0]) {
+            held = (char*)self->itemCallback;
+            self->itemCallback = clonedB;
             goto LABEL_31;
         }
     }
@@ -114,8 +114,8 @@ LABEL_15:
             held = nullptr;
         }
     }
-    std_Func_class_Reset_move_07640(tmpBuf, &self->unk48[0]);
-    std_Func_class_Reset_move_07640(&self->unk48[0], tmpBuf2);
+    std_Func_class_Reset_move_07640(tmpBuf, &self->itemCallbackStorage[0]);
+    std_Func_class_Reset_move_07640(&self->itemCallbackStorage[0], tmpBuf2);
     if (disposeLater) {
         destroy_slot(disposeLater, tmpBuf2);
     }
@@ -124,10 +124,10 @@ LABEL_31:
     if (prevB) {
         destroy_slot(prevB, tmpBuf);
     }
-    self->unk88 = nullptr;
-    self->unk90 = 0;
-    self->unk98 = 0;
-    self->unkC0 = 0;
+    self->messageBox = nullptr;
+    self->finishedCount = 0;
+    self->failedCount = 0;
+    self->isTextTranslated = 0;
     ret = sub_140606460(self);  // src: GUESS (low)
     ptrA = (long long)srcA->funcImpl;
     if (ptrA) {

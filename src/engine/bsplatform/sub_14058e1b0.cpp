@@ -51,7 +51,7 @@ extern "C" __int64 sub_14058e1b0(Struct_14058f260* map /* src: GUESS (high) */, 
     __int64 nextOfHead;  // src: GUESS (low)
 
     bucketIdx = BSTStringHashSet_GetBucketIndex(map, key);
-    buckets = (__int64)map->unk18;
+    buckets = (__int64)map->buckets;
     cur = map->unk08;
     bucketOff = 2 * bucketIdx;
     sentinel = Q(buckets + 0x10 * bucketIdx);
@@ -71,7 +71,7 @@ extern "C" __int64 sub_14058e1b0(Struct_14058f260* map /* src: GUESS (high) */, 
             nodeStr = ((Struct_14058e1b0_cur*)cur)->keyText;
         if (keyStr ? _stricmp(nodeStr, keyStr) == 0 : nodeStrPtr == 0)
             break;
-        buckets = (__int64)map->unk18;
+        buckets = (__int64)map->buckets;
         if (cur == Q(buckets + 8 * bucketOff))
             goto L12;
     }
@@ -94,12 +94,12 @@ L12:
         Q(cur + 8) = Q(head + 8);
         Q(head + 8) = Q(node + 8);
         Q(node + 8) = tmp;
-        buckets = (__int64)map->unk18;
+        buckets = (__int64)map->buckets;
     }
     bucketHead = Q(buckets + 8 * bucketOff);
     if (bucketHead == map->unk08) {
         Q(buckets + 8 * bucketOff) = node;
-        Q(((__int64)map->unk18) + 8 * bucketOff + 8) = node;
+        Q(((__int64)map->buckets) + 8 * bucketOff + 8) = node;
     } else if (bucketHead == cur) {
         Q(buckets + 8 * bucketOff) = node;
     } else {
@@ -107,7 +107,7 @@ L12:
         nextOfHead = *next;
         Q(buckets + 8 * bucketOff + 8) = nextOfHead;
         if (nextOfHead != node)
-            Q(((__int64)map->unk18) + 8 * bucketOff + 8) = Q(Q(((__int64)map->unk18) + 8 * bucketOff + 8) + 8);
+            Q(((__int64)map->buckets) + 8 * bucketOff + 8) = Q(Q(((__int64)map->buckets) + 8 * bucketOff + 8) + 8);
     }
     BSScatterTable_CheckLoadFactor(map);
     result->node = node;

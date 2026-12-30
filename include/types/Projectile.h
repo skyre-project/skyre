@@ -334,7 +334,7 @@ struct Projectile : public TESObjectREFR {
     clib::NiPoint3 velocity;                  // F8  NiPoint3
     clib::NiPoint3 linearVelocity;            // 104  NiPoint3
     BSLight* light;                           // 110  NiPointer<BSLight>
-    Struct_1407ea750* unk118;                 // 118  (retail code: Struct_1407ea750)
+    Struct_1407ea750* pickCache;              // 118  (retail code: Struct_1407ea750)  // src: GUESS (confidence: low) (reference-counted helper whose content is used in the target pick)
     ActorCause* actorCause;                   // 120  NiPointer<ActorCause>
     uint32_t shooter;                         // 128  ObjectRefHandle
     uint32_t desiredTarget;                   // 12C  ObjectRefHandle
@@ -471,7 +471,7 @@ static_assert(offsetof(Projectile, phantomLock) == 0xF0, "Projectile layout");
 static_assert(offsetof(Projectile, velocity) == 0xF8, "Projectile layout");
 static_assert(offsetof(Projectile, linearVelocity) == 0x104, "Projectile layout");
 static_assert(offsetof(Projectile, light) == 0x110, "Projectile layout");
-static_assert(offsetof(Projectile, unk118) == 0x118, "Projectile layout");
+static_assert(offsetof(Projectile, pickCache) == 0x118, "Projectile layout");
 static_assert(offsetof(Projectile, actorCause) == 0x120, "Projectile layout");
 static_assert(offsetof(Projectile, shooter) == 0x128, "Projectile layout");
 static_assert(offsetof(Projectile, desiredTarget) == 0x12C, "Projectile layout");

@@ -87,14 +87,14 @@ extern "C" void sub_140e34a70(long long task /* src: GUESS (high) */, int newRef
     unsigned long long mask = ((Struct_140e34a70_base*)base)->sizeMask;  // src: GUESS (medium) bucket mask
     unsigned long long curIdx = mask & ((Struct_140e34a70_self*)self_)->hashValue;  // src: GUESS (medium) current bucket index
     Struct_140e34a20* slot = (Struct_140e34a20*)(base + 8ULL * (5ULL * curIdx + 2ULL));  // src: GUESS (medium) current node
-    if (slot->unk00 == ~1ULL || (mask & slot->unk18) != curIdx)
+    if (slot->nextInChain == ~1ULL || (mask & slot->hashValue) != curIdx)
         return;
 
     unsigned long long prevIdx = ~0ULL;  // src: GUESS (medium) previous node index in chain
     u64 bucket = curIdx;  // src: GUESS (medium) home bucket of key
     while (1) {
-        if ((mask & slot->unk18) == bucket && slot->unk08 == (((Struct_140e34a70_self*)self_)->styleType)) {
-            const unsigned char* storedText = (const unsigned char*)((slot->unk10 & ~3ULL) + 0xC);  // src: GUESS (low) stored key chars
+        if ((mask & slot->hashValue) == bucket && slot->unk08 == (((Struct_140e34a70_self*)self_)->styleType)) {
+            const unsigned char* storedText = (const unsigned char*)((slot->styleName & ~3ULL) + 0xC);  // src: GUESS (low) stored key chars
             unsigned long long diff = ((*(uint64_t*)&(((Struct_140e34a70_self*)self_)->styleName) & ~3ULL) + 0xC) - (unsigned long long)storedText;  // src: GUESS (low) offset to key chars
             int cmp;  // src: GUESS (medium) string compare result
             int keyChar;  // src: GUESS (low) compared char
@@ -110,13 +110,13 @@ extern "C" void sub_140e34a70(long long task /* src: GUESS (high) */, int newRef
                 break;
         }
         prevIdx = curIdx;
-        curIdx = slot->unk00;
+        curIdx = slot->nextInChain;
         if (curIdx == ~0ULL)
             return;
         slot = (Struct_140e34a20*)(base + 8ULL * (5ULL * curIdx + 2ULL));
     }
 
-    unsigned long long nextIdx = slot->unk00;  // src: GUESS (medium) next node index
+    unsigned long long nextIdx = slot->nextInChain;  // src: GUESS (medium) next node index
     if (bucket == curIdx) {
         if (nextIdx != ~0ULL) {
             unsigned long long nextBase = base + 0x28ULL * nextIdx;  // src: GUESS (medium) next node address

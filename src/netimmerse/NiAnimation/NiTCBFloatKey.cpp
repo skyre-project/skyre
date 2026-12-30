@@ -168,17 +168,17 @@ void NiTCBFloatKey::SaveToStream(Struct_140f60230* self /* src: GUESS (medium) *
         int readSize;  // src: GUESS (low) byte count passed to the stream vtable
         do {
             NiFloatKey_SaveBinary(self, cursor - 0xC);
-            Struct_140f6ebf0* stream = self->unk2A0;  // src: GUESS (medium) stream object from +0x2A0
+            Struct_140f6ebf0* stream = self->outputStream;  // src: GUESS (medium) stream object from +0x2A0
             readSize = 4;
-            int bytesRead = (((int (*)(void*, void*, int, int*, int))stream->unk18))(stream, cursor - 4, 4, &readSize, 1);  // src: GUESS (medium) byte count returned by stream read
+            int bytesRead = (((int (*)(void*, void*, int, int*, int))stream->writeFunction))(stream, cursor - 4, 4, &readSize, 1);  // src: GUESS (medium) byte count returned by stream read
             readSize = 4;
-            stream->unk08 += bytesRead;
-            Struct_140f6ebf0* stream2 = self->unk2A0;  // src: GUESS (medium) same stream object reloaded
-            int bytesRead2 = (((int (*)(void*, void*, int, int*, int))stream2->unk18))(stream2, cursor, 4, &readSize, 1);  // src: GUESS (medium) byte count returned by stream read
+            stream->position += bytesRead;
+            Struct_140f6ebf0* stream2 = self->outputStream;  // src: GUESS (medium) same stream object reloaded
+            int bytesRead2 = (((int (*)(void*, void*, int, int*, int))stream2->writeFunction))(stream2, cursor, 4, &readSize, 1);  // src: GUESS (medium) byte count returned by stream read
             readSize = 4;
-            stream2->unk08 += bytesRead2;
-            Struct_140f6ebf0* stream3 = self->unk2A0;  // src: GUESS (medium) same stream object reloaded
-            stream3->unk08 += (((int (*)(void*, void*, int, int*, int))stream3->unk18))(stream3, cursor + 4, 4, &readSize, 1);
+            stream2->position += bytesRead2;
+            Struct_140f6ebf0* stream3 = self->outputStream;  // src: GUESS (medium) same stream object reloaded
+            stream3->position += (((int (*)(void*, void*, int, int*, int))stream3->writeFunction))(stream3, cursor + 4, 4, &readSize, 1);
             cursor += 0x1C;
             --remaining;
         } while (remaining);
@@ -191,18 +191,18 @@ void NiTCBFloatKey::SaveToStream(Struct_140f60230* self /* src: GUESS (medium) *
 int NiTCBFloatKey::SaveBinary(Struct_140f60230* self /* src: GUESS (medium) */, char* data /* src: GUESS (low) */) {
     SKD_FN(140f94180);
     NiFloatKey_SaveBinary(self, data);  // base init: NiAnimation::LoadBinary
-    Struct_140f6ebf0* child1 = self->unk2A0;  // src: GUESS (medium)
+    Struct_140f6ebf0* child1 = self->outputStream;  // src: GUESS (medium)
     int size = 4;  // src: GUESS (low) out-size for the call
-    int res1 = (((int (*)(void*, void*, int, int*, int))child1->unk18))(child1, data + 8, 4, &size, 1);  // src: GUESS (medium)
+    int res1 = (((int (*)(void*, void*, int, int*, int))child1->writeFunction))(child1, data + 8, 4, &size, 1);  // src: GUESS (medium)
     size = 4;
-    child1->unk08 += res1;
-    Struct_140f6ebf0* child2 = self->unk2A0;  // src: GUESS (medium)
-    int res2 = (((int (*)(void*, void*, int, int*, int))child2->unk18))(child2, data + 0xC, 4, &size, 1);  // src: GUESS (medium)
+    child1->position += res1;
+    Struct_140f6ebf0* child2 = self->outputStream;  // src: GUESS (medium)
+    int res2 = (((int (*)(void*, void*, int, int*, int))child2->writeFunction))(child2, data + 0xC, 4, &size, 1);  // src: GUESS (medium)
     size = 4;
-    child2->unk08 += res2;
-    Struct_140f6ebf0* child3 = self->unk2A0;  // src: GUESS (medium)
-    int res3 = (((int (*)(void*, void*, int, int*, int))child3->unk18))(child3, data + 0x10, 4, &size, 1);  // src: GUESS (medium)
-    child3->unk08 += res3;
+    child2->position += res2;
+    Struct_140f6ebf0* child3 = self->outputStream;  // src: GUESS (medium)
+    int res3 = (((int (*)(void*, void*, int, int*, int))child3->writeFunction))(child3, data + 0x10, 4, &size, 1);  // src: GUESS (medium)
+    child3->position += res3;
     return res3;  // src: GUESS (low)
 }
 

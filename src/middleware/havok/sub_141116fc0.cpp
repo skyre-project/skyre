@@ -45,7 +45,7 @@ extern "C" float* sub_141116fc0(
     int count /* src: GUESS (high) (number of refs) */,
     float* outMin /* src: GUESS (high) */,
     float* outMax /* src: GUESS (high) */) {
-    Struct_141116fc0_entry* entries = (Struct_141116fc0_entry*)self->unk10;
+    Struct_141116fc0_entry* entries = (Struct_141116fc0_entry*)self->childBounds;
     const Struct_141116fc0_axis& first = entries[refs[0].entryIndex].axes[axis];
     float lo = first.min;
     float hi = first.max;

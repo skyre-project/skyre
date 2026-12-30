@@ -48,7 +48,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void sub_140df3b80(GVClass_141a2aa40* self) {
     ((void**)self)[0] = DAT_141a3be08;
-    Struct_140df3b80_v2* unk68 = ((Struct_140df3b80_unk18*)self->unk18)->taskRegistry;
+    Struct_140df3b80_v2* unk68 = ((Struct_140df3b80_unk18*)self->loadStates)->taskRegistry;
     EnterCriticalSection((LPCRITICAL_SECTION)&unk68->lock);
     Struct_140df3b80_v4* unk40 = unk68->head;
     void** unk38 = (void**)&unk68->taskList;
@@ -64,7 +64,7 @@ extern "C" void sub_140df3b80(GVClass_141a2aa40* self) {
     }
 LABEL_6:
     LeaveCriticalSection((LPCRITICAL_SECTION)&unk68->lock);
-    void* unk18 = self->unk18;
+    void* unk18 = self->loadStates;
     if (unk18)
         RefCountImpl_Release(unk18);
     ((void**)self)[0] = GFxTask_vftable;

@@ -10,7 +10,7 @@ extern "C" char GASValue_DropRefs(Struct_140d0cd70* self);
 char GASValue::DropRefs_IfNeeded() {
     SKD_FN(140d0cf40);
     Struct_140d0cd70* self /* src: GUESS (medium) */ = (Struct_140d0cd70*)this;
-    unsigned typeCode = self->unk00;  // src: GUESS (medium)
+    unsigned typeCode = self->valueType;  // src: GUESS (medium)
     long typeMask;  // src: GUESS (medium)
     // Only type codes 0..9 present in the 0x35F bitmask are accepted here
     if (typeCode > 9 || (typeMask = 0x35F, !_bittest(&typeMask, (long)typeCode)))

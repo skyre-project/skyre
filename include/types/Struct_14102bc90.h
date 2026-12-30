@@ -11,8 +11,8 @@
 
 struct Struct_14102bc90 {
     uint64_t unk00;                           // 00  std::uint64_t
-    uint64_t unk08;                           // 08  std::uint64_t
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint64_t height;                          // 08  std::uint64_t  // src: GUESS (confidence: medium) (number of image rows that are converted)
+    uint32_t format;                          // 10  std::uint32_t  // src: GUESS (confidence: medium) (pixel format code used to load each row)
     unsigned char _pad_14[0x4];
     uint64_t unk18;                           // 18  std::uint64_t
     uint32_t unk20;                           // 20  std::uint32_t
@@ -22,8 +22,8 @@ struct Struct_14102bc90 {
 
 static_assert(sizeof(Struct_14102bc90) == 0x30, "Struct_14102bc90 layout");
 static_assert(offsetof(Struct_14102bc90, unk00) == 0x00, "Struct_14102bc90 layout");
-static_assert(offsetof(Struct_14102bc90, unk08) == 0x08, "Struct_14102bc90 layout");
-static_assert(offsetof(Struct_14102bc90, unk10) == 0x10, "Struct_14102bc90 layout");
+static_assert(offsetof(Struct_14102bc90, height) == 0x08, "Struct_14102bc90 layout");
+static_assert(offsetof(Struct_14102bc90, format) == 0x10, "Struct_14102bc90 layout");
 static_assert(offsetof(Struct_14102bc90, unk18) == 0x18, "Struct_14102bc90 layout");
 static_assert(offsetof(Struct_14102bc90, unk20) == 0x20, "Struct_14102bc90 layout");
 static_assert(offsetof(Struct_14102bc90, unk28) == 0x28, "Struct_14102bc90 layout");

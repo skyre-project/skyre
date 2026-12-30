@@ -90,26 +90,26 @@ extern "C" void* sub_140d14ee0(Struct_140d12070* self /* src: GUESS (medium) */,
             --remaining;
         } while (remaining);
     }
-    if (self->unk00) {
-        long long oldCount = ((Struct_140d12070_unk00*)self->unk00)->unk08 + 1;
+    if (self->table) {
+        long long oldCount = ((Struct_140d12070_unk00*)self->table)->unk08 + 1;
         do {
-            long long unk00 = self->unk00;
-            if (((Struct_140d14ee0_unk00*)((char*)self->unk00 + offset))->nextIndex != (long long)0xFFFFFFFFFFFFFFFEull) {
-                GHashSetBase_GHashNode_GASString_GASMember_add((void**)&object, (void*)pmemAddr, (char*)self->unk00 + offset + 0x18,
+            long long unk00 = self->table;
+            if (((Struct_140d14ee0_unk00*)((char*)self->table + offset))->nextIndex != (long long)0xFFFFFFFFFFFFFFFEull) {
+                GHashSetBase_GHashNode_GASString_GASMember_add((void**)&object, (void*)pmemAddr, (char*)self->table + offset + 0x18,
                                                                ((Struct_140d14ee0_x18*)(((Struct_140d14ee0_unk00_b*)((char*)unk00 + offset))->name))->hashValue);
-                GASValue_dtor((char*)self->unk00 + offset + 0x20);
-                Struct_140d14ee0_v12* oldNode = (Struct_140d14ee0_v12*)((Struct_140d14ee0_unk00*)((char*)self->unk00 + offset))->name;
+                GASValue_dtor((char*)self->table + offset + 0x20);
+                Struct_140d14ee0_v12* oldNode = (Struct_140d14ee0_v12*)((Struct_140d14ee0_unk00*)((char*)self->table + offset))->name;
                 if ((oldNode->refCount)-- == 1)
                     GASStringNode_ReleaseNode((Obj*)oldNode);
-                ((Struct_140d14ee0_unk00*)((char*)self->unk00 + offset))->nextIndex = 0xFFFFFFFFFFFFFFFEull;
+                ((Struct_140d14ee0_unk00*)((char*)self->table + offset))->nextIndex = 0xFFFFFFFFFFFFFFFEull;
             }
             offset += 0x30;
             --oldCount;
         } while (oldCount);
         GMemoryHeap* mm2 = GMemory_pGlobalHeap;
-        mm2->vtbl->Free(mm2, (void*)self->unk00);
+        mm2->vtbl->Free(mm2, (void*)self->table);
     }
     Struct_140d120c0* result = object;
-    self->unk00 = (long long)object;
+    self->table = (long long)object;
     return result;
 }

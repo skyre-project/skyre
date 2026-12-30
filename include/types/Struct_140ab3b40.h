@@ -11,11 +11,11 @@
 struct Struct_140ab3b40 {
     unsigned char _pad_0[0x8];
     void* unk08;                              // 08
-    void* unk10;                              // 10
-    void* unk18;                              // 18
+    void* next;                               // 10  // src: GUESS (confidence: medium) (next entry of the list to set up)
+    void* instanceSlot;                       // 18  // src: GUESS (confidence: medium) (address where the created singleton is stored)
 };
 
 static_assert(sizeof(Struct_140ab3b40) == 0x20, "Struct_140ab3b40 layout");
 static_assert(offsetof(Struct_140ab3b40, unk08) == 0x08, "Struct_140ab3b40 layout");
-static_assert(offsetof(Struct_140ab3b40, unk10) == 0x10, "Struct_140ab3b40 layout");
-static_assert(offsetof(Struct_140ab3b40, unk18) == 0x18, "Struct_140ab3b40 layout");
+static_assert(offsetof(Struct_140ab3b40, next) == 0x10, "Struct_140ab3b40 layout");
+static_assert(offsetof(Struct_140ab3b40, instanceSlot) == 0x18, "Struct_140ab3b40 layout");

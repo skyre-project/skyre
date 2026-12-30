@@ -14,16 +14,16 @@ extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 
 extern "C" void** sub_141116c00(hkpMoppCachedShapeMediator* self) {
-    self->unk20 = 0;
+    self->shapeContainer = 0;
     (*(void**)self) = hkpMoppCachedShapeMediator_vftable;
-    int unk1C = self->unk1C;
+    int unk1C = self->childBoundsCapacity;
     self->unk18 = 0;
     if (unk1C >= 0) {
         ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
-            (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->unk10, 0x6cu * ((unsigned int)unk1C & 0x3fffffffu));
+            (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->childBounds, 0x6cu * ((unsigned int)unk1C & 0x3fffffffu));
     }
-    self->unk10 = 0;
-    self->unk1C = 0x80000000u;
+    self->childBounds = 0;
+    self->childBoundsCapacity = 0x80000000u;
     (*(void**)self) = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

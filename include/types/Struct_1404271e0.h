@@ -10,8 +10,8 @@
 
 
 struct Struct_1404271e0 {
-    void* unk00;                              // 00
+    void* stream;                             // 00  // src: GUESS (confidence: medium) (resource stream asked for its name and read from)
 };
 
 static_assert(sizeof(Struct_1404271e0) == 0x8, "Struct_1404271e0 layout");
-static_assert(offsetof(Struct_1404271e0, unk00) == 0x00, "Struct_1404271e0 layout");
+static_assert(offsetof(Struct_1404271e0, stream) == 0x00, "Struct_1404271e0 layout");

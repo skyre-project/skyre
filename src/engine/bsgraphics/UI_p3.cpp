@@ -103,15 +103,15 @@ void UI::UpdateFocusedEntry(void* target__p) {
     TagScope tagScope(0x46);  // src: GUESS (medium) RAII tag for the TLS allocation tag
 
     EntryGuard entry;  // src: GUESS (medium) current entry lookup result
-    BSTCRC32Map_Find(&self->unk128[0], &g_pInterfaceStrings->cursorMenu, &entry);
+    BSTCRC32Map_Find(&self->menuMap[0], &g_pInterfaceStrings->cursorMenu, &entry);
 
     if (!target) {
         // Scan the node list under the spin lock for the best unflagged candidate.
         LockSpin();
 
-        unsigned int count = self->unk120;  // src: GUESS (medium) node list count
-        for (Node** it = count ? (Node**)self->unk110 + (count - 1) : nullptr;  // src: GUESS (medium) iterator over node list
-             !target && it != (count ? (Node**)self->unk110 - 1 : nullptr);
+        unsigned int count = self->menuCount;  // src: GUESS (medium) node list count
+        for (Node** it = count ? (Node**)self->menuStack + (count - 1) : nullptr;  // src: GUESS (medium) iterator over node list
+             !target && it != (count ? (Node**)self->menuStack - 1 : nullptr);
              --it) {
             Node* cur = *it;  // src: GUESS (medium) node at iterator
             if (cur->prio < 0xBu && (cur->flags & 0x10000u) == 0)
@@ -139,7 +139,7 @@ check_second:
     bool hasFlag40;  // src: GUESS (medium) whether the re-checked entry has flag 0x40
     {
         EntryGuard probe;  // src: GUESS (medium) re-check of entry state
-        BSTCRC32Map_Find(&self->unk128[0], &g_pInterfaceStrings->cursorMenu, &probe);
+        BSTCRC32Map_Find(&self->menuMap[0], &g_pInterfaceStrings->cursorMenu, &probe);
         hasFlag40 = probe.p && (probe.p->flags & 0x40u) != 0;
     }
 

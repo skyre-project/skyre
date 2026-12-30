@@ -11,13 +11,13 @@
 
 struct Struct_1406e2c00 {
     uint64_t unk00;                           // 00  std::uint64_t
-    void* unk08;                              // 08
+    void* baseValues;                         // 08  // src: GUESS (confidence: medium) (array of base values, freed when they are cleared)
     uint8_t unk10[8];                         // 10  std::uint8_t [0x8]
-    void* unk18;                              // 18
+    void* modifiers;                          // 18  // src: GUESS (confidence: medium) (array of modifier entries looked up by the value key)
 };
 
 static_assert(sizeof(Struct_1406e2c00) == 0x20, "Struct_1406e2c00 layout");
 static_assert(offsetof(Struct_1406e2c00, unk00) == 0x00, "Struct_1406e2c00 layout");
-static_assert(offsetof(Struct_1406e2c00, unk08) == 0x08, "Struct_1406e2c00 layout");
+static_assert(offsetof(Struct_1406e2c00, baseValues) == 0x08, "Struct_1406e2c00 layout");
 static_assert(offsetof(Struct_1406e2c00, unk10) == 0x10, "Struct_1406e2c00 layout");
-static_assert(offsetof(Struct_1406e2c00, unk18) == 0x18, "Struct_1406e2c00 layout");
+static_assert(offsetof(Struct_1406e2c00, modifiers) == 0x18, "Struct_1406e2c00 layout");

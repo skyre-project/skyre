@@ -27,8 +27,8 @@ static __forceinline int FileErrorOfErrno() {
 }
 
 extern "C" int sub_140eaabc0(GFILEFile* self) {
-    const int position = (int)ftell_a9a32((FILE*)self->unk20);
+    const int position = (int)ftell_a9a32((FILE*)self->fileHandle);
     if (position < 0)
-        self->unk2C = FileErrorOfErrno();
+        self->errorCode = FileErrorOfErrno();
     return position;
 }

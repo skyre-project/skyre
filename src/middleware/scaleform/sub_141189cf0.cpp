@@ -53,7 +53,7 @@ extern "C" void sub_141189cf0(GVClass_141ab7768* self /* src: GUESS (medium) */,
     if (!self->isInitialized || !glyphText || !texNode)
         return;
 
-    if (texNode->unk70 == nullptr && !GTextureImplNode_CallRecreate_a4740(texNode))
+    if (texNode->texture == nullptr && !GTextureImplNode_CallRecreate_a4740(texNode))
         return;
 
     GRendererD3D1xImpl_ApplyPShaderCxform(self, (char*)&self->colorTransform);
@@ -74,7 +74,7 @@ extern "C" void sub_141189cf0(GVClass_141ab7768* self /* src: GUESS (medium) */,
             shaderIdx = 8;
         else
             shaderIdx = 7;
-    } else if (texNode->unk48 == 0x41) {
+    } else if (texNode->format == 0x41) {
         shaderIdx = 4;
     } else {
         int mode = self->blendMode;

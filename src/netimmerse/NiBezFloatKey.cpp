@@ -150,13 +150,13 @@ void NiBezFloatKey::SaveToStream(Struct_140f60230* self /* src: GUESS (medium) *
         unsigned int remaining = count;  // src: GUESS (high) loop counter
         do {
             NiFloatKey_SaveBinary(self, cursor - 0xC);
-            Struct_140f6ebf0* handle = self->unk2A0;  // src: GUESS (medium) stream object at +0x2A0
+            Struct_140f6ebf0* handle = self->outputStream;  // src: GUESS (medium) stream object at +0x2A0
             int bytesToTransfer = 4;  // src: GUESS (medium) in/out size argument
-            int bytesDone = (((int (*)(void*, void*, int, int*, int))handle->unk18))(handle, cursor - 4, 4, &bytesToTransfer, 1);  // src: GUESS (medium) virtual slot 3
+            int bytesDone = (((int (*)(void*, void*, int, int*, int))handle->writeFunction))(handle, cursor - 4, 4, &bytesToTransfer, 1);  // src: GUESS (medium) virtual slot 3
             bytesToTransfer = 4;
-            handle->unk08 += bytesDone;
-            Struct_140f6ebf0* handle2 = self->unk2A0;  // src: GUESS (medium) same stream object re-read
-            handle2->unk08 += (((int (*)(void*, void*, int, int*, int))handle2->unk18))(handle2, cursor, 4, &bytesToTransfer, 1);
+            handle->position += bytesDone;
+            Struct_140f6ebf0* handle2 = self->outputStream;  // src: GUESS (medium) same stream object re-read
+            handle2->position += (((int (*)(void*, void*, int, int*, int))handle2->writeFunction))(handle2, cursor, 4, &bytesToTransfer, 1);
             cursor += 0x10;
             --remaining;
         } while (remaining);
@@ -169,14 +169,14 @@ void NiBezFloatKey::SaveToStream(Struct_140f60230* self /* src: GUESS (medium) *
 int NiBezFloatKey::SaveBinary(Struct_140f60230* self /* src: GUESS (high) */, char* src /* src: GUESS (low) */) {
     SKD_FN(140f8ddc0);
     NiFloatKey_SaveBinary(self, src);
-    Struct_140f6ebf0* stream = self->unk2A0;  // src: GUESS (medium) (object at +0x2A0 used as stream)
+    Struct_140f6ebf0* stream = self->outputStream;  // src: GUESS (medium) (object at +0x2A0 used as stream)
     int count = 4;  // src: GUESS (medium) (size argument passed by pointer)
-    int bytesWritten = (((int (*)(void*, void*, int, int*, int))stream->unk18))(stream, src + 8, 4, &count, 1);  // src: GUESS (medium) (return value added to stream+8)
+    int bytesWritten = (((int (*)(void*, void*, int, int*, int))stream->writeFunction))(stream, src + 8, 4, &count, 1);  // src: GUESS (medium) (return value added to stream+8)
     count = 4;
-    stream->unk08 += bytesWritten;
-    Struct_140f6ebf0* stream2 = self->unk2A0;  // src: GUESS (medium) (same stream reloaded for second call)
-    int result = (((int (*)(void*, void*, int, int*, int))stream2->unk18))(stream2, src + 0xC, 4, &count, 1);  // src: GUESS (medium) (second read result)
-    stream2->unk08 += result;
+    stream->position += bytesWritten;
+    Struct_140f6ebf0* stream2 = self->outputStream;  // src: GUESS (medium) (same stream reloaded for second call)
+    int result = (((int (*)(void*, void*, int, int*, int))stream2->writeFunction))(stream2, src + 0xC, 4, &count, 1);  // src: GUESS (medium) (second read result)
+    stream2->position += result;
     return result;
 }
 

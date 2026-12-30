@@ -12,13 +12,13 @@
 struct Struct_1402edbb0 {
     void* unk00;                              // 00
     uint32_t unk08;                           // 08  std::uint32_t
-    uint32_t unk0C;                           // 0C  std::uint32_t
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t usedSize;                        // 0C  std::uint32_t  // src: GUESS (confidence: medium) (place of the next record, moved on by its size)
+    uint32_t actionCount;                     // 10  std::uint32_t  // src: GUESS (confidence: medium) (raised for every added action)
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(Struct_1402edbb0) == 0x18, "Struct_1402edbb0 layout");
 static_assert(offsetof(Struct_1402edbb0, unk00) == 0x00, "Struct_1402edbb0 layout");
 static_assert(offsetof(Struct_1402edbb0, unk08) == 0x08, "Struct_1402edbb0 layout");
-static_assert(offsetof(Struct_1402edbb0, unk0C) == 0x0C, "Struct_1402edbb0 layout");
-static_assert(offsetof(Struct_1402edbb0, unk10) == 0x10, "Struct_1402edbb0 layout");
+static_assert(offsetof(Struct_1402edbb0, usedSize) == 0x0C, "Struct_1402edbb0 layout");
+static_assert(offsetof(Struct_1402edbb0, actionCount) == 0x10, "Struct_1402edbb0 layout");

@@ -11,7 +11,7 @@
 
 struct Struct_141093370 {
     void* unk00;                              // 00
-    int64_t unk08;                            // 08  std::int64_t
+    int64_t entity;                           // 08  std::int64_t  // src: GUESS (confidence: medium) (the entity of the action, first one for two bodies)
     int64_t unk10;                            // 10  std::int64_t
     float unk18;                              // 18  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)
     float unk1C;                              // 1C  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
@@ -33,7 +33,7 @@ struct Struct_141093370 {
 
 static_assert(sizeof(Struct_141093370) == 0x50, "Struct_141093370 layout");
 static_assert(offsetof(Struct_141093370, unk00) == 0x00, "Struct_141093370 layout");
-static_assert(offsetof(Struct_141093370, unk08) == 0x08, "Struct_141093370 layout");
+static_assert(offsetof(Struct_141093370, entity) == 0x08, "Struct_141093370 layout");
 static_assert(offsetof(Struct_141093370, unk10) == 0x10, "Struct_141093370 layout");
 static_assert(offsetof(Struct_141093370, unk18) == 0x18, "Struct_141093370 layout");
 static_assert(offsetof(Struct_141093370, unk1C) == 0x1C, "Struct_141093370 layout");

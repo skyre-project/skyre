@@ -760,7 +760,7 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
         if (killer == pl && (char*)self != pl) {
             BGSEntryPoint_HandleEntryPoint(9, (char*)g_pPlayer, (char*)self, (char*)self);
             Struct_14067d590* stats = (Struct_14067d590*)*(char**)VATS_pInstance;
-            if (stats->unk20 == 4) ++stats->unk7C;
+            if (stats->mode == 4) ++stats->unk7C;
         }
         CombatController* faction = (CombatController*)*(char**)&self->combatController;
         if (!faction || CombatController_IsTarget((char*)faction, killer)) {

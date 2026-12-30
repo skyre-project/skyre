@@ -124,10 +124,10 @@ extern "C" void sub_140d18dc0(GASFnCall* fnCall) {
         long long splitHold;
         GASValue_ToStringImpl(namesArgument, (long long*)&namesText, (char*)fnCall->Env, 0xffffffffu, 0);
         Struct_140d18dc0* splitNames = (Struct_140d18dc0*)GASStringProto_StringSplit_Impl(&splitHold, (char*)fnCall->Env, (long long*)&namesText, ",", 0x3fffffff);
-        unk00 = (Struct_140d18dc0_v9*)splitNames->unk00;
+        unk00 = (Struct_140d18dc0_v9*)splitNames->arrayObject;
         if (unk00) {
             unk00->refCount = (unk00->refCount + 1) & 0x8fffffffu;
-            unk00 = (Struct_140d18dc0_v9*)splitNames->unk00;
+            unk00 = (Struct_140d18dc0_v9*)splitNames->arrayObject;
         }
         relRef(splitHold);
         if (--namesText->refCount == 0)
@@ -147,10 +147,10 @@ extern "C" void sub_140d18dc0(GASFnCall* fnCall) {
                 long long reloadHold;
                 GASValue_ToStringImpl(namesArgument, (long long*)&reloadText, (char*)fnCall->Env, 0xffffffffu, 0);
                 Struct_140d18dc0* reloadedSplit = (Struct_140d18dc0*)GASStringProto_StringSplit_Impl(&reloadHold, (char*)fnCall->Env, (long long*)&reloadText, ",", 0x3fffffff);
-                unk00 = (Struct_140d18dc0_v9*)reloadedSplit->unk00;
+                unk00 = (Struct_140d18dc0_v9*)reloadedSplit->arrayObject;
                 if (unk00) {
                     unk00->refCount = (unk00->refCount + 1) & 0x8fffffffu;
-                    unk00 = (Struct_140d18dc0_v9*)reloadedSplit->unk00;
+                    unk00 = (Struct_140d18dc0_v9*)reloadedSplit->arrayObject;
                 }
                 relRef(reloadHold);
                 if (--reloadText->refCount == 0)

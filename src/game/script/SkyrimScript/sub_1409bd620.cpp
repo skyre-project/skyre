@@ -209,7 +209,7 @@ extern "C" void sub_1409bd620(u64 ctx /* src: GUESS (low) */, u64 srcRef /* src:
     TagScope tag(0x16);
     RefPtr resultObj;  // src: GUESS (medium)
 
-    if ((keys->unk00 || keys->unk08) &&
+    if ((keys->primaryScript || keys->fallbackScript) &&
         ((bool(__fastcall*)(u64, void**, RefObj**))(*(const BSScript__IVMObjectBindInterface_vtbl**)(((Struct_1409bd620_ctx*)ctx)->bindInterface))->CreateObject)(  // class: GUESS (confidence: medium) (read, not recorded)
             ((Struct_1409bd620_ctx*)ctx)->bindInterface, sub_141498b60((void**)keys), &resultObj.p) &&
         resultObj.p) {

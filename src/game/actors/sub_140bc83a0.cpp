@@ -77,10 +77,10 @@ extern "C" void sub_140bc83a0(long long cache /* src: GUESS (medium) */, BSResou
                 break;
             state = _InterlockedCompareExchange((volatile long*)&entry->refCount, 0xF0000000, state);
             if (state == snapshot) {
-                slot = (unsigned long long)entry->unk10;
+                slot = (unsigned long long)entry->poolSlot;
                 poolBase = cache + 0x168;
                 spins = 0;
-                entry->unk10 = 0;
+                entry->poolSlot = 0;
                 if (slot && slot >= poolBase && slot < (unsigned long long)(cache + 0x6168)) {
                     BSFixedString_Release((void*)&((Struct_140546ee0*)slot)->unk10);
                     slotAddr = poolBase + 8LL * (unsigned int)_InterlockedExchangeAdd((volatile long*)&((Struct_140bc83a0_cache*)cache)->freeIndex[0], 1);
@@ -111,8 +111,8 @@ extern "C" void sub_140bc83a0(long long cache /* src: GUESS (medium) */, BSResou
                 break;
         }
     }
-    node = (Struct_140546ee0*)entry->unk10;
-    entry->unk10 = 0;
+    node = (Struct_140546ee0*)entry->poolSlot;
+    entry->poolSlot = 0;
     result = sub_140bc8220((void*)cache, entry, (void*)node->unk10, node, flagBits);
     BSResource_LockFreePool_Release((void*)&((Struct_140bc83a0_cache*)cache)->entryPool[0], (unsigned long long)node);
     if (result) {

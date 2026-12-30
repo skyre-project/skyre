@@ -52,12 +52,12 @@ extern "C" char sub_14059a760(Struct_140575800* pair /* src: GUESS (medium) */) 
     BSPlatform_ContentId_ctor_5ac80(&rec);
     keyPair.p = 0;
     keyPair.q = 0;
-    Struct_14059a760_secondRef* secondRef = (Struct_14059a760_secondRef*)pair->unk08;  // src: GUESS (medium)
+    Struct_14059a760_secondRef* secondRef = (Struct_14059a760_secondRef*)pair->controlBlock;  // src: GUESS (medium)
     if (secondRef) {
         _InterlockedIncrement((volatile long*)&secondRef->unk08);
-        secondRef = (Struct_14059a760_secondRef*)pair->unk08;
+        secondRef = (Struct_14059a760_secondRef*)pair->controlBlock;
     }
-    keyPair.p = pair->unk00;
+    keyPair.p = pair->response;
     keyPair.q = secondRef;
     int status = GetDownloadFromResponse(&keyPair, &rec, &errMsg);  // src: GUESS (low)
     if (status >= -3) {
@@ -92,7 +92,7 @@ extern "C" char sub_14059a760(Struct_140575800* pair /* src: GUESS (medium) */) 
     }
     BSPlatform_ContentId_dtor(&rec);
     // drop our ref on pair[1]; the last release runs the vtable dtor and then the free slot
-    NiRefObject* releaseRef = (NiRefObject*)pair->unk08;  // src: GUESS (medium)
+    NiRefObject* releaseRef = (NiRefObject*)pair->controlBlock;  // src: GUESS (medium)
     if (releaseRef && _InterlockedExchangeAdd((volatile long*)&releaseRef->_refCount, -1) == 1) {
         ((void (*)(void*))(*(NiRefObject_vtbl**)releaseRef)->__vecDelDtor)(releaseRef);
         if (_InterlockedExchangeAdd((volatile long*)&releaseRef->unk0C, -1) == 1)

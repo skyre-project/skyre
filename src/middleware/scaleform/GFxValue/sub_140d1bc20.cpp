@@ -93,19 +93,19 @@ __forceinline void AddRef(char* o) {
 }
 }
 extern "C" void sub_140d1bc20(Struct_140d1e7a0* pt, void* ctx, GASBitmapFilterCtorFunction* kv, unsigned long long hash) {
-    Struct_140d2f370* t = pt->unk00;
+    Struct_140d2f370* t = pt->table;
     unsigned long long grow;
     if (t == 0) {
         grow = 8;
         GHashSetBase_GHashNode_SetRawCapacity(pt, ctx, grow);
-    } else if ((unsigned long long)((long long)t->unk00 * 5) > (unsigned long long)((long long)t->unk08 * 4 + 4)) {
-        grow = (long long)t->unk08 * 2 + 2;
+    } else if ((unsigned long long)((long long)t->entryCount * 5) > (unsigned long long)((long long)t->sizeMask * 4 + 4)) {
+        grow = (long long)t->sizeMask * 2 + 2;
         GHashSetBase_GHashNode_SetRawCapacity(pt, ctx, grow);
     }
-    t = pt->unk00;
-    hash = hash & (unsigned long long)t->unk08;
-    *(long long*)&t->unk00 += 1;
-    Struct_140d2f370* base = pt->unk00;
+    t = pt->table;
+    hash = hash & (unsigned long long)t->sizeMask;
+    *(long long*)&t->entryCount += 1;
+    Struct_140d2f370* base = pt->table;
     long long link = ((Struct_140d1bc20_unk10_el*)(((Struct_140d1bc20_base*)base)->entries))[hash].nextInChain;
     Struct_140d1bc20_home* home = (Struct_140d1bc20_home*)&((Struct_140d1e7a0_unk00_el*)base)[hash];
     if (link == -2) {
@@ -120,7 +120,7 @@ extern "C" void sub_140d1bc20(Struct_140d1e7a0* pt, void* ctx, GASBitmapFilterCt
         }
         home->constructorFunction = copy;
     } else {
-        unsigned long long mask = base->unk08;
+        unsigned long long mask = base->sizeMask;
         unsigned long long idx2 = hash;
         do {
             idx2 = (idx2 + 1) & mask;

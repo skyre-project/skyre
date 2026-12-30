@@ -10,14 +10,14 @@
 
 
 struct Struct_1407bb900 {
-    void* unk00;                              // 00
+    void* records;                            // 00  // src: GUESS (confidence: medium) (storage of the 36-byte records indexed by number)
     uint32_t unk08;                           // 08  std::uint32_t  // src: SHAPE (gap member: 2 accesses in 2 functions, width from our code; no class evidence)
     unsigned char _pad_C[0x4];
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t count;                           // 10  std::uint32_t  // src: GUESS (confidence: medium) (set to the wanted number of records after resizing)
     unsigned char _pad_14[0xC];
 };
 
 static_assert(sizeof(Struct_1407bb900) == 0x20, "Struct_1407bb900 layout");
-static_assert(offsetof(Struct_1407bb900, unk00) == 0x00, "Struct_1407bb900 layout");
+static_assert(offsetof(Struct_1407bb900, records) == 0x00, "Struct_1407bb900 layout");
 static_assert(offsetof(Struct_1407bb900, unk08) == 0x08, "Struct_1407bb900 layout");
-static_assert(offsetof(Struct_1407bb900, unk10) == 0x10, "Struct_1407bb900 layout");
+static_assert(offsetof(Struct_1407bb900, count) == 0x10, "Struct_1407bb900 layout");

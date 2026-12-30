@@ -17,7 +17,7 @@ struct Struct_140eccb30 {
     unsigned char _pad_12C[0x8];
     uint32_t unk134;                          // 134  std::uint32_t
     unsigned char _pad_138[0x120];
-    void* unk258;                             // 258
+    void* children;                           // 258  // src: GUESS (confidence: medium) (first of the child pointers of the tree block)
     unsigned char _pad_260[0xC0];
     int64_t unk320;                           // 320  std::int64_t
     int64_t unk328;                           // 328  std::int64_t
@@ -30,7 +30,7 @@ static_assert(offsetof(Struct_140eccb30, unk04) == 0x04, "Struct_140eccb30 layou
 static_assert(offsetof(Struct_140eccb30, unk08) == 0x08, "Struct_140eccb30 layout");
 static_assert(offsetof(Struct_140eccb30, unk128) == 0x128, "Struct_140eccb30 layout");
 static_assert(offsetof(Struct_140eccb30, unk134) == 0x134, "Struct_140eccb30 layout");
-static_assert(offsetof(Struct_140eccb30, unk258) == 0x258, "Struct_140eccb30 layout");
+static_assert(offsetof(Struct_140eccb30, children) == 0x258, "Struct_140eccb30 layout");
 static_assert(offsetof(Struct_140eccb30, unk320) == 0x320, "Struct_140eccb30 layout");
 static_assert(offsetof(Struct_140eccb30, unk328) == 0x328, "Struct_140eccb30 layout");
 static_assert(offsetof(Struct_140eccb30, unk3FC) == 0x3FC, "Struct_140eccb30 layout");

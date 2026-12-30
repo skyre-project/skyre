@@ -4,6 +4,6 @@ extern "C" int hkXmlStreamParser_advance_c1810(void* self);  // 140cc1810
 
 extern "C" int sub_140cc0c70(Struct_140c6d970* reader /* src: GUESS (medium) */) {
     int r = hkXmlStreamParser_advance_c1810(reader);
-    reader->unkB0 = r;
+    reader->currentToken = r;
     return r;
 }

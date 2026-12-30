@@ -59,11 +59,11 @@ extern "C" void sub_14108db90(hkAvoidBox* self, void* item) {
         void** arr = (void**)self->overlappingCollidables.data;
         arr[index] = arr[count - 1];
     }
-    if ((int)self->unk138 > index) {
-        long long count2 = (int)self->unk138;
-        *(int*)&self->unk138 = (int)count2 - 1;
+    if ((int)self->collidableAreaCount > index) {
+        long long count2 = (int)self->collidableAreaCount;
+        *(int*)&self->collidableAreaCount = (int)count2 - 1;
         if ((int)count2 - 1 != index) {
-            int* arr2 = (int*)(void*)self->unk130;
+            int* arr2 = (int*)(void*)self->collidableAreas;
             arr2[index] = arr2[count2 - 1];
         }
     }

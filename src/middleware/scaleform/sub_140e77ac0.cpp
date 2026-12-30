@@ -21,7 +21,7 @@ extern "C" void GArrayDataBase_Reserve_77a20(Struct_140e77a20* self /* src: GUES
 // Resizes a 64-byte-element array; grows with 25% headroom and fills new slots with the default pattern.
 extern "C" void sub_140e77ac0(Struct_140e77a20* array /* src: GUESS (medium) */, unsigned long long newCount /* src: GUESS (medium) */) {
     unsigned long long oldCount = array->unk08;  // src: GUESS (medium)
-    unsigned long long capacity = array->unk10;  // src: GUESS (medium)
+    unsigned long long capacity = array->capacity;  // src: GUESS (medium)
     if (newCount >= oldCount) {
         if (newCount >= capacity) {
             GArrayDataBase_Reserve_77a20(array, array, newCount + (newCount >> 2));
@@ -32,7 +32,7 @@ extern "C" void sub_140e77ac0(Struct_140e77a20* array /* src: GUESS (medium) */,
     array->unk08 = newCount;
     if (newCount > oldCount) {
         // Initialise the newly added elements (each 64 bytes, 8 qwords).
-        unsigned long long* elem = (unsigned long long*)&((Struct_140e77a20_unk00_el*)array->unk00)[oldCount];  // src: GUESS (medium)
+        unsigned long long* elem = (unsigned long long*)&((Struct_140e77a20_unk00_el*)array->items)[oldCount];  // src: GUESS (medium)
         unsigned long long remaining = newCount - oldCount;  // src: GUESS (medium)
         if (remaining) {
             Struct_140e77ac0_tail* tail = (Struct_140e77ac0_tail*)(elem + 6);  // src: GUESS (low)

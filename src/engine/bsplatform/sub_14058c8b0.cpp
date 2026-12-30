@@ -64,8 +64,8 @@ extern "C" long long sub_14058c8b0(Struct_140588720* item /* src: GUESS (low) */
     static_assert(sizeof(keyRec) == 0x28, "retail size");
     int& keyA = keyRec.v14;  // src: GUESS (low) (first int of key, from item+0xB0)
     int& keyB = keyRec.v15;  // src: GUESS (low) (second int of key, from item+0xB4)
-    keyA = self_->unkB0;
-    keyB = self_->unkB4;
+    keyA = self_->contentKind;
+    keyB = self_->hasInnerFolder;
     auto& v16_s = keyRec.s16;
     v16_s.a = 0;
     v16_s.b = 0;
@@ -73,7 +73,7 @@ extern "C" long long sub_14058c8b0(Struct_140588720* item /* src: GUESS (low) */
     int& keyLength = v16_s.b;
     char* insertText = str_Empty_19;
     char* firstText = str_Empty_19;
-    if (self_->unkB8) firstText = (char*)self_->unkB8;
+    if (self_->contentName) firstText = (char*)self_->contentName;
     BSString_Set_0d710(&keyBuffer, firstText, 0);
     // splitlocal_fix: retail stack record rsp+0x60..0x6c {Src +0x0, srcTail +0x8} as ONE object (were separate locals)
     unsigned char(&slf_Src)[0x10] = keyRec.src;
@@ -86,7 +86,7 @@ extern "C" long long sub_14058c8b0(Struct_140588720* item /* src: GUESS (low) */
     Src = nullptr;
     srcTail = 0;
     char* secondText = str_Empty_19;
-    if (self_->unkC8) secondText = (char*)self_->unkC8;
+    if (self_->contentPath) secondText = (char*)self_->contentPath;
     BSString_Set_0d710(&Src, secondText, 0);
     MarketplaceContent* found = FindMarketplaceContent(&keyRec);  // src: GUESS (medium) (cache hit object or null)
     BSPlatform_ContentId_dtor(&keyRec);
@@ -100,17 +100,17 @@ extern "C" long long sub_14058c8b0(Struct_140588720* item /* src: GUESS (low) */
             found = memBlock->Construct((long long)item);
         else
             found = nullptr;
-        keyA = self_->unkB0;
-        keyB = self_->unkB4;
+        keyA = self_->contentKind;
+        keyB = self_->hasInnerFolder;
         keyBuffer = 0;
         keyLength = 0;
         char* firstTextCopy = str_Empty_19;
-        if (self_->unkB8) firstTextCopy = (char*)self_->unkB8;
+        if (self_->contentName) firstTextCopy = (char*)self_->contentName;
         BSString_Set_0d710(&keyBuffer, firstTextCopy, 0);
         Src = nullptr;
         srcTail = 0;
         char* secondTextCopy = str_Empty_19;
-        if (self_->unkC8) secondTextCopy = (char*)self_->unkC8;
+        if (self_->contentPath) secondTextCopy = (char*)self_->contentPath;
         BSString_Set_0d710(&Src, secondTextCopy, 0);
         if (Src) insertText = (char*)Src;
         Struct_14058c8b0_allocRaw* allocRaw = (Struct_14058c8b0_allocRaw*)MemoryManager_AllocAligned_0ec50(0x48);  // src: GUESS (medium) (0x48-byte record allocation)

@@ -3296,7 +3296,7 @@ void* CombatNavmeshSearchT::GetSearchPolicy_CombatPathingGoalPolicyFlank(int fla
 // sub_1408963e0: navmesh pathfinding triangle neighbor expansion and A* open-set node insertion
 char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFlank(char* curNode /* src: GUESS (low) */, unsigned int* openSet /* src: GUESS (low) */) {
     SKD_FN(1408963e0);
-    Struct_1408963e0_curInfo* curInfo = (Struct_1408963e0_curInfo*)&((Struct_1408963e0*)curNode)->unk08;  // src: GUESS (medium) (node embedded at +8)
+    Struct_1408963e0_curInfo* curInfo = (Struct_1408963e0_curInfo*)&((Struct_1408963e0*)curNode)->location;  // src: GUESS (medium) (node embedded at +8)
     ScrapArrayGuard_1408963e0 neighbors;
 
     if (!CombatPathingSearchPolicyFlank_GetNodeConnections((char*)((Struct_1408963e0_this*)this)->searchPolicy, curNode, (char*)&neighbors.arr)) {

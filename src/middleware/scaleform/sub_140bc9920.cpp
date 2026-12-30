@@ -36,8 +36,8 @@ struct LockGuard {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140bc9920(_A0xfa78e63f__GraphPhysicsStepListener* self) {
     char buf[0x8030];
-    LockGuard g((char*)self->unk08);
-    if (self->unk10) {
+    LockGuard g((char*)self->lock);
+    if (self->graphCount) {
         unsigned i = 0;
         do {
             Struct_140bc9920_v5* stepRecord = (Struct_140bc9920_v5*)(&((unsigned long long*)self)[(size_t)i]);
@@ -49,22 +49,22 @@ extern "C" void sub_140bc9920(_A0xfa78e63f__GraphPhysicsStepListener* self) {
                     (*(void (**)(void*, int))(*(char**)obj))(obj, 1);
             }
             ++i;
-        } while (i < self->unk10);
-        unsigned n = self->unk118;
+        } while (i < self->graphCount);
+        unsigned n = self->overflowGraphCount;
         if (n) {
             size_t k = 0;
             size_t cnt = n;
             do {
-                BShkbAnimationGraph_ReadRagdollPostStep(*(void**)((char*)self->unk108 + k), buf);
+                BShkbAnimationGraph_ReadRagdollPostStep(*(void**)((char*)self->overflowGraphs + k), buf);
                 k += 8;
                 --cnt;
             } while (cnt);
         }
-        self->unk10 = 0;
-        void** holder = &self->unk108;
+        self->graphCount = 0;
+        void** holder = &self->overflowGraphs;
         void** arr = (void**)*holder;
         if (arr) {
-            unsigned m = self->unk118;
+            unsigned m = self->overflowGraphCount;
             if (m) {
                 size_t cnt2 = m;
                 do {
@@ -76,7 +76,7 @@ extern "C" void sub_140bc9920(_A0xfa78e63f__GraphPhysicsStepListener* self) {
                 } while (cnt2);
             }
             BSTArrayHeapAllocator_Deallocate(holder);
-            self->unk118 = 0;
+            self->overflowGraphCount = 0;
         }
     }
 }

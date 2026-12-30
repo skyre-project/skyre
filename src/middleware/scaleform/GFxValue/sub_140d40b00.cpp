@@ -30,11 +30,11 @@ extern "C" GVClass_141a2aa40* sub_140d40b00(GVClass_141a2aa40* self, char flags 
     void* v = self->unk30;
     if (v)
         RefCountImpl_Release(v);
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d40b00_uintptr_t*)(self->unk28 & ~(uintptr_t)3))->unk08[0], -1) == 1)
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)self->unk28 & ~(uintptr_t)3));
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d40b00_uintptr_t_b*)(self->unk20 & ~(uintptr_t)3))->unk08[0], -1) == 1)
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)self->unk20 & ~(uintptr_t)3));
-    v = self->unk18;
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d40b00_uintptr_t*)(self->url & ~(uintptr_t)3))->unk08[0], -1) == 1)
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)self->url & ~(uintptr_t)3));
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d40b00_uintptr_t_b*)(self->levelPath & ~(uintptr_t)3))->unk08[0], -1) == 1)
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)self->levelPath & ~(uintptr_t)3));
+    v = self->loadStates;
     if (v)
         RefCountImpl_Release(v);
     *(void**)self = GFxTask_vftable;

@@ -793,11 +793,11 @@ void TESObjectWEAP::Fire(TESObjectREFR* ref /* src: GUESS (high) */, TESAmmo* am
     }
     if (((char*)ref) == TESObjectREFR_pPlayerRefr && ai && AIProcess_GetBothHands(ai) && !((Struct_14028c450_DAT_14219e5c0*)UI_pInstance)->numPausesGame) {
         Struct_140289810* rd = (Struct_140289810*)*(char**)&this->weaponData.rangedData;  // src: GUESS (low)
-        float dur = rd ? rd->unk10 : g_TESObjectWEAP_Fire_float;  // src: GUESS (low)
+        float dur = rd ? rd->rumbleDuration : g_TESObjectWEAP_Fire_float;  // src: GUESS (low)
         if (dur > 0.0f) {
-            Rumble_AddDiscreteRumble(1, rd ? rd->unk0C : g_TESFile_LoadDNAMData_float_3, rd ? rd->unk10 : g_TESObjectWEAP_Fire_float);
+            Rumble_AddDiscreteRumble(1, rd ? rd->unk0C : g_TESFile_LoadDNAMData_float_3, rd ? rd->rumbleDuration : g_TESObjectWEAP_Fire_float);
             rd = (Struct_140289810*)*(char**)&this->weaponData.rangedData;
-            Rumble_AddDiscreteRumble(0, rd ? rd->unk08 : g_TESFile_LoadDNAMData_float_2, rd ? rd->unk10 : g_TESObjectWEAP_Fire_float);
+            Rumble_AddDiscreteRumble(0, rd ? rd->unk08 : g_TESFile_LoadDNAMData_float_2, rd ? rd->rumbleDuration : g_TESObjectWEAP_Fire_float);
         }
     }
     unsigned char shots = ai ? sub_1407245c0(ai) : 1;  // src: GUESS (medium)
@@ -813,7 +813,7 @@ void TESObjectWEAP::Fire(TESObjectREFR* ref /* src: GUESS (high) */, TESAmmo* am
         if (noDamage) AIProcess_SetMiddleHigh_DoNoDamage(ai, 0);
     }
     bool vatsShot = false;  // src: GUESS (medium)
-    if (vats && vats->unk09 && ActionPoints_IsAttackAction(vats->unk00)) vatsShot = true;
+    if (vats && vats->missShotsLeft && ActionPoints_IsAttackAction(vats->actionType)) vatsShot = true;
     if (actor && ai) sub_1406f6670(ai, perShot * shots);
     unsigned h = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (low)
     RefPtr target;  // src: GUESS (medium)
@@ -823,7 +823,7 @@ void TESObjectWEAP::Fire(TESObjectREFR* ref /* src: GUESS (high) */, TESAmmo* am
         alwaysHit = true;
         {
             RefPtr t;  // src: GUESS (low)
-            BSPointerHandleManagerInterface_GetSmartPointer(&vats->unk0C, &t);
+            BSPointerHandleManagerInterface_GetSmartPointer(&vats->targetHandle, &t);
             target.assign(t.p);
         }
         if (target.p) {
@@ -855,7 +855,7 @@ void TESObjectWEAP::Fire(TESObjectREFR* ref /* src: GUESS (high) */, TESAmmo* am
     float maxSpeed = 0.0f;  // src: GUESS (medium)
     if (shots) {
         do {
-            bool vatsFree = vatsShot && !((0.0f <= g_TESObjectWEAP_Fire_float_2 || !vats->unk09) && vats->unk08);  // src: GUESS (medium)
+            bool vatsFree = vatsShot && !((0.0f <= g_TESObjectWEAP_Fire_float_2 || !vats->missShotsLeft) && vats->hitShotsLeft);  // src: GUESS (medium)
             bool first = true;  // src: GUESS (medium)
             RefPtr proj;  // src: GUESS (medium)
             unsigned char count = sub_14028e7d0(this);  // src: GUESS (medium)
@@ -919,23 +919,23 @@ void TESObjectWEAP::Fire(TESObjectREFR* ref /* src: GUESS (high) */, TESAmmo* am
                 } else {
                     proj.assign(nullptr);
                 }
-                if (vats && (vats->unk08 || vats->unk09) && ActionPoints_IsAttackAction(vats->unk00) && !vatsFree &&
+                if (vats && (vats->hitShotsLeft || vats->missShotsLeft) && ActionPoints_IsAttackAction(vats->actionType) && !vatsFree &&
                     (!(this->weaponData.flags & 2) || !(*(void**)&((VATS*)VATS_pInstance)->firstProjectile)))
                     VATS_SetFirstProjectile(VATS_pInstance, proj.p);
                 if (!first) ((Struct_14028c450_p_3*)proj.p)->unk148 = nullptr;
                 first = false;
             }
             if (!vatsFree) ++fired;
-            if (vats && (vats->unk08 || vats->unk09) && ActionPoints_IsAttackAction(vats->unk00)) {
-                if (vatsFree && vats->unk09)
-                    --vats->unk09;
-                else if (vats->unk08)
-                    --vats->unk08;
+            if (vats && (vats->hitShotsLeft || vats->missShotsLeft) && ActionPoints_IsAttackAction(vats->actionType)) {
+                if (vatsFree && vats->missShotsLeft)
+                    --vats->missShotsLeft;
+                else if (vats->hitShotsLeft)
+                    --vats->hitShotsLeft;
                 float m = fVATSShotBurstTime;  // src: GUESS (low)
                 if (fVATSShotBurstTime <= fVATSShotLongBurstTime) m = fVATSShotLongBurstTime;
                 g_TESObjectWEAP_Fire_float_2 = fVATSShotBurstTime / m + g_TESObjectWEAP_Fire_float_2;
                 if (fVATSShotBurstTime / m <= g_TESObjectWEAP_Fire_float_2) g_TESObjectWEAP_Fire_float_2 = g_TESObjectWEAP_Fire_float_2 - 1.0f;
-                if (!vatsFree && !vats->unk08) VATS_SetLastProjectile(VATS_pInstance, proj.p);
+                if (!vatsFree && !vats->hitShotsLeft) VATS_SetLastProjectile(VATS_pInstance, proj.p);
             }
         } while (--shots);
         if (fired && this->weaponData.animationType == 7 && actor && ((char*)actor) == TESObjectREFR_pPlayerRefr) {

@@ -56,10 +56,10 @@ extern "C" bool sub_140d94da0(GFxEditTextCharacter* self) {
     if (!((unsigned char (*)(char*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetVisible)((char*)self))
         return false;
     Struct_140d8f0a0* r = (Struct_140d8f0a0*)self->textDocView;
-    Struct_140d8f7e0* c = r->unk180;
+    Struct_140d8f7e0* c = r->editorKit;
     unsigned int t;
     if (c)
-        t = c->unk88;
+        t = c->editorFlags;
     else
         t = (((Struct_140d94da0_unk110*)self->textDefinition)->flags) >> 3;
     if (t & 1)

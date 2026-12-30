@@ -22,10 +22,10 @@ struct MarketplaceDataProducer {
 
     // flat union member was: const MarketplaceDataProducer_vtbl* vtbl;     // classhdr: vtable access
 
-    uint64_t unk08;                           // 08  std::uint64_t
+    uint64_t marketplaceMenu;                 // 08  std::uint64_t  // src: GUESS (confidence: medium) (passed as the menu to show errors and init downloads)
     void* unk10;                              // 10
-    clib::BSTArray<void> unk18;               // 18  BSTArray<void>
-    uint32_t unk30;                           // 30  std::uint32_t
+    clib::BSTArray<void> updatedContents;     // 18  BSTArray<void>  // src: GUESS (confidence: low) (collects user content whose version is newer, then reported)
+    uint32_t pendingRequestCount;             // 30  std::uint32_t  // src: GUESS (confidence: medium) (lowered per result, at zero the collected content is reported)
     unsigned char _pad_34[0x4];
     clib::BSTArray<void> unk38;               // 38  BSTArray<void>
     uint32_t unk50;                           // 50  std::uint32_t
@@ -47,10 +47,10 @@ struct MarketplaceDataProducer {
 };
 
 static_assert(sizeof(MarketplaceDataProducer) == 0x78, "MarketplaceDataProducer layout");
-static_assert(offsetof(MarketplaceDataProducer, unk08) == 0x08, "MarketplaceDataProducer layout");
+static_assert(offsetof(MarketplaceDataProducer, marketplaceMenu) == 0x08, "MarketplaceDataProducer layout");
 static_assert(offsetof(MarketplaceDataProducer, unk10) == 0x10, "MarketplaceDataProducer layout");
-static_assert(offsetof(MarketplaceDataProducer, unk18) == 0x18, "MarketplaceDataProducer layout");
-static_assert(offsetof(MarketplaceDataProducer, unk30) == 0x30, "MarketplaceDataProducer layout");
+static_assert(offsetof(MarketplaceDataProducer, updatedContents) == 0x18, "MarketplaceDataProducer layout");
+static_assert(offsetof(MarketplaceDataProducer, pendingRequestCount) == 0x30, "MarketplaceDataProducer layout");
 static_assert(offsetof(MarketplaceDataProducer, unk38) == 0x38, "MarketplaceDataProducer layout");
 static_assert(offsetof(MarketplaceDataProducer, unk50) == 0x50, "MarketplaceDataProducer layout");
 static_assert(offsetof(MarketplaceDataProducer, unk58) == 0x58, "MarketplaceDataProducer layout");

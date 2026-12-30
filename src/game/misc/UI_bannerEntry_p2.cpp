@@ -130,12 +130,12 @@ __forceinline void UpdateIcon(UI_listEntry* banner, UI_Text* title) {
 
 // The tags stand next to each other, 10 apart.
 __forceinline void UpdateTags(UI_bannerEntry* banner, float left, float top, float seconds) {
-    msvc::Vector<UI_tag*>& tags = (msvc::Vector<UI_tag*>&)banner->unk150;
+    msvc::Vector<UI_tag*>& tags = (msvc::Vector<UI_tag*>&)banner->tagsBegin;
     float x = 0.0f;
     for (size_t i = 0; i < (size_t)(tags.last - tags.first); ++i) {
         ui::Slots(tags.first[i])->MoveCenterTo(x + left, top - (banner->top + banner->top));
         ui::Slots(tags.first[i])->Update(seconds);
-        const UI_element* frame = (const UI_element*)tags.first[i]->unk60;
+        const UI_element* frame = (const UI_element*)tags.first[i]->icon;
         x += frame->right - frame->left + 10.0f;
     }
 }
@@ -316,14 +316,14 @@ void UI_bannerEntry::Update_141626790(float seconds /* src: GUESS (high) */) {
     ui::SetRect(this->shadowImage, tile.left, tile.top + shadow, tile.right, tile.top + 250.0f + shadow);
 
     UpdatePicture(this);
-    UpdateIcon(this, this->unk148);
+    UpdateIcon(this, this->authorText);
 
     UI_Text* text = (UI_Text*)this->titleText;  // src: GUESS (medium)
     const float textLeft = text->left;  // src: GUESS (high)
     const float textRight = UIText_MeasureSelectedString_f50e0(text) + textLeft;  // src: GUESS (high)
     const float textTop = ((UI_Text*)this->titleText)->top;  // src: GUESS (high)
-    UI_image_SetTexture(this->unk170, ui::FindPicture(ui::kPicture_Underline));
-    ui::SetRect(this->unk170, textLeft, textTop + 180.0f, textRight, textTop + 187.0f);
+    UI_image_SetTexture(this->titleUnderline, ui::FindPicture(ui::kPicture_Underline));
+    ui::SetRect(this->titleUnderline, textLeft, textTop + 180.0f, textRight, textTop + 187.0f);
 
     UpdateTags(this, textLeft, textTop + 187.0f + 216.0f, seconds);
     ui::UpdateGlow(this, highlight);
@@ -338,15 +338,15 @@ void UI_bannerEntry::PopulateItemDetails() {
     Blk16 blk;  // src: GUESS (medium) scratch SIMD value passed by address
     blk.v = kVec4_Neg1820_50_630_210;
 
-    const Str* titleStr = (const Str*)self_->unk58;  // src: GUESS (medium)
+    const Str* titleStr = (const Str*)self_->itemInfo;  // src: GUESS (medium)
     const char* titlePtr = (const char*)titleStr;  // src: GUESS (medium)
     if (titleStr->cap >= 0x10) {
         titlePtr = titleStr->ptr;
     }
     UI_listEntry_SetupText(this, (UI_Text*)self_->titleText, titlePtr, 0x96, &blk, 0);
 
-    Struct_141624510* info = self_->unk58;  // src: GUESS (medium) detail info block
-    if (info->unkCC != info->unkC8) {
+    Struct_141624510* info = self_->itemInfo;  // src: GUESS (medium) detail info block
+    if (info->fullPrice != info->salePrice) {
         self_->isOnSale = 1;
 
         blk.v = kVec4_Neg1830_Neg50_Neg1000_70;
@@ -368,9 +368,9 @@ void UI_bannerEntry::PopulateItemDetails() {
             badge->fontSize = 100.0f;
         }
 
-        Struct_141624510* info2 = self_->unk58;  // src: GUESS (medium)
-        float salePrice = info2->unkC8;  // src: GUESS (medium) numerator count
-        float cc = info2->unkCC;  // src: GUESS (medium) denominator count
+        Struct_141624510* info2 = self_->itemInfo;  // src: GUESS (medium)
+        float salePrice = info2->salePrice;  // src: GUESS (medium) numerator count
+        float cc = info2->fullPrice;  // src: GUESS (medium) denominator count
         int pct = (kFloat_1_copy10 - (salePrice / cc)) * hund;  // src: GUESS (medium) sale percent
 
         char buffer[128];  // src: GUESS (medium) formatted percent text
@@ -385,12 +385,12 @@ void UI_bannerEntry::PopulateItemDetails() {
         self_->isOnSale = 0;
     }
 
-    UI_Text_SetStartMenuFont((char*)self_->unk148);
+    UI_Text_SetStartMenuFont((char*)self_->authorText);
     const char* byWhomLoc = (const char*)StringInternMap_GetOrInsert("ByWhom: ");  // src: GUESS (medium) localized label
     AutoStr authorStr(byWhomLoc, str_len(byWhomLoc));  // src: GUESS (medium) author line text
 
-    Struct_141624510* info3 = self_->unk58;  // src: GUESS (medium)
-    if (info3->unkE5) {
+    Struct_141624510* info3 = self_->itemInfo;  // src: GUESS (medium)
+    if (info3->isCreationClub) {
         ((long long* (*)(long long* self, const void* src, unsigned long long n))std_string_assign_0d1b0)((long long*)&authorStr, "Creation Club", 0xd);
     } else {
         const char* namePtr;  // src: GUESS (medium) author name text
@@ -414,9 +414,9 @@ void UI_bannerEntry::PopulateItemDetails() {
     if (authorStr.cap >= 0x10) {
         authCStr = authorStr.ptr;
     }
-    UI_listEntry_SetupText(this, self_->unk148, authCStr, 0x50, &blk, 0);
+    UI_listEntry_SetupText(this, self_->authorText, authCStr, 0x50, &blk, 0);
 
-    UI_Text* obj148 = self_->unk148;  // src: GUESS (low) detail sub-object
+    UI_Text* obj148 = self_->authorText;  // src: GUESS (low) detail sub-object
     if (obj148->isUpperCase) {
         void* p = obj148->debugText;  // src: GUESS (medium)
         if (p) {
@@ -430,7 +430,7 @@ void UI_bannerEntry::PopulateItemDetails() {
     u64** vec150 = (u64**)((long long)this + 0x150);  // src: GUESS (medium) tag list vector
     vec150[1] = vec150[0];
 
-    AutoVec tags((Vec32*)((Struct_141627120_unk58*)self_->unk58)->tags);  // src: GUESS (medium) tag string list
+    AutoVec tags((Vec32*)((Struct_141627120_unk58*)self_->itemInfo)->tags);  // src: GUESS (medium) tag string list
     s64 count = tags.last - tags.first;  // src: GUESS (medium) number of tags
     u64 tempSlot = count;  // src: GUESS (medium) scratch slot for emplace value
     int maxCount = 5;  // src: GUESS (high) displays at most 5 tags

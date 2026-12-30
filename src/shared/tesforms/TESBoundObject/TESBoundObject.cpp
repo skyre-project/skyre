@@ -960,8 +960,8 @@ void TESBoundObject::ClearNodeRecycleList(TESObjectREFR* reference /* src: GUESS
             ((void (*)(void* p))NiPointer_Release_9adc0)(loaded->readCursor);
             cur = headSlot->headBlock;
             *(long long*)&loaded->readCursor = (long long)loaded->readCursor + 8;
-            if ((unsigned long long)&cur->unk80 <= (unsigned long long)loaded->readCursor) {
-                Struct_140218000* next = cur->unk80;  // src: GUESS (medium) (+0x80 link)
+            if ((unsigned long long)&cur->nextPage <= (unsigned long long)loaded->readCursor) {
+                Struct_140218000* next = cur->nextPage;  // src: GUESS (medium) (+0x80 link)
                 char* cursor = (char*)next;  // src: GUESS (low) (new ring cursor)
                 if ((char*)cur == (char*)loaded->lastBlock) {
                     loaded->writeCursor = nullptr;
@@ -978,7 +978,7 @@ void TESBoundObject::ClearNodeRecycleList(TESObjectREFR* reference /* src: GUESS
         } while (*pendingCount != 0);
     }
     while (cur != nullptr) {
-        char* next = (char*)cur->unk80;  // src: GUESS (medium) (+0x80 link)
+        char* next = (char*)cur->nextPage;  // src: GUESS (medium) (+0x80 link)
         char* cursor = next;  // src: GUESS (low) (new ring cursor)
         if ((char*)cur == (char*)loaded->lastBlock) {
             loaded->writeCursor = nullptr;
@@ -998,7 +998,7 @@ void TESBoundObject::ClearNodeRecycleList(TESObjectREFR* reference /* src: GUESS
     loaded->headSlot = headSlot;
     while (chain != nullptr) {
         Struct_140218000* freeNode = (Struct_140218000*)loaded->freeBlocks;  // src: GUESS (medium) (head of remaining chain)
-        Struct_140218000* freeNext = freeNode->unk80;  // src: GUESS (medium) (+0x80 link)
+        Struct_140218000* freeNext = freeNode->nextPage;  // src: GUESS (medium) (+0x80 link)
         Free_e3eb0((void**)headSlot, freeNode);
         loaded->freeBlocks = (char*)freeNext;
         chain = (char*)freeNext;

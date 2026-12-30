@@ -32,7 +32,7 @@ struct hkbRagdollDriver : public hkReferencedObject {
 
     uint64_t unk10;                           // 10  std::uint64_t
     uint64_t unk18;                           // 18  std::uint64_t
-    uint64_t unk20;                           // 20  std::uint64_t
+    uint64_t lastWorldFromModel;              // 20  std::uint64_t  // src: GUESS (confidence: medium) (receives a copy of the character's world transform each step)
     uint64_t unk28;                           // 28  std::uint64_t
     uint64_t unk30;                           // 30  std::uint64_t
     uint64_t unk38;                           // 38  std::uint64_t
@@ -41,7 +41,7 @@ struct hkbRagdollDriver : public hkReferencedObject {
     uint64_t unk50;                           // 50  std::uint64_t
     clib::hkArray reportingWhenKeyframed;     // 58  hkArray<int32_t>
     uint64_t unk68;                           // 68  std::uint64_t
-    uint64_t unk70;                           // 70  std::uint64_t
+    uint64_t rigidBodyMap;                    // 70  std::uint64_t  // src: GUESS (confidence: low) (map looked up with a rigid body as key)
     uint64_t unk78;                           // 78  std::uint64_t
     hkbCharacter* character;                  // 80
     hkaRagdollInstance* ragdoll;              // 88
@@ -49,12 +49,12 @@ struct hkbRagdollDriver : public hkReferencedObject {
     uint64_t ragdollPoweredController;        // 98  std::uint64_t  // src: FO4_PDB +0x98 (old: unk98)
     uint64_t ragdollPoseHiResLocal;           // A0  std::uint64_t  // src: FO4_PDB +0xA0 (old: unkA0)
     uint64_t lastPoseLocal;                   // A8  std::uint64_t  // src: FO4_PDB +0xA8 (old: unkA8)
-    uint64_t unkB0;                           // B0  std::uint64_t
+    uint64_t lastPoseBoneCount;               // B0  std::uint64_t  // src: GUESS (confidence: medium) (number of bones in the stored last pose)
     uint32_t unkB8;                           // B8  std::uint32_t
-    float unkBC;                              // BC
-    float unkC0;                              // C0
-    uint32_t unkC4;                           // C4  std::uint32_t
-    uint64_t unkC8;                           // C8  std::uint64_t
+    float poweredTime;                        // BC  // src: GUESS (confidence: medium) (time since the powered controller started, used to blend in)
+    float inactiveTime;                       // C0  // src: GUESS (confidence: medium) (sums time steps while neither powered nor keyframed, reset otherwise)
+    uint32_t needsInit;                       // C4  std::uint32_t  // src: GUESS (confidence: medium) (when set pose and velocity are initialised, then cleared)
+    uint64_t isPowered;                       // C8  std::uint64_t  // src: GUESS (confidence: medium) (set when the powered weight of any bone is above zero)
 
     // ---- class methods ----
     static SKD_METHOD void scaleTransf(char flag /* src: GUESS (low) */, void* src__p, void* dst__p); // sub_140ac9090
@@ -65,7 +65,7 @@ static_assert(offsetof(hkbRagdollDriver, memSizeAndFlags) == 0x08, "hkbRagdollDr
 static_assert(offsetof(hkbRagdollDriver, referenceCount) == 0x0A, "hkbRagdollDriver layout");
 static_assert(offsetof(hkbRagdollDriver, unk10) == 0x10, "hkbRagdollDriver layout");
 static_assert(offsetof(hkbRagdollDriver, unk18) == 0x18, "hkbRagdollDriver layout");
-static_assert(offsetof(hkbRagdollDriver, unk20) == 0x20, "hkbRagdollDriver layout");
+static_assert(offsetof(hkbRagdollDriver, lastWorldFromModel) == 0x20, "hkbRagdollDriver layout");
 static_assert(offsetof(hkbRagdollDriver, unk28) == 0x28, "hkbRagdollDriver layout");
 static_assert(offsetof(hkbRagdollDriver, unk30) == 0x30, "hkbRagdollDriver layout");
 static_assert(offsetof(hkbRagdollDriver, unk38) == 0x38, "hkbRagdollDriver layout");
@@ -74,7 +74,7 @@ static_assert(offsetof(hkbRagdollDriver, unk48) == 0x48, "hkbRagdollDriver layou
 static_assert(offsetof(hkbRagdollDriver, unk50) == 0x50, "hkbRagdollDriver layout");
 static_assert(offsetof(hkbRagdollDriver, reportingWhenKeyframed) == 0x58, "hkbRagdollDriver layout");
 static_assert(offsetof(hkbRagdollDriver, unk68) == 0x68, "hkbRagdollDriver layout");
-static_assert(offsetof(hkbRagdollDriver, unk70) == 0x70, "hkbRagdollDriver layout");
+static_assert(offsetof(hkbRagdollDriver, rigidBodyMap) == 0x70, "hkbRagdollDriver layout");
 static_assert(offsetof(hkbRagdollDriver, unk78) == 0x78, "hkbRagdollDriver layout");
 static_assert(offsetof(hkbRagdollDriver, character) == 0x80, "hkbRagdollDriver layout");
 static_assert(offsetof(hkbRagdollDriver, ragdoll) == 0x88, "hkbRagdollDriver layout");
@@ -82,9 +82,9 @@ static_assert(offsetof(hkbRagdollDriver, ragdollPoseWS) == 0x90, "hkbRagdollDriv
 static_assert(offsetof(hkbRagdollDriver, ragdollPoweredController) == 0x98, "hkbRagdollDriver layout");
 static_assert(offsetof(hkbRagdollDriver, ragdollPoseHiResLocal) == 0xA0, "hkbRagdollDriver layout");
 static_assert(offsetof(hkbRagdollDriver, lastPoseLocal) == 0xA8, "hkbRagdollDriver layout");
-static_assert(offsetof(hkbRagdollDriver, unkB0) == 0xB0, "hkbRagdollDriver layout");
+static_assert(offsetof(hkbRagdollDriver, lastPoseBoneCount) == 0xB0, "hkbRagdollDriver layout");
 static_assert(offsetof(hkbRagdollDriver, unkB8) == 0xB8, "hkbRagdollDriver layout");
-static_assert(offsetof(hkbRagdollDriver, unkBC) == 0xBC, "hkbRagdollDriver layout");
-static_assert(offsetof(hkbRagdollDriver, unkC0) == 0xC0, "hkbRagdollDriver layout");
-static_assert(offsetof(hkbRagdollDriver, unkC4) == 0xC4, "hkbRagdollDriver layout");
-static_assert(offsetof(hkbRagdollDriver, unkC8) == 0xC8, "hkbRagdollDriver layout");
+static_assert(offsetof(hkbRagdollDriver, poweredTime) == 0xBC, "hkbRagdollDriver layout");
+static_assert(offsetof(hkbRagdollDriver, inactiveTime) == 0xC0, "hkbRagdollDriver layout");
+static_assert(offsetof(hkbRagdollDriver, needsInit) == 0xC4, "hkbRagdollDriver layout");
+static_assert(offsetof(hkbRagdollDriver, isPowered) == 0xC8, "hkbRagdollDriver layout");

@@ -10,13 +10,13 @@
 
 
 struct Struct_141054cc0 {
-    void* unk00;                              // 00
-    void* unk08;                              // 08
+    void* node;                               // 00  // src: GUESS (confidence: low) (counted game node of a pair of node and shape)
+    void* shape;                              // 08  // src: GUESS (confidence: medium) (counted physics shape of the pair)
     unsigned char _pad_10[0x3F0];
     uint64_t unk400;                          // 400  std::uint64_t
 };
 
 static_assert(sizeof(Struct_141054cc0) == 0x408, "Struct_141054cc0 layout");
-static_assert(offsetof(Struct_141054cc0, unk00) == 0x00, "Struct_141054cc0 layout");
-static_assert(offsetof(Struct_141054cc0, unk08) == 0x08, "Struct_141054cc0 layout");
+static_assert(offsetof(Struct_141054cc0, node) == 0x00, "Struct_141054cc0 layout");
+static_assert(offsetof(Struct_141054cc0, shape) == 0x08, "Struct_141054cc0 layout");
 static_assert(offsetof(Struct_141054cc0, unk400) == 0x400, "Struct_141054cc0 layout");

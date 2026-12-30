@@ -48,7 +48,7 @@ static_assert(offsetof(BSNavmeshSearchMaxCostFilters, badNodeFilterBadNodes) == 
 static_assert(offsetof(BSNavmeshSearchMaxCostFilters, badTriangleMultiplier) == 0x150, "BSNavmeshSearchMaxCostFilters layout");
 static_assert(offsetof(BSNavmeshSearchMaxCostFilters, triangleCostCapacity) == 0x158, "BSNavmeshSearchMaxCostFilters layout");
 static_assert(offsetof(BSNavmeshSearchMaxCostFilters, triangleCostStorage) == 0x160, "BSNavmeshSearchMaxCostFilters layout");
-static_assert(offsetof(BSNavmeshSearchMaxCostFilters, unk190) == 0x190, "BSNavmeshSearchMaxCostFilters layout");
+static_assert(offsetof(BSNavmeshSearchMaxCostFilters, triangleCosts) == 0x190, "BSNavmeshSearchMaxCostFilters layout");
 static_assert(offsetof(BSNavmeshSearchMaxCostFilters, triangleFlagsFilterMustHaveFlags) == 0x1A8, "BSNavmeshSearchMaxCostFilters layout");
 static_assert(offsetof(BSNavmeshSearchMaxCostFilters, triangleFlagsFilterCantHaveFlags) == 0x1AC, "BSNavmeshSearchMaxCostFilters layout");
 static_assert(offsetof(BSNavmeshSearchMaxCostFilters, avoidNodeFilterAvoidNodes) == 0x1B0, "BSNavmeshSearchMaxCostFilters layout");

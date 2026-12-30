@@ -27,8 +27,8 @@ extern "C" Struct_140605670* sub_140605670(Struct_140605670* self /* src: GUESS 
     try {
         Frame f;  // src: GUESS (low) local frame for the scratch buffers
         g_pDownloadAll = (long long)self;
-        self->unk40 = nullptr;
-        self->unk80 = nullptr;
+        self->finishedCallback = nullptr;
+        self->itemCallback = nullptr;
         self->unkA0 = 0;
         Struct_140605670_member* member = (Struct_140605670_member*)&self->unkA8[0];  // src: GUESS (medium) sub-object at +0xa8
         BSTArrayHeapAllocator_ctor(member);

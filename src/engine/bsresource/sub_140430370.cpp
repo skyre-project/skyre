@@ -39,7 +39,7 @@ extern "C" int sub_140430370(Struct_140430370_ctx* ctx /* src: GUESS (low) */, S
     unsigned int spinCount = 0;  // src: GUESS (high)
     unsigned int result = 0;  // src: GUESS (medium)
     long long heldRef;  // src: GUESS (medium)
-    lockWord = lockObj->unk0C;
+    lockWord = lockObj->stateAndRefCount;
     heldRef = 0;
     *outFlag = 0;
 L_retry:  // somebody else changed the word meanwhile: from the start
@@ -48,9 +48,9 @@ L_retry:  // somebody else changed the word meanwhile: from the start
             state = lockWord & 0x70000000;
             if (lockWord != 1)
                 break;
-            BSTSmartPointer_CompareExchange_51e20(&lockObj->unk20, &lockObj->unk20, &heldRef);
+            BSTSmartPointer_CompareExchange_51e20(&lockObj->stream, &lockObj->stream, &heldRef);
             if (heldRef) {
-                prevWord = _InterlockedCompareExchange((volatile long*)&lockObj->unk0C, 0x20000001, 1);
+                prevWord = _InterlockedCompareExchange((volatile long*)&lockObj->stateAndRefCount, 0x20000001, 1);
                 lockWord = prevWord;
                 if (prevWord == 1) {
                     *outFlag = 1;
@@ -61,7 +61,7 @@ L_retry:  // somebody else changed the word meanwhile: from the start
             } else {
                 if (ctx->unk160 == 0)
                     return 1;
-                lockWord = _InterlockedCompareExchange((volatile long*)&lockObj->unk0C, 0x10000001, 1);
+                lockWord = _InterlockedCompareExchange((volatile long*)&lockObj->stateAndRefCount, 0x10000001, 1);
                 if (lockWord == 1) {
                     *outFlag = 1;
                     return 6;
@@ -76,13 +76,13 @@ L_retry:  // somebody else changed the word meanwhile: from the start
             ++spinCount;
             Sleep(0);
         }
-        lockWord = lockObj->unk0C;
+        lockWord = lockObj->stateAndRefCount;
     }
     if (state == 0x50000000) {
-        BSTSmartPointer_CompareExchange_51e20(&lockObj->unk20, &lockObj->unk20, &heldRef);
+        BSTSmartPointer_CompareExchange_51e20(&lockObj->stream, &lockObj->stream, &heldRef);
         if (!heldRef)
             return 1;
-        prevWord = _InterlockedCompareExchange((volatile long*)&lockObj->unk0C, (lockWord & 0x7FFFFFF) | 0x20000000, lockWord);
+        prevWord = _InterlockedCompareExchange((volatile long*)&lockObj->stateAndRefCount, (lockWord & 0x7FFFFFF) | 0x20000000, lockWord);
         {
             bool z = (prevWord == lockWord);
             lockWord = prevWord;

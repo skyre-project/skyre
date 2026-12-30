@@ -107,9 +107,9 @@ char BSPlatform__BSMarketplaceImage::MatchesMarketplaceImage(char* obj /* src: G
         return 0;
     const char* selfKey1 = str_Empty_19;  // src: GUESS (low) +0x30 of self, or fallback
     const char* imageKey1 = str_Empty_19;  // src: GUESS (low) +0x30 of image, or fallback
-    if (this->unk30.data)
-        selfKey1 = this->unk30.data;
-    const char* imageKey1Raw = image->unk30.data;  // src: GUESS (low)
+    if (this->primaryUrl.data)
+        selfKey1 = this->primaryUrl.data;
+    const char* imageKey1Raw = image->primaryUrl.data;  // src: GUESS (low)
     if (imageKey1Raw)
         imageKey1 = imageKey1Raw;
     bool ok;  // src: GUESS (medium) result of the +0x30 comparison
@@ -122,9 +122,9 @@ char BSPlatform__BSMarketplaceImage::MatchesMarketplaceImage(char* obj /* src: G
     // Second key defaults to "Default" and is replaced by the image's +0x40 string when present.
     const char* imageKey2 = str_Empty_19;  // src: GUESS (medium) "Default" fallback
     const char* selfKey2 = str_Empty_19;  // src: GUESS (low) +0x40 of self, or fallback
-    if (this->unk40.data)
-        selfKey2 = this->unk40.data;
-    const char* imageKey2Raw = image->unk40.data;  // src: GUESS (low)
+    if (this->secondaryUrl.data)
+        selfKey2 = this->secondaryUrl.data;
+    const char* imageKey2Raw = image->secondaryUrl.data;  // src: GUESS (low)
     if (imageKey2Raw)
         imageKey2 = imageKey2Raw;
     if (selfKey2)
@@ -141,11 +141,11 @@ bool BSPlatform__BSMarketplaceImage::ResetPathToDefault() {
     const char* src;  // src: GUESS (medium)
     this->Reset();
     src = str_Empty_19;
-    BSString_Set_0d710(&this->unk40, str_Empty_19, 0);
+    BSString_Set_0d710(&this->secondaryUrl, str_Empty_19, 0);
     // the +0x40 override wins when it is non-empty; otherwise the default is used
-    if (*(void**)(&this->unk40))
-        src = *(const char**)(&this->unk40);
-    return BSString_Set_0d710(&this->unk30, src, 0);
+    if (*(void**)(&this->secondaryUrl))
+        src = *(const char**)(&this->secondaryUrl);
+    return BSString_Set_0d710(&this->primaryUrl, src, 0);
 }
 
 // sub_1412eacb0  name: BSPlatform__BSMarketplaceImage::MediaImageDownload  // src: GUESS (confidence: high) (builds a request from URLs/width/height, then passes the literal "bnet::Mods::MediaImageDownload" to)
@@ -162,10 +162,10 @@ int64_t BSPlatform__BSMarketplaceImage::MediaImageDownload_1412eacb0(int request
     req.field38 = 0;
 
     const char* defStr = str_Empty_19;
-    const char* firstUrl = this->unk30.data;
+    const char* firstUrl = this->primaryUrl.data;
     req.url1 = firstUrl ? firstUrl : defStr;
 
-    const char* secondUrl = this->unk40.data;
+    const char* secondUrl = this->secondaryUrl.data;
     req.url2 = secondUrl ? secondUrl : defStr;
 
     req.width = requestWidth ? requestWidth : this->defaultWidth;

@@ -45,18 +45,18 @@ extern "C" long long sub_140461e60(Struct_140461e60* self /* src: GUESS (medium)
             return (long long)*objRef;
 
         char* firstHandleObj = 0;  // src: GUESS (low) ref-counted handle at self+0xC
-        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&self->unk0C, &firstHandleObj);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&self->actorHandle, &firstHandleObj);
         Struct_140461e60_firstObj* firstObj = (Struct_140461e60_firstObj*)firstHandleObj;  // src: GUESS (low) held for release below
         if (firstObj)
             Actor_EndInterruptPackage((Actor*)firstObj, 0);
 
         char* secondHandleObj = 0;  // src: GUESS (low) ref-counted handle at self+0x10
-        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&self->unk10, &secondHandleObj);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&self->partnerHandle, &secondHandleObj);
         Struct_140461e60_secondObj* secondObj = (Struct_140461e60_secondObj*)secondHandleObj;  // src: GUESS (low) held for release below
         if (secondObj)
             Actor_EndInterruptPackage((Actor*)secondObj, 0);
 
-        self->unk28 = 1;
+        self->isFinished = 1;
         long long result = BGSProcessContext_SetNodeSucceeded(objRef);
 
         if (secondObj) {

@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_140434be0_entry) == 0x10, "Struct_140434be0_entry la
 }
 
 extern "C" unsigned sub_140434be0(BSQueuedResourceCollection* self /* src: GUESS (medium) */) {
-    unsigned listSize = self->unk80;  // src: GUESS (medium)
+    unsigned listSize = self->entryCount;  // src: GUESS (medium)
     unsigned matchCount = 0;  // src: GUESS (medium)
     if (listSize) {
         u64 byteOffset = 0;  // src: GUESS (medium)

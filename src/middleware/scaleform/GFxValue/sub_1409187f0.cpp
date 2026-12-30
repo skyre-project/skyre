@@ -46,12 +46,12 @@ extern "C" void sub_1409187f0(CraftingSubMenus__SmithingMenu* self /* src: GUESS
         unsigned int i = 0;
         if (GFxValue_ObjectInterface_GetArraySize((char*)self->entryList.objectInterface, (char*)self->entryList.value) != 0) {
             do {
-                if (i >= object->unk10)
+                if (i >= object->entryCount)
                     break;
                 {
                     GFxVal elem;
                     GFxValue_ObjectInterface_GetElement((void**)self->entryList.objectInterface, (void*)self->entryList.value, i, &elem);
-                    CraftingSmithingItem_WriteToMovie(&elem, ((Struct_1409187f0_unk00_el*)object->unk00)[i].unk00, self);
+                    CraftingSmithingItem_WriteToMovie(&elem, ((Struct_1409187f0_unk00_el*)object->entries)[i].unk00, self);
                 }
                 ++i;
             } while (i < GFxValue_ObjectInterface_GetArraySize((char*)self->entryList.objectInterface, (char*)self->entryList.value));

@@ -32,23 +32,23 @@ struct Blk {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140a6eb30(Struct_140a6eb30* self /* src: GUESS (medium) */) {
-    const char* unk108 = (const char*)self->unk108;
+    const char* unk108 = (const char*)self->catalogPath;
     const char* delPath = str_Empty_19;
     if (unk108)
         delPath = unk108;
     BSResource_DeleteFile(delPath);
     const char* dbPath = str_Empty_19;
-    if (self->unk108)
-        dbPath = (const char*)self->unk108;
+    if (self->catalogPath)
+        dbPath = (const char*)self->catalogPath;
     unsigned index = 0;
     Tag7 t(dbPath);
     if ((t.d[0] & 0x5FFFFFFF) == 0) {
         Blk b;
         BuildCreationsDatabaseJSON(self, b.d);
-        if (self->unk128) {
+        if (self->entryCount) {
             do {
-                PackageEntry_SerializeToJson(self, (char*)self->unk118 + ((unsigned __int64)index++ << 7), b.d);
-            } while (index < self->unk128);
+                PackageEntry_SerializeToJson(self, (char*)self->entries + ((unsigned __int64)index++ << 7), b.d);
+            } while (index < self->entryCount);
         }
         WriteJsonValueToFile(self, b.d, t.d);
     }

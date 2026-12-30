@@ -11,15 +11,15 @@
 
 struct Struct_1407d7ce0 {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
+    void* entries;                            // 08  // src: GUESS (confidence: medium) (array of queued animation objects)
     unsigned char _pad_10[0x8];
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t entryCount;                      // 18  std::uint32_t  // src: GUESS (confidence: medium) (bounds the loops over the entries)
     unsigned char _pad_1C[0x4];
-    int32_t unk20;                            // 20  std::int32_t
+    int32_t lock;                             // 20  std::int32_t  // src: GUESS (confidence: medium) (spin lock taken before the entries are touched)
     unsigned char _pad_24[0x4];
 };
 
 static_assert(sizeof(Struct_1407d7ce0) == 0x28, "Struct_1407d7ce0 layout");
-static_assert(offsetof(Struct_1407d7ce0, unk08) == 0x08, "Struct_1407d7ce0 layout");
-static_assert(offsetof(Struct_1407d7ce0, unk18) == 0x18, "Struct_1407d7ce0 layout");
-static_assert(offsetof(Struct_1407d7ce0, unk20) == 0x20, "Struct_1407d7ce0 layout");
+static_assert(offsetof(Struct_1407d7ce0, entries) == 0x08, "Struct_1407d7ce0 layout");
+static_assert(offsetof(Struct_1407d7ce0, entryCount) == 0x18, "Struct_1407d7ce0 layout");
+static_assert(offsetof(Struct_1407d7ce0, lock) == 0x20, "Struct_1407d7ce0 layout");

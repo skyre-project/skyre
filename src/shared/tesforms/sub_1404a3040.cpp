@@ -4,24 +4,24 @@
 struct Opaque_1404a3040_result;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void* sub_1404a3040(Struct_1404a2c50* list /* src: GUESS (medium) */) {
-    Struct_1404a2c50* node = list->unk08;  // src: GUESS (medium)
+    Struct_1404a2c50* node = list->next;  // src: GUESS (medium)
     Opaque_1404a3040_result* result = 0;  // src: GUESS (low)
     if (node) {
         do {
-            result = (Opaque_1404a3040_result*)(&node->unk08);
-            node = node->unk08;
+            result = (Opaque_1404a3040_result*)(&node->next);
+            node = node->next;
             *(void**)result = 0;
-            Struct_1404a2c50* head = list->unk08;  // src: GUESS (medium)
+            Struct_1404a2c50* head = list->next;  // src: GUESS (medium)
             if (head) {
                 // free the detached sub-list, then the node itself (size 0x10)
-                sub_1404a3040(list->unk08);
+                sub_1404a3040(list->next);
                 result = (Opaque_1404a3040_result*)(((void* (*)(void*, int))operator_delete_sized)(head, 0x10));
             }
-            list->unk08 = node;
+            list->next = node;
         } while (node);
-        list->unk00 = 0;
+        list->package = 0;
     } else {
-        list->unk00 = 0;
+        list->package = 0;
     }
     return result;
 }

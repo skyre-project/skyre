@@ -72,7 +72,7 @@ static_assert(offsetof(BSImagespaceShaderISPerlinNoise2DCS, effectParams) == 0xB
 static_assert(offsetof(BSImagespaceShaderISPerlinNoise2DCS, effectTextures) == 0xD0, "BSImagespaceShaderISPerlinNoise2DCS layout");
 static_assert(offsetof(BSImagespaceShaderISPerlinNoise2DCS, effectInputs) == 0xE8, "BSImagespaceShaderISPerlinNoise2DCS layout");
 static_assert(offsetof(BSImagespaceShaderISPerlinNoise2DCS, effectOutput) == 0x100, "BSImagespaceShaderISPerlinNoise2DCS layout");
-static_assert(offsetof(BSImagespaceShaderISPerlinNoise2DCS, unk88) == 0x118, "BSImagespaceShaderISPerlinNoise2DCS layout");
+static_assert(offsetof(BSImagespaceShaderISPerlinNoise2DCS, usesDynamicResolution) == 0x118, "BSImagespaceShaderISPerlinNoise2DCS layout");
 static_assert(offsetof(BSImagespaceShaderISPerlinNoise2DCS, pad89) == 0x119, "BSImagespaceShaderISPerlinNoise2DCS layout");
 static_assert(offsetof(BSImagespaceShaderISPerlinNoise2DCS, pad8A) == 0x11A, "BSImagespaceShaderISPerlinNoise2DCS layout");
 static_assert(offsetof(BSImagespaceShaderISPerlinNoise2DCS, pad8C) == 0x11C, "BSImagespaceShaderISPerlinNoise2DCS layout");

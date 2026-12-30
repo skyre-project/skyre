@@ -104,7 +104,7 @@ extern "C" char sub_1404d42d0(Struct_1404cdfb0* actorHandle /* src: GUESS (mediu
                         if (BSNavmesh_GetBounds((BSNavmesh*)&childRef->unk28, boxMin, boxMax)) {
                             if (!((((TESForm*)childRef)->formFlags >> 5) & 1)) {
                                 boxMax[2] = boxMax[2] + 128.0f;
-                                Struct_1404d3fc0* actor = (Struct_1404d3fc0*)actorHandle->unk00;  // src: GUESS (medium)
+                                Struct_1404d3fc0* actor = (Struct_1404d3fc0*)actorHandle->obstacle;  // src: GUESS (medium)
                                 if (BSPathing_DoAABBsOverlap(Pathing_pInstance, boxMin, boxMax, &actor->unk7C, &actor->unk88)) {
                                     AllocFunctor allocFunc;  // src: GUESS (medium)
                                     allocFunc.vtbl = vtbl_1417efb40;

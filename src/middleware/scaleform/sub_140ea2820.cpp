@@ -24,8 +24,8 @@ extern "C" void* GFxGlyphSlotQueue_initNewSlot(char* self, unsigned short* band,
 extern "C" void sub_140ea2820(GFxGlyphSlotQueue* queue /* src: GUESS (medium) */, Struct_140ea0ae0* a2, char splitFront /* src: GUESS (medium) */, int16_t newLength /* src: GUESS (medium) */) {
     Struct_140ea2820* info = a2->glyphRoot;
     uint16_t* tbl = (uint16_t*)a2->band;
-    uint16_t oldLen = info->unk2C;
-    uint16_t start = info->unk28;
+    uint16_t oldLen = info->width;
+    uint16_t start = info->x;
     int16_t diff = oldLen - newLength;
     Struct_140ea2820_node* node;
 
@@ -38,7 +38,7 @@ extern "C" void sub_140ea2820(GFxGlyphSlotQueue* queue /* src: GUESS (medium) */
         a2->startX += (uint16_t)diff;
         uint16_t newStart = a2->startX;
         *(char**)&a2->prevInBand = (char*)node;
-        info->unk28 = newStart;
+        info->x = newStart;
     } else {
         node = (Struct_140ea2820_node*)GFxGlyphSlotQueue_initNewSlot((char*)queue, tbl, start + newLength, diff);
         Struct_140ea0ae0* next = a2->nextInBand;
@@ -48,7 +48,7 @@ extern "C" void sub_140ea2820(GFxGlyphSlotQueue* queue /* src: GUESS (medium) */
         *(char**)&a2->nextInBand = (char*)node;
     }
 
-    info->unk2C = newLength;
+    info->width = newLength;
     a2->width -= (uint16_t)diff;
 
     Struct_140ea0ae0* list1 = (Struct_140ea0ae0*)&queue->SlotQueue;

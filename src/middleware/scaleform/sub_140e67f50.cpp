@@ -5,7 +5,7 @@ extern "C" void GArrayDataBase_short_Reserve(Struct_140e679b0*, void*, unsigned 
 
 extern "C" void sub_140e67f50(Struct_140e679b0* self, unsigned long long n) {
     Struct_140e679b0* a = self;
-    unsigned long long cap = (unsigned long long)a->unk10;
+    unsigned long long cap = (unsigned long long)a->capacity;
     if (n >= a->unk08) {
         if (n >= cap) {
             GArrayDataBase_short_Reserve(self, self, n + (n >> 2));

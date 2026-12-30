@@ -239,10 +239,10 @@ queue:
     Struct_140d5df40* n = (Struct_140d5df40*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&root->actionQueue, 4);
     if (n) {
         Event16 ev = *(Event16*)event;
-        n->unk08 = 2;
+        n->actionType = 2;
         ++self->RefCount;
-        if (n->unk10) GRefCountNTSImpl_Release(n->unk10);
-        n->unk10 = self;
+        if (n->targetCharacter) GRefCountNTSImpl_Release(n->targetCharacter);
+        n->targetCharacter = self;
         if (n->unk18) GRefCountNTSImpl_Release(n->unk18);
         n->unk18 = 0;
         *(Event16*)((Struct_140d63740_n*)n)->eventId = ev;

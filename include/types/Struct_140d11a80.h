@@ -11,13 +11,13 @@
 struct Struct_140d105d0;
 
 struct Struct_140d11a80 {
-    Struct_140d105d0* unk00;                  // 00
-    uint8_t unk08[1];                         // 08  std::uint8_t [0x1]
-    uint8_t unk09;                            // 09  std::uint8_t
+    Struct_140d105d0* name;                   // 00  // src: GUESS (confidence: medium) (string node copied as the member name)
+    uint8_t memberValue[1];                   // 08  std::uint8_t [0x1]  // src: GUESS (confidence: medium) (script value copied as the member value)
+    uint8_t memberFlags;                      // 09  std::uint8_t  // src: GUESS (confidence: medium) (copied as the member flags)
     unsigned char _pad_A[0x6];
 };
 
 static_assert(sizeof(Struct_140d11a80) == 0x10, "Struct_140d11a80 layout");
-static_assert(offsetof(Struct_140d11a80, unk00) == 0x00, "Struct_140d11a80 layout");
-static_assert(offsetof(Struct_140d11a80, unk08) == 0x08, "Struct_140d11a80 layout");
-static_assert(offsetof(Struct_140d11a80, unk09) == 0x09, "Struct_140d11a80 layout");
+static_assert(offsetof(Struct_140d11a80, name) == 0x00, "Struct_140d11a80 layout");
+static_assert(offsetof(Struct_140d11a80, memberValue) == 0x08, "Struct_140d11a80 layout");
+static_assert(offsetof(Struct_140d11a80, memberFlags) == 0x09, "Struct_140d11a80 layout");

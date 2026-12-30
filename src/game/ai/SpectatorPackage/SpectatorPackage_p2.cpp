@@ -382,8 +382,8 @@ void SpectatorPackage::Update(Actor* runner /* src: GUESS (medium) */) {
         u64 left = (unsigned)n;  // src: GUESS (high)
         do {
             Struct_1407c0320* entry = (Struct_1407c0320*)((char*)(*(void**)&this->threatInfoList) + off);  // src: GUESS (high) [retyped entry -> Struct_1407c0320: GUESS (confidence: low), read off the code]
-            if (entry->unk00 && entry->targetHandle) {
-                unsigned watchedHandle = entry->unk00;  // src: GUESS (medium)
+            if (entry->actorHandle && entry->targetHandle) {
+                unsigned watchedHandle = entry->actorHandle;  // src: GUESS (medium)
                 Struct_1407c0c70_watched* watched = 0;  // src: GUESS (medium)
                 BSPointerHandleManagerInterface_GetSmartPointer_676c0(&watchedHandle, &watched);
                 unsigned spectatorHandle = entry->targetHandle;  // src: GUESS (medium)
@@ -413,21 +413,21 @@ void SpectatorPackage::Update(Actor* runner /* src: GUESS (medium) */) {
         unsigned* size = &this->threatInfoList.size;  // src: GUESS (high)
         do {
             Struct_1407c0320* entry = (Struct_1407c0320*)&((Struct_1407c0c70_arr_el*)(*arr))[(unsigned long long)idx];  // src: GUESS (high)
-            unsigned watchedHandle = entry->unk00;  // src: GUESS (medium)
+            unsigned watchedHandle = entry->actorHandle;  // src: GUESS (medium)
             char* watched = 0;  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&watchedHandle, &watched);
             unsigned spectatorHandle = entry->targetHandle;  // src: GUESS (medium)
             char* spectator = 0;  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&spectatorHandle, &spectator);
             // Entries younger than 2 s are left alone.
-            if ((unsigned long long)GetTickCount() <= entry->unk10 + 2000) {
+            if ((unsigned long long)GetTickCount() <= entry->lastValidTick + 2000) {
                 ReleaseRef(spectator);
                 ReleaseRef(watched);
                 continue;
             }
             float now = (float)(long long)(unsigned long long)GetTickCount();  // src: GUESS (medium)
             // Entries past the timeout are erased; the last entry is moved into the freed slot.
-            if (now > fAISpectatorRememberThreatTimer * 1000.0f + (float)entry->unk10) {
+            if (now > fAISpectatorRememberThreatTimer * 1000.0f + (float)entry->lastValidTick) {
                 unsigned rest = *size - idx - 1;  // src: GUESS (medium)
                 unsigned m = rest < 1 ? rest : 1;  // src: GUESS (medium)
                 ((SpectatorPackage*)arr)->ClearEntries(idx, 1);
@@ -565,7 +565,7 @@ void SpectatorPackage::AddThreatFromActorToCombatTarget(Actor* actor /* src: GUE
         for (;;) {
             rec = (Struct_1407c0320*)(recOff + ((char*)(*(void**)&this->threatInfoList)));
             {
-                unsigned recordActorId = rec->unk00;  // src: GUESS (low)
+                unsigned recordActorId = rec->actorHandle;  // src: GUESS (low)
                 Ref A(&recordActorId, 0);  // src: GUESS (low)
                 unsigned recordTargetId = rec->targetHandle;  // src: GUESS (low)
                 Ref B(&recordTargetId, 0);  // src: GUESS (low)
@@ -589,7 +589,7 @@ have: {
     } else {
         v = BSUntypedPointerHandle_16_10_hNull;
     }
-    rec->unk00 = v;
+    rec->actorHandle = v;
     rec->targetHandle = actor->currentCombatTarget;
     Ref A(((char*)rec), 1);  // src: GUESS (low)
     Ref B((char*)&rec->targetHandle, 1);  // src: GUESS (low)

@@ -139,12 +139,12 @@ __forceinline void WriteVarInt15(BytePageArray** streamPtr, int val) {
 extern "C" uint64_t sub_140e7e310(Struct_140e7e310* self /* src: GUESS (medium) */, char dedupe /* src: GUESS (medium) */) {
     BytePageArray** streamPtr = (BytePageArray**)((Struct_140e7e310_a1*)self)->encoder;
     RecordEntry rec;
-    rec.idx = *(uint16_t*)&self->unkDC;
+    rec.idx = *(uint16_t*)&self->glyphCount;
     rec.pad = 0;
     uint32_t startPos = (*streamPtr)->size;
     rec.offset = startPos;
 
-    if (self->unk50 != 0) {
+    if (self->contourCount != 0) {
         GFxFontCompactor_NormalizeLastContour(self);
     }
 
@@ -155,7 +155,7 @@ extern "C" uint64_t sub_140e7e310(Struct_140e7e310* self /* src: GUESS (medium) 
     GFxPathDataEncoder_WriteSInt15(streamPtr, bound2);
     GFxPathDataEncoder_WriteSInt15(streamPtr, bound3);
 
-    uint64_t numContours = self->unk50;
+    uint64_t numContours = self->contourCount;
     uint8_t cLow = numContours << 1;
     if ((uint32_t)numContours > 0x7F) {
         WriteByte(streamPtr, cLow | 1);
@@ -165,7 +165,7 @@ extern "C" uint64_t sub_140e7e310(Struct_140e7e310* self /* src: GUESS (medium) 
     }
 
     bool insertedNew = false;
-    if (self->unk50 != 0) {
+    if (self->contourCount != 0) {
         uint32_t contourIdx = 0;
         do {
             Contour** contourPages = (Contour**)self->unk68;
@@ -174,7 +174,7 @@ extern "C" uint64_t sub_140e7e310(Struct_140e7e310* self /* src: GUESS (medium) 
             uint32_t segCount = 0;
             uint32_t j = 1;
             if (ptCount > 1) {
-                Point** ptPages = (Point**)self->unk48;
+                Point** ptPages = (Point**)self->pointPages;
                 uint32_t baseIdx = c->start;
                 do {
                     segCount++;
@@ -187,7 +187,7 @@ extern "C" uint64_t sub_140e7e310(Struct_140e7e310* self /* src: GUESS (medium) 
                 } while (j < ptCount);
             }
 
-            Point** ptPages = (Point**)self->unk48;
+            Point** ptPages = (Point**)self->pointPages;
             uint32_t startIdx = c->start;
             Point* startPoint = &ptPages[startIdx >> 6][startIdx & 0x3F];
             int curX = startPoint->x >> 1;
@@ -202,7 +202,7 @@ extern "C" uint64_t sub_140e7e310(Struct_140e7e310* self /* src: GUESS (medium) 
 
             for (uint32_t i = 1; i < c->count; ++i) {
                 uint32_t baseIdx = c->start;
-                Point** pages = (Point**)self->unk48;
+                Point** pages = (Point**)self->pointPages;
                 uint32_t idx = baseIdx + i;
                 Point* pt = &pages[idx >> 6][idx & 0x3F];
                 int px = pt->x >> 1;
@@ -233,11 +233,11 @@ extern "C" uint64_t sub_140e7e310(Struct_140e7e310* self /* src: GUESS (medium) 
             if (dedupe) {
                 uint32_t hash = 0;
                 uint32_t pos = bound3;
-                int hdrLen = GFxPathDataDecoder_GArrayPagedLH_POD_ReadUInt30((char*)&self->unk18, pos, &bound1);
+                int hdrLen = GFxPathDataDecoder_GArrayPagedLH_POD_ReadUInt30((char*)&self->encodedBytes, pos, &bound1);
                 uint32_t rem = (uint32_t)bound1 >> 1;
                 uint32_t readPos = pos + hdrLen;
                 if (rem != 0) {
-                    BytePageArray* rStream = (BytePageArray*)self->unk18;
+                    BytePageArray* rStream = (BytePageArray*)self->encodedBytes;
                     uint8_t** rPages = rStream->pages;
                     do {
                         uint8_t tmpBuf[16];
@@ -274,7 +274,7 @@ extern "C" uint64_t sub_140e7e310(Struct_140e7e310* self /* src: GUESS (medium) 
                 key.hash = hash;
                 key.pos = pos;
 
-                HashTable* ht = (HashTable*)self->unk20;
+                HashTable* ht = (HashTable*)self->contourHashTable;
                 if (ht != nullptr) {
                     uint64_t bucket = hash & ht->mask;
                     int64_t idx = bucket;
@@ -284,7 +284,7 @@ extern "C" uint64_t sub_140e7e310(Struct_140e7e310* self /* src: GUESS (medium) 
                             if (entry->hash == bucket &&
                                 GFxConstShapeNoStyles_IsEqualPath(entry->owner, entry->pos, self, pos)) {
                                 if (idx >= 0) {
-                                    Struct_140e7e310_found* found = (Struct_140e7e310_found*)&((Struct_140e7e310_unk20_el*)self->unk20)[(idx + 1)];
+                                    Struct_140e7e310_found* found = (Struct_140e7e310_found*)&((Struct_140e7e310_unk20_el*)self->contourHashTable)[(idx + 1)];
                                     if (found != nullptr) {
                                         BytePageArray* b = *streamPtr;
                                         if ((uint64_t)pos < b->size) {
@@ -300,25 +300,25 @@ extern "C" uint64_t sub_140e7e310(Struct_140e7e310* self /* src: GUESS (medium) 
                             if (idx == -1) {
                                 break;
                             }
-                            entry = &((HashTable*)self->unk20)->entries[idx];
+                            entry = &((HashTable*)self->contourHashTable)->entries[idx];
                         }
                     }
                 }
-                GFxFontCompactor_ContourKeyHashType_Add(&self->unk20, &self->unk20, &key);
+                GFxFontCompactor_ContourKeyHashType_Add(&self->contourHashTable, &self->contourHashTable, &key);
                 insertedNew = true;
             }
         next_contour:
             ++contourIdx;
             bound0 = contourIdx;
-        } while ((uint64_t)contourIdx < self->unk50);
+        } while ((uint64_t)contourIdx < self->contourCount);
     }
 
-    (self->unkDC)++;
+    (self->glyphCount)++;
     if (dedupe && !insertedNew) {
         uint32_t endPos = GFxFontCompactor_GlyphEnd(self, startPos);
         uint32_t hash = 0;
         if (startPos < endPos) {
-            uint8_t** rPages = ((BytePageArray*)self->unk18)->pages;
+            uint8_t** rPages = ((BytePageArray*)self->encodedBytes)->pages;
             uint64_t cur = startPos;
             uint64_t count = endPos - startPos;
             do {
@@ -351,7 +351,7 @@ extern "C" uint64_t sub_140e7e310(Struct_140e7e310* self /* src: GUESS (medium) 
                             uint32_t compareA = otherStart;
                             uint32_t compareB = startPos;
                             if (compareA < otherEnd) {
-                                uint8_t** pages2 = ((BytePageArray*)self->unk18)->pages;
+                                uint8_t** pages2 = ((BytePageArray*)self->encodedBytes)->pages;
                                 uint8_t** pages1 = ((BytePageArray*)otherOwner->stream)->pages;
                                 while (pages1[compareA >> 12][compareA & 0xFFF] == pages2[compareB >> 12][compareB & 0xFFF]) {
                                     ++compareA;
@@ -392,7 +392,7 @@ extern "C" uint64_t sub_140e7e310(Struct_140e7e310* self /* src: GUESS (medium) 
 finish:
     uint32_t curStreamPos = (*streamPtr)->size;
     self->unkE0 += curStreamPos - startPos;
-    GFxPathDataEncoder_UpdateUInt32fixlen(streamPtr, self->unkE4, self->unkDC);
+    GFxPathDataEncoder_UpdateUInt32fixlen(streamPtr, self->unkE4, self->glyphCount);
     GFxPathDataEncoder_UpdateUInt32fixlen(streamPtr, self->unkE4 + 4, self->unkE0);
 
     QwordPageArray* recArr = (QwordPageArray*)((Struct_140e7e310_a1*)self)->glyphRecords;

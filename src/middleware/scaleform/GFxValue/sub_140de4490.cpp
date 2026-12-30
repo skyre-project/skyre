@@ -186,7 +186,7 @@ extern "C" GASFunctionRef* sub_140de4490(GASFunctionRef* src /* src: GUESS (medi
     long long flagWord;
     long long protoRef;
 
-    Struct_140de4490_p138* registrarObj = (Struct_140de4490_p138*)context->unk138;
+    Struct_140de4490_p138* registrarObj = (Struct_140de4490_p138*)context->filterClassName;
     flagWord = (long long)registrarObj;
     registrarObj->refCount += 1;
     if (!GASGlobalContext_GetBuiltinClassRegistrar((char*)context, &flagWord)) {
@@ -216,7 +216,7 @@ extern "C" GASFunctionRef* sub_140de4490(GASFunctionRef* src /* src: GUESS (medi
         }
     }
 
-    void* alloc = context->unk520;
+    void* alloc = context->heap;
     ctxPair.p = context;
     ctxPair.tag = 8;
     typedef void* (*AllocFn)(void*, size_t, long long);
@@ -233,7 +233,7 @@ extern "C" GASFunctionRef* sub_140de4490(GASFunctionRef* src /* src: GUESS (medi
     *(void**)&src->Function = ctorObject;
     src->LocalFrame = nullptr;
 
-    void* alloc2 = context->unk520;
+    void* alloc2 = context->heap;
     Struct_140de4490_v12* filterProto = (Struct_140de4490_v12*)(*(AllocFn*)(*(char**)alloc2 + 0x50))(alloc2, 0x148, 0);
     if (filterProto) {
         Struct_140de4490_v13* prototype = (Struct_140de4490_v13*)GASGlobalContext_GetPrototype((char*)context, 0x25);
@@ -315,13 +315,13 @@ extern "C" GASFunctionRef* sub_140de4490(GASFunctionRef* src /* src: GUESS (medi
         }
     }
 
-    Struct_140ddf870* globalObj = (Struct_140ddf870*)context->unk548;
+    Struct_140ddf870* globalObj = (Struct_140ddf870*)context->filtersPackage;
     *(unsigned char*)&flagWord = 0;
     Struct_140de1380* vt548 = globalObj->unk20;
     unsigned char* r = GASValue_ctor_0baa0((unsigned char*)&valueHolder, src);
     typedef void (*VFn50_2)(void*, void*, void*, void*, void*);
     (((VFn50_2)vt548->unk50))(
-        ((Struct_140de4490_unk548*)context->unk548)->objectInterface,
+        ((Struct_140de4490_unk548*)context->filtersPackage)->objectInterface,
         &ctxPair,
         ((Struct_140de4490_a2*)context)->className,
         r,

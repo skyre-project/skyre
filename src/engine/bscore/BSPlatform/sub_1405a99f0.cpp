@@ -16,9 +16,9 @@ static_assert(sizeof(Struct_1405a99f0_refCounted) == 0x10, "Struct_1405a99f0_ref
 extern "C" long long ReleaseSharedControlBlock_75800(void*);
 
 extern "C" char sub_1405a99f0(Struct_140575800* handle /* src: GUESS (medium) */) {
-    int typeTag = handle->unk00->unk18;  // src: GUESS (medium)
+    int typeTag = handle->response->resultCode;  // src: GUESS (medium)
     if (typeTag == 0 || typeTag == 0x6f || typeTag == 0x24) {
-        Struct_1405a99f0_refCounted* refCounted = (Struct_1405a99f0_refCounted*)handle->unk08;  // src: GUESS (medium)
+        Struct_1405a99f0_refCounted* refCounted = (Struct_1405a99f0_refCounted*)handle->controlBlock;  // src: GUESS (medium)
         if (refCounted && !_InterlockedDecrement((volatile long*)&refCounted->useCount)) {
             // last strong ref: destroy object, then drop weak ref
             (*(void (**)(void*))(refCounted->unk00))(refCounted);

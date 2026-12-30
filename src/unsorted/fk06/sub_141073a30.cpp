@@ -399,74 +399,74 @@ extern "C" void sub_141073a30(bhkRagdollController* ragdollController) {
     hkMemoryAllocator* heap2 = tls2->heap;
     Struct_14106fbe0* outObject = (Struct_14106fbe0*)heap2->blockAlloc(0x50);
     if (outObject) {
-        outObject->unk00 = ((Struct_141073a30_unk358*)curRagdollController->shareData)->skeleton;
-        outObject->unk08 = 0;
+        outObject->skeleton = ((Struct_141073a30_unk358*)curRagdollController->shareData)->skeleton;
+        outObject->localPose = 0;
         outObject->unk10 = 0;
-        outObject->unk14 = 0x80000000;
-        outObject->unk18 = nullptr;
+        outObject->localPoseCapacity = 0x80000000;
+        outObject->modelPose = nullptr;
         outObject->unk20 = 0;
-        outObject->unk24 = 0x80000000;
-        outObject->unk28 = nullptr;
+        outObject->modelPoseCapacity = 0x80000000;
+        outObject->boneFlags = nullptr;
         outObject->unk30 = 0;
-        outObject->unk34 = 0x80000000;
+        outObject->boneFlagsCapacity = 0x80000000;
         outObject->unk38 = 0;
-        outObject->unk40 = nullptr;
-        outObject->unk48 = 0;
-        outObject->unk4C = 0x80000000;
+        outObject->floatSlotValues = nullptr;
+        outObject->floatSlotCount = 0;
+        outObject->floatSlotCapacity = 0x80000000;
 
-        int frameTotal = *(int*)((char*)outObject->unk00 + 0x30);
+        int frameTotal = *(int*)((char*)outObject->skeleton + 0x30);
         int paddedTotal = (frameTotal + 3) & ~3;
-        if ((outObject->unk24 & 0x3FFFFFFF) < paddedTotal)
-            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&outObject->unk18, paddedTotal, 0x30);
-        if ((outObject->unk14 & 0x3FFFFFFF) < paddedTotal)
-            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&outObject->unk08, paddedTotal, 0x30);
-        if ((outObject->unk34 & 0x3FFFFFFF) < paddedTotal)
-            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&outObject->unk28, paddedTotal, 4);
+        if ((outObject->modelPoseCapacity & 0x3FFFFFFF) < paddedTotal)
+            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&outObject->modelPose, paddedTotal, 0x30);
+        if ((outObject->localPoseCapacity & 0x3FFFFFFF) < paddedTotal)
+            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&outObject->localPose, paddedTotal, 0x30);
+        if ((outObject->boneFlagsCapacity & 0x3FFFFFFF) < paddedTotal)
+            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&outObject->boneFlags, paddedTotal, 4);
 
-        int rawAllocated = outObject->unk24 & 0x3FFFFFFF;
+        int rawAllocated = outObject->modelPoseCapacity & 0x3FFFFFFF;
         if (rawAllocated < frameTotal) {
             int twiceRaw = 2 * rawAllocated;
             int targetRaw = frameTotal < twiceRaw ? twiceRaw : frameTotal;
-            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&outObject->unk18, targetRaw, 0x30);
+            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&outObject->modelPose, targetRaw, 0x30);
         }
         outObject->unk20 = frameTotal;
 
-        int allocatedAlt = outObject->unk14 & 0x3FFFFFFF;
+        int allocatedAlt = outObject->localPoseCapacity & 0x3FFFFFFF;
         if (allocatedAlt < frameTotal) {
             int twiceAlt = 2 * allocatedAlt;
             int targetAlt = frameTotal < twiceAlt ? twiceAlt : frameTotal;
-            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&outObject->unk08, targetAlt, 0x30);
+            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&outObject->localPose, targetAlt, 0x30);
         }
         outObject->unk10 = frameTotal;
 
-        int allocatedAux = outObject->unk34 & 0x3FFFFFFF;
+        int allocatedAux = outObject->boneFlagsCapacity & 0x3FFFFFFF;
         if (allocatedAux < frameTotal) {
             int twiceAux = 2 * allocatedAux;
             int targetAux = frameTotal < twiceAux ? twiceAux : frameTotal;
-            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&outObject->unk28, targetAux, 4);
+            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&outObject->boneFlags, targetAux, 4);
         }
         outObject->unk30 = frameTotal;
 
-        int unk00 = *(int*)((char*)outObject->unk00 + 0x60);
+        int unk00 = *(int*)((char*)outObject->skeleton + 0x60);
         int paddedExtent = (unk00 + 3) & ~3;
-        int unk4C = outObject->unk4C;
+        int unk4C = outObject->floatSlotCapacity;
         if ((unk4C & 0x3FFFFFFF) < paddedExtent) {
-            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&outObject->unk40, paddedExtent, 4);
-            unk4C = outObject->unk4C;
+            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&outObject->floatSlotValues, paddedExtent, 4);
+            unk4C = outObject->floatSlotCapacity;
         }
         int extentNow = unk4C & 0x3FFFFFFF;
         if (extentNow < unk00) {
             int targetExtent = unk00 < 2 * extentNow ? 2 * extentNow : unk00;
-            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&outObject->unk40, targetExtent, 4);
+            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&outObject->floatSlotValues, targetExtent, 4);
         }
-        int cur48 = outObject->unk48;
+        int cur48 = outObject->floatSlotCount;
         int extentGap = unk00 - cur48;
-        unsigned* cursor = (unsigned*)((char*)outObject->unk40 + 4LL * cur48);
+        unsigned* cursor = (unsigned*)((char*)outObject->floatSlotValues + 4LL * cur48);
         if (extentGap > 0) {
             for (s64 i = extentGap; i; --i)
                 *cursor++ = 0;
         }
-        outObject->unk48 = unk00;
+        outObject->floatSlotCount = unk00;
     }
 
     *(char**)&ragdollController->animationPose = (char*)outObject;

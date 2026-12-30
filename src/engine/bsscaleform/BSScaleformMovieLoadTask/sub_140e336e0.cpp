@@ -37,22 +37,22 @@ extern "C" void sub_140e336e0(char* descs /* src: GUESS (medium) */, unsigned co
             if (flags & 0x2000) {
                 u64* obj = (u64*)*slots;  // src: GUESS (medium)
                 if ((*(u32*)obj)-- == 1) {
-                    u64 owner = ((Struct_140d4fb80*)obj)->unk08;  // src: GUESS (low)
+                    u64 owner = ((Struct_140d4fb80*)obj)->fontManager;  // src: GUESS (low)
                     if (owner)
                         GFxFontManager_RemoveFontHandle((char*)owner, obj);
-                    u64 child = *(u64*)&((Struct_140d4fb80*)obj)->unk30;  // src: GUESS (low)
+                    u64 child = *(u64*)&((Struct_140d4fb80*)obj)->font;  // src: GUESS (low)
                     if (child)
                         GFxResource_Release_07fb0((void**)child);
-                    *(u64*)&((Struct_140d4fb80*)obj)->unk30 = 0;
+                    *(u64*)&((Struct_140d4fb80*)obj)->font = 0;
                     u64 tail = 0;  // src: GUESS (low)
-                    if (((Struct_140d4fb80*)obj)->unk38) {
-                        GFxResource_Release_07fb0((void**)((Struct_140d4fb80*)obj)->unk38);
-                        tail = *(u64*)&((Struct_140d4fb80*)obj)->unk30;
+                    if (((Struct_140d4fb80*)obj)->ownerDefinition) {
+                        GFxResource_Release_07fb0((void**)((Struct_140d4fb80*)obj)->ownerDefinition);
+                        tail = *(u64*)&((Struct_140d4fb80*)obj)->font;
                     }
                     if (tail)
                         GFxResource_Release_07fb0((void**)tail);
-                    u64 base = ((Struct_140d4fb80*)obj)->unk18 & ~3ull;  // src: GUESS (low)
-                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d4fb80*)base)->unk08, -1) == 1)
+                    u64 base = ((Struct_140d4fb80*)obj)->fontName & ~3ull;  // src: GUESS (low)
+                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d4fb80*)base)->fontManager, -1) == 1)
                         HeapFree2((void*)base);
                     HeapFree2(obj);
                 }

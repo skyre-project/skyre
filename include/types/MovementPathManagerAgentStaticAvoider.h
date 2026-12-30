@@ -58,14 +58,14 @@ struct MovementPathManagerAgentStaticAvoider : public MovementPathManagerAgent, 
     uint32_t myID;                            // 30  std::uint32_t  // src: FO4_PDB +0x30 (old: unk30)
     unsigned char _pad_34[0x4];
     MovementControllerNPC* registerInterface; // 38  (run time: MovementControllerNPC)  // src: FO4_PDB +0x38 (old: movementControllerNPC)
-    uint8_t unk40[48];                        // 40  std::uint8_t [0x30]
+    uint8_t sampleTrail[48];                  // 40  std::uint8_t [0x30]  // src: GUESS (confidence: medium) (embedded movement sample trail, built, saved and destroyed)
     int32_t avoidNodeCapacity;                // 70  std::int32_t  // src: GUESS (confidence: medium) (small array header, sign bit says the avoid nodes are stored inline)
     unsigned char _pad_74[0x4];
     void* avoidNodes;                         // 78  // src: GUESS (confidence: high) (inline or heap array of 36 byte pathing avoid nodes)
     unsigned char _pad_80[0x10];
-    long long unk90;                    // 90
-    float unk98;                        // 98
-    unsigned int unk9C;                 // 9C
+    long long currentPath;              // 90  // src: GUESS (confidence: medium) (reference-counted path taken over in the new path function)
+    float displacementThreshold;        // 98  // src: GUESS (confidence: medium) (set from the displacement threshold setting times the radius)
+    unsigned int timeThreshold;         // 9C  // src: GUESS (confidence: medium) (set from the total time threshold setting)
     uint32_t avoidNodesSize;                  // A0  std::uint32_t  // src: FO4_PDB (confidence: high) MovementPathManagerAgentStaticAvoider::AvoidNodes.iSize (element count of the avoid node array written by SaveGame)
     unsigned char _pad_A4[0x4];
     PathingRequest* request;                  // A8  (run time: PathingRequest)  // src: FO4_PDB (confidence: high) MovementPathManagerAgentStaticAvoider::spRequest (read and written as the pathing request after the avoid nodes)
@@ -101,7 +101,7 @@ static_assert(offsetof(MovementPathManagerAgentStaticAvoider, __vftable_IMovemen
 // inherit.py: base IMovementSetStaticAvoider at 0x28 (was offsetof(MovementPathManagerAgentStaticAvoider, __vftable_IMovementSetStaticAvoider_); `inherit.py verify` checks it)
 static_assert(offsetof(MovementPathManagerAgentStaticAvoider, myID) == 0x30, "MovementPathManagerAgentStaticAvoider layout");
 static_assert(offsetof(MovementPathManagerAgentStaticAvoider, registerInterface) == 0x38, "MovementPathManagerAgentStaticAvoider layout");
-static_assert(offsetof(MovementPathManagerAgentStaticAvoider, unk40) == 0x40, "MovementPathManagerAgentStaticAvoider layout");
+static_assert(offsetof(MovementPathManagerAgentStaticAvoider, sampleTrail) == 0x40, "MovementPathManagerAgentStaticAvoider layout");
 static_assert(offsetof(MovementPathManagerAgentStaticAvoider, avoidNodeCapacity) == 0x70, "MovementPathManagerAgentStaticAvoider layout");
 static_assert(offsetof(MovementPathManagerAgentStaticAvoider, avoidNodes) == 0x78, "MovementPathManagerAgentStaticAvoider layout");
 static_assert(offsetof(MovementPathManagerAgentStaticAvoider, avoidNodesSize) == 0xA0, "MovementPathManagerAgentStaticAvoider layout");

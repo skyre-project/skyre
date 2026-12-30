@@ -21,10 +21,10 @@ extern "C" void operator_delete_sized(void* p);  // 1415a743c
 extern "C" void crt_Xlength_error_3e210();  // 14043e210
 
 extern "C" char* sub_14043dd90(Struct_14043b4d0* vec /* src: GUESS (high) */, unsigned long long newCount /* src: GUESS (high) */) {
-    char* end = (char*)vec->unk08;  // src: GUESS (high)
-    char* ret = (char*)vec->unk00;  // src: GUESS (medium)
-    unsigned long long oldCount = (unsigned long long)(end - (char*)vec->unk00) >> 2;  // src: GUESS (high)
-    unsigned long long oldCap = (unsigned long long)((char*)vec->unk10 - (char*)vec->unk00) >> 2;  // src: GUESS (high)
+    char* end = (char*)vec->valuesEnd;  // src: GUESS (high)
+    char* ret = (char*)vec->valuesBegin;  // src: GUESS (medium)
+    unsigned long long oldCount = (unsigned long long)(end - (char*)vec->valuesBegin) >> 2;  // src: GUESS (high)
+    unsigned long long oldCap = (unsigned long long)((char*)vec->valuesCapacityEnd - (char*)vec->valuesBegin) >> 2;  // src: GUESS (high)
     if (newCount > oldCap) {
         if (newCount > 0x3FFFFFFFFFFFFFFFULL)
             crt_Xlength_error_3e210();
@@ -43,10 +43,10 @@ extern "C" char* sub_14043dd90(Struct_14043b4d0* vec /* src: GUESS (high) */, un
             allocBytes = 0xFFFFFFFFFFFFFFFFULL;
         char* newData = (char*)MemoryManager_AllocAligned_0ec50(allocBytes);  // src: GUESS (medium)
         memset(newData + 4 * oldCount, 0, 4 * (newCount - oldCount));
-        memmove(newData, vec->unk00, (char*)vec->unk08 - (char*)vec->unk00);
-        char* oldData = (char*)vec->unk00;  // src: GUESS (medium)
+        memmove(newData, vec->valuesBegin, (char*)vec->valuesEnd - (char*)vec->valuesBegin);
+        char* oldData = (char*)vec->valuesBegin;  // src: GUESS (medium)
         if (oldData) {
-            if ((((unsigned long long)((char*)vec->unk10 - oldData)) & 0xFFFFFFFFFFFFFFFCULL) >= 0x1000) {
+            if ((((unsigned long long)((char*)vec->valuesCapacityEnd - oldData)) & 0xFFFFFFFFFFFFFFFCULL) >= 0x1000) {
                 char* header = *(char**)(oldData - 8);  // src: GUESS (medium)
                 if ((unsigned long long)(oldData - header - 8) > 0x1F)
                     _invalid_parameter_noinfo_noreturn();
@@ -54,19 +54,19 @@ extern "C" char* sub_14043dd90(Struct_14043b4d0* vec /* src: GUESS (high) */, un
             }
             operator_delete_sized(oldData);
         }
-        vec->unk00 = newData;
-        vec->unk08 = newData + 4 * newCount;
+        vec->valuesBegin = newData;
+        vec->valuesEnd = newData + 4 * newCount;
         ret = newData + capBytes;
-        vec->unk10 = newData + capBytes;
+        vec->valuesCapacityEnd = newData + capBytes;
     } else if (newCount <= oldCount) {
         if (newCount != oldCount) {
             ret += 4 * newCount;
-            vec->unk08 = ret;
+            vec->valuesEnd = ret;
         }
     } else {
         unsigned long long fillBytes = 4 * (newCount - oldCount);  // src: GUESS (medium)
         memset(end, 0, fillBytes);
-        vec->unk08 = end + fillBytes;
+        vec->valuesEnd = end + fillBytes;
         return end + fillBytes;
     }
     return ret;  // src: GUESS (low)

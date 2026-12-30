@@ -5,7 +5,7 @@
 extern "C" unsigned char GFxCharacter_GetVersion(void* p);  // 140d35710
 
 extern "C" void* sub_140d2e520(GASEnvironment* self, GFxSprite* ptarget) {
-    self->unk186 &= 0xfd;
+    self->environmentFlags &= 0xfd;
     *(void**)&self->Target = ptarget;
     self->StringContext_SWFVersion = GFxCharacter_GetVersion(ptarget);
     void* result = ((void* (*)(void*))ptarget->vtbl->vf34)(ptarget);

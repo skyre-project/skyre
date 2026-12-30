@@ -34,9 +34,9 @@ extern "C" void sub_1415e3d60(int a1) {
     Struct_1415e3d60* blockA = (Struct_1415e3d60*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
     regArgs.alloc = blockA;
     if (blockA) {
-        blockA->unk00 = 0;
+        blockA->headNode = 0;
         blockA->unk08 = 0;
-        blockA->unk00 = (unsigned long long)std_tree_CreateHeadNode();
+        blockA->headNode = (unsigned long long)std_tree_CreateHeadNode();
         blockA->unk10 = 0xc8;
         g_InitStaticBuffer200_ptr = 0;
     }
@@ -45,9 +45,9 @@ extern "C" void sub_1415e3d60(int a1) {
     Struct_1415e3f40* blockB = (Struct_1415e3f40*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
     regArgs.alloc = blockB;
     if (blockB) {
-        blockB->unk00 = 0;
-        blockB->unk08 = 0;
-        blockB->unk10 = 0;
+        blockB->begin = 0;
+        blockB->end = 0;
+        blockB->capacityEnd = 0;
     }
     g_pStringList = blockB;
     Struct_1415e3d60_node* node;  // src: GUESS (low)

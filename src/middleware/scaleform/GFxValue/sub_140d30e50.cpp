@@ -95,7 +95,7 @@ extern "C" void* sub_140d30e50(GFxASCharacter* self, char flags) {
     if (resourceRef)
         GFxResource_Release_07fb0((void**)resourceRef);
 
-    GASObjectInterface_dtor(&self->unk98);
+    GASObjectInterface_dtor(&self->objectInterface);
     GFxCharacter_dtor(self);
 
     if ((flags & 1) != 0) {

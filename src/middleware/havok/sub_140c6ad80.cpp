@@ -39,20 +39,20 @@ extern "C" char DAT_1420bce08[];
 extern "C" void** sub_140c6ad80(Struct_140c6b6c0* self) {
     int unk84;
     int unk74;
-    Writer_dtor_6acb0((char*)&self->unk88);
+    Writer_dtor_6acb0((char*)&self->listener);
     unk84 = (((Struct_140c6ad80_a1_2*)self)->entryCapacityAndFlags);
     self->unk80 = 0;
     if (unk84 >= 0)
-        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerTempAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc, self->unk78,
+        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerTempAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc, self->objectDetails,
                                                                                                                                           0x18u * (unsigned)(unk84 & 0x3FFFFFFF));
-    self->unk78 = 0;
+    self->objectDetails = 0;
     (((Struct_140c6ad80_a1_2*)self)->entryCapacityAndFlags) = 0x80000000u;
-    unk74 = self->unk74;
-    self->unk70 = 0;
+    unk74 = self->memberBitsCapacity;
+    self->memberBitsSize = 0;
     if (unk74 >= 0)
-        ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(self->unk68, unk74 & 0x3FFFFFFF);
-    self->unk68 = 0;
-    self->unk74 = 0x80000000u;
+        ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(self->memberBits, unk74 & 0x3FFFFFFF);
+    self->memberBits = 0;
+    self->memberBitsCapacity = 0x80000000u;
     hkMapBase_clearAndDeallocate_6baa0((char*)((Struct_140c6ad80_a1_2*)self)->unk58, hkContainerHeapAllocator_s_alloc);
     hkCachedHashMap_dtor_b55b0((char*)((Struct_140c6ad80_a1_2*)self)->unk38);
     hkCachedHashMap_dtor_b55b0((char*)((Struct_140c6ad80_a1_2*)self)->unk20);

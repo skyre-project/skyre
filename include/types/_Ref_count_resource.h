@@ -12,9 +12,9 @@
 struct _Ref_count_resource {
     void* __vftable;                          // 00
     unsigned char _pad_8[0x8];
-    void* unk10;                              // 10
+    void* resource;                           // 10  // src: GUESS (confidence: medium) (pointer that is freed when the last reference goes)
 };
 
 static_assert(sizeof(_Ref_count_resource) == 0x18, "_Ref_count_resource layout");
 static_assert(offsetof(_Ref_count_resource, __vftable) == 0x00, "_Ref_count_resource layout");
-static_assert(offsetof(_Ref_count_resource, unk10) == 0x10, "_Ref_count_resource layout");
+static_assert(offsetof(_Ref_count_resource, resource) == 0x10, "_Ref_count_resource layout");

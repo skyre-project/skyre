@@ -11,7 +11,7 @@
 
 struct Struct_141105570 {
     unsigned char _pad_0[0x10];
-    void* unk10;                              // 10
+    void* characterId;                        // 10  // src: GUESS (confidence: medium) (looks up the character state)
     void* unk18;                              // 18
     char unk20;                               // 20
     unsigned char _pad_21[0x3];
@@ -28,7 +28,7 @@ struct Struct_141105570 {
 };
 
 static_assert(sizeof(Struct_141105570) == 0x80, "Struct_141105570 layout");
-static_assert(offsetof(Struct_141105570, unk10) == 0x10, "Struct_141105570 layout");
+static_assert(offsetof(Struct_141105570, characterId) == 0x10, "Struct_141105570 layout");
 static_assert(offsetof(Struct_141105570, unk18) == 0x18, "Struct_141105570 layout");
 static_assert(offsetof(Struct_141105570, unk20) == 0x20, "Struct_141105570 layout");
 static_assert(offsetof(Struct_141105570, unk24) == 0x24, "Struct_141105570 layout");

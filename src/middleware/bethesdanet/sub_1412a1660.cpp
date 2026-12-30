@@ -6,14 +6,14 @@ typedef void (*FnV)(void*);
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1412a1660(Struct_141281810* self) {
     try {
-        FnV savedFn = *(FnV*)&self->unk88;
+        FnV savedFn = *(FnV*)&self->resultDeleter;
         if (savedFn)
-            savedFn(self->unk80);
-        self->unk80 = 0;
-        void* r = self->unk10;
+            savedFn(self->result);
+        self->result = 0;
+        void* r = self->callableDeleter;
         if (r)
-            r = ((FnP)r)(self->unk08);
-        self->unk08 = 0;
+            r = ((FnP)r)(self->callable);
+        self->callable = 0;
         return r;
     } catch (...) {
         throw;

@@ -198,16 +198,16 @@ void GASArrayObject::GAS_ArrayJoin() {
     unsigned long long len = buf[1];
     GASEnvironment* env2 = fnCall->Env;
     Struct_140d12200* strMgr2 = (Struct_140d12200*)(*(int64_t*)&env2->StringContext_pContext);
-    Obj* resStr = (Obj*)GASStringManager_CreateStringNode_0a130(strMgr2->unk4F8, data, len);
+    Obj* resStr = (Obj*)GASStringManager_CreateStringNode_0a130(strMgr2->stringManager, data, len);
 
     resStr->refCount++;
 
     Struct_140d0cd70* retVal = (Struct_140d0cd70*)fnCall->Result;
-    if (retVal->unk00 >= 5u) {
+    if (retVal->valueType >= 5u) {
         GASValue_DropRefs(retVal);
     }
-    retVal->unk00 = 5;
-    retVal->unk08 = resStr;
+    retVal->valueType = 5;
+    retVal->payload = resStr;
 
     int rc = resStr->refCount;
     resStr->refCount = rc;
@@ -237,12 +237,12 @@ void GASArrayObject::GAS_ArrayToString() {
         Struct_140d0cd70* retVal = (Struct_140d0cd70*)fnCall->Result;  // src: GUESS (confidence: low) (read off the code: retVal -> Struct_140d0cd70)
         Struct_140d693f0_env* env = (Struct_140d693f0_env*)fnCall->Env;
         Struct_140d693f0_strCtx* strCtx = (Struct_140d693f0_strCtx*)env->strContext;
-        if (retVal->unk00 >= 5u) {
+        if (retVal->valueType >= 5u) {
             GASValue_DropRefs(retVal);
         }
-        retVal->unk00 = 5;
+        retVal->valueType = 5;
         Struct_140d693f0_emptyStr* emptyStr = (Struct_140d693f0_emptyStr*)strCtx->emptyStr;
-        retVal->unk08 = emptyStr;
+        retVal->payload = emptyStr;
         ++emptyStr->refCount;
     } else {
         Buffer buf;
@@ -254,18 +254,18 @@ void GASArrayObject::GAS_ArrayToString() {
         char* cstr = buf.pData ? buf.pData : const_cast<char*>("");
         GASEnvironment* env2 = fnCall->Env;
         Struct_140d12200* strCtx2 = (Struct_140d12200*)(*(int64_t*)&env2->StringContext_pContext);
-        Struct_140cf4d20* newStr = (Struct_140cf4d20*)GASStringManager_CreateStringNode_0a130(strCtx2->unk4F8, cstr, buf.size);
-        ++newStr->unk10;
+        Struct_140cf4d20* newStr = (Struct_140cf4d20*)GASStringManager_CreateStringNode_0a130(strCtx2->stringManager, cstr, buf.size);
+        ++newStr->refCount;
 
         Struct_140d0cd70* retVal = (Struct_140d0cd70*)fnCall->Result;
-        if (retVal->unk00 >= 5u) {
+        if (retVal->valueType >= 5u) {
             GASValue_DropRefs(retVal);
         }
-        retVal->unk00 = 5;
-        retVal->unk08 = newStr;
+        retVal->valueType = 5;
+        retVal->payload = newStr;
 
-        int rc = newStr->unk10;
-        newStr->unk10 = rc;
+        int rc = newStr->refCount;
+        newStr->refCount = rc;
         if (rc == 0) {
             GASStringNode_ReleaseNode(newStr);
         }

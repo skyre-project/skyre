@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140e5b0c0_t) == 0x10, "Struct_140e5b0c0_t layout");
 extern "C" void* GHashSetBase_setRawCapacity_62250(void* self, long long heapOwner, unsigned long long a3);  // 140e62250
 
 extern "C" void* sub_140e5b0c0(Struct_140e5b0c0* table /* src: GUESS (low) */, long long heapOwner /* src: GUESS (medium) */) {
-    Struct_140e5b0c0_t* t = (Struct_140e5b0c0_t*)table->unk00;
+    Struct_140e5b0c0_t* t = (Struct_140e5b0c0_t*)table->table;
     if (!t)
         return GHashSetBase_setRawCapacity_62250(table, heapOwner, 8);
     unsigned long long mask = t->mask;

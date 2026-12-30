@@ -169,7 +169,7 @@ void MenuTopicManager::ProcessCurrentTopic(char skipOwner /* src: GUESS (low) */
                         handleTarget = (Struct_1402e6e50*)ExtraDataList_GetExtraDataByType(&((TESObjectREFR*)infoObj)->extraList);
                         if (!handleTarget)
                             goto LABEL_33;
-                        handleSlot = (char*)&handleTarget->unk28;
+                        handleSlot = (char*)&handleTarget->soundId;
                         if (!BSSoundHandle_IsValid(handleSlot) || !BSSoundHandle_IsPlaying(handleSlot))
                             goto LABEL_33;
                     }

@@ -20,9 +20,9 @@ struct Struct_14043c9d0 {
     int32_t unk18;                            // 18  std::int32_t
     int32_t unk1C;                            // 1C  std::int32_t
     void* unk20;                              // 20
-    Struct_1414ea2d0* unk28;                  // 28
+    Struct_1414ea2d0* effects;                // 28  // src: GUESS (confidence: medium) (pointer array of image space effects, indexed by effect number)
     unsigned char _pad_30[0x2];
-    uint16_t unk32;                           // 32  std::uint16_t
+    uint16_t effectSlotEnd;                   // 32  std::uint16_t  // src: GUESS (confidence: medium) (highest used effect slot plus one)
     uint16_t unk34;                           // 34  std::uint16_t
     unsigned char _pad_36[0x2];
     char unk38;                               // 38
@@ -44,7 +44,7 @@ struct Struct_14043c9d0 {
     void* unkA8;                              // A8
     void* unkB0;                              // B0
     void* unkB8;                              // B8
-    void* unkC0;                              // C0
+    void* consoleBaseData;                    // C0  // src: GUESS (confidence: medium) (copy of the base data made on first console request)
     float unkC8;                              // C8
     float unkCC;                              // CC
     float unkD0;                              // D0
@@ -94,8 +94,8 @@ static_assert(offsetof(Struct_14043c9d0, unk14) == 0x14, "Struct_14043c9d0 layou
 static_assert(offsetof(Struct_14043c9d0, unk18) == 0x18, "Struct_14043c9d0 layout");
 static_assert(offsetof(Struct_14043c9d0, unk1C) == 0x1C, "Struct_14043c9d0 layout");
 static_assert(offsetof(Struct_14043c9d0, unk20) == 0x20, "Struct_14043c9d0 layout");
-static_assert(offsetof(Struct_14043c9d0, unk28) == 0x28, "Struct_14043c9d0 layout");
-static_assert(offsetof(Struct_14043c9d0, unk32) == 0x32, "Struct_14043c9d0 layout");
+static_assert(offsetof(Struct_14043c9d0, effects) == 0x28, "Struct_14043c9d0 layout");
+static_assert(offsetof(Struct_14043c9d0, effectSlotEnd) == 0x32, "Struct_14043c9d0 layout");
 static_assert(offsetof(Struct_14043c9d0, unk34) == 0x34, "Struct_14043c9d0 layout");
 static_assert(offsetof(Struct_14043c9d0, unk38) == 0x38, "Struct_14043c9d0 layout");
 static_assert(offsetof(Struct_14043c9d0, unk3C) == 0x3C, "Struct_14043c9d0 layout");
@@ -111,7 +111,7 @@ static_assert(offsetof(Struct_14043c9d0, unk78) == 0x78, "Struct_14043c9d0 layou
 static_assert(offsetof(Struct_14043c9d0, unkA8) == 0xA8, "Struct_14043c9d0 layout");
 static_assert(offsetof(Struct_14043c9d0, unkB0) == 0xB0, "Struct_14043c9d0 layout");
 static_assert(offsetof(Struct_14043c9d0, unkB8) == 0xB8, "Struct_14043c9d0 layout");
-static_assert(offsetof(Struct_14043c9d0, unkC0) == 0xC0, "Struct_14043c9d0 layout");
+static_assert(offsetof(Struct_14043c9d0, consoleBaseData) == 0xC0, "Struct_14043c9d0 layout");
 static_assert(offsetof(Struct_14043c9d0, unkC8) == 0xC8, "Struct_14043c9d0 layout");
 static_assert(offsetof(Struct_14043c9d0, unkCC) == 0xCC, "Struct_14043c9d0 layout");
 static_assert(offsetof(Struct_14043c9d0, unkD0) == 0xD0, "Struct_14043c9d0 layout");

@@ -33,7 +33,7 @@ extern "C" char sub_140339670(TESObjectREFR* self /* src: GUESS (medium) */, Opa
             BaseExtraList* container = (BaseExtraList*)&target->extraList;  // src: GUESS (low)
             if (ExtraDataList_GetPlayerCrimeList(container)) {
                 Struct_140339670* entries = (Struct_140339670*)ExtraDataList_GetPlayerCrimeList(container);  // src: GUESS (low)
-                if (entries->unk08 || entries->unk00)
+                if (entries->next || entries->item)
                     *outValue = 1.0;
             }
             // Debug-flag check via TLS; logs the status message.

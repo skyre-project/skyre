@@ -315,9 +315,9 @@ void hkbBehaviorGraph::Activate(hkbContext* ctx /* src: FO4_PDB */ /* src: GUESS
         Struct_140acbb50* alloc = (Struct_140acbb50*)tls->heap;  // src: GUESS (low)
         Struct_140acbb50* record = (Struct_140acbb50*)((hkMemoryAllocator*)alloc)->blockAlloc(0x10);  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
         if (record) {
-            record->unk00 = 0;
-            record->unk08 = 0;
-            record->unk0C = 0x80000000;
+            record->nodes = 0;
+            record->count = 0;
+            record->capacityAndFlags = 0x80000000;
         } else {
             record = 0;
         }
@@ -327,9 +327,9 @@ void hkbBehaviorGraph::Activate(hkbContext* ctx /* src: FO4_PDB */ /* src: GUESS
         alloc = (Struct_140acbb50*)tls->heap;
         record = (Struct_140acbb50*)((hkMemoryAllocator*)alloc)->blockAlloc(0x10);  // class: RECORDED (receiver seen in the original game)
         if (record) {
-            record->unk00 = 0;
-            record->unk08 = 0;
-            record->unk0C = 0xFFFFFFFF;
+            record->nodes = 0;
+            record->count = 0;
+            record->capacityAndFlags = 0xFFFFFFFF;
         } else {
             record = 0;
         }
@@ -339,9 +339,9 @@ void hkbBehaviorGraph::Activate(hkbContext* ctx /* src: FO4_PDB */ /* src: GUESS
         alloc = (Struct_140acbb50*)tls->heap;
         record = (Struct_140acbb50*)((hkMemoryAllocator*)alloc)->blockAlloc(0x10);  // class: RECORDED (receiver seen in the original game)
         if (record) {
-            record->unk00 = 0;
-            record->unk08 = 0;
-            record->unk0C = 0x80000000;
+            record->nodes = 0;
+            record->count = 0;
+            record->capacityAndFlags = 0x80000000;
         } else {
             record = 0;
         }
@@ -361,14 +361,14 @@ void hkbBehaviorGraph::Deactivate(hkbContext* evalContext /* src: FO4_PDB */) {
     if (!ctxData) ctxData = (Struct_140acc340_ctxData*)*(long long*)&evalContext->character->eventQueue;
     long long savedSlot = ctxData->unk18;  // src: GUESS (low)
     bool savedFlag = ctxData->unk20 != 0;  // src: GUESS (low)
-    s64 entryCount = this->activeNodes->unk08;  // src: GUESS (medium)
+    s64 entryCount = this->activeNodes->count;  // src: GUESS (medium)
     if (entryCount > 0) {
         s64 entryOffset = 0;  // src: GUESS (medium)
         do {
             Struct_140acbb50* nodeList = this->activeNodes;  // src: GUESS (medium)
-            hkbNode* entry = (hkbNode*)((Struct_140acc340_unk00*)((char*)nodeList->unk00 + entryOffset))->node;  // src: GUESS (medium)
-            if (((Struct_140acc340_unk00*)((char*)nodeList->unk00 + entryOffset))->isActivated) {
-                Struct_140acc340_entryCtx* entryCtx = (Struct_140acc340_entryCtx*)((Struct_140acc340_unk00*)((char*)nodeList->unk00 + entryOffset))->behavior;  // src: GUESS (low)
+            hkbNode* entry = (hkbNode*)((Struct_140acc340_unk00*)((char*)nodeList->nodes + entryOffset))->node;  // src: GUESS (medium)
+            if (((Struct_140acc340_unk00*)((char*)nodeList->nodes + entryOffset))->isActivated) {
+                Struct_140acc340_entryCtx* entryCtx = (Struct_140acc340_entryCtx*)((Struct_140acc340_unk00*)((char*)nodeList->nodes + entryOffset))->behavior;  // src: GUESS (low)
                 *(long long*)&evalContext->behavior = (long long)entryCtx;
                 ctxData->unk18 = entryCtx->unkB8;
                 ctxData->unk20 = 1;
@@ -433,23 +433,23 @@ void hkbBehaviorGraph::calcContentStatistics(char* ar /* src: GUESS (high) */) {
     hkStatisticsCollectorUtil_addClassContents((char*)this, hkbBehaviorGraphClass, ar);
     Struct_140acbb50* nodeArray = this->activeNodes;  // src: GUESS (medium)
     if (nodeArray) {
-        int nodeArrayCapacity = nodeArray->unk0C;  // src: GUESS (medium)
+        int nodeArrayCapacity = nodeArray->capacityAndFlags;  // src: GUESS (medium)
         if (nodeArrayCapacity >= 0 || ar[0x20]) {
-            unsigned nodeArrayId = hkStatisticsCollector_getAllocatedSize(nodeArray->unk00, 0x90 * ((unsigned)nodeArrayCapacity & 0x3fffffffu));  // src: GUESS (low)
-            ((hkStatisticsCollector*)ar)->addChunk(3, (const char*)("activeNodes"), nodeArray->unk00, 0x90 * nodeArray->unk08, nodeArrayId);
+            unsigned nodeArrayId = hkStatisticsCollector_getAllocatedSize(nodeArray->nodes, 0x90 * ((unsigned)nodeArrayCapacity & 0x3fffffffu));  // src: GUESS (low)
+            ((hkStatisticsCollector*)ar)->addChunk(3, (const char*)("activeNodes"), nodeArray->nodes, 0x90 * nodeArray->count, nodeArrayId);
         }
-        for (int i = 0; i < this->activeNodes->unk08; ++i) {  // src: GUESS (high)
+        for (int i = 0; i < this->activeNodes->count; ++i) {  // src: GUESS (high)
             hkStatisticsCollector_addNormalChunk(ar, "activeNodes", ((Struct_140acc5e0_activeNodes_el*)this->activeNodes)[(long long)i].nodeInfo, 0x90, 0);
         }
         Struct_140acbb50* templateMap = (Struct_140acbb50*)this->activeNodeTemplateToIndexMap.unk00;  // src: GUESS (medium)
         unsigned templateMapSize = sub_140aa68c0((char*)templateMap);  // src: GUESS (medium)
-        unsigned templateMapId = hkStatisticsCollector_getAllocatedSize(templateMap->unk00, templateMapSize);  // src: GUESS (low)
-        ((hkStatisticsCollector*)ar)->addChunk(1, (const char*)("activeNodeTemplateToIndexMap"), templateMap->unk00, templateMapSize, templateMapId);
+        unsigned templateMapId = hkStatisticsCollector_getAllocatedSize(templateMap->nodes, templateMapSize);  // src: GUESS (low)
+        ((hkStatisticsCollector*)ar)->addChunk(1, (const char*)("activeNodeTemplateToIndexMap"), templateMap->nodes, templateMapSize, templateMapId);
         Struct_140acbb50* childIndices = (Struct_140acbb50*)this->activeNodesChildrenIndices.unk00;  // src: GUESS (medium)
-        int childIndicesCapacity = childIndices->unk0C;  // src: GUESS (medium)
+        int childIndicesCapacity = childIndices->capacityAndFlags;  // src: GUESS (medium)
         if (childIndicesCapacity >= 0 || ar[0x20]) {
-            unsigned childIndicesId = hkStatisticsCollector_getAllocatedSize(childIndices->unk00, 4 * ((unsigned)childIndicesCapacity & 0x3fffffffu));  // src: GUESS (low)
-            ((hkStatisticsCollector*)ar)->addChunk(3, (const char*)("activeNodesChildrenIndices"), childIndices->unk00, 4 * childIndices->unk08, childIndicesId);
+            unsigned childIndicesId = hkStatisticsCollector_getAllocatedSize(childIndices->nodes, 4 * ((unsigned)childIndicesCapacity & 0x3fffffffu));  // src: GUESS (low)
+            ((hkStatisticsCollector*)ar)->addChunk(3, (const char*)("activeNodesChildrenIndices"), childIndices->nodes, 4 * childIndices->count, childIndicesId);
         }
     }
     ((hkStatisticsCollector*)ar)->addReferencedObject((const char*)("eventIdMap"), (hkReferencedObject*)this->eventIDMap.unk00, 0);
@@ -470,7 +470,7 @@ void hkbBehaviorGraph::Destruct_140acb5a0() {
 
     Struct_140acbb50* activeNodes = this->activeNodes;
     if (activeNodes && !this->nodeTemplateToCloneMap.unk00) {
-        int64_t count = activeNodes->unk08;
+        int64_t count = activeNodes->count;
         if (count > 0) {
             ptrdiff_t offset = 0;
             do {
@@ -685,7 +685,7 @@ void hkbBehaviorGraph::handleEvent_140acc300(Struct_140acfc70* context /* name s
     SKD_FN(140acc300);
     Struct_140acc300_record* e /* name src: FO4_PDB */ = (Struct_140acc300_record*)e__p;
     // Only act when the target's second slot is still empty.
-    if ((long long)context->unk08 == 0) {
+    if ((long long)context->behavior == 0) {
         struct Tmp {
             int a;
             long long b;

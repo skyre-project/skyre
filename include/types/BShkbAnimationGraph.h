@@ -83,7 +83,7 @@ struct BShkbAnimationGraph : public BSIRagdollDriver, public BSIntrusiveRefCount
     clib::BV_BShkbAnimationGraph_characterInstance characterInstance; // C0  hkbCharacter (view: our accesses)
     clib::BSTArray<void> boneNodes;           // 160  BSTArray<BoneNodeEntry>
     clib::BSTArray<BShkFloatController*> fadeControllers; // 178  BSTArray<BShkFloatController*>
-    clib::BSTArray<void*> unk190;             // 190  BSTArray<void*>
+    clib::BSTArray<void*> boneDetailLevels;   // 190  BSTArray<void*>  // src: GUESS (confidence: medium) (levels with distance limit and bone count)
     clib::BSTSmallArray<8> unk1A8;            // 1A8  BSTSmallArray<void*>
     clib::BSTSmallArray<8> stateTags;         // 1C0  BSTSmallArray<std::uint8_t>  // src: GUESS (confidence: medium) (records sorted by priority; the first one's tag is written to the iState variable)
     uint64_t unk1D8;                          // 1D8  std::uint64_t
@@ -99,7 +99,7 @@ struct BShkbAnimationGraph : public BSIRagdollDriver, public BSIntrusiveRefCount
     void* generatorOutputs[2];                // 220  hkbGeneratorOutput* [2]
     float interpolationAmounts[2];            // 230
     bhkWorld* physicsWorld;                   // 238
-    uint32_t unk240;                          // 240  std::uint32_t
+    uint32_t poseBoneCount;                   // 240  std::uint32_t  // src: GUESS (confidence: low) (count returned by pose blending, passed to pose interpolation)
     uint16_t numAnimBones;                    // 244  std::uint16_t
     uint8_t unk246;                           // 246  std::uint8_t
     uint8_t unk247;                           // 247  std::uint8_t
@@ -163,7 +163,7 @@ static_assert(offsetof(BShkbAnimationGraph, __vftable_BSTEventSource_) == 0x68, 
 static_assert(offsetof(BShkbAnimationGraph, characterInstance) == 0xC0, "BShkbAnimationGraph layout");
 static_assert(offsetof(BShkbAnimationGraph, boneNodes) == 0x160, "BShkbAnimationGraph layout");
 static_assert(offsetof(BShkbAnimationGraph, fadeControllers) == 0x178, "BShkbAnimationGraph layout");
-static_assert(offsetof(BShkbAnimationGraph, unk190) == 0x190, "BShkbAnimationGraph layout");
+static_assert(offsetof(BShkbAnimationGraph, boneDetailLevels) == 0x190, "BShkbAnimationGraph layout");
 static_assert(offsetof(BShkbAnimationGraph, unk1A8) == 0x1A8, "BShkbAnimationGraph layout");
 static_assert(offsetof(BShkbAnimationGraph, stateTags) == 0x1C0, "BShkbAnimationGraph layout");
 static_assert(offsetof(BShkbAnimationGraph, unk1D8) == 0x1D8, "BShkbAnimationGraph layout");
@@ -178,7 +178,7 @@ static_assert(offsetof(BShkbAnimationGraph, rootNode) == 0x218, "BShkbAnimationG
 static_assert(offsetof(BShkbAnimationGraph, generatorOutputs) == 0x220, "BShkbAnimationGraph layout");
 static_assert(offsetof(BShkbAnimationGraph, interpolationAmounts) == 0x230, "BShkbAnimationGraph layout");
 static_assert(offsetof(BShkbAnimationGraph, physicsWorld) == 0x238, "BShkbAnimationGraph layout");
-static_assert(offsetof(BShkbAnimationGraph, unk240) == 0x240, "BShkbAnimationGraph layout");
+static_assert(offsetof(BShkbAnimationGraph, poseBoneCount) == 0x240, "BShkbAnimationGraph layout");
 static_assert(offsetof(BShkbAnimationGraph, numAnimBones) == 0x244, "BShkbAnimationGraph layout");
 static_assert(offsetof(BShkbAnimationGraph, unk246) == 0x246, "BShkbAnimationGraph layout");
 static_assert(offsetof(BShkbAnimationGraph, unk247) == 0x247, "BShkbAnimationGraph layout");

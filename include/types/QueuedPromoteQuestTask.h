@@ -53,7 +53,7 @@ struct QueuedPromoteQuestTask : public QueuedPromoteReferencesTask {
 static_assert(sizeof(QueuedPromoteQuestTask) == 0x70, "QueuedPromoteQuestTask layout");
 static_assert(offsetof(QueuedPromoteQuestTask, refCount) == 0x08, "QueuedPromoteQuestTask layout");
 static_assert(offsetof(QueuedPromoteQuestTask, taskState) == 0x0C, "QueuedPromoteQuestTask layout");
-static_assert(offsetof(QueuedPromoteQuestTask, unk10) == 0x10, "QueuedPromoteQuestTask layout");
+static_assert(offsetof(QueuedPromoteQuestTask, priority) == 0x10, "QueuedPromoteQuestTask layout");
 static_assert(offsetof(QueuedPromoteQuestTask, refDataArray) == 0x18, "QueuedPromoteQuestTask layout");
 static_assert(offsetof(QueuedPromoteQuestTask, promotedRefsArray) == 0x30, "QueuedPromoteQuestTask layout");
 static_assert(offsetof(QueuedPromoteQuestTask, owner) == 0x48, "QueuedPromoteQuestTask layout");

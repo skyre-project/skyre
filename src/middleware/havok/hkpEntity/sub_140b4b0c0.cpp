@@ -50,18 +50,18 @@ static_assert(sizeof(Struct_140b4b0c0_o) == 0x270, "Struct_140b4b0c0_o layout");
 extern "C" void hkpWorldOperationUtil_updateIslandActiveState(void*, void*);  // 140b608c0
 extern "C" void hkpWorldOperationUtil_markIslandInactive(void*, hkpSimulationIsland*);  // 140b61da0
 extern "C" void sub_140b4b0c0(Struct_140b4b0c0* self) {
-    Struct_140b4b0c0_a* a = (Struct_140b4b0c0_a*)self->unk130;
+    Struct_140b4b0c0_a* a = (Struct_140b4b0c0_a*)self->simulationIsland;
     if (a != 0 && ((a->activeState >> 2) & 3) != 0) {
         int i = 0;
         if ((a->activationFlags & 0xc) != 0 || (a->activationFlags & 3) != 0) {
-            unsigned saved = ((Struct_140b4b0c0_unk10*)self->unk10)->lockCount;
-            ((Struct_140b4b0c0_unk10*)self->unk10)->lockCount = 0;
-            ((Struct_140b4b0c0_unk130*)self->unk130)->activationFlags &= 0xf3;
-            ((Struct_140b4b0c0_unk130*)self->unk130)->activationFlags = (((Struct_140b4b0c0_unk130*)self->unk130)->activationFlags & 0xfd) | 1;
-            hkpWorldOperationUtil_updateIslandActiveState(self->unk10, self->unk130);
-            ((Struct_140b4b0c0_unk10*)self->unk10)->lockCount = saved;
+            unsigned saved = ((Struct_140b4b0c0_unk10*)self->world)->lockCount;
+            ((Struct_140b4b0c0_unk10*)self->world)->lockCount = 0;
+            ((Struct_140b4b0c0_unk130*)self->simulationIsland)->activationFlags &= 0xf3;
+            ((Struct_140b4b0c0_unk130*)self->simulationIsland)->activationFlags = (((Struct_140b4b0c0_unk130*)self->simulationIsland)->activationFlags & 0xfd) | 1;
+            hkpWorldOperationUtil_updateIslandActiveState(self->world, self->simulationIsland);
+            ((Struct_140b4b0c0_unk10*)self->world)->lockCount = saved;
         }
-        hkpSimulationIsland* b = (hkpSimulationIsland*)self->unk130;
+        hkpSimulationIsland* b = (hkpSimulationIsland*)self->simulationIsland;
         if (b->entities.unk08 > 0) {
             long long* pp = (long long*)b->entities.unk00;
             do {
@@ -72,6 +72,6 @@ extern "C" void sub_140b4b0c0(Struct_140b4b0c0* self) {
                 o->unk26C = 0x7f7fffee;
             } while (i < b->entities.unk08);
         }
-        hkpWorldOperationUtil_markIslandInactive(self->unk10, b);
+        hkpWorldOperationUtil_markIslandInactive(self->world, b);
     }
 }

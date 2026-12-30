@@ -1067,27 +1067,27 @@ void** Explosion::ReleaseMembers() {
         while (this->targetListNext || *listHead) {
             Struct_1407e4090* bucket = (Struct_1407e4090*)*listHead;  // src: GUESS (low)
             if (bucket) {
-                unsigned long long i = (unsigned long long)bucket->unk10;  // src: GUESS (low)
+                unsigned long long i = (unsigned long long)bucket->listNext;  // src: GUESS (low)
                 while (i) {
-                    unsigned long long* nextSlot = (unsigned long long*)&((Struct_1407e4090*)i)->unk08;  // src: GUESS (low)
+                    unsigned long long* nextSlot = (unsigned long long*)&((Struct_1407e4090*)i)->listItem;  // src: GUESS (low)
                     i = *nextSlot;
                     *nextSlot = 0;
-                    unsigned long long node = (unsigned long long)bucket->unk10;  // src: GUESS (low)
+                    unsigned long long node = (unsigned long long)bucket->listNext;  // src: GUESS (low)
                     if (node) {
                         Explosion_FreeChildNodes((void*)node, 0);
                         operator_delete_sized((void*)node, 0x10);
                     }
-                    *(unsigned long long*)&bucket->unk10 = i;
+                    *(unsigned long long*)&bucket->listNext = i;
                 }
-                bucket->unk08 = 0;
-                Explosion_FreeChildNodes(&bucket->unk08, 0);
+                bucket->listItem = 0;
+                Explosion_FreeChildNodes(&bucket->listItem, 0);
                 operator_delete_sized(bucket, 0x18);
             }
             Struct_1407e5750* front = this->targetListNext;  // src: GUESS (low)
             if (front) {
-                this->targetListNext = front->unk08;
-                *listHead = (unsigned long long)front->unk00;
-                front->unk08 = 0;
+                this->targetListNext = front->next;
+                *listHead = (unsigned long long)front->target;
+                front->next = 0;
                 ClearSinglyLinkedList_e9a20(front, 0);
                 operator_delete_sized(front, 0x10);
                 goto LABEL_2;
@@ -1395,29 +1395,29 @@ void Explosion::Revert(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_PDB 
     while (this->targetListNext != 0 || this->targetList != 0) {
         Struct_1407e4090* blk = this->targetList;  // src: GUESS (medium) (current queue block)
         if (blk) {
-            Struct_1407e4090* next = (Struct_1407e4090*)blk->unk10;  // src: GUESS (medium) (head of node chain)
+            Struct_1407e4090* next = (Struct_1407e4090*)blk->listNext;  // src: GUESS (medium) (head of node chain)
             if (next) {
                 do {
-                    Struct_1407e5750* link = (Struct_1407e5750*)&next->unk08;  // src: GUESS (low) (next-pointer slot of node)
-                    next = link->unk00;
-                    link->unk00 = 0;
-                    char* node = (char*)blk->unk10;  // src: GUESS (medium) (node being freed)
+                    Struct_1407e5750* link = (Struct_1407e5750*)&next->listItem;  // src: GUESS (low) (next-pointer slot of node)
+                    next = link->target;
+                    link->target = 0;
+                    char* node = (char*)blk->listNext;  // src: GUESS (medium) (node being freed)
                     if (node) {
                         ((void* (*)(void** a1))Explosion_FreeChildNodes)((void**)node);
                         operator_delete_sized(node, 0x10);
                     }
-                    blk->unk10 = next;
+                    blk->listNext = next;
                 } while (next);
             }
-            blk->unk08 = 0;
-            ((void* (*)(void** a1))Explosion_FreeChildNodes)(&blk->unk08);
+            blk->listItem = 0;
+            ((void* (*)(void** a1))Explosion_FreeChildNodes)(&blk->listItem);
             operator_delete_sized(blk, 0x18);
         }
         Struct_1407e5750* pend = this->targetListNext;  // src: GUESS (medium) (pending block list head)
         if (pend) {
-            this->targetListNext = pend->unk08;
-            this->targetList = pend->unk00;
-            pend->unk08 = 0;
+            this->targetListNext = pend->next;
+            this->targetList = pend->target;
+            pend->next = 0;
             ClearNodeList_e9fd0((long long*)pend, 0, 0);
             operator_delete_sized(pend, 0x10);
         } else {

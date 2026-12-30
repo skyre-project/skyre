@@ -12,15 +12,15 @@ struct VATSCameraPlaybackState;
 
 struct Struct_14067d590 {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
+    void* commands;                           // 08  // src: GUESS (confidence: medium) (storage of the queued action array)
     uint32_t unk10;                           // 10  std::uint32_t
     unsigned char _pad_14[0x4];
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t commandCount;                    // 18  std::uint32_t  // src: GUESS (confidence: medium) (number of queued actions)
     unsigned char _pad_1C[0x4];
-    int32_t unk20;                            // 20  std::int32_t
+    int32_t mode;                             // 20  std::int32_t  // src: GUESS (confidence: medium) (playback mode compared with fixed numbers, zero is off)
     unsigned char _pad_24[0x4];
     void* unk28;                              // 28
-    VATSCameraPlaybackState* unk30;           // 30  (retail code: VATSCameraPlaybackState)
+    VATSCameraPlaybackState* cameraShot;      // 30  (retail code: VATSCameraPlaybackState)  // src: GUESS (confidence: medium) (camera shot asked for the target position)
     float unk38;                              // 38
     float unk3C;                              // 3C
     float unk40;                              // 40
@@ -37,19 +37,19 @@ struct Struct_14067d590 {
     float unk80;                              // 80
     float unk84;                              // 84
     unsigned char _pad_88[0x10];
-    void* unk98;                              // 98
+    void* target;                             // 98  // src: GUESS (confidence: medium) (counted reference of the target used for focus)
     unsigned char _pad_A0[0x8];
-    void* unkA8;                              // A8
+    void* attacker;                           // A8  // src: GUESS (confidence: medium) (counted reference, replaced by the stranger when needed)
     void* unkB0;                              // B0
 };
 
 static_assert(sizeof(Struct_14067d590) == 0xB8, "Struct_14067d590 layout");
-static_assert(offsetof(Struct_14067d590, unk08) == 0x08, "Struct_14067d590 layout");
+static_assert(offsetof(Struct_14067d590, commands) == 0x08, "Struct_14067d590 layout");
 static_assert(offsetof(Struct_14067d590, unk10) == 0x10, "Struct_14067d590 layout");
-static_assert(offsetof(Struct_14067d590, unk18) == 0x18, "Struct_14067d590 layout");
-static_assert(offsetof(Struct_14067d590, unk20) == 0x20, "Struct_14067d590 layout");
+static_assert(offsetof(Struct_14067d590, commandCount) == 0x18, "Struct_14067d590 layout");
+static_assert(offsetof(Struct_14067d590, mode) == 0x20, "Struct_14067d590 layout");
 static_assert(offsetof(Struct_14067d590, unk28) == 0x28, "Struct_14067d590 layout");
-static_assert(offsetof(Struct_14067d590, unk30) == 0x30, "Struct_14067d590 layout");
+static_assert(offsetof(Struct_14067d590, cameraShot) == 0x30, "Struct_14067d590 layout");
 static_assert(offsetof(Struct_14067d590, unk38) == 0x38, "Struct_14067d590 layout");
 static_assert(offsetof(Struct_14067d590, unk3C) == 0x3C, "Struct_14067d590 layout");
 static_assert(offsetof(Struct_14067d590, unk40) == 0x40, "Struct_14067d590 layout");
@@ -61,6 +61,6 @@ static_assert(offsetof(Struct_14067d590, unk79) == 0x79, "Struct_14067d590 layou
 static_assert(offsetof(Struct_14067d590, unk7C) == 0x7C, "Struct_14067d590 layout");
 static_assert(offsetof(Struct_14067d590, unk80) == 0x80, "Struct_14067d590 layout");
 static_assert(offsetof(Struct_14067d590, unk84) == 0x84, "Struct_14067d590 layout");
-static_assert(offsetof(Struct_14067d590, unk98) == 0x98, "Struct_14067d590 layout");
-static_assert(offsetof(Struct_14067d590, unkA8) == 0xA8, "Struct_14067d590 layout");
+static_assert(offsetof(Struct_14067d590, target) == 0x98, "Struct_14067d590 layout");
+static_assert(offsetof(Struct_14067d590, attacker) == 0xA8, "Struct_14067d590 layout");
 static_assert(offsetof(Struct_14067d590, unkB0) == 0xB0, "Struct_14067d590 layout");

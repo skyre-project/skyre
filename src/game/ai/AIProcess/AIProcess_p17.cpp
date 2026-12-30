@@ -3066,7 +3066,7 @@ void AIProcess::ProcessResponse(Opaque_14070abf0_ptrArg__p* ptrArg__p, Actor* re
         if (smartPtr.p) {
             if (DialogueItem_GetCurrentResponse((DialogueItem*)smartPtr.p)) {
                 Struct_14068ddc0* topicName = DialogueItem_GetCurrentResponse((DialogueItem*)smartPtr.p);  // src: GUESS (low) [retyped topicName -> Struct_14068ddc0: GUESS (confidence: low), read off the code]
-                const char* str = topicName->unk00 ? (const char*)topicName->unk00 : str_Empty_19;
+                const char* str = topicName->responseText ? (const char*)topicName->responseText : str_Empty_19;
                 BSFixedString_write((u64*)&this->high->voiceSubtitle, str);
             }
 
@@ -3442,8 +3442,8 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
             if (byForm) {
                 Struct_140710480* ent = (Struct_140710480*)inv->GetInventoryItem(key, 0);  // src: GUESS (low) (inventory entry)
                 item = (char*)ent;
-                if (ent && ent->unk00)
-                    found = (char*)ent->unk00;
+                if (ent && ent->item)
+                    found = (char*)ent->item;
             } else {
                 found = InventoryChanges_GetObjectbyPackObjType((char*)inv, kind, &cnt);
             }
@@ -3708,10 +3708,10 @@ void AIProcess::ProcessAlarm_High(Actor* actor) {
             if (finished) {
                 allDone = false;
             } else {
-                unsigned alarmSourceHandle = e->unk0C;  // src: GUESS (low)
+                unsigned alarmSourceHandle = e->criminalHandle;  // src: GUESS (low)
                 char* other = nullptr;  // rbp-0x19  // src: GUESS (medium)
                 BSPointerHandleManagerInterface_GetSmartPointer_676c0(&alarmSourceHandle, &other);
-                const unsigned kind = e->unk04;  // src: GUESS (medium)
+                const unsigned kind = e->crimeType;  // src: GUESS (medium)
                 if (kind <= 1 && other == g_pPlayer) {
                     TESObjectREFR* loc = (TESObjectREFR*)(e->unk40);  // src: GUESS (medium)
                     TESFaction* locForm = (TESFaction*)((loc && loc->formType == 0xB) ? (char*)loc : nullptr);  // src: GUESS (medium)
@@ -3732,7 +3732,7 @@ void AIProcess::ProcessAlarm_High(Actor* actor) {
                     ReleaseRef(other);
             }
             if (!started) {
-                if ((int)e->unk04 <= 2)
+                if ((int)e->crimeType <= 2)
                     started = ((bool (*)(Actor* actor, char* target, unsigned char a3))Actor_IsHostileToActorWithThreshold)(actor, (char*)target, 0xFF);
                 else if (who == (char*)actor)
                     started = true;
@@ -4062,8 +4062,8 @@ void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
             BSPointerHandleManagerInterface_GetSmartPointer(&this->arrestTarget, (Struct_14017be10*)&other);
             if (entry) {
                 BaseExtraList* extra = nullptr;
-                if (entry->unk08)
-                    extra = (BaseExtraList*)*(void**)entry->unk08;
+                if (entry->extraLists)
+                    extra = (BaseExtraList*)*(void**)entry->extraLists;
                 unsigned formId = 0;
                 if (extra) {
                     char tmp[8];
@@ -4088,24 +4088,24 @@ void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
                             ReleaseRef_1407121d0(other);
                         goto done;
                     }
-                    TESBoundObject* item = (TESBoundObject*)(entry->unk00);
+                    TESBoundObject* item = (TESBoundObject*)(entry->item);
                     Actor_PutItemInReference(actor, item, extra, src, pkg->GetInitialTargetCount(), formId);
                 } else {
-                    if (entry->unk08)
-                        extra = (BaseExtraList*)*(void**)entry->unk08;
+                    if (entry->extraLists)
+                        extra = (BaseExtraList*)*(void**)entry->extraLists;
                     Opaque_1407121d0_cd* cd = (Opaque_1407121d0_cd*)(pkgTarget ? PickContainerData((char*)pkgTarget, other) : nullptr);
                     int count = pkg->GetInitialTargetCount();
                     HighProcessData* hi = this->high;
                     if (!hi->stop) {
                         hi->stop = 1;
-                        AIProcess_FindSpecialIdletoPlay(this, actor, 0x40, entry->unk00, nullptr);
+                        AIProcess_FindSpecialIdletoPlay(this, actor, 0x40, entry->item, nullptr);
                         FreeItemEntry((char**)entry);
                         if (other)
                             ReleaseRef_1407121d0(other);
                         goto done;
                     }
                     char out[4];
-                    actor->DropObject((unsigned int*)out, (TESForm*)(entry->unk00), (char*)extra, count, (long long)cd, (long long)nullptr);
+                    actor->DropObject((unsigned int*)out, (TESForm*)(entry->item), (char*)extra, count, (long long)cd, (long long)nullptr);
                 }
                 this->high->stop = 0;
                 FreeItemEntry((char**)entry);
@@ -4126,13 +4126,13 @@ void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
                             operator_delete_sized(*cur, 0x28);
                         *cur = nullptr;
                         if (src && src->GetContainer()) {
-                            Actor_PutItemInReference(actor, (TESBoundObject*)(e->unk00), extra, src, pkg->GetInitialTargetCount(), formId);
+                            Actor_PutItemInReference(actor, (TESBoundObject*)(e->item), extra, src, pkg->GetInitialTargetCount(), formId);
                         } else {
-                            if (e->unk08)
-                                extra = (BaseExtraList*)*(void**)e->unk08;
+                            if (e->extraLists)
+                                extra = (BaseExtraList*)*(void**)e->extraLists;
                             Opaque_1407121d0_cd2* containerDataTwo = (Opaque_1407121d0_cd2*)(pkgTarget ? PickContainerData((char*)pkgTarget, other) : nullptr);
                             char out2[4];
-                            actor->DropObject((unsigned int*)out2, (TESForm*)(e->unk00), (char*)extra, pkg->GetInitialTargetCount(), (long long)containerDataTwo, (long long)nullptr);
+                            actor->DropObject((unsigned int*)out2, (TESForm*)(e->item), (char*)extra, pkg->GetInitialTargetCount(), (long long)containerDataTwo, (long long)nullptr);
                         }
                         FreeItemEntry((char**)e);
                     }
@@ -4241,7 +4241,7 @@ void AIProcess::ProcessEat_High(Actor* actor /* src: GUESS (high) (a2, actor the
 
     Struct_140464650* found = (Struct_140464650*)Actor_GetBestFood(actor);
     if (found)
-        this->itemBeingUsed = found->unk00;
+        this->itemBeingUsed = found->item;
     Struct_1407135d0_target* target = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&target);
 
@@ -4351,8 +4351,8 @@ void AIProcess::ProcessEat_High(Actor* actor /* src: GUESS (high) (a2, actor the
         if (lifeState == 3) {
             ExtraDataList* extra = nullptr;
             if (found) {
-                this->itemBeingUsed = found->unk00;
-                Struct_14072c6b0* p = found->unk08;
+                this->itemBeingUsed = found->item;
+                Struct_14072c6b0* p = found->extraLists;
                 if (p)
                     extra = (ExtraDataList*)p->unk00;
             }
@@ -4438,7 +4438,7 @@ void AIProcess::ProcessEat_High(Actor* actor /* src: GUESS (high) (a2, actor the
                 MiddleHighProcessData* mh = this->middleHigh;
                 if (!mh->refListChairBed.next && !mh->refListChairBed.item) {
                     if (found) {
-                        this->itemBeingUsed = found->unk00;
+                        this->itemBeingUsed = found->item;
                         ActorEquipManager_EquipObject_dc220((Struct_1406de5c0*)ActorEquipManager_pInstance, actor, (Struct_1406c93b0*)found, 1, (long long)nullptr);
                     }
                     AIProcess_SetCurrentActionComplete(this, true);

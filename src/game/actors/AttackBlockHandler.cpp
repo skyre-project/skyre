@@ -77,17 +77,17 @@ char AttackBlockHandler::ProcessButtonEvent_1407b3c80(ButtonEvent* p /* src: GUE
     if (eventValue != 0.0f && event->heldDownSecs == 0.0f) {
         PlayerControls_DoAction((long long)PlayerControls_pInstance, 0x2d, 2);
         global = g_pPlayer;
-        if ((global->actorState2.weaponState & 0x100) == 0 && *(int*)&this->unk7C[32] == 0) {
-            *(int*)&this->unk7C[32] = 1;
-            *(char**)&this->unk7C[44] = Setting_fInitialPowerAttackDelay_Controls;
-            *(char**)&this->unk7C[52] = Setting_fSubsequentPowerAttackDelay_Controls;
+        if ((global->actorState2.weaponState & 0x100) == 0 && *(int*)&this->powerAttackState[32] == 0) {
+            *(int*)&this->powerAttackState[32] = 1;
+            *(char**)&this->powerAttackState[44] = Setting_fInitialPowerAttackDelay_Controls;
+            *(char**)&this->powerAttackState[52] = Setting_fSubsequentPowerAttackDelay_Controls;
             result = (char)(uintptr_t)Setting_fSubsequentPowerAttackDelay_Controls;
         } else {
             result = (char)(uintptr_t)global;
         }
         return result;
     }
-    if (*(int*)&this->unk7C[32] == 1 && eventValue != 0.0f) {
+    if (*(int*)&this->powerAttackState[32] == 1 && eventValue != 0.0f) {
         if (event->heldDownSecs >= 0.0f)
             AttackBlockHandler_HandlePowerAttacks(this, event->heldDownSecs);
         return result;
@@ -97,8 +97,8 @@ char AttackBlockHandler::ProcessButtonEvent_1407b3c80(ButtonEvent* p /* src: GUE
     if (!(event->heldDownSecs >= 0.0f))
         return result;
     long long ret = PlayerControls_DoAction((long long)PlayerControls_pInstance, 0x2f, 2);  // src: GUESS (low)
-    if (*(int*)&this->unk7C[32] == 1) {
-        *(long long*)&this->unk7C[32] = 0;
+    if (*(int*)&this->powerAttackState[32] == 1) {
+        *(long long*)&this->powerAttackState[32] = 0;
         return 0;
     }
     return ret;
@@ -226,13 +226,13 @@ void AttackBlockHandler::HandleMagicEvent(ButtonEvent* buttonEvent /* src: GUESS
 namespace {
 // the power attack delay settings: the first one is at +A8, the later ones at +B0
 FloatSetting_1407b41f0* FirstDelay_1407b41f0(AttackBlockHandler* self) {
-    return *(FloatSetting_1407b41f0**)&self->unk7C[44];
+    return *(FloatSetting_1407b41f0**)&self->powerAttackState[44];
 }
 FloatSetting_1407b41f0* NextDelay_1407b41f0(AttackBlockHandler* self) {
-    return *(FloatSetting_1407b41f0**)&self->unk7C[52];
+    return *(FloatSetting_1407b41f0**)&self->powerAttackState[52];
 }
 unsigned PowerAttackCount_1407b41f0(AttackBlockHandler* self) {
-    return *(unsigned int*)&self->unk7C[36];
+    return *(unsigned int*)&self->powerAttackState[36];
 }
 }
 
@@ -249,7 +249,7 @@ void AttackBlockHandler::HandlePowerAttacks(float value /* src: GUESS (medium) *
     if ((PowerAttackCount_1407b41f0(this) == 0 && time > FirstDelay_1407b41f0(this)->value) ||
         (PowerAttackCount_1407b41f0(this) != 0 && time > NextDelay_1407b41f0(this)->value)) {
         int eventId = 0x174;  // src: GUESS (medium)
-        switch (*(int*)&this->unk7C[32]) {
+        switch (*(int*)&this->powerAttackState[32]) {
         case 1:
             eventId = 0x45;
             break;
@@ -261,6 +261,6 @@ void AttackBlockHandler::HandlePowerAttacks(float value /* src: GUESS (medium) *
             break;
         }
         PlayerControls_DoAction((long long)PlayerControls_pInstance, eventId, 2);
-        ++*(unsigned int*)&this->unk7C[36];
+        ++*(unsigned int*)&this->powerAttackState[36];
     }
 }

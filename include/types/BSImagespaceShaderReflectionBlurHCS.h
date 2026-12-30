@@ -74,7 +74,7 @@ static_assert(offsetof(BSImagespaceShaderReflectionBlurHCS, effectParams) == 0xB
 static_assert(offsetof(BSImagespaceShaderReflectionBlurHCS, effectTextures) == 0xD0, "BSImagespaceShaderReflectionBlurHCS layout");
 static_assert(offsetof(BSImagespaceShaderReflectionBlurHCS, effectInputs) == 0xE8, "BSImagespaceShaderReflectionBlurHCS layout");
 static_assert(offsetof(BSImagespaceShaderReflectionBlurHCS, effectOutput) == 0x100, "BSImagespaceShaderReflectionBlurHCS layout");
-static_assert(offsetof(BSImagespaceShaderReflectionBlurHCS, unk88) == 0x118, "BSImagespaceShaderReflectionBlurHCS layout");
+static_assert(offsetof(BSImagespaceShaderReflectionBlurHCS, usesDynamicResolution) == 0x118, "BSImagespaceShaderReflectionBlurHCS layout");
 static_assert(offsetof(BSImagespaceShaderReflectionBlurHCS, pad89) == 0x119, "BSImagespaceShaderReflectionBlurHCS layout");
 static_assert(offsetof(BSImagespaceShaderReflectionBlurHCS, pad8A) == 0x11A, "BSImagespaceShaderReflectionBlurHCS layout");
 static_assert(offsetof(BSImagespaceShaderReflectionBlurHCS, pad8C) == 0x11C, "BSImagespaceShaderReflectionBlurHCS layout");

@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_141177850_entry) == 0x10, "Struct_141177850_entry la
 extern "C" long long sub_141177850(Struct_1411758a0* table /* src: GUESS (medium) */,
                                    unsigned int* query /* src: GUESS (medium) */,
                                    s64 target /* src: GUESS (medium) */) {
-    unsigned int count = table->unk08;  // src: GUESS (medium) table size, reused as loop counter
+    unsigned int count = table->capacity;  // src: GUESS (medium) table size, reused as loop counter
     long long result = 0;  // src: GUESS (medium) found slot address
     unsigned int lowKey = *query;  // src: GUESS (medium) low 32 bits of the u64 key
     long long* entries = (long long*)table->unk00;  // src: GUESS (medium) entry pointer array

@@ -1988,7 +1988,7 @@ void ShaderReferenceEffect::StartParticleShaders() {
                             BSModelDB_ReleaseEntry(nullptr);
 
                             if (chosen) {
-                                NiAVObject* chosenModel = (NiAVObject*)chosen->unk28;
+                                NiAVObject* chosenModel = (NiAVObject*)chosen->resource;
                                 if (chosenModel) {
                                     CloneParams cp;
                                     cp.a1 = 0;

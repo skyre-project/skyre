@@ -1433,7 +1433,7 @@ void UI_detailsPage::ShowCreationsRequestError(int errorCode /* src: GUESS (medi
 void UI_detailsPage::ResetSelection() {
     SKD_FN(1415c7ab0);
     UI_detailsPage* self /* src: GUESS (medium) */ = this;
-    self->downloadProgressBar->unk70 = 0;
+    self->downloadProgressBar->isVisible = 0;
     I_detailsPage_SetFocused(self->imageScroller, 0);
     unsigned slotIndex = self->selectedIndex;  // src: GUESS (low) index into the 4-entry table at +0x70
     if ((int)slotIndex < 4)
@@ -1625,9 +1625,9 @@ long long UI_detailsPage::Shutdown() {
         vcall = (void (*)(void*))(*(void***)handler)[2];
         // Known singleton type: release its two members directly instead of the generic vcall.
         if (*(char**)handler == DownloadProgressBar_vftable) {
-            if (handler->unk70) {
-                (*(void (**)(void*))(*(char**)handler->unk58 + 0x10))(handler->unk58);
-                handler->unk60->vf2();
+            if (handler->isVisible) {
+                (*(void (**)(void*))(*(char**)handler->backgroundImage + 0x10))(handler->backgroundImage);
+                handler->fillImage->vf2();
             }
         } else {
             vcall(this->downloadProgressBar);
@@ -2575,8 +2575,8 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
         __m128 r2e0 = kVec4_0_0_250_80;
         likes->UI_element::Construct(this->authorLikesSizer, 0, (const float*)&r2e0);
         *(void**)likes = vtbl_141b58118;
-        likes->unk58 = AllocImage3_MM(likes);
-        likes->unk60 = (UI_Text3*)AllocText3(likes, &strTmp, &rectTmp);
+        likes->icon = AllocImage3_MM(likes);
+        likes->label = (UI_Text3*)AllocText3(likes, &strTmp, &rectTmp);
         likes->unk50 = 0x10;
     } else {
         likes = nullptr;
@@ -2644,17 +2644,17 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
         dlBar->UI_element::Construct(this, 0, (const float*)&barRect);
         *(void**)dlBar = vtbl_141b582f0;
         dlBar->unk68 = 0;
-        dlBar->unk6C = 0x44D84000;
-        dlBar->unk70 = 0;
+        dlBar->barWidth = 0x44D84000;
+        dlBar->isVisible = 0;
         Struct_1415cc240_bs* bs = (Struct_1415cc240_bs*)&dlBar->unk78;
         bs->text = 0;
         bs->textLength = 0;
         BSString_Set_0d710((BSStr*)bs, str_Empty_19, 0);
-        Struct_1415cc240_da* da = (Struct_1415cc240_da*)&dlBar->unk88;
+        Struct_1415cc240_da* da = (Struct_1415cc240_da*)&dlBar->callbacks;
         BSTArrayHeapAllocator_ctor((char*)da);
         BSTArrayBase_ctor((char*)&da->count);
-        dlBar->unk58 = AllocImage3_Heap(dlBar);
-        dlBar->unk60 = (UI_image*)AllocImage3_Heap(dlBar);
+        dlBar->backgroundImage = AllocImage3_Heap(dlBar);
+        dlBar->fillImage = (UI_image*)AllocImage3_Heap(dlBar);
     } else {
         dlBar = nullptr;
     }

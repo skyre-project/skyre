@@ -23,13 +23,13 @@ extern "C" void Json_BuiltStyledStreamWriter_writeValue_92680(Json__BuiltStyledS
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140a91490(Json__BuiltStyledStreamWriter* self, long long root /* name src: FO4_PDB */, long long sout /* name src: FO4_PDB */) {
-    *(char*)&self->unkD8 &= 0xfe;
+    *(char*)&self->stateFlags &= 0xfe;
     Struct_140a91490_rdi* rdi = (Struct_140a91490_rdi*)&self->indentString;
-    *(char*)&self->unkD8 |= 2;
+    *(char*)&self->stateFlags |= 2;
     *(long long*)&self->sout = sout;
     std_string_assign_0d1b0((long long*)rdi, str_Empty_19, 0);
     Json_BuiltStyledStreamWriter_writeCommentBeforeValue(self, root);
-    unsigned char stateFlags = (unsigned char)(char)self->unkD8;
+    unsigned char stateFlags = (unsigned char)(char)self->stateFlags;
     if ((stateFlags & 2) == 0 && self->indentationSize) {
         void* soutRef = std_write_78a60(self->sout, 0xa);
         unsigned long long r8 = rdi->unk10;
@@ -37,9 +37,9 @@ extern "C" long long sub_140a91490(Json__BuiltStyledStreamWriter* self, long lon
         if (rdi->unk18 >= 0x10)
             p = (char*)rdi->unk00;
         std_Insert_string(soutRef, p, r8);
-        stateFlags = (unsigned char)(char)self->unkD8;
+        stateFlags = (unsigned char)(char)self->stateFlags;
     }
-    self->unkD8 = (char)(stateFlags | 2);
+    self->stateFlags = (char)(stateFlags | 2);
     Json_BuiltStyledStreamWriter_writeValue_93840(self, root);
     Json_BuiltStyledStreamWriter_writeValue_92680(self, root);
     char* q = (char*)&self->unkB8;

@@ -152,7 +152,7 @@ extern "C" uint64_t sub_140599ee0(Struct_140588f30* idVector /* src: GUESS (low)
     EntryArray arr;
 
     unsigned int i = 0;
-    if (((int64_t)((uint64_t)idVector->unk08 - (uint64_t)idVector->unk00) >> 3) != 0) {
+    if (((int64_t)((uint64_t)idVector->end - (uint64_t)idVector->begin) >> 3) != 0) {
         do {
             if (ContentIdVector_GetAt(idVector, i, cur.buf)) {
                 bool skip;
@@ -194,7 +194,7 @@ extern "C" uint64_t sub_140599ee0(Struct_140588f30* idVector /* src: GUESS (low)
                 }
             }
             ++i;
-        } while ((uint64_t)i < (uint64_t)((int64_t)((uint64_t)idVector->unk08 - (uint64_t)idVector->unk00) >> 3));
+        } while ((uint64_t)i < (uint64_t)((int64_t)((uint64_t)idVector->end - (uint64_t)idVector->begin) >> 3));
         result = 0xFFFFFFFFFFFFFFFFULL;
     }
 

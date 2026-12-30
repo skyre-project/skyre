@@ -12,17 +12,17 @@
 struct Struct_140508860 {
     uint32_t unk00;                           // 00  std::uint32_t
     unsigned char _pad_4[0x8];
-    uint32_t unk0C;                           // 0C  std::uint32_t
-    uint64_t unk10;                           // 10  std::uint64_t
+    uint32_t stateAndRefCount;                // 0C  std::uint32_t  // src: GUESS (confidence: medium) (state in the top bits, changed with atomic exchange)
+    uint64_t loadJob;                         // 10  std::uint64_t  // src: GUESS (confidence: medium) (work block taken and cleared when the job finishes)
     unsigned char _pad_18[0x8];
-    void* unk20;                              // 20
-    uint8_t unk28;                            // 28  std::uint8_t
+    void* stream;                             // 20  // src: GUESS (confidence: low) (counted object kept for reuse by later requests)
+    uint8_t texture;                          // 28  std::uint8_t  // src: GUESS (confidence: medium) (reference that gets the created source texture)
     unsigned char _pad_29[0x7];
 };
 
 static_assert(sizeof(Struct_140508860) == 0x30, "Struct_140508860 layout");
 static_assert(offsetof(Struct_140508860, unk00) == 0x00, "Struct_140508860 layout");
-static_assert(offsetof(Struct_140508860, unk0C) == 0x0C, "Struct_140508860 layout");
-static_assert(offsetof(Struct_140508860, unk10) == 0x10, "Struct_140508860 layout");
-static_assert(offsetof(Struct_140508860, unk20) == 0x20, "Struct_140508860 layout");
-static_assert(offsetof(Struct_140508860, unk28) == 0x28, "Struct_140508860 layout");
+static_assert(offsetof(Struct_140508860, stateAndRefCount) == 0x0C, "Struct_140508860 layout");
+static_assert(offsetof(Struct_140508860, loadJob) == 0x10, "Struct_140508860 layout");
+static_assert(offsetof(Struct_140508860, stream) == 0x20, "Struct_140508860 layout");
+static_assert(offsetof(Struct_140508860, texture) == 0x28, "Struct_140508860 layout");

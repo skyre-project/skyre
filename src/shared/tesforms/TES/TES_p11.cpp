@@ -284,12 +284,12 @@ void TES::AddTemporaryParticleObjectToCache(void* src__p) {
     RefObj* src = (RefObj*)src__p;
     if (src == 0) return;
     TagScope tag(0x5f);
-    for (u64* entry = (u64*)this->unk290.__vftable; entry != 0; entry = (u64*)((Struct_TES_unk290___vftable*)entry)->unk10)  // src: GUESS (medium) list walk
+    for (u64* entry = (u64*)this->systemEventAdapter.__vftable; entry != 0; entry = (u64*)((Struct_TES_unk290___vftable*)entry)->unk10)  // src: GUESS (medium) list walk
         if ((RefObj*)entry[0] == src) return;
     RegNode* node = new RegNode();  // src: GUESS (medium) new list node
     assignRef((RefObj**)node, src);
-    node->next = (u64)this->unk290.__vftable;
-    this->unk290.__vftable = node;
+    node->next = (u64)this->systemEventAdapter.__vftable;
+    this->systemEventAdapter.__vftable = node;
     RefObj** tbl = 0;  // src: GUESS (medium) per-slot ref table
     u64* blk = (u64*)MMAlloc(0x20);  // src: GUESS (medium) table block, header word = count 3
     if (blk) {

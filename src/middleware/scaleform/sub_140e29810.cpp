@@ -146,8 +146,8 @@ inline double sc(int v, float s) { return (float)v * s; }
 
 extern "C" void sub_140e29810(Struct_140e29810_self* self, Struct_140e05a40* ctx, int tag, int len, char withStyles, Struct_140e29810_fills* fills, Struct_140e279d0* lines,
                               char* heap) {
-    if (!heap) heap = ((Struct_140e29810_unk38*)ctx->unk38)->pathAllocator;
-    Struct_140e29810_parent* parent = (Struct_140e29810_parent*)ctx->unk3E8;
+    if (!heap) heap = ((Struct_140e29810_unk38*)ctx->loadTaskData)->pathAllocator;
+    Struct_140e29810_parent* parent = (Struct_140e29810_parent*)ctx->overrideStream;
     if (!parent) parent = (Struct_140e29810_parent*)((Struct_140e29810_ctx*)ctx)->stream;
 
     int consumed = 0;
@@ -183,7 +183,7 @@ extern "C" void sub_140e29810(Struct_140e29810_self* self, Struct_140e05a40* ctx
             hdr |= 1;
             total += 2;
         }
-        if (lines && lines->unk08) {
+        if (lines && lines->lineStyleCount) {
             hdr |= 2;
             total += 2;
         }
@@ -204,7 +204,7 @@ extern "C" void sub_140e29810(Struct_140e29810_self* self, Struct_140e05a40* ctx
         data += 2;
     }
     if (hdr & 2) {
-        unsigned long long c = lines->unk08;
+        unsigned long long c = lines->lineStyleCount;
         data[0] = c;
         data[1] = (c >> 8) & 0x7f;
         data += 2;
@@ -218,12 +218,12 @@ extern "C" void sub_140e29810(Struct_140e29810_self* self, Struct_140e05a40* ctx
         self->shapeFlags |= 2;
     }
     void* file = parent->file;
-    void* heap38 = ((Struct_140e29810_unk38*)ctx->unk38)->heap;
+    void* heap38 = ((Struct_140e29810_unk38*)ctx->loadTaskData)->heap;
     void* handle = GFxStream_GetPLog((char*)parent);
     alignas(16) char strm[0x270];  // nested GFx stream over the copied records (one stack object)
     GFxStream_ctor_77e70(strm, data, shapeLen, heap38, handle, file);
     ((Struct_140e29810_strm*)strm)->unusedBits = 0;
-    ctx->unk3E8 = strm;
+    ctx->overrideStream = strm;
 
     int fillBits = GFxStream_ReadUInt(strm, 4);
     int lineBits = GFxStream_ReadUInt(strm, 4);
@@ -292,7 +292,7 @@ extern "C" void sub_140e29810(Struct_140e29810_self* self, Struct_140e05a40* ctx
                 }
                 edges = 0;
                 fillBase = fills ? (int)fills->styleCount : 0;
-                lineBase = lines ? (int)lines->unk08 : 0;
+                lineBase = lines ? (int)lines->lineStyleCount : 0;
                 int fEnd = GFx_ReadFillStyles((char*)fills, ctx, tag);
                 int fPos = tell(strm);
                 int lEnd = GFx_ReadLineStyles(lines, ctx, tag);
@@ -407,7 +407,7 @@ extern "C" void sub_140e29810(Struct_140e29810_self* self, Struct_140e05a40* ctx
     }
 
     self->buffer = buf;
-    ctx->unk3E8 = nullptr;
+    ctx->overrideStream = nullptr;
     unsigned char fl = self->shapeFlags & 0xfe;
     self->shapeFlags = fl;
     if (fills) {
@@ -423,8 +423,8 @@ extern "C" void sub_140e29810(Struct_140e29810_self* self, Struct_140e05a40* ctx
     if (self->shapeFlags & 0x40) {  // track the widest line style
         float mw = 1.0f;
         if (lines) {
-            unsigned long long n = lines->unk08;
-            const Struct_140e29810_e* e = (Struct_140e29810_e*)lines->unk00;
+            unsigned long long n = lines->lineStyleCount;
+            const Struct_140e29810_e* e = (Struct_140e29810_e*)lines->lineStyles;
             for (unsigned long long i = 0; i < n; ++i, ++e) {
                 float v = (e->miterLimit * 0.1f) * (float)e->lineWidth;
                 mw = mw > v ? mw : v;

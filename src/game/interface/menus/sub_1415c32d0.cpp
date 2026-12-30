@@ -62,7 +62,7 @@ extern "C" void sub_1415c32d0(Likes* self) {
         }
         entry = (Struct_1415c32d0_entry*)entry->next;
     }
-    Struct_1415c32d0_widget* widget = (Struct_1415c32d0_widget*)self->unk58;  // src: GUESS (medium) (image widget owned by self)
+    Struct_1415c32d0_widget* widget = (Struct_1415c32d0_widget*)self->icon;  // src: GUESS (medium) (image widget owned by self)
     float rect[4] = {0.0f, 0.0f, 50.0f, 50.0f};  // src: GUESS (medium) (left, top, right, bottom)
     widget->layoutObj = (long long)layoutObj;
     if (layoutObj != 0) {
@@ -70,7 +70,7 @@ extern "C" void sub_1415c32d0(Likes* self) {
         rect[2] = layoutObj->width;
     }
     ((void (*)(void*, void*))((void**)widget->unk00)[0x40 / 8])(widget, rect);
-    widget = (Struct_1415c32d0_widget*)self->unk58;
+    widget = (Struct_1415c32d0_widget*)self->icon;
     float rect2[4] = {0.0f, 0.0f, 50.0f, 50.0f};  // src: GUESS (low) (fallback rectangle for non-image widgets)
     if ((void*)widget->unk00 == (void*)vtbl_141b59880) {
         *(long long*)&widget->left = 0;
@@ -78,7 +78,7 @@ extern "C" void sub_1415c32d0(Likes* self) {
         widget->bottom = 50.0f;
     } else {
         ((void (*)(void*, void*))((void**)widget->unk00)[8])(widget, rect2);
-        widget = (Struct_1415c32d0_widget*)self->unk58;
+        widget = (Struct_1415c32d0_widget*)self->icon;
     }
     if ((void*)widget->unk00 == (void*)vtbl_141b59880) {
         float dx = 28.0f - (widget->top + widget->bottom) * 0.5f;  // src: GUESS (medium) (centering offset x)
@@ -91,15 +91,15 @@ extern "C" void sub_1415c32d0(Likes* self) {
         ((void (*)(void*))((void**)widget->unk00)[7])(widget);
     }
     // layoutObj is reused here for the owner object at self+0x60
-    layoutObj = (Struct_1415c32d0_layoutObj*)self->unk60;
+    layoutObj = (Struct_1415c32d0_layoutObj*)self->label;
     if (layoutObj->isUpperCase != 0) {
         if (layoutObj->textLayout != 0) GRefCountNTSImpl_Release((void*)layoutObj->textLayout);
         layoutObj->textLayout = 0;
         layoutObj->isUpperCase = 0;
     }
     float rect3[4] = {60.0f, 0.0f, 240.0f, 80.0f};  // src: GUESS (medium) (layout vector re-applied to self+0x60)
-    ((void (*)(void*, void*))((void**)*(void**)self->unk60)[0x40 / 8])(self->unk60, rect3);
-    layoutObj = (Struct_1415c32d0_layoutObj*)self->unk60;
+    ((void (*)(void*, void*))((void**)*(void**)self->label)[0x40 / 8])(self->label, rect3);
+    layoutObj = (Struct_1415c32d0_layoutObj*)self->label;
     if (layoutObj->fontSize != 43.0f) {
         if (layoutObj->textLayout != 0) GRefCountNTSImpl_Release((void*)layoutObj->textLayout);
         layoutObj->textLayout = 0;

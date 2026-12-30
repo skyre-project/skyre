@@ -94,9 +94,9 @@ struct Ref {
 }
 extern "C" void sub_1407ef110(Struct_1407ed000* self, Struct_1407ef110_query* query /* src: GUESS (medium) */) {
     LockGuard lk((char*)((Struct_1407ef110_self*)self)->lock);
-    unsigned count = self->unk20;  // src: GUESS (medium)
+    unsigned count = self->handleCount;  // src: GUESS (medium)
     if (count) {
-        unsigned* it = ((unsigned int*)self->unk10);  // src: GUESS (medium)
+        unsigned* it = ((unsigned int*)self->handles);  // src: GUESS (medium)
         unsigned* end = it + count;  // src: GUESS (medium)
         for (; it != end; ++it) {
             unsigned handle = *it;  // src: GUESS (medium)

@@ -160,13 +160,13 @@ L18: {
     Struct_140d95db0* curNode = (Struct_140d95db0*)((Struct_140d95db0_self_unk118*)self->textDocView)->editorKit;  // src: GUESS (medium)
     unsigned char stateByte;  // src: GUESS (medium)
     if (curNode)
-        stateByte = *(unsigned char*)&curNode->unk88;
+        stateByte = *(unsigned char*)&curNode->editorFlags;
     else
         stateByte = ((Struct_140d95db0_self_unk110*)self->textDefinition)->editFlags >> 3;
     unsigned long long result = stateByte;  // src: GUESS (medium)
     if ((stateByte & 1) == 0 ||
         (!curNode ? (result = ((Struct_140d95db0_self_unk110*)self->textDefinition)->editFlags >> 5)
-                  : (result = curNode->unk88 >> 1),
+                  : (result = curNode->editorFlags >> 1),
          (result & 1) != 0)) {
         if (mode == 1) {
             if (curNode) {

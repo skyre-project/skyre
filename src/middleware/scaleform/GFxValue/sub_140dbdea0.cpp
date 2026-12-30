@@ -43,7 +43,7 @@ extern "C" char sub_140dbdea0(GASFnCall* object /* src: GUESS (low) */) {
     char* unk10 = (char*)(void*)object->ThisPtr;
     unsigned int keyboardIndex = 0;
     Struct_140d192f0* unk30 = (Struct_140d192f0*)object->Env;
-    if (((Struct_140dbdea0_unkF0*)unk30->unkF0)->unk558 == 1 && (*(int*)(uint32_t*)&object->NArgs) >= 1) {
+    if (((Struct_140dbdea0_unkF0*)unk30->stringContext)->unk558 == 1 && (*(int*)(uint32_t*)&object->NArgs) >= 1) {
         char* argumentSlot = (char*)GASFnCall_Arg(object, 0);
         keyboardIndex = GASValue_ToUInt32(argumentSlot, (char*)unk30);
     }

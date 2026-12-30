@@ -11,9 +11,9 @@ extern "C" Struct_140aa2e30* sub_140aa2e30(hkLifoAllocator* self, s64 slabAlloca
         r->unk00 = 0;
         r->unk08 = 0;
         r->unk0C = 0x80000000u;
-        r->unk10 = 0;
+        r->slabs = 0;
         r->unk18 = 0;
-        r->unk1C = 0x80000000u;
+        r->slabCapacity = 0x80000000u;
         r->unk20 = 0;
     } else {
         r = 0;

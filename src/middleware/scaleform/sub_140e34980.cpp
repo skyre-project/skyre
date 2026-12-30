@@ -28,12 +28,12 @@ static_assert(sizeof(Struct_140e34980_entries) == 0x10, "Struct_140e34980_entrie
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140e34980(Struct_140e34760* table /* src: GUESS (medium) */) {
-    Struct_140e34980_entries* entries = (Struct_140e34980_entries*)table->unk00;  // src: GUESS (medium)
+    Struct_140e34980_entries* entries = (Struct_140e34980_entries*)table->table;  // src: GUESS (medium)
     if (entries) {
         long long offset = 0;  // src: GUESS (medium)
         long long count = entries->unk08 + 1;  // src: GUESS (medium)
         do {
-            char* entryBase = (char*)table->unk00;  // src: GUESS (medium)
+            char* entryBase = (char*)table->table;  // src: GUESS (medium)
             if (((Struct_140e34980_entryBase*)((char*)entryBase + offset))->unk10 != -2) {
                 long* refCount = (long*)&((GString__DataDesc*)(((Struct_140e34980_entryBase*)((char*)entryBase + offset))->unk20 & ~3LL))->RefCount;  // src: GUESS (medium)
                 if (_InterlockedExchangeAdd(refCount, -1) == 1)
@@ -43,8 +43,8 @@ extern "C" long long sub_140e34980(Struct_140e34760* table /* src: GUESS (medium
             offset += 0x28;
             --count;
         } while (count);
-        entries = (Struct_140e34980_entries*)(((long long (*)(void*, long long))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (long long)table->unk00));
-        table->unk00 = 0;
+        entries = (Struct_140e34980_entries*)(((long long (*)(void*, long long))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (long long)table->table));
+        table->table = 0;
     }
     return (long long)entries;  // src: GUESS (low)
 }

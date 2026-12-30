@@ -165,8 +165,8 @@ after_resize:
         char rectBuf[16];
         void* view = marker->view;
         (*(void(__fastcall**)(void*, char*))(*(char**)view + 0xF8))(view, rectBuf);
-        marker->unk70 = ((Struct_140939b00_rectBuf*)rectBuf)->unk00;
-        marker->unk74 = ((Struct_140939b00_rectBuf*)rectBuf)->unk04;
+        marker->screenLeft = ((Struct_140939b00_rectBuf*)rectBuf)->unk00;
+        marker->screenTop = ((Struct_140939b00_rectBuf*)rectBuf)->unk04;
         marker->screenRight = ((Struct_140939b00_rectBuf*)rectBuf)->unk08;
         marker->screenBottom = ((Struct_140939b00_rectBuf*)rectBuf)->unk0C;
     } else {
@@ -188,8 +188,8 @@ after_resize:
         *(unsigned int*)&*(float*)&marker->unk64 = 0x441B0000;
         *(unsigned int*)&*(float*)&marker->unk68 = 0x44200000;
         *(unsigned int*)&*(float*)&marker->unk6C = 0x43B40000;
-        *(unsigned int*)&marker->unk70 = 0;
-        *(unsigned int*)&marker->unk74 = 0;
+        *(unsigned int*)&marker->screenLeft = 0;
+        *(unsigned int*)&marker->screenTop = 0;
         *(unsigned int*)&marker->screenRight = 0x44A00000;
         *(unsigned int*)&marker->screenBottom = 0x44340000;
     }

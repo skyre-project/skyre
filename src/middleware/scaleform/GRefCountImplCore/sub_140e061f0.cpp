@@ -26,13 +26,13 @@ extern "C" long long sub_140e061f0(GFxFillStyle* self, char fillType, Opaque_140
             RefCountImpl_AddRef(pgradientData);
     }
     *(unsigned int*)&self->ImageMatrix_M_ = mtx[0];
-    *(unsigned int*)&self->unk24 = mtx[1];
-    *(unsigned int*)&self->unk28 = mtx[2];
-    *(unsigned int*)&self->unk2C = mtx[3];
-    *(unsigned int*)&self->unk30 = mtx[4];
+    *(unsigned int*)&self->imageSkewX = mtx[1];
+    *(unsigned int*)&self->imageTranslateX = mtx[2];
+    *(unsigned int*)&self->imageSkewY = mtx[3];
+    *(unsigned int*)&self->imageScaleY = mtx[4];
     unsigned int result = mtx[5];
-    *(unsigned int*)&self->unk34 = result;
-    self->unk28 = self->unk28 * 20.0f;
-    self->unk34 = self->unk34 * 20.0f;
+    *(unsigned int*)&self->imageTranslateY = result;
+    self->imageTranslateX = self->imageTranslateX * 20.0f;
+    self->imageTranslateY = self->imageTranslateY * 20.0f;
     return result;
 }

@@ -189,7 +189,7 @@ GrenadeProjectile* GrenadeProjectile::Construct_1407eb550() {
         Struct_1407eb550_first* first = (Struct_1407eb550_first*)&pooled->unk08;  // src: GUESS (low)
         BSTArrayHeapAllocator_ctor((char*)first);
         BSTArrayBase_ctor((char*)&first->arraySize);
-        first = (Struct_1407eb550_first*)&pooled->unk20;
+        first = (Struct_1407eb550_first*)&pooled->pendingDecals;
         BSTArrayHeapAllocator_ctor((char*)first);
         BSTArrayBase_ctor((char*)&first->arraySize);
         result = (char*)pooled;
@@ -284,8 +284,8 @@ GrenadeProjectile* GrenadeProjectile::Construct_1407eb640(Struct_1407dfe20* laun
         blk->unk00 = 0x101;
         BSTArrayHeapAllocator_ctor((char*)&blk->unk08);
         BSTArrayBase_ctor((char*)&blk->unk18);
-        BSTArrayHeapAllocator_ctor((char*)&blk->unk20);
-        BSTArrayBase_ctor((char*)&blk->unk30);
+        BSTArrayHeapAllocator_ctor((char*)&blk->pendingDecals);
+        BSTArrayBase_ctor((char*)&blk->pendingDecalCount);
     } else {
         blk = nullptr;
     }
@@ -309,12 +309,12 @@ void* GrenadeProjectile::Destruct() {
                 BSTArrayHeapAllocator_Deallocate(&owned->unk08);
                 owned->unk18 = 0;
             }
-            if (owned->unk20) {
-                BSTArrayHeapAllocator_Deallocate(&owned->unk20);
-                owned->unk30 = 0;
+            if (owned->pendingDecals) {
+                BSTArrayHeapAllocator_Deallocate(&owned->pendingDecals);
+                owned->pendingDecalCount = 0;
             }
-            BSTArrayBase_dtor_e0ca0(&owned->unk30);
-            BSTArrayHeapAllocator_dtor(&owned->unk20);
+            BSTArrayBase_dtor_e0ca0(&owned->pendingDecalCount);
+            BSTArrayHeapAllocator_dtor(&owned->pendingDecals);
             if (owned->unk08) {
                 BSTArrayHeapAllocator_Deallocate(&owned->unk08);
                 owned->unk18 = 0;

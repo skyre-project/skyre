@@ -60,7 +60,7 @@ void UI_button2::SetActive(bool flag /* src: GUESS (low) */) {
             owner->cachedText = 0;
             owner->stateId = stateId;
         }
-        if (this->unk68) SetColorFromPackedARGB(this, this->unk9C);
+        if (this->backgroundImage) SetColorFromPackedARGB(this, this->unk9C);
     } else {
         this->unk60 = 2;
         if (owner->stateId != 0x61A0A0A0) {
@@ -69,11 +69,11 @@ void UI_button2::SetActive(bool flag /* src: GUESS (low) */) {
             owner->cachedText = 0;
             owner->stateId = 0x61A0A0A0;
         }
-        if (this->unk68) {
+        if (this->backgroundImage) {
             // 0x3DCCCCCD is 0.1f stored as raw bits
-            ((Struct_1416093d0_unk68*)this->unk68)->red = 0x3DCCCCCDu;
-            ((Struct_1416093d0_unk68*)this->unk68)->green = 0x3DCCCCCDu;
-            ((Struct_1416093d0_unk68*)this->unk68)->blue = 0x3DCCCCCDu;
+            ((Struct_1416093d0_unk68*)this->backgroundImage)->red = 0x3DCCCCCDu;
+            ((Struct_1416093d0_unk68*)this->backgroundImage)->green = 0x3DCCCCCDu;
+            ((Struct_1416093d0_unk68*)this->backgroundImage)->blue = 0x3DCCCCCDu;
         }
     }
 }

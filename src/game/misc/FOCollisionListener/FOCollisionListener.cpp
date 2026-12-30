@@ -95,9 +95,9 @@ void FOCollisionListener::contactPointCallback(void** contactEvent /* src: GUESS
     if (cachedDist) {
         dist = *cachedDist;
     } else {
-        char* bodyA = (char*)((Struct_1403fcbb0*)contactEvent)->unk08;
-        char* bodyB = (char*)((Struct_1403fcbb0*)contactEvent)->unk10;
-        dist = hkpContactPoint_GetSeparatingVelocity(bodyA, bodyB, bodyA + 0x1c0, bodyB + 0x1c0, ((Struct_1403fcbb0*)contactEvent)->unk28);
+        char* bodyA = (char*)((Struct_1403fcbb0*)contactEvent)->bodyA;
+        char* bodyB = (char*)((Struct_1403fcbb0*)contactEvent)->bodyB;
+        dist = hkpContactPoint_GetSeparatingVelocity(bodyA, bodyB, bodyA + 0x1c0, bodyB + 0x1c0, ((Struct_1403fcbb0*)contactEvent)->contactPoint);
     }
 
     float scale = kFloat_69p99125;
@@ -105,9 +105,9 @@ void FOCollisionListener::contactPointCallback(void** contactEvent /* src: GUESS
     __m128 v7_vec = _mm_and_ps(_mm_mul_ss(distVec, _mm_set_ss(scale)), kMask_AllA);  // src: GUESS (low)
     float separatingSpeed = _mm_cvtss_f32(v7_vec);
 
-    char* bodyA = (char*)((Struct_1403fcbb0*)contactEvent)->unk08;
+    char* bodyA = (char*)((Struct_1403fcbb0*)contactEvent)->bodyA;
     Struct_1403fbcc0_d1* collisionInfoA = (Struct_1403fbcc0_d1*)(bodyA + 0x20);
-    Struct_1403fbcc0_d2* collisionInfoB = (Struct_1403fbcc0_d2*)((char*)((Struct_1403fcbb0*)contactEvent)->unk10 + 0x20);
+    Struct_1403fbcc0_d2* collisionInfoB = (Struct_1403fbcc0_d2*)((char*)((Struct_1403fcbb0*)contactEvent)->bodyB + 0x20);
 
     if (separatingSpeed >= fMinSoundVel_Audio) {
         if (collisionInfoA != nullptr && collisionInfoB != nullptr) {
@@ -125,7 +125,7 @@ void FOCollisionListener::contactPointCallback(void** contactEvent /* src: GUESS
             }
         }
 
-        __m128 contactVector = _mm_loadu_ps((const float*)((Struct_1403fcbb0*)contactEvent)->unk28);
+        __m128 contactVector = _mm_loadu_ps((const float*)((Struct_1403fcbb0*)contactEvent)->contactPoint);
         float x = _mm_cvtss_f32(contactVector) * scale;
         float y = _mm_cvtss_f32(_mm_shuffle_ps(contactVector, contactVector, 0x55)) * scale;
         float z = _mm_cvtss_f32(_mm_shuffle_ps(contactVector, contactVector, 0xAA)) * scale;
@@ -150,13 +150,13 @@ void FOCollisionListener::contactPointCallback(void** contactEvent /* src: GUESS
 
         char* sink = BGSImpactManager_pInstance + 0x10;
         ((BSTEventSink*)sink)->ProcessEvent(&ev, nullptr);
-        bodyA = (char*)((Struct_1403fcbb0*)contactEvent)->unk08;
+        bodyA = (char*)((Struct_1403fcbb0*)contactEvent)->bodyA;
     }
 
     NiCollisionObject* collisionNodeA = bhkNiCollisionObject_Getbhk(bodyA);
     TESObjectREFR* sceneRefA = (TESObjectREFR*)(collisionNodeA ? (void*)collisionNodeA->sceneObject : nullptr);
 
-    NiCollisionObject* collisionNodeB = bhkNiCollisionObject_Getbhk((char*)((Struct_1403fcbb0*)contactEvent)->unk10);
+    NiCollisionObject* collisionNodeB = bhkNiCollisionObject_Getbhk((char*)((Struct_1403fcbb0*)contactEvent)->bodyB);
     TESObjectREFR* sceneRefB = (TESObjectREFR*)(collisionNodeB ? (void*)collisionNodeB->sceneObject : nullptr);
 
     RefPtr ref1;
@@ -178,8 +178,8 @@ void FOCollisionListener::contactPointCallback(void** contactEvent /* src: GUESS
         }
     }
 
-    char* bodyBRef = (char*)((Struct_1403fcbb0*)contactEvent)->unk10;
-    char* bodyARef = (char*)((Struct_1403fcbb0*)contactEvent)->unk08;
+    char* bodyBRef = (char*)((Struct_1403fcbb0*)contactEvent)->bodyB;
+    char* bodyARef = (char*)((Struct_1403fcbb0*)contactEvent)->bodyA;
 
     float abs_dist = _mm_cvtss_f32(_mm_and_ps(distVec, kMask_AllA));  // src: GUESS (medium)
     if (abs_dist >= fPhysicsDamageSpeedMin) {

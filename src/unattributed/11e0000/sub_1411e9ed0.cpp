@@ -36,9 +36,9 @@ extern "C" unsigned char sub_1411e9ed0(Struct_1411e9b70* arr /* src: GUESS (medi
     unsigned curCount;  // src: GUESS (medium)
     if (newCount == 0) {
         // Shrink to zero: release every entry's refcounted object first.
-        char* entry = (char*)arr->unk00;  // src: GUESS (medium)
+        char* entry = (char*)arr->entries;  // src: GUESS (medium)
         if (entry) {
-            unsigned remaining = arr->unk10;  // src: GUESS (medium)
+            unsigned remaining = arr->count;  // src: GUESS (medium)
             if (remaining) {
                 do {
                     Struct_1411e9ed0_refObj* refObj = (Struct_1411e9ed0_refObj*)*(void***)entry;  // src: GUESS (medium)
@@ -51,7 +51,7 @@ extern "C" unsigned char sub_1411e9ed0(Struct_1411e9b70* arr /* src: GUESS (medi
         }
         goto store;
     }
-    curCount = arr->unk10;
+    curCount = arr->count;
     if (newCount == curCount) {
         result = 1;
         goto store;
@@ -77,10 +77,10 @@ extern "C" unsigned char sub_1411e9ed0(Struct_1411e9b70* arr /* src: GUESS (medi
             if (!ok)
                 return result;
         }
-        curCount = arr->unk10;
+        curCount = arr->count;
         ConstructNavmeshDoorLinkRange(arr, curCount, newCount - curCount);
     }
 store:
-    arr->unk10 = newCount;
+    arr->count = newCount;
     return result;
 }

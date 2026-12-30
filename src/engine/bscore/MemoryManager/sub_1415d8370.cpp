@@ -34,26 +34,26 @@ extern "C" int sub_1415d8370(Struct_1415d5db0* self /* src: GUESS (medium) */) {
     s64 index = 0;  // src: GUESS (high) (loop counter into signature table)
     for (;;) {
         char ch;  // src: GUESS (medium) (current byte)
-        char* cursor = (char*)self->unkB8;  // src: GUESS (medium) (read position)
-        if (cursor < (char*)self->unkC0) {
+        char* cursor = (char*)self->readCursor;  // src: GUESS (medium) (read position)
+        if (cursor < (char*)self->bufferEnd) {
             ch = *cursor;
-            self->unkB8 = cursor + 1;
+            self->readCursor = cursor + 1;
         } else if (self->unk30 == 0) {
             ch = 0;
         } else {
             // refill the buffer from the callback; a zero count marks end of stream
             char* buffer = (char*)&self->unk38;  // src: GUESS (high) (buffer start inside stream)
             int bytesRead = (((int (*)(void*, void*, int))self->unk10))(self->unk28, buffer, self->unk34);  // src: GUESS (medium) (count returned by refill callback)
-            self->unkB8 = buffer;
+            self->readCursor = buffer;
             if (bytesRead == 0) {
                 self->unk30 = 0;
-                self->unkC0 = &self->unk39;
+                self->bufferEnd = &self->unk39;
                 *buffer = 0;
             } else {
-                self->unkC0 = (char*)&self->unk38 + (long long)bytesRead;
+                self->bufferEnd = (char*)&self->unk38 + (long long)bytesRead;
             }
-            ch = *(char*)self->unkB8;
-            self->unkB8 = ((Struct_1415d8370_unkB8*)self->unkB8)->nextByte;
+            ch = *(char*)self->readCursor;
+            self->readCursor = ((Struct_1415d8370_unkB8*)self->readCursor)->nextByte;
         }
         if (ch != Table_BufferedReader_MatchSignature8[index]) break;
         index = index + 1;

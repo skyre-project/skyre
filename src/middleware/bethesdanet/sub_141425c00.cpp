@@ -46,7 +46,7 @@ extern "C" unsigned long long* sub_141425c00(void* object /* src: GUESS (low) */
     Struct_141425c00_self* self = (Struct_141425c00_self*)object;
     Struct_14137dbe0* src = (Struct_14137dbe0*)response;
     bnet_Account_DeviceAuthRequest_StoreErrorMessage(object, response);
-    long long unk1E30 = bnet_ResultFromCoreError(src->unk0C, src->unk10, src->unk1E30);
+    long long unk1E30 = bnet_ResultFromCoreError(src->httpStatus, src->errorCode, src->errorBody);
     if (bnet_HttpResponse_HasError((char*)src)) {
         char* unk23028 = self->unk23028;
         unk23028[0x80] = 0;

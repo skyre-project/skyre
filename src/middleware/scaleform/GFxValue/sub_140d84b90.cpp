@@ -47,8 +47,8 @@ typedef void* (*RetFn)(char*);
 extern "C" char sub_140d84b90(GASFnCall* object /* src: GUESS (low) */) {
     Struct_140d0f5e0* resultValue = (Struct_140d0f5e0*)(*(char**)(uint64_t*)&object->Result);
     GASValue_DropRefs((unsigned char*)resultValue);
-    resultValue->unk00 = 2;
-    resultValue->unk08 = 0;
+    resultValue->valueType = 2;
+    resultValue->boolValue = 0;
     char r;
     if ((*(int*)(uint32_t*)&object->NArgs) >= 1) {
         Struct_140d84b90_v5* target;
@@ -83,8 +83,8 @@ extern "C" char sub_140d84b90(GASFnCall* object /* src: GUESS (low) */) {
             GFxMovieRoot_AddLoadQueueEntry(v14, target, str_Empty_19, 0, 0);
             Struct_140d0f5e0* secondResult = (Struct_140d0f5e0*)(*(char**)(uint64_t*)&object->Result);
             GASValue_DropRefs((unsigned char*)secondResult);
-            secondResult->unk00 = 2;
-            secondResult->unk08 = 1;
+            secondResult->valueType = 2;
+            secondResult->boolValue = 1;
             r = GRefCountNTSImpl_Release(target);
         }
     }

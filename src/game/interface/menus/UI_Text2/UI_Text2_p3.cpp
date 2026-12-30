@@ -19,7 +19,7 @@ void UI_Text2::sub_1416080f0() {
         }
     }
     GFxDrawTextManager_SetDisplayState();
-    if (this->unk68 && !this->debugText)
+    if (this->textLength && !this->debugText)
         sub_141608200(this);
     long long tail = (long long)this->debugText;  // src: GUESS (medium)
     if (tail) {

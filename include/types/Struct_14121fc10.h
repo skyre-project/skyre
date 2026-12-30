@@ -10,14 +10,14 @@
 
 
 struct Struct_14121fc10 {
-    void* unk00;                              // 00
+    void* entries;                            // 00  // src: GUESS (confidence: medium) (storage of the 64-byte records read from the stream)
     uint32_t unk08;                           // 08  std::uint32_t
     unsigned char _pad_C[0x4];
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t count;                           // 10  std::uint32_t  // src: GUESS (confidence: medium) (set to the new number of records)
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(Struct_14121fc10) == 0x18, "Struct_14121fc10 layout");
-static_assert(offsetof(Struct_14121fc10, unk00) == 0x00, "Struct_14121fc10 layout");
+static_assert(offsetof(Struct_14121fc10, entries) == 0x00, "Struct_14121fc10 layout");
 static_assert(offsetof(Struct_14121fc10, unk08) == 0x08, "Struct_14121fc10 layout");
-static_assert(offsetof(Struct_14121fc10, unk10) == 0x10, "Struct_14121fc10 layout");
+static_assert(offsetof(Struct_14121fc10, count) == 0x10, "Struct_14121fc10 layout");

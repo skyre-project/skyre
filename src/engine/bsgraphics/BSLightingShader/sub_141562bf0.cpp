@@ -34,14 +34,14 @@ struct TagScope {
 extern "C" unsigned int sub_141562bf0(Struct_141562af0* owner /* src: GUESS (low) */) {
     unsigned int* tlsTag = (unsigned int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
     TagScope tagScope(tlsTag, 0x1C);  // src: GUESS (low)
-    volatile long* lock = (volatile long*)&owner->unk04;  // src: GUESS (medium)
+    volatile long* lock = (volatile long*)&owner->lock;  // src: GUESS (medium)
     // spin-acquire the owner lock
     while (_InterlockedCompareExchange(lock, 1, 0))
         Sleep(0);
     _mm_mfence();
     // FlushPendingEntryNodes (sub_141563070) on the owner's sub-tables
-    sub_141563070(owner, &owner->unk18, &owner->unk20);
-    int** listHead = (int**)&owner->unk10;  // src: GUESS (medium)
+    sub_141563070(owner, &owner->requestTail, &owner->requestHead);
+    int** listHead = (int**)&owner->loadedShaderHead;  // src: GUESS (medium)
     void* outPair[2];  // src: GUESS (low)
     char outFlag;  // src: GUESS (low)
     for (;;) {
@@ -59,7 +59,7 @@ extern "C" unsigned int sub_141562bf0(Struct_141562af0* owner /* src: GUESS (low
         if (!BSTScatterTable_InsertUnique_KeyAtValue(((Struct_141562bf0_unk28*)owner->unk28)->unk08, &key, outPair, &outFlag))
             BSGraphics_Renderer_DestroyPixelShader(BSGraphics_gRenderer, node);
     }
-    owner->unk08 = listHead;
+    owner->loadedShaderTail = listHead;
     // release the owner lock
     if (lock) {
         *lock = 0;

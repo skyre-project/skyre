@@ -102,7 +102,7 @@ extern "C" char sub_140d32fd0(GFxASCharacter* self, GASFunctionRef* function, St
     c.p48 = buffer;
     c.v70 = (long long)environment;
     c.v7c = firstArgument;
-    c.p50 = (char*)&self->unk98;
+    c.p50 = (char*)&self->objectInterface;
     c.vt = GASFnCall_vftable;
     c.v68 = 0;
     c.v58 = 0;

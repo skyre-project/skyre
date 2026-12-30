@@ -49,4 +49,4 @@ struct BGSPackageDataSaveableTemplate : public BGSPackageDataBasicTemplate {
 };
 
 static_assert(sizeof(BGSPackageDataSaveableTemplate) == 0x10, "BGSPackageDataSaveableTemplate layout");
-static_assert(offsetof(BGSPackageDataSaveableTemplate, unk08) == 0x08, "BGSPackageDataSaveableTemplate layout");
+static_assert(offsetof(BGSPackageDataSaveableTemplate, nameAndFlags) == 0x08, "BGSPackageDataSaveableTemplate layout");

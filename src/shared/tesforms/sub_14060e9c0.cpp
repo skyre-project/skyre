@@ -56,12 +56,12 @@ extern "C" void sub_14060e9c0(char signal /* src: GUESS (medium) */) {
         Struct_140352f10* lockRelease = (Struct_140352f10*)UI_pInstance;  // src: GUESS (low) re-read of lock block
         _mm_lfence();
         if (lockRelease->unk158 == (int)GetCurrentThreadId()) {
-            if (lockRelease->unk15C == 1) {  // src: GUESS (medium) recursion count
+            if (lockRelease->lockCount == 1) {  // src: GUESS (medium) recursion count
                 lockRelease->unk158 = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lockRelease->unk15C, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&lockRelease->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockRelease->unk15C);
+                _InterlockedDecrement((volatile long*)&lockRelease->lockCount);
             }
         }
     }

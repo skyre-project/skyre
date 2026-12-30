@@ -14,7 +14,7 @@ extern "C" char DAT_141b5bb88[];
 extern "C" unsigned long long* sub_1401453c0(unsigned long long* self, char flags) {
     UI_bannerEntry* const self_ = (UI_bannerEntry*)self;
     self[0] = (unsigned long long)UI_bannerEntry_vftable;
-    unsigned long long extraBuffer = *(unsigned long long*)&self_->unk150;
+    unsigned long long extraBuffer = *(unsigned long long*)&self_->tagsBegin;
     if (extraBuffer) {
         if (((self_->unk160 - extraBuffer) & ~7ULL) >= 0x1000) {
             if (extraBuffer - *(unsigned long long*)(extraBuffer - 8) - 8 > 0x1F)
@@ -22,8 +22,8 @@ extern "C" unsigned long long* sub_1401453c0(unsigned long long* self, char flag
             extraBuffer = *(unsigned long long*)(extraBuffer - 8);
         }
         ((void (*)(void*))operator_delete_sized)((void*)extraBuffer);
-        *(unsigned long long*)&self_->unk150 = 0;
-        *(unsigned long long*)&self_->unk158 = 0;
+        *(unsigned long long*)&self_->tagsBegin = 0;
+        *(unsigned long long*)&self_->tagsEnd = 0;
         self_->unk160 = 0;
     }
     self[0] = (unsigned long long)UI_listEntry_vftable;

@@ -310,12 +310,12 @@ __forceinline void DestroyLifoArray(LifoArray& arr) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_14110a1b0(Struct_14110a1b0_a1* broadCtx /* src: GUESS (low) */, hkJobQueue* lpCriticalSection /* src: GUESS (medium) */, Struct_1410db0c0* jobIn /* src: GUESS (low) */) {
-    Struct_140b61e10* islandRec = (Struct_140b61e10*)jobIn->unk18;
+    Struct_140b61e10* islandRec = (Struct_140b61e10*)jobIn->island;
     Struct_1410db0c0* jobAlias = jobIn;
 
     LogTimer("TtBroadphase");
 
-    Struct_14110a1b0* jobData = (Struct_14110a1b0*)jobAlias->unk20;
+    Struct_14110a1b0* jobData = (Struct_14110a1b0*)jobAlias->taskHeader;
     if (jobData->unk08 != 0 &&
         ((char*)broadCtx->dispatchContext)[0x155] != 0 &&
         (islandRec->unk32 & 0xC) != 0 &&
@@ -324,7 +324,7 @@ extern "C" unsigned int sub_14110a1b0(Struct_14110a1b0_a1* broadCtx /* src: GUES
     }
 
     int32_t pendingCount = 0;
-    volatile uint8_t* waitFlag = ((Struct_14110a1b0_unk20*)jobAlias->unk20)->exportFlag;
+    volatile uint8_t* waitFlag = ((Struct_14110a1b0_unk20*)jobAlias->taskHeader)->exportFlag;
 
     LifoArray arrAdd;
     InitLifoArray(arrAdd, broadCtx->dispatchContext->unk41C);
@@ -332,20 +332,20 @@ extern "C" unsigned int sub_14110a1b0(Struct_14110a1b0_a1* broadCtx /* src: GUES
     LifoArray arrRem;
     InitLifoArray(arrRem, broadCtx->dispatchContext->unk41C);
 
-    Struct_14110a1b0* text = (Struct_14110a1b0*)jobAlias->unk20;
+    Struct_14110a1b0* text = (Struct_14110a1b0*)jobAlias->taskHeader;
     hkpContinuousSimulation_collideEntitiesBroadPhaseContinuousFindPairs(broadCtx->simulation, islandRec->unk60, islandRec->unk68, broadCtx->dispatchContext, &arrAdd, &arrRem);
 
-    int32_t numThreads = text->unk10;
+    int32_t numThreads = text->jobCount;
     int32_t targetCount = 1 - numThreads;
     int32_t prevCount;
-    if (text->unk10 == 1) {
-        prevCount = text->unk0C;
-        text->unk0C = prevCount - 1;
+    if (text->jobCount == 1) {
+        prevCount = text->unfinishedJobCount;
+        text->unfinishedJobCount = prevCount - 1;
     } else {
-        prevCount = _InterlockedExchangeAdd((volatile long*)&text->unk0C, -1);
+        prevCount = _InterlockedExchangeAdd((volatile long*)&text->unfinishedJobCount, -1);
     }
 
-    if (prevCount == text->unk10) {
+    if (prevCount == text->jobCount) {
         if (waitFlag) {
             LogTimer("TtWaitForExport");
             while (*waitFlag != 1 && *waitFlag != 2) {
@@ -407,8 +407,8 @@ extern "C" unsigned int sub_14110a1b0(Struct_14110a1b0_a1* broadCtx /* src: GUES
             LogTimer(str_Et);
         }
         pendingCount = -1;
-        if (text->unk10 > 2) {
-            pendingCount = _InterlockedExchangeAdd((volatile long*)&text->unk0C, -1) - 1;
+        if (text->jobCount > 2) {
+            pendingCount = _InterlockedExchangeAdd((volatile long*)&text->unfinishedJobCount, -1) - 1;
         }
     }
 
@@ -435,14 +435,14 @@ extern "C" unsigned int sub_14110a1b0(Struct_14110a1b0_a1* broadCtx /* src: GUES
 
     if (pendingCount == targetCount) {
         uint64_t* tls = (uint64_t*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        while (text->unk98) {
-            void** node = (void**)text->unk98;
-            text->unk98 = *node;
+        while (text->taskList) {
+            void** node = (void**)text->taskList;
+            text->taskList = *node;
             hkMemoryAllocator_SizedHeaderFree((void*)tls[10], node);
         }
-        while (text->unkB8) {
-            void** node = (void**)text->unkB8;
-            text->unkB8 = *node;
+        while (text->blockList) {
+            void** node = (void**)text->blockList;
+            text->blockList = *node;
             uint64_t* tlsCur = (uint64_t*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             void* alloc = (void*)tlsCur[11];
             ((hkMemoryAllocator*)alloc)->blockFree(node, 0x40);
@@ -455,13 +455,13 @@ extern "C" unsigned int sub_14110a1b0(Struct_14110a1b0_a1* broadCtx /* src: GUES
             ((hkMemoryAllocator*)alloc)->bufFree(pendingBuf, sz24);
             text->unk18 = nullptr;
         }
-        if (text->unk10 > 1) {
+        if (text->jobCount > 1) {
             unsigned int cnt82 = text->unk82;
-            void* pairList = text->unk78;
+            void* pairList = text->entities;
             uint64_t* tlsCur = (uint64_t*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             void* alloc = (void*)tlsCur[11];
             ((hkMemoryAllocator*)alloc)->bufFree(pairList, cnt82 * 8);
-            text->unk78 = nullptr;
+            text->entities = nullptr;
         }
         hkMemoryAllocator_SizedHeaderFree((void*)tls[10], text);
     }
@@ -496,9 +496,9 @@ extern "C" unsigned int sub_14110a1b0(Struct_14110a1b0_a1* broadCtx /* src: GUES
                 dst->jobSize = 0x70;
                 dst->unk06 = 0xFFFF;
                 dst->unk10 = jobIn->unk10;
-                dst->island = (uint64_t)jobIn->unk18;
-                dst->taskHeader = (uint64_t)jobIn->unk20;
-                dst->unk28 = (uint64_t)jobIn->unk28;
+                dst->island = (uint64_t)jobIn->island;
+                dst->taskHeader = (uint64_t)jobIn->taskHeader;
+                dst->unk28 = (uint64_t)jobIn->threadStructure;
                 _mm_storeu_ps(&dst->unk50, _mm_load_ps((const float*)((Struct_14110a1b0_obj*)obj)->unk2B0));
                 dst->unk10 = jobIn->unk10;
                 dst->totalBatches = 0;

@@ -91,8 +91,8 @@ unsigned long long TagField::Update() {
     UIImageTextureSlot* listData;  // src: GUESS (low)
     float bounds[4];  // src: GUESS (medium)
 
-    listEnd = (unsigned long long)this->unk60;
-    listBegin = (unsigned long long)this->unk58;
+    listEnd = (unsigned long long)this->tagsEnd;
+    listBegin = (unsigned long long)this->tagsBegin;
     outValue = (listEnd - listBegin) >> 3;
     for (idx = 0; idx < outValue; ++idx) {
         // each entry is compared against a known vtable; matches take the inner-node path
@@ -126,8 +126,8 @@ unsigned long long TagField::Update() {
     L10:
         (*(void (**)(void*))(*(char**)(elem->unk60) + 0x10))(elem->unk60);
     L11:
-        listEnd = (unsigned long long)this->unk60;
-        listBegin = (unsigned long long)this->unk58;
+        listEnd = (unsigned long long)this->tagsEnd;
+        listBegin = (unsigned long long)this->tagsBegin;
         outValue = (listEnd - listBegin) >> 3;
     }
     if ((listEnd - listBegin) >> 3) {
@@ -185,10 +185,10 @@ unsigned long long TagField::ApplyToChildren(void* ctx /* src: GUESS (low) */) {
     SKD_FN(14160b310);
     *(void**)&this->viewport = ctx;
     u64 i = 0;  // src: GUESS (high)
-    unsigned long long result = ((long long)this->unk60 - (long long)this->unk58) >> 3;  // src: GUESS (high)
+    unsigned long long result = ((long long)this->tagsEnd - (long long)this->tagsBegin) >> 3;  // src: GUESS (high)
     if (result) {
         do {
-            TagField* obj = ((TagField**)this->unk58)[i];  // src: GUESS (high)
+            TagField* obj = ((TagField**)this->tagsBegin)[i];  // src: GUESS (high)
             void* ctxCur = (void*)this->viewport;  // src: GUESS (medium)
             void (*vfunc)(void*, void*) = (void (*)(void*, void*))(*(const TagField_vtbl**)(obj))->vfA;  // src: GUESS (medium)
             if ((*(void**)(obj)) == (void*)UI_tag_vftable) {
@@ -207,7 +207,7 @@ unsigned long long TagField::ApplyToChildren(void* ctx /* src: GUESS (low) */) {
                 vfunc(obj, ctxCur);
             }
             ++i;
-            result = ((long long)this->unk60 - (long long)this->unk58) >> 3;
+            result = ((long long)this->tagsEnd - (long long)this->tagsBegin) >> 3;
         } while (i < result);
     }
     return result;
@@ -218,8 +218,8 @@ unsigned long long TagField::ApplyToChildren(void* ctx /* src: GUESS (low) */) {
 unsigned long long TagField::RemoveAllEntries() {
     SKD_FN(14160b5f0);
     u64 index = 0;  // src: GUESS (medium)
-    char* arrayBegin = (char*)this->unk58;  // src: GUESS (medium)
-    long long count = ((char*)this->unk60 - arrayBegin) >> 3;  // src: GUESS (medium)
+    char* arrayBegin = (char*)this->tagsBegin;  // src: GUESS (medium)
+    long long count = ((char*)this->tagsEnd - arrayBegin) >> 3;  // src: GUESS (medium)
     u64 result = count;  // src: GUESS (medium)
     if (result) {
         do {
@@ -247,17 +247,17 @@ unsigned long long TagField::RemoveAllEntries() {
             }
         LABEL_9: {
             // re-read the slot (the array may have changed) and release it
-            char* item = ((char**)this->unk58)[index];  // src: GUESS (medium)
+            char* item = ((char**)this->tagsBegin)[index];  // src: GUESS (medium)
             if (item)
                 ((PolymorphicObject*)item)->DeletingDtor(1);
         }
-            arrayBegin = (char*)this->unk58;
+            arrayBegin = (char*)this->tagsBegin;
             ++index;
-            count = ((char*)this->unk60 - arrayBegin) >> 3;
+            count = ((char*)this->tagsEnd - arrayBegin) >> 3;
             result = count;
         } while (index < result);
     }
     // clear the array by resetting its end to the begin pointer
-    this->unk60 = arrayBegin;
+    this->tagsEnd = arrayBegin;
     return result;
 }

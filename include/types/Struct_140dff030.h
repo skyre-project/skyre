@@ -12,31 +12,31 @@
 struct Struct_140dff030 {
     uint32_t unk00;                           // 00  std::uint32_t
     unsigned char _pad_4[0x4];
-    uint64_t unk08;                           // 08  std::uint64_t
+    uint64_t fontName;                        // 08  std::uint64_t  // src: GUESS (confidence: medium) (string compared with a default font name)
     uint64_t unk10;                           // 10  std::uint64_t
     uint8_t unk18[8];                         // 18  std::uint8_t [0x8]
     uint64_t unk20;                           // 20  std::uint64_t
     uint64_t unk28;                           // 28  std::uint64_t
-    void* unk30;                              // 30
-    uint32_t unk38;                           // 38  std::uint32_t
+    void* fontHandle;                         // 30  // src: GUESS (confidence: medium) (released through the font handle release function)
+    uint32_t color;                           // 38  std::uint32_t  // src: GUESS (confidence: medium) (low three bytes cleared, top byte set full by default)
     uint16_t unk3C;                           // 3C  std::uint16_t
     uint16_t unk3E;                           // 3E  std::uint16_t
-    uint8_t unk40;                            // 40  std::uint8_t
+    uint8_t styleFlags;                       // 40  std::uint8_t  // src: GUESS (confidence: medium) (bits switched by the italic and similar setters)
     unsigned char _pad_41[0x1];
-    uint16_t unk42;                           // 42  std::uint16_t
+    uint16_t presentFlags;                    // 42  std::uint16_t  // src: GUESS (confidence: medium) (each setter marks its own bit as set)
     unsigned char _pad_44[0x4];
 };
 
 static_assert(sizeof(Struct_140dff030) == 0x48, "Struct_140dff030 layout");
 static_assert(offsetof(Struct_140dff030, unk00) == 0x00, "Struct_140dff030 layout");
-static_assert(offsetof(Struct_140dff030, unk08) == 0x08, "Struct_140dff030 layout");
+static_assert(offsetof(Struct_140dff030, fontName) == 0x08, "Struct_140dff030 layout");
 static_assert(offsetof(Struct_140dff030, unk10) == 0x10, "Struct_140dff030 layout");
 static_assert(offsetof(Struct_140dff030, unk18) == 0x18, "Struct_140dff030 layout");
 static_assert(offsetof(Struct_140dff030, unk20) == 0x20, "Struct_140dff030 layout");
 static_assert(offsetof(Struct_140dff030, unk28) == 0x28, "Struct_140dff030 layout");
-static_assert(offsetof(Struct_140dff030, unk30) == 0x30, "Struct_140dff030 layout");
-static_assert(offsetof(Struct_140dff030, unk38) == 0x38, "Struct_140dff030 layout");
+static_assert(offsetof(Struct_140dff030, fontHandle) == 0x30, "Struct_140dff030 layout");
+static_assert(offsetof(Struct_140dff030, color) == 0x38, "Struct_140dff030 layout");
 static_assert(offsetof(Struct_140dff030, unk3C) == 0x3C, "Struct_140dff030 layout");
 static_assert(offsetof(Struct_140dff030, unk3E) == 0x3E, "Struct_140dff030 layout");
-static_assert(offsetof(Struct_140dff030, unk40) == 0x40, "Struct_140dff030 layout");
-static_assert(offsetof(Struct_140dff030, unk42) == 0x42, "Struct_140dff030 layout");
+static_assert(offsetof(Struct_140dff030, styleFlags) == 0x40, "Struct_140dff030 layout");
+static_assert(offsetof(Struct_140dff030, presentFlags) == 0x42, "Struct_140dff030 layout");

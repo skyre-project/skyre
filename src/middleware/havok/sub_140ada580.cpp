@@ -335,7 +335,7 @@ __forceinline void* tls_alloc(char* tls, unsigned n) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
-    int unk28 = self->unk28;
+    int unk28 = self->characterCount;
     long long offset = 0;
     // retail: ONE hkArray {data, size, capacityAndFlags} at rsp0-0x68 (sub_140aa3780 reads size / capacity through &charList)
     struct {
@@ -369,12 +369,12 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
 
     unsigned curCapacity = (unsigned)unk28 | 0x80000000u;
     long long copy = charList;
-    char unk15B = self->unk15B;
+    char unk15B = self->simulationState;
     capacity = curCapacity;
 
     if (((unk15B - 1) & 0xFD) != 0) {
         int scanIndex = 0;
-        if (self->unk28 > 0) {
+        if (self->characterCount > 0) {
             long long scanOffset = 0;
             do {
                 long long unk20 = (long long)self->unk20;
@@ -407,7 +407,7 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
                 }
                 ++scanIndex;
                 scanOffset += 8;
-            } while (scanIndex < self->unk28);
+            } while (scanIndex < self->characterCount);
         }
     }
 
@@ -415,36 +415,36 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
         char* t = (char*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         Struct_140ada580_ob* ob = (Struct_140ada580_ob*)tls_alloc(t, 0x28);
         int unk20 = reloadedSize;
-        self->unk140 = ob;
+        self->workingData = ob;
         ob->characterCount = unk20;
-        ((Struct_140ada580_unk140*)self->unk140)->deltaTime = deltaTime;
+        ((Struct_140ada580_unk140*)self->workingData)->deltaTime = deltaTime;
     }
     {
         char* t = (char*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         char* cs = (char*)tls_alloc(t, 0x28);
         long long unk18 = cs ? (long long)hkCriticalSection_ctor(cs, 0) : 0;
-        ((Struct_140ada580_unk140*)self->unk140)->lock = unk18;
+        ((Struct_140ada580_unk140*)self->workingData)->lock = unk18;
     }
 
-    if (((Struct_140ada580_unk140*)self->unk140)->characterCount) {
+    if (((Struct_140ada580_unk140*)self->workingData)->characterCount) {
         int savedReloadedSize = reloadedSize;
         hkMemoryRouter* t3 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         long long contexts = (long long)tls_alloc((char*)t3, 0x50 * savedReloadedSize);
         int contextIndex = 0;
-        *(long long*)self->unk140 = contexts;
+        *(long long*)self->workingData = contexts;
         int liveCount = reloadedSize;
         if (reloadedSize > 0) {
             long long contextOffset = 0;
             long long characterOffset = 0;
             do {
-                char* contextMemory = (char*)&((hkbContext*)(*(char**)(self->unk140)))[contextIndex];
+                char* contextMemory = (char*)&((hkbContext*)(*(char**)(self->workingData)))[contextIndex];
                 if (contextMemory)
                     hkbContext_ctor(contextMemory, (char*)*(long long*)(characterOffset + charList),
                                     (char*)self->unk138,
                                     (char*)self->unk130, 0);
                 ++contextIndex;
                 characterOffset += 8;
-                ((Struct_140ada580_unk140_b*)((char*)(*(char**)(self->unk140)) + contextOffset))->sharedEventQueue = (long long)self->unk150;
+                ((Struct_140ada580_unk140_b*)((char*)(*(char**)(self->workingData)) + contextOffset))->sharedEventQueue = (long long)self->sharedEventQueue;
                 contextOffset += 0x50;
                 liveCount = reloadedSize;
             } while (contextIndex < reloadedSize);
@@ -452,7 +452,7 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
 
         hkMemoryRouter* t4 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int outputIndex = 0;
-        ((Struct_140ada580_unk140*)self->unk140)->generatorOutputs = (long long)tls_alloc((char*)t4, 0x10 * liveCount);
+        ((Struct_140ada580_unk140*)self->workingData)->generatorOutputs = (long long)tls_alloc((char*)t4, 0x10 * liveCount);
         int activeCount = reloadedSize;
         if (reloadedSize > 0) {
             long long outputOffset = 0;
@@ -477,7 +477,7 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
                     numRagdollPoses = 0;
                 }
                 int numAttributes = hkbBehaviorGraph_getNumAttributes((char*)activeCharacter->behaviorGraph);
-                char* outputMemory = (char*)&((Struct_140ada580_a0_el*)(((Struct_140ada580_unk140*)self->unk140)->generatorOutputs))[outputIndex];
+                char* outputMemory = (char*)&((Struct_140ada580_a0_el*)(((Struct_140ada580_unk140*)self->workingData)->generatorOutputs))[outputIndex];
                 if (outputMemory)
                     hkbGeneratorOutput_hkbGeneratorOutput_ForSkeleton((void**)outputMemory, unk30, numRagdollPoses, numAttributes,
                                                                       (unsigned)(int)unk50->characterData->unkAC,
@@ -491,7 +491,7 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
 
         hkMemoryRouter* t5 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int jobIndex = 0;
-        ((Struct_140ada580_unk140*)self->unk140)->jobs = (long long)tls_alloc((char*)t5, activeCount << 7);
+        ((Struct_140ada580_unk140*)self->workingData)->jobs = (long long)tls_alloc((char*)t5, activeCount << 7);
         int v51_init = 0;
         (void)v51_init;
         curReloadedSize = reloadedSize;
@@ -499,12 +499,12 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
             long long jobOffset = 0;
             offset = 0;
             do {
-                Struct_140ada580* unk140 = (Struct_140ada580*)self->unk140;
+                Struct_140ada580* unk140 = (Struct_140ada580*)self->workingData;
                 Struct_140ada580_v53* jobData = (Struct_140ada580_v53*)(jobOffset + (long long)unk140->unk10);
                 if (jobData) {
                     Struct_140ada580_v54* unk40 = (Struct_140ada580_v54*)((Struct_140ada580_offset*)(*(long long*)(charList + offset)))->behaviorGraph;
                     char* unk00 = (char*)((Struct_140ada580_unk08_el*)unk140->unk08)[jobIndex].unk00;
-                    char* jobTable = (char*)((Struct_140ada580_unk00_el*)unk140->unk00)[jobIndex].unk00;
+                    char* jobTable = (char*)((Struct_140ada580_unk00_el*)unk140->contexts)[jobIndex].unk00;
                     jobData->stackEntries = 0;
                     jobData->stackCount = 0;
                     char* unk50 = unk00;
@@ -566,7 +566,7 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
                 }
                 ++jobIndex;
                 offset += 8;
-                *(char*)&((Struct_140ada580_unk10*)((char*)(((Struct_140ada580_unk140*)self->unk140)->jobs) + jobOffset))->unk7A = 0;
+                *(char*)&((Struct_140ada580_unk10*)((char*)(((Struct_140ada580_unk140*)self->workingData)->jobs) + jobOffset))->unk7A = 0;
                 jobOffset += 0x80;
                 curReloadedSize = reloadedSize;
             } while (jobIndex < reloadedSize);

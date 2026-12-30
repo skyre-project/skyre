@@ -194,17 +194,17 @@ void NiTCBPosKey::SaveToStream(Struct_140f60230* self /* src: GUESS (medium) */,
         do {
             NiPosKey_SaveBinary(self, cursor - 0x14);
             // stream is at self+0x2A0; its +0x18 slot is a read call and +0x8 is a running byte count
-            Struct_140f6ebf0* stream = self->unk2A0;  // src: GUESS (low)
+            Struct_140f6ebf0* stream = self->outputStream;  // src: GUESS (low)
             int size = 4;  // src: GUESS (medium)
-            int bytesRead = (((int (*)(void*, void*, int, int*, int))stream->unk18))(stream, cursor - 4, 4, &size, 1);  // src: GUESS (low)
+            int bytesRead = (((int (*)(void*, void*, int, int*, int))stream->writeFunction))(stream, cursor - 4, 4, &size, 1);  // src: GUESS (low)
             size = 4;
-            stream->unk08 += bytesRead;
-            stream = self->unk2A0;
-            bytesRead = (((int (*)(void*, void*, int, int*, int))stream->unk18))(stream, cursor, 4, &size, 1);
+            stream->position += bytesRead;
+            stream = self->outputStream;
+            bytesRead = (((int (*)(void*, void*, int, int*, int))stream->writeFunction))(stream, cursor, 4, &size, 1);
             size = 4;
-            stream->unk08 += bytesRead;
-            stream = self->unk2A0;
-            stream->unk08 += (((int (*)(void*, void*, int, int*, int))stream->unk18))(stream, cursor + 4, 4, &size, 1);
+            stream->position += bytesRead;
+            stream = self->outputStream;
+            stream->position += (((int (*)(void*, void*, int, int*, int))stream->writeFunction))(stream, cursor + 4, 4, &size, 1);
             cursor += 0x4C;  // stride of one record
             --remaining;
         } while (remaining);
@@ -217,19 +217,19 @@ void NiTCBPosKey::SaveToStream(Struct_140f60230* self /* src: GUESS (medium) */,
 int NiTCBPosKey::SaveBinary(Struct_140f60230* self /* src: GUESS (medium) */, char* data /* src: GUESS (low) */) {
     SKD_FN(140f94d60);
     ((void (*)(char* a1, char* a2))NiPosKey_SaveBinary)((char*)self, data);
-    Struct_140f6ebf0* stream = self->unk2A0;  // src: GUESS (medium)
+    Struct_140f6ebf0* stream = self->outputStream;  // src: GUESS (medium)
     int readSize = 4;  // src: GUESS (medium)
     // Vtable +0x18 is the stream read call; readSize is passed in and reset to 4 before each reuse.
-    int count0 = (*(int (**)(void*, void*, int, int*, int))(stream->unk00 == nullptr ? 0 : (char*)&stream->unk18))(stream, data + 0x10, 4, &readSize, 1);  // src: GUESS (medium)
+    int count0 = (*(int (**)(void*, void*, int, int*, int))(stream->unk00 == nullptr ? 0 : (char*)&stream->writeFunction))(stream, data + 0x10, 4, &readSize, 1);  // src: GUESS (medium)
     readSize = 4;
-    stream->unk08 += count0;
-    Struct_140f6ebf0* stream2 = self->unk2A0;  // src: GUESS (medium)
-    int count1 = (((int (*)(void*, void*, int, int*, int))stream2->unk18))(stream2, data + 0x14, 4, &readSize, 1);  // src: GUESS (medium)
+    stream->position += count0;
+    Struct_140f6ebf0* stream2 = self->outputStream;  // src: GUESS (medium)
+    int count1 = (((int (*)(void*, void*, int, int*, int))stream2->writeFunction))(stream2, data + 0x14, 4, &readSize, 1);  // src: GUESS (medium)
     readSize = 4;
-    stream2->unk08 += count1;
-    Struct_140f6ebf0* stream3 = self->unk2A0;  // src: GUESS (medium)
-    int count2 = (((int (*)(void*, void*, int, int*, int))stream3->unk18))(stream3, data + 0x18, 4, &readSize, 1);  // src: GUESS (medium)
-    stream3->unk08 += count2;
+    stream2->position += count1;
+    Struct_140f6ebf0* stream3 = self->outputStream;  // src: GUESS (medium)
+    int count2 = (((int (*)(void*, void*, int, int*, int))stream3->writeFunction))(stream3, data + 0x18, 4, &readSize, 1);  // src: GUESS (medium)
+    stream3->position += count2;
     return count2;  // src: GUESS (low)
 }
 

@@ -121,12 +121,12 @@ extern "C" unsigned char sub_14107b650(Struct_14107b650_self* self /* src: GUESS
             Opaque_14107b650_boneA* boneA = (Opaque_14107b650_boneA*)(self->skeletonA->unk28 + 0x10 * (long long)rec->boneIndexA);  // src: GUESS (medium)
             int idxB = rec->idxB;  // src: GUESS (medium)
             Struct_14107b650_boneB* boneB = (Struct_14107b650_boneB*)(self->skeletonB->unk28 + 0x10 * (long long)idxB);  // src: GUESS (medium)
-            long long mapped = ((int*)other->unk30)[(long long)idxB];  // src: GUESS (low)
+            long long mapped = ((int*)other->boneToBodyMap)[(long long)idxB];  // src: GUESS (low)
             void* matched = 0;  // src: GUESS (medium)
             char* candidate = 0;  // src: GUESS (medium)
             bool valid = false;  // src: GUESS (medium)
             if ((int)mapped >= 0) {
-                Struct_14107b650_entry* entry = (Struct_14107b650_entry*)((char**)other->unk10)[mapped];  // src: GUESS (low)
+                Struct_14107b650_entry* entry = (Struct_14107b650_entry*)((char**)other->rigidBodies)[mapped];  // src: GUESS (low)
                 if (entry) {
                     candidate = (char*)entry->rigidBody;
                     if (candidate) valid = true;

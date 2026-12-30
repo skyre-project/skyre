@@ -19,7 +19,7 @@ extern "C" void sub_140e534d0(void* a, int64_t enable, int64_t setBit4);
 
 extern "C" void sub_140d991e0(GFxEditTextCharacter* self, int64_t enable /* src: GUESS (medium) */, int64_t bitFourFlag /* src: GUESS (high) */) {
     Struct_140d8f0a0* p = (Struct_140d8f0a0*)self->textDocView;
-    Struct_140d8f7e0* c = p->unk180;
+    Struct_140d8f7e0* c = p->editorKit;
     if (c) {
         sub_140e534d0(c, enable, bitFourFlag);
         Struct_140d991e0_r* r = (Struct_140d991e0_r*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);

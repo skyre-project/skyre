@@ -31,7 +31,7 @@ struct GVClass_141a3ebc8 {
     void* unk38;                              // 38
     void* unk40;                              // 40
     void* unk48;                              // 48
-    uint32_t unk50;                           // 50
+    uint32_t rectPacker;                      // 50  // src: GUESS (confidence: medium) (embedded rectangle packer, constructed and destroyed at this address)
     uint32_t unk54;                           // 54
     unsigned char _pad_58[0xB0];
     void* unk108;                             // 108
@@ -73,7 +73,7 @@ static_assert(offsetof(GVClass_141a3ebc8, unk30) == 0x30, "GVClass_141a3ebc8 lay
 static_assert(offsetof(GVClass_141a3ebc8, unk38) == 0x38, "GVClass_141a3ebc8 layout");
 static_assert(offsetof(GVClass_141a3ebc8, unk40) == 0x40, "GVClass_141a3ebc8 layout");
 static_assert(offsetof(GVClass_141a3ebc8, unk48) == 0x48, "GVClass_141a3ebc8 layout");
-static_assert(offsetof(GVClass_141a3ebc8, unk50) == 0x50, "GVClass_141a3ebc8 layout");
+static_assert(offsetof(GVClass_141a3ebc8, rectPacker) == 0x50, "GVClass_141a3ebc8 layout");
 static_assert(offsetof(GVClass_141a3ebc8, unk54) == 0x54, "GVClass_141a3ebc8 layout");
 static_assert(offsetof(GVClass_141a3ebc8, unk108) == 0x108, "GVClass_141a3ebc8 layout");
 static_assert(offsetof(GVClass_141a3ebc8, unk1A8) == 0x1A8, "GVClass_141a3ebc8 layout");

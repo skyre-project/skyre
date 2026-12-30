@@ -533,7 +533,7 @@ void CombatPathingRequestMultiGoal::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer
         do {
             Struct_1411b8320* entry = (Struct_1411b8320*)((char*)(*(void**)&this->goalArray) + offset);  // src: GUESS (medium) current 0x40-byte entry
             BSPathingLocation_Write(entry, guard.v);
-            apSaveGameBuffer->SaveDataEndian(&entry->unk30, 4);
+            apSaveGameBuffer->SaveDataEndian(&entry->message, 4);
             apSaveGameBuffer->SaveDataEndian(&entry->unk38, 4);
             offset += 0x40;
             --remaining;

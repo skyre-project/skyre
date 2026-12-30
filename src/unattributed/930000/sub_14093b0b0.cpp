@@ -101,7 +101,7 @@ extern "C" int sub_14093b0b0(Struct_14093b0b0_self* self /* src: GUESS (medium) 
         char** cursor = entryObj->arrayCount ? (char**)entryObj->targets : 0;  // src: GUESS (medium) -- walks the handle array
         while (1) {
             bool needsVisit = false;  // src: GUESS (medium)
-            if (bShowQuestMarkers_GamePlay[0] && ctx->unk14BC < 0x10u) {
+            if (bShowQuestMarkers_GamePlay[0] && ctx->markerCount < 0x10u) {
                 unsigned long long arrayCount = entryObj->arrayCount;  // src: GUESS (low)
                 bits |= 1u;
                 char** arrayEnd = (unsigned)arrayCount ? (char**)entryObj->targets + arrayCount : 0;  // src: GUESS (low)

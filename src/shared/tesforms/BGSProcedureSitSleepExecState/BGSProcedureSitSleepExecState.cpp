@@ -633,7 +633,7 @@ void BGSProcedureSitSleepExecState::ProcessHigh(char*** pkgCtx /* src: GUESS (lo
 void BGSProcedureSitSleepExecState::ProcessLow(char*** ctx /* src: GUESS (low) */) {
     SKD_FN(1404871b0);
     Struct_14045c650* actorPair = (Struct_14045c650*)*ctx;  // [0] = actor, [1] = target (src: GUESS (low))
-    Actor* actor = (Actor*)(actorPair->unk00);  // src: GUESS (low)
+    Actor* actor = (Actor*)(actorPair->actor);  // src: GUESS (low)
     if (this->furniture) {
         Pair_1404871b0 pairArg;  // src: GUESS (low)
         pairArg.a = (char*)actor;
@@ -742,7 +742,7 @@ void BGSProcedureSitSleepExecState::ProcessLow(char*** ctx /* src: GUESS (low) *
 void BGSProcedureSitSleepExecState::ProcessActivate(void*** context) {
     SKD_FN(140487600);
     Struct_14045c650* const update = (Struct_14045c650*)*context;
-    Actor* const actor = (Actor*)update->unk00;
+    Actor* const actor = (Actor*)update->actor;
     AIProcess* const process = actor->currentProcess;
     if (!process) return;
     if (this->activateExecState) {

@@ -44,8 +44,8 @@ extern "C" char* sub_140118f20(ImageScroller* self, UI_element* parent)
     self->Construct((void*)parent, 0, (const float*)&r);
 
     *(void**)self = vtbl_141b58450;
-    BSTArrayHeapAllocator_ctor((char*)&self->unk58);
-    BSTArrayBase_ctor((char*)((char*)&self->unk58.size));
+    BSTArrayHeapAllocator_ctor((char*)&self->images);
+    BSTArrayBase_ctor((char*)((char*)&self->images.size));
     FLD<unsigned long long>((char*)self, 0x70) = 0x4428c000;
     FLD<float>((char*)self, 0x78) = 0.0f;
     FLD<unsigned>((char*)self, 0x7c) = 0;

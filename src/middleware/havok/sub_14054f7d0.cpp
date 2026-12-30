@@ -62,10 +62,10 @@ extern "C" void sub_14054f7d0(Struct_14054f7d0_self* self, long long* out, unsig
     BSReadWriteLock_ctor(&o->characterALock);
     o->numCharactersInScene = numCharacters;
     o->charactersCapacity = 0x80000000;
-    BSTArrayBase_ctor(&o->unk60.size);
+    BSTArrayBase_ctor(&o->characters.size);
     {
         Functor f(vtbl_1418eaa78, (char*)&o->charactersCapacity);
-        BSTArrayBase_InitialReserve(&o->unk60.size, &f, numCharacters, 0x18);
+        BSTArrayBase_InitialReserve(&o->characters.size, &f, numCharacters, 0x18);
     }
     o->characterHandlesCapacity = 0x80000000;
     BSTArrayBase_ctor(&o->allSceneCharactersSize);

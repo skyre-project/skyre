@@ -36,11 +36,11 @@ struct GVClass_141a38b00 {
     int32_t unk10;                            // 10
     unsigned char _pad_14[0x5C];
     void* unk70;                              // 70
-    void* unk78;                              // 78
+    void* candidateListState;                 // 78  // src: GUESS (confidence: low) (holds movie, file path and error text of the candidate list)
 };
 
 static_assert(sizeof(GVClass_141a38b00) == 0x80, "GVClass_141a38b00 layout");
 static_assert(offsetof(GVClass_141a38b00, __vftable) == 0x00, "GVClass_141a38b00 layout");
 static_assert(offsetof(GVClass_141a38b00, unk10) == 0x10, "GVClass_141a38b00 layout");
 static_assert(offsetof(GVClass_141a38b00, unk70) == 0x70, "GVClass_141a38b00 layout");
-static_assert(offsetof(GVClass_141a38b00, unk78) == 0x78, "GVClass_141a38b00 layout");
+static_assert(offsetof(GVClass_141a38b00, candidateListState) == 0x78, "GVClass_141a38b00 layout");

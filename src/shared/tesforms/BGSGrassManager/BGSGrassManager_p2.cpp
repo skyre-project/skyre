@@ -208,7 +208,7 @@ Struct_140206b80* BGSGrassManager::Construct() {
     SKD_FN(1402067f0);
     Struct_140206b80* self /* src: GUESS (medium) */ = (Struct_140206b80*)this;
     BGSGrassManager_pInstance = self;
-    Struct_1402067f0_tableBase* tableBase = (Struct_1402067f0_tableBase*)&self->unk10[0];  // src: GUESS (low)
+    Struct_1402067f0_tableBase* tableBase = (Struct_1402067f0_tableBase*)&self->shapeTable[0];  // src: GUESS (low)
     unsigned capacity = 1;  // src: GUESS (medium)
     int bitsLeft = 0x1F;  // src: GUESS (low)
     do {
@@ -233,15 +233,15 @@ Struct_140206b80* BGSGrassManager::Construct() {
             } while (count);
         }
     }
-    BSReadWriteLock_ctor(&self->unk38[0]);  // src: GUESS (low)
-    self->unk40 = 0;
-    BSTArrayHeapAllocator_ctor(&self->unk48);  // src: GUESS (low)
-    BSTArrayBase_ctor(&self->unk58);  // src: GUESS (low)
+    BSReadWriteLock_ctor(&self->shapeTableLock[0]);  // src: GUESS (low)
+    self->attachQueueLock = 0;
+    BSTArrayHeapAllocator_ctor(&self->attachQueue);  // src: GUESS (low)
+    BSTArrayBase_ctor(&self->attachQueueCount);  // src: GUESS (low)
     {
         Functor allocFunctor;  // src: GUESS (medium)
         allocFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocFunctor.arr = &self->unk48;
-        BSTArrayBase_InitialReserve(&self->unk58, (IAllocatorFunctor*)&allocFunctor, 0x40, 8);  // src: GUESS (low)
+        allocFunctor.arr = &self->attachQueue;
+        BSTArrayBase_InitialReserve(&self->attachQueueCount, (IAllocatorFunctor*)&allocFunctor, 0x40, 8);  // src: GUESS (low)
     }
     self->grassNode = 0;
     unsigned* tlsSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
@@ -269,33 +269,33 @@ Struct_140206b80* BGSGrassManager::Construct() {
     root->flags |= 0x800u;
     root->worldBound.radius = 1.0f;
     ((NiNode*)g_pMainShadowSceneNode)->SetAt2((void*)6, self->grassNode);
-    self->unk70 = g_BGSGrassManager_ctor_int;
+    self->halfTileVertices = g_BGSGrassManager_ctor_int;
     int tileSize = g_BGSGrassManager_ctor_int;  // src: GUESS (low)
     self->unk74 = g_BGSGrassManager_ctor_int * g_BGSGrassManager_ctor_int;
     unsigned shifted = (unsigned)tileSize << 7;  // src: GUESS (low)
-    self->unk78 = shifted;
+    self->halfTileSize = shifted;
     float radius = fGrassFadeRange_Grass + fGrassStartFadeDistance_Grass;  // src: GUESS (low)
-    self->unk60 = radius;
+    self->renderDistance = radius;
     float maxRadius = (float)(unsigned long long)(uGridsToLoad_General << 0xC);  // src: GUESS (low)
-    if (radius > maxRadius) self->unk60 = maxRadius;
-    float limit = self->unk60;  // src: GUESS (low)
+    if (radius > maxRadius) self->renderDistance = maxRadius;
+    float limit = self->renderDistance;  // src: GUESS (low)
     float lo = limit;
     if (fGrassStartFadeDistance_Grass < lo) lo = fGrassStartFadeDistance_Grass;
     sub_14151dca0(0.0f, 0.0f, lo, limit);
     if (bAllowCreateGrass_Grass) {
-        int cells = (int)(long long)((float)(unsigned long long)self->unk78 * 2.0f / (float)iMinGrassSize_Grass);  // src: GUESS (low)
+        int cells = (int)(long long)((float)(unsigned long long)self->halfTileSize * 2.0f / (float)iMinGrassSize_Grass);  // src: GUESS (low)
         unsigned area = cells * NUM_FLOATS_PER_INSTANCE * cells;  // src: GUESS (low)
         u64 hi;
         unsigned long long bytes = _umul128(2, area, &hi);  // src: GUESS (low)
         if (hi) bytes = 0xFFFFFFFFFFFFFFFFull;
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        self->unk80 = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, 0);  // src: GUESS (low)
+        self->instanceBuffer = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, 0);  // src: GUESS (low)
     } else {
-        self->unk80 = 0;
+        self->instanceBuffer = 0;
     }
     g_ShadowSceneNode_float_2 = fGrassWindMagnitudeMin_Grass;
     g_ShadowSceneNode_float_3 = fGrassWindMagnitudeMax_Grass;
-    self->unk01 = bGenerateGrassDataFiles_Grass;
+    self->generateDataFiles = bGenerateGrassDataFiles_Grass;
     BGSGrassManager_CreateCellGrassDirectory(self);  // src: GUESS (low)
     *tlsSlot = savedTag;
     return self;  // src: GUESS (low)
@@ -310,18 +310,18 @@ unsigned BGSGrassManager::ProcessAttachQueue() {
     Struct_140206b80* self = (Struct_140206b80*)this;
     unsigned saved = core1_tlsAllocTag;  // src: GUESS (high) previous alloc tag, restored on exit
     core1_tlsAllocTag = 0x22;
-    volatile long* spinLock = (volatile long*)&self->unk40;  // src: GUESS (medium) lock at this+0x40
+    volatile long* spinLock = (volatile long*)&self->attachQueueLock;  // src: GUESS (medium) lock at this+0x40
     while (_InterlockedCompareExchange(spinLock, 1, 0))
         Sleep(0);
     _mm_mfence();
-    for (unsigned j = 0; j < self->unk58; ++j) {  // src: GUESS (low) loop index
+    for (unsigned j = 0; j < self->attachQueueCount; ++j) {  // src: GUESS (low) loop index
         NiNode* owner = self->grassNode;  // src: GUESS (medium) vfunc receiver
-        NiAVObject* entry = (NiAVObject*)((void**)self->unk48)[j];  // src: GUESS (medium) array element
+        NiAVObject* entry = (NiAVObject*)((void**)self->attachQueue)[j];  // src: GUESS (medium) array element
         owner->AttachChild(entry, 1);
     }
-    char** refs = (char**)self->unk48;  // src: GUESS (medium) ref-counted pointer array
+    char** refs = (char**)self->attachQueue;  // src: GUESS (medium) ref-counted pointer array
     if (refs) {
-        unsigned n = self->unk58;  // src: GUESS (medium) element count
+        unsigned n = self->attachQueueCount;  // src: GUESS (medium) element count
         if (n) {
             u64 remaining = n;  // src: GUESS (low) release loop counter
             do {
@@ -332,7 +332,7 @@ unsigned BGSGrassManager::ProcessAttachQueue() {
                 --remaining;
             } while (remaining);
         }
-        self->unk58 = 0;
+        self->attachQueueCount = 0;
     }
     BSMultiStreamInstanceTriShape_ProcessGroupAttachQueue();
     if (spinLock) {
@@ -374,7 +374,7 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                 TESObjectCELL_GetDataXandY((char*)arCell, (char*)&cellX, (char*)&cellY);
                 int cx = cellX / 12;
                 int cy = cellY / 12;
-                int step = 2 * ((Struct_140206b80*)this)->unk70;
+                int step = 2 * ((Struct_140206b80*)this)->halfTileVertices;
                 TESObjectLAND* land = arCell->GetLand();
                 CellGrassArray* grassArray = ExtraDataList_GetGrassHandleArray((char*)&arCell->extraList, 1);
                 char arr[16 * 0x50];
@@ -393,12 +393,12 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                     if (arCell->GetLand()) {
                         TESObjectLAND* landRef = arCell->GetLand();
                         if (TESObjectLAND_GetGeometry_b0fc0(landRef, quadrant)) {
-                            int gx = ((Struct_140206b80*)this)->unk70;
+                            int gx = ((Struct_140206b80*)this)->halfTileVertices;
                             if (gx < 0x10) {
                                 do {
                                     if (abCancel->isCancelled)
                                         break;
-                                    int gy = ((Struct_140206b80*)this)->unk70;
+                                    int gy = ((Struct_140206b80*)this)->halfTileVertices;
                                     if (gy < 0x10) {
                                         int stride = 0x11 * step;
                                         int vertexIndex = gx + 0x11 * gy;
@@ -410,7 +410,7 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                                             pos[2] = 0.0f;
                                             TESObjectLAND_GetVertexLocation(land, quadrant, vertexIndex, 0, 0, pos);
                                             pos[2] = 0.0f;
-                                            float fs = (float)(long long)((Struct_140206b80*)this)->unk78;
+                                            float fs = (float)(long long)((Struct_140206b80*)this)->halfTileSize;
                                             pos[0] = pos[0] - fs;
                                             pos[1] = pos[1] - fs;
                                             int cnt = land->GetGrassParameters(quadrant, vertexIndex, arr, 0x10);
@@ -476,7 +476,7 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                                                         *(float*)(sb + 0x30) = 1.0f;
                                                         unsigned n = BGSGrassManager_CreateGrass(((Struct_140206b80*)this), sb);
                                                         if (n)
-                                                            grassShape->AddInstances(n, ((Struct_140206b80*)this)->unk80);
+                                                            grassShape->AddInstances(n, ((Struct_140206b80*)this)->instanceBuffer);
                                                     }
                                                     BSFixedString_Release(&str);
                                                     ++i;
@@ -495,7 +495,7 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                     }
                     {
                         unsigned char t = BSMultiStreamInstanceTriShape_bQueuedGroupAttach;
-                        if (((Struct_140206b80*)this)->unk01)
+                        if (((Struct_140206b80*)this)->generateDataFiles)
                             t = 0;
                         BSMultiStreamInstanceTriShape_bQueuedGroupAttach = t;
                     }
@@ -515,7 +515,7 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                     ++quadrant;
                 } while (quadrant < 4);
 
-                if (((Struct_140206b80*)this)->unk01 && grassArray->capacity) {
+                if (((Struct_140206b80*)this)->generateDataFiles && grassArray->capacity) {
                     // ---- Grass\<name>x####y####.gid (little endian)
                     char Buffer[0x110];
                     TESWorldSpace* nameObj = 0;

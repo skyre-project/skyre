@@ -60,19 +60,19 @@ extern "C" bool sub_140e50e80(BSTask* textCtx, unsigned long long targetPos, voi
 extern "C" bool sub_140e511a0(BSTask* taskHost /* src: GUESS (medium) */, uint64_t keyId /* src: GUESS (medium) */, float* rectOut /* src: GUESS (medium) */, uint32_t* offsetXOut /* src: GUESS (medium) */, uint32_t* offsetYOut /* src: GUESS (medium) */, bool isFinal /* src: GUESS (medium) */, uint32_t* flagsOut /* src: GUESS (medium) */) {
     bool res = sub_140e50e80(taskHost, keyId, rectOut, offsetXOut, offsetYOut, isFinal, flagsOut);
     if (res) {
-        Struct_140e511a0_p* p = (Struct_140e511a0_p*)*(uintptr_t*)&taskHost->unk10;
+        Struct_140e511a0_p* p = (Struct_140e511a0_p*)*(uintptr_t*)&taskHost->priority;
         uint32_t offX = p->offX;
         uint32_t offY = GFxTextLineBuffer_GetVScrollOffsetInTwips((const Container*)&p->lineBuffer[0]);
 
         RectF* r = (RectF*)rectOut;
         r->OffsetBy(-(float)offX, -(float)offY);
 
-        const Point2* v = (const Point2*)GFxTextDocView_GetViewRect((void*)*(long long*)&taskHost->unk10);
+        const Point2* v = (const Point2*)GFxTextDocView_GetViewRect((void*)*(long long*)&taskHost->priority);
 
-        Struct_140e511a0_p1* hostViewA = (Struct_140e511a0_p1*)*(uintptr_t*)&taskHost->unk10;
+        Struct_140e511a0_p1* hostViewA = (Struct_140e511a0_p1*)*(uintptr_t*)&taskHost->priority;
         r->tl.OffsetBy(hostViewA->viewLeft - v->x, hostViewA->viewTop - v->y);
 
-        Struct_140e511a0_p1* hostViewB = (Struct_140e511a0_p1*)*(uintptr_t*)&taskHost->unk10;
+        Struct_140e511a0_p1* hostViewB = (Struct_140e511a0_p1*)*(uintptr_t*)&taskHost->priority;
         r->br.OffsetBy(hostViewB->viewLeft - v->x, hostViewB->viewTop - v->y);
 
         r->tl.OffsetBy(v->x, v->y);

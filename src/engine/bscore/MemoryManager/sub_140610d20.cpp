@@ -21,7 +21,7 @@ extern "C" char DAT_141b58020[];
 
 extern "C" long long sub_140610d20(Struct_140610230* self /* src: GUESS (medium) */, long long extra /* src: GUESS (low) */) {
     unsigned int copyCount = 0;  // src: GUESS (medium)
-    char* oldBuf = (char*)self->unk20;  // src: GUESS (medium)
+    char* oldBuf = (char*)self->awaitedName;  // src: GUESS (medium)
     unsigned short bufSize = self->unk2A;  // src: GUESS (medium)
     char* buf = oldBuf;  // src: GUESS (low)
     long long retVal = (long long)oldBuf;  // src: GUESS (low)
@@ -32,7 +32,7 @@ extern "C" long long sub_140610d20(Struct_140610230* self /* src: GUESS (medium)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         retVal = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, 0);  // src: GUESS (low)
-        *(long long*)&self->unk20 = retVal;
+        *(long long*)&self->awaitedName = retVal;
         bufSize = retVal != 0;
         self->unk2A = (unsigned char)bufSize;
         if (!retVal)
@@ -43,7 +43,7 @@ extern "C" long long sub_140610d20(Struct_140610230* self /* src: GUESS (medium)
     }
     if (buf) {
         if (!bufSize) {
-            self->unk28 = 0;
+            self->awaitedNameLength = 0;
             goto LABEL_20;
         }
         sameAsGlobal = buf == str_Empty_19;
@@ -61,14 +61,14 @@ extern "C" long long sub_140610d20(Struct_140610230* self /* src: GUESS (medium)
     goto LABEL_25;
 
 LABEL_16:
-    *(char*)(copyCount + (long long)self->unk20) = 0;
+    *(char*)(copyCount + (long long)self->awaitedName) = 0;
     {
         unsigned short cappedCount = 0xFFFF;  // src: GUESS (low)
         if (copyCount <= 0xFFFF)
             cappedCount = copyCount;
-        self->unk28 = cappedCount;
+        self->awaitedNameLength = cappedCount;
     }
-    retVal = (long long)self->unk20;
+    retVal = (long long)self->awaitedName;
 LABEL_20:
     if ((char*)retVal != oldBuf && oldBuf) {
         // release the previous buffer after the new one is in place
@@ -79,13 +79,13 @@ LABEL_20:
     }
 
 LABEL_25: {
-    long long owned = (long long)self->unk68;  // src: GUESS (medium)
+    long long owned = (long long)self->callback;  // src: GUESS (medium)
     if (owned) {
-        bool releaseFlag = owned != (long long)(&self->unk30);  // src: GUESS (low)
+        bool releaseFlag = owned != (long long)(&self->callbackStorage);  // src: GUESS (low)
         retVal = ((long long (*)(void*, bool))(*(StdFunctionImpl_vtbl**)owned)->DeleteThis)((void*)owned, releaseFlag);
-        self->unk68 = 0;
+        self->callback = 0;
     }
 }
-    self->unk70 = -1.0f;
+    self->expireTime = -1.0f;
     return retVal;  // src: GUESS (low)
 }

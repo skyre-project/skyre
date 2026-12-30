@@ -39,7 +39,7 @@ extern "C" char sub_140571640(Struct_140571640_a1* menu /* src: GUESS (medium) *
     Frame f;
     f.o.v7 = 0;
     f.o.v8 = 0;
-    GFxValue_ObjectInterface_GetMember(movieObject->unk00, (VObj*)movieObject->unk10, str_imageTextureName, (char*)&f.o, (((int)movieObject->unk08) & 0x8F) == 8);
+    GFxValue_ObjectInterface_GetMember(movieObject->objectInterface, (VObj*)movieObject->payload, str_imageTextureName, (char*)&f.o, (((int)movieObject->typeFlags) & 0x8F) == 8);
     char r = f.o.v8 & 0x8F;
     if (r == 4) {
         void* imageName;

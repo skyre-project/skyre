@@ -76,9 +76,9 @@ extern "C" void sub_140dafaa0(GASFnCall* object /* src: GUESS (low) */) {
         if (sourcePoint) {
             char* unk20 = (char*)&sourcePoint->unk20;
             (*(void (**)(void*, void*, long long, void*))(*(char**)unk20 + 0x20))(
-                unk20, unk30, (long long)unk30->unkF0 + 0x418, xValue);
+                unk20, unk30, (long long)unk30->stringContext + 0x418, xValue);
             (*(void (**)(void*, void*, long long, void*))(*(char**)unk20 + 0x20))(
-                unk20, unk30, (long long)unk30->unkF0 + 0x420, memberY);
+                unk20, unk30, (long long)unk30->stringContext + 0x420, memberY);
             float pointY = GASValue_ToNumber((Val*)memberY, (char*)unk30);
             double pointX = GASValue_ToNumber((Val*)xValue, (char*)unk30);
             fl[1] = pointY;
@@ -91,8 +91,8 @@ extern "C" void sub_140dafaa0(GASFnCall* object /* src: GUESS (low) */) {
                 movieRoot, &fl[2], &fl[0], destination);
             GASObject* pointObjectNode = GASEnvironment_OperatorNew_2c5e0(
                 (Struct_140d192f0*)object->Env,
-                ((Struct_140dafaa0_unkF0*)unk30->unkF0)->unk528,
-                (char*)((Struct_140d192f0*)object->Env)->unkF0 + 0x80,
+                ((Struct_140dafaa0_unkF0*)unk30->stringContext)->unk528,
+                (char*)((Struct_140d192f0*)object->Env)->stringContext + 0x80,
                 0, 0xFFFFFFFF);
             *(double*)screenCoordinates = fl[2];
             screenCoordinates[1] = fl[3];

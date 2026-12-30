@@ -150,9 +150,9 @@ extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* other 
         if (_InterlockedExchangeAdd((volatile long*)&((Struct_1414d9830_a10*)oldFunction)->refCount[0], -1) == 1) ((PolymorphicObject*)oldFunction)->DeletingDtor(1);
     }
     if (ok) {
-        unsigned unk38 = self->unk38;
+        unsigned unk38 = self->paramCount;
         TA* arr;
-        if (self->unk10) {
+        if (self->isNative) {
             TA params;  // src: GUESS (medium) parameter table for native stub
             BSScript_Internal_VDescTable_ctor(&params, unk38, 0);
             Q typeName;
@@ -160,13 +160,13 @@ extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* other 
             unsigned index = 0;
             while (index < params.n) {
                 Q* parameterEntry = (Q*)&((Struct_1414d9830_data_el*)params.data)[index];
-                BSFixedString_assign_b11e0(parameterEntry, (void*)(*(Q*)&self->unk28 + 8ull * index));
-                BSFixedString_assign_b11e0(&typeName, (void*)(*(Q*)&self->unk48 + 8ull * index));
+                BSFixedString_assign_b11e0(parameterEntry, (void*)(*(Q*)&self->paramNames + 8ull * index));
+                BSFixedString_assign_b11e0(&typeName, (void*)(*(Q*)&self->paramTypes + 8ull * index));
                 ok = resolver->ConvertVariableType(&typeName, parameterEntry + 1);
                 ++index;
                 if (!ok) goto LABEL_24;
             }
-            if (self->unk14) {
+            if (self->functionType) {
                 crt_sprintf_s_18990(Buffer, 0x400, "%s.%s() is flagged as a non-normal function. Native functions must be normal.",
                                     (const char*)(*scriptName), (const char*)(*functionName));
                 BSScript_FormatError_9b120(Buffer, 2, Msg, 0x400);
@@ -192,7 +192,7 @@ extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* other 
                 returnType = outVal[0];
                 BSScript_Internal_VDescTable_Adopt(buffer, &params);
                 unk11 = self->unk11;
-                functionFlags = self->unk18;
+                functionFlags = self->functionFlags;
                 BSFixedString_assign_b11e0(&docString, (void*)&self->docString[0]);
                 if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 int* allocatedRecord = (int*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);
@@ -227,15 +227,15 @@ extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* other 
             BSScript_Internal_VDescTable_RemoveTable(arr);
         } else {
             TA params;  // src: GUESS (medium) parameter table for full record
-            BSScript_Internal_VDescTable_ctor(&params, unk38, self->unk78);
+            BSScript_Internal_VDescTable_ctor(&params, unk38, self->localCount);
             Q va;
             BSFixedString_ctor_b1040(&va, InputEvent_QUserEvent_7eed0());
             unsigned index = 0;
             do {
                 if (index >= params.n) break;
                 Q* parameterSlot = (Q*)&((Struct_1414d9830_data_el*)params.data)[index];
-                BSFixedString_assign_b11e0(parameterSlot, (void*)(*(Q*)&self->unk28 + 8ull * index));
-                BSFixedString_assign_b11e0(&va, (void*)(*(Q*)&self->unk48 + 8ull * index));
+                BSFixedString_assign_b11e0(parameterSlot, (void*)(*(Q*)&self->paramNames + 8ull * index));
+                BSFixedString_assign_b11e0(&va, (void*)(*(Q*)&self->paramTypes + 8ull * index));
                 ok = resolver->ConvertVariableType(&va, parameterSlot + 1);
                 ++index;
             } while (ok);
@@ -243,8 +243,8 @@ extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* other 
             if (ok) {
                 while ((unsigned)extraIndex < (unsigned)params.total - (unsigned)params.n) {
                     Q* extraSlot = (Q*)&((Struct_1414d9830_data_el*)params.data)[(params.n + (unsigned)extraIndex)];
-                    BSFixedString_assign_b11e0(extraSlot, (void*)(8 * extraIndex + *(Q*)&self->unk68));
-                    BSFixedString_assign_b11e0(&va, (void*)(8 * extraIndex + *(Q*)&self->unk88));
+                    BSFixedString_assign_b11e0(extraSlot, (void*)(8 * extraIndex + *(Q*)&self->localNames));
+                    BSFixedString_assign_b11e0(&va, (void*)(8 * extraIndex + *(Q*)&self->localTypes));
                     ok = resolver->ConvertVariableType(&va, extraSlot + 1);
                     extraIndex = (unsigned)(extraIndex + 1);
                     if (!ok) goto LABEL_47;
@@ -265,8 +265,8 @@ extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* other 
                 BSScript_Internal_VDescTable_Adopt((char*)&((Struct_1414d9830_rec*)rec)->returnType[8], &params);
                 BSFixedString_assign_b11e0((char*)&((Struct_1414d9830_rec*)rec)->unk58[0], other);
                 ((Struct_1414d9830_rec*)rec)->unk30 = self->unk11;
-                ((Struct_1414d9830_rec*)rec)->functionType = self->unk14;
-                ((Struct_1414d9830_rec*)rec)->functionFlags = self->unk18;
+                ((Struct_1414d9830_rec*)rec)->functionType = self->functionType;
+                ((Struct_1414d9830_rec*)rec)->functionFlags = self->functionFlags;
                 BSFixedString_assign_b11e0((char*)&((Struct_1414d9830_rec*)rec)->docString[0], (void*)&self->docString[0]);
                 BSScript_UnlinkedTypes_InstructionStream_BuildLinkedStreamAndClearSelf((unsigned long long)&self->scrapHeap, (char*)&((Struct_1414d9830_rec*)rec)->instructions[0]);
                 Struct_1414d9830_v30* copy = previousRecord;

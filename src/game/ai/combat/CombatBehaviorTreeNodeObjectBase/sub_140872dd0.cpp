@@ -45,35 +45,35 @@ extern "C" bool sub_140872dd0(Struct_140872dd0* self /* src: GUESS (high) */) {
     unsigned* allocTagSlot = &core1_tlsAllocTag;  // src: GUESS (high)
     unsigned savedTag = *allocTagSlot;  // src: GUESS (high)
     *allocTagSlot = 0x74;
-    CombatBehaviorTreeNodeObjectBase* target = (CombatBehaviorTreeNodeObjectBase*)self->unk138;  // src: GUESS (medium)
+    CombatBehaviorTreeNodeObjectBase* target = (CombatBehaviorTreeNodeObjectBase*)self->currentNode;  // src: GUESS (medium)
     bool popped = false;  // src: GUESS (medium)
-    if (self->unk14C == 2) {
-        self->unk14C = 1;
+    if (self->nodeState == 2) {
+        self->nodeState = 1;
         self->unk120 = self->unk0C;
         BSTSmallArray_Push_73bc0(&self->unk10, target, self->unk0C);  // retail r8d = [self+0xc]
         if (self->unk148 == 2) {
-            Struct_140872dd0_head* head = (Struct_140872dd0_head*)self->unk138;  // src: GUESS (medium)
+            Struct_140872dd0_head* head = (Struct_140872dd0_head*)self->currentNode;  // src: GUESS (medium)
             if (head) {
-                self->unk138 = head->parentNode;
-                self->unk14C = 0;
+                self->currentNode = head->parentNode;
+                self->nodeState = 0;
             }
             popped = true;
         } else {
             target->Enter((CombatBehaviorThread*)self);
         }
     }
-    if (self->unk14C == 1 && (self->unk150 & 3) == 0) {
+    if (self->nodeState == 1 && (self->unk150 & 3) == 0) {
         const CombatBehaviorTreeNodeObjectBase_vtbl* vt = (*(const CombatBehaviorTreeNodeObjectBase_vtbl**)(target));  // src: GUESS (medium)
         if (self->unk148 == 2)
             vt->Abort(target, self);
         else
             vt->Update(target, self);
     }
-    if (!self->unk14C) {
-        self->unk14C = 1;
+    if (!self->nodeState) {
+        self->nodeState = 1;
         if (!popped) target->Exit(self);
-        int depth = self->unk118 - 1;  // src: GUESS (medium)
-        self->unk118 = depth;
+        int depth = self->stackDepth - 1;  // src: GUESS (medium)
+        self->stackDepth = depth;
         int pendingState;  // src: GUESS (medium)
         if (depth) {
             char* entries = (char*)&self->unk18;  // src: GUESS (low)
@@ -84,8 +84,8 @@ extern "C" bool sub_140872dd0(Struct_140872dd0* self /* src: GUESS (high) */) {
         self->unk120 = pendingState;
     }
     self->unk140 = target;
-    if (target != (CombatBehaviorTreeNodeObjectBase*)self->unk138 && !self->unk118) {
-        self->unk138 = 0;
+    if (target != (CombatBehaviorTreeNodeObjectBase*)self->currentNode && !self->stackDepth) {
+        self->currentNode = 0;
         Struct_140872dd0_owner* owner = (Struct_140872dd0_owner*)self->unk160;  // src: GUESS (medium)
         if (owner) {
             unsigned flags = owner->flags & 0xfffffffe;  // src: GUESS (medium)
@@ -93,7 +93,7 @@ extern "C" bool sub_140872dd0(Struct_140872dd0* self /* src: GUESS (high) */) {
             if ((flags & 2) == 0) CombatBehaviorController_QueueThread(owner->controller, owner);
         }
     }
-    CombatBehaviorTreeNodeObjectBase* cur = (CombatBehaviorTreeNodeObjectBase*)self->unk138;  // src: GUESS (medium)
+    CombatBehaviorTreeNodeObjectBase* cur = (CombatBehaviorTreeNodeObjectBase*)self->currentNode;  // src: GUESS (medium)
     bool res = target == cur || !cur;  // src: GUESS (medium)
     *allocTagSlot = savedTag;
     return res;

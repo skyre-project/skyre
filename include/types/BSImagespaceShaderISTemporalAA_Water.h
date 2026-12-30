@@ -73,7 +73,7 @@ static_assert(offsetof(BSImagespaceShaderISTemporalAA_Water, effectParams) == 0x
 static_assert(offsetof(BSImagespaceShaderISTemporalAA_Water, effectTextures) == 0xD0, "BSImagespaceShaderISTemporalAA_Water layout");
 static_assert(offsetof(BSImagespaceShaderISTemporalAA_Water, effectInputs) == 0xE8, "BSImagespaceShaderISTemporalAA_Water layout");
 static_assert(offsetof(BSImagespaceShaderISTemporalAA_Water, effectOutput) == 0x100, "BSImagespaceShaderISTemporalAA_Water layout");
-static_assert(offsetof(BSImagespaceShaderISTemporalAA_Water, unk88) == 0x118, "BSImagespaceShaderISTemporalAA_Water layout");
+static_assert(offsetof(BSImagespaceShaderISTemporalAA_Water, usesDynamicResolution) == 0x118, "BSImagespaceShaderISTemporalAA_Water layout");
 static_assert(offsetof(BSImagespaceShaderISTemporalAA_Water, pad89) == 0x119, "BSImagespaceShaderISTemporalAA_Water layout");
 static_assert(offsetof(BSImagespaceShaderISTemporalAA_Water, pad8A) == 0x11A, "BSImagespaceShaderISTemporalAA_Water layout");
 static_assert(offsetof(BSImagespaceShaderISTemporalAA_Water, pad8C) == 0x11C, "BSImagespaceShaderISTemporalAA_Water layout");

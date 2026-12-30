@@ -90,7 +90,7 @@ extern "C" void sub_140d8f0a0(GFxEditTextCharacter* self, bool forceUpdate /* sr
         self->textFieldFlags &= 0xffbf;
     }
     Struct_140d8f0a0* documentView = (Struct_140d8f0a0*)self->textDocView;
-    if (documentView->unk180) {
+    if (documentView->editorKit) {
         GFxMovieRoot* movieRoot = (GFxMovieRoot*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
         GFxTextEditorKit* unk180 = (GFxTextEditorKit*)((Struct_140d8f0a0_unk118*)self->textDocView)->editorKit;
         if (GFxMovieRoot_IsFocused(movieRoot, (char*)self) || ((unsigned char)(unk180->Flags >> 5) & 1)) {

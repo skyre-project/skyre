@@ -17,24 +17,24 @@ extern "C" void* BSFixedString_ctor_b0f90(void* out /* src: GUESS (low) */, cons
 
 extern "C" unsigned int sub_1409a0db0(Struct_14040d030* self /* src: GUESS (high) */, const char* str /* src: GUESS (medium) */) {
     char* node;  // src: GUESS (medium)
-    Struct_14040e8b0* head = (Struct_14040e8b0*)self->unk18;  // src: GUESS (medium)
-    if (!head || (node = (char*)self->unk28) == (char*)&head->unk100) {
-        node = (char*)self->unk20;  // reuse a node from the free list if one exists
+    Struct_14040e8b0* head = (Struct_14040e8b0*)self->lastBlock;  // src: GUESS (medium)
+    if (!head || (node = (char*)self->nextSlot) == (char*)&head->unk100) {
+        node = (char*)self->freeBlocks;  // reuse a node from the free list if one exists
         if (node)
-            self->unk20 = ((Struct_1409a0db0_node*)node)->nextBlock;
+            self->freeBlocks = ((Struct_1409a0db0_node*)node)->nextBlock;
         else
             node = ((char* (*)(char*, char*))AllocateFromScrapHeap)((char*)self, (char*)0x108);
         ((Struct_1409a0db0_node*)node)->nextBlock = 0;
-        *(char**)self->unk10 = node;
-        self->unk10 = (char*)&((Struct_1409a0db0_node*)node)->nextBlock;
-        bool wasTailNull = (char*)self->unk30 == 0;  // src: GUESS (medium)
-        *(char**)&self->unk18 = node;
-        *(char**)&self->unk28 = node;
+        *(char**)self->tailLink = node;
+        self->tailLink = (char*)&((Struct_1409a0db0_node*)node)->nextBlock;
+        bool wasTailNull = (char*)self->firstBlock == 0;  // src: GUESS (medium)
+        *(char**)&self->lastBlock = node;
+        *(char**)&self->nextSlot = node;
         if (wasTailNull)
-            *(char**)&self->unk30 = node;
+            *(char**)&self->firstBlock = node;
     }
-    ++*(int*)&self->unk38;  // element count
-    *(char**)&self->unk28 = (char*)&((Struct_1409a0db0_node*)node)->nextSlot[0];
+    ++*(int*)&self->count;  // element count
+    *(char**)&self->nextSlot = (char*)&((Struct_1409a0db0_node*)node)->nextSlot[0];
     BSFixedString_ctor_b0f90(node, str);
-    return (int)self->unk38 - 1;
+    return (int)self->count - 1;
 }

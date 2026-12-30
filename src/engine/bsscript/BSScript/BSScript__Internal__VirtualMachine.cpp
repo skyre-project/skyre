@@ -2443,9 +2443,9 @@ unsigned char BSScript__Internal__VirtualMachine::SuspendStack(volatile long* st
         Struct_1414bc7c0* container = (Struct_1414bc7c0*)*(char**)&this->stacksToSuspendOverflow;  // src: GUESS (medium)
         args[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         args[1] = container;
-        unsigned index = BSTArrayBase_AddUninitialized(&container->unk10, (IAllocatorFunctor*)args,  // src: GUESS (low)
+        unsigned index = BSTArrayBase_AddUninitialized(&container->stackEntryCount, (IAllocatorFunctor*)args,  // src: GUESS (low)
                                                        container->unk08, 0x10);  // src: GUESS (low)
-        void** data = (void**)container->unk00;  // src: GUESS (medium)
+        void** data = (void**)container->stackEntries;  // src: GUESS (medium)
         u64 slotIdx = 2ULL * index;  // src: GUESS (low)
         data[slotIdx] = (void*)stackRef;
         if (stackRef)
@@ -2488,22 +2488,22 @@ bool BSScript__Internal__VirtualMachine::PopPendingEvent(char* out /* src: GUESS
     bool popped = (unsigned char)((BSTCommonStaticMessageQueue*)queue)->TryPop(out) != 0;  // src: GUESS (medium)
     if (!popped) {
         Struct_1414bc7c0* list = (Struct_1414bc7c0*)*(char**)&this->stacksToResumeOverflow;  // src: GUESS (medium) element list
-        unsigned count = list->unk10;  // src: GUESS (medium) element count
+        unsigned count = list->stackEntryCount;  // src: GUESS (medium) element count
         if (count) {
             popped = true;
             if (*(unsigned char*)&this->overstressed) {
-                BSScript_Stack_CopyAssign(out, (char*)list->unk00);
+                BSScript_Stack_CopyAssign(out, (char*)list->stackEntries);
                 BSTArray_RemoveRange_ccb40((char*)this->stacksToResumeOverflow, 0, 1);
             } else {
-                BSScript_Stack_CopyAssign(out, (char*)((Struct_1414bc9d0_unk00_el*)list->unk00)[count - 1].unk00);
+                BSScript_Stack_CopyAssign(out, (char*)((Struct_1414bc9d0_unk00_el*)list->stackEntries)[count - 1].unk00);
                 Struct_1414bc7c0* list2 = (Struct_1414bc7c0*)*(char**)&this->stacksToResumeOverflow;  // src: GUESS (medium) same list, re-read
-                BSScript_Internal_SuspendedStack_dtor((char*)((Struct_1414bc9d0_unk00_el*)list2->unk00)[list2->unk10 - 1].unk00);
-                --list2->unk10;
+                BSScript_Internal_SuspendedStack_dtor((char*)((Struct_1414bc9d0_unk00_el*)list2->stackEntries)[list2->stackEntryCount - 1].unk00);
+                --list2->stackEntryCount;
             }
             Struct_1414bc7c0* list3 = (Struct_1414bc7c0*)*(char**)&this->stacksToResumeOverflow;  // src: GUESS (medium) same list, re-read
-            if (!list3->unk10 && list3->unk00) {
+            if (!list3->stackEntryCount && list3->stackEntries) {
                 BSTArrayHeapAllocator_Deallocate((void**)list3);
-                list3->unk10 = 0;
+                list3->stackEntryCount = 0;
             }
         }
     }

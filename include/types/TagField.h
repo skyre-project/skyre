@@ -44,9 +44,9 @@ struct TagField : public UI_element {
     // flat union member was: const TagField_vtbl* vtbl;                    // classhdr: vtable access
 
     unsigned char _pad_50[0x8];
-    void* unk58;                              // 58
-    void* unk60;                              // 60
-    void* unk68;                              // 68
+    void* tagsBegin;                          // 58  // src: GUESS (confidence: medium) (start of the vector of tag widgets)
+    void* tagsEnd;                            // 60  // src: GUESS (confidence: medium) (end of the vector, moves 8 bytes per added tag)
+    void* tagsCapacityEnd;                    // 68  // src: GUESS (confidence: medium) (end of the allocation, vector grows when end reaches it)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned long long Update();             // sub_14160b0e0
@@ -69,6 +69,6 @@ static_assert(offsetof(TagField, button3) == 0x30, "TagField layout");
 static_assert(offsetof(TagField, childrenBegin) == 0x38, "TagField layout");
 static_assert(offsetof(TagField, childrenEnd) == 0x40, "TagField layout");
 static_assert(offsetof(TagField, childrenCapacityEnd) == 0x48, "TagField layout");
-static_assert(offsetof(TagField, unk58) == 0x58, "TagField layout");
-static_assert(offsetof(TagField, unk60) == 0x60, "TagField layout");
-static_assert(offsetof(TagField, unk68) == 0x68, "TagField layout");
+static_assert(offsetof(TagField, tagsBegin) == 0x58, "TagField layout");
+static_assert(offsetof(TagField, tagsEnd) == 0x60, "TagField layout");
+static_assert(offsetof(TagField, tagsCapacityEnd) == 0x68, "TagField layout");

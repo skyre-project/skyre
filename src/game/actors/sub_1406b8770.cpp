@@ -91,42 +91,42 @@ extern "C" char sub_1406b8770(Struct_1406b8770* self /* src: GUESS (medium) */, 
     hashVal = keyHash;
 
 retry:
-    buckets = (char*)self->unk198;
+    buckets = (char*)self->entries;
     if (!buckets) {
         BSScatterTable_Resize_c1f70(self);
         goto retry;
     }
-    mask = self->unk04 - 1;
+    mask = self->capacity - 1;
     home = (Struct_1406b8770_chainHead*)&((Struct_1406b8770_freeSlot_el*)buckets)[(unsigned)(hashVal & mask)];
     if (home->next) {
-        probe = (Struct_1406b8770_probe*)&((Struct_1406b8770_freeSlot_el*)buckets)[(unsigned)(hashVal & (self->unk04 - 1))];
+        probe = (Struct_1406b8770_probe*)&((Struct_1406b8770_freeSlot_el*)buckets)[(unsigned)(hashVal & (self->capacity - 1))];
         do {
             if (probe->key == *key) {
                 probe->mapValue = *value;
                 return 1;
             }
             probe = probe->next;
-        } while ((char*)probe != (char*)self->unk10);
+        } while ((char*)probe != (char*)self->sentinel);
 
-        freeCount = self->unk08;
+        freeCount = self->freeCount;
         freeSlot = 0;
         if (!freeCount) {
             BSScatterTable_Resize_c1f70(self);
             goto retry;
         }
-        freeIdx = self->unk0C;
+        freeIdx = self->lastFree;
         do {
             freeIdx = mask & (int)(freeIdx - 1);
-            self->unk0C = freeIdx;
+            self->lastFree = freeIdx;
             cand = (Struct_1406b8770_cand*)&((Struct_1406b8770_freeSlot_el*)buckets)[freeIdx];
             if (cand->next)
                 cand = (Struct_1406b8770_cand*)freeSlot;
             freeSlot = (Struct_1406b8770_chainHead*)cand;
         } while (!cand);
 
-        self->unk08 = freeCount - 1;
+        self->freeCount = freeCount - 1;
         BSCRC32_CRC_4Bytes(&otherHash, home->key);
-        homeOfOther = (Struct_1406b8770_homeOfOther*)&((Struct_1406b8770_freeSlot_el*)buckets)[(unsigned)(otherHash & (unsigned)(self->unk04 - 1))];
+        homeOfOther = (Struct_1406b8770_homeOfOther*)&((Struct_1406b8770_freeSlot_el*)buckets)[(unsigned)(otherHash & (unsigned)(self->capacity - 1))];
         if ((char*)home == (char*)homeOfOther) {
             oldNext = (unsigned long long)home->next;
             freeSlot->key = *key;
@@ -139,17 +139,17 @@ retry:
             _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((__m128i*)home));
             freeSlot->next = home->next;
             homeOfOther->freeSlot = (char*)freeSlot;
-            chainHead = (char*)self->unk10;
+            chainHead = (char*)self->sentinel;
             home->key = *key;
             home->mapValue = *value;
             *(char**)&home->next = chainHead;
         }
     } else {
-        oldHead = (char*)self->unk10;
+        oldHead = (char*)self->sentinel;
         home->key = *key;
         home->mapValue = *value;
         *(char**)&home->next = oldHead;
-        --*(int*)&self->unk08;
+        --*(int*)&self->freeCount;
     }
     return 1;
 }

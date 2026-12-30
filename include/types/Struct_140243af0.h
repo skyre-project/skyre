@@ -14,7 +14,7 @@ struct Struct_140243af0 {
     int32_t unk04;                            // 04  std::int32_t
     unsigned char _pad_8[0x8];
     void* unk10;                              // 10
-    void* unk18;                              // 18
+    void* frames;                             // 18  // src: GUESS (confidence: medium) (table of frames with 17 numbers each)
     uint8_t unk20;                            // 20  std::uint8_t
     unsigned char _pad_21[0x17];
     void* unk38;                              // 38
@@ -24,6 +24,6 @@ static_assert(sizeof(Struct_140243af0) == 0x40, "Struct_140243af0 layout");
 static_assert(offsetof(Struct_140243af0, unk00) == 0x00, "Struct_140243af0 layout");
 static_assert(offsetof(Struct_140243af0, unk04) == 0x04, "Struct_140243af0 layout");
 static_assert(offsetof(Struct_140243af0, unk10) == 0x10, "Struct_140243af0 layout");
-static_assert(offsetof(Struct_140243af0, unk18) == 0x18, "Struct_140243af0 layout");
+static_assert(offsetof(Struct_140243af0, frames) == 0x18, "Struct_140243af0 layout");
 static_assert(offsetof(Struct_140243af0, unk20) == 0x20, "Struct_140243af0 layout");
 static_assert(offsetof(Struct_140243af0, unk38) == 0x38, "Struct_140243af0 layout");

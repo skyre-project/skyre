@@ -60,13 +60,13 @@ extern "C" bool GFxTextAllocator_PurgeUnreferenced(void*, bool);  // 140dfe5b0
 extern "C" u64 GFxTextParagraphFormat_ctor(long long, int*);  // 140dfd600
 extern "C" char sub_140dfcb30(void*, void*, void*);
 extern "C" u64 sub_140dfe0d0(Struct_140dfe0d0* self /* src: GUESS (medium) */, Struct_140dfe0d0_key* key /* src: GUESS (medium) */) {
-    u64* buckets = (u64*)self->unk18;  // src: GUESS (medium) (hash table pointer at +0x18)
+    u64* buckets = (u64*)self->paragraphFormats;  // src: GUESS (medium) (hash table pointer at +0x18)
     u64 result;  // src: GUESS (medium)
     if (buckets != 0) {
         Struct_140dfe0d0_tbl0* tbl0 = (Struct_140dfe0d0_tbl0*)buckets;  // src: GUESS (low)
         if (key != 0) {
             *(int*)key = *(int*)key + 1;
-            tbl0 = (Struct_140dfe0d0_tbl0*)self->unk18;
+            tbl0 = (Struct_140dfe0d0_tbl0*)self->paragraphFormats;
         }
         int* keyPtr = (int*)key;  // src: GUESS (low)
         u64 tmpOut;  // src: GUESS (low)
@@ -81,7 +81,7 @@ extern "C" u64 sub_140dfe0d0(Struct_140dfe0d0* self /* src: GUESS (medium) */, S
                 ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, key);
             }
         }
-        u64* base = (u64*)self->unk18;  // src: GUESS (medium) (bucket array base)
+        u64* base = (u64*)self->paragraphFormats;  // src: GUESS (medium) (bucket array base)
         long long nodeOff = (long long)hash * 3 + 2;  // src: GUESS (medium) (3-slot node stride)
         u64* node = base + nodeOff;  // src: GUESS (medium)
         u64 nodeIdx;  // src: GUESS (medium)
@@ -114,11 +114,11 @@ extern "C" u64 sub_140dfe0d0(Struct_140dfe0d0* self /* src: GUESS (medium) */, S
     result = 0;
     u64 count = 0;  // src: GUESS (medium) (bucket count)
     if (buckets != 0) count = *buckets;
-    if (self->unk24 <= count) GFxTextAllocator_PurgeUnreferenced(self, 0);
+    if (self->paragraphFormatLimit <= count) GFxTextAllocator_PurgeUnreferenced(self, 0);
     // heap vslot 0x50 = Alloc(size, info): retail passes r8 = 0 (no debug info), never leave it stale
     long long alloc = ((long long (*)(void*, unsigned long long, void*))(*(const GMemoryHeap_vtbl**)self->unk30)->Alloc_A)(self->unk30, 0x20, nullptr);  // src: GUESS (medium) (new cache entry)
     if (alloc != 0) result = GFxTextParagraphFormat_ctor(alloc, (int*)key);
     u64 slotVal = result;  // src: GUESS (low)
-    sub_140dfcb30(&self->unk18, &self->unk18, &slotVal);
+    sub_140dfcb30(&self->paragraphFormats, &self->paragraphFormats, &slotVal);
     return result;
 }

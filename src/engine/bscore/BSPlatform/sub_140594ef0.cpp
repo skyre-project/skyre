@@ -161,7 +161,7 @@ __forceinline bool CheckBoth(Item28 byVal, Item28* byPtr) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140594ef0(MarketplaceDataProducer* self /* src: GUESS (medium) */, void* codePtr /* src: GUESS (low) */) {
     Arg2Guard g2{codePtr};
-    self->unk30 = 0;
+    self->pendingRequestCount = 0;
     Arr1 arr1;
     sub_140a6a130(g_Main_Init_ptr, &arr1);
     for (unsigned int i = 0; i < arr1.size; ++i) {
@@ -177,12 +177,12 @@ extern "C" void sub_140594ef0(MarketplaceDataProducer* self /* src: GUESS (mediu
                 sub_1405f5f70(g_pRequester, idx, rec.f0);
                 const char* requestText = rec.s1.data ? rec.s1.data : "";
                 BNETRequester_SetRequestText(g_pRequester, idx, requestText);
-                ++self->unk30;
+                ++self->pendingRequestCount;
                 FreeBlockAndNull_Member08(&rec);
             }
         }
     }
-    if (self->unk30 == 0) {
+    if (self->pendingRequestCount == 0) {
         Arr2 arr2;
         BSPlatform_NotifyUserContentEvent(0x2b, &arr2, *(unsigned int*)codePtr, true);
     }

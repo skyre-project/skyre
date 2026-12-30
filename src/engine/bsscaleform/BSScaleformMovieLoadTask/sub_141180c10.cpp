@@ -59,7 +59,7 @@ extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" GVClass_141a9ca20* sub_141180c10(GVClass_141a9ca20* self, char flags /* src: GUESS (medium) */) {
-    ScaleformMovieLoadState* loader = self->unk18;  // src: GUESS (low) owned object at +0x18
+    ScaleformMovieLoadState* loader = self->loadState;  // src: GUESS (low) owned object at +0x18
     ((((Struct_141180c10_self*)self)->unk00)) = GFxDrawTextImpl_vftable;
     self->unk10 = GFxDrawTextImpl_vftable_2;
     if (loader) {
@@ -96,7 +96,7 @@ extern "C" GVClass_141a9ca20* sub_141180c10(GVClass_141a9ca20* self, char flags 
         ((GMemoryHeap*)heap2)->vtbl->Free((GMemoryHeap*)heap2, loader);
     }
     if (self->unk28) {
-        void* obj20 = (self->unk20);  // src: GUESS (low)
+        void* obj20 = (self->heap);  // src: GUESS (low)
         ((GMemoryHeap*)obj20)->vtbl->Release((GMemoryHeap*)obj20);  // class: GUESS (confidence: medium) (read, not recorded)
     }
     self->unk10 = GFxStateBag_vftable;

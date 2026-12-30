@@ -121,17 +121,17 @@ unsigned int CombatMagicCasterSummon::CheckStartCast_1408358a0(CombatController*
     Pair formPair;  // src: GUESS (medium)
 
     BSCRC32_CRC_8Bytes(&hashKey, (unsigned long long)MagicSummonRestrictionTimerKey);
-    char* hashBucket = (char*)hashCache->unk28;  // src: GUESS (low)
+    char* hashBucket = (char*)hashCache->buckets;  // src: GUESS (low)
     if (hashBucket) {
-        Struct_1408358a0_hashEntry* hashEntry = &((Struct_1408358a0_hashEntry*)hashBucket)[(size_t)(hashKey & (hashCache->unk0C - 1))];  // src: GUESS (low)
+        Struct_1408358a0_hashEntry* hashEntry = &((Struct_1408358a0_hashEntry*)hashBucket)[(size_t)(hashKey & (hashCache->capacity - 1))];  // src: GUESS (low)
         if (hashEntry->next != nullptr) {
             do {
                 if (hashEntry->unk00 == (void*)MagicSummonRestrictionTimerKey) {
-                    cacheValue = (float*)((char*)hashCache->unk30 + hashEntry->unk08);
+                    cacheValue = (float*)((char*)hashCache->valueStorage + hashEntry->unk08);
                     goto found;
                 }
                 hashEntry = (Struct_1408358a0_hashEntry*)hashEntry->next;
-            } while ((char*)hashEntry != (char*)hashCache->unk18);
+            } while ((char*)hashEntry != (char*)hashCache->sentinel);
         }
     }
     zeroValue = 0;
@@ -160,7 +160,7 @@ found:
             if (this->inventoryItem->tacticalDuration <= fCombatMagicDefaultLongDuration)
                 castResult = CombatState_CheckTargetEngaged(apCombatController->state);
             else
-                castResult = ((CombatState*)apCombatController->state)->unk05;
+                castResult = ((CombatState*)apCombatController->state)->isTargetDetected;
         }
     }
     return (unsigned int)(unsigned char)(castResult);
@@ -234,12 +234,12 @@ __int64 CombatMagicCasterSummon::CheckShouldEquip(CombatController* apCombatCont
         handleRef = 0;
         zeroPair = 0;
         ((void (*)(unsigned* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, (unsigned long long)MagicSummonRestrictionTimerKey);
-        bucketBase = (char*)table->unk28;
+        bucketBase = (char*)table->buckets;
         if (bucketBase) {
-            node = &((Struct_1408356e0_node*)bucketBase)[(unsigned long long)(hash & (table->unk0C - 1))];
-            for (atEnd = node->next == nullptr; !atEnd; atEnd = (char*)node == (char*)table->unk18) {
+            node = &((Struct_1408356e0_node*)bucketBase)[(unsigned long long)(hash & (table->capacity - 1))];
+            for (atEnd = node->next == nullptr; !atEnd; atEnd = (char*)node == (char*)table->sentinel) {
                 if ((char*)node->key == MagicSummonRestrictionTimerKey) {
-                    cachedPair = (float*)((char*)table->unk30 + node->dataOffset);
+                    cachedPair = (float*)((char*)table->valueStorage + node->dataOffset);
                     goto LABEL9;
                 }
                 node = (Struct_1408356e0_node*)node->next;
@@ -273,7 +273,7 @@ __int64 CombatMagicCasterSummon::CheckShouldEquip(CombatController* apCombatCont
                 if (apMagicItem[0xE] <= fCombatMagicDefaultLongDuration)
                     result = ((unsigned char (*)(char* p))CombatState_CheckTargetEngaged)((char*)apCombatController->state);
                 else
-                    result = ((CombatState*)apCombatController->state)->unk05;
+                    result = ((CombatState*)apCombatController->state)->isTargetDetected;
             }
             // Release the handle reference when this was the last user.
             if (handleRef && ((_InterlockedExchangeAdd((volatile long*)&handleRef->refCount, -1) - 1) & 0x3ff) == 0)

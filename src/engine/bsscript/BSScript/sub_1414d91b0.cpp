@@ -38,9 +38,9 @@ struct AllocFunctor {
 
 extern "C" void sub_1414d91b0(Struct_1414d8fc0* cursor /* src: GUESS (medium) */, unsigned* value /* src: GUESS (medium) */) {
     BSScript_UnlinkedTypes_InstructionStream_AddArgument((char*)cursor->builder, value);
-    ++cursor->unk10;
-    if (cursor->unk0C) {
-        Struct_1414d91b0_pendingArgs* pendingArgs = (Struct_1414d91b0_pendingArgs*)&cursor->unk28;  // src: GUESS (medium) BSTArray<Value> at +0x28
+    ++cursor->argumentCount;
+    if (cursor->mayBePropertyCall) {
+        Struct_1414d91b0_pendingArgs* pendingArgs = (Struct_1414d91b0_pendingArgs*)&cursor->pendingArguments;  // src: GUESS (medium) BSTArray<Value> at +0x28
         unsigned slot;  // src: GUESS (medium) index returned by array grow/find
         {
             AllocFunctor functor(((char*)pendingArgs));  // src: GUESS (low)

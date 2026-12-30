@@ -117,7 +117,7 @@ struct BSSubIndexLandTriShape : public BSSubIndexTriShape {
 
     // flat union member was: const BSSubIndexLandTriShape_vtbl* vtbl;      // classhdr: vtable access
 
-    void* unk178;                             // 178
+    void* segmentIds;                         // 178  // src: GUESS (confidence: low) (one integer per segment, stored when a segment is set)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSSubIndexLandTriShape* ctor();    // sub_14158df90
@@ -171,4 +171,4 @@ static_assert(offsetof(BSSubIndexLandTriShape, numSegments) == 0x168, "BSSubInde
 static_assert(offsetof(BSSubIndexLandTriShape, unkSegCount) == 0x16C, "BSSubIndexLandTriShape layout");
 static_assert(offsetof(BSSubIndexLandTriShape, needsSegmentUpdate) == 0x170, "BSSubIndexLandTriShape layout");
 static_assert(offsetof(BSSubIndexLandTriShape, nonSegmented) == 0x171, "BSSubIndexLandTriShape layout");
-static_assert(offsetof(BSSubIndexLandTriShape, unk178) == 0x178, "BSSubIndexLandTriShape layout");
+static_assert(offsetof(BSSubIndexLandTriShape, segmentIds) == 0x178, "BSSubIndexLandTriShape layout");

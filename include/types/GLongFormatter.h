@@ -58,13 +58,13 @@ struct GLongFormatter {
     uint8_t IsConverted;                      // 10  // src: SCALEFORM_SDK +0x10 (old: unk10)
     unsigned char _pad_11[0x7];
     void* unk18;                              // 18
-    uint32_t unk20;                           // 20
+    uint32_t formatFlags;                     // 20  // src: GUESS (confidence: medium) (packed print format bits read from the format text)
     uint8_t unk24;                            // 24
-    int8_t unk25;                             // 25
-    uint8_t unk26;                            // 26
+    int8_t separatorAndSign;                  // 25  // src: GUESS (confidence: low) (low bits hold separator character, top bit shows plus)
+    uint8_t isUpperCase;                      // 26  // src: GUESS (confidence: low) (bit cleared for lower case hexadecimal, set at start)
     unsigned char _pad_27[0x1];
-    void* unk28;                              // 28
-    uint32_t unk30;                           // 30
+    void* textStart;                          // 28  // src: GUESS (confidence: medium) (start of the converted text, moves left)
+    uint32_t radix;                           // 30  // src: GUESS (confidence: medium) (number base in the low five bits)
     uint8_t unk34;                            // 34
     unsigned char _pad_35[0x3];
     uint64_t Value;                           // 38  // src: SCALEFORM_SDK +0x38 (old: unk38)
@@ -77,11 +77,11 @@ static_assert(sizeof(GLongFormatter) == 0x40, "GLongFormatter layout");
 static_assert(offsetof(GLongFormatter, pParentFmt) == 0x08, "GLongFormatter layout");
 static_assert(offsetof(GLongFormatter, IsConverted) == 0x10, "GLongFormatter layout");
 static_assert(offsetof(GLongFormatter, unk18) == 0x18, "GLongFormatter layout");
-static_assert(offsetof(GLongFormatter, unk20) == 0x20, "GLongFormatter layout");
+static_assert(offsetof(GLongFormatter, formatFlags) == 0x20, "GLongFormatter layout");
 static_assert(offsetof(GLongFormatter, unk24) == 0x24, "GLongFormatter layout");
-static_assert(offsetof(GLongFormatter, unk25) == 0x25, "GLongFormatter layout");
-static_assert(offsetof(GLongFormatter, unk26) == 0x26, "GLongFormatter layout");
-static_assert(offsetof(GLongFormatter, unk28) == 0x28, "GLongFormatter layout");
-static_assert(offsetof(GLongFormatter, unk30) == 0x30, "GLongFormatter layout");
+static_assert(offsetof(GLongFormatter, separatorAndSign) == 0x25, "GLongFormatter layout");
+static_assert(offsetof(GLongFormatter, isUpperCase) == 0x26, "GLongFormatter layout");
+static_assert(offsetof(GLongFormatter, textStart) == 0x28, "GLongFormatter layout");
+static_assert(offsetof(GLongFormatter, radix) == 0x30, "GLongFormatter layout");
 static_assert(offsetof(GLongFormatter, unk34) == 0x34, "GLongFormatter layout");
 static_assert(offsetof(GLongFormatter, Value) == 0x38, "GLongFormatter layout");

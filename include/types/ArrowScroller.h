@@ -49,13 +49,13 @@ struct ArrowScroller : public UI_element {
     unsigned char _pad_54[0x4];
     uint32_t unk58;                           // 58  std::uint32_t
     unsigned char _pad_5C[0x4];
-    void* unk60;                              // 60
+    void* button;                             // 60  // src: GUESS (confidence: medium) (arrow button that is drawn, hit tested and gets the callback)
     void* unk68;                              // 68
-    uint64_t unk70;                           // 70  std::uint64_t
+    uint64_t animationAmount;                 // 70  std::uint64_t  // src: GUESS (confidence: medium) (animated value, limited to one, fades and moves the arrow)
     uint64_t unk78;                           // 78  std::uint64_t
     uint64_t unk80;                           // 80  std::uint64_t
     uint32_t unk88;                           // 88  std::uint32_t
-    uint8_t unk8C;                            // 8C  std::uint8_t
+    uint8_t isArrowShown;                     // 8C  std::uint8_t  // src: GUESS (confidence: medium) (lets the arrow image be faded and drawn)
     unsigned char _pad_8D[0x3];
 
     // ---- class methods (classhdr.py) ----
@@ -83,10 +83,10 @@ static_assert(offsetof(ArrowScroller, childrenEnd) == 0x40, "ArrowScroller layou
 static_assert(offsetof(ArrowScroller, childrenCapacityEnd) == 0x48, "ArrowScroller layout");
 static_assert(offsetof(ArrowScroller, unk50) == 0x50, "ArrowScroller layout");
 static_assert(offsetof(ArrowScroller, unk58) == 0x58, "ArrowScroller layout");
-static_assert(offsetof(ArrowScroller, unk60) == 0x60, "ArrowScroller layout");
+static_assert(offsetof(ArrowScroller, button) == 0x60, "ArrowScroller layout");
 static_assert(offsetof(ArrowScroller, unk68) == 0x68, "ArrowScroller layout");
-static_assert(offsetof(ArrowScroller, unk70) == 0x70, "ArrowScroller layout");
+static_assert(offsetof(ArrowScroller, animationAmount) == 0x70, "ArrowScroller layout");
 static_assert(offsetof(ArrowScroller, unk78) == 0x78, "ArrowScroller layout");
 static_assert(offsetof(ArrowScroller, unk80) == 0x80, "ArrowScroller layout");
 static_assert(offsetof(ArrowScroller, unk88) == 0x88, "ArrowScroller layout");
-static_assert(offsetof(ArrowScroller, unk8C) == 0x8C, "ArrowScroller layout");
+static_assert(offsetof(ArrowScroller, isArrowShown) == 0x8C, "ArrowScroller layout");

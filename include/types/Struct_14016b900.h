@@ -11,16 +11,16 @@
 
 struct Struct_14016b900 {
     unsigned char _pad_0[0x10];
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t linkedRoomHandle;                // 10  std::uint32_t  // src: GUESS (confidence: medium) (first handle of the embedded list of linked rooms)
     unsigned char _pad_14[0x4];
-    int64_t unk18;                            // 18  std::int64_t
+    int64_t nextLinkedRoom;                   // 18  std::int64_t  // src: GUESS (confidence: medium) (next node of the embedded list of linked rooms)
     char unk20;                               // 20
     unsigned char _pad_21[0xF];
     int64_t unk30;                            // 30  std::int64_t
 };
 
 static_assert(sizeof(Struct_14016b900) == 0x38, "Struct_14016b900 layout");
-static_assert(offsetof(Struct_14016b900, unk10) == 0x10, "Struct_14016b900 layout");
-static_assert(offsetof(Struct_14016b900, unk18) == 0x18, "Struct_14016b900 layout");
+static_assert(offsetof(Struct_14016b900, linkedRoomHandle) == 0x10, "Struct_14016b900 layout");
+static_assert(offsetof(Struct_14016b900, nextLinkedRoom) == 0x18, "Struct_14016b900 layout");
 static_assert(offsetof(Struct_14016b900, unk20) == 0x20, "Struct_14016b900 layout");
 static_assert(offsetof(Struct_14016b900, unk30) == 0x30, "Struct_14016b900 layout");

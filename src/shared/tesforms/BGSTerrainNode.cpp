@@ -606,15 +606,15 @@ typedef char (*PoolFn)(char*, char*, unsigned);
 // Drops one reference on obj; the last reference is handed to the manager's pool.
 __forceinline char ReleaseHandle(Struct_140518070* obj /* src: GUESS (medium) */, Struct_140517800_ReleaseHandle_mgr* mgr /* src: GUESS (medium) */,
                                  PoolFn fn /* src: GUESS (medium) */, char result /* src: GUESS (low) */) {
-    long cur = obj->unk0C;
+    long cur = obj->stateRefCount;
     for (;;) {
         long seen = cur;  // src: GUESS (medium)
         if (cur == 0x30000001) {
-            cur = _InterlockedCompareExchange((volatile long*)&obj->unk0C, 0x40000000, 0x30000001);
+            cur = _InterlockedCompareExchange((volatile long*)&obj->stateRefCount, 0x40000000, 0x30000001);
             if (cur == 0x30000001)
                 break;
         } else {
-            cur = _InterlockedCompareExchange((volatile long*)&obj->unk0C, cur - 1, cur);
+            cur = _InterlockedCompareExchange((volatile long*)&obj->stateRefCount, cur - 1, cur);
             if (cur == seen)
                 return 1;
         }
@@ -796,7 +796,7 @@ void BGSTerrainNode::Update(NiPoint3* aViewPos /* src: FO4_PDB */ /* name src: F
     int nodeX = self->baseCellX;  // src: GUESS (medium)
 
     if ((int)(range1 + minX1) >= nodeX && minX1 <= nodeX + span) {
-        int nodeY = self->unk4A;  // src: GUESS (medium)
+        int nodeY = self->baseCellY;  // src: GUESS (medium)
         if ((int)(range1 + minY1) >= nodeY && minY1 <= nodeY + span) {
             flags |= 0x4000u;
             goto set_flag1;
@@ -813,7 +813,7 @@ set_flag1:
     int minY2 = camera->currentGridY - (int)(range2 >> 1);  // src: GUESS (low)
 
     if ((int)(range2 + minX2) >= nodeX && minX2 <= nodeX + span) {
-        int nodeY = self->unk4A;  // src: GUESS (medium)
+        int nodeY = self->baseCellY;  // src: GUESS (medium)
         if ((int)(range2 + minY2) >= nodeY && minY2 <= nodeY + span) {
             flags |= 0x8000u;
             goto set_flag2;
@@ -847,7 +847,7 @@ set_flag2:
                     if (self->blockHandle != nullptr)
                         QueuedHandleSmartPtr_Assign_1a180(&self->mapBlockHandle, &self->blockHandle);
                     else
-                        BGSBtoDB_Request((long long*)&self->mapBlockHandle, (char*)self, curSpan, self->baseCellX, self->unk4A);
+                        BGSBtoDB_Request((long long*)&self->mapBlockHandle, (char*)self, curSpan, self->baseCellX, self->baseCellY);
                 }
             }
         }
@@ -941,7 +941,7 @@ bool BGSTerrainNode::UpdateTerrain(float* aViewPosition /* name src: FO4_PDB */,
     } else {
         float scale = BGSTerrainNode_fCellWidth;  // src: GUESS (low)
         float x = (float)(self->baseCellX) * scale;  // src: GUESS (low)
-        float y = (float)(self->unk4A) * scale;  // src: GUESS (low)
+        float y = (float)(self->baseCellY) * scale;  // src: GUESS (low)
         float half = (float)lodLevel * scale * kFloat_0p5_copy3;  // src: GUESS (low)
         float dy = (y + half) - y;  // src: GUESS (low)
         float dx = (x + half) - x;  // src: GUESS (low)
@@ -980,12 +980,12 @@ bool BGSTerrainNode::UpdateTerrain(float* aViewPosition /* name src: FO4_PDB */,
 
     if (lodLevel == g_BGSTerrainNode_int) {
         Struct_1405108c0* slot20 = (Struct_1405108c0*)&self->mapChunkHandle;  // src: GUESS (medium)
-        if (slot20->unk00 == nullptr) {
+        if (slot20->heldEntry == nullptr) {
             void** slot8 = &self->chunkHandle;  // src: GUESS (medium)
             if (*slot8 != nullptr) {
                 QueuedHandleSmartPtr_Assign_1a3f0(slot20, slot8);
             } else {
-                BGSBtrDB_Request((void**)slot20, (void**)self, lodLevel, self->baseCellX, self->unk4A);
+                BGSBtrDB_Request((void**)slot20, (void**)self, lodLevel, self->baseCellX, self->baseCellY);
             }
         }
     }
@@ -1089,7 +1089,7 @@ bool BGSTerrainNode::UpdateBlocks(float* pos /* src: GUESS (low) */, bool keepFl
 
         if (((self->nodeState >> 7) & 1) != 0) {
             Struct_140518070* block = self->blockHandle;  // src: GUESS (low)
-            BGSDistantObjectBlock* distantBlock = (BGSDistantObjectBlock*)block->unk28;  // src: GUESS (low)
+            BGSDistantObjectBlock* distantBlock = (BGSDistantObjectBlock*)block->distantBlock;  // src: GUESS (low)
             if (distantBlock && keepFlag) {
                 distantBlock->node->flags &= ~1u;
             } else {
@@ -1110,7 +1110,7 @@ bool BGSTerrainNode::UpdateBlocks(float* pos /* src: GUESS (low) */, bool keepFl
         if (self->blockHandle != nullptr) {
             QueuedHandleSmartPtr_Assign_1a180(&self->mapBlockHandle, &self->blockHandle);
         } else {
-            BGSBtoDB_Request((long long*)&self->mapBlockHandle, (char*)self, level, self->baseCellX, self->unk4A);
+            BGSBtoDB_Request((long long*)&self->mapBlockHandle, (char*)self, level, self->baseCellX, self->baseCellY);
         }
     }
 
@@ -1256,7 +1256,7 @@ void BGSTerrainNode::UnloadData(unsigned char aeDataToUnload /* name src: FO4_PD
     if (aeDataToUnload & 2) {
         Struct_1405186a0_holder* holder = (Struct_1405186a0_holder*)*(char**)&self->blockHandle;  // src: GUESS (low)
         if (holder && (((holder->stateRefCount & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
-            ((BGSDistantObjectBlock*)((Struct_140518070*)self->blockHandle)->unk28)->Detach();
+            ((BGSDistantObjectBlock*)((Struct_140518070*)self->blockHandle)->distantBlock)->Detach();
         }
         char* holder2 = (char*)self->blockHandle;  // src: GUESS (low)
         if (holder2) {
@@ -1468,10 +1468,10 @@ void BGSTerrainNode::UpdateBlockVisibility() {
     Struct_140518070* cellRef = self->blockHandle;  // src: GUESS (low)
     if (!cellRef)
         return;
-    if ((((cellRef->unk0C & 0x70000000) + 0xD0000000) & 0xEFFFFFFF) != 0)
+    if ((((cellRef->stateRefCount & 0x70000000) + 0xD0000000) & 0xEFFFFFFF) != 0)
         return;
 
-    BGSDistantObjectBlock* subGridList = (BGSDistantObjectBlock*)((Struct_140518070*)self->blockHandle)->unk28;  // src: GUESS (low)
+    BGSDistantObjectBlock* subGridList = (BGSDistantObjectBlock*)((Struct_140518070*)self->blockHandle)->distantBlock;  // src: GUESS (low)
     bool flag14 = ((self->nodeState >> 14) & 1) != 0;
     unsigned int idx = 0;
     NiNode* subGridInfo = subGridList->node;  // src: GUESS (low)
@@ -1498,7 +1498,7 @@ void BGSTerrainNode::UpdateBlockVisibility() {
                         unsigned int linearIdx = rowBase + j;
                         if (linearIdx < GetNumSegments((char*)subObj)) {
                             int x = (int)self->baseCellX + (int)i;
-                            int y = (int)self->unk4A + (int)j;
+                            int y = (int)self->baseCellY + (int)j;
                             unsigned int key = ((unsigned int)x << 16) | (unsigned short)y;
                             TESObjectCELL* found = nullptr;
                             {
@@ -1622,19 +1622,19 @@ long long BGSTerrainNode::LoadMapData() {
     SKD_FN(1405196a0);
     Struct_140510210* record /* src: GUESS (medium) */ = (Struct_140510210*)this;
     Struct_140510210* self = record;
-    unsigned int flags = self->unk40;  // src: GUESS (medium)
+    unsigned int flags = self->levelAndFlags;  // src: GUESS (medium)
     unsigned int slotKey = (flags >> 0x15) & 0x3FC;  // src: GUESS (medium)
     if (slotKey == (unsigned int)(*(int*)&g_BGSTerrainNode_int) && (flags & 0x10) == 0) {
         if ((long long)self->mapChunkHandle == 0) {
             if ((long long)self->unk08 != 0) {
                 ((void (*)(void* rcx, void* rdx))QueuedHandleSmartPtr_Assign_1a3f0)(&self->mapChunkHandle, &self->unk08);
-            } else if (((unsigned int (*)(void* rcx, Struct_140510210* rdx, int r8, unsigned short r9, unsigned short stk))BGSBtrDB_Request)(&self->mapChunkHandle, self, slotKey, self->baseCellX, self->unk4A) == 1) {
-                self->unk40 &= 0xFFFFFFF1u;
-                self->unk40 |= 0x10u;
+            } else if (((unsigned int (*)(void* rcx, Struct_140510210* rdx, int r8, unsigned short r9, unsigned short stk))BGSBtrDB_Request)(&self->mapChunkHandle, self, slotKey, self->baseCellX, self->baseCellY) == 1) {
+                self->levelAndFlags &= 0xFFFFFFF1u;
+                self->levelAndFlags |= 0x10u;
             }
         }
     }
-    unsigned int flags2 = self->unk40;  // src: GUESS (medium)
+    unsigned int flags2 = self->levelAndFlags;  // src: GUESS (medium)
     if (((flags2 >> 0x15) & 0x3FC) == (unsigned int)(*(int*)&g_BGSTerrainNode_int_2) && (flags2 & 0x100) == 0) {
         if ((long long)self->mapBlockHandle == 0) {
             Struct_1405196a0_node* node = (Struct_1405196a0_node*)self->unk10;  // src: GUESS (medium)
@@ -1650,16 +1650,16 @@ long long BGSTerrainNode::LoadMapData() {
             if (!useSlow504 && nodeMissing) {
                 QueuedHandleSmartPtr_Assign_1a180(&self->mapBlockHandle, &self->unk10);
             } else {
-                if (((unsigned int (*)(void* rcx, Struct_140510210* rdx, int r8, unsigned short r9, unsigned short stk))BGSBtoDB_Request)(&self->mapBlockHandle, self, (self->unk40 >> 0x15) & 0x3FC, self->baseCellX, self->unk4A) == 1) {
-                    self->unk40 &= 0xFFFFFF1Fu;
-                    self->unk40 |= 0x100u;
+                if (((unsigned int (*)(void* rcx, Struct_140510210* rdx, int r8, unsigned short r9, unsigned short stk))BGSBtoDB_Request)(&self->mapBlockHandle, self, (self->levelAndFlags >> 0x15) & 0x3FC, self->baseCellX, self->baseCellY) == 1) {
+                    self->levelAndFlags &= 0xFFFFFF1Fu;
+                    self->levelAndFlags |= 0x100u;
                 }
             }
         }
     }
-    Struct_1405196a0_typeInfo* typeInfo = (Struct_1405196a0_typeInfo*)self->unk00;  // src: GUESS (medium)
+    Struct_1405196a0_typeInfo* typeInfo = (Struct_1405196a0_typeInfo*)self->terrainManager;  // src: GUESS (medium)
     long long result = (long long)typeInfo;  // src: GUESS (medium)
-    if (((self->unk40 >> 0x15) & 0x3FCu) > typeInfo->unk20) {
+    if (((self->levelAndFlags >> 0x15) & 0x3FCu) > typeInfo->unk20) {
         unsigned int childIndex = 0;  // src: GUESS (high)
         do {
             char* childArray = (char*)self->children;  // src: GUESS (medium)
@@ -1745,7 +1745,7 @@ float BGSTerrainNode::GetRangeSq(float* point /* src: GUESS (medium) */) {
     float extent = (int)gridCells << 0xC;  // src: GUESS (medium)
     float halfOffset = ((float)gridCells * BGSTerrainNode_fCellWidth) * 0.5f;  // src: GUESS (low)
     float lox = (((float)self->baseCellX * BGSTerrainNode_fCellWidth) + halfOffset) - (extent * 0.5f);  // src: GUESS (low)
-    float loy = (((float)self->unk4A * BGSTerrainNode_fCellWidth) + halfOffset) - (extent * 0.5f);  // src: GUESS (low)
+    float loy = (((float)self->baseCellY * BGSTerrainNode_fCellWidth) + halfOffset) - (extent * 0.5f);  // src: GUESS (low)
     float dx = 0.0f;  // src: GUESS (medium)
     // Per axis: distance is zero inside [lo, hi], otherwise distance to the nearer edge.
     if (px <= lox) {
@@ -1941,7 +1941,7 @@ bool BGSTerrainNode::GetPointIsInNode(float* point /* src: GUESS (medium) */) {
     float cellSpan = (float)(long long)((cell->nodeState >> 0x15) & 0x3fc);  // src: GUESS (medium)
     float tolerance = (unit * 0.5f) * cellSpan;  // src: GUESS (medium)
     float originX = (float)(int)(short)cell->baseCellX;  // src: GUESS (medium)
-    float originY = (float)(int)(short)cell->unk4A;  // src: GUESS (medium)
+    float originY = (float)(int)(short)cell->baseCellY;  // src: GUESS (medium)
     float halfSpan = (cellSpan * unit) * 0.5f;  // src: GUESS (medium)
     float centerX = originX * unit + halfSpan;  // src: GUESS (medium)
     float centerY = originY * unit + halfSpan;  // src: GUESS (medium)
@@ -1980,7 +1980,7 @@ unsigned long long BGSTerrainNode::UpdateWaterVisibility(NiNode* node /* src: GU
                         do {
                             unsigned cellIdx = cellX + rowBase;  // src: GUESS (low)
                             if (cellIdx < GetNumSegments((char*)target)) {
-                                unsigned cellKey = (unsigned short)(cellX + self->unk4A)  // src: GUESS (low)
+                                unsigned cellKey = (unsigned short)(cellX + self->baseCellY)  // src: GUESS (low)
                                                    | ((unsigned)(short)(cellY + self->baseCellX) << 16);  // src: GUESS (low)
                                 TESObjectCELL* cacheEntry = 0;  // src: GUESS (low)
                                 BSReadWriteLock_LockForRead((unsigned*)((char*)CellMapLock));

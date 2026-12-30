@@ -241,9 +241,9 @@ int TESContainer::CopyComponent_1401e0060(BaseFormComponent* rhs) {
                     MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
                 Struct_1401dff00* node = (Struct_1401dff00*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
                 if (node) {
-                    node->unk00 = 1;
-                    node->unk08 = 0;
-                    node->unk10 = 0;
+                    node->count = 1;
+                    node->item = 0;
+                    node->itemExtra = 0;
                 } else {
                     node = 0;
                 }
@@ -530,9 +530,9 @@ void TESContainer::AddDuplicateObject(void* initArg__p) {
         Struct_1401dff00* allocated = (Struct_1401dff00*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
         Struct_1401dff00* obj;  // src: GUESS (medium)
         if (allocated) {
-            allocated->unk00 = 1;
-            allocated->unk08 = 0;
-            allocated->unk10 = 0;
+            allocated->count = 1;
+            allocated->item = 0;
+            allocated->itemExtra = 0;
             obj = allocated;
         } else {
             obj = 0;

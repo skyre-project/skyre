@@ -237,9 +237,9 @@ float CombatPathingSearchPolicyStandard::CalculateCost(void* segStart__p, Struct
     CombatNavmeshSearchParams* self /* src: GUESS (medium) */ = (CombatNavmeshSearchParams*)this;
     Struct_1408e3fc0_segStart* segStart /* src: GUESS (medium) */ = (Struct_1408e3fc0_segStart*)segStart__p;
     float* pa = &segStart->locationX;  // src: GUESS (medium)
-    float segDx = segEnd->unk10 - pa[0];  // src: GUESS (medium)
-    float segDy = segEnd->unk14 - pa[1];  // src: GUESS (medium)
-    float segDz = segEnd->unk18 - pa[2];  // src: GUESS (medium)
+    float segDx = segEnd->locationX - pa[0];  // src: GUESS (medium)
+    float segDy = segEnd->locationY - pa[1];  // src: GUESS (medium)
+    float segDz = segEnd->locationZ - pa[2];  // src: GUESS (medium)
     Struct_1408e3fc0_owner* owner = (Struct_1408e3fc0_owner*)self->request;  // src: GUESS (medium)
     Struct_1408e3fc0_list* list = owner->list;  // src: GUESS (medium)
     float acc = sqrt_ss(segDy * segDy + segDx * segDx + segDz * segDz);  // src: GUESS (medium)
@@ -261,9 +261,9 @@ float CombatPathingSearchPolicyStandard::CalculateCost(void* segStart__p, Struct
         if (0.0f < e->radius && CombatMathUtilities_CalculateIntersection(&seg, &s, &entryT, &t1)) {
             float strength = e->strength;  // src: GUESS (medium)
             if (strength == flt_max()) {
-                float x = segEnd->unk10 - s.c[0];  // src: GUESS (low)
-                float y = segEnd->unk14 - s.c[1];  // src: GUESS (low)
-                float z = segEnd->unk18 - s.c[2];  // src: GUESS (low)
+                float x = segEnd->locationX - s.c[0];  // src: GUESS (low)
+                float y = segEnd->locationY - s.c[1];  // src: GUESS (low)
+                float z = segEnd->locationZ - s.c[2];  // src: GUESS (low)
                 float dot = y * segDy + x * segDx + z * segDz;  // src: GUESS (medium)
                 if (self->isReverseSearch == 0) {
                     if (entryT != 0.0f) return flt_max();
@@ -285,9 +285,9 @@ float CombatPathingSearchPolicyStandard::CalculateCost(void* segStart__p, Struct
                 startPt[2] = seg.d[2] * entryT + seg.o[2];
             }
             if (t1 == 1.0f) {
-                clipEnd[0] = segEnd->unk10;
-                clipEnd[1] = segEnd->unk14;
-                clipEnd[2] = segEnd->unk18;
+                clipEnd[0] = segEnd->locationX;
+                clipEnd[1] = segEnd->locationY;
+                clipEnd[2] = segEnd->locationZ;
             } else {
                 clipEnd[0] = seg.d[0] * t1 + seg.o[0];
                 clipEnd[1] = seg.d[1] * t1 + seg.o[1];

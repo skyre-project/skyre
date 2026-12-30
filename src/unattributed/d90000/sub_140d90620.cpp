@@ -54,7 +54,7 @@ extern "C" GFxTextEditorKit* GFxTextDocView_CreateEditorKit(void* owner /* src: 
 
 extern "C" void* sub_140d90620(GFxEditTextCharacter* self /* src: GUESS (medium) */) {
     Struct_140d8f0a0* owner = (Struct_140d8f0a0*)self->textDocView;  // src: GUESS (low)
-    Struct_140d8f7e0* cached = owner->unk180;  // src: GUESS (medium)
+    Struct_140d8f7e0* cached = owner->editorKit;  // src: GUESS (medium)
     if (cached)
         return cached;  // src: GUESS (low)
     Struct_140d90620_obj* obj = (Struct_140d90620_obj*)GFxTextDocView_CreateEditorKit(owner);  // src: GUESS (medium)

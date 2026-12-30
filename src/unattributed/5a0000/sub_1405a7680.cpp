@@ -11,7 +11,7 @@ struct Struct_1405a7680_table {
 static_assert(sizeof(Struct_1405a7680_table) == 0x44C, "Struct_1405a7680_table layout");
 }
 extern "C" int sub_1405a7680(Struct_1405a4eb0* reader /* src: GUESS (medium) */, Struct_1405a7680_table* table /* src: GUESS (medium) */) {
-    int bitBuf = reader->unk14;  // src: GUESS (medium)
+    int bitBuf = reader->bitBuffer;  // src: GUESS (medium)
     unsigned rev1 = (unsigned)(2 * (bitBuf & 0x5555)) | (((unsigned)(bitBuf >> 1)) & 0x5555u);  // src: GUESS (medium)
     unsigned rev2 = (4u * (rev1 & 0x3333u)) | ((rev1 >> 2) & 0x3333u);  // src: GUESS (medium)
     unsigned lo = (rev2 & 0xF0Fu) << 4;  // src: GUESS (low)
@@ -30,7 +30,7 @@ extern "C" int sub_1405a7680(Struct_1405a4eb0* reader /* src: GUESS (medium) */,
     }
     int index = (code >> (0x10 - len)) - *(unsigned short*)((char*)table + 2 * len + 0x400);  // src: GUESS (low)
     int base = *(unsigned short*)((char*)table + 2 * len + 0x464);  // src: GUESS (low)
-    *(int*)&reader->unk10 -= len;
-    reader->unk14 = (unsigned)bitBuf >> len;
+    *(int*)&reader->bitCount -= len;
+    reader->bitBuffer = (unsigned)bitBuf >> len;
     return *(unsigned short*)((char*)table + 2 * (index + base) + 0x5A4);
 }

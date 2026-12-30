@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_140e1a250_table) == 0x60, "Struct_140e1a250_table la
 extern "C" long long sub_140e1a250(GFxFontDataCompactedGfx* self /* src: GUESS (high) */, unsigned int index /* src: GUESS (high) */) {
     if (index >= self->unk58)
         return 0xFFFFFFFFLL;
-    const unsigned int offset = self->unk5C + 8 * index;
-    const unsigned char* bytes = ((Struct_140e1a250_source*)self->unk50)->bytes;
+    const unsigned int offset = self->glyphTableOffset + 8 * index;
+    const unsigned char* bytes = ((Struct_140e1a250_source*)self->byteSource)->bytes;
     return bytes[offset] | (bytes[offset + 1] << 8);
 }

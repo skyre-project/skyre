@@ -64,8 +64,8 @@ extern "C" char sub_1405a9a70(Struct_1405a9a70_ctx* ctx /* src: GUESS (low) */) 
         MarketplaceContentRecord* elem = (MarketplaceContentRecord*)(ctx->response->unk38 + 0x2a8 * i);  // src: GUESS (medium)
         MarketplaceContent_AddOrUpdate(elem);  // ResolveMarketplaceContent
         const char* name = str_Empty_19;  // src: GUESS (medium)
-        if (elem->unkE8)
-            name = (const char*)elem->unkE8;
+        if (elem->contentId)
+            name = (const char*)elem->contentId;
         Opaque_1405a9a70_record* record = (Opaque_1405a9a70_record*)BNETRequester_StartRequest_f4ee0(g_pRequester, 0xd6, name, 0);  // src: GUESS (low)
         const char* path = str_Empty_19;  // src: GUESS (medium)
         if (ctx->response->unk08)

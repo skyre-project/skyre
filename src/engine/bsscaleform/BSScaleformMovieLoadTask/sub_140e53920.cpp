@@ -51,7 +51,7 @@ extern "C" void sub_140e53920(Struct_140d90240* self /* src: GUESS (high) */, un
     // GetOrCreateLoadedObject result, used as the lookup table for the index loop
     BSScaleformLoadedMovieRecord* loadedObject = (BSScaleformLoadedMovieRecord*)Scaleform_Render_Text_DocView_CreateHighlighterManager(owner->docView);  // src: GUESS (medium)
     u64 i = 0;
-    if (self->unkF8) {
+    if (self->highlighterCount) {
         unsigned int* indexPtr = &((Struct_140e53920_self*)self)->highlighterIds;  // src: GUESS (medium) per-entry index array
         do {
             // Look up each indexed record and zero its two qwords
@@ -61,12 +61,12 @@ extern "C" void sub_140e53920(Struct_140d90240* self /* src: GUESS (high) */, un
             GFxTextDocView_InvalidateHighlighter(((Struct_140e53920_unk18*)self->unk18)->docView);
             ++indexPtr;
             ++i;
-        } while (i < (unsigned char)self->unkF8);
+        } while (i < (unsigned char)self->highlighterCount);
     }
-    self->unkF8 = 0;
-    GParagraph_Clear(&self->unk28);
-    GFxTextParagraph_SetText((GFxTextParagraph*)&self->unk28, (GFxTextAllocator*)self->unk20, params, key);
-    TextContainer_SetFormatForRange(&self->unk28, (void*)self->unk20, (const void*)(self->unk10), 0, (self->unk30));
-    GFxTextParagraph_AppendTermNull(&self->unk28, (void*)self->unk20, (GFxTextFormat*)self->unk10);
+    self->highlighterCount = 0;
+    GParagraph_Clear(&self->paragraph);
+    GFxTextParagraph_SetText((GFxTextParagraph*)&self->paragraph, (GFxTextAllocator*)self->textAllocator, params, key);
+    TextContainer_SetFormatForRange(&self->paragraph, (void*)self->textAllocator, (const void*)(self->unk10), 0, (self->unk30));
+    GFxTextParagraph_AppendTermNull(&self->paragraph, (void*)self->textAllocator, (GFxTextFormat*)self->unk10);
     GFxTextCompositionString_Reformat(self);
 }

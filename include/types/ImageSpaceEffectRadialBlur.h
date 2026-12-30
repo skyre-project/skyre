@@ -61,7 +61,7 @@ static_assert(offsetof(ImageSpaceEffectRadialBlur, effectParams) == 0x28, "Image
 static_assert(offsetof(ImageSpaceEffectRadialBlur, effectTextures) == 0x40, "ImageSpaceEffectRadialBlur layout");
 static_assert(offsetof(ImageSpaceEffectRadialBlur, effectInputs) == 0x58, "ImageSpaceEffectRadialBlur layout");
 static_assert(offsetof(ImageSpaceEffectRadialBlur, effectOutput) == 0x70, "ImageSpaceEffectRadialBlur layout");
-static_assert(offsetof(ImageSpaceEffectRadialBlur, unk88) == 0x88, "ImageSpaceEffectRadialBlur layout");
+static_assert(offsetof(ImageSpaceEffectRadialBlur, usesDynamicResolution) == 0x88, "ImageSpaceEffectRadialBlur layout");
 static_assert(offsetof(ImageSpaceEffectRadialBlur, pad89) == 0x89, "ImageSpaceEffectRadialBlur layout");
 static_assert(offsetof(ImageSpaceEffectRadialBlur, pad8A) == 0x8A, "ImageSpaceEffectRadialBlur layout");
 static_assert(offsetof(ImageSpaceEffectRadialBlur, pad8C) == 0x8C, "ImageSpaceEffectRadialBlur layout");

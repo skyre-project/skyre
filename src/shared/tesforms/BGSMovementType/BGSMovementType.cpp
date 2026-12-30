@@ -93,39 +93,39 @@ void** BGSMovementType::Destruct() {
         goto label16;
     bucket = (unsigned long long)(g_BGSMovementType_int - 1) & (unsigned long long)hashValue;
     node = (Struct_1403932c0*)(table + bucket * 0x18);
-    if (!node->unk10)
+    if (!node->next)
         goto label16;
     prev = 0;
     sentinel = (char*)g_BGSMovementType_ptr;
     // walk the bucket chain looking for the key in this[4]
     while (node->unk00 != ((void**)this)[4]) {
         prev = node;
-        node = node->unk10;
+        node = node->next;
         if ((char*)node == sentinel)
             goto label16;
     }
-    next = node->unk10;
+    next = node->next;
     if ((char*)next == sentinel) {
         // matched node is last in chain: unlink it from prev
         if (prev)
-            *(char**)&prev->unk10 = sentinel;
-        node->unk10 = 0;
+            *(char**)&prev->next = sentinel;
+        node->next = 0;
         BSFixedString_Release(node);
     } else {
         // matched node has a successor: pull the successor's contents into this node
-        node->unk10 = 0;
+        node->next = 0;
         BSFixedString_Release(node);
         if (next) {
             _mm_storeu_si128((__m128i*)node, _mm_loadu_si128((__m128i*)next));
-            node->unk10 = next->unk10;
+            node->next = next->next;
         } else {
             node->unk00 = 0;
             node->unk08 = 0;
-            node->unk10 = 0;
+            node->next = 0;
             *_errno() = 0x16;
             _invalid_parameter_noinfo();
         }
-        next->unk10 = 0;
+        next->next = 0;
     }
     g_BGSMovementType_count++;
 label16:

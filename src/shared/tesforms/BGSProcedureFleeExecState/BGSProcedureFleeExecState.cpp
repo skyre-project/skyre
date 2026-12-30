@@ -1083,11 +1083,11 @@ void BGSProcedureFleeExecState::UpdateAvoidedRefList(Actor* ctx /* src: GUESS (l
     SKD_FN(14046b750);
     Struct_14046b750* self /* src: GUESS (medium) */ = (Struct_14046b750*)this;
     float thresh = fFleeIsSafeTimer;  // src: GUESS (medium)
-    unsigned count = self->unk58;  // src: GUESS (medium)
+    unsigned count = self->avoidedRefCount;  // src: GUESS (medium)
     unsigned* cur = nullptr;  // src: GUESS (high)
     unsigned* end = nullptr;  // src: GUESS (high)
     if (count) {
-        cur = (unsigned int*)self->unk48;
+        cur = (unsigned int*)self->avoidedRefs;
         end = cur + count;
     }
 
@@ -1113,22 +1113,22 @@ void BGSProcedureFleeExecState::UpdateAvoidedRefList(Actor* ctx /* src: GUESS (l
         }
 
         if (remove) {
-            char* base = (char*)self->unk48;  // src: GUESS (medium)
+            char* base = (char*)self->avoidedRefs;  // src: GUESS (medium)
             int idx = ((char*)cur - base) >> 2;  // src: GUESS (medium)
-            unsigned sz = self->unk58;  // src: GUESS (medium)
+            unsigned sz = self->avoidedRefCount;  // src: GUESS (medium)
             unsigned newSz;  // src: GUESS (medium)
             if (sz == 1) {
                 newSz = 1;
                 if (base) {
-                    self->unk58 = 0;
+                    self->avoidedRefCount = 0;
                     newSz = 0;
                 }
             } else {
-                BSTArrayBase_MoveItems(&self->unk58, base, idx, idx + 1, (int)sz - idx - 1, 4);
-                newSz = --self->unk58;
+                BSTArrayBase_MoveItems(&self->avoidedRefCount, base, idx, idx + 1, (int)sz - idx - 1, 4);
+                newSz = --self->avoidedRefCount;
             }
             if (newSz) {
-                unsigned* newBase = (unsigned int*)self->unk48;  // src: GUESS (medium)
+                unsigned* newBase = (unsigned int*)self->avoidedRefs;  // src: GUESS (medium)
                 cur = newBase + (unsigned)idx;
                 end = newBase + newSz;
             } else {
@@ -1154,11 +1154,11 @@ unsigned int* BGSProcedureFleeExecState::GetClosestAvoidedRef(unsigned int* outH
         return outHandle;  // src: GUESS (low)
     }
 
-    uint32_t count = self->unk58;  // src: GUESS (high)
+    uint32_t count = self->avoidedRefCount;  // src: GUESS (high)
     unsigned int* cur = nullptr;  // src: GUESS (medium)
     unsigned int* end = nullptr;  // src: GUESS (medium)
     if (count) {
-        cur = (unsigned int*)self->unk48;
+        cur = (unsigned int*)self->avoidedRefs;
         end = cur + count;
     }
 
@@ -1173,22 +1173,22 @@ unsigned int* BGSProcedureFleeExecState::GetClosestAvoidedRef(unsigned int* outH
 
         if (!form || ((form->formFlags >> 11) & 1) != 0 ||
             (self->unk6C != 0 && ((TESObjectREFR*)form)->IsDead(0))) {
-            char* base = (char*)self->unk48;  // src: GUESS (medium)
+            char* base = (char*)self->avoidedRefs;  // src: GUESS (medium)
             int idx = ((char*)cur - base) >> 2;  // src: GUESS (medium)
-            int sz = self->unk58;  // src: GUESS (medium)
+            int sz = self->avoidedRefCount;  // src: GUESS (medium)
             uint32_t newSz;  // src: GUESS (medium)
             if (sz == 1) {
                 newSz = 1;
                 if (base) {
-                    self->unk58 = 0;
+                    self->avoidedRefCount = 0;
                     newSz = 0;
                 }
             } else {
-                BSTArrayBase_MoveItems(&self->unk58, base, idx, idx + 1, sz - idx - 1, 4);
-                newSz = --self->unk58;
+                BSTArrayBase_MoveItems(&self->avoidedRefCount, base, idx, idx + 1, sz - idx - 1, 4);
+                newSz = --self->avoidedRefCount;
             }
             if (newSz) {
-                unsigned int* newBase = (unsigned int*)self->unk48;  // src: GUESS (medium)
+                unsigned int* newBase = (unsigned int*)self->avoidedRefs;  // src: GUESS (medium)
                 cur = newBase + (uint32_t)idx;
                 end = newBase + newSz;
             } else {

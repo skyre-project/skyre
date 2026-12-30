@@ -69,9 +69,9 @@ extern "C" unsigned long long sub_140d7a290(Struct_140d7a290_tableSlot* tableSlo
     if (bucketKey == 0xFFFFFFFFFFFFFFFEull) {
         bucket->chainNext = 0xFFFFFFFFFFFFFFFFull;
         GStringLH_CopyConstructHelper(&bucket->key, value);
-        ret = value->unk08;
+        ret = value->resourceType;
         bucket->valueCount = ret;
-        unsigned long long valueHandle = (unsigned long long)value->unk10;  // src: GUESS (medium) second handle
+        unsigned long long valueHandle = (unsigned long long)value->resource;  // src: GUESS (medium) second handle
         bucket->valueHandle = valueHandle;
         if (!(unsigned int)ret && valueHandle) {
             ret = GFxResource_AddRef_077d0((void*)valueHandle);  // src: GUESS (low)
@@ -104,8 +104,8 @@ extern "C" unsigned long long sub_140d7a290(Struct_140d7a290_tableSlot* tableSlo
                 GFxResource_AddRef_077d0((void*)valueHandle2);
             *linkPtr = freeIdx;
             GString_assign_fd1f0(&bucket->key, value);
-            if (!value->unk08) {
-                unsigned long long handle3 = (unsigned long long)value->unk10;  // src: GUESS (medium) handle from value record
+            if (!value->resourceType) {
+                unsigned long long handle3 = (unsigned long long)value->resource;  // src: GUESS (medium) handle from value record
                 if (handle3)
                     GFxResource_AddRef_077d0((void*)handle3);
             }
@@ -114,8 +114,8 @@ extern "C" unsigned long long sub_140d7a290(Struct_140d7a290_tableSlot* tableSlo
                 if (handle4)
                     GFxResource_Release_07fb0((void**)handle4);
             }
-            bucket->valueCount = value->unk08;
-            ret = (unsigned long long)value->unk10;
+            bucket->valueCount = value->resourceType;
+            ret = (unsigned long long)value->resource;
             bucket->valueHandle = ret;
             bucket->chainNext = 0xFFFFFFFFFFFFFFFFull;
         }

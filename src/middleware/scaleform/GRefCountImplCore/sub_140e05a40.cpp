@@ -201,10 +201,10 @@ extern "C" void sub_140e05a40(GFxFillStyle* fillStyleOut /* src: GUESS (low) */,
                     short fp = ReadS16(Stream((char*)parseContext));
                     ((Struct_140e05a40_unk08*)(char*)fillStyleOut->RawColor)->focalRatio = (float)fp * DAT_141a162d4;
                 }
-                Struct_140e05f90* tbl = (Struct_140e05f90*)parseContext->unk38;
+                Struct_140e05f90* tbl = (Struct_140e05f90*)parseContext->loadTaskData;
                 unsigned id = tbl->unk1E0;
                 tbl->unk1E0 = id + 1;
-                tbl = (Struct_140e05f90*)parseContext->unk38;
+                tbl = (Struct_140e05f90*)parseContext->loadTaskData;
                 Struct_140e05a40_ent* ent = 0;
                 if (tbl->unk78 != 0)
                     ent = (Struct_140e05a40_ent*)&tbl->unk78;
@@ -247,11 +247,11 @@ extern "C" void sub_140e05a40(GFxFillStyle* fillStyleOut /* src: GUESS (low) */,
         unsigned id = GFxLoadProcess_ReadU16((char*)parseContext);
         GFxLogBase_LogParse_2b8b0(log, "  BitmapChar = %d\n", id);
         key = id;
-        if (GFxMovieDataDef_LoadTaskData_GetResourceHandle((char*)parseContext->unk38, (char*)&fillStyleOut->pImage, &key)) {
+        if (GFxMovieDataDef_LoadTaskData_GetResourceHandle((char*)parseContext->loadTaskData, (char*)&fillStyleOut->pImage, &key)) {
             void* other = parseContext->unk348;
             if (other) {
                 if (((unsigned char)(((unsigned char*)fillStyleOut)[0] - 0x40) & 0xFD) == 0) {
-                    key = *(unsigned int*)&fillStyleOut->unk18;
+                    key = *(unsigned int*)&fillStyleOut->imageResource;
                     GHashSetBase_unsigned_int_Add(other, other, &key);
                 }
             }

@@ -43,14 +43,14 @@ struct DownloadProgressBar : public UI_element {
     // flat union member was: const DownloadProgressBar_vtbl* vtbl;         // classhdr: vtable access
 
     unsigned char _pad_50[0x8];
-    void* unk58;                              // 58
-    UI_image* unk60;                          // 60  (retail code: UI_image)
+    void* backgroundImage;                    // 58  // src: GUESS (confidence: low) (image given the full bar width and height, updated first)
+    UI_image* fillImage;                      // 60  (retail code: UI_image)  // src: GUESS (confidence: low) (image starting with almost no width inside the bar)
     uint32_t unk68;                           // 68  std::uint32_t
-    uint32_t unk6C;                           // 6C  std::uint32_t
-    uint8_t unk70;                            // 70  std::uint8_t
+    uint32_t barWidth;                        // 6C  std::uint32_t  // src: GUESS (confidence: medium) (constant width given to the first image)
+    uint8_t isVisible;                        // 70  std::uint8_t  // src: GUESS (confidence: medium) (images are only updated and drawn when set)
     unsigned char _pad_71[0x7];
     clib::BSString unk78;                     // 78  BSString
-    clib::BSTArray<void> unk88;               // 88  BSTArray<void>
+    clib::BSTArray<void> callbacks;           // 88  BSTArray<void>  // src: GUESS (confidence: medium) (bound callback object is added during init)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Update(float x);                    // sub_1415c3700
@@ -74,10 +74,10 @@ static_assert(offsetof(DownloadProgressBar, button3) == 0x30, "DownloadProgressB
 static_assert(offsetof(DownloadProgressBar, childrenBegin) == 0x38, "DownloadProgressBar layout");
 static_assert(offsetof(DownloadProgressBar, childrenEnd) == 0x40, "DownloadProgressBar layout");
 static_assert(offsetof(DownloadProgressBar, childrenCapacityEnd) == 0x48, "DownloadProgressBar layout");
-static_assert(offsetof(DownloadProgressBar, unk58) == 0x58, "DownloadProgressBar layout");
-static_assert(offsetof(DownloadProgressBar, unk60) == 0x60, "DownloadProgressBar layout");
+static_assert(offsetof(DownloadProgressBar, backgroundImage) == 0x58, "DownloadProgressBar layout");
+static_assert(offsetof(DownloadProgressBar, fillImage) == 0x60, "DownloadProgressBar layout");
 static_assert(offsetof(DownloadProgressBar, unk68) == 0x68, "DownloadProgressBar layout");
-static_assert(offsetof(DownloadProgressBar, unk6C) == 0x6C, "DownloadProgressBar layout");
-static_assert(offsetof(DownloadProgressBar, unk70) == 0x70, "DownloadProgressBar layout");
+static_assert(offsetof(DownloadProgressBar, barWidth) == 0x6C, "DownloadProgressBar layout");
+static_assert(offsetof(DownloadProgressBar, isVisible) == 0x70, "DownloadProgressBar layout");
 static_assert(offsetof(DownloadProgressBar, unk78) == 0x78, "DownloadProgressBar layout");
-static_assert(offsetof(DownloadProgressBar, unk88) == 0x88, "DownloadProgressBar layout");
+static_assert(offsetof(DownloadProgressBar, callbacks) == 0x88, "DownloadProgressBar layout");

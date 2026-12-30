@@ -47,7 +47,7 @@ struct UI_button2 : public UI_element2 {
     uint32_t unk5C;                           // 5C  std::uint32_t
     int32_t unk60;                            // 60  std::int32_t
     unsigned char _pad_64[0x4];
-    void* unk68;                              // 68
+    void* backgroundImage;                    // 68  // src: GUESS (confidence: low) (image whose colour is changed with the button state)
     void* unk70;                              // 70
     void* unk78;                              // 78
     uint64_t unk80;                           // 80  std::uint64_t
@@ -83,7 +83,7 @@ static_assert(offsetof(UI_button2, unk50) == 0x50, "UI_button2 layout");
 static_assert(offsetof(UI_button2, unk58) == 0x58, "UI_button2 layout");
 static_assert(offsetof(UI_button2, unk5C) == 0x5C, "UI_button2 layout");
 static_assert(offsetof(UI_button2, unk60) == 0x60, "UI_button2 layout");
-static_assert(offsetof(UI_button2, unk68) == 0x68, "UI_button2 layout");
+static_assert(offsetof(UI_button2, backgroundImage) == 0x68, "UI_button2 layout");
 static_assert(offsetof(UI_button2, unk70) == 0x70, "UI_button2 layout");
 static_assert(offsetof(UI_button2, unk78) == 0x78, "UI_button2 layout");
 static_assert(offsetof(UI_button2, unk80) == 0x80, "UI_button2 layout");

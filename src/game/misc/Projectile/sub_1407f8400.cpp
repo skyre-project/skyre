@@ -39,9 +39,9 @@ extern "C" unsigned int sub_1407f8400(Projectile__Manager* refData /* src: GUESS
     Struct_1407f8400_lockObj* lockGuard = 0;  // src: GUESS (medium)
     unsigned int status = (unsigned int)(size_t)BSAutoLock_BSSpinLock_ctor(&lockGuard, &refData->projectileLock);  // src: GUESS (low)
     unsigned i = 0;  // src: GUESS (high)
-    if (self_->unk48 != 0) {
+    if (self_->projectileHandleCount != 0) {
         for (;;) {
-            char* base = (char*)self_->unk38;  // src: GUESS (medium)
+            char* base = (char*)self_->projectileHandles;  // src: GUESS (medium)
             Projectile* entry = 0;  // src: GUESS (medium)
             size_t byteOff = (size_t)i * 4;  // src: GUESS (high)
             BSPointerHandleManagerInterface_GetSmartPointer_d03f0(base + byteOff, &entry);
@@ -58,10 +58,10 @@ extern "C" unsigned int sub_1407f8400(Projectile__Manager* refData /* src: GUESS
             goto LABEL_10;
         LABEL_7: {
             unsigned moveCount = 1;  // src: GUESS (medium)
-            if (self_->unk48 - i == 1)
-                moveCount = self_->unk48 - i - 1;
-            BSTArrayBase_MoveItems(&self_->unk48, (char*)self_->unk38, i, self_->unk48 - moveCount, moveCount, 4);  // src: GUESS (confidence: low) (read off the code: member Struct_1407f7810)
-            --self_->unk48;
+            if (self_->projectileHandleCount - i == 1)
+                moveCount = self_->projectileHandleCount - i - 1;
+            BSTArrayBase_MoveItems(&self_->projectileHandleCount, (char*)self_->projectileHandles, i, self_->projectileHandleCount - moveCount, moveCount, 4);  // src: GUESS (confidence: low) (read off the code: member Struct_1407f7810)
+            --self_->projectileHandleCount;
             --i;
         }
         LABEL_10:
@@ -70,7 +70,7 @@ extern "C" unsigned int sub_1407f8400(Projectile__Manager* refData /* src: GUESS
                 if ((status & 0x3FF) == 0)
                     static_cast<BSHandleRefObject&>(*entry).DeleteThis();
             }
-            if (++i >= self_->unk48)
+            if (++i >= self_->projectileHandleCount)
                 break;
         }
     }

@@ -873,11 +873,11 @@ void TESFile::Destruct_1401c9d00() noexcept {
     *slot = saved2;
     if (!this->threadSafeParent) {
         if (Struct_1401c9d00* a = (Struct_1401c9d00*)((char*)this->interiorCellOffsetData)) {  // src: GUESS (medium)
-            if (a->unk00) {
+            if (a->entries) {
                 BSTArrayHeapAllocator_Deallocate(a);
-                a->unk10 = 0;
+                a->count = 0;
             }
-            BSTArrayBase_dtor_e0ca0(&a->unk10);
+            BSTArrayBase_dtor_e0ca0(&a->count);
             BSTArrayHeapAllocator_dtor(a);
             operator_delete_sized(a, 0x18);
         }
@@ -1668,13 +1668,13 @@ void TESFile::SetFlagBit0(char flag /* src: GUESS (high) */) {
 unsigned int TESFile::GetTempOffsetForCell(TESObjectCELL* cell /* src: GUESS (medium) */) {
     SKD_FN(1401cb640);
     Struct_1401c9d00* list = this->interiorCellOffsetData;  // src: GUESS (medium) table pointer at +0x4C0
-    unsigned int count = list->unk10;  // src: GUESS (medium)
+    unsigned int count = list->count;  // src: GUESS (medium)
     unsigned int result = 0;  // src: GUESS (high) returned value, 0 when not found
     unsigned int index = 0;  // src: GUESS (high) loop counter
     do {
         if (index >= count)
             break;
-        Ent* entry = &((Ent*)list->unk00)[index];  // src: GUESS (medium)
+        Ent* entry = &((Ent*)list->entries)[index];  // src: GUESS (medium)
         if (entry->key == cell->formID)
             result = entry->val;
         ++index;
@@ -1721,7 +1721,7 @@ void TESFile::PushRecordAndNotify(void* record__p) {
             int value = owner->auxTrueFilePos;  // src: GUESS (low) priority or id value
             if (value == -1)
                 value = owner->trueFilePos;
-            head->unk18 = value;
+            head->fileOffset = value;
             this->EasyWrite(head, 0x18);
             ++*(int*)&this->formCount;
         }
@@ -1741,8 +1741,8 @@ void TESFile::EndGroup() {
             int timeValue = fileObj->auxTrueFilePos;  // src: GUESS (low) (time field at +0x58 of BSFile)
             if (timeValue == -1)
                 timeValue = fileObj->trueFilePos;  // fallback time field when +0x58 is -1
-            unsigned baseOffset = syncBuf->unk18;  // src: GUESS (low) (base offset read from sync record)
-            syncBuf->unk04 = timeValue - (int)baseOffset;
+            unsigned baseOffset = syncBuf->fileOffset;  // src: GUESS (low) (base offset read from sync record)
+            syncBuf->groupSize = timeValue - (int)baseOffset;
             this->file->seek_6(baseOffset, (kInt32_0));
             this->EasyWrite(syncBuf, 0x18);
         }
@@ -1767,8 +1767,8 @@ void TESFile::FlushPendingChunks() {
                     unsigned fileEnd = fileObj->auxTrueFilePos;  // src: GUESS (low) (end offset within the file)
                     if (fileEnd == 0xFFFFFFFFu)
                         fileEnd = fileObj->trueFilePos;  // fallback when end offset is unset
-                    unsigned nodeBase = node->unk18;  // src: GUESS (low) (start offset of the node)
-                    node->unk04 = fileEnd - nodeBase;
+                    unsigned nodeBase = node->fileOffset;  // src: GUESS (low) (start offset of the node)
+                    node->groupSize = fileEnd - nodeBase;
                     fileObj = this->file;
                     fileObj->seek_6(nodeBase, (kInt32_0));
                     this->EasyWrite(node, 0x18);

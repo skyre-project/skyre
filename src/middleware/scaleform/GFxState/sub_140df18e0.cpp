@@ -79,26 +79,26 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" unsigned int sub_140df18e0(GFxMeshCache* self, GFxShapeBase* ownerShape /* src: GUESS (medium) */, char* meshSet /* src: GUESS (medium) */) {
     Struct_140df18e0_v3* unk28 = (Struct_140df18e0_v3*)(void*)ownerShape->cachedMeshSets;
     if (!unk28) {
-        unk28 = (Struct_140df18e0_v3*)self->unk98;
+        unk28 = (Struct_140df18e0_v3*)self->freeBags;
         if (unk28) {
-            self->unk98 = unk28->nextFree;
+            self->freeBags = unk28->nextFree;
         } else {
-            unsigned unk90 = self->unk90;
+            unsigned unk90 = self->bagPageUsed;
             if (unk90 >= 0x7F) {
                 char* unkA0 = (char*)self->unkA0;
                 int statId = 0x8A;
                 unk28 = (Struct_140df18e0_v3*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, unkA0, 0x27B8, &statId);
                 unk28->nextPage = 0;
-                Struct_140df22c0* unk88 = (Struct_140df22c0*)self->unk88;
+                Struct_140df22c0* unk88 = (Struct_140df22c0*)self->lastBagPage;
                 if (unk88)
                     *(char**)&unk88->unk27B0 = (char*)unk28;
                 else
-                    self->unk80 = unk28;
-                self->unk88 = unk28;
-                self->unk90 = 1;
+                    self->firstBagPage = unk28;
+                self->lastBagPage = unk28;
+                self->bagPageUsed = 1;
             } else {
-                unk28 = (Struct_140df18e0_v3*)ARRAY_ELEMENT(Struct_140e271e0_unk98_el, self->unk88, unk90);
-                self->unk90 = unk90 + 1;
+                unk28 = (Struct_140df18e0_v3*)ARRAY_ELEMENT(Struct_140e271e0_unk98_el, self->lastBagPage, unk90);
+                self->bagPageUsed = unk90 + 1;
             }
         }
         unk28->meshCount = 0;
@@ -109,26 +109,26 @@ extern "C" unsigned int sub_140df18e0(GFxMeshCache* self, GFxShapeBase* ownerSha
         ownerShape->meshCache = self;
     }
     *(void**)&self->pSafetyBag = unk28;
-    Struct_140df18e0_v10* unk50 = (Struct_140df18e0_v10*)self->unk50;
+    Struct_140df18e0_v10* unk50 = (Struct_140df18e0_v10*)self->freeMeshSets;
     if (unk50) {
-        self->unk50 = unk50->next;
+        self->freeMeshSets = unk50->next;
     } else {
-        unsigned unk48 = self->unk48;
+        unsigned unk48 = self->meshSetPageUsed;
         if (unk48 >= 0x7F) {
             char* unk58 = (char*)self->unk58;
             int allocTagAlt = 0x8A;
             unk50 = (Struct_140df18e0_v10*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, unk58, 0x17D8, &allocTagAlt);
             unk50->nextPage = 0;
-            Struct_140df18e0_v10* unk40 = (Struct_140df18e0_v10*)self->unk40;
+            Struct_140df18e0_v10* unk40 = (Struct_140df18e0_v10*)self->lastMeshSetPage;
             if (unk40)
                 unk40->nextPage = unk50;
             else
-                self->unk38 = unk50;
-            self->unk40 = unk50;
-            self->unk48 = 1;
+                self->firstMeshSetPage = unk50;
+            self->lastMeshSetPage = unk50;
+            self->meshSetPageUsed = 1;
         } else {
-            unk50 = (Struct_140df18e0_v10*)ARRAY_ELEMENT(Struct_140e271e0_unk50_el, self->unk40, unk48);
-            self->unk48 = unk48 + 1;
+            unk50 = (Struct_140df18e0_v10*)ARRAY_ELEMENT(Struct_140e271e0_unk50_el, self->lastMeshSetPage, unk48);
+            self->meshSetPageUsed = unk48 + 1;
         }
     }
     unk50->meshSet = meshSet;

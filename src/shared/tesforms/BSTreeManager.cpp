@@ -714,15 +714,15 @@ unsigned long BSTreeManager::RemoveAllTrees() {
     static_assert(sizeof(slf_v18_t1) <= 0x8, "splitlocal_fix: removedEntry overruns its retail slot");
     // Take the guard lock (+0x10) before touching the entry array.
     BSAutoLock_BSSpinLock_ctor(&lockRecord, (volatile unsigned long*)&self->unk10[0]);
-    int idx = self->unk30 - 1;  // src: GUESS (medium)
+    int idx = self->treeNodeCount - 1;  // src: GUESS (medium)
     if (idx >= 0) {
         long long offset = 8LL * idx;  // src: GUESS (medium)
         do {
-            NiRefObject* entry = (NiRefObject*)*(char**)(offset + self->unk20);  // src: GUESS (medium)
+            NiRefObject* entry = (NiRefObject*)*(char**)(offset + self->treeNodes);  // src: GUESS (medium)
             if (entry)
                 _InterlockedIncrement((volatile long*)&entry->_refCount);
             removedEntry = entry;
-            BSTArray_RemoveRange_41590(&self->unk20, idx, 1);
+            BSTArray_RemoveRange_41590(&self->treeNodes, idx, 1);
             Struct_14043ef40_ext* ext = (Struct_14043ef40_ext*)((Struct_14043ef40_entry*)entry)->extraData;  // src: GUESS (low)
             Struct_14043ef40_owner* owner;  // src: GUESS (low)
             if (ext)
@@ -785,9 +785,9 @@ unsigned long BSTreeManager::RemoveAllTrees() {
         self->lockOwningThread = tid;
         _mm_sfence();
     }
-    void** holders = (void**)self->unk50;  // src: GUESS (medium)
+    void** holders = (void**)self->leafAnimNodes;  // src: GUESS (medium)
     if (holders) {
-        unsigned int count = self->unk60;  // src: GUESS (medium)
+        unsigned int count = self->leafAnimNodeCount;  // src: GUESS (medium)
         if (count) {
             s64 remaining = count;  // src: GUESS (medium)
             do {
@@ -799,8 +799,8 @@ unsigned long BSTreeManager::RemoveAllTrees() {
             } while (remaining);
             lockBase = (Struct_14043ef40_lockBase*)&self->lockOwningThread;
         }
-        BSTArrayHeapAllocator_Deallocate((void**)&self->unk50);
-        self->unk60 = 0;
+        BSTArrayHeapAllocator_Deallocate((void**)&self->leafAnimNodes);
+        self->leafAnimNodeCount = 0;
     }
     _mm_lfence();
     DWORD result = GetCurrentThreadId();
@@ -834,8 +834,8 @@ void BSTreeManager::Update(NiCullingProcess* process /* src: GUESS (low) */, cha
         if (process && process->camera)
             BSTreeManager_UpdateTreeVisibility(self, (char*)process);
         BSTreeManager_UpdateTreeAnimations(self, appTimer_2);
-        if (self->unk38)
-            self->unk48 = 0;
+        if (self->visibleTrees)
+            self->visibleTreeCount = 0;
         // Refresh the elapsed-time field at +0x7c.
         self->unk7C = (float)(BSPrecisionTimer_GetTimer() - g_BSTreeManager_qword) * BSPrecisionTimer_fFrequencyMSRecip;
     }
@@ -856,9 +856,9 @@ void BSTreeManager::UpdateTreeVisibility(BSCullingProcess* cullProc /* src: GUES
 
     __m128 camPos = _mm_loadu_ps(&camera->world.translate.x);  // src: GUESS (low)
     unsigned int i = 0;  // src: GUESS (high)
-    if (lodState->unk30 > 0) {
+    if (lodState->treeNodeCount > 0) {
         do {
-            void** nodeArr = (void**)lodState->unk20;  // src: GUESS (medium)
+            void** nodeArr = (void**)lodState->treeNodes;  // src: GUESS (medium)
             Struct_14043f2b0_node* node = (Struct_14043f2b0_node*)nodeArr[i];  // src: GUESS (medium)
             if (node) {
                 BSMultiBoundNode* sceneNode = BSTreeNode_GetMultiBoundNode(node);  // src: GUESS (medium)
@@ -878,11 +878,11 @@ void BSTreeManager::UpdateTreeVisibility(BSCullingProcess* cullProc /* src: GUES
                         if (((Struct_14043f2b0_lodState*)lodState)->maxDistanceSq > node->distanceSq) {
                             unsigned int idx;
                             {
-                                FunctorGuard fg((char*)&lodState->unk38);
-                                idx = ((unsigned (*)(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)(&lodState->unk48, &fg.func, lodState->unk40, 8);
+                                FunctorGuard fg((char*)&lodState->visibleTrees);
+                                idx = ((unsigned (*)(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)(&lodState->visibleTreeCount, &fg.func, lodState->unk40, 8);
                             }
                             if (idx != 0xFFFFFFFF) {
-                                ((void**)lodState->unk38)[idx] = node;
+                                ((void**)lodState->visibleTrees)[idx] = node;
                             }
                             Struct_14043f2b0_lodNode* lodNode = (Struct_14043f2b0_lodNode*)node->switchNode;  // src: GUESS (low)
                             if (lodNode) {
@@ -918,16 +918,16 @@ void BSTreeManager::UpdateTreeVisibility(BSCullingProcess* cullProc /* src: GUES
                 }
             }
             ++i;
-        } while (i < lodState->unk30);
+        } while (i < lodState->treeNodeCount);
     }
 
-    unsigned int count = lodState->unk48;
+    unsigned int count = lodState->visibleTreeCount;
     if (count > 1) {
         char cmpDummy;
-        QuickSortObjectsByFloatKey(&lodState->unk38, &cmpDummy, 0, count - 1);
+        QuickSortObjectsByFloatKey(&lodState->visibleTrees, &cmpDummy, 0, count - 1);
     }
 
-    unsigned int listCount = lodState->unk48;
+    unsigned int listCount = lodState->visibleTreeCount;
     unsigned int keepCount = listCount;
     if (uiMaxSkinnedTreesToRender_Trees < listCount) {
         keepCount = uiMaxSkinnedTreesToRender_Trees;
@@ -937,7 +937,7 @@ void BSTreeManager::UpdateTreeVisibility(BSCullingProcess* cullProc /* src: GUES
     unsigned int v25 = keepCount;
     if (keepCount < listCount) {
         do {
-            Struct_14043f2b0_node* trimmedNode = (Struct_14043f2b0_node*)((void**)lodState->unk38)[v25];
+            Struct_14043f2b0_node* trimmedNode = (Struct_14043f2b0_node*)((void**)lodState->visibleTrees)[v25];
             if (threshold <= trimmedNode->distanceSq) {
                 Struct_14043f2b0_v27* lodSwitch = (Struct_14043f2b0_v27*)trimmedNode->switchNode;
                 if (lodSwitch) {
@@ -953,17 +953,17 @@ void BSTreeManager::UpdateTreeVisibility(BSCullingProcess* cullProc /* src: GUES
                 }
             }
             ++v25;
-        } while (v25 < lodState->unk48);
+        } while (v25 < lodState->visibleTreeCount);
     }
 
     unsigned int listSize;
     unsigned int capacity;
     if (!keepCount ||
-        (listSize = lodState->unk48, keepCount == listSize) ||
+        (listSize = lodState->visibleTreeCount, keepCount == listSize) ||
         (capacity = lodState->unk40, keepCount <= capacity) ||
-        (capacity ? sub_140ce0d50((void**)&lodState->unk38, keepCount, listSize, 0, 0, 8)
-             : BSTArrayHeapAllocator_Allocate((void**)&lodState->unk38, keepCount, 8))) {
-        lodState->unk48 = keepCount;
+        (capacity ? sub_140ce0d50((void**)&lodState->visibleTrees, keepCount, listSize, 0, 0, 8)
+             : BSTArrayHeapAllocator_Allocate((void**)&lodState->visibleTrees, keepCount, 8))) {
+        lodState->visibleTreeCount = keepCount;
     }
 }
 
@@ -998,11 +998,11 @@ void BSTreeManager::UpdateTreeAnimations(float dt /* src: GUESS (medium) */) {
         Struct_14043f640_cfg* cfg /* src: GUESS (medium) */ = (Struct_14043f640_cfg*)BSTSingletonSDMBase_QInstancePtr_pinstanceS;
         __m128 camPos /* src: GUESS (medium) */ = _mm_loadu_ps((const float*)&((Struct_14043f640_cam*)culler.cam)->position[0]);
         unsigned int i /* src: GUESS (high) */ = 0;
-        if (((Struct_14043e460*)this)->unk60 > 0) {
+        if (((Struct_14043e460*)this)->leafAnimNodeCount > 0) {
             do {
                 if ((i & 3) == 0 && BSPrecisionTimer_GetTimer() - g_BSTreeManager_qword > g_BSTreeManager_qword_2)
                     break;
-                char** arr /* src: GUESS (medium) */ = (char**)((Struct_14043e460*)this)->unk50;
+                char** arr /* src: GUESS (medium) */ = (char**)((Struct_14043e460*)this)->leafAnimNodes;
                 Struct_14043f640_node* node /* src: GUESS (medium) */ = (Struct_14043f640_node*)arr[i];
                 if (node) {
                     Struct_14043f640_pF8* pF8 /* src: GUESS (low) */ = (Struct_14043f640_pF8*)node->ownerRef;
@@ -1024,7 +1024,7 @@ void BSTreeManager::UpdateTreeAnimations(float dt /* src: GUESS (medium) */) {
                     }
                 }
                 ++i;
-            } while (i < ((Struct_14043e460*)this)->unk60);
+            } while (i < ((Struct_14043e460*)this)->leafAnimNodeCount);
         }
     }
 
@@ -1032,11 +1032,11 @@ void BSTreeManager::UpdateTreeAnimations(float dt /* src: GUESS (medium) */) {
         SpinLockGuard guard2((volatile unsigned long*)&((Struct_14043e460*)this)->unk10[0]);
         Struct_14043f640_cfg* cfg /* src: GUESS (medium) */ = (Struct_14043f640_cfg*)BSTSingletonSDMBase_QInstancePtr_pinstanceS;
         unsigned int j /* src: GUESS (high) */ = 0;
-        if (((Struct_14043e460*)this)->unk48 > 0) {
+        if (((Struct_14043e460*)this)->visibleTreeCount > 0) {
             do {
                 if ((j & 3) == 0 && BSPrecisionTimer_GetTimer() - g_BSTreeManager_qword > g_BSTreeManager_qword_2)
                     break;
-                char** arr /* src: GUESS (medium) */ = (char**)((Struct_14043e460*)this)->unk38;
+                char** arr /* src: GUESS (medium) */ = (char**)((Struct_14043e460*)this)->visibleTrees;
                 Struct_14043f640_node* node /* src: GUESS (medium) */ = (Struct_14043f640_node*)arr[j];
                 if (node) {
                     Struct_14043f640_pF8* pF8 /* src: GUESS (low) */ = (Struct_14043f640_pF8*)node->ownerRef;
@@ -1056,7 +1056,7 @@ void BSTreeManager::UpdateTreeAnimations(float dt /* src: GUESS (medium) */) {
                     }
                 }
                 ++j;
-            } while (j < ((Struct_14043e460*)this)->unk48);
+            } while (j < ((Struct_14043e460*)this)->visibleTreeCount);
         }
     }
 }
@@ -1068,14 +1068,14 @@ long long BSTreeManager::Destruct_14043e460() {
     Struct_14043e460* self = (Struct_14043e460*)this;
     try {
         BSTreeManager_RemoveAllTrees(self);
-        BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_dtor(&self->unk50);
-        if (self->unk38) {
-            ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(&self->unk38);
-            self->unk48 = 0;
+        BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_dtor(&self->leafAnimNodes);
+        if (self->visibleTrees) {
+            ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(&self->visibleTrees);
+            self->visibleTreeCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk48);
+        BSTArrayBase_dtor_e0ca0(&self->visibleTreeCount);
         BSTArrayHeapAllocator_dtor();
-        BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_dtor(&self->unk20);
+        BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_dtor(&self->treeNodes);
         BSTSingletonSDMBase_QInstancePtr_pinstanceS = 0;
         return 0;
     } catch (...) {

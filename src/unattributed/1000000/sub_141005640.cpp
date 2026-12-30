@@ -26,7 +26,7 @@ extern "C" int64_t sub_141005640(Struct_141005640* self /* src: GUESS (low) */) 
         1,
         self->unk2A,
         self->unk28,
-        self->unk08,
+        self->positions,
         self->unk10,
         self->unk20,
         self->unk18);

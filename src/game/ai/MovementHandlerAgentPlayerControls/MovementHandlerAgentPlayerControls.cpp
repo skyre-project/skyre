@@ -402,7 +402,7 @@ MovementHandlerAgentPlayerControls* MovementHandlerAgentPlayerControls::Construc
     // embedded sub-object at +0x30
     BSReadWriteLock_ctor((unsigned int*)&this->lock[0]);
     this->inputType = 0;
-    this->unk40 = nullptr;
+    this->inputHistory = nullptr;
     this->controllerDampenTime = fControllerDampenTime_Controls;
     this->freezeDirectionOnLargeDelta = bFreezeDirectionOnLargeDelta_Controls;
     return this;
@@ -421,10 +421,10 @@ long long MovementHandlerAgentPlayerControls::Destruct_1407a3c00() {
         ((void (*)(void*, void*))(*(MovementControllerAI_vtbl**)subObj)->UnregisterInterface)(subObj, IMovementSetPlayerControls_TypeString);
         this->registerInterface = 0;
     }
-    Struct_1407a3c00_releasable* releasable = (Struct_1407a3c00_releasable*)this->unk40;  // src: GUESS (low)
+    Struct_1407a3c00_releasable* releasable = (Struct_1407a3c00_releasable*)this->inputHistory;  // src: GUESS (low)
     if (releasable) {
         operator_delete_sized(releasable, 0x218);
-        this->unk40 = 0;
+        this->inputHistory = 0;
     }
     IMovementInterface_dtor_15fa0((void**)this + 4);
     return ::MovementHandlerAgent_dtor(this);
@@ -511,9 +511,9 @@ void* MovementHandlerAgentPlayerControls::RegisterWithController(MovementControl
         zeroBuf[0] = 0;
         ((Struct_1407a3ca0_zeroBuf*)zeroBuf)->unk08 = 0;
         *(__m128i*)block = *(__m128i*)zeroBuf;
-        this->unk40 = block;
+        this->inputHistory = block;
     } else {
-        this->unk40 = 0;
+        this->inputHistory = 0;
     }
     return block;
 }
@@ -526,10 +526,10 @@ void MovementHandlerAgentPlayerControls::Shutdown() {
         ((IMovementControllerRegisterInterface*)ownedVirtual)->UnregisterInterface(IMovementSetPlayerControls_TypeString);
         this->registerInterface = 0;
     }
-    Struct_1407a3c00_releasable* ownedSized = (Struct_1407a3c00_releasable*)this->unk40;  // src: GUESS (low)
+    Struct_1407a3c00_releasable* ownedSized = (Struct_1407a3c00_releasable*)this->inputHistory;  // src: GUESS (low)
     if (ownedSized) {
         operator_delete_sized(ownedSized, 0x218u);
-        this->unk40 = 0;
+        this->inputHistory = 0;
     }
 }
 
@@ -865,11 +865,11 @@ MovementHandlerAgentPlayerControls* MovementHandlerAgentPlayerControls::Deleting
         ((void (*)(void*, void*))(*(MovementControllerAI_vtbl**)ownedObj)->UnregisterInterface)(ownedObj, IMovementSetPlayerControls_TypeString);
         this->registerInterface = 0;
     }
-    Struct_1407a3c00_releasable* ownedBuf = (Struct_1407a3c00_releasable*)this->unk40;  // src: GUESS (low)
+    Struct_1407a3c00_releasable* ownedBuf = (Struct_1407a3c00_releasable*)this->inputHistory;  // src: GUESS (low)
     if (ownedBuf) {
         // 0x218-byte buffer released through the allocator
         operator_delete_sized(ownedBuf, 0x218);
-        this->unk40 = 0;
+        this->inputHistory = 0;
     }
     IMovementInterface_dtor_15fa0((void**)this + 4);
     this->Destruct();

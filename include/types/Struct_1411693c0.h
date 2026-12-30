@@ -15,12 +15,12 @@ struct Struct_1411693c0 {
     uint8_t unk08[88];                        // 08  std::uint8_t [0x58]
     uint8_t unk60[88];                        // 60  std::uint8_t [0x58]
     uint8_t unkB8[88];                        // B8  std::uint8_t [0x58]
-    Struct_141169590* unk110;                 // 110  (retail code: Struct_141169590)
+    Struct_141169590* menuStack;              // 110  (retail code: Struct_141169590)  // src: GUESS (confidence: medium) (array of open menus, walked from the last entry down)
     uint32_t unk118;                          // 118  std::uint32_t
     unsigned char _pad_11C[0x4];
-    uint32_t unk120;                          // 120  std::uint32_t
+    uint32_t menuCount;                       // 120  std::uint32_t  // src: GUESS (confidence: medium) (size of the menu stack)
     unsigned char _pad_124[0x4];
-    uint8_t unk128[8];                        // 128  std::uint8_t [0x8]
+    uint8_t menuMap[8];                       // 128  std::uint8_t [0x8]  // src: GUESS (confidence: medium) (embedded map searched for a menu by its name)
     uint8_t unk130[4];                        // 130  std::uint8_t [0x4]
     uint32_t unk134;                          // 134  std::uint32_t
     unsigned char _pad_138[0x8];
@@ -51,10 +51,10 @@ static_assert(sizeof(Struct_1411693c0) == 0x1C8, "Struct_1411693c0 layout");
 static_assert(offsetof(Struct_1411693c0, unk08) == 0x08, "Struct_1411693c0 layout");
 static_assert(offsetof(Struct_1411693c0, unk60) == 0x60, "Struct_1411693c0 layout");
 static_assert(offsetof(Struct_1411693c0, unkB8) == 0xB8, "Struct_1411693c0 layout");
-static_assert(offsetof(Struct_1411693c0, unk110) == 0x110, "Struct_1411693c0 layout");
+static_assert(offsetof(Struct_1411693c0, menuStack) == 0x110, "Struct_1411693c0 layout");
 static_assert(offsetof(Struct_1411693c0, unk118) == 0x118, "Struct_1411693c0 layout");
-static_assert(offsetof(Struct_1411693c0, unk120) == 0x120, "Struct_1411693c0 layout");
-static_assert(offsetof(Struct_1411693c0, unk128) == 0x128, "Struct_1411693c0 layout");
+static_assert(offsetof(Struct_1411693c0, menuCount) == 0x120, "Struct_1411693c0 layout");
+static_assert(offsetof(Struct_1411693c0, menuMap) == 0x128, "Struct_1411693c0 layout");
 static_assert(offsetof(Struct_1411693c0, unk130) == 0x130, "Struct_1411693c0 layout");
 static_assert(offsetof(Struct_1411693c0, unk134) == 0x134, "Struct_1411693c0 layout");
 static_assert(offsetof(Struct_1411693c0, unk140) == 0x140, "Struct_1411693c0 layout");

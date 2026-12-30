@@ -24,7 +24,7 @@ bool NiPath::GetExecutableDirectory(char* buf /* src: GUESS (high) */, size_t si
         lastSep = (Struct_1401f2c80*)crt_strrchr_a97fe(buf, 0x2f);  // fall back to '/'
         if (!lastSep) return false;
     }
-    lastSep->unk01 = 0;
+    lastSep->textAfterSeparator = 0;
     ReturnFalse_ad760(buf);
     return true;
 }

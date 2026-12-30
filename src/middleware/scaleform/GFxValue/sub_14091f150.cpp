@@ -12,10 +12,10 @@ extern "C" void sub_14091f150(FxDelegateArgs* self) {
     if (self->_numArgs) {
         Struct_1409254b0* handler = (Struct_1409254b0*)self->_handler;
         unsigned int innerIndex = (unsigned int)(long long)*(double*)&self->_args->Value;
-        if (innerIndex < handler->unk110) {
+        if (innerIndex < handler->ingredientCount) {
             CraftingSubMenus_AlchemyMenu_ToggleIngredient(handler, innerIndex);
             CraftingSubMenus_AlchemyMenu_UpdatePotion(handler);
-            CraftingSubMenus_AlchemyMenu_UpdateEntryList(handler, &handler->unk100, 0);
+            CraftingSubMenus_AlchemyMenu_UpdateEntryList(handler, &handler->ingredients, 0);
         }
     }
 }

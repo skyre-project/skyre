@@ -20,7 +20,7 @@ extern "C" void sub_141196cc0(Struct_141197870* decoder /* src: GUESS (medium) *
         PngInfo* held = (PngInfo*)(slot->unk00);  // src: GUESS (medium)
         if (held) {
             png_info_destroy((char*)decoder, held);
-            png_destroy_struct_2(held, (void (*)(void*, void*))decoder->unk430, (long long)decoder->unk420);
+            png_destroy_struct_2(held, (void (*)(void*, void*))decoder->freeCallback, (long long)decoder->unk420);
             slot->unk00 = nullptr;
         }
     }

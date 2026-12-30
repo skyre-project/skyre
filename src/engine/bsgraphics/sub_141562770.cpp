@@ -19,7 +19,7 @@ extern "C" long long sub_141562770(Struct_141562af0* obj /* src: GUESS (low) */,
         unsigned long long n = secondCount;  // src: GUESS (high)
         do {
             // second call takes obj+8 as its object pointer
-            result = BSShaderPackageManager_LoadPixelShader((long long)obj, (long long)stream, (long long)&obj->unk08, a4);
+            result = BSShaderPackageManager_LoadPixelShader((long long)obj, (long long)stream, (long long)&obj->loadedShaderTail, a4);
             --n;
         } while (n);
     }

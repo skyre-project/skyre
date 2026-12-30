@@ -54,7 +54,7 @@ extern "C" unsigned int sub_14042e630(Struct_14042d600* self /* src: GUESS (medi
     if (flags == 0x10000000) {
         result = BSResource_Entry_GetOrLoadResource(self, holder, hint, self->unk160, &ref);
     } else {
-        Struct_14042e630_obj* obj = (Struct_14042e630_obj*)holder->unk20;  // src: GUESS (low)
+        Struct_14042e630_obj* obj = (Struct_14042e630_obj*)holder->resource;  // src: GUESS (low)
         held = obj;
         if (obj) {
             // CAS loop: take an extra reference (+0x1000) on obj's count
@@ -66,7 +66,7 @@ extern "C" unsigned int sub_14042e630(Struct_14042d600* self /* src: GUESS (medi
             } while (cur != prev);
             obj = held;
         }
-        BSTSmartPointer_CompareExchange_51e20(&holder->unk20, &held, &ref);
+        BSTSmartPointer_CompareExchange_51e20(&holder->resource, &held, &ref);
         if (obj) {
             // CAS loop: drop the reference taken above (-0x1000); release if it was the last one
             long cur2 = obj->refCount;  // src: GUESS (low)

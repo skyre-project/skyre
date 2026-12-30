@@ -10,10 +10,10 @@
 
 
 struct Struct_140a78990 {
-    int64_t unk00;                            // 00  std::int64_t
+    int64_t head;                             // 00  std::int64_t  // src: GUESS (confidence: medium) (head node of the tree)
     int64_t unk08;                            // 08  std::int64_t
 };
 
 static_assert(sizeof(Struct_140a78990) == 0x10, "Struct_140a78990 layout");
-static_assert(offsetof(Struct_140a78990, unk00) == 0x00, "Struct_140a78990 layout");
+static_assert(offsetof(Struct_140a78990, head) == 0x00, "Struct_140a78990 layout");
 static_assert(offsetof(Struct_140a78990, unk08) == 0x08, "Struct_140a78990 layout");

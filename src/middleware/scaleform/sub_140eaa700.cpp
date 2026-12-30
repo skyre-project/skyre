@@ -4,5 +4,5 @@
 extern "C" int fflush_a99a8(void* stream);  // 1415a99a8
 
 extern "C" bool sub_140eaa700(GFILEFile* self) {
-    return fflush_a99a8(self->unk20) == 0;
+    return fflush_a99a8(self->fileHandle) == 0;
 }

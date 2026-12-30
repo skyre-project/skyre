@@ -43,7 +43,7 @@ extern "C" unsigned sub_14079a7f0(Struct_1407992d0* array /* src: GUESS (medium)
     } catch (...) { throw; }
     allocator.vt = vtbl_1417e1408;
     if (index != 0xffffffff) {
-        Struct_14079a7f0_source* element = &((Struct_14079a7f0_source*)array->unk08)[(unsigned long long)index];  // src: GUESS (medium) new element slot
+        Struct_14079a7f0_source* element = &((Struct_14079a7f0_source*)array->locations)[(unsigned long long)index];  // src: GUESS (medium) new element slot
         BSPathingLocation_ctor_b6600(element, source);
         element->pointX = source->pointX;
         element->pointY = source->pointY;

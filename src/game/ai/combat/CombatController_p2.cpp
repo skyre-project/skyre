@@ -1953,9 +1953,9 @@ bool CombatController::SetupPath(float slotValue /* src: GUESS (medium) */) {
         unsigned hashKey;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hashKey, (unsigned long long)TargetUnreachableDistanceKey);
         unsigned slotOffset;  // src: GUESS (medium)
-        char* bucketArray = (char*)table->unk28;  // src: GUESS (medium)
+        char* bucketArray = (char*)table->buckets;  // src: GUESS (medium)
         if (bucketArray) {
-            Struct_140563320_node* node = &((Struct_140563320_node*)bucketArray)[(hashKey & (unsigned)(table->unk0C - 1))];  // src: GUESS (medium)
+            Struct_140563320_node* node = &((Struct_140563320_node*)bucketArray)[(hashKey & (unsigned)(table->capacity - 1))];  // src: GUESS (medium)
             bool atEnd = node->next == 0;  // src: GUESS (medium)
             while (!atEnd) {
                 if (node->key == (void*)TargetUnreachableDistanceKey) {
@@ -1963,21 +1963,21 @@ bool CombatController::SetupPath(float slotValue /* src: GUESS (medium) */) {
                     goto LABEL_24;
                 }
                 node = (Struct_140563320_node*)node->next;
-                atEnd = (char*)node == (char*)table->unk18;
+                atEnd = (char*)node == (char*)table->sentinel;
             }
         }
         {
             // Key not found: grow the slot array if needed, then insert the new key.
             unsigned newCount = (((Struct_140563320_table_2*)table)->storageSize) + 4;  // src: GUESS (medium)
             if (newCount > (((Struct_140563320_table_2*)table)->storageCapacity)) {
-                Opaque_140563320_newData* oldData = (Opaque_140563320_newData*)table->unk30;  // src: GUESS (medium)
+                Opaque_140563320_newData* oldData = (Opaque_140563320_newData*)table->valueStorage;  // src: GUESS (medium)
                 unsigned newCapacity = 0x10;  // src: GUESS (medium)
                 if (2 * newCount > 0x10) newCapacity = 2 * newCount;
                 (((Struct_140563320_table_2*)table)->storageCapacity) = newCapacity;
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 Opaque_140563320_newData* newData = (Opaque_140563320_newData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, newCapacity, 0, 0);  // src: GUESS (medium)
-                table->unk30 = newData;
+                table->valueStorage = newData;
                 if (oldData) {
                     crt_memcpy_s_0c240(newData, (((Struct_140563320_table_2*)table)->storageCapacity), oldData, (((Struct_140563320_table_2*)table)->storageSize));
                     if (MemoryManager_Instance_uiinitFence != 2)
@@ -1993,7 +1993,7 @@ bool CombatController::SetupPath(float slotValue /* src: GUESS (medium) */) {
             BSTHashMap_Insert_644c0((char*)&(*(unsigned char(*)[4])((Struct_140563320_table_2*)table)->keyMap), (void**)&keyPtr, &keyIndex, &keyOut);
         }
     LABEL_24:
-        *(float*)((char*)table->unk30 + slotOffset) = slotValue;
+        *(float*)((char*)table->valueStorage + slotOffset) = slotValue;
         result = false;
     }
     // Drop the extra reference taken on refHolder; release it when the count hits zero.
@@ -2013,17 +2013,17 @@ bool CombatController::IsTargetReachable(float threshold /* src: GUESS (medium) 
     char* tempRef = 0;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&keyBuf[2], (unsigned long long)TargetUnreachableDistanceKey);
     float cachedValue = 0.0f;  // src: GUESS (medium)
-    char* entries = (char*)table->unk28;  // src: GUESS (low)
+    char* entries = (char*)table->buckets;  // src: GUESS (low)
     if (entries) {
-        Struct_140563540_node* node = (Struct_140563540_node*)(entries + 0x18 * (size_t)(keyBuf[2] & (unsigned)(table->unk0C - 1)));  // src: GUESS (medium)
+        Struct_140563540_node* node = (Struct_140563540_node*)(entries + 0x18 * (size_t)(keyBuf[2] & (unsigned)(table->capacity - 1)));  // src: GUESS (medium)
         if (node->next) {
             for (;;) {
                 if (node->unk00 == (void*)TargetUnreachableDistanceKey) {
-                    cachedValue = *(float*)(node->unk08 + (char*)table->unk30);
+                    cachedValue = *(float*)(node->unk08 + (char*)table->valueStorage);
                     break;
                 }
                 node = (Struct_140563540_node*)node->next;
-                if ((char*)node == (char*)table->unk18)
+                if ((char*)node == (char*)table->sentinel)
                     break;
             }
         }

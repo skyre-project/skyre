@@ -21,7 +21,7 @@ extern "C" long long GASFunctionRefBase_ForEachChild_GC_15850(void* pair, long l
 extern "C" long long sub_140d15900(GVClass_141a288b0* self, GRefCountCollector_323* prcc /* src: GUESS (medium) */) {
     GASObject_ForEachChild_GC((long long)self, prcc);
     {
-        Struct_140d15900_p* p = (Struct_140d15900_p*)self->unk68;
+        Struct_140d15900_p* p = (Struct_140d15900_p*)self->superPrototype;
         if (p) {
             if ((--p->refCount & 0x8000000u) == 0) {
                 p->prevRoot = (char*)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
@@ -34,7 +34,7 @@ extern "C" long long sub_140d15900(GVClass_141a288b0* self, GRefCountCollector_3
         }
     }
     {
-        Struct_140d15900_p* p = (Struct_140d15900_p*)self->unk70;
+        Struct_140d15900_p* p = (Struct_140d15900_p*)self->savedPrototype;
         if (p) {
             if ((--p->refCount & 0x8000000u) == 0) {
                 p->prevRoot = (char*)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
@@ -46,5 +46,5 @@ extern "C" long long sub_140d15900(GVClass_141a288b0* self, GRefCountCollector_3
             }
         }
     }
-    return GASFunctionRefBase_ForEachChild_GC_15850(&self->unk80, (long long)prcc);
+    return GASFunctionRefBase_ForEachChild_GC_15850(&self->function, (long long)prcc);
 }

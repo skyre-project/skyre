@@ -285,7 +285,7 @@ extern "C" long long sub_140ac8590(Struct_140ac8590_a1_2* self /* src: GUESS (me
     if (!result || !((char*)self)[0xc6]) return result;
     if (!(dt > 0.0f)) {
         Struct_140ad84b0* p = *pose;
-        bool keyframed = p->unk04 > 6 && !(0.0f >= (((Struct_140ac8590_p*)p)->keyframeWeight));
+        bool keyframed = p->trackCount > 6 && !(0.0f >= (((Struct_140ac8590_p*)p)->keyframeWeight));
         ((char*)self)[0xc7] = keyframed;
         ((char*)self)[0xc8] = 0;
         hkbRagdollDriver_addRagdollToWorld((char*)self, (long long)context, (long long)pose, dt);
@@ -316,7 +316,7 @@ extern "C" long long sub_140ac8590(Struct_140ac8590_a1_2* self /* src: GUESS (me
     else
         tls2->stack.cur = nxt;
     Struct_140ad84b0* hdr = *pose;
-    if (hdr->unk04 > 6 && !(0.0f >= (((Struct_140ac8590_p*)hdr)->keyframeWeight))) {
+    if (hdr->trackCount > 6 && !(0.0f >= (((Struct_140ac8590_p*)hdr)->keyframeWeight))) {
         ((char*)self)[0xc7] = 1;
         int cap = arr.capFlags & 0x3FFFFFFF;
         Struct_140ac8590* h = (Struct_140ac8590*)*pose;
@@ -354,7 +354,7 @@ extern "C" long long sub_140ac8590(Struct_140ac8590_a1_2* self /* src: GUESS (me
         for (long long i = 0; i < n3; ++i) ((int*)indexBuf)[i] = bytes[i];
     }
     Struct_140ad84b0* h2 = *pose;
-    if (h2->unk04 > 7 && !(0.0f >= (((Struct_140ac8590_h2*)h2)->unk88)))
+    if (h2->trackCount > 7 && !(0.0f >= (((Struct_140ac8590_h2*)h2)->unk88)))
         hkString_memCpy(&self->unk50, (char*)h2 + (short)(((Struct_140ac8590_h2*)h2)->unk84), 8);
     else
         self->unk50 = *(unsigned long long*)self->unk14;

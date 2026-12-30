@@ -9,46 +9,46 @@ extern "C" void GArrayPagedBase_allocatePage_81170(void* obj, unsigned long long
 
 extern "C" long long sub_140e80ed0(void** self, unsigned int number /* src: GUESS (medium) */) {
     Struct_140e7f1b0* firstStream = (Struct_140e7f1b0*)*self;
-    unsigned long long unk00 = firstStream->unk00;
+    unsigned long long unk00 = firstStream->size;
     unsigned long long firstPage = unk00 >> 0xC;
-    if (firstPage >= firstStream->unk08) {
-        GArrayPagedBase_allocatePage_81170(*self, firstStream->unk00 >> 0xC);
-        unk00 = firstStream->unk00;
+    if (firstPage >= firstStream->pageCount) {
+        GArrayPagedBase_allocatePage_81170(*self, firstStream->size >> 0xC);
+        unk00 = firstStream->size;
     }
-    *(unsigned char*)((unk00 & 0xFFF) + ((unsigned long long*)firstStream->unk18)[firstPage]) = number;
-    ++firstStream->unk00;
+    *(unsigned char*)((unk00 & 0xFFF) + ((unsigned long long*)firstStream->pages)[firstPage]) = number;
+    ++firstStream->size;
 
     Struct_140e7f1b0* secondStream = (Struct_140e7f1b0*)*self;
-    unsigned long long secondSize = secondStream->unk00;
+    unsigned long long secondSize = secondStream->size;
     unsigned long long secondPage = secondSize >> 0xC;
-    if (secondPage >= secondStream->unk08) {
-        GArrayPagedBase_allocatePage_81170(*self, secondStream->unk00 >> 0xC);
-        secondSize = secondStream->unk00;
+    if (secondPage >= secondStream->pageCount) {
+        GArrayPagedBase_allocatePage_81170(*self, secondStream->size >> 0xC);
+        secondSize = secondStream->size;
     }
-    *(unsigned char*)((secondSize & 0xFFF) + ((unsigned long long*)secondStream->unk18)[secondPage]) = (number >> 8) & 0xFF;
-    ++secondStream->unk00;
+    *(unsigned char*)((secondSize & 0xFFF) + ((unsigned long long*)secondStream->pages)[secondPage]) = (number >> 8) & 0xFF;
+    ++secondStream->size;
 
     Struct_140e7f1b0* thirdStream = (Struct_140e7f1b0*)*self;
     unsigned int upperHalf = (number >> 16) & 0xFFFF;
-    unsigned long long thirdSize = thirdStream->unk00;
+    unsigned long long thirdSize = thirdStream->size;
     unsigned long long thirdPage = thirdSize >> 0xC;
-    if (thirdPage >= thirdStream->unk08) {
-        GArrayPagedBase_allocatePage_81170(*self, thirdStream->unk00 >> 0xC);
-        thirdSize = thirdStream->unk00;
+    if (thirdPage >= thirdStream->pageCount) {
+        GArrayPagedBase_allocatePage_81170(*self, thirdStream->size >> 0xC);
+        thirdSize = thirdStream->size;
     }
     unsigned int highByte = number >> 24;
-    *(unsigned char*)((thirdSize & 0xFFF) + ((unsigned long long*)thirdStream->unk18)[thirdPage]) = upperHalf;
-    ++thirdStream->unk00;
+    *(unsigned char*)((thirdSize & 0xFFF) + ((unsigned long long*)thirdStream->pages)[thirdPage]) = upperHalf;
+    ++thirdStream->size;
 
     Struct_140e7f1b0* fourthStream = (Struct_140e7f1b0*)*self;
-    unsigned long long fourthSize = fourthStream->unk00;
+    unsigned long long fourthSize = fourthStream->size;
     unsigned long long fourthPage = fourthSize >> 0xC;
-    if (fourthPage >= fourthStream->unk08) {
-        GArrayPagedBase_allocatePage_81170(*self, fourthStream->unk00 >> 0xC);
-        fourthSize = fourthStream->unk00;
+    if (fourthPage >= fourthStream->pageCount) {
+        GArrayPagedBase_allocatePage_81170(*self, fourthStream->size >> 0xC);
+        fourthSize = fourthStream->size;
     }
-    unsigned long long result = ((unsigned long long*)fourthStream->unk18)[fourthPage];
+    unsigned long long result = ((unsigned long long*)fourthStream->pages)[fourthPage];
     *(unsigned char*)((fourthSize & 0xFFF) + result) = highByte;
-    ++fourthStream->unk00;
+    ++fourthStream->size;
     return result;
 }

@@ -18,19 +18,19 @@ struct Struct_14043e460 {
     uint8_t unk10[8];                         // 10  std::uint8_t [0x8]
     uint32_t lockOwningThread;                // 18  std::uint32_t  // src: GUESS (confidence: high) +0x18 (old: unk18)
     uint32_t lockCount;                       // 1C  std::uint32_t  // src: GUESS (confidence: high) +0x1C (old: unk1C)
-    uint64_t unk20;                           // 20  std::uint64_t
+    uint64_t treeNodes;                       // 20  std::uint64_t  // src: GUESS (confidence: medium) (all tree nodes, tested for visibility each frame)
     uint32_t unk28;                           // 28  std::uint32_t
     unsigned char _pad_2C[0x4];
-    uint32_t unk30;                           // 30  std::uint32_t
+    uint32_t treeNodeCount;                   // 30  std::uint32_t  // src: GUESS (confidence: medium) (loop limit over the tree nodes)
     unsigned char _pad_34[0x4];
-    uint64_t unk38;                           // 38  std::uint64_t
+    uint64_t visibleTrees;                    // 38  std::uint64_t  // src: GUESS (confidence: medium) (nodes that pass the visibility test, sorted and animated)
     uint32_t unk40;                           // 40  std::uint32_t  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)
     unsigned char _pad_44[0x4];
-    uint32_t unk48;                           // 48  std::uint32_t
+    uint32_t visibleTreeCount;                // 48  std::uint32_t  // src: GUESS (confidence: medium) (size of the visible list, reset every update)
     unsigned char _pad_4C[0x4];
-    uint64_t unk50;                           // 50  std::uint64_t
+    uint64_t leafAnimNodes;                   // 50  std::uint64_t  // src: GUESS (confidence: medium) (array of leaf animation nodes, freed as such)
     unsigned char _pad_58[0x8];
-    uint32_t unk60;                           // 60  std::uint32_t
+    uint32_t leafAnimNodeCount;               // 60  std::uint32_t  // src: GUESS (confidence: medium) (loop limit over the leaf animation nodes)
     unsigned char _pad_64[0x4];
     uint32_t unk68;                           // 68  std::uint32_t  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)
     uint32_t unk6C;                           // 6C  std::uint32_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
@@ -47,14 +47,14 @@ static_assert(offsetof(Struct_14043e460, unk08) == 0x08, "Struct_14043e460 layou
 static_assert(offsetof(Struct_14043e460, unk10) == 0x10, "Struct_14043e460 layout");
 static_assert(offsetof(Struct_14043e460, lockOwningThread) == 0x18, "Struct_14043e460 layout");
 static_assert(offsetof(Struct_14043e460, lockCount) == 0x1C, "Struct_14043e460 layout");
-static_assert(offsetof(Struct_14043e460, unk20) == 0x20, "Struct_14043e460 layout");
+static_assert(offsetof(Struct_14043e460, treeNodes) == 0x20, "Struct_14043e460 layout");
 static_assert(offsetof(Struct_14043e460, unk28) == 0x28, "Struct_14043e460 layout");
-static_assert(offsetof(Struct_14043e460, unk30) == 0x30, "Struct_14043e460 layout");
-static_assert(offsetof(Struct_14043e460, unk38) == 0x38, "Struct_14043e460 layout");
+static_assert(offsetof(Struct_14043e460, treeNodeCount) == 0x30, "Struct_14043e460 layout");
+static_assert(offsetof(Struct_14043e460, visibleTrees) == 0x38, "Struct_14043e460 layout");
 static_assert(offsetof(Struct_14043e460, unk40) == 0x40, "Struct_14043e460 layout");
-static_assert(offsetof(Struct_14043e460, unk48) == 0x48, "Struct_14043e460 layout");
-static_assert(offsetof(Struct_14043e460, unk50) == 0x50, "Struct_14043e460 layout");
-static_assert(offsetof(Struct_14043e460, unk60) == 0x60, "Struct_14043e460 layout");
+static_assert(offsetof(Struct_14043e460, visibleTreeCount) == 0x48, "Struct_14043e460 layout");
+static_assert(offsetof(Struct_14043e460, leafAnimNodes) == 0x50, "Struct_14043e460 layout");
+static_assert(offsetof(Struct_14043e460, leafAnimNodeCount) == 0x60, "Struct_14043e460 layout");
 static_assert(offsetof(Struct_14043e460, unk68) == 0x68, "Struct_14043e460 layout");
 static_assert(offsetof(Struct_14043e460, unk6C) == 0x6C, "Struct_14043e460 layout");
 static_assert(offsetof(Struct_14043e460, unk70) == 0x70, "Struct_14043e460 layout");

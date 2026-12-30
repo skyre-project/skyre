@@ -38,7 +38,7 @@ struct BSPlatform__BSUserContent {
     uint8_t unk101;                           // 101  std::uint8_t
     uint8_t unk102;                           // 102  std::uint8_t
     uint8_t unk103;                           // 103  std::uint8_t
-    uint8_t unk104;                           // 104  std::uint8_t
+    uint8_t isOwned;                          // 104  std::uint8_t  // src: GUESS (confidence: low) (handed to the marketplace entry as its owned state)
     uint8_t unk105;                           // 105  std::uint8_t
     uint8_t unk106;                           // 106  std::uint8_t
     uint8_t unk107;                           // 107  std::uint8_t
@@ -60,7 +60,7 @@ struct BSPlatform__BSUserContent {
     clib::BSString unk120;                    // 120  BSString
     uint32_t unk130;                          // 130  std::uint32_t
     unsigned char _pad_134[0x4];
-    uint64_t unk138;                          // 138  std::uint64_t
+    uint64_t fileSize;                        // 138  std::uint64_t  // src: GUESS (confidence: medium) (filled from the download info, set as size of the entry)
     uint64_t unk140;                          // 140  std::uint64_t
     uint64_t unk148;                          // 148  std::uint64_t
     uint32_t unk150;                          // 150  std::uint32_t
@@ -130,7 +130,7 @@ static_assert(offsetof(BSPlatform__BSUserContent, unk100) == 0x100, "BSPlatform_
 static_assert(offsetof(BSPlatform__BSUserContent, unk101) == 0x101, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unk102) == 0x102, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unk103) == 0x103, "BSPlatform__BSUserContent layout");
-static_assert(offsetof(BSPlatform__BSUserContent, unk104) == 0x104, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, isOwned) == 0x104, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unk105) == 0x105, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unk106) == 0x106, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unk107) == 0x107, "BSPlatform__BSUserContent layout");
@@ -149,7 +149,7 @@ static_assert(offsetof(BSPlatform__BSUserContent, unk114) == 0x114, "BSPlatform_
 static_assert(offsetof(BSPlatform__BSUserContent, unk118) == 0x118, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unk120) == 0x120, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unk130) == 0x130, "BSPlatform__BSUserContent layout");
-static_assert(offsetof(BSPlatform__BSUserContent, unk138) == 0x138, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, fileSize) == 0x138, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unk140) == 0x140, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unk148) == 0x148, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unk150) == 0x150, "BSPlatform__BSUserContent layout");

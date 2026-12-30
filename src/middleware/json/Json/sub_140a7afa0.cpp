@@ -12,18 +12,18 @@ extern "C" char* sub_140a7afa0(Json__BuiltStyledStreamWriter* writer /* src: GUE
     Json__BuiltStyledStreamWriter* const self_ = writer;
     self_->sout = nullptr;
     *(void**)writer = Json_BuiltStyledStreamWriter_vftable;
-    writer->unk10 = 0;
-    writer->unk18 = 0;
-    writer->unk20 = 0;
+    writer->childValues = 0;
+    writer->childValuesEnd = 0;
+    writer->childValuesCapacityEnd = 0;
     writer->unk38 = 0;
     writer->unk40 = 0xF;
     *(unsigned char*)&writer->indentString = 0;
-    writer->unk48 = 0x4A;
-    std_string_ctor_0cbc0((uint64_t*)&writer->unk50, indentation);
+    writer->lineWidthLimit = 0x4A;
+    std_string_ctor_0cbc0((uint64_t*)&writer->indentUnit, indentation);
     writer->commentStyle = cs;
     std_string_ctor_0cbc0((uint64_t*)&writer->unk78, colonSymbol);
     std_string_ctor_0cbc0((uint64_t*)&writer->unk98, nullSymbol);
     std_string_ctor_0cbc0((uint64_t*)&writer->unkB8, endingLineFeedSymbol);
-    writer->unkD8 &= 0xFC;
+    writer->stateFlags &= 0xFC;
     return ((char*)writer);
 }

@@ -23,7 +23,7 @@ extern "C" void BSStringUtil_ToUpperUTF8(void* src, void* dst);  // 1415c09f0
 extern "C" void sub_141608810(UI_Text2* self /* src: GUESS (low) */, Struct_141608810_nameString* other /* src: GUESS (medium) */) {
     UI_Text2* base = self;  // src: GUESS (medium)
     Struct_141608810_nameString* otherString = other;  // src: GUESS (medium)
-    Struct_141608810_nameString* nameString = (Struct_141608810_nameString*)&base->unk58;  // src: GUESS (medium)
+    Struct_141608810_nameString* nameString = (Struct_141608810_nameString*)&base->text;  // src: GUESS (medium)
     // Inline small-string buffers: capacity >= 0x10 means the data pointer is heap-held.
     const void* otherData = otherString;  // src: GUESS (medium)
     if (otherString->capacity >= 0x10)
@@ -46,7 +46,7 @@ extern "C" void sub_141608810(UI_Text2* self /* src: GUESS (low) */, Struct_1416
             std_string_assign_0d1b0(nameString, srcData, *otherSizePtr);
         }
         // Flag +0xE0 set: also keep an uppercased copy at +0x78.
-        if (base->unkE0)
-            BSStringUtil_ToUpperUTF8(nameString, &base->unk78);
+        if (base->isUpperCase)
+            BSStringUtil_ToUpperUTF8(nameString, &base->upperCaseText);
     }
 }

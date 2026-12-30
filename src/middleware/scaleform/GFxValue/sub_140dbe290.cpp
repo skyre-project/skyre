@@ -41,18 +41,18 @@ extern "C" char sub_140dbe290(Struct_140dbe290_self* self, GRefCountCollector_32
                 char* tbl = (char*)self->table;
                 Struct_140dbe1d0* e = (Struct_140dbe1d0*)((char**)(*(char**)tbl))[i];
                 if (e) {
-                    if ((--e->unk10) & 0x3ffffff) {
+                    if ((--e->refCountAndFlags) & 0x3ffffff) {
                         GRefCountBaseGC_323_ReleaseInternal((char*)e);
                     } else {
                         GRefCountCollector_323_RemoveFromRoots(pool, (char*)e);
-                        e->unk10 |= 0x4000000u;
-                        if (!((e->unk10 >> 0x1b) & 1)) {
-                            e->unk18 = (char*)((GRefCountBaseGC_323*)((char*)pool->pLastPtr->pNext))->pPrev;
-                            e->unk08 = (char*)pool->pLastPtr->pNext;
+                        e->refCountAndFlags |= 0x4000000u;
+                        if (!((e->refCountAndFlags >> 0x1b) & 1)) {
+                            e->prev = (char*)((GRefCountBaseGC_323*)((char*)pool->pLastPtr->pNext))->pPrev;
+                            e->next = (char*)pool->pLastPtr->pNext;
                             *(char**)&((GRefCountBaseGC_323*)((char*)pool->pLastPtr->pNext))->pPrev = (char*)e;
                             *(char**)&pool->pLastPtr->pNext = (char*)e;
                             pool->pLastPtr = (GRefCountBaseGC_323*)e;
-                            e->unk10 |= 0x8000000u;
+                            e->refCountAndFlags |= 0x8000000u;
                         }
                     }
                 }

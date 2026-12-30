@@ -14,26 +14,26 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140d17480(Struct_140d17480* self, Opaque_140d17480_a2* pheapAddr /* src: GUESS (medium) */, size_t newCapacity /* src: GUESS (medium) */) {
-    Opaque_140d17480_v4* unk00 = (Opaque_140d17480_v4*)(self->unk00);
+    Opaque_140d17480_v4* unk00 = (Opaque_140d17480_v4*)(self->entries);
     if (!newCapacity) {
         if (unk00) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk00);
-            self->unk00 = 0;
-            self->unk10 = 0;
+            self->entries = 0;
+            self->entryCapacity = 0;
             return;
         }
-        self->unk10 = 0;
+        self->entryCapacity = 0;
         return;
     } else {
         size_t unk10 = (newCapacity + 3) & ~(size_t)3;
         size_t byteCount = unk10 * 8;
         if (unk00) {
-            self->unk00 = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, unk00, byteCount);
-            self->unk10 = (void*)unk10;
+            self->entries = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, unk00, byteCount);
+            self->entryCapacity = (void*)unk10;
             return;
         }
         int tmp = 2;
-        self->unk00 = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, pheapAddr, byteCount, &tmp);
-        self->unk10 = (void*)unk10;
+        self->entries = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, pheapAddr, byteCount, &tmp);
+        self->entryCapacity = (void*)unk10;
     }
 }

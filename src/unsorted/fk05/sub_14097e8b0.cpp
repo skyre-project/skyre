@@ -111,7 +111,7 @@ extern "C" void sub_14097e8b0(StatsMenu* menu /* src: GUESS (medium) */, const S
             }
         } else if (mode == 1) {
             Struct_1409794f0* slot1C8 = (Struct_1409794f0*)&menu->statsNode;
-            int curVal = ((RefObj*)(slot1C8->unk00))->f48;
+            int curVal = ((RefObj*)(slot1C8->statsNode))->f48;
             unsigned int typeId = 0xB;
             if (treeIndex < menu->skillTrees.size)
                 typeId = ((unsigned int*)menu->skillTrees.data)[treeIndex];
@@ -139,11 +139,11 @@ extern "C" void sub_14097e8b0(StatsMenu* menu /* src: GUESS (medium) */, const S
             }
 
             RefPtr chosen(finder.best);
-            RefObj* prev = (RefObj*)(slot1C8->unk00);
+            RefObj* prev = (RefObj*)(slot1C8->statsNode);
             if (chosen.p != prev) {
                 if (chosen.p)
                     _InterlockedIncrement(&chosen.p->refCount);
-                slot1C8->unk00 = finder.best.p;
+                slot1C8->statsNode = finder.best.p;
                 if (prev && _InterlockedExchangeAdd(&prev->refCount, -1) == 1)
                     ((PolymorphicObject*)prev)->DeletingDtor(1);
             }
@@ -159,7 +159,7 @@ extern "C" void sub_14097e8b0(StatsMenu* menu /* src: GUESS (medium) */, const S
             float dz = 0.0f;
             float dy = 0.0f;
             if (outNode) {
-                RefObj* cur = (RefObj*)(slot1C8->unk00);
+                RefObj* cur = (RefObj*)(slot1C8->statsNode);
                 if (cur) {
                     const float* nodePos = (const float*)(outNode + 0xA0);
                     dx = nodePos[0];

@@ -16,8 +16,8 @@ struct Struct_141195520 {
     uint32_t unk1C;                           // 1C
     uint64_t unk20;                           // 20
     unsigned char _pad_28[0x8];
-    uint64_t unk30;                           // 30
-    void* unk38;                              // 38
+    uint64_t segmentSize;                     // 30  // src: GUESS (confidence: medium) (segment bytes, divided by the block size)
+    void* memoryStart;                        // 38  // src: GUESS (confidence: medium) (start address of the segment memory)
 };
 
 static_assert(sizeof(Struct_141195520) == 0x40, "Struct_141195520 layout");
@@ -27,5 +27,5 @@ static_assert(offsetof(Struct_141195520, unk10) == 0x10, "Struct_141195520 layou
 static_assert(offsetof(Struct_141195520, unk18) == 0x18, "Struct_141195520 layout");
 static_assert(offsetof(Struct_141195520, unk1C) == 0x1C, "Struct_141195520 layout");
 static_assert(offsetof(Struct_141195520, unk20) == 0x20, "Struct_141195520 layout");
-static_assert(offsetof(Struct_141195520, unk30) == 0x30, "Struct_141195520 layout");
-static_assert(offsetof(Struct_141195520, unk38) == 0x38, "Struct_141195520 layout");
+static_assert(offsetof(Struct_141195520, segmentSize) == 0x30, "Struct_141195520 layout");
+static_assert(offsetof(Struct_141195520, memoryStart) == 0x38, "Struct_141195520 layout");

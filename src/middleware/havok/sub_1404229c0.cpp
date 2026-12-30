@@ -36,39 +36,39 @@ extern "C" char sub_1404229c0(Struct_1404229c0* self /* src: GUESS (medium) */, 
     BSCRC32_CRC_8Bytes(&hashValue, *keyIn);
     curHashValue = hashValue;
     while (1) {
-        unk318 = (Ent*)self->unk318;
+        unk318 = (Ent*)self->entries;
         if (unk318)
             break;
     LABEL_13:
         BSTStaticHashMap_unsigned_long_long_void_Grow(self);
     }
-    slotMask = self->unk04 - 1;
+    slotMask = self->capacity - 1;
     object = unk318 + (curHashValue & (unsigned)slotMask);
     if (object->next) {
-        next = unk318 + (curHashValue & (unsigned)(self->unk04 - 1));
+        next = unk318 + (curHashValue & (unsigned)(self->capacity - 1));
         do {
             if (next->key == *keyIn) {
                 next->val = *payload;
                 return 1;
             }
             next = next->next;
-        } while (next != (Ent*)self->unk10);
-        unk08 = self->unk08;
+        } while (next != (Ent*)self->sentinel);
+        unk08 = self->freeCount;
         spare = 0;
         if (!unk08)
             goto LABEL_13;
-        unk0C = self->unk0C;
+        unk0C = self->lastFree;
         do {
             unk0C = slotMask & (unk0C - 1);
-            self->unk0C = unk0C;
+            self->lastFree = unk0C;
             freeSlot = unk318 + unk0C;
             if (freeSlot->next)
                 freeSlot = spare;
             spare = freeSlot;
         } while (!freeSlot);
-        self->unk08 = unk08 - 1;
+        self->freeCount = unk08 - 1;
         BSCRC32_CRC_8Bytes(occupantHash, object->key);
-        entry = unk318 + (occupantHash[0] & (unsigned)(self->unk04 - 1));
+        entry = unk318 + (occupantHash[0] & (unsigned)(self->capacity - 1));
         if (object == entry) {
             reloadedNext = object->next;
             BSFixedString_ctor_b1040((void**)spare, (void* const*)keyIn);
@@ -80,17 +80,17 @@ extern "C" char sub_1404229c0(Struct_1404229c0* self /* src: GUESS (medium) */, 
                 entry = i;
             *spare = *object;
             entry->next = spare;
-            unk10 = (Ent*)self->unk10;
+            unk10 = (Ent*)self->sentinel;
             BSFixedString_ctor_b1040((void**)object, (void* const*)keyIn);
             object->val = *payload;
             object->next = unk10;
         }
     } else {
-        chainEnd = (Ent*)self->unk10;
+        chainEnd = (Ent*)self->sentinel;
         BSFixedString_ctor_b1040((void**)object, (void* const*)keyIn);
         object->val = *payload;
         object->next = chainEnd;
-        --self->unk08;
+        --self->freeCount;
     }
     return 1;
 }

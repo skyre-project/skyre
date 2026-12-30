@@ -22,8 +22,8 @@ UI_bar* UI_bar::MenuBase() {
     *(void**)self = UI_bar_vftable;
     *(void**)&bytes->viewport = g_MenuManager_UpdateViewportLayout_vector_4;
     bytes->button3 = 0;
-    bytes->unk50 = 0;
-    bytes->unk60 = 0;
+    bytes->hitId = 0;
+    bytes->barImage = 0;
     return self;
 }
 
@@ -35,7 +35,7 @@ UI_bar* UI_bar::Construct(void* parent /* src: GUESS (medium) */) {
     self->UI_element::Construct(parent, 0, (const float*)&rect);
     self->visible = 1;
     *(void**)self = UI_bar_vftable;
-    self->unk60 = 0;
-    self->unk50 = 0;
+    self->barImage = 0;
+    self->hitId = 0;
     return self;
 }

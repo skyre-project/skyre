@@ -11,11 +11,11 @@
 struct Struct_140e346b0;
 
 struct Struct_140e34760 {
-    Struct_140e346b0* unk00;                  // 00
+    Struct_140e346b0* table;                  // 00  // src: GUESS (confidence: medium) (storage of the hash set, replaced on growth, null when empty)
     unsigned char _pad_8[0x8];
     int64_t unk10;                            // 10  std::int64_t
 };
 
 static_assert(sizeof(Struct_140e34760) == 0x18, "Struct_140e34760 layout");
-static_assert(offsetof(Struct_140e34760, unk00) == 0x00, "Struct_140e34760 layout");
+static_assert(offsetof(Struct_140e34760, table) == 0x00, "Struct_140e34760 layout");
 static_assert(offsetof(Struct_140e34760, unk10) == 0x10, "Struct_140e34760 layout");

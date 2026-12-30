@@ -35,18 +35,18 @@ extern "C" char sub_140234b90(InventoryChanges* listHead /* src: GUESS (low) */)
     }
     do {
         // end of list: no next node and no object in this entry
-        if (node->unk08 == nullptr && node->unk00 == nullptr) {
+        if (node->next == nullptr && node->item == nullptr) {
             return result;
         }
         if (result != 0) {
             return result;
         }
-        InventoryEntryData* obj = (InventoryEntryData*)node->unk00;  // src: GUESS (medium)
+        InventoryEntryData* obj = (InventoryEntryData*)node->item;  // src: GUESS (medium)
         if (obj != nullptr && obj->object != nullptr && InventoryEntryData_HasExtra(obj, 0x88) != 0 &&
             obj->countDelta > 0) {
             result = 1;
         }
-        node = node->unk08;
+        node = node->next;
     } while (node != nullptr);
     return result;
 }

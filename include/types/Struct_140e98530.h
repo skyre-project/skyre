@@ -11,14 +11,14 @@
 
 struct Struct_140e98530 {
     unsigned char _pad_0[0x18];
-    void* unk18;                              // 18
+    void* vertexPages;                        // 18  // src: GUESS (confidence: medium) (paged table indexed by triangle vertex numbers for the sort key)
     unsigned char _pad_20[0x98];
-    uint64_t unkB8;                           // B8  std::uint64_t
+    uint64_t triangleCount;                   // B8  std::uint64_t  // src: GUESS (confidence: medium) (bound of the loop over all triangles, then sorted)
     unsigned char _pad_C0[0x10];
     void* unkD0;                              // D0
 };
 
 static_assert(sizeof(Struct_140e98530) == 0xD8, "Struct_140e98530 layout");
-static_assert(offsetof(Struct_140e98530, unk18) == 0x18, "Struct_140e98530 layout");
-static_assert(offsetof(Struct_140e98530, unkB8) == 0xB8, "Struct_140e98530 layout");
+static_assert(offsetof(Struct_140e98530, vertexPages) == 0x18, "Struct_140e98530 layout");
+static_assert(offsetof(Struct_140e98530, triangleCount) == 0xB8, "Struct_140e98530 layout");
 static_assert(offsetof(Struct_140e98530, unkD0) == 0xD0, "Struct_140e98530 layout");

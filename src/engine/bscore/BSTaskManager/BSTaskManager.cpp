@@ -280,8 +280,8 @@ long long BSTaskManager::Destruct() {
     unsigned idx = 0;  // src: GUESS (medium) (loop index over task slots)
     if (idx < this->workerThreadCount) {
         do {
-            BSThread_Close(ARRAY_ELEMENT(Struct_BSTaskManager_unk98_el, this->unk98, idx)->unk00);
-            Struct_140fc2aa0_slotPtr* slotPtr = (Struct_140fc2aa0_slotPtr*)ARRAY_ELEMENT(Struct_BSTaskManager_unk98_el, this->unk98, idx);  // src: GUESS (medium) (address of current slot)
+            BSThread_Close(ARRAY_ELEMENT(Struct_BSTaskManager_unk98_el, this->workerThreads, idx)->unk00);
+            Struct_140fc2aa0_slotPtr* slotPtr = (Struct_140fc2aa0_slotPtr*)ARRAY_ELEMENT(Struct_BSTaskManager_unk98_el, this->workerThreads, idx);  // src: GUESS (medium) (address of current slot)
             if (slotPtr->task) {
                 void* task = slotPtr->task;  // src: GUESS (medium) (task object with virtual dtor)
                 ((PolymorphicObject*)task)->DeletingDtor(1);
@@ -289,11 +289,11 @@ long long BSTaskManager::Destruct() {
             idx = idx + 1;
         } while (idx < this->workerThreadCount);
     }
-    Opaque_140fc2aa0_slotArray* slotArray = (Opaque_140fc2aa0_slotArray*)this->unk98;  // src: GUESS (medium) (first task array, freed below)
+    Opaque_140fc2aa0_slotArray* slotArray = (Opaque_140fc2aa0_slotArray*)this->workerThreads;  // src: GUESS (medium) (first task array, freed below)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(slotArray, false);
-    Struct_140196ee0* auxArray = (Struct_140196ee0*)this->unkB0;  // src: GUESS (low) (second task array, freed below)
+    Struct_140196ee0* auxArray = (Struct_140196ee0*)this->bucketTaskCounts;  // src: GUESS (low) (second task array, freed below)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(auxArray, false);
@@ -319,10 +319,10 @@ char BSTaskManager::AddTask(char* req /* src: GUESS (medium) */) {
                 RefRel g = {reqRef};
             }
             if (claimed) {
-                _InterlockedIncrement(ARRAY_ELEMENT(volatile long, this->unkB0, slot));
+                _InterlockedIncrement(ARRAY_ELEMENT(volatile long, this->bucketTaskCounts, slot));
                 _InterlockedIncrement((volatile long*)&this->pendingTaskCount);
                 ((Struct_140fc2c50_req*)req)->taskState = 1;
-                SetEvent(*(HANDLE*)&((Struct_140fc2c50_unk98*)(*(char**)this->unk98))->eventHandle[0]);
+                SetEvent(*(HANDLE*)&((Struct_140fc2c50_unk98*)(*(char**)this->workerThreads))->eventHandle[0]);
                 return 1;
             }
             ((Struct_140fc2c50_req*)req)->taskState = state;
@@ -380,7 +380,7 @@ void BSTaskManager::ProcessTasks() {
                         e = (Struct_140fc2c50_req*)ref;
                         unsigned idx = ((unsigned (*)(void*, void*))vf(this, SlotOf(BSTaskManager, vf8)))(this, e->taskKey);  // src: GUESS (low) slot index
                         if (((unsigned char (*)(void*, void*))vf(this, SlotOf(BSTaskManager, vf5)))(this, e->taskKey)) {
-                            _InterlockedDecrement((volatile long*)(&((unsigned int*)this->unkB0)[(long long)idx]));
+                            _InterlockedDecrement((volatile long*)(&((unsigned int*)this->bucketTaskCounts)[(long long)idx]));
                             _InterlockedDecrement((volatile long*)&this->pendingTaskCount);
                         }
                         e = (Struct_140fc2c50_req*)ref;
@@ -432,7 +432,7 @@ char BSTaskManager::RequeueTask(BSTask* task /* src: GUESS (medium) */, void* pa
     // taskState holds the task state: 0 = idle, 1 = queued, 2 = running (CAS-guarded)
     int prevState = task->taskState;  // src: GUESS (medium)
     if (!prevState) {
-        *(void**)&task->unk10 = payload;
+        *(void**)&task->priority = payload;
         return 1;
     }
     if (prevState >= 3)
@@ -442,7 +442,7 @@ char BSTaskManager::RequeueTask(BSTask* task /* src: GUESS (medium) */, void* pa
     if (casResult == prevState) {
         // releases the task from the owning resource collection (BSQueuedResourceCollectionBase::ReleaseTask)
         BSTaskManager_RemoveTask(self, task);
-        *(void**)&task->unk10 = payload;
+        *(void**)&task->priority = payload;
         int casResult2 = _InterlockedCompareExchange((volatile long*)&task->taskState, 0, 2);  // src: GUESS (medium)
         _mm_mfence();
         // owner vtable slot 0x88: completion callback, only when the task is still marked running
@@ -473,7 +473,7 @@ bool BSTaskManager::ShutdownWorkers() {
             u64 i = 0;  // src: GUESS (high) loop index over worker array
             if (totalCount != 0) {
                 do {
-                    Struct_140fc3840_worker* worker = (Struct_140fc3840_worker*)((char**)this->unk98)[i];  // src: GUESS (medium) worker entry from array at +0x98
+                    Struct_140fc3840_worker* worker = (Struct_140fc3840_worker*)((char**)this->workerThreads)[i];  // src: GUESS (medium) worker entry from array at +0x98
                     SetEvent(worker->unk50);
                     ReleaseSemaphore(worker->unk58, 1, 0);
                     _InterlockedDecrement((long*)&this->pausedThreadCount);
@@ -493,17 +493,17 @@ long long BSTaskManager::DeletingDtor(unsigned int flags /* src: GUESS (medium) 
     (*(void**)this) = BSTaskManager_vftable;
     // loop over task array; count lives at +0xA8 (inside the unnamed pad)
     for (unsigned int i = 0; i < *(volatile unsigned int*)&this->workerThreadCount; i = i + 1) {  // src: GUESS (low)
-        char* arr = (char*)this->unk98;  // src: GUESS (medium)
+        char* arr = (char*)this->workerThreads;  // src: GUESS (medium)
         BSThread_Close(*(void**)(arr + 8 * (long long)i));
-        void** task = ((void***)this->unk98)[(long long)i];  // src: GUESS (medium)
+        void** task = ((void***)this->workerThreads)[(long long)i];  // src: GUESS (medium)
         if (task)
             ((PolymorphicObject*)task)->DeletingDtor(1);
     }
-    Opaque_140fc2aa0_slotArray* tasks = (Opaque_140fc2aa0_slotArray*)this->unk98;  // src: GUESS (medium)
+    Opaque_140fc2aa0_slotArray* tasks = (Opaque_140fc2aa0_slotArray*)this->workerThreads;  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(tasks, 0);
-    Struct_140196ee0* poolB0 = (Struct_140196ee0*)this->unkB0;  // src: GUESS (medium)
+    Struct_140196ee0* poolB0 = (Struct_140196ee0*)this->bucketTaskCounts;  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(poolB0, 0);
@@ -521,10 +521,10 @@ bool BSTaskManager::RemoveTask(BSTask* task /* src: GUESS (medium) */) {
     SKD_FN(140fc2d40);
     IOManager* self /* src: GUESS (high) */ = (IOManager*)this;
     // slot index used to pick the per-slot counter
-    unsigned slotIndex = ((unsigned (*)(void*, void*))(*(IOManager_vtbl**)(self))->vf8)(self, *(void**)&task->unk10);  // src: GUESS (medium)
-    bool released = ((bool (*)(void*, void*))(*(IOManager_vtbl**)(self))->vf5)(self, *(void**)&task->unk10);  // src: GUESS (medium)
+    unsigned slotIndex = ((unsigned (*)(void*, void*))(*(IOManager_vtbl**)(self))->vf8)(self, *(void**)&task->priority);  // src: GUESS (medium)
+    bool released = ((bool (*)(void*, void*))(*(IOManager_vtbl**)(self))->vf5)(self, *(void**)&task->priority);  // src: GUESS (medium)
     if (released) {
-        char* counters = (char*)self->unkB0;  // src: GUESS (medium)
+        char* counters = (char*)self->bucketTaskCounts;  // src: GUESS (medium)
         _InterlockedDecrement(&((long*)counters)[(unsigned long long)slotIndex]);
         // total counter sits at +0xb8 (padding in the inferred layout)
         _InterlockedDecrement((long*)((long long*)self + 0x17));
@@ -611,6 +611,6 @@ void BSTaskManager::RunTask_140fc2db0(void*** a) {
 int BSTaskManager::WakeWorkerThread() {
     SKD_FN(140fc3980);
     IOManager* self = (IOManager*)this;
-    Struct_140fc3980_thread* thread = (Struct_140fc3980_thread*)*(char**)self->unk98;  // src: GUESS (medium)
+    Struct_140fc3980_thread* thread = (Struct_140fc3980_thread*)*(char**)self->workerThreads;  // src: GUESS (medium)
     return SetEvent((HANDLE)thread->unk50);
 }

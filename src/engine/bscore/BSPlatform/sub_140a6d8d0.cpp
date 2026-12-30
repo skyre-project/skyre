@@ -51,8 +51,8 @@ extern "C" unsigned sub_140a6d8d0(Struct_140a6caa0* owner /* src: GUESS (medium)
         BSTArrayHeapAllocator_Deallocate(outArr);
         outArr->size = 0;
     }
-    for (unsigned i = 0; i < (owner->unk128); ++i) {  // src: GUESS (medium) (loop index)
-        Src* src = (Src*)&((Struct_140a6d8d0_unk118_el*)(*(void**)&owner->unk118))[(uint64_t)i];  // src: GUESS (medium) (source entry)
+    for (unsigned i = 0; i < (owner->recordCount); ++i) {  // src: GUESS (medium) (loop index)
+        Src* src = (Src*)&((Struct_140a6d8d0_unk118_el*)(*(void**)&owner->records))[(uint64_t)i];  // src: GUESS (medium) (source entry)
         Rec tmp;  // src: GUESS (medium) (scratch record)
         cur = (char*)&tmp;
         tmp.k0 = src->k0;

@@ -38,22 +38,22 @@ struct hkgpMesh : public hkgpAbstractMesh {
     SKD_METHOD int countParts();                        // sub_141140b80
     SKD_METHOD void setVerticesTag_46130(uint32_t mark /* src: GUESS (low) */);  // sub_141146130
     unsigned char unk10[0x18];                // 10
-    unsigned char unk28[0x8];                 // 28
-    void* unk30;                              // 30
-    int32_t unk38;                            // 38
+    unsigned char faceList[0x8];              // 28  // src: GUESS (confidence: medium) (list the new faces are allocated from)
+    void* firstFace;                          // 30  // src: GUESS (confidence: medium) (head of the linked faces, start of every face loop)
+    int32_t faceCount;                        // 38  // src: GUESS (confidence: medium) (reserve size for a face array, zero means empty mesh)
     unsigned char _pad_3C[0x4];
     void* unk40;                              // 40
     unsigned char _pad_48[0x8];
-    void* unk50;                              // 50
+    void* faceTree;                           // 50  // src: GUESS (confidence: medium) (embedded box tree queried with the box of a triangle)
     unsigned char _pad_58[0x18];
     unsigned char unk70[0x60];                // 70
     void* unkD0;                              // D0
     uint32_t unkD8;                           // D8
     int32_t unkDC;                            // DC
-    void* unkE0;                              // E0
-    int32_t unkE8;                            // E8
+    void* planes;                             // E0  // src: GUESS (confidence: medium) (array of planes, one appended per merged face group)
+    int32_t planeCount;                       // E8  // src: GUESS (confidence: medium) (size of the plane array, reset before collecting)
     int32_t unkEC;                            // EC
-    void* unkF0;                              // F0
+    void* planeFaces;                         // F0  // src: GUESS (confidence: medium) (array of faces appended together with each plane)
     int32_t unkF8;                            // F8
     int32_t unkFC;                            // FC
     void* unk100;                             // 100
@@ -62,19 +62,19 @@ struct hkgpMesh : public hkgpAbstractMesh {
 static_assert(sizeof(hkgpMesh) == 0x108, "hkgpMesh layout");
 // inherit.py: sizeof was 0x8, the known prefix; the declared bases end at 0x10
 static_assert(offsetof(hkgpMesh, unk10) == 0x10, "hkgpMesh layout");
-static_assert(offsetof(hkgpMesh, unk28) == 0x28, "hkgpMesh layout");
-static_assert(offsetof(hkgpMesh, unk30) == 0x30, "hkgpMesh layout");
-static_assert(offsetof(hkgpMesh, unk38) == 0x38, "hkgpMesh layout");
+static_assert(offsetof(hkgpMesh, faceList) == 0x28, "hkgpMesh layout");
+static_assert(offsetof(hkgpMesh, firstFace) == 0x30, "hkgpMesh layout");
+static_assert(offsetof(hkgpMesh, faceCount) == 0x38, "hkgpMesh layout");
 static_assert(offsetof(hkgpMesh, unk40) == 0x40, "hkgpMesh layout");
-static_assert(offsetof(hkgpMesh, unk50) == 0x50, "hkgpMesh layout");
+static_assert(offsetof(hkgpMesh, faceTree) == 0x50, "hkgpMesh layout");
 static_assert(offsetof(hkgpMesh, unk70) == 0x70, "hkgpMesh layout");
 static_assert(offsetof(hkgpMesh, unkD0) == 0xD0, "hkgpMesh layout");
 static_assert(offsetof(hkgpMesh, unkD8) == 0xD8, "hkgpMesh layout");
 static_assert(offsetof(hkgpMesh, unkDC) == 0xDC, "hkgpMesh layout");
-static_assert(offsetof(hkgpMesh, unkE0) == 0xE0, "hkgpMesh layout");
-static_assert(offsetof(hkgpMesh, unkE8) == 0xE8, "hkgpMesh layout");
+static_assert(offsetof(hkgpMesh, planes) == 0xE0, "hkgpMesh layout");
+static_assert(offsetof(hkgpMesh, planeCount) == 0xE8, "hkgpMesh layout");
 static_assert(offsetof(hkgpMesh, unkEC) == 0xEC, "hkgpMesh layout");
-static_assert(offsetof(hkgpMesh, unkF0) == 0xF0, "hkgpMesh layout");
+static_assert(offsetof(hkgpMesh, planeFaces) == 0xF0, "hkgpMesh layout");
 static_assert(offsetof(hkgpMesh, unkF8) == 0xF8, "hkgpMesh layout");
 static_assert(offsetof(hkgpMesh, unkFC) == 0xFC, "hkgpMesh layout");
 static_assert(offsetof(hkgpMesh, unk100) == 0x100, "hkgpMesh layout");

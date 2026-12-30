@@ -47,15 +47,15 @@ extern "C" void sub_140dbfa50(void* object /* src: GUESS (low) */, GRefCountColl
         for (unsigned long long i = 0; i < n; ++i) {
             Struct_140dbf730* childObject = (Struct_140dbf730*)((char**)(*(char**)(self->childObjects)))[i];
             if (childObject) {
-                unsigned int newRefCount = ++childObject->unk10;
+                unsigned int newRefCount = ++childObject->refCountAndFlags;
                 if ((newRefCount & 0x70000000) != 0) {
                     unsigned int unk10 = newRefCount & 0x8FFFFFFF;
-                    childObject->unk10 = unk10;
+                    childObject->refCountAndFlags = unk10;
                     if ((unk10 & 0x8000000) != 0) {
-                        ((Struct_140dbfa50_unk18*)childObject->unk18)->next = (char*)childObject->unk08;
-                        ((Struct_140dbfa50_unk08*)childObject->unk08)->prev = (char*)childObject->unk18;
-                        childObject->unk18 = (char*)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
-                        childObject->unk08 = (char*)prcc->pLastPtr->pNext;
+                        ((Struct_140dbfa50_unk18*)childObject->prev)->next = (char*)childObject->next;
+                        ((Struct_140dbfa50_unk08*)childObject->next)->prev = (char*)childObject->prev;
+                        childObject->prev = (char*)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
+                        childObject->next = (char*)prcc->pLastPtr->pNext;
                         *(char**)&((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev = (char*)childObject;
                         *(char**)&prcc->pLastPtr->pNext = (char*)childObject;
                     }

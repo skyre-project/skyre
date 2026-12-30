@@ -41,8 +41,8 @@ struct BGSImpactManager : public BSTEventSinkT<BGSFootstepEvent>, public BSTEven
 
     // flat union member was: const BGSImpactManager_vtbl* vtbl;            // classhdr: vtable access
 
-    uint32_t unk18;                           // 18  std::uint32_t
-    uint32_t lockCount;                       // 1C  std::uint32_t  // src: GUESS (confidence: high) (recursion count of the spin lock whose owner thread is unk18)
+    uint32_t lockOwnerThread;                 // 18  std::uint32_t  // src: GUESS (confidence: low) (compared with the thread id on unlock; one use disagrees)
+    uint32_t lockCount;                       // 1C  std::uint32_t  // src: GUESS (confidence: high) (recursion count of the spin lock whose owner thread is lockOwnerThread)
     uint8_t collisionSoundHistory[8];         // 20  std::uint8_t [0x8]  // src: FO4_PDB (confidence: high) BGSImpactManager::CollisionSoundHistory (list head walked in CleanCollisionSoundHistory in both games)
     clib::BSTArray<void> unk28;               // 28  BSTArray<void>
 
@@ -62,7 +62,7 @@ struct BGSImpactManager : public BSTEventSinkT<BGSFootstepEvent>, public BSTEven
 static_assert(sizeof(BGSImpactManager) == 0x40, "BGSImpactManager layout");
 // inherit.py: base BSTEventSink<BGSCombatImpactEvent> at 0x08 (was offsetof(BGSImpactManager, __vftable_BSTEventSink); `inherit.py verify` checks it)
 // inherit.py: base BSTEventSink<BGSCollisionSoundEvent> at 0x10 (was offsetof(BGSImpactManager, __vftable_BSTEventSink_10); `inherit.py verify` checks it)
-static_assert(offsetof(BGSImpactManager, unk18) == 0x18, "BGSImpactManager layout");
+static_assert(offsetof(BGSImpactManager, lockOwnerThread) == 0x18, "BGSImpactManager layout");
 static_assert(offsetof(BGSImpactManager, lockCount) == 0x1C, "BGSImpactManager layout");
 static_assert(offsetof(BGSImpactManager, collisionSoundHistory) == 0x20, "BGSImpactManager layout");
 static_assert(offsetof(BGSImpactManager, unk28) == 0x28, "BGSImpactManager layout");

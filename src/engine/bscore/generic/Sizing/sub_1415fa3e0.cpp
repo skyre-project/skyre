@@ -28,14 +28,14 @@ extern "C" float sub_1415fa3e0(Struct_1415f9d60* self) {
     if (!source)
         return self->unk1C - self->unk14;
     float value = (*(float (**)(void*))(*(char**)source + 0x58))(source);
-    const EdgeFlags_1415fa3e0& edges = *(const EdgeFlags_1415fa3e0*)&self->unk08;
+    const EdgeFlags_1415fa3e0& edges = *(const EdgeFlags_1415fa3e0*)&self->itemFlags;
     if (edges.HasBothEdges()) {
-        value += (float)self->unk10 * 2.0f;
+        value += (float)self->border * 2.0f;
     } else {
         if (edges.HasLeadingEdge())
-            value += (float)self->unk10;
+            value += (float)self->border;
         if (edges.HasTrailingEdge())
-            value += (float)self->unk10;
+            value += (float)self->border;
     }
     return value;
 }

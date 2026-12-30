@@ -118,14 +118,14 @@ struct IntScrapArray : ScrapAlloc, ArrayBase {
 }  // namespace
 
 extern "C" bool sub_1411c74c0(Struct_1411c74c0* path /* src: GUESS (low) */) {
-    unsigned int count10 = path->unk10;
+    unsigned int count10 = path->nodeCount;
     ScrapArray arr1(count10);
     bool res = sub_1411c6ca0(path, &arr1);
     if (res) {
-        unsigned int count14 = path->unk14;
+        unsigned int count14 = path->segmentCount;
         IntScrapArray idxArr(count14);
 
-        for (unsigned int k = 0; k < path->unk14; ++k) {
+        for (unsigned int k = 0; k < path->segmentCount; ++k) {
             ((unsigned int*)idxArr.data)[k] = k;
         }
 
@@ -173,12 +173,12 @@ extern "C" bool sub_1411c74c0(Struct_1411c74c0* path /* src: GUESS (low) */) {
             }
         }
 
-        for (unsigned int i = 0; i < path->unk14; ++i) {
+        for (unsigned int i = 0; i < path->segmentCount; ++i) {
             unsigned int idx = ((unsigned int*)idxArr.data)[i];
             PathSmoother_ComputeTangentLengths((char*)path, &arr1.data[idx], &arr1.data[idx + 1]);
         }
 
-        for (unsigned int j = 0; j < path->unk10; ++j) {
+        for (unsigned int j = 0; j < path->nodeCount; ++j) {
             NodeElem* elem = &arr1.data[j];
             float s = elem->scale;
             float sz_val = s * elem->z;

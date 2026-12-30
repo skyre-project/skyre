@@ -30,11 +30,11 @@ extern "C" bool sub_140a747c0(Opaque_140a747c0_unusedCtx* unusedCtx /* src: GUES
         }
     }
     // release sub-members of lhs, then rhs
-    BSTArray_BSFixedString_dtor(&lhs->unk50);
+    BSTArray_BSFixedString_dtor(&lhs->fileNames);
     FreeBlockAndNull(&lhs->unk40);
     FreeBlockAndNull_Member08(&lhs->unk28);
     BSPlatform_ContentId_dtor(lhs);
-    BSTArray_BSFixedString_dtor(&rhs->unk50);
+    BSTArray_BSFixedString_dtor(&rhs->fileNames);
     FreeBlockAndNull(&rhs->unk40);
     FreeBlockAndNull_Member08(&rhs->unk28);
     BSPlatform_ContentId_dtor(rhs);

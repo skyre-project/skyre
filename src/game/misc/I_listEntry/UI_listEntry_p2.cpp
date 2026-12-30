@@ -307,7 +307,7 @@ UI_listEntry* UI_listEntry::Construct_141624e90(UI_element* parent /* src: GUESS
     ui::VisibleRect(this) = ui::Rect();
     ui::TweenAt(&this->highlight) = ui::Tween();
     ui::TweenAt(&this->glow) = ui::Tween();
-    (void*&)this->unk58 = content;
+    (void*&)this->itemInfo = content;
     this->visible = true;
     this->kind = kKind_Tile;
     ResetHighlight(this);

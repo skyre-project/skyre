@@ -81,6 +81,6 @@ extern "C" long long sub_1405ab400(Struct_1405869a0* object /* src: GUESS (low) 
     }
     unsigned requestCode = 0xd3;
     if (command == 0x26) requestCode = 0xdc;
-    if (object->unk18) unk18 = (const char*)object->unk18;
+    if (object->contentPath) unk18 = (const char*)object->contentPath;
     return BNETRequester_StartRequest_f4ee0(g_pRequester, requestCode, unk18, bpl);
 }

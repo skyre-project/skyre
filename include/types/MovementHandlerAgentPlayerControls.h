@@ -56,7 +56,7 @@ struct MovementHandlerAgentPlayerControls : public MovementHandlerAgent, public 
     uint8_t lock[8];                          // 30  std::uint8_t [0x8]  // src: FO4_PDB +0x30 (old: unk30)
     uint32_t inputType;                       // 38  std::uint32_t  // src: FO4_PDB +0x38 (old: unk38)
     unsigned char _pad_3C[0x4];
-    void* unk40;                              // 40
+    void* inputHistory;                       // 40  // src: GUESS (confidence: low) (owned block with 32 equal small records, freed on shutdown)
     float controllerDampenTime;               // 48  // src: EXE +0x48 (old: unk48)
     uint8_t freezeDirectionOnLargeDelta;      // 4C  std::uint8_t  // src: EXE +0x4C (old: unk4C)
     unsigned char _pad_4D[0x3];
@@ -84,6 +84,6 @@ static_assert(offsetof(MovementHandlerAgentPlayerControls, __vftable_IMovementHa
 static_assert(offsetof(MovementHandlerAgentPlayerControls, registerInterface) == 0x28, "MovementHandlerAgentPlayerControls layout");
 static_assert(offsetof(MovementHandlerAgentPlayerControls, lock) == 0x30, "MovementHandlerAgentPlayerControls layout");
 static_assert(offsetof(MovementHandlerAgentPlayerControls, inputType) == 0x38, "MovementHandlerAgentPlayerControls layout");
-static_assert(offsetof(MovementHandlerAgentPlayerControls, unk40) == 0x40, "MovementHandlerAgentPlayerControls layout");
+static_assert(offsetof(MovementHandlerAgentPlayerControls, inputHistory) == 0x40, "MovementHandlerAgentPlayerControls layout");
 static_assert(offsetof(MovementHandlerAgentPlayerControls, controllerDampenTime) == 0x48, "MovementHandlerAgentPlayerControls layout");
 static_assert(offsetof(MovementHandlerAgentPlayerControls, freezeDirectionOnLargeDelta) == 0x4C, "MovementHandlerAgentPlayerControls layout");

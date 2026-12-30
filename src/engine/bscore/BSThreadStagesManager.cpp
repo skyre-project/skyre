@@ -60,8 +60,8 @@ int BSThreadStagesManager::Reset() {
     Struct_140ec19d0* table /* src: GUESS (medium) */ = (Struct_140ec19d0*)this;  // src: GUESS (confidence: low) (read off the code: handleTable -> Struct_140ec19d0)
     unsigned groupIndex;  // src: GUESS (medium)
     unsigned long long lastResult = 0;  // src: GUESS (medium) last ResetEvent result, returned as int
-    for (groupIndex = 0; groupIndex < table->unk10; groupIndex = groupIndex + 1) {
-        lastResult = (unsigned long long)table->unk08;
+    for (groupIndex = 0; groupIndex < table->stageGroupCount; groupIndex = groupIndex + 1) {
+        lastResult = (unsigned long long)table->stageGroups;
         Struct_140ec1c40_group* group = (Struct_140ec1c40_group*)((void**)lastResult)[groupIndex];  // src: GUESS (medium)
         if (group) {
             unsigned eventIndex;  // src: GUESS (medium)
@@ -89,7 +89,7 @@ bool BSThreadStagesManager::Test(unsigned int auiThread /* name src: FO4_PDB */,
 bool BSThreadStagesManager::TestThreadStage(unsigned int slotIndex /* src: GUESS (low) */, unsigned int entryIndex /* src: GUESS (low) */) {
     SKD_FN(140ec1d80);
     Struct_140ec19d0* manager = (Struct_140ec19d0*)BSTSingletonSDMBase_QInstancePtr_pinstanceS_2;  // src: GUESS (medium)
-    void** slotTable = (void**)manager->unk08;  // src: GUESS (medium)
+    void** slotTable = (void**)manager->stageGroups;  // src: GUESS (medium)
     Struct_140ec1d80_slot* slot = (Struct_140ec1d80_slot*)slotTable[slotIndex];  // src: GUESS (medium)
     if (!slot)
         return true;  // no slot entry means nothing to wait on

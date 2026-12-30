@@ -103,29 +103,29 @@ extern "C" void sub_140a6b590(Struct_140a67fa0* self /* src: GUESS (medium) */) 
     char* volatile cur;
     CALL(BSTArrayHeapAllocator_ctor((char*)&arr));
     CALL(BSTArrayBase_ctor((char*)&arr.cnt));
-    Struct_140a6caa0* owner = (Struct_140a6caa0*)(*(char**)&self->unk08);
+    Struct_140a6caa0* owner = (Struct_140a6caa0*)(*(char**)&self->contentCatalog);
     if (owner)
         BSPlatform_RebuildRecordArray(owner, &arr);
     if (!arr.cnt) {
         unsigned i = 0;
-        if (self->unk20) {
+        if (self->entryCount) {
             do {
                 unsigned long long off = (unsigned long long)i * 8;
                 R r;
-                Opaque_140a6b590_e* e = (Opaque_140a6b590_e*)*(char**)&self->unk10;
+                Opaque_140a6b590_e* e = (Opaque_140a6b590_e*)*(char**)&self->entries;
                 CALL(BSPlatform_ContentId_ContentId_Copy((Rec*)&r, (const Rec*)(*(char**)(off + (unsigned long long)e) + 0x48)));
                 bool ok;
                 CALL(ok = BSPlatform_ContentId_IsSet_AndRelease((int*)&r));
                 if (ok) {
                     R checkRec;
-                    Opaque_140a6b590_e* entryListA = (Opaque_140a6b590_e*)*(char**)&self->unk10;
+                    Opaque_140a6b590_e* entryListA = (Opaque_140a6b590_e*)*(char**)&self->entries;
                     CALL(BSPlatform_ContentId_ContentId_Copy((Rec*)&checkRec, (const Rec*)(*(char**)(off + (unsigned long long)entryListA) + 0x48)));
                     cur = (char*)&checkRec;
                     unsigned char isEmptyKey;
                     CALL(isEmptyKey = BSPlatform_ContentId_IsEmpty(&checkRec));
                     CALL(BSPlatform_ContentId_dtor((char*)&checkRec));
                     if (isEmptyKey) {
-                        Opaque_140a6b590_e* entryListB = (Opaque_140a6b590_e*)*(char**)&self->unk10;
+                        Opaque_140a6b590_e* entryListB = (Opaque_140a6b590_e*)*(char**)&self->entries;
                         Struct_140a6b590_s* s = (Struct_140a6b590_s*)*(char**)(off + (unsigned long long)entryListB);
                         r.k0 = s->unk48;
                         r.k1 = s->unk4C;
@@ -148,7 +148,7 @@ extern "C" void sub_140a6b590(Struct_140a67fa0* self /* src: GUESS (medium) */) 
                     }
                 }
                 ++i;
-            } while (i < self->unk20);
+            } while (i < self->entryCount);
         }
     }
     self->unk44 = 0;

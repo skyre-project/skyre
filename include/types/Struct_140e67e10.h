@@ -10,12 +10,12 @@
 
 
 struct Struct_140e67e10 {
-    void* unk00;                              // 00
+    void* items;                              // 00  // src: GUESS (confidence: medium) (array storage, freed or grown on reserve)
     int64_t unk08;                            // 08  std::int64_t
-    void* unk10;                              // 10
+    void* capacity;                           // 10  // src: GUESS (confidence: medium) (set to zero when the storage is freed)
 };
 
 static_assert(sizeof(Struct_140e67e10) == 0x18, "Struct_140e67e10 layout");
-static_assert(offsetof(Struct_140e67e10, unk00) == 0x00, "Struct_140e67e10 layout");
+static_assert(offsetof(Struct_140e67e10, items) == 0x00, "Struct_140e67e10 layout");
 static_assert(offsetof(Struct_140e67e10, unk08) == 0x08, "Struct_140e67e10 layout");
-static_assert(offsetof(Struct_140e67e10, unk10) == 0x10, "Struct_140e67e10 layout");
+static_assert(offsetof(Struct_140e67e10, capacity) == 0x10, "Struct_140e67e10 layout");

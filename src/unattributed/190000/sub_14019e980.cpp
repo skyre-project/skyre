@@ -45,9 +45,9 @@ extern "C" unsigned sub_14019e980(Struct_14019c840* self) {
 
         unsigned long long kept = 0;  // src: GUESS (high) (head of rebuilt list)
         int nkept = 0;  // src: GUESS (high) (number of kept nodes)
-        for (unsigned long long* node = (unsigned long long*)self->unk20; node;  // src: GUESS (high) (current list node)
-             node = (unsigned long long*)self->unk20) {
-            *(unsigned long long*)&self->unk20 = node[1];
+        for (unsigned long long* node = (unsigned long long*)self->retiredNodes; node;  // src: GUESS (high) (current list node)
+             node = (unsigned long long*)self->retiredNodes) {
+            *(unsigned long long*)&self->retiredNodes = node[1];
             unsigned i = 0;  // src: GUESS (medium) (index into scratch copy)
             bool found = false;  // src: GUESS (high) (node present in scratch copy)
             if (count) {
@@ -70,8 +70,8 @@ extern "C" unsigned sub_14019e980(Struct_14019c840* self) {
                 operator_delete_sized(node, 16);
             }
         }
-        *(unsigned long long*)&self->unk20 = kept;
-        self->unk18 = nkept;
+        *(unsigned long long*)&self->retiredNodes = kept;
+        self->retiredCount = nkept;
     }
     *slot = old;
     return old;

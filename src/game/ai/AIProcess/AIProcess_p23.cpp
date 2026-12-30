@@ -776,7 +776,7 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
         if (highProcess) {
             Struct_1406f5f90* p3B8 = highProcess->lipSynchAnimHandle;
             if (p3B8) {
-                if ((((p3B8->unk0C & 0x70000000u) - 0x10000000u) & 0xEFFFFFFFu) == 0)
+                if ((((p3B8->stateAndRefCount & 0x70000000u) - 0x10000000u) & 0xEFFFFFFFu) == 0)
                     clear3B8 = true;
                 else
                     highProcess = this->high;

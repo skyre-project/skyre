@@ -35,12 +35,12 @@ struct BGSWaterCollisionManager__BGSWaterUpdateI {
 
     // flat union member was: const BGSWaterCollisionManager__BGSWaterUpdateI_vtbl* vtbl; // classhdr: vtable access
 
-    uint32_t unk08;                           // 08  std::uint32_t
+    uint32_t updateFlags;                     // 08  std::uint32_t  // src: GUESS (confidence: medium) (bit zero is set when the water is disabled)
     unsigned char _pad_C[0x4];
-    clib::BSTArray<void> unk10;               // 10  BSTArray<void>
+    clib::BSTArray<void> collisionEntries;    // 10  BSTArray<void>  // src: GUESS (confidence: medium) (array of references in the water, each with its collidables)
     int64_t next;                             // 28  std::int64_t  // src: GUESS (confidence: high) (links the global list of water updaters; walked, spliced and pushed at the head)
     void* waterType;                          // 30  // src: FO4_PDB (confidence: high) BGSWaterUpdateI::pWaterType (water type used to set the current water in Add in both games)
-    void* unk38;                              // 38
+    void* currentActions;                     // 38  // src: GUESS (confidence: medium) (action array of the water current applied to bodies)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSWaterCollisionManager__BGSWaterUpdateI* BGSWaterCollisionManager(); // sub_1402f7af0
@@ -60,8 +60,8 @@ struct BGSWaterCollisionManager__BGSWaterUpdateI {
 };
 
 static_assert(sizeof(BGSWaterCollisionManager__BGSWaterUpdateI) == 0x40, "BGSWaterCollisionManager__BGSWaterUpdateI layout");
-static_assert(offsetof(BGSWaterCollisionManager__BGSWaterUpdateI, unk08) == 0x08, "BGSWaterCollisionManager__BGSWaterUpdateI layout");
-static_assert(offsetof(BGSWaterCollisionManager__BGSWaterUpdateI, unk10) == 0x10, "BGSWaterCollisionManager__BGSWaterUpdateI layout");
+static_assert(offsetof(BGSWaterCollisionManager__BGSWaterUpdateI, updateFlags) == 0x08, "BGSWaterCollisionManager__BGSWaterUpdateI layout");
+static_assert(offsetof(BGSWaterCollisionManager__BGSWaterUpdateI, collisionEntries) == 0x10, "BGSWaterCollisionManager__BGSWaterUpdateI layout");
 static_assert(offsetof(BGSWaterCollisionManager__BGSWaterUpdateI, next) == 0x28, "BGSWaterCollisionManager__BGSWaterUpdateI layout");
 static_assert(offsetof(BGSWaterCollisionManager__BGSWaterUpdateI, waterType) == 0x30, "BGSWaterCollisionManager__BGSWaterUpdateI layout");
-static_assert(offsetof(BGSWaterCollisionManager__BGSWaterUpdateI, unk38) == 0x38, "BGSWaterCollisionManager__BGSWaterUpdateI layout");
+static_assert(offsetof(BGSWaterCollisionManager__BGSWaterUpdateI, currentActions) == 0x38, "BGSWaterCollisionManager__BGSWaterUpdateI layout");

@@ -39,19 +39,19 @@ struct FunctorGuard {
 }
 
 extern "C" void sub_14060c250(Struct_14060c100* self /* src: GUESS (medium) */) {
-    unsigned int count = self->unk18;  // src: GUESS (medium)
-    if (count && self->unk38 == -1) {
+    unsigned int count = self->contentFileCount;  // src: GUESS (medium)
+    if (count && self->pendingRequest == -1) {
         clib::BSTArray<void>* idArray = (clib::BSTArray<void>*)&self->unk40;  // src: GUESS (low)
         if (idArray->data) {
             // Release the previous array before rebuilding it.
             BSTArrayHeapAllocator_Deallocate(idArray);
             idArray->size = 0;
-            count = self->unk18;
+            count = self->contentFileCount;
         }
         unsigned int i = 0;  // src: GUESS (high)
         if (count) {
             do {
-                Struct_14060c250_item* item = (Struct_14060c250_item*)((char**)self->unk08)[i];  // src: GUESS (medium)
+                Struct_14060c250_item* item = (Struct_14060c250_item*)((char**)self->contentFiles)[i];  // src: GUESS (medium)
                 unsigned int idx;  // src: GUESS (medium)
                 {
                     FunctorGuard fg(vtbl_1417e16e8, (char*)idArray);  // src: GUESS (medium)
@@ -61,9 +61,9 @@ extern "C" void sub_14060c250(Struct_14060c100* self /* src: GUESS (medium) */) 
                     ((uint64_t*)idArray->data)[idx] = item->unk08;
                 }
                 ++i;
-            } while (i < self->unk18);
+            } while (i < self->contentFileCount);
         }
-        self->unk58 = 0;
+        self->processedCount = 0;
         BSPlatform_BatchResolveContentIDs(self);
     }
 }

@@ -205,17 +205,17 @@ extern "C" void sub_1402925b0(Struct_140291f50* object /* src: GUESS (low) */, i
     int pendingCount = -1;
     pair.b = -1;
 
-    LockGuard guard((volatile unsigned long*)&object->unk90[0]);
+    LockGuard guard((volatile unsigned long*)&object->lock[0]);
 
     unsigned int hash;
     BSCRC32_CRC_4Bytes(&hash, gridKey);
-    char* unkF0 = (char*)object->unkF0;
+    char* unkF0 = (char*)object->gridTableEntries;
     if (unkF0) {
-        Struct_1402925b0_v14* unkD4 = &((Struct_1402925b0_v14*)unkF0)[(hash & (object->unkD4 - 1))];
+        Struct_1402925b0_v14* unkD4 = &((Struct_1402925b0_v14*)unkF0)[(hash & (object->gridTableCapacity - 1))];
         if (unkD4->next != nullptr) {
             while (unkD4->unk00 != gridKey) {
                 unkD4 = unkD4->next;
-                if ((char*)unkD4 == (char*)object->unkE0)
+                if ((char*)unkD4 == (char*)object->gridTableChainEnd)
                     goto LABEL_9;
             }
             return;

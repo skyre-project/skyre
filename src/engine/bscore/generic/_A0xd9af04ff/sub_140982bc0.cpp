@@ -83,8 +83,8 @@ extern "C" unsigned int sub_140982bc0(_A0xd9af04ff__StatsStarSelector* self /* s
         float y = ((NiAVObject*)transform)->world.translate.y;
         float z = ((NiAVObject*)transform)->world.translate.z;
         outY = (x * self->unk50 + y * self->unk54) + z * self->unk58;
-        outX = (x * self->unk44 + y * self->unk48) + z * self->unk4C;
-        outZ = (y * self->unk3C + x * self->unk38) + z * self->unk40;
+        outX = (x * self->projectionYX + y * self->projectionYY) + z * self->projectionYZ;
+        outZ = (y * self->projectionXY + x * self->projectionXX) + z * self->projectionXZ;
     }
 
     float dz = outZ - self->origin.x;  // src: GUESS (low)

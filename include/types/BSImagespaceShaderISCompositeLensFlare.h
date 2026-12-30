@@ -73,7 +73,7 @@ static_assert(offsetof(BSImagespaceShaderISCompositeLensFlare, effectParams) == 
 static_assert(offsetof(BSImagespaceShaderISCompositeLensFlare, effectTextures) == 0xD0, "BSImagespaceShaderISCompositeLensFlare layout");
 static_assert(offsetof(BSImagespaceShaderISCompositeLensFlare, effectInputs) == 0xE8, "BSImagespaceShaderISCompositeLensFlare layout");
 static_assert(offsetof(BSImagespaceShaderISCompositeLensFlare, effectOutput) == 0x100, "BSImagespaceShaderISCompositeLensFlare layout");
-static_assert(offsetof(BSImagespaceShaderISCompositeLensFlare, unk88) == 0x118, "BSImagespaceShaderISCompositeLensFlare layout");
+static_assert(offsetof(BSImagespaceShaderISCompositeLensFlare, usesDynamicResolution) == 0x118, "BSImagespaceShaderISCompositeLensFlare layout");
 static_assert(offsetof(BSImagespaceShaderISCompositeLensFlare, pad89) == 0x119, "BSImagespaceShaderISCompositeLensFlare layout");
 static_assert(offsetof(BSImagespaceShaderISCompositeLensFlare, pad8A) == 0x11A, "BSImagespaceShaderISCompositeLensFlare layout");
 static_assert(offsetof(BSImagespaceShaderISCompositeLensFlare, pad8C) == 0x11C, "BSImagespaceShaderISCompositeLensFlare layout");

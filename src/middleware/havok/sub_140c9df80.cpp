@@ -394,13 +394,13 @@ extern "C" void* sub_140c9df80(ArrData* a1, AgentInput* a2, void* a3, unsigned* 
     _mm_prefetch(*(const char**)a1, _MM_HINT_NTA);
 
     Relocs relocs;
-    void* saved = a5->unk3090;
+    void* saved = a5->potentialContacts;
     if (saved || !(*(bool (**)(void*))(*(char**)a3 + 0x30))(a3)) {
-        a5->unk3090 = nullptr;
+        a5->potentialContacts = nullptr;
     } else {
         relocs.end = relocs.entries;
         relocs.cur = relocs.buf;
-        a5->unk3090 = &relocs;
+        a5->potentialContacts = &relocs;
     }
 
     AgentInput in;
@@ -573,7 +573,7 @@ redispatch:
         ent = (Struct_140c9df80_ent*)out;
         cd.shape = getChild(cont, key, t.shapeBuf);
         tim = a5->unk3030;
-        p0 = (char*)a5->unk00;
+        p0 = (char*)a5->nextFreePoint;
         cd.key = key;
         out = (*(ProcessFn*)(fnEntry(disp, out[1]) + 0x1D18))(&flip202, out, out + 0x10, nullptr, (char*)a5);
         ent->size = (unsigned char)(unsigned long long)out - (unsigned char)(unsigned long long)ent;
@@ -692,7 +692,7 @@ redispatch:
     c5process:
         flip189.m70.m128_f32[0] = f;
         cd.shape = getChild(cont, key, t.shapeBuf);
-        p0 = (char*)a5->unk00;
+        p0 = (char*)a5->nextFreePoint;
         tim = a5->unk3030;
         cd.key = key;
         out = (*(ProcessFn*)(fnEntry(disp, out[1]) + 0x1D18))(&flip189, out, out + 0x20, r9v, (char*)a5);
@@ -769,7 +769,7 @@ check:
         copy16(dst, t.tmp, n >> 4);
         used = tmpUsed + n;
         tmpUsed = used;
-        if (Relocs* r = (Relocs*)a5->unk3090)
+        if (Relocs* r = (Relocs*)a5->potentialContacts)
             fixRelocs(r, t.tmp, dst, nl);
         if (used < 0x1F0) {
             out = t.tmp;
@@ -808,7 +808,7 @@ check:
     limit = (unsigned char*)&sector->endMarker;
     if (inTemp) {
         copy16(out, t.tmp, n >> 4);
-        if (Relocs* r = (Relocs*)a5->unk3090)
+        if (Relocs* r = (Relocs*)a5->potentialContacts)
             fixRelocs(r, t.tmp, out, nl);
         out += nl;
         inTemp = false;
@@ -822,7 +822,7 @@ finish: {
         int m = (int)(unsigned long long)out - (int)(unsigned long long)t.tmp;
         unsigned char* d = (unsigned char*)sector + (long long)u + 0x10;
         copy16(d, t.tmp, m >> 4);
-        Relocs* r = (Relocs*)a5->unk3090;
+        Relocs* r = (Relocs*)a5->potentialContacts;
         if (r && r->end > r->entries) {
             Struct_140c9df80_e* e = (Struct_140c9df80_e*)(r->end - 0x18);
             long long off = (unsigned char*)e->point - t.tmp;
@@ -858,7 +858,7 @@ finish: {
         mon->current = &mc->next;
     }
 
-    Relocs* r = (Relocs*)a5->unk3090;
+    Relocs* r = (Relocs*)a5->potentialContacts;
     in.aTb[0] = a2->aTb[0];
     in.aTb[1] = a2->aTb[1];
     in.aTb[2] = a2->aTb[2];
@@ -866,7 +866,7 @@ finish: {
     in.bodyB = a2->bodyB;
     if (r && r->end > r->entries)
         hkAgent1nMachine_Weld(&in, a3, a5);
-    a5->unk3090 = saved;
+    a5->potentialContacts = saved;
     return saved;
 }
 }

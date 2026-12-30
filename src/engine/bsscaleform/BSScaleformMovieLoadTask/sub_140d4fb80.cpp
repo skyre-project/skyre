@@ -27,18 +27,18 @@ extern "C" void GFxResource_Release_07fb0(void* p);  // 140d07fb0
 extern "C" void sub_140d4fb80(Struct_140d4fb80* self) {
     if (--*(int*)&self->unk00 != 0) return;
     Struct_140d4fb80* obj = self;  // src: GUESS (medium)
-    if (self->unk08) GFxFontManager_RemoveFontHandle((void*)self->unk08, self);
-    if (self->unk30) GFxResource_Release_07fb0(self->unk30);
+    if (self->fontManager) GFxFontManager_RemoveFontHandle((void*)self->fontManager, self);
+    if (self->font) GFxResource_Release_07fb0(self->font);
     Opaque_140d4fb80_remaining* remaining = 0;  // src: GUESS (low)
-    self->unk30 = remaining;
-    Opaque_140d4fb80_smartPtr38* smartPtr38 = (Opaque_140d4fb80_smartPtr38*)*(void**)&self->unk38;  // src: GUESS (low)
+    self->font = remaining;
+    Opaque_140d4fb80_smartPtr38* smartPtr38 = (Opaque_140d4fb80_smartPtr38*)*(void**)&self->ownerDefinition;  // src: GUESS (low)
     if (smartPtr38) {
         GFxResource_Release_07fb0(smartPtr38);
-        remaining = (Opaque_140d4fb80_remaining*)self->unk30;
+        remaining = (Opaque_140d4fb80_remaining*)self->font;
     }
     if (remaining) GFxResource_Release_07fb0(remaining);
     // low 2 bits of the stored pointer are tag bits; mask them off before use
-    char* target = (char*)(self->unk18 & ~3ull);  // src: GUESS (medium)
+    char* target = (char*)(self->fontName & ~3ull);  // src: GUESS (medium)
     if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d4fb80_target*)target)->unk08[0], -1) == 1)
         ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, target);
     ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, self);

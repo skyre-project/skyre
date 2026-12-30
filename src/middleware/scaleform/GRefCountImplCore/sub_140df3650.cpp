@@ -101,7 +101,7 @@ extern "C" GFxLoaderImpl* sub_140df3650(GFxLoaderImpl* self, GFxResourceLib* pow
     self->pStateBag = 0;
     self->pWeakResourceLib = 0;
     self->LoadProcesses = &self->LoadProcesses;
-    self->unk40 = &self->LoadProcesses;
+    self->firstLoadProcess = &self->LoadProcesses;
     GLock_ctor(&self->LoadProcessesLock_cs, 0);
     self->DebugHeap = debugHeap;
     if (pownerLib) {

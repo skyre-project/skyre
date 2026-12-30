@@ -28,16 +28,16 @@ inline void SetEntry_1404f34a0(Entry_1404f34a0* slot, const int& key, const u64&
 // next empty slot, found by probing backwards from the lastFree cursor; takes one from freeCount
 Entry_1404f34a0* GetNewEntry_1404f34a0(Struct_1404f34a0* self, Entry_1404f34a0* table) {
     Entry_1404f34a0* result = 0;
-    const unsigned int available = self->unk08;
+    const unsigned int available = self->freeCount;
     if (available != 0) {
-        const unsigned int mask = self->unk04 - 1;
+        const unsigned int mask = self->tableCapacity - 1;
         do {
-            self->unk0C = (self->unk0C - 1) & mask;
-            Entry_1404f34a0* candidate = &table[self->unk0C];
+            self->freeIndex = (self->freeIndex - 1) & mask;
+            Entry_1404f34a0* candidate = &table[self->freeIndex];
             if (candidate->next == 0)
                 result = candidate;
         } while (result == 0);
-        self->unk08 = available - 1;
+        self->freeCount = available - 1;
     }
     return result;
 }
@@ -59,11 +59,11 @@ extern "C" bool sub_1404f34a0(Struct_1404f34a0* self /* src: GUESS (medium) */,
     for (;;) {
         Entry_1404f34a0* table = (Entry_1404f34a0*)self->unk318;  // src: GUESS (medium)
         if (table != 0) {
-            Entry_1404f34a0* bucket = &table[hash & (self->unk04 - 1)];  // src: GUESS (medium)
+            Entry_1404f34a0* bucket = &table[hash & (self->tableCapacity - 1)];  // src: GUESS (medium)
             if (bucket->next == 0) {
                 // Home slot empty: store {key, value, next = sentinel end}.
-                SetEntry_1404f34a0(bucket, *keyPtr, *valuePtr, (Entry_1404f34a0*)self->unk10);
-                --self->unk08;  // src: GUESS (medium) -- free count
+                SetEntry_1404f34a0(bucket, *keyPtr, *valuePtr, (Entry_1404f34a0*)self->chainEnd);
+                --self->freeCount;  // src: GUESS (medium) -- free count
                 return true;
             }
 
@@ -74,13 +74,13 @@ extern "C" bool sub_1404f34a0(Struct_1404f34a0* self /* src: GUESS (medium) */,
                     return true;
                 }
                 cursor = cursor->next;
-            } while (cursor != (Entry_1404f34a0*)self->unk10);
+            } while (cursor != (Entry_1404f34a0*)self->chainEnd);
 
             Entry_1404f34a0* freeSlot = GetNewEntry_1404f34a0(self, table);
             if (freeSlot != 0) {
                 unsigned int existingHash;  // src: GUESS (medium) -- hash of the squatter's key
                 BSCRC32_CRC_4Bytes(&existingHash, bucket->key);
-                Entry_1404f34a0* home = &table[existingHash & (self->unk04 - 1)];  // src: GUESS (medium)
+                Entry_1404f34a0* home = &table[existingHash & (self->tableCapacity - 1)];  // src: GUESS (medium)
                 if (bucket == home) {
                     // Squatter belongs here: the new entry goes into the free slot at the chain head.
                     SetEntry_1404f34a0(freeSlot, *keyPtr, *valuePtr, bucket->next);
@@ -92,7 +92,7 @@ extern "C" bool sub_1404f34a0(Struct_1404f34a0* self /* src: GUESS (medium) */,
                         prev = prev->next;
                     *freeSlot = *bucket;
                     prev->next = freeSlot;
-                    SetEntry_1404f34a0(bucket, *keyPtr, *valuePtr, (Entry_1404f34a0*)self->unk10);
+                    SetEntry_1404f34a0(bucket, *keyPtr, *valuePtr, (Entry_1404f34a0*)self->chainEnd);
                 }
                 return true;
             }

@@ -59,9 +59,9 @@ extern "C" char DAT_1419f56a0[];
 extern "C" void sub_140b68360(hkpRigidBody* entity) {
     Struct_140b4abb0* extendedListeners = (Struct_140b4abb0*)entity->extendedListeners;
     if (extendedListeners) {
-        int lastIndex = extendedListeners->unk18 - 1;
+        int lastIndex = extendedListeners->entityListenerCount - 1;
         for (long long i = lastIndex; i >= 0; --i) {
-            if (((void**)extendedListeners->unk10)[i]) {
+            if (((void**)extendedListeners->entityListeners)[i]) {
                 Struct_140b68360_Value* Value = (Struct_140b68360_Value*)TlsGetValue(hkMonitorStream_m_instance);
                 Struct_140b68360_v6* unk08 = (Struct_140b68360_v6*)Value->timerCursor;
                 if ((char*)unk08 < (char*)Value->timerEnd) {
@@ -70,7 +70,7 @@ extern "C" void sub_140b68360(hkpRigidBody* entity) {
                     unk08->timeStamp = timeStamp;
                     Value->timerCursor = &unk08->unk10;
                 }
-                char* listener = ((char**)extendedListeners->unk10)[i];
+                char* listener = ((char**)extendedListeners->entityListeners)[i];
                 (*(void (**)(void*, void*, void*))(*(char**)listener + 0x18))(listener, entity, Value);
                 Struct_140b68360_v9* monitorStream = (Struct_140b68360_v9*)TlsGetValue(hkMonitorStream_m_instance);
                 Struct_140b68360_v10* timerCommand = (Struct_140b68360_v10*)monitorStream->timerCommand;

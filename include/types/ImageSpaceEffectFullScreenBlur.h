@@ -70,7 +70,7 @@ static_assert(offsetof(ImageSpaceEffectFullScreenBlur, effectParams) == 0x28, "I
 static_assert(offsetof(ImageSpaceEffectFullScreenBlur, effectTextures) == 0x40, "ImageSpaceEffectFullScreenBlur layout");
 static_assert(offsetof(ImageSpaceEffectFullScreenBlur, effectInputs) == 0x58, "ImageSpaceEffectFullScreenBlur layout");
 static_assert(offsetof(ImageSpaceEffectFullScreenBlur, effectOutput) == 0x70, "ImageSpaceEffectFullScreenBlur layout");
-static_assert(offsetof(ImageSpaceEffectFullScreenBlur, unk88) == 0x88, "ImageSpaceEffectFullScreenBlur layout");
+static_assert(offsetof(ImageSpaceEffectFullScreenBlur, usesDynamicResolution) == 0x88, "ImageSpaceEffectFullScreenBlur layout");
 static_assert(offsetof(ImageSpaceEffectFullScreenBlur, pad89) == 0x89, "ImageSpaceEffectFullScreenBlur layout");
 static_assert(offsetof(ImageSpaceEffectFullScreenBlur, pad8A) == 0x8A, "ImageSpaceEffectFullScreenBlur layout");
 static_assert(offsetof(ImageSpaceEffectFullScreenBlur, pad8C) == 0x8C, "ImageSpaceEffectFullScreenBlur layout");

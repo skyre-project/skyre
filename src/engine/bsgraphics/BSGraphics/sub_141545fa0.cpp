@@ -114,8 +114,8 @@ extern "C" void sub_141545fa0(Struct_14101e4e0* owner /* src: GUESS (low) */, fl
     out[22] = flag;
     out[23] = fTAAEffectThreshold_Display;
     Struct_14101e4e0* self = owner;  // src: GUESS (medium) object the constants are cached on
-    self->unk1C = invW;
-    self->unk20 = invH;
-    self->unk28 = B;
-    self->unk24 = A;
+    self->texelWidth = invW;
+    self->texelHeight = invH;
+    self->resolutionScaleY = B;
+    self->resolutionScaleX = A;
 }

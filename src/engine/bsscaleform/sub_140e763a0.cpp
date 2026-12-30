@@ -181,8 +181,8 @@ LABEL_2:
             Struct_140e087c0* line = (Struct_140e087c0*)((uintptr_t*)arr->lines)[lineIdx];
             uint32_t cval = GFxTextLineBuffer_GetVScrollOffsetInTwips((const Container*)lineContainer);
             if (Scaleform_Render_Text_LineBuffer_IsLineVisible(lineContainer, lineIdx, -(float)cval)) {
-                uint32_t flags0 = line->unk00;
-                uint32_t off24 = line->unk08 & 0xFFFFFFu;
+                uint32_t flags0 = line->lineFlags;
+                uint32_t off24 = line->textPosition & 0xFFFFFFu;
                 uint8_t isShort = flags0 >> 31;
                 uint64_t lineStart;
                 if (isShort) {
@@ -191,7 +191,7 @@ LABEL_2:
                         tmp = 0xFFFFFFFFu;
                     lineStart = tmp;
                 } else {
-                    lineStart = line->unk08;
+                    lineStart = line->textPosition;
                 }
 
                 int32_t xAccum;
@@ -205,12 +205,12 @@ LABEL_2:
                         if (off24 == 0xFFFFFFu)
                             startOff = 0xFFFFFFFFu;
                     } else {
-                        startOff = line->unk08;
+                        startOff = line->textPosition;
                     }
                     curRem = it.len + startPos - (uint64_t)startOff;
                     rem = curRem;
                 } else {
-                    uint32_t count1 = isShort ? line->unk1C : line->unk04;
+                    uint32_t count1 = isShort ? line->shortGlyphCount : line->glyphCount;
                     uintptr_t glyphs1 = (uintptr_t)line + (isShort ? 0x1E : 0x2A);
                     uint64_t extra1 = GFxTextLineBuffer_Line_GetFormatData(line);
 
@@ -238,8 +238,8 @@ LABEL_2:
                     GFxTextLineBuffer_GlyphIterator_UpdateDesc((char*)&skipIter);
 
                     skipGlyphs = 0;
-                    uint32_t rawOff = line->unk08;
-                    if (((int32_t)line->unk00) < 0) {
+                    uint32_t rawOff = line->textPosition;
+                    if (((int32_t)line->lineFlags) < 0) {
                         rawOff &= 0xFFFFFFu;
                         if (rawOff == 0xFFFFFFu)
                             rawOff = 0xFFFFFFFFu;
@@ -274,11 +274,11 @@ LABEL_2:
                         GRefCountNTSImpl_Release(skipIter.p88);
                     if (skipIter.p80)
                         GFxFontHandle_Release(skipIter.p80);
-                    flags0 = line->unk00;
+                    flags0 = line->lineFlags;
                 }
 
                 uint8_t isShort2 = flags0 >> 31;
-                uint32_t count2 = isShort2 ? line->unk1C : line->unk04;
+                uint32_t count2 = isShort2 ? line->shortGlyphCount : line->glyphCount;
                 uintptr_t glyphs2 = (uintptr_t)line + (isShort2 ? 0x1E : 0x2A);
                 uint64_t extra2 = GFxTextLineBuffer_Line_GetFormatData(line);
 

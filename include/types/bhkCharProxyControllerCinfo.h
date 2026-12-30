@@ -83,7 +83,7 @@ static_assert(offsetof(bhkCharProxyControllerCinfo, center) == 0x60, "bhkCharPro
 static_assert(offsetof(bhkCharProxyControllerCinfo, height) == 0x64, "bhkCharProxyControllerCinfo layout");
 static_assert(offsetof(bhkCharProxyControllerCinfo, radius) == 0x68, "bhkCharProxyControllerCinfo layout");
 static_assert(offsetof(bhkCharProxyControllerCinfo, destRadius) == 0x6C, "bhkCharProxyControllerCinfo layout");
-static_assert(offsetof(bhkCharProxyControllerCinfo, unk74) == 0x74, "bhkCharProxyControllerCinfo layout");
+static_assert(offsetof(bhkCharProxyControllerCinfo, controllerFlags) == 0x74, "bhkCharProxyControllerCinfo layout");
 static_assert(offsetof(bhkCharProxyControllerCinfo, rotCenter) == 0x80, "bhkCharProxyControllerCinfo layout");
 static_assert(offsetof(bhkCharProxyControllerCinfo, shapes) == 0x90, "bhkCharProxyControllerCinfo layout");
 static_assert(offsetof(bhkCharProxyControllerCinfo, unkA0) == 0xA0, "bhkCharProxyControllerCinfo layout");

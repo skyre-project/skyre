@@ -30,7 +30,7 @@ extern "C" void sub_140dafd60(Struct_140d0fdd0* self, GRefCountCollector_323* po
             for (unsigned long long i = 0; i < n; ++i) {
                 Struct_140dafca0* e = (Struct_140dafca0*)((char**)(*(char**)(self->childObjects)))[i];
                 if (e) {
-                    unsigned* rc = &e->unk10;
+                    unsigned* rc = &e->refCount;
                     *rc = *rc - 1;
                     if ((*rc & 0x3ffffffu) != 0) {
                         GRefCountBaseGC_323_ReleaseInternal((char*)e);
@@ -41,12 +41,12 @@ extern "C" void sub_140dafd60(Struct_140d0fdd0* self, GRefCountCollector_323* po
                         if (((v >> 0x1b) & 1) == 0) {
                             GRefCountBaseGC_323* A = pool->pLastPtr;
                             GRefCountBaseGC_323* C = (GRefCountBaseGC_323*)(void*)A->pNext;
-                            e->unk18 = (void*)C->pPrev;
-                            e->unk08 = C;
+                            e->prev = (void*)C->pPrev;
+                            e->next = C;
                             *(void**)&C->pPrev = e;
                             *(void**)&A->pNext = e;
                             pool->pLastPtr = (GRefCountBaseGC_323*)e;
-                            e->unk10 |= 0x8000000u;
+                            e->refCount |= 0x8000000u;
                         }
                     }
                 }

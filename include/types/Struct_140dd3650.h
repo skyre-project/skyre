@@ -9,7 +9,7 @@
 
 
 struct Struct_140dd3650 {
-    void* unk00;                              // 00
+    void* movie;                              // 00  // src: GUESS (confidence: medium) (the movie passed in is stored here, cleared on shutdown)
     void* unk08;                              // 08
     unsigned char _pad_10[0x8];
     void* unk18;                              // 18
@@ -17,7 +17,7 @@ struct Struct_140dd3650 {
 };
 
 static_assert(sizeof(Struct_140dd3650) == 0x28, "Struct_140dd3650 layout");
-static_assert(offsetof(Struct_140dd3650, unk00) == 0x00, "Struct_140dd3650 layout");
+static_assert(offsetof(Struct_140dd3650, movie) == 0x00, "Struct_140dd3650 layout");
 static_assert(offsetof(Struct_140dd3650, unk08) == 0x08, "Struct_140dd3650 layout");
 static_assert(offsetof(Struct_140dd3650, unk18) == 0x18, "Struct_140dd3650 layout");
 static_assert(offsetof(Struct_140dd3650, unk20) == 0x20, "Struct_140dd3650 layout");

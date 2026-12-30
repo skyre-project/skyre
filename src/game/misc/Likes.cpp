@@ -7,6 +7,6 @@
 // sub_1415c32a0: returns vfunc[0x58] of *(a1+0x60) plus 60.0f
 float Likes::sub_1415c32a0() {
     SKD_FN(1415c32a0);
-    UI_Text3* obj = this->unk60;  // src: GUESS (low)
+    UI_Text3* obj = this->label;  // src: GUESS (low)
     return ((float (*)(void*))(*(UI_Text3_vtbl**)obj)->vfB)(obj) + 60.0f;
 }

@@ -455,7 +455,7 @@ MovementAgentPathFollowerFlight* MovementAgentPathFollowerFlight::Construct() {
     this->__vftable_IMovementQueryPathFollowing_ = MovementAgentPathFollowerFlight_vftable_IMovementQueryPathFollowing;
     this->__vftable_IMovementQueryFlight_ = MovementAgentPathFollowerFlight_vftable_IMovementQueryFlight;
     // 8-byte zero stores below span the 32-bit field plus its neighbour, so they stay as written
-    *(u64*)&this->unk38 = 0;  // src: GUESS (confidence: medium) (read off the code: member MovementAgentPathFollowerFlight members unk38, approximateSolutionDistance, unk58, written thro)
+    *(u64*)&this->followState = 0;  // src: GUESS (confidence: medium) (read off the code: member MovementAgentPathFollowerFlight members unk38, approximateSolutionDistance, unk58, written thro)
     this->request = 0;
     this->path = 0;
     *(u64*)&this->approximateSolutionDistance = 0;
@@ -548,7 +548,7 @@ unsigned int MovementAgentPathFollowerFlight::QLastGoalReached() {
     MovementAgentPathFollowerFlight* follower = this;
     LockGuard_1412284c0 g{(char*)&((MovementAgentPathFollowerFlight*)&((Struct_1412284c0_a1_b*)follower)[-1].unk00[0])->lock[0]};
     BSReadWriteLock_LockForRead((unsigned*)g.p);
-    return (unsigned int)(bool)(((*(unsigned int*)(uint64_t*)&((MovementAgentPathFollowerFlight*)&((Struct_1412284c0_a1_b*)follower)[-1].unk00[0])->unk38) & 0xFFFFFFFDu) == 0);
+    return (unsigned int)(bool)(((*(unsigned int*)(uint64_t*)&((MovementAgentPathFollowerFlight*)&((Struct_1412284c0_a1_b*)follower)[-1].unk00[0])->followState) & 0xFFFFFFFDu) == 0);
 }
 
 // sub_141228530  name: MovementAgentPathFollowerFlight::IsPathing  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of IMovementQueryPathFollowing; the LE vtable of the same class and base has the same number of slots (21) and this function there)
@@ -561,7 +561,7 @@ unsigned int MovementAgentPathFollowerFlight::IsPathing() {
     unsigned* l = (unsigned*)&outer->lock[0];
     try {
         BSReadWriteLock_LockForRead(l);
-        bool r = outer->unk38 == 1;
+        bool r = outer->followState == 1;
         if (l)
             BSReadWriteLock_UnlockForRead(l);
         return (unsigned int)(bool)(r);
@@ -579,7 +579,7 @@ unsigned int MovementAgentPathFollowerFlight::IsMoving() {
     unsigned* lock = (unsigned*)&((MovementAgentPathFollowerFlight*)((char*)follower - 0x28))->lock[0];
     BSReadWriteLock_LockForRead(lock);
     LockGuard_141228580 g{ lock };
-    bool r = (unsigned)(*(int*)(uint64_t*)&((MovementAgentPathFollowerFlight*)((char*)follower - 0x28))->unk38 - 1) <= 1;
+    bool r = (unsigned)(*(int*)(uint64_t*)&((MovementAgentPathFollowerFlight*)((char*)follower - 0x28))->followState - 1) <= 1;
     return (unsigned int)(bool)(r);
 }
 
@@ -592,7 +592,7 @@ unsigned int MovementAgentPathFollowerFlight::CalculateAnticipatedLocation(float
   BSReadWriteLock_LockForRead((unsigned*)&self->curve);  // BSReadWriteLock::LockForRead
   LockGuard_141228600 g = { (char*)&self->curve };
   unsigned char handled = 0;  // src: GUESS (medium)
-  if ((*(int*)(uint64_t*)&whole->unk38) == 1) {
+  if ((*(int*)(uint64_t*)&whole->followState) == 1) {
     Struct_141228600_pathMgr* pathMgr = (Struct_141228600_pathMgr*)self->pathMgr;  // src: GUESS (medium)
     if (pathMgr && pathMgr->nodeCount != 0) {
       IMovementState* target = *(IMovementState**)&((Struct_141228600_self_b*)self)[-1].movementState;  // src: GUESS (low)
@@ -619,7 +619,7 @@ unsigned int MovementAgentPathFollowerFlight::CalculateAnticipatedLocationAndDir
     // The +0x78 lock guards the threshold state at +0x38 for the whole dispatch
     LockGuard_141228700 g((unsigned*)&((MovementAgentPathFollowerFlight*)&((Struct_141228700_this_b*)this)[-1].unk00[0])->lock); // src: GUESS (medium)
     bool result = false; // src: GUESS (high)
-    if ((*(int*)(uint64_t*)&((MovementAgentPathFollowerFlight*)&((Struct_141228700_this_b*)this)[-1].unk00[0])->unk38) == 1) {
+    if ((*(int*)(uint64_t*)&((MovementAgentPathFollowerFlight*)&((Struct_141228700_this_b*)this)[-1].unk00[0])->followState) == 1) {
         Struct_141228700_target* target = (Struct_141228700_target*)((Struct_141228700_this*)this)->pathingSolution; // src: GUESS (medium)
         if (target && target->pathNodeCount != 0) {
             IMovementState* owner = *(IMovementState**)&((Struct_141228700_this_b*)this)[-1].movementState; // src: GUESS (low)
@@ -662,7 +662,7 @@ void MovementAgentPathFollowerFlight::SaveGame(PathingStreamSaveGame* visitor /*
     SKD_FN(141228880);
   // ONE 0x30 object (retail rsp0-0x40): two arrays a (+0x0) and b (+0x18, retail rsp0-0x28); sub_1415741d0
   // initialises both (writes to +0x2c)
-  ((void (*)(void*, unsigned))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_4)(visitor, this->unk38);
+  ((void (*)(void*, unsigned))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_4)(visitor, this->followState);
   ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_1)(visitor, 0.0f);
   ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_1)(visitor, 0.0f);
   ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_1)(visitor, 0.0f);
@@ -825,7 +825,7 @@ void MovementAgentPathFollowerFlight::ProcessUpdate(float* scale /* src: GUESS (
                     float* keys = (float*)this->curve.data;  // src: GUESS (low)
                     long long keyIdx = 3LL * (unsigned)(count - 1);  // src: GUESS (low)
                     if (cur[0x16] == keys[keyIdx] && cur[0x17] == keys[keyIdx + 1] && cur[0x18] == keys[keyIdx + 2]) {
-                        this->unk38 = 2;
+                        this->followState = 2;
                     }
                 }
             }

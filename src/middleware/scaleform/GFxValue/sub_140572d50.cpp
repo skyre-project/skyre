@@ -38,8 +38,8 @@ extern "C" bool sub_140572d50(void* unusedArg /* src: GUESS (low) */, Struct_140
     GFxValue pval;
     GFxValue value;
 
-    if (GFxValue_ObjectInterface_GetMember((void**)movieObject->unk00, (VObj*)movieObject->unk10, "contentId", (char*)&pval, (movieObject->unk08 & 0x8F) == 8) &&
-        GFxValue_ObjectInterface_GetMember((void**)movieObject->unk00, (VObj*)movieObject->unk10, "downloadDefinition", (char*)&value, (movieObject->unk08 & 0x8F) == 8)) {
+    if (GFxValue_ObjectInterface_GetMember((void**)movieObject->objectInterface, (VObj*)movieObject->objectHandle, "contentId", (char*)&pval, (movieObject->valueType & 0x8F) == 8) &&
+        GFxValue_ObjectInterface_GetMember((void**)movieObject->objectInterface, (VObj*)movieObject->objectHandle, "downloadDefinition", (char*)&value, (movieObject->valueType & 0x8F) == 8)) {
         GFxValue unused;
         if ((pval.Type & 0x8F) == 4 && (value.Type & 0x8F) == 4) {
             long long definition = ((value.Type >> 6) & 1) ? *value.pValue : value.mValue;
@@ -47,7 +47,7 @@ extern "C" bool sub_140572d50(void* unusedArg /* src: GUESS (low) */, Struct_140
             return sub_1405f6550(g_pRequester, requestId, contentId, definition, second) != -1;
         }
     } else {
-        GFxValue_ObjectInterface_GetMember((void**)movieObject->unk00, (VObj*)movieObject->unk10, "contentId", (char*)&pval, (movieObject->unk08 & 0x8F) == 8);
+        GFxValue_ObjectInterface_GetMember((void**)movieObject->objectInterface, (VObj*)movieObject->objectHandle, "contentId", (char*)&pval, (movieObject->valueType & 0x8F) == 8);
     }
     return false;
 }

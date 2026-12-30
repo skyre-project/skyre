@@ -117,12 +117,12 @@ extern "C" void sub_140dcbfe0(uint64_t* objectBase /* src: GUESS (high) */, GRef
             uint32_t newRc = rc;
             if ((int32_t)rc < 0 && (rc & 0x8000000) == 0) {
                 uint32_t slot = node->pPrev;
-                if ((uint64_t)(slot + 1) == prcc->unk10) {
-                    GArrayPagedBase_GRefCountBaseGC_323_Resize(&prcc->unk10, slot);
+                if ((uint64_t)(slot + 1) == prcc->rootCount) {
+                    GArrayPagedBase_GRefCountBaseGC_323_Resize(&prcc->rootCount, slot);
                 } else {
                     uint64_t* page = ((uint64_t**)prcc->unk28)[((uint64_t)slot >> 10)];
-                    page[slot & 0x3FF] = (prcc->unk30 * 2) | 1;
-                    prcc->unk30 = node->pPrev;
+                    page[slot & 0x3FF] = (prcc->firstFreeRoot * 2) | 1;
+                    prcc->firstFreeRoot = node->pPrev;
                 }
                 newRc = node->refCount & 0x7FFFFFFF;
                 if ((newRc & 0x8000000) == 0) {

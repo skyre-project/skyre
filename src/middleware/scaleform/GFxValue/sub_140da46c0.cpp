@@ -48,13 +48,13 @@ extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(long long pair, long lo
 
 extern "C" void sub_140da46c0(Struct_140da44f0* self, GRefCountCollector_323* prcc /* src: GUESS (medium) */) {
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((long long)self, prcc);
-    GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&self->unk90), (long long)prcc);
-    GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&self->unkA8), (long long)prcc);
-    Struct_140da46c0_v4* unkC0 = (Struct_140da46c0_v4*)self->unkC0;
+    GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&self->constructorRef), (long long)prcc);
+    GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&self->classConstructorRef), (long long)prcc);
+    Struct_140da46c0_v4* unkC0 = (Struct_140da46c0_v4*)self->interfaces;
     if (unkC0) {
         unsigned long long unk08 = unkC0->listenerCount;
         for (unsigned long long i = 0; i < unk08; ++i) {
-            Struct_140da46c0_v7* listener = (Struct_140da46c0_v7*)((char**)(*(char**)(self->unkC0)))[i];
+            Struct_140da46c0_v7* listener = (Struct_140da46c0_v7*)((char**)(*(char**)(self->interfaces)))[i];
             if (listener) {
                 int newRefCount = ++listener->refCount;
                 if ((unsigned)newRefCount & 0x70000000u) {

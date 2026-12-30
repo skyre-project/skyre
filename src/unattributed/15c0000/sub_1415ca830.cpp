@@ -114,7 +114,7 @@ struct EHGuard {
 
 extern "C" void sub_1415ca830(Struct_1415c5d40* self /* src: GUESS (high) */) {
     EHGuard eh;
-    Struct_1415ca830_item* item = (Struct_1415ca830_item*)self->unk68;  // src: GUESS (medium) item record at +0x68
+    Struct_1415ca830_item* item = (Struct_1415ca830_item*)self->item;  // src: GUESS (medium) item record at +0x68
     const char* desc = (char*)&item->description;
     if (item->descriptionCapacity >= 0x10) {
         desc = *(const char**)desc;
@@ -131,7 +131,7 @@ extern "C" void sub_1415ca830(Struct_1415c5d40* self /* src: GUESS (high) */) {
 
     std_string_assign_0d1b0((long long*)&srcStr, desc, n);
 
-    item = (Struct_1415ca830_item*)self->unk68;
+    item = (Struct_1415ca830_item*)self->item;
     if (item->isBundle != 0) {
         std_string_append_14530((u64*)&srcStr, "\n\n", 2);
         const char* inc = (const char*)StringInternMap_GetOrInsert("IncludedCreations");
@@ -146,7 +146,7 @@ extern "C" void sub_1415ca830(Struct_1415c5d40* self /* src: GUESS (high) */) {
         *(__m128i*)&arr.unk0 = _mm_setzero_si128();
         arr.cap = 0;
         BSTArrayBase_ctor((char*)&arr.size);
-        MarketplaceContent_CopyStringsToScrapArray(self->unk68, &arr);
+        MarketplaceContent_CopyStringsToScrapArray(self->item, &arr);
 
         int total = 0;  // src: GUESS (medium) running sum of child prices
         if (arr.size != 0) {
@@ -265,7 +265,7 @@ extern "C" void sub_1415ca830(Struct_1415c5d40* self /* src: GUESS (high) */) {
             arr.size = 0;
         }
         BSTArrayBase_dtor_e0ca0(&arr.size);
-        item = (Struct_1415ca830_item*)self->unk68;
+        item = (Struct_1415ca830_item*)self->item;
     }
 
     Vec32 tagsBuf;
@@ -296,7 +296,7 @@ extern "C" void sub_1415ca830(Struct_1415c5d40* self /* src: GUESS (high) */) {
     }
     argStr.size = srcSize;
 
-    bool noLegal = ((Struct_1415ca830_unk68*)self->unk68)->hideLegal != 0;
+    bool noLegal = ((Struct_1415ca830_unk68*)self->item)->hideLegal != 0;
     bool reset = self->unk209 != 0;
     DescriptionBox_SetContent(((char*)self->unk100), &argStr, tags, reset, noLegal);
 

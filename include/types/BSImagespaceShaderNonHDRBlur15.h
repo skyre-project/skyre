@@ -73,7 +73,7 @@ static_assert(offsetof(BSImagespaceShaderNonHDRBlur15, effectParams) == 0xB8, "B
 static_assert(offsetof(BSImagespaceShaderNonHDRBlur15, effectTextures) == 0xD0, "BSImagespaceShaderNonHDRBlur15 layout");
 static_assert(offsetof(BSImagespaceShaderNonHDRBlur15, effectInputs) == 0xE8, "BSImagespaceShaderNonHDRBlur15 layout");
 static_assert(offsetof(BSImagespaceShaderNonHDRBlur15, effectOutput) == 0x100, "BSImagespaceShaderNonHDRBlur15 layout");
-static_assert(offsetof(BSImagespaceShaderNonHDRBlur15, unk88) == 0x118, "BSImagespaceShaderNonHDRBlur15 layout");
+static_assert(offsetof(BSImagespaceShaderNonHDRBlur15, usesDynamicResolution) == 0x118, "BSImagespaceShaderNonHDRBlur15 layout");
 static_assert(offsetof(BSImagespaceShaderNonHDRBlur15, pad89) == 0x119, "BSImagespaceShaderNonHDRBlur15 layout");
 static_assert(offsetof(BSImagespaceShaderNonHDRBlur15, pad8A) == 0x11A, "BSImagespaceShaderNonHDRBlur15 layout");
 static_assert(offsetof(BSImagespaceShaderNonHDRBlur15, pad8C) == 0x11C, "BSImagespaceShaderNonHDRBlur15 layout");

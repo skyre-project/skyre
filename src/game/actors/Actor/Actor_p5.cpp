@@ -578,7 +578,7 @@ void Actor::TrespassAlarm(TESObjectREFR* target /* src: GUESS (medium) */, char*
                 if (!w) {
                     TESFaction* fac = (TESFaction*)*(char**)&((Struct_140683c70_victim*)victim)->unk230;  // src: GUESS (medium)
                     if (fac) {
-                        unsigned short gold = Actor_CalculateCrimeGold(actor, crime->unk04, fac, Crime_CalculateValueofStolenItem(crime));  // src: GUESS (medium)
+                        unsigned short gold = Actor_CalculateCrimeGold(actor, crime->crimeType, fac, Crime_CalculateValueofStolenItem(crime));  // src: GUESS (medium)
                         crime->unk58 = gold;
                         *(void**)&crime->crimeFaction = fac;
                         fac->ModCrimeGoldValue((TESBoundObject*)victim, gold);
@@ -595,7 +595,7 @@ void Actor::TrespassAlarm(TESObjectREFR* target /* src: GUESS (medium) */, char*
             }
         }
         if (crime->crimeFaction) {
-            unsigned h = crime->unk0C;  // src: GUESS (low)
+            unsigned h = crime->criminalHandle;  // src: GUESS (low)
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h, &tmpRef);
             tmpMade = true;
             if (IsActorUnsetOrAlive(&tmpRef)) {
@@ -1100,13 +1100,13 @@ void Actor::AddCrimeTrackingFactionCrimeGold(Struct_14068fb70* crime /* src: GUE
         if (!faction) return;
     }
     (*(char**)&crime->crimeFaction) = faction;
-    ActorPtr_14069d730 criminal((char*)&crime->unk0C);
+    ActorPtr_14069d730 criminal((char*)&crime->criminalHandle);
     Struct_14069d730_criminalRef* criminalRef = (Struct_14069d730_criminalRef*)criminal.p;  // src: GUESS (medium)
     if (criminalRef) {
         if (criminalRef->unkF8) AIProcess_SetEndAlarm(criminalRef->unkF8, 0);
         if (criminalRef == ((void*)TESObjectREFR_pPlayerRefr)) {
             // player is the criminal: store and apply the bounty
-            unsigned short bounty = Actor_CalculateCrimeGold(this, crime->unk04, ((void*)crime->crimeFaction), Crime_CalculateValueofStolenItem(crime));  // src: GUESS (medium)
+            unsigned short bounty = Actor_CalculateCrimeGold(this, crime->crimeType, ((void*)crime->crimeFaction), Crime_CalculateValueofStolenItem(crime));  // src: GUESS (medium)
             bool violent = Crime_IsCrimeViolent(crime);  // src: GUESS (medium)
             crime->unk58 = bounty;
             ((Vf5b0)(((void**)criminalRef->unk00))[0x5b0 / 8])(criminalRef, faction, violent, bounty);

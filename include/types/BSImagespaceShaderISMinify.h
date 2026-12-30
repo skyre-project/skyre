@@ -73,7 +73,7 @@ static_assert(offsetof(BSImagespaceShaderISMinify, effectParams) == 0xB8, "BSIma
 static_assert(offsetof(BSImagespaceShaderISMinify, effectTextures) == 0xD0, "BSImagespaceShaderISMinify layout");
 static_assert(offsetof(BSImagespaceShaderISMinify, effectInputs) == 0xE8, "BSImagespaceShaderISMinify layout");
 static_assert(offsetof(BSImagespaceShaderISMinify, effectOutput) == 0x100, "BSImagespaceShaderISMinify layout");
-static_assert(offsetof(BSImagespaceShaderISMinify, unk88) == 0x118, "BSImagespaceShaderISMinify layout");
+static_assert(offsetof(BSImagespaceShaderISMinify, usesDynamicResolution) == 0x118, "BSImagespaceShaderISMinify layout");
 static_assert(offsetof(BSImagespaceShaderISMinify, pad89) == 0x119, "BSImagespaceShaderISMinify layout");
 static_assert(offsetof(BSImagespaceShaderISMinify, pad8A) == 0x11A, "BSImagespaceShaderISMinify layout");
 static_assert(offsetof(BSImagespaceShaderISMinify, pad8C) == 0x11C, "BSImagespaceShaderISMinify layout");

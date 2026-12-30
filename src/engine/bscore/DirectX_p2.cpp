@@ -499,15 +499,15 @@ unsigned int DirectX::ConvertSurface(Struct_14102bc90* self /* src: GUESS (mediu
         return 0x80004003;
     status = 0;
     index = 0;
-    if (!self->unk08)
+    if (!self->height)
         return 0;
     stride = self->unk18;
     for (;;) {
-        if (!DirectX_LoadScanline(buf, *(unsigned long long*)self, srcData, stride, self->unk10)) {
+        if (!DirectX_LoadScanline(buf, *(unsigned long long*)self, srcData, stride, self->format)) {
             status = 0x80004005;
             break;
         }
-        DirectX_ConvertScanline(buf, *(unsigned long long*)self, dst->format, self->unk10, mode);
+        DirectX_ConvertScanline(buf, *(unsigned long long*)self, dst->format, self->format, mode);
         if (!DirectX_StoreScanline(dstData, dst->rowPitch, dst->format, buf, *(unsigned long long*)self)) {
             status = 0x80004005;
             break;
@@ -515,7 +515,7 @@ unsigned int DirectX::ConvertSurface(Struct_14102bc90* self /* src: GUESS (mediu
         stride = self->unk18;
         srcData = (unsigned long long*)((char*)srcData + stride);
         dstData += dst->rowPitch;
-        if (++index >= self->unk08)
+        if (++index >= self->height)
             break;
     }
     return status;  // src: GUESS (low)

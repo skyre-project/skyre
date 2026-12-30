@@ -56,7 +56,7 @@ struct BGSPackageDataRef : public BGSPackageDataPointerTemplate {
 
     void* unk08;                              // 08  src: SHAPE (gap member); stores a table address in the constructors of the package data templates
     void* unk10;                              // 10  src: SHAPE (gap member)
-    void* unk18;                              // 18
+    void* packageTarget;                      // 18  // src: GUESS (confidence: medium) (package target the reference handle is read from)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD __int64 AllocateLocation(Struct_1404539e0* refs /* src: GUESS (medium) */); // sub_1404539e0
@@ -74,4 +74,4 @@ struct BGSPackageDataRef : public BGSPackageDataPointerTemplate {
 static_assert(sizeof(BGSPackageDataRef) == 0x20, "BGSPackageDataRef layout");
 static_assert(offsetof(BGSPackageDataRef, unk08) == 0x08, "BGSPackageDataRef layout");
 static_assert(offsetof(BGSPackageDataRef, unk10) == 0x10, "BGSPackageDataRef layout");
-static_assert(offsetof(BGSPackageDataRef, unk18) == 0x18, "BGSPackageDataRef layout");
+static_assert(offsetof(BGSPackageDataRef, packageTarget) == 0x18, "BGSPackageDataRef layout");

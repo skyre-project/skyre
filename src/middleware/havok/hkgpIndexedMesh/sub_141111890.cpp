@@ -84,19 +84,19 @@ extern "C" char* sub_141111890(hkgpIndexedMesh* self /* src: GUESS (high) */) {
     p->entries = 0;
     p->elementCount = 0;
     p->hashMod = 0xFFFFFFFFu;
-    self->unk50 = 0;
-    self->unk58 = 0;
-    self->unk5C = 0x80000000u;
+    self->buckets = 0;
+    self->bucketCount = 0;
+    self->bucketCapacityAndFlags = 0x80000000u;
     self->unk60 = 0;
     self->unk70 = 0;
     self->unk78 = 0;
     self->unk7C = 0x80000000u;
     hkMapBase_unsigned_long_long_unsigned_long_long_reserve(p, hkContainerHeapAllocator_s_alloc, 0x407);
 
-    int i = self->unk58 - 1;
+    int i = self->bucketCount - 1;
     long long idx = i;
     if (i >= 0) {
-        char* e = (char*)&((Struct_141111890_unk407C_el*)(((Struct_141111890_unk50*)(Struct_141111890_a1_unk50*)self->unk50)->unk0C))[idx];
+        char* e = (char*)&((Struct_141111890_unk407C_el*)(((Struct_141111890_unk50*)(Struct_141111890_a1_unk50*)self->buckets)->unk0C))[idx];
         do {
             int r8 = *(int*)e;
             *(int*)(e - 4) = 0;
@@ -109,19 +109,19 @@ extern "C" char* sub_141111890(hkgpIndexedMesh* self /* src: GUESS (high) */) {
         } while (idx >= 0);
     }
 
-    self->unk58 = 0;
+    self->bucketCount = 0;
     self->unk60 = 0;
-    if ((self->unk5C & 0x3FFFFFFFu) < 0x407u) {
+    if ((self->bucketCapacityAndFlags & 0x3FFFFFFFu) < 0x407u) {
         int reserveCount = 0x407;
-        if (2 * (int)(self->unk5C & 0x3FFFFFFFu) > 0x407)
-            reserveCount = 2 * (int)(self->unk5C & 0x3FFFFFFFu);
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)(Struct_141111890_a1_unk50**)&self->unk50, reserveCount, 0x10);
+        if (2 * (int)(self->bucketCapacityAndFlags & 0x3FFFFFFFu) > 0x407)
+            reserveCount = 2 * (int)(self->bucketCapacityAndFlags & 0x3FFFFFFFu);
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)(Struct_141111890_a1_unk50**)&self->buckets, reserveCount, 0x10);
     }
 
-    int j = self->unk58 - 0x408;
+    int j = self->bucketCount - 0x408;
     long long idx2 = j;
     if (j >= 0) {
-        char* e = (char*)&((Struct_141111890_unk407C_el*)(((Struct_141111890_unk50*)(Struct_141111890_a1_unk50*)self->unk50)->unk407C))[idx2];
+        char* e = (char*)&((Struct_141111890_unk407C_el*)(((Struct_141111890_unk50*)(Struct_141111890_a1_unk50*)self->buckets)->unk407C))[idx2];
         do {
             int r8 = *(int*)e;
             *(int*)(e - 4) = 0;
@@ -134,9 +134,9 @@ extern "C" char* sub_141111890(hkgpIndexedMesh* self /* src: GUESS (high) */) {
         } while (idx2 >= 0);
     }
 
-    long long n = self->unk58;
+    long long n = self->bucketCount;
     int cnt = 0x407 - (int)n;
-    Struct_141111890_q* q = (Struct_141111890_q*)((Struct_141111890_unk50_el*)(Struct_141111890_a1_unk50*)self->unk50)[n].unk00;
+    Struct_141111890_q* q = (Struct_141111890_q*)((Struct_141111890_unk50_el*)(Struct_141111890_a1_unk50*)self->buckets)[n].unk00;
     long long rem = cnt;
     if (cnt > 0) {
         do {
@@ -149,9 +149,9 @@ extern "C" char* sub_141111890(hkgpIndexedMesh* self /* src: GUESS (high) */) {
             --rem;
         } while (rem);
     }
-    self->unk58 = 0x407;
+    self->bucketCount = 0x407;
     for (long long k = 0; k < 0x4070; k += 0x10)
-        *(int*)(k + (char*)((Struct_141111890_unk50*)(Struct_141111890_a1_unk50*)self->unk50)->unk08) = 0;
+        *(int*)(k + (char*)((Struct_141111890_unk50*)(Struct_141111890_a1_unk50*)self->buckets)->unk08) = 0;
     self->unk68 = 0;
     return (char*)self;
 }

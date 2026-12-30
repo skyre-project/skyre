@@ -215,7 +215,7 @@ const char* TESQuestStageItem::GetLogEntry(void** ownerForm /* src: GUESS (mediu
 long long TESQuestStageItem::Resolve(bool skipCheck /* src: GUESS (medium) (caller flag; when clear, runs the lookup first) */) {
     SKD_FN(1403e1f60);
     Struct_1403e1f60* self = (Struct_1403e1f60*)this;
-    char** heldSlot = (char**)&self->unk18;  // src: GUESS (medium) (slot at +0x18 holding the object)
+    char** heldSlot = (char**)&self->quest;  // src: GUESS (medium) (slot at +0x18 holding the object)
     char keyBuf[80];  // src: GUESS (low) (scratch buffer for the lookup)
     Struct_1403e1f60_holder* holder;  // src: GUESS (medium) (ScriptEventSourceHolder singleton)
     long long eventResult = 0;  // src: GUESS (medium) (return value of the event sink)
@@ -227,7 +227,7 @@ long long TESQuestStageItem::Resolve(bool skipCheck /* src: GUESS (medium) (call
     {
         unsigned char flags = self->unk14;  // src: GUESS (medium) (bit flags tested below)
         if (flags & 1) {
-            heldSlot = (char**)&self->unk18;
+            heldSlot = (char**)&self->quest;
             TESQuest* held = (TESQuest*)(*heldSlot);  // src: GUESS (medium) (object released by bit 1)
             if (held) {
                 held->SetCompleted(true);
@@ -236,7 +236,7 @@ long long TESQuestStageItem::Resolve(bool skipCheck /* src: GUESS (medium) (call
             }
         }
         if (flags & 2) {
-            heldSlot = (char**)&self->unk18;
+            heldSlot = (char**)&self->quest;
             TESQuest* held2 = (TESQuest*)(*heldSlot);  // src: GUESS (medium) (object released by bit 2)
             if (held2) {
                 held2->SetRunning(true);
@@ -246,13 +246,13 @@ long long TESQuestStageItem::Resolve(bool skipCheck /* src: GUESS (medium) (call
     }
     if (self->unk16) {
         PlayerCharacter_AddQuestStageItem(g_pPlayer, self);
-        heldSlot = (char**)&self->unk18;
-        TESQuest_SetCurrentJournalText(*heldSlot, *(unsigned short*)self->unk20, self->unk15);
+        heldSlot = (char**)&self->quest;
+        TESQuest_SetCurrentJournalText(*heldSlot, *(unsigned short*)self->stage, self->itemIndex);
     }
-    if (*heldSlot && self->unk20) {
+    if (*heldSlot && self->stage) {
         int formId = ((Struct_1403e1f60_a0*)(*heldSlot))->formID;  // src: GUESS (medium) (form id read from held object)
-        short stage = *(short*)self->unk20;  // src: GUESS (medium) (stage value from record at +0x20)
-        unsigned char item = self->unk15;  // src: GUESS (medium) (item byte from +0x15)
+        short stage = *(short*)self->stage;  // src: GUESS (medium) (stage value from record at +0x20)
+        unsigned char item = self->itemIndex;  // src: GUESS (medium) (item byte from +0x15)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         _A0xa5eef477__StageItemFinishedCallback* cb = (_A0xa5eef477__StageItemFinishedCallback*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) (ref counted callback object)
@@ -290,8 +290,8 @@ long long TESQuestStageItem::Resolve(bool skipCheck /* src: GUESS (medium) (call
         return eventResult;  // src: GUESS (low)
     }
 L28: {
-    unsigned char item2 = self->unk15;  // src: GUESS (medium) (item byte from +0x15)
-    short stage2 = *(short*)self->unk20;  // src: GUESS (medium) (stage value from record at +0x20)
+    unsigned char item2 = self->itemIndex;  // src: GUESS (medium) (item byte from +0x15)
+    short stage2 = *(short*)self->stage;  // src: GUESS (medium) (stage value from record at +0x20)
     int formId2 = ((Struct_1403e1f60_a0*)(*heldSlot))->formID;  // src: GUESS (medium) (form id read from held object)
     Struct_1403e1f60_holder2* holder2 = (Struct_1403e1f60_holder2*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) (ScriptEventSourceHolder singleton)
     Pack8 pk;

@@ -12,17 +12,17 @@
 struct Struct_1415ef5b0 {
     void* unk00;                              // 00
     unsigned char _pad_8[0x30];
-    void* unk38;                              // 38
+    void* children;                           // 38  // src: GUESS (confidence: medium) (start of the child widget array that is drawn)
     uint64_t unk40;                           // 40  std::uint64_t
     unsigned char _pad_48[0x20];
     float unk68;                              // 68
     unsigned char _pad_6C[0x4];
-    void* unk70;                              // 70
+    void* amountButton;                       // 70  // src: GUESS (confidence: low) (button whose text is set to a printed number)
 };
 
 static_assert(sizeof(Struct_1415ef5b0) == 0x78, "Struct_1415ef5b0 layout");
 static_assert(offsetof(Struct_1415ef5b0, unk00) == 0x00, "Struct_1415ef5b0 layout");
-static_assert(offsetof(Struct_1415ef5b0, unk38) == 0x38, "Struct_1415ef5b0 layout");
+static_assert(offsetof(Struct_1415ef5b0, children) == 0x38, "Struct_1415ef5b0 layout");
 static_assert(offsetof(Struct_1415ef5b0, unk40) == 0x40, "Struct_1415ef5b0 layout");
 static_assert(offsetof(Struct_1415ef5b0, unk68) == 0x68, "Struct_1415ef5b0 layout");
-static_assert(offsetof(Struct_1415ef5b0, unk70) == 0x70, "Struct_1415ef5b0 layout");
+static_assert(offsetof(Struct_1415ef5b0, amountButton) == 0x70, "Struct_1415ef5b0 layout");

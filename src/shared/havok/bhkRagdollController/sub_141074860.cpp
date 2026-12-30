@@ -30,9 +30,9 @@ extern "C" long long sub_141074860(Struct_141075be0* object /* src: GUESS (low) 
     _mm_storeu_si128((__m128i*)(buf + 0x00), _mm_loadu_si128((const __m128i*)&unk68->unk7C));
     _mm_storeu_si128((__m128i*)(buf + 0x10), _mm_loadu_si128((const __m128i*)&unk68->unk8C));
     ((Struct_141074860_buf*)buf)->unk20 = unk68->unk9C;
-    ((Struct_141074860_buf*)buf)->translateX = unk68->unkA0;
-    ((Struct_141074860_buf*)buf)->translateY = unk68->unkA4;
-    ((Struct_141074860_buf*)buf)->translateZ = unk68->unkA8;
+    ((Struct_141074860_buf*)buf)->translateX = unk68->translateX;
+    ((Struct_141074860_buf*)buf)->translateY = unk68->translateY;
+    ((Struct_141074860_buf*)buf)->translateZ = unk68->translateZ;
     *(float*)(buf + 0x30 - 0x10 + 0x10) = 1.0f;
     NI2HK(&object->worldTransform[0], buf);
     bhkRagdollController_ReadPoseFromNodes(object);

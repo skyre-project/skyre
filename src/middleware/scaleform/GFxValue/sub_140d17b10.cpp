@@ -400,7 +400,7 @@ extern "C" void sub_140d17b10(long long* callFrame /* src: GUESS (medium) */) {
     } else {
         Struct_140d17480* unk188 = (Struct_140d17480*)&saved->LocalFrames;
         GArrayData_GPtr_Resize_177d0(unk188, (long long)unk188, saved->LocalFrames_Size + 1);
-        *(unsigned long long*)((unsigned long long)unk188->unk00 + 8 * unk188->unk08 - 8) = 0;
+        *(unsigned long long*)((unsigned long long)unk188->entries + 8 * unk188->entryCount - 8) = 0;
     }
     char* savedEnvironment = environment;
     char* curEnvironment = environment;
@@ -503,18 +503,18 @@ extern "C" void sub_140d17b10(long long* callFrame /* src: GUESS (medium) */) {
                     *(void**)object = vtbl_141a288b0;
                     object->unk20 = vtbl_141a288f8;
                     addRef(proto);
-                    object->unk68 = proto;
-                    object->unk70 = 0;
+                    object->superPrototype = proto;
+                    object->savedPrototype = 0;
                     *(char**)&object->unk78 = environment;
-                    object->unk90 = 0;
+                    object->weakFlags = 0;
                     char* unk80 = refPair.a;
-                    object->unk80 = unk80;
+                    object->function = unk80;
                     if (unk80) addRef(unk80);
-                    object->unk88 = 0;
-                    if (refPair.b) GASFunctionRefBase_SetLocalFrame((char*)&object->unk80, refPair.b, refPair.flags & 1);
+                    object->localFrame = 0;
+                    if (refPair.b) GASFunctionRefBase_SetLocalFrame((char*)&object->function, refPair.b, refPair.flags & 1);
                     addRef(proto);
-                    dropRef((char*)object->unk30);
-                    object->unk30 = proto;
+                    dropRef((char*)object->prototype);
+                    object->prototype = proto;
                 } else {
                     object = 0;
                 }

@@ -102,7 +102,7 @@ BSImagespaceShaderWaterRainHeightmap* BSImagespaceShaderWaterRainHeightmap::Cons
         if (idx != 0xFFFFFFFFu)
             ((char**)nameArray->data)[idx] = str_HeightMap;
     }
-    *(unsigned char*)&this->unk88 = 0x0;
+    *(unsigned char*)&this->usesDynamicResolution = 0x0;
     this->BSImagespaceShader::LoadShaders();
     return this;
 }

@@ -28,22 +28,22 @@ extern "C" unsigned int sub_141020e20(Struct_141020dc0* self /* src: GUESS (low)
         return 0x80070057u;
     DirectX_ScratchImage_Release((MemoryManager*)self);
     self->unk30 = size;
-    self->unk10 = buf0;
+    self->width = buf0;
     self->unk18 = buf1;
     self->unk20 = 1;
     self->unk28 = ctx;
-    self->unk38 = 0;
+    self->miscFlags = 0;
     self->unk3C = kind;
-    self->unk40 = 3;
+    self->dimension = 3;
     u64 outCount;  // src: GUESS (medium)
     u64 outSize;  // src: GUESS (medium)
-    DirectX_DetermineImageArray(&self->unk10, 0, &outCount, &outSize);
+    DirectX_DetermineImageArray(&self->width, 0, &outCount, &outSize);
     unsigned long long entryCount = outCount;  // src: GUESS (medium)
     u64 hi;  // src: GUESS (low)
     unsigned long long lo = _umul128(entryCount, 0x30, &hi);  // src: GUESS (low)
     // Saturate the allocation size to all-ones if the 128-bit product overflowed.
     Struct_1410211b0* entries = (Struct_1410211b0*)MemoryManager_Allocate_0ba30(hi ? ~0ULL : lo);  // src: GUESS (medium)
-    self->unk48 = entries;
+    self->images = entries;
     if (!entries)
         return 0x8007000eu;
     self->unk00 = entryCount;
@@ -55,9 +55,9 @@ extern "C" unsigned int sub_141020e20(Struct_141020dc0* self /* src: GUESS (low)
         DirectX_ScratchImage_Release((MemoryManager*)self);
         return 0x8007000eu;
     }
-    Struct_1410211b0* entriesField = (Struct_1410211b0*)self->unk48;  // src: GUESS (low)
+    Struct_1410211b0* entriesField = (Struct_1410211b0*)self->images;  // src: GUESS (low)
     self->unk08 = sideSize;
-    if (DirectX_SetupImageArray(sideTable, sideSize, &self->unk10, 0, entriesField, entryCount))
+    if (DirectX_SetupImageArray(sideTable, sideSize, &self->width, 0, entriesField, entryCount))
         return 0;
     DirectX_ScratchImage_Release((MemoryManager*)self);
     return 0x80004005u;

@@ -118,17 +118,17 @@ void ShrinkNormalsWithPixelShader() {
 
 extern "C" void sub_14153a6b0() {
     Struct_1407f7ce0* const reflections = *(Struct_1407f7ce0**)&ImageSpaceManager_pInstance->BSImagespaceShaderReflectionsRayTracing;
-    if (!reflections || !reflections->unk10) return;  // unk10: switched on; src: GUESS (medium)
+    if (!reflections || !reflections->isEnabled) return;  // unk10: switched on; src: GUESS (medium)
     BSGraphics_State_SetCameraData(g_BSGraphics_ShadowSampleSet, g_pSceneGraph_2->camera, 1);
     BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, kNoTarget, 3, 0, 0);
     g_pNiCamera_3 = g_pSceneGraph_2->camera;
-    reflections->unk34 = ImageSpaceEffectTemporalAA_GetHistoryTarget();  // unk34: the picture that is reflected
+    reflections->historyTarget = ImageSpaceEffectTemporalAA_GetHistoryTarget();  // unk34: the picture that is reflected
     if (bDownSampleNormalSSR_Display && iReflectionResolutionDivider_Display > 1) {
         if (iReflectionResolutionDivider_Display == 4) {
             ShrinkNormalsWithComputeShader();
         } else {
             ShrinkNormalsWithPixelShader();
-            reflections->unk34 = Return6();
+            reflections->historyTarget = Return6();
         }
     }
     sub_1415419a0(reflections, 1, 0);

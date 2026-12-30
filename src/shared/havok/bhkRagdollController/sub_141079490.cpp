@@ -71,9 +71,9 @@ extern "C" float DAT_1420ccad4;
 
 extern "C" long long sub_141079490(Struct_141075be0* self /* src: GUESS (medium) */, Opaque_141079490_ctx* ctx /* src: GUESS (low) */, Opaque_141079490_outBuf* outBuf /* src: GUESS (low) */, Struct_141079490_doneFlag* doneFlag /* src: GUESS (medium) */) {
     Struct_14106cbc0* target = self->rootNode;  // src: GUESS (medium)
-    float dx = self->unk320 - target->unkA0;  // src: GUESS (medium)
-    float dy = self->unk324 - target->unkA4;  // src: GUESS (medium)
-    float dz = self->unk328 - target->unkA8;  // src: GUESS (medium)
+    float dx = self->unk320 - target->translateX;  // src: GUESS (medium)
+    float dy = self->unk324 - target->translateY;  // src: GUESS (medium)
+    float dz = self->unk328 - target->translateZ;  // src: GUESS (medium)
     float sum = dx * dx + dy * dy + dz * dz;  // src: GUESS (high)
     float distance = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sum)));  // src: GUESS (medium)
     // GetPerfCounterTicks elapsed since last update
@@ -82,11 +82,11 @@ extern "C" long long sub_141079490(Struct_141075be0* self /* src: GUESS (medium)
         int pendingIdx = self->pendingPoseIndex;  // src: GUESS (medium)
         if (pendingIdx == -1) {
             Struct_14106cbc0* targetCopy = self->rootNode;  // src: GUESS (medium)
-            self->unk320 = targetCopy->unkA0;
-            self->unk324 = targetCopy->unkA4;
-            self->unk328 = targetCopy->unkA8;
+            self->unk320 = targetCopy->translateX;
+            self->unk324 = targetCopy->translateY;
+            self->unk328 = targetCopy->translateZ;
             Struct_141079490* bodies = (Struct_141079490*)((Struct_141079490_unk50*)self->ragdollInstance)->skeleton;  // src: GUESS (medium)
-            int count = bodies->unk30;  // src: GUESS (medium)
+            int count = bodies->boneCount;  // src: GUESS (medium)
             // per-thread bump allocator scratch buffer
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
             int size = (0x30 * count + 0x7F) & 0xFFFFFF80;  // src: GUESS (medium)

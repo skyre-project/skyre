@@ -10,7 +10,7 @@ UI_DialogMessage* UI_DialogMessage::UIDialogMessage() {
     SKD_FN(1415f9080);
     UI_DialogMessage* self /* src: GUESS (high) */ = this;
     self->Construct();  // src: GUESS (low)
-    self->unkA8 = 0;  // default-clear pointer field before the vptr is set
+    self->messageText = 0;  // default-clear pointer field before the vptr is set
     *(void**)self = UI_DialogMessage_vftable;
     self->unk50 = 7;
     return self;  // src: GUESS (low)

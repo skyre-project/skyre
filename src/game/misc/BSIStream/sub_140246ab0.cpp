@@ -71,7 +71,7 @@ extern "C" uint32_t sub_140246ab0(Struct_140245e00* owner /* src: GUESS (low) */
     uint32_t result = 1;  // src: GUESS (medium) 1 = default success
     RefGuard outRef;  // src: GUESS (low)
     if (mode == 0x10000000) {
-        result = BSResource_AcquireOrCreateEntry(owner, stream, nameSrc, owner->unk160, &outRef.p);  // src: GUESS (low)
+        result = BSResource_AcquireOrCreateEntry(owner, stream, nameSrc, owner->streamLocation, &outRef.p);  // src: GUESS (low)
     } else {
         RefObj* heldRef = (RefObj*)stream->resourceStream;  // src: GUESS (medium) ref at stream+0x20
         RefObj* heldCopy = heldRef;  // src: GUESS (medium) copy handed to callee

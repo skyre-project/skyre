@@ -47,12 +47,12 @@ extern "C" char DAT_1420bce08[];
 extern "C" unsigned int sub_14112c460(hkpMoppDefaultAssembler* assembler /* src: GUESS (medium) */, Struct_14112c460_rec* node /* src: GUESS (low) */) {
     hkpMoppDefaultAssembler* self = assembler;
     Struct_14112c460_rec* rec = node;
-    int unk14 = ((Struct_14112c460_unk20*)self->unk20)->codeSize;
+    int unk14 = ((Struct_14112c460_unk20*)self->codeGenerator)->codeSize;
     hkpMoppDefaultAssembler_addJumpChunk(assembler, rec->chunkIndex);
-    int posAfter = ((Struct_14112c460_unk20*)self->unk20)->codeSize;
+    int posAfter = ((Struct_14112c460_unk20*)self->codeGenerator)->codeSize;
     rec->codePosition = posAfter;
     rec->isAssembled = 1;
-    Struct_14112c460_v6* unk20 = (Struct_14112c460_v6*)self->unk20;
+    Struct_14112c460_v6* unk20 = (Struct_14112c460_v6*)self->codeGenerator;
     if (unk20->jumpCount == (unk20->jumpCapacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&unk20->jumpEntries, 8);
     long long unk28 = unk20->jumpCount;

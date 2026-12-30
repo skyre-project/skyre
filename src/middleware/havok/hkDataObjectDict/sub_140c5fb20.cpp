@@ -19,6 +19,6 @@ extern "C" long long sub_140c5fb20(hkDataObjectDict* self /* src: LE_MAP */, Opa
         int b;
     } o;
     hkDataObjectDict_readAccess(self, &o, handle, 10);
-    char* tbl = (char*)self->unk18;
+    char* tbl = (char*)self->memberEntries;
     return ((Struct_140c5fb20_tbl_el*)tbl)[(long long)o.b].unk08;
 }

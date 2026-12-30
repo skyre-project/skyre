@@ -71,11 +71,11 @@ struct Fn {
 }
 
 extern "C" char sub_14085f630(Struct_14085bcc0* src /* src: GUESS (medium) */, clib::BSTArray<void>* dst /* src: GUESS (medium) */) {
-    unsigned srcCount = src->unk18;  // src: GUESS (medium)
+    unsigned srcCount = src->count;  // src: GUESS (medium)
     if (dst->size >= srcCount) {
         unsigned i = 0;  // src: GUESS (medium)
         if (srcCount != 0) {
-            Struct_14085f630_srcPtr* srcPtr = (Struct_14085f630_srcPtr*)src->unk08;  // src: GUESS (medium)
+            Struct_14085f630_srcPtr* srcPtr = (Struct_14085f630_srcPtr*)src->entries;  // src: GUESS (medium)
             char* srcEnd = (char*)((Struct_14085f630_srcPtr_el*)srcPtr)[(size_t)srcCount].unk00;  // src: GUESS (medium)
             if ((char*)srcPtr != srcEnd) {
                 do {
@@ -86,7 +86,7 @@ extern "C" char sub_14085f630(Struct_14085bcc0* src /* src: GUESS (medium) */, c
                     ++i;
                     ++srcPtr;
                 } while ((char*)srcPtr != srcEnd);
-                srcCount = src->unk18;
+                srcCount = src->count;
             }
         }
         if (srcCount == 0 || srcCount == dst->size || srcCount <= dst->capacity  // retail +0x9b cmp ebx,eax; jbe (2026-11-17: the compare was reversed -> a "grow" of an array
@@ -110,10 +110,10 @@ extern "C" char sub_14085f630(Struct_14085bcc0* src /* src: GUESS (medium) */, c
 
     unsigned dstSize = dst->size;  // src: GUESS (medium)
     unsigned outIdx = 0;  // src: GUESS (medium)
-    unsigned srcCount2 = src->unk18;  // src: GUESS (medium)
+    unsigned srcCount2 = src->count;  // src: GUESS (medium)
     if (srcCount2 == 0)
         return 1;
-    Struct_14085f630_srcPtr* srcPtr2 = (Struct_14085f630_srcPtr*)src->unk08;  // src: GUESS (medium)
+    Struct_14085f630_srcPtr* srcPtr2 = (Struct_14085f630_srcPtr*)src->entries;  // src: GUESS (medium)
     char* srcEnd2 = (char*)((Struct_14085f630_srcPtr_el*)srcPtr2)[(size_t)srcCount2].unk00;  // src: GUESS (medium)
     if ((char*)srcPtr2 == srcEnd2)
         return 1;

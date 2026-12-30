@@ -17,7 +17,7 @@ struct ConditionEvalContext {
     void* quest;                              // 10  // src: GUESS (confidence: medium) (set to the owning quest; used to resolve quest alias references)
     void* startEventData;                     // 18  // src: GUESS (confidence: medium) (copied from the quest's start event data when a quest is set)
     void* packageActor;                       // 20  // src: GUESS (confidence: medium) (if set, replaces the subject when resolving a package data target)
-    char unk28;                               // 28
+    char isOrGroupTrue;                       // 28  // src: GUESS (confidence: medium) (cleared at start, set when an or-group condition holds)
     unsigned char _pad_29[0x7];
     Struct_14044bcd0* packageData;            // 30  // src: GUESS (confidence: medium) (package data list searched by UID to resolve run-on package data)
     void* unk38;                              // 38
@@ -40,7 +40,7 @@ static_assert(offsetof(ConditionEvalContext, target) == 0x08, "ConditionEvalCont
 static_assert(offsetof(ConditionEvalContext, quest) == 0x10, "ConditionEvalContext layout");
 static_assert(offsetof(ConditionEvalContext, startEventData) == 0x18, "ConditionEvalContext layout");
 static_assert(offsetof(ConditionEvalContext, packageActor) == 0x20, "ConditionEvalContext layout");
-static_assert(offsetof(ConditionEvalContext, unk28) == 0x28, "ConditionEvalContext layout");
+static_assert(offsetof(ConditionEvalContext, isOrGroupTrue) == 0x28, "ConditionEvalContext layout");
 static_assert(offsetof(ConditionEvalContext, packageData) == 0x30, "ConditionEvalContext layout");
 static_assert(offsetof(ConditionEvalContext, unk38) == 0x38, "ConditionEvalContext layout");
 static_assert(offsetof(ConditionEvalContext, unk40) == 0x40, "ConditionEvalContext layout");

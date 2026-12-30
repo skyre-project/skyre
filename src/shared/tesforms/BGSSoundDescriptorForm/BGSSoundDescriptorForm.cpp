@@ -206,14 +206,14 @@ void BGSSoundDescriptorForm::ClearData() {
         Struct_14032a3e0* table = BSTSingletonImplicit_QInstance_2ac90();  // src: GUESS (low) (hash table owner singleton)
         unsigned hash;  // src: GUESS (low)
         BSCRC32_CRC_4Bytes(&hash, typeKey);  // src: GUESS (low)
-        char* buckets = (char*)table->unkE0;  // src: GUESS (low) (bucket array)
+        char* buckets = (char*)table->buckets;  // src: GUESS (low) (bucket array)
         if (buckets) {
-            unsigned idx = (table->unk0C - 1) & hash;  // src: GUESS (low)
+            unsigned idx = (table->bucketCount - 1) & hash;  // src: GUESS (low)
             Struct_14032a3e0_entry* entry = &((Struct_14032a3e0_entry*)buckets)[(unsigned long long)idx];  // src: GUESS (low)
             if (entry->next) {
                 while (entry->unk00 != typeKey) {
                     entry = (Struct_14032a3e0_entry*)entry->next;
-                    if ((char*)entry == (char*)table->unk18)
+                    if ((char*)entry == (char*)table->endMarker)
                         goto done;
                 }
                 BSTDerivedCreator* value = (BSTDerivedCreator*)entry->handler;  // src: GUESS (low) (bucket value object)
@@ -262,13 +262,13 @@ unsigned int BGSSoundDescriptorForm::Load_14032a4a0(TESFile* mod) {
                 Struct_14032a3e0* mgr = BSTSingletonImplicit_QInstance_2ac90();  // src: GUESS (low)
                 unsigned hash;  // src: GUESS (low)
                 BSCRC32_CRC_4Bytes(&hash, uitempint);
-                ScatterEntry* table = (ScatterEntry*)mgr->unkE0;  // src: GUESS (low)
+                ScatterEntry* table = (ScatterEntry*)mgr->buckets;  // src: GUESS (low)
                 if (table) {
-                    ScatterEntry* entry = &table[hash & (mgr->unk0C - 1)];  // src: GUESS (low)
+                    ScatterEntry* entry = &table[hash & (mgr->bucketCount - 1)];  // src: GUESS (low)
                     if (entry->next != nullptr) {
                         while (entry->key != uitempint) {
                             entry = entry->next;
-                            if (entry == (ScatterEntry*)mgr->unk18) {
+                            if (entry == (ScatterEntry*)mgr->endMarker) {
                                 goto not_found;
                             }
                         }
@@ -389,10 +389,10 @@ BGSSoundDescriptorForm* BGSSoundDescriptorForm::DeletingDtor(unsigned int flags 
         descriptor = this->soundDescriptor;
         table = BSTSingletonImplicit_QInstance_2ac90();
         BSCRC32_CRC_4Bytes(&hash, descKey);
-        buckets = (char*)table->unkE0;
+        buckets = (char*)table->buckets;
         if (buckets) {
-            node = &((Struct_14032a3e0_entry*)buckets)[((unsigned long long)(table->unk0C - 1) & hash)];
-            for (done = node->next == 0; !done; done = (char*)node == (char*)table->unk18) {
+            node = &((Struct_14032a3e0_entry*)buckets)[((unsigned long long)(table->bucketCount - 1) & hash)];
+            for (done = node->next == 0; !done; done = (char*)node == (char*)table->endMarker) {
                 if (node->unk00 == descKey) {
                     handler = node->handler;
                     if (handler)

@@ -62,12 +62,12 @@ struct IterState {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140e50e80(BSTask* textCtx /* src: GUESS (medium) */, uint64_t targetPos /* src: GUESS (medium) */, float* outRect /* src: GUESS (high) */, uint32_t* outLineIdx /* src: GUESS (high) */, uint32_t* outGlyphIdx /* src: GUESS (high) */, bool countVisibleOnly /* src: GUESS (low) */, uint32_t* outFlags /* src: GUESS (high) */) {
-    GFxTextDocView_ForceReformat((void*)*(long long*)&textCtx->unk10);
-    uint32_t lineIdx = GFxTextDocView_GetLineIndexOfChar((void*)*(long long*)&textCtx->unk10, targetPos);  // src: GUESS (high)
+    GFxTextDocView_ForceReformat((void*)*(long long*)&textCtx->priority);
+    uint32_t lineIdx = GFxTextDocView_GetLineIndexOfChar((void*)*(long long*)&textCtx->priority, targetPos);  // src: GUESS (high)
     if (lineIdx == 0xFFFFFFFFu)
         return false;
 
-    Struct_140e50e80_lineBuf* lineBuf = (Struct_140e50e80_lineBuf*)*(uintptr_t*)&textCtx->unk10;  // src: GUESS (medium)
+    Struct_140e50e80_lineBuf* lineBuf = (Struct_140e50e80_lineBuf*)*(uintptr_t*)&textCtx->priority;  // src: GUESS (medium)
     Struct_140e50e80_line* line = (Struct_140e50e80_line*)((uintptr_t*)lineBuf->lines)[lineIdx];  // src: GUESS (medium)
 
     if (outFlags)

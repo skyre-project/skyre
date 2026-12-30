@@ -650,25 +650,25 @@ void Moon::AddRandomTexturePath(Sky* sky, Struct_14040d030* object /* src: GUESS
                 int idx = r % (8u * (moonPhaseLength & 0x3fu)) / (moonPhaseLength & 0x3fu);
                 char* string = *(char**)(owner + 0x10 * (idx + 3));
                 const char* texturePath = string ? string : str_Empty_19;
-                Struct_14040e8b0* lastBlock = (Struct_14040e8b0*)*(char**)&object->unk18;
+                Struct_14040e8b0* lastBlock = (Struct_14040e8b0*)*(char**)&object->lastBlock;
                 Struct_14040e8b0_v9* newNode;
-                if (!lastBlock || (newNode = (Struct_14040e8b0_v9*)*(char**)&object->unk28, (char*)newNode == (char*)&lastBlock->unk100)) {
-                    newNode = (Struct_14040e8b0_v9*)*(char**)&object->unk20;
+                if (!lastBlock || (newNode = (Struct_14040e8b0_v9*)*(char**)&object->nextSlot, (char*)newNode == (char*)&lastBlock->unk100)) {
+                    newNode = (Struct_14040e8b0_v9*)*(char**)&object->freeBlocks;
                     if (newNode)
-                        object->unk20 = newNode->nextBlock;
+                        object->freeBlocks = newNode->nextBlock;
                     else
                         newNode = (Struct_14040e8b0_v9*)((char* (*)(char*, char*))AllocateFromScrapHeap)((char*)object, (char*)0x108);
                     newNode->nextBlock = 0;
-                    *(char**)object->unk10 = (char*)newNode;
-                    object->unk10 = &newNode->nextBlock;
-                    bool zf = (char*)object->unk30 == 0;
-                    *(char**)&object->unk18 = (char*)newNode;
-                    *(char**)&object->unk28 = (char*)newNode;
+                    *(char**)object->tailLink = (char*)newNode;
+                    object->tailLink = &newNode->nextBlock;
+                    bool zf = (char*)object->firstBlock == 0;
+                    *(char**)&object->lastBlock = (char*)newNode;
+                    *(char**)&object->nextSlot = (char*)newNode;
                     if (zf)
-                        *(char**)&object->unk30 = (char*)newNode;
+                        *(char**)&object->firstBlock = (char*)newNode;
                 }
-                ++*(int*)&object->unk38;
-                *(char**)&object->unk28 = (char*)&newNode->slots;
+                ++*(int*)&object->count;
+                *(char**)&object->nextSlot = (char*)&newNode->slots;
                 BSFixedString_ctor_b0f90(newNode, texturePath);
             }
         }

@@ -131,7 +131,7 @@ extern "C" void sub_140d364b0(GFxASCharacter* target /* src: GUESS (medium) */, 
         nameHold = (char*)nameObj;
         ++nameObj->refCount;
 
-        char* member = (char*)&target->unk98;
+        char* member = (char*)&target->objectInterface;
         if ((*(unsigned char (**)(char*, char*, char**, char*))(*(long long*)member + 0x58))(
                 member, (char*)&env->globalContext, &nameHold, funcVal)) {
             GASValue_ToFunction(funcVal, (long long*)&funcRef, 0);

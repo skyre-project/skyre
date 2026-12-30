@@ -1347,7 +1347,7 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* paragraph /* s
                     Struct_140cfea00* loadParams = (Struct_140cfea00*)GFxTextFormat_GetFontList(textFormatRecord);
                     ScaleformFontRecord* fontHandle = GFxFontManager_CreateFontHandle(
                         ((ScaleformTextLayoutContext*)this)->docView->unk18,
-                        (const char*)((loadParams->unk00 & ~3ULL) + 0xC),
+                        (const char*)((loadParams->taggedText & ~3ULL) + 0xC),
                         (2u * (unk40 & 1u)) | (((unk40 & 2u) | (unk1C6 & 0x20u)) >> 1),
                         (unk42 & 0x1000) == 0,
                         &logObj.v156);
@@ -1391,7 +1391,7 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* paragraph /* s
                     GFxLogBase_LogError_FromSubobject(
                         (char*)((Struct_140e4a3c0_unkB10*)((ScaleformTextLayoutContext*)this)->unkB10)->log,
                         "Missing \"%s\" glyph '%c' (0x%x) in \"%s\".\nFont has %u glyphs, ranges %s.\nSearch log: \n%s",
-                        (const char*)((fontList->unk00 & ~3ULL) + 0xC),
+                        (const char*)((fontList->taggedText & ~3ULL) + 0xC),
                         (int)(int8_t)ch,
                         (unsigned int)ch,
                         (const char*)(fontNameText + 0xC),

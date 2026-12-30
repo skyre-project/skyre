@@ -64,11 +64,11 @@ extern "C" unsigned int sub_1414adb40(Struct_1414adb40_node* node /* src: GUESS 
                 newBits = ((node->linkedValid >> 0x12) & 0x3f) + bits;
             bits = newBits & 0x3f;
         }
-        ++*(int*)&state->unk14;
+        ++*(int*)&state->visitedCount;
         unsigned char flag = 0;  // src: GUESS (low)
         if (((char*)state)[0x10]) {
             SaveStorageWrapper* ctxPtr = (SaveStorageWrapper*)(*(void**)state);  // src: GUESS (low)
-            Opaque_1414adb40_ctxObj* ctxObj = (Opaque_1414adb40_ctxObj*)*(void**)&state->unk08;  // src: GUESS (low)
+            Opaque_1414adb40_ctxObj* ctxObj = (Opaque_1414adb40_ctxObj*)*(void**)&state->stringTable;  // src: GUESS (low)
             void** keyPtr = (void**)BSFixedString_ctor_b1040(&tmp, cur);  // src: GUESS (low)
             unsigned char pass = BSScript_Internal_WritableStringTable_WriteString(ctxObj, ctxPtr, keyPtr);  // src: GUESS (low)
             rel(&tmp);
@@ -82,7 +82,7 @@ extern "C" unsigned int sub_1414adb40(Struct_1414adb40_node* node /* src: GUESS 
         unsigned char flag2 = 0;  // src: GUESS (low)
         if (((char*)state)[0x10]) {
             SaveStorageWrapper* ctxPtr2 = (SaveStorageWrapper*)(*(void**)state);  // src: GUESS (low)
-            Opaque_1414adb40_ctxObj* ctxObj2 = (Opaque_1414adb40_ctxObj*)*(void**)&state->unk08;  // src: GUESS (low)
+            Opaque_1414adb40_ctxObj* ctxObj2 = (Opaque_1414adb40_ctxObj*)*(void**)&state->stringTable;  // src: GUESS (low)
             void** keyPtr2 = (void**)BSFixedString_ctor_b1040(evalBuf, &pending);  // src: GUESS (low)
             unsigned char pass2 = BSScript_Internal_WritableStringTable_WriteString(ctxObj2, ctxPtr2, keyPtr2);  // src: GUESS (low)
             rel(evalBuf);

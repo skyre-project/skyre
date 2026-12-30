@@ -11,13 +11,13 @@
 
 struct Struct_140be0b90 {
     unsigned char _pad_0[0x108];
-    void* unk108;                             // 108
-    uint16_t unk110;                          // 110  std::uint16_t
-    uint16_t unk112;                          // 112  std::uint16_t
+    void* pathText;                           // 108  // src: GUESS (confidence: medium) (pointer to the characters, the inline buffer by default)
+    uint16_t pathLength;                      // 110  std::uint16_t  // src: GUESS (confidence: medium) (stored length, all ones means it must be counted)
+    uint16_t pathCapacity;                    // 112  std::uint16_t  // src: GUESS (confidence: medium) (buffer size, compared with the new length on append)
     unsigned char _pad_114[0x4];
 };
 
 static_assert(sizeof(Struct_140be0b90) == 0x118, "Struct_140be0b90 layout");
-static_assert(offsetof(Struct_140be0b90, unk108) == 0x108, "Struct_140be0b90 layout");
-static_assert(offsetof(Struct_140be0b90, unk110) == 0x110, "Struct_140be0b90 layout");
-static_assert(offsetof(Struct_140be0b90, unk112) == 0x112, "Struct_140be0b90 layout");
+static_assert(offsetof(Struct_140be0b90, pathText) == 0x108, "Struct_140be0b90 layout");
+static_assert(offsetof(Struct_140be0b90, pathLength) == 0x110, "Struct_140be0b90 layout");
+static_assert(offsetof(Struct_140be0b90, pathCapacity) == 0x112, "Struct_140be0b90 layout");

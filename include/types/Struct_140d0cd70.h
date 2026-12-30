@@ -10,16 +10,16 @@
 
 
 struct Struct_140d0cd70 {
-    uint8_t unk00;                            // 00  std::uint8_t
+    uint8_t valueType;                        // 00  std::uint8_t  // src: GUESS (confidence: medium) (type code, five for string, three for number)
     unsigned char _pad_1[0x7];
-    void* unk08;                              // 08
+    void* payload;                            // 08  // src: GUESS (confidence: medium) (string node or number, depending on the type code)
     int64_t unk10;                            // 10  std::int64_t
     uint8_t unk18;                            // 18  std::uint8_t
     unsigned char _pad_19[0x7];
 };
 
 static_assert(sizeof(Struct_140d0cd70) == 0x20, "Struct_140d0cd70 layout");
-static_assert(offsetof(Struct_140d0cd70, unk00) == 0x00, "Struct_140d0cd70 layout");
-static_assert(offsetof(Struct_140d0cd70, unk08) == 0x08, "Struct_140d0cd70 layout");
+static_assert(offsetof(Struct_140d0cd70, valueType) == 0x00, "Struct_140d0cd70 layout");
+static_assert(offsetof(Struct_140d0cd70, payload) == 0x08, "Struct_140d0cd70 layout");
 static_assert(offsetof(Struct_140d0cd70, unk10) == 0x10, "Struct_140d0cd70 layout");
 static_assert(offsetof(Struct_140d0cd70, unk18) == 0x18, "Struct_140d0cd70 layout");

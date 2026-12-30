@@ -55,7 +55,7 @@ __forceinline unsigned* MakeNode(unsigned* keyData /* src: GUESS (medium) */) {
 
 extern "C" volatile long* sub_1411758a0(Struct_1411758a0* self /* src: GUESS (medium) */,
                                         unsigned* key /* src: GUESS (medium) */) {
-    volatile long* lockWord = (volatile long*)&self->unk1C;  // reader/writer word (src: GUESS (low))
+    volatile long* lockWord = (volatile long*)&self->lock;  // reader/writer word (src: GUESS (low))
     long observed = *lockWord;  // src: GUESS (medium)
     unsigned spinCount = 0;  // src: GUESS (medium)
     volatile long* result = 0;  // src: GUESS (medium)
@@ -75,13 +75,13 @@ extern "C" volatile long* sub_1411758a0(Struct_1411758a0* self /* src: GUESS (me
                     if (_InterlockedCompareExchange(lockWord, 0x80000000, 1) == 1) {
                         unsigned* node = MakeNode(key);  // src: GUESS (medium)
                         result = (volatile long*)node;
-                        unsigned capacity = self->unk08;  // src: GUESS (medium)
-                        if (capacity <= 0x20 || self->unk0C <= (capacity >> 1)) {
+                        unsigned capacity = self->capacity;  // src: GUESS (medium)
+                        if (capacity <= 0x20 || self->deletedCount <= (capacity >> 1)) {
                             *slot = (void*)result;
-                            self->unk0C -= wasMarker;
+                            self->deletedCount -= wasMarker;
                         } else {
                             BSTScatterTable_Rehash_77540(self);
-                            int count = self->unk08;  // src: GUESS (medium)
+                            int count = self->capacity;  // src: GUESS (medium)
                             long long slots = *((long long*)self);  // src: GUESS (medium)
                             int mask = count - 1;  // src: GUESS (medium)
                             unsigned long long idx = (unsigned)(count - 1) & *(unsigned*)result;  // src: GUESS (medium)
@@ -95,7 +95,7 @@ extern "C" volatile long* sub_1411758a0(Struct_1411758a0* self /* src: GUESS (me
                                 --count;
                             } while (count);
                         }
-                        ++self->unk10;
+                        ++self->entryCount;
                         ++self->unk18;
                         _mm_mfence();
                         *lockWord = 0;
@@ -120,11 +120,11 @@ extern "C" volatile long* sub_1411758a0(Struct_1411758a0* self /* src: GUESS (me
                     observed = _InterlockedDecrement(lockWord);
                     goto backoff;
                 }
-                unsigned oldCapacity = self->unk08;  // src: GUESS (medium)
+                unsigned oldCapacity = self->capacity;  // src: GUESS (medium)
                 unsigned newCapacity = 2 * oldCapacity;  // src: GUESS (medium)
                 void* newSlots = BSResource_DAP_Allocate(0x10 * oldCapacity);  // src: GUESS (medium)
                 crt_memset(newSlots, 0, 8ull * newCapacity);
-                for (unsigned i = 0; i < self->unk08; ++i) {
+                for (unsigned i = 0; i < self->capacity; ++i) {
                     unsigned* entry = ((unsigned**)(*((long long*)self)))[i];  // src: GUESS (medium)
                     if (entry && (char*)entry != g_BSResource_QTombstone_deadbeef) {
                         unsigned long long probe = (newCapacity - 1) & *entry;  // src: GUESS (medium)
@@ -154,11 +154,11 @@ extern "C" volatile long* sub_1411758a0(Struct_1411758a0* self /* src: GUESS (me
                     --remaining;
                 } while (remaining);
                 BSResource_DAP_Deallocate((void*)*((long long*)self));
-                ++self->unk10;
+                ++self->entryCount;
                 ++self->unk18;
                 *((long long*)self) = (long long)newSlots;
-                self->unk08 = newCapacity;
-                self->unk0C = 0;
+                self->capacity = newCapacity;
+                self->deletedCount = 0;
                 _mm_mfence();
                 *lockWord = 0;
             }

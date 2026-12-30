@@ -16,11 +16,11 @@ struct Struct_1405b1bf0 {
     unsigned char _pad_40[0x58];
     uint32_t unk98;                           // 98
     unsigned char _pad_9C[0x4C];
-    void* unkE8;                              // E8
+    void* name;                               // E8  // src: GUESS (confidence: low) (text that identifies the mod entry in the menu)
     unsigned char _pad_F0[0x13];
     bool unk103;                              // 103
     unsigned char _pad_104[0x34];
-    uint64_t unk138;                          // 138
+    uint64_t fileSize;                        // 138  // src: GUESS (confidence: medium) (shown as the file size, split in two halves)
     unsigned char _pad_140[0x14];
     float unk154;                             // 154
     uint64_t unk158;                          // 158
@@ -32,9 +32,9 @@ static_assert(sizeof(Struct_1405b1bf0) == 0x170, "Struct_1405b1bf0 layout");
 static_assert(offsetof(Struct_1405b1bf0, unk08) == 0x08, "Struct_1405b1bf0 layout");
 static_assert(offsetof(Struct_1405b1bf0, unk38) == 0x38, "Struct_1405b1bf0 layout");
 static_assert(offsetof(Struct_1405b1bf0, unk98) == 0x98, "Struct_1405b1bf0 layout");
-static_assert(offsetof(Struct_1405b1bf0, unkE8) == 0xE8, "Struct_1405b1bf0 layout");
+static_assert(offsetof(Struct_1405b1bf0, name) == 0xE8, "Struct_1405b1bf0 layout");
 static_assert(offsetof(Struct_1405b1bf0, unk103) == 0x103, "Struct_1405b1bf0 layout");
-static_assert(offsetof(Struct_1405b1bf0, unk138) == 0x138, "Struct_1405b1bf0 layout");
+static_assert(offsetof(Struct_1405b1bf0, fileSize) == 0x138, "Struct_1405b1bf0 layout");
 static_assert(offsetof(Struct_1405b1bf0, unk154) == 0x154, "Struct_1405b1bf0 layout");
 static_assert(offsetof(Struct_1405b1bf0, unk158) == 0x158, "Struct_1405b1bf0 layout");
 static_assert(offsetof(Struct_1405b1bf0, unk160) == 0x160, "Struct_1405b1bf0 layout");

@@ -39,10 +39,10 @@ extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b1e810(Struct_140afbaa0* handle /* src: GUESS (low) */, Struct_140b1e810_a2* worldFromHandle /* src: GUESS (low) */, float t) {
-    if (handle->unk18 || handle->unk20) {
+    if (handle->rigidBody || handle->character) {
         __m128 v[4];
         __m128 w[4];
-        char* frameRef = (char*)handle->unk10;
+        char* frameRef = (char*)handle->localFrame;
         if (frameRef) {
             hkLocalFrame_getTransformToRoot(frameRef, v);
         } else {
@@ -55,7 +55,7 @@ extern "C" void sub_140b1e810(Struct_140afbaa0* handle /* src: GUESS (low) */, S
             f[5] = 1.0f;
             f[10] = 1.0f;
         }
-        hkpRigidBody* rigidBody = (hkpRigidBody*)handle->unk18;
+        hkpRigidBody* rigidBody = (hkpRigidBody*)handle->rigidBody;
         if (rigidBody) {
             if (t <= 0.0f) {
                 w[0] = *(__m128*)&rigidBody->motion.motionState.transform.rotation.col0.x;
@@ -67,7 +67,7 @@ extern "C" void sub_140b1e810(Struct_140afbaa0* handle /* src: GUESS (low) */, S
                 hkpWorld_lock(rb);
                 float f = hkpWorld_getCurrentPsiTime(rb);
                 float s = f + t;
-                ((void (*)(char*, float, void*))hkSweepTransformUtil_lerp2_AtOffset_0x60)((char*)((Struct_140b1e810_unk18*)handle->unk18)->sweptTransform, s, w);
+                ((void (*)(char*, float, void*))hkSweepTransformUtil_lerp2_AtOffset_0x60)((char*)((Struct_140b1e810_unk18*)handle->rigidBody)->sweptTransform, s, w);
                 hkpWorld_unlock(rb);
             }
             hkTransform_setMul(worldFromHandle, w, v);

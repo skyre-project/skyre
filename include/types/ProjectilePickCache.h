@@ -27,8 +27,8 @@ struct ProjectilePickCache : public NiRefObject {
 
     // flat union member was: const ProjectilePickCache_vtbl* vtbl;         // classhdr: vtable access
 
-    void* unk10;                              // 10
-    int32_t unk18;                            // 18  std::int32_t
+    void* shapeBuffer;                        // 10  // src: GUESS (confidence: medium) (memory allocated for the shape, freed on destruction)
+    int32_t shapeBufferSize;                  // 18  std::int32_t  // src: GUESS (confidence: medium) (size reported by the shape, sizes the buffer)
     unsigned char _pad_1C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -38,5 +38,5 @@ struct ProjectilePickCache : public NiRefObject {
 static_assert(sizeof(ProjectilePickCache) == 0x20, "ProjectilePickCache layout");
 static_assert(offsetof(ProjectilePickCache, _refCount) == 0x08, "ProjectilePickCache layout");
 static_assert(offsetof(ProjectilePickCache, unk0C) == 0x0C, "ProjectilePickCache layout");
-static_assert(offsetof(ProjectilePickCache, unk10) == 0x10, "ProjectilePickCache layout");
-static_assert(offsetof(ProjectilePickCache, unk18) == 0x18, "ProjectilePickCache layout");
+static_assert(offsetof(ProjectilePickCache, shapeBuffer) == 0x10, "ProjectilePickCache layout");
+static_assert(offsetof(ProjectilePickCache, shapeBufferSize) == 0x18, "ProjectilePickCache layout");

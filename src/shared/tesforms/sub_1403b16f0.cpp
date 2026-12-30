@@ -16,7 +16,7 @@ extern "C" int sub_1403b16f0(const char* path /* src: GUESS (high) */, unsigned 
     *outIndex = 0;
     *outSubIndex = 0;
     if (sep) {
-        const char* component = &sep->unk01;  // src: GUESS (high)
+        const char* component = &sep->textAfterSeparator;  // src: GUESS (high)
         if (!_strnicmp(component, "PA", 2)) {
             *outPrefix = 1;
             component += 2;

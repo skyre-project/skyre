@@ -11,15 +11,15 @@
 struct Struct_140d10e80;
 
 struct Struct_140d12190 {
-    void* unk00;                              // 00
-    Struct_140d10e80* unk08;                  // 08
+    void* nextInChain;                        // 00  // src: GUESS (confidence: medium) (index of the next chain entry, special value when empty)
+    Struct_140d10e80* name;                   // 08  // src: GUESS (confidence: medium) (reference-counted string node of the member name)
     uint8_t unk10[1];                         // 10  std::uint8_t [0x1]
     char unk11;                               // 11
     unsigned char _pad_12[0x6];
 };
 
 static_assert(sizeof(Struct_140d12190) == 0x18, "Struct_140d12190 layout");
-static_assert(offsetof(Struct_140d12190, unk00) == 0x00, "Struct_140d12190 layout");
-static_assert(offsetof(Struct_140d12190, unk08) == 0x08, "Struct_140d12190 layout");
+static_assert(offsetof(Struct_140d12190, nextInChain) == 0x00, "Struct_140d12190 layout");
+static_assert(offsetof(Struct_140d12190, name) == 0x08, "Struct_140d12190 layout");
 static_assert(offsetof(Struct_140d12190, unk10) == 0x10, "Struct_140d12190 layout");
 static_assert(offsetof(Struct_140d12190, unk11) == 0x11, "Struct_140d12190 layout");

@@ -9,8 +9,8 @@ extern "C" void GRefCountNTSImpl_Release(long long);  // 140cf3270
 
 extern "C" long long* sub_140dd5d60(GFxIMEManager* self, s64 movie /* src: GUESS (medium) */) {
     Struct_140dd3dc0* result = (Struct_140dd3dc0*)self->pImpl;
-    if (movie != (long long)result->unk00) {
-        if (result->unk00) {
+    if (movie != (long long)result->movieRoot) {
+        if (result->movieRoot) {
             ((void (*)(void*))self->vtbl->OnFinalize)(self);
             Struct_140dd3650* impl = (Struct_140dd3650*)self->pImpl;
             s64 unk08 = (long long)impl->unk08;
@@ -23,9 +23,9 @@ extern "C" long long* sub_140dd5d60(GFxIMEManager* self, s64 movie /* src: GUESS
         if (oldWindow)
             GRefCountNTSImpl_Release(oldWindow);
         reloadedImpl->unk08 = 0;
-        reloadedImpl->unk00 = 0;
+        reloadedImpl->movie = 0;
         result = (Struct_140dd3dc0*)self->pImpl;
-        *(long long*)&result->unk00 = movie;
+        *(long long*)&result->movieRoot = movie;
     }
     return (long long*)result;
 }

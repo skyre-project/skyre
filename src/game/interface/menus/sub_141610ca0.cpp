@@ -54,10 +54,10 @@ struct ScopedStr {
 extern "C" int sub_141610ca0(Struct_141610ca0* self /* src: GUESS (medium) */, char key /* src: GUESS (medium) */) {
     // 8 = backspace: remove the character before the cursor
     if (key == 8) {
-        int cursor = self->unk30;  // src: GUESS (high)
+        int cursor = self->cursorIndex;  // src: GUESS (high)
         if (cursor > 0) {
             int newCursor = cursor - 1;  // src: GUESS (high)
-            self->unk30 = newCursor;
+            self->cursorIndex = newCursor;
             size_t cursorIdx = (size_t)(ptrdiff_t)newCursor;  // src: GUESS (high)
             size_t* sizePtr = &self->unk10;  // src: GUESS (medium)
             size_t length = *sizePtr;  // src: GUESS (medium)
@@ -91,15 +91,15 @@ extern "C" int sub_141610ca0(Struct_141610ca0* self /* src: GUESS (medium) */, c
         if (length != 0) {
             ScopedStr tmp;  // src: GUESS (medium)
             std_string_push_back(&tmp.s, key);
-            std_string_insert_size_type_const_string(self, (size_t)(ptrdiff_t)self->unk30, &tmp.s);
-            ++self->unk30;
+            std_string_insert_size_type_const_string(self, (size_t)(ptrdiff_t)self->cursorIndex, &tmp.s);
+            ++self->cursorIndex;
         } else {
             std_string_push_back(self, key);
-            ++self->unk30;
+            ++self->cursorIndex;
         }
-        float diff = self->unk28 - self->unk20;  // src: GUESS (medium)
+        float diff = self->scrollOffset - self->unk20;  // src: GUESS (medium)
         if (diff < (float)UI_textField_CursorX(self))
-            self->unk28 = self->unk28 + kFloat_400;
+            self->scrollOffset = self->scrollOffset + kFloat_400;
     }
     return 1;
 }

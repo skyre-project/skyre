@@ -32,13 +32,13 @@ void ActorValueStorage::ClearData() {
     SKD_FN(1406e3dc0);
     Struct_1406e2c00* self /* src: GUESS (high) */ = (Struct_1406e2c00*)this;
     TagScope tag(0x68);  // src: GUESS (low) RAII guard for the 0x68 TLS tag
-    if (self->unk18) {
+    if (self->modifiers) {
         BSReadWriteLock_LockForWrite(AVLock);
-        Opaque_1406e3dc0_ref* ref = (Opaque_1406e3dc0_ref*)self->unk18;  // src: GUESS (medium) ref held at +0x18
+        Opaque_1406e3dc0_ref* ref = (Opaque_1406e3dc0_ref*)self->modifiers;  // src: GUESS (medium) ref held at +0x18
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(ref, false);
-        self->unk18 = 0;
+        self->modifiers = 0;
         BSReadWriteLock_UnlockForWrite(AVLock);
     }
     BSFixedString_write(&self->unk10[0], str_Empty_19);

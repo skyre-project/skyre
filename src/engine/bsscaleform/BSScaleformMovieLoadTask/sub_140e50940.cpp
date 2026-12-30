@@ -48,7 +48,7 @@ extern "C" void sub_140e50940(GVClass_141a3f438* task /* src: GUESS (high) */) {
         GFxTextHighlighter_FreeHighlighter(handle, *flagIter++);
         --remaining;
     } while (remaining);
-    GFxTextParagraph_TextBuffer_Free(&(task->unk28), (task->unk20));
+    GFxTextParagraph_TextBuffer_Free(&(task->textBuffer), (task->allocator));
     DestroyEntryArray(&((Struct_140e50940_task*)task)->unk48);
     int* holder = (int*)task->unk40;  // src: GUESS (medium)
     if (holder) {
@@ -59,7 +59,7 @@ extern "C" void sub_140e50940(GVClass_141a3f438* task /* src: GUESS (high) */) {
         }
     }
     EmptyFunction_3b7a0();
-    Opaque_140e50940_owned* owned = (Opaque_140e50940_owned*)(task->unk20);  // src: GUESS (low)
+    Opaque_140e50940_owned* owned = (Opaque_140e50940_owned*)(task->allocator);  // src: GUESS (low)
     if (owned)
         GRefCountNTSImpl_Release(owned);
     int* refCounted = (int*)task->unk10;  // src: GUESS (medium)

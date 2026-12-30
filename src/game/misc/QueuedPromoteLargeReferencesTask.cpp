@@ -141,10 +141,10 @@ QueuedPromoteLargeReferencesTask* QueuedPromoteLargeReferencesTask::Construct(TE
     *(void**)this = vtbl_1417eeea8;
     this->refCount = 0;
     this->taskState = 0;
-    *(long long*)&this->unk10 = 0;
+    *(long long*)&this->priority = 0;
     _InterlockedIncrement(&g_QueuedReference_AttachDistant3D_data);
     // Clear bits 16-23 of the word at +0x10, then set bit 17.
-    *(uint64_t*)&this->unk10 = (*(uint64_t*)&this->unk10 & 0xFFFFFFFFFF00FFFFULL) + 0x20000ULL;
+    *(uint64_t*)&this->priority = (*(uint64_t*)&this->priority & 0xFFFFFFFFFF00FFFFULL) + 0x20000ULL;
     // Vtable is swapped twice more as each base constructor finishes.
     *(void**)this = vtbl_1417fe698;
     BSTArrayHeapAllocator_ctor((char*)&this->refDataArray);
@@ -187,7 +187,7 @@ long long QueuedPromoteLargeReferencesTask::Finish_140293f50() {
     if (this)
         _InterlockedIncrement((volatile long*)&this->refCount);
     SynchronizedPriorityQueue* entryTable = ioManager->postProcessQueue;  // src: GUESS (medium)
-    unsigned int tableIdx = (this->unk10) >> 16;  // src: GUESS (medium)
+    unsigned int tableIdx = (this->priority) >> 16;  // src: GUESS (medium)
     SynchronizedQueue* slotEntry = (SynchronizedQueue*)((char**)entryTable->queues)[(unsigned char)tableIdx];  // src: GUESS (medium)
     Struct_140293f50_guardObj* guardHolder;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor((void**)&guardHolder, (volatile unsigned long*)&slotEntry->queueLock);

@@ -23,17 +23,17 @@ struct Struct_140eab4e0_page_el {
 }
 extern "C" void sub_140eab4e0(Struct_140eab040* p /* src: GUESS (medium) */) {
     Struct_140eab040* shape = p;  // src: GUESS (medium) (a1 in the decompile)
-    uint64_t pathCount = shape->unk08;  // src: GUESS (medium) (count at +8)
+    uint64_t pathCount = shape->contourCount;  // src: GUESS (medium) (count at +8)
     uint64_t pathIdx = 0;  // src: GUESS (medium)
-    *(int*)&shape->unkB0 = 0x7FFF7FFF;
+    *(int*)&shape->minX = 0x7FFF7FFF;
     short minX = 0x7FFF;  // src: GUESS (medium) (running min x)
-    *(unsigned int*)&shape->unkB4 = 0x80018001u;
+    *(unsigned int*)&shape->maxX = 0x80018001u;
     short maxX = 0x8001;  // src: GUESS (medium) (running max x)
     short minY = 0x7FFF;  // src: GUESS (medium) (running min y)
     short maxY = 0x8001;  // src: GUESS (medium) (running max y)
     short maxXOut = 0;  // src: GUESS (medium) (max x written to the box)
     if (pathCount) {
-        char* pathTable = (char*)shape->unk20;  // src: GUESS (medium)
+        char* pathTable = (char*)shape->contourPages;  // src: GUESS (medium)
         do {
             uint64_t slot = pathIdx & 0xF;  // src: GUESS (medium)
             char* pathPage = *ARRAY_ELEMENT(char*, pathTable, (pathIdx >> 4));  // src: GUESS (medium)
@@ -41,7 +41,7 @@ extern "C" void sub_140eab4e0(Struct_140eab040* p /* src: GUESS (medium) */) {
             if (pointCount > 2) {
                 unsigned firstPoint = *(unsigned*)&((Struct_140eab4e0_pathPage_el*)pathPage)[slot].firstPoint;  // src: GUESS (medium)
                 size_t remaining = pointCount;  // src: GUESS (medium)
-                char* pointPages = (char*)shape->unk40;  // src: GUESS (medium)
+                char* pointPages = (char*)shape->pointPages;  // src: GUESS (medium)
                 unsigned lastPoint = firstPoint + pointCount - 1;  // src: GUESS (medium)
                 int prevPackedPt = *ARRAY_ELEMENT(int, (*ARRAY_ELEMENT(char*, pointPages, (lastPoint >> 6))), (lastPoint & 0x3F));  // src: GUESS (medium)
                 uint64_t pointIdx = firstPoint;  // src: GUESS (medium)
@@ -72,15 +72,15 @@ extern "C" void sub_140eab4e0(Struct_140eab040* p /* src: GUESS (medium) */) {
                     area += cross;
                     --remaining;
                 } while (remaining);
-                if (minX < (short)shape->unkB0 || minY < (short)shape->unkB2 || maxXOut > (short)shape->unkB4 || maxY > (short)shape->unkB6) {
-                    shape->unkB0 = minX;
-                    shape->unkB2 = minY;
-                    shape->unkB4 = maxXOut;
-                    shape->unkB6 = maxY;
-                    shape->unkB8 = (area > 0) + 1;  // winding class
+                if (minX < (short)shape->minX || minY < (short)shape->minY || maxXOut > (short)shape->maxX || maxY > (short)shape->maxY) {
+                    shape->minX = minX;
+                    shape->minY = minY;
+                    shape->maxX = maxXOut;
+                    shape->maxY = maxY;
+                    shape->windingDirection = (area > 0) + 1;  // winding class
                 }
             }
-            pathTable = (char*)shape->unk20;
+            pathTable = (char*)shape->contourPages;
             ++pathIdx;
         } while (pathIdx < pathCount);
     }

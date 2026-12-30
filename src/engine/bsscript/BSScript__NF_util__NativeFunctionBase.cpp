@@ -231,7 +231,7 @@ unsigned BSScript__NF_util__NativeFunctionBase::Call(long long* stackRef /* src:
     }
     unsigned long long resultVar[2] = {0, 0};  // src: GUESS (high)  result Variant
     unsigned long long argVar[2] = {0, 0};  // src: GUESS (high)  argument Variant
-    Struct_1414a9c10_frame* frame = (Struct_1414a9c10_frame*)*(char**)&((Struct_14149e920*)(*stackRef))->unk60;  // src: GUESS (medium)  frame object from the stack
+    Struct_1414a9c10_frame* frame = (Struct_1414a9c10_frame*)*(char**)&((Struct_14149e920*)(*stackRef))->topFrame;  // src: GUESS (medium)  frame object from the stack
     BSScript_Variable_Assign(argVar, &frame->unk28);
     if (!this->HasStub()) {
         crt_sprintf_s_18990(serrorStr, 0x400, "Cannot call native function %s because the binding is NULL", (const char*)this->_name.data);

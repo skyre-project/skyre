@@ -260,7 +260,7 @@ unsigned BSJobs__JobListLocal::RunJobsInternal(unsigned unused2 /* src: GUESS (h
     long prevFlags;  // src: GUESS (medium) -- flags value returned by CAS
     unsigned resultBits;  // src: GUESS (low) -- temporary for result bits
 
-    if (cursor[2] != self->unkA0)
+    if (cursor[2] != self->generation)
         return 0x20;
     if (limited)
         runsLeft = self->unkC0;
@@ -275,7 +275,7 @@ unsigned BSJobs__JobListLocal::RunJobsInternal(unsigned unused2 /* src: GUESS (h
         entryIndex = cursor[4];
         if (entryIndex > head)
             break;
-        entryTag = ((Struct_140ebc170_unk00_el*)self->unk00)[entryIndex].jobArgument;
+        entryTag = ((Struct_140ebc170_unk00_el*)self->jobs)[entryIndex].jobArgument;
         if (entryTag == BSJobs_JobListLocal_JOB_SIGNAL)
             ++cursor[3];
         else if (entryTag == BSJobs_JobListLocal_JOB_SYNCHRONIZE)
@@ -285,18 +285,18 @@ unsigned BSJobs__JobListLocal::RunJobsInternal(unsigned unused2 /* src: GUESS (h
     LABEL_10:
         if (entryIndex == expectedHead &&
             _InterlockedCompareExchange64((volatile long long*)&self->currentJob, expectedHead + 1, expectedHead) == cursor[5]) {
-            (*(FunctionPointer<void(void*)>*)&((Struct_140ebc170_entry*)self->unk00)[cursor[4]].unk00)(((Struct_140ebc170_entry*)self->unk00)[cursor[4]].unk08);
+            (*(FunctionPointer<void(void*)>*)&((Struct_140ebc170_entry*)self->jobs)[cursor[4]].unk00)(((Struct_140ebc170_entry*)self->jobs)[cursor[4]].unk08);
             lastRun = runsLeft-- == 1;
             done |= lastRun;
             result |= 1u;
-            if (_InterlockedExchangeAdd64((volatile long long*)&((void**)self->unk18)[cursor[3]],
+            if (_InterlockedExchangeAdd64((volatile long long*)&((void**)self->signalCounts)[cursor[3]],
                                           0xFFFFFFFFFFFFFFFFull) == 1 &&
                 cursor[3] == self->unk28 - 1) {
                 eventPtr = (HANDLE*)self->eventFlag;
                 if (eventPtr)
                     SetEvent(*eventPtr);
                 done = 1;
-                _InterlockedDecrement64(&((volatile long long*)((Struct_140ebc170_self_h*)self)->activeCounts)[self->unkC8]);
+                _InterlockedDecrement64(&((volatile long long*)((Struct_140ebc170_self_h*)self)->activeCounts)[self->activeCountIndex]);
                 result |= 2u;
             }
         }
@@ -314,7 +314,7 @@ TAG_RELEASE:
             slotIndex = (unsigned)(cursor[3] - 1);
             flags = (volatile long*)&((unsigned*)self->unk48)[slotIndex];
             flagsValue = *flags & 0x7FFFFFFF;
-            if (((void**)self->unk18)[slotIndex])
+            if (((void**)self->signalCounts)[slotIndex])
                 break;
             prevFlags = _InterlockedCompareExchange(flags, flagsValue | 0x80000000, flagsValue);
             if (prevFlags < 0)
@@ -410,8 +410,8 @@ void* BSJobs__JobListLocal::JobListLocal(void* internName /* src: GUESS (medium)
 unsigned BSJobs__JobListLocal::Reset() {
     SKD_FN(140ebe4f0);
     Struct_140ebc070* self = (Struct_140ebc070*)this;
-    if ((unsigned char)(self->unkD0 >> 4) & 1) {
-        BSTArray_Assign_bcb40(&self->unk30[0], &self->unk18);
+    if ((unsigned char)(self->jobListFlags >> 4) & 1) {
+        BSTArray_Assign_bcb40(&self->unk30[0], &self->syncCounters);
         unsigned slotCount = self->unk58;  // src: GUESS (medium) element count of slot array
         if (slotCount) {
             unsigned* slot = (unsigned int*)self->unk48;  // src: GUESS (medium) per-slot dword array
@@ -423,19 +423,19 @@ unsigned BSJobs__JobListLocal::Reset() {
         }
     } else {
         _ReadWriteBarrier();
-        if (self->unk00) self->unk10 = 0;
-        if (self->unk18) self->unk28 = 0;
+        if (self->unk00) self->jobCount = 0;
+        if (self->syncCounters) self->syncCounterCount = 0;
         if (self->unk48) self->unk58 = 0;
-        self->unkD0 &= ~8u;
+        self->jobListFlags &= ~8u;
         self->unkA8 = 0;
         self->unkB8 = 0;
         self->unkC4 = 0;
     }
     ResetEvent((HANDLE)self->threadSignOffEvent);
-    unsigned flags = self->unkD0 & 0xfffffffbu;  // src: GUESS (high) flags word with bit 2 cleared
+    unsigned flags = self->jobListFlags & 0xfffffffbu;  // src: GUESS (high) flags word with bit 2 cleared
     self->unkC8 = 0;
     flags |= 3;
-    self->unkD0 = flags;
+    self->jobListFlags = flags;
     return flags;  // src: GUESS (low)
 }
 
@@ -455,37 +455,37 @@ void BSJobs__JobListLocal::Kick(void* sibling__p, char wait /* src: GUESS (mediu
     Struct_140ebbe30_sibling* sibling /* src: GUESS (medium) */ = (Struct_140ebbe30_sibling*)sibling__p;
     self->currentJob = 0;
     if (!self->unkCC) wait = 1;
-    self->unkD0 &= ~2u;
-    if (self->unk10) {
+    self->statusFlags &= ~2u;
+    if (self->jobCount) {
         unsigned* tlsSlot = &core1_tlsAllocTag;  // src: GUESS (high)
         unsigned savedTag = *tlsSlot;  // src: GUESS (high)
         *tlsSlot = 0x59;
-        if (!((self->unkD0 >> 3) & 1)) {
-            unsigned queued = self->unk10;  // src: GUESS (medium)
-            char* offsets = (char*)&self->unk18;  // src: GUESS (medium)
+        if (!((self->statusFlags >> 3) & 1)) {
+            unsigned queued = self->jobCount;  // src: GUESS (medium)
+            char* offsets = (char*)&self->signalCounts;  // src: GUESS (medium)
             {
                 Functor_140ebbe30 offsetFunctor(vtbl_1417e16e8, offsets);  // src: GUESS (low)
                 unsigned index = BSTArrayBase_AddUninitialized(&self->unk28, &offsetFunctor, self->unk20, 8);  // src: GUESS (medium)
                 if (index != 0xFFFFFFFFu) ((unsigned long long*)(*(char**)offsets))[index] = 0;
                 ((unsigned long long*)(*(char**)offsets))[index] = (unsigned)(queued - self->unkC4);
             }
-            if ((self->unkD0 >> 4) & 1) ((bool (*)(void* src, void* dst))BSTArray_Assign_bcb40)(offsets, &self->unk30[0]);
+            if ((self->statusFlags >> 4) & 1) ((bool (*)(void* src, void* dst))BSTArray_Assign_bcb40)(offsets, &self->unk30[0]);
             {
                 Functor_140ebbe30 markerFunctor(vtbl_1417e16e8, (char*)self);  // src: GUESS (low)
-                unsigned markerIndex = BSTArrayBase_AddUninitialized(&self->unk10, &markerFunctor, self->unk08, 0x10);  // src: GUESS (medium)
-                Struct_140ebbe30_marker* marker = &((Struct_140ebbe30_marker*)self->unk00)[(unsigned long long)markerIndex];  // src: GUESS (medium)
+                unsigned markerIndex = BSTArrayBase_AddUninitialized(&self->jobCount, &markerFunctor, self->unk08, 0x10);  // src: GUESS (medium)
+                Struct_140ebbe30_marker* marker = &((Struct_140ebbe30_marker*)self->jobs)[(unsigned long long)markerIndex];  // src: GUESS (medium)
                 marker->unk00 = (void*)EmptyFunction_bdea0;
                 marker->unk08 = BSJobs_JobListLocal_JOB_LIST_DONE;
             }
-            self->unkD0 |= 8;
+            self->statusFlags |= 8;
         }
         *tlsSlot = savedTag;
         if (sibling)
             *(void**)&self->unkA8 = &((unsigned long long*)sibling)[sibling->ringIndex + 0xE];
         else
             *(void**)&self->unkA8 = 0;
-        unsigned ringIndex = (self->unkC8 + 1) & 3;  // src: GUESS (medium)
-        self->unkC8 = ringIndex;
+        unsigned ringIndex = (self->activeCountIndex + 1) & 3;  // src: GUESS (medium)
+        self->activeCountIndex = ringIndex;
         ((unsigned long long*)((Struct_140ebbe30_self_h*)self)->activeCounts)[ringIndex] = 1;
         if (!wait) {
             BSResource_WorkerGroup_Run(self);
@@ -493,7 +493,7 @@ void BSJobs__JobListLocal::Kick(void* sibling__p, char wait /* src: GUESS (mediu
         }
         Rec rec;  // src: GUESS (medium)
         rec.p = 0;
-        rec.a = self->unkA0;
+        rec.a = self->generation;
         rec.b = 0;
         rec.c = 0;
         rec.flag = wait;
@@ -518,8 +518,8 @@ void BSJobs__JobListLocal::Kick(void* sibling__p, char wait /* src: GUESS (mediu
 void BSJobs__JobListLocal::Wait() {
     SKD_FN(140ebc070);
     Struct_140ebc070* self = (Struct_140ebc070*)this;
-    if (self->unk10 != 0) {
-        if ((self->unkD0 & 2) != 0 || self->unk28 == 0) return;
+    if (self->jobCount != 0) {
+        if ((self->jobListFlags & 2) != 0 || self->syncCounterCount == 0) return;
         unsigned int tid = BSJobs_GetThreadIndexForId(GetCurrentThreadId());  // src: GUESS (medium) thread index from TLS id
         BSJobs__JobThread* slot;  // src: GUESS (medium) per-thread worker slot, null when index out of range
         if (tid >= g_InitJobThreads_int)
@@ -527,8 +527,8 @@ void BSJobs__JobListLocal::Wait() {
         else
             slot = &((BSJobs__JobThread*)g_BSJobs_JobThread)[tid];
         for (;;) {
-            unsigned int cnt = self->unk28;  // src: GUESS (high) queue entry count
-            s64* q = cnt ? (long long*)&((void**)self->unk18)[(cnt - 1)] : 0;  // src: GUESS (medium) last queued counter
+            unsigned int cnt = self->syncCounterCount;  // src: GUESS (high) queue entry count
+            s64* q = cnt ? (long long*)&((void**)self->syncCounters)[(cnt - 1)] : 0;  // src: GUESS (medium) last queued counter
             if (*q <= 0) break;
             if (slot && bJoblistActiveWait_General)
                 slot->ProcessJobQueue((char*)self);
@@ -540,5 +540,5 @@ void BSJobs__JobListLocal::Wait() {
             WaitForSingleObjectEx((void*)self->threadSignOffEvent, 0xFFFFFFFFu, 0);
         ((void (*)(Struct_140ebc070*))BSJobs_JobListLocal_Reset)(self);
     }
-    self->unkD0 |= 2u;
+    self->jobListFlags |= 2u;
 }

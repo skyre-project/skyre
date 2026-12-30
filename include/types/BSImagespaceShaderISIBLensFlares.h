@@ -73,7 +73,7 @@ static_assert(offsetof(BSImagespaceShaderISIBLensFlares, effectParams) == 0xB8, 
 static_assert(offsetof(BSImagespaceShaderISIBLensFlares, effectTextures) == 0xD0, "BSImagespaceShaderISIBLensFlares layout");
 static_assert(offsetof(BSImagespaceShaderISIBLensFlares, effectInputs) == 0xE8, "BSImagespaceShaderISIBLensFlares layout");
 static_assert(offsetof(BSImagespaceShaderISIBLensFlares, effectOutput) == 0x100, "BSImagespaceShaderISIBLensFlares layout");
-static_assert(offsetof(BSImagespaceShaderISIBLensFlares, unk88) == 0x118, "BSImagespaceShaderISIBLensFlares layout");
+static_assert(offsetof(BSImagespaceShaderISIBLensFlares, usesDynamicResolution) == 0x118, "BSImagespaceShaderISIBLensFlares layout");
 static_assert(offsetof(BSImagespaceShaderISIBLensFlares, pad89) == 0x119, "BSImagespaceShaderISIBLensFlares layout");
 static_assert(offsetof(BSImagespaceShaderISIBLensFlares, pad8A) == 0x11A, "BSImagespaceShaderISIBLensFlares layout");
 static_assert(offsetof(BSImagespaceShaderISIBLensFlares, pad8C) == 0x11C, "BSImagespaceShaderISIBLensFlares layout");

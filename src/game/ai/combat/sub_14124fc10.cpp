@@ -34,29 +34,29 @@ extern "C" char BSNavmeshObstacleCutter_IsPointInOverlappedArea(void* list /* sr
 
 extern "C" char* sub_14124fc10(Struct_14124b080* self /* src: GUESS (medium) */, unsigned short nodeType /* src: GUESS (low) */, char flagA /* src: GUESS (low) */, char flagB /* src: GUESS (low) */, char flagC /* src: GUESS (low) */) {
     Struct_14124fc10* pool = self->unk08;  // src: GUESS (medium)
-    Struct_14124fc10_node* curBlock = (Struct_14124fc10_node*)pool->unk18;  // src: GUESS (medium)
+    Struct_14124fc10_node* curBlock = (Struct_14124fc10_node*)pool->currentBlock;  // src: GUESS (medium)
     Struct_14124fc10_node* node;  // src: GUESS (medium)
-    if (!curBlock || (node = (Struct_14124fc10_node*)pool->unk28, (char*)node == (char*)&curBlock->nextBlock)) {
+    if (!curBlock || (node = (Struct_14124fc10_node*)pool->nextSlot, (char*)node == (char*)&curBlock->nextBlock)) {
         // current block is full or missing: take a free block or allocate a new one
-        node = (Struct_14124fc10_node*)pool->unk20;
+        node = (Struct_14124fc10_node*)pool->freeBlocks;
         if (node)
-            pool->unk20 = node->nextBlock;
+            pool->freeBlocks = node->nextBlock;
         else {
             node = (Struct_14124fc10_node*)AllocateFromScrapHeap((char*)pool, (char*)0x808);  // src: GUESS (low)
         }
         node->nextBlock = 0;
-        *(char**)pool->unk10 = (char*)node;
-        pool->unk10 = &node->nextBlock;
+        *(char**)pool->tailLink = (char*)node;
+        pool->tailLink = &node->nextBlock;
         {
-            bool wasEmpty = pool->unk30 == nullptr;  // src: GUESS (medium)
-            pool->unk18 = node;
-            pool->unk28 = node;
+            bool wasEmpty = pool->firstItem == nullptr;  // src: GUESS (medium)
+            pool->currentBlock = node;
+            pool->nextSlot = node;
             if (wasEmpty)
-                pool->unk30 = node;
+                pool->firstItem = node;
         }
     }
-    ++pool->unk38;
-    pool->unk28 = &node->nodes;
+    ++pool->count;
+    pool->nextSlot = &node->nodes;
     node->flagC = flagC;
     node->nodeType = nodeType;
     node->flagA = flagA;

@@ -97,12 +97,12 @@ extern "C" void sub_140d69610(GASFnCall* call /* src: GUESS (medium) */) {
         Struct_140d0cd70* res = (Struct_140d0cd70*)call->Result;  // src: GUESS (confidence: low) (read off the code: res -> Struct_140d0cd70)
         Struct_140d69610_env* env = (Struct_140d69610_env*)call->Env;
         Struct_140d69610_sc* sc = (Struct_140d69610_sc*)env->stringContext;
-        if (res->unk00 >= 5u) {
+        if (res->valueType >= 5u) {
             GASValue_DropRefs(res);
         }
-        res->unk00 = 5;
+        res->valueType = 5;
         Struct_140d69610_emptyStr* emptyStr = (Struct_140d69610_emptyStr*)sc->emptyStr;
-        res->unk08 = emptyStr;
+        res->payload = emptyStr;
         ++emptyStr->refCount;
     } else {
         StringBuffer buf;
@@ -116,18 +116,18 @@ extern "C" void sub_140d69610(GASFnCall* call /* src: GUESS (medium) */) {
 
         GASEnvironment* env2 = call->Env;
         Struct_140d12200* stringContext = (Struct_140d12200*)(*(int64_t*)&env2->StringContext_pContext);
-        Struct_140cf4d20* strNode = (Struct_140cf4d20*)GASStringManager_CreateStringNode_0a130(stringContext->unk4F8, strData, strLen);
-        ++strNode->unk10;
+        Struct_140cf4d20* strNode = (Struct_140cf4d20*)GASStringManager_CreateStringNode_0a130(stringContext->stringManager, strData, strLen);
+        ++strNode->refCount;
 
         Struct_140d0cd70* res = (Struct_140d0cd70*)call->Result;
-        if (res->unk00 >= 5u) {
+        if (res->valueType >= 5u) {
             GASValue_DropRefs(res);
         }
-        res->unk00 = 5;
-        res->unk08 = strNode;
+        res->valueType = 5;
+        res->payload = strNode;
 
-        int rc = strNode->unk10 - 1;
-        strNode->unk10 = rc;
+        int rc = strNode->refCount - 1;
+        strNode->refCount = rc;
         if (rc == 0) {
             GASStringNode_ReleaseNode(strNode);
         }

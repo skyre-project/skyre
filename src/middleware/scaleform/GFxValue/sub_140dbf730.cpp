@@ -75,12 +75,12 @@ extern "C" long long sub_140dbf730(Struct_140dbf730_a1* self, GRefCountCollector
                 --*rc;
                 if (((result->refCount) >> 27 & 1) == 0) {
                     Struct_140dbf730* node = (Struct_140dbf730*)result;
-                    *(long long*)&node->unk18 = (long long)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
-                    node->unk08 = (char*)prcc->pLastPtr->pNext;
+                    *(long long*)&node->prev = (long long)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
+                    node->next = (char*)prcc->pLastPtr->pNext;
                     *(long long*)&((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev = (long long)result;
                     *(long long*)(char**)&prcc->pLastPtr->pNext = (long long)result;
                     prcc->pLastPtr = (GRefCountBaseGC_323*)result;
-                    node->unk10 |= 0x8000000u;
+                    node->refCountAndFlags |= 0x8000000u;
                 }
             }
         }

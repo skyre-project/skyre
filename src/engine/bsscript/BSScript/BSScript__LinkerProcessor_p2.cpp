@@ -1036,16 +1036,16 @@ unsigned char BSScript__LinkerProcessor::ConvertStaticFunctions(Struct_1414dff80
     SKD_FN(1414e07c0);
     Struct_1414e07c0_outMap* outMap /* src: GUESS (medium) */ = (Struct_1414e07c0_outMap*)outMap__p;
     BSScript__LinkerProcessor* ctx = this;  // src: GUESS (low)
-    BSScrapHashTable_Allocate(&outMap->staticFunctions, scriptObj->unk10C - scriptObj->unk110);
+    BSScrapHashTable_Allocate(&outMap->staticFunctions, scriptObj->staticFunctionCapacity - scriptObj->unk110);
     unsigned char allLinked = 1;  // src: GUESS (medium)
     long long foundFn = 0;  // src: GUESS (medium)
     long long* it = 0;  // src: GUESS (medium)
     unsigned long long end = 0;  // src: GUESS (medium)
-    long long table = scriptObj->unk128;  // src: GUESS (medium)
+    long long table = scriptObj->staticFunctionEntries;  // src: GUESS (medium)
     if (table) {
-        end = table + 0x18LL * scriptObj->unk10C;
+        end = table + 0x18LL * scriptObj->staticFunctionCapacity;
         char found = 0;  // src: GUESS (low)
-        it = (long long*)*(long long*)&scriptObj->unk128;
+        it = (long long*)*(long long*)&scriptObj->staticFunctionEntries;
         do {
             if ((unsigned long long)it >= end) break;
             if (((Struct_1414e07c0_it*)it)->next)
@@ -1055,8 +1055,8 @@ unsigned char BSScript__LinkerProcessor::ConvertStaticFunctions(Struct_1414dff80
         } while (!found);
     }
     for (;;) {
-        long long tableBegin = scriptObj->unk128;  // src: GUESS (low)
-        long long tableEnd = tableBegin ? tableBegin + 0x18LL * scriptObj->unk10C : 0LL;  // src: GUESS (low)
+        long long tableBegin = scriptObj->staticFunctionEntries;  // src: GUESS (low)
+        long long tableEnd = tableBegin ? tableBegin + 0x18LL * scriptObj->staticFunctionCapacity : 0LL;  // src: GUESS (low)
         if (it == (long long*)tableEnd) break;
         FixStr fnName;  // src: GUESS (medium)
         Struct_1414e07c0_funcEntry* funcEntry = 0;  // src: GUESS (low)
@@ -1075,7 +1075,7 @@ unsigned char BSScript__LinkerProcessor::ConvertStaticFunctions(Struct_1414dff80
                 do {
                     if ((unsigned)idx >= scriptObj->unk48) break;
                     Struct_1414e07c0_candidate* candidate = (Struct_1414e07c0_candidate*)((long long*)scriptObj->unk38)[idx];  // src: GUESS (low)
-                    if (candidate->objectName == scriptObj->unk80 && candidate->stateName == sEmptyStateNameC_3 &&
+                    if (candidate->objectName == scriptObj->className && candidate->stateName == sEmptyStateNameC_3 &&
                         (const char*)candidate->functionName == fnName.p && candidate->functionType == funcEntry->functionType) {
                         matched = 1;
                         foundFn = (long long)candidate + 0x20;
@@ -1086,13 +1086,13 @@ unsigned char BSScript__LinkerProcessor::ConvertStaticFunctions(Struct_1414dff80
             }
             long long prevFound = foundFn;  // src: GUESS (low)
             foundFn = 0;
-            linked = BSScript_UnlinkedTypes_Function_ConvertFunction(funcEntry, (BSScript__UnlinkedTypes__Object*)scriptObj, &scriptObj->unk80, &sEmptyStateNameC_3, &fnName, 0, &convertFn, (void*)prevFound, (BSScript__ErrorLogger*)ctx->errorHandler, &linkedFunc);
+            linked = BSScript_UnlinkedTypes_Function_ConvertFunction(funcEntry, (BSScript__UnlinkedTypes__Object*)scriptObj, &scriptObj->className, &sEmptyStateNameC_3, &fnName, 0, &convertFn, (void*)prevFound, (BSScript__ErrorLogger*)ctx->errorHandler, &linkedFunc);
         }
         if (linked) {
             if (allLinked && linkedFunc) BSTHashMap_Insert_e26e0(&outMap->staticFunctionMap, &fnName, &linkedFunc, &tmp);  // src: GUESS (low)
         } else {
             char buf[0x400 + 0x48];  // src: GUESS (low)
-            crt_sprintf_s_18990(buf, 0x400, str_ErrorUnableToLinkTypesAssociatedWithStatic, fnName.p, (const char*)scriptObj->unk80);
+            crt_sprintf_s_18990(buf, 0x400, str_ErrorUnableToLinkTypesAssociatedWithStatic, fnName.p, (const char*)scriptObj->className);
             ((void (*)(BSScript__ErrorLogger* log, void* msg, unsigned int sev))BSScript_ErrorLogger_PostError_99d90)((BSScript__ErrorLogger*)ctx->errorHandler, buf, 2);
             allLinked = 0;
         }
@@ -1189,7 +1189,7 @@ unsigned char BSScript__LinkerProcessor::ConvertState(Struct_1414dff80* classInf
                 0x400ULL,
                 "Error: State \"%s\" missing from unlinked class \"%s\".",
                 *stateNamePtr,
-                (const char*)classInfo->unk80);
+                (const char*)classInfo->className);
             BSScript_ErrorLogger_PostError_99d90((char*)self_->errorHandler, errBuf1, 2u);
             ok = 0;
         }
@@ -1274,7 +1274,7 @@ unsigned char BSScript__LinkerProcessor::ConvertState(Struct_1414dff80* classInf
     }
 
     if ((u64*)cur != endPtr) {
-        long long* classNamePtr = (long long*)&classInfo->unk80;
+        long long* classNamePtr = (long long*)&classInfo->className;
         int* tlsEpoch = &boot_tls2a08;
         while (1) {
             const char* fnName = nullptr;
@@ -1332,7 +1332,7 @@ unsigned char BSScript__LinkerProcessor::ConvertState(Struct_1414dff80* classInf
                         if (idx >= classInfo->unk48)
                             break;
                         Struct_1414e0a70_item* item = (Struct_1414e0a70_item*)((long long*)classInfo->unk38)[idx];
-                        if (item->objectName == *classNamePtr && (const char*)item->stateName == *stateNamePtr && (const char*)item->functionName == curFnName && item->functionType == fnData->unk14) {
+                        if (item->objectName == *classNamePtr && (const char*)item->stateName == *stateNamePtr && (const char*)item->functionName == curFnName && item->functionType == fnData->functionType) {
                             matched = 1;
                             debugInfo = (long long*)((long long)item + 0x20);
                         }
@@ -1405,7 +1405,7 @@ unsigned char BSScript__LinkerProcessor::ConvertState(Struct_1414dff80* classInf
                         ++nextCur;
                 } while (!foundNext);
                 stateNamePtr = stateNameArg;
-                classNamePtr = (long long*)&classInfo->unk80;
+                classNamePtr = (long long*)&classInfo->className;
             }
 
             cur = (Struct_1414e0a70_cur*)nextCur;
@@ -1449,7 +1449,7 @@ unsigned char BSScript__LinkerProcessor::ConvertFunction(void* aUnlinkedClass__p
             if (index >= count)
                 break;
             Struct_1414e1310_entry* entry = (Struct_1414e1310_entry*)((char**)aUnlinkedClass->entries)[(size_t)index];  // src: GUESS (medium) current table entry
-            if (entry->objectName == aUnlinkedClass->name && entry->stateName == (void*)asStateName->data && entry->functionName == (void*)asName->data && entry->functionType == aFunction->unk14) {
+            if (entry->objectName == aUnlinkedClass->name && entry->stateName == (void*)asStateName->data && entry->functionName == (void*)asName->data && entry->functionType == aFunction->functionType) {
                 found = 1;
                 matchedData = (char*)&entry->matchedData;
             }

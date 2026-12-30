@@ -77,8 +77,8 @@ extern "C" void** sub_140ea0c90(GFxGlyphSlotQueue* self, GFxGlyphDynaSlot* from,
         GFxGlyphSlotQueue_releaseSlot(self, i);
         if ((char*)i != (char*)from) {
             char* unk10 = (char*)i->glyphNode;
-            *(void**)unk10 = self->unkC0;
-            self->unkC0 = unk10;
+            *(void**)unk10 = self->freeGlyphs;
+            self->freeGlyphs = unk10;
             ((Struct_140ea0c90_unk00*)i->prev)->next = i->next;
             *(void**)i->next = i->prev;
             --*(int*)&self->SlotQueueSize;
@@ -88,8 +88,8 @@ extern "C" void** sub_140ea0c90(GFxGlyphSlotQueue* self, GFxGlyphDynaSlot* from,
             }
             i->prevInBand->unk20 = i->nextInBand;
             i->nextInBand->unk18 = i->prevInBand;
-            i->prev = self->unk38;
-            self->unk38 = (GFxGlyphDynaSlot*)i;
+            i->prev = self->freeSlots;
+            self->freeSlots = (GFxGlyphDynaSlot*)i;
         }
         if ((char*)i == (char*)glyphDynaSlot)
             break;
@@ -100,10 +100,10 @@ extern "C" void** sub_140ea0c90(GFxGlyphSlotQueue* self, GFxGlyphDynaSlot* from,
     root->Rect_w = newWidth;
     ((Struct_140ea0c90_unk00*)from->pPrev)->next = from->pNext;
     *(void**)from->pNext = from->pPrev;
-    from->pNext = self->unk50;
+    from->pNext = self->slotQueueTail;
     from->pPrev = &self->SlotQueue;
-    void** result = (void**)self->unk50;
+    void** result = (void**)self->slotQueueTail;
     *result = from;
-    self->unk50 = from;
+    self->slotQueueTail = from;
     return result;
 }

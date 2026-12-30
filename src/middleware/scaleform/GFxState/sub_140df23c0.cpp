@@ -14,8 +14,8 @@ extern "C" void* GFxMeshCache_deleteMeshSet(void* self, void* node);  // 140df22
 
 extern "C" void* sub_140df23c0(GFxMeshCache* self) {
     void* result = &self->CacheQueue;
-    if ((char*)self->unk78 != (char*)&self->CacheQueue) {
-        Struct_140df23c0_v3* cachedMeshSet = (Struct_140df23c0_v3*)self->unk78;
+    if ((char*)self->cacheQueueTail != (char*)&self->CacheQueue) {
+        Struct_140df23c0_v3* cachedMeshSet = (Struct_140df23c0_v3*)self->cacheQueueTail;
         char* p = (char*)cachedMeshSet->unk20;
         result = p;
         if (!p[0x1d]) {

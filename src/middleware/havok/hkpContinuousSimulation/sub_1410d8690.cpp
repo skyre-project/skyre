@@ -164,7 +164,7 @@ extern "C" void sub_1410d8690(Struct_140b89660* sim /* src: GUESS (medium) */, O
         __m128* out = (__m128*)base;
         for (int i = 0; i < agentsIn->size; ++i) {
             Struct_1410d8690_x* x = (Struct_1410d8690_x*)agentsIn->data[i];
-            Struct_1410d8690_r* r = (Struct_1410d8690_r*)((char*)sim->unk18 + x->solverOffset);
+            Struct_1410d8690_r* r = (Struct_1410d8690_r*)((char*)sim->velocityAccumulators + x->solverOffset);
             out[0] = *(__m128*)r->linearVelocity;
             out[1] = *(__m128*)r->angularVelocity;
             out += 2;
@@ -190,7 +190,7 @@ extern "C" void sub_1410d8690(Struct_140b89660* sim /* src: GUESS (medium) */, O
                 bool doSwap = true;
                 if ((*(unsigned char*)(partnerNode->storageIndex + *(char**)flagBase) & 4) == 0) {
                     __declspec(align(16)) char velocities[0x100 * 4];
-                    int cnt = hkSolveGetToiViolatingConstraintVelocity(sim->unk08, e->b, sim->unk18, 0x100, velocities);
+                    int cnt = hkSolveGetToiViolatingConstraintVelocity(sim->unk08, e->b, sim->velocityAccumulators, 0x100, velocities);
                     if (sub_1410d8a10(((Struct_1410d8690_unk00*)sim->unk00)->velocityScale, e, velocities, cnt, solveCtx) == -1) {
                         doSwap = false;
                     } else {
@@ -224,7 +224,7 @@ extern "C" void sub_1410d8690(Struct_140b89660* sim /* src: GUESS (medium) */, O
         __m128* in = (__m128*)base;
         for (int i = 0; i < agentsIn->size; ++i) {
             Struct_1410d8690_x* x = (Struct_1410d8690_x*)agentsIn->data[i];
-            Struct_1410d8690_r* r = (Struct_1410d8690_r*)((char*)sim->unk18 + x->solverOffset);
+            Struct_1410d8690_r* r = (Struct_1410d8690_r*)((char*)sim->velocityAccumulators + x->solverOffset);
             *(__m128*)r->linearVelocity = in[0];
             *(__m128*)r->angularVelocity = in[1];
             in += 2;

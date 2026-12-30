@@ -310,11 +310,11 @@ void DescriptionBox::SetContent(void* text__p, char** tags /* src: GUESS (high) 
             margins.r = 1200.0f;
             margins.b = 80.0f;
             UI_tag_SetRect(tag, &margins);
-            Struct_14160b470* font = (Struct_14160b470*)(tag->unk58);
-            if (font->unkA8 != 60.0f) {
-                if (font->unkD8) GRefCountNTSImpl_Release(font->unkD8);
-                font->unkD8 = 0;
-                font->unkA8 = 60.0f;
+            Struct_14160b470* font = (Struct_14160b470*)(tag->label);
+            if (font->fontSize != 60.0f) {
+                if (font->cachedLayout) GRefCountNTSImpl_Release(font->cachedLayout);
+                font->cachedLayout = 0;
+                font->fontSize = 60.0f;
             }
             tag->SetText(txt);
             Struct_1415eaa20_vec* vec = (Struct_1415eaa20_vec*)((Struct_1415eaa20_parent*)parent)->tags;

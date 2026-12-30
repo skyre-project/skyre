@@ -9,10 +9,10 @@ extern "C" void* sub_141116bb0(hkpMoppCachedShapeMediator* self, hkpShapeContain
     hkpMoppCachedShapeMediator* p = self;
     *(unsigned int*)&p->memSizeAndFlags = 0x1ffff;
     (*(void**)p) = hkpMoppCachedShapeMediator_vftable;
-    p->unk1C = 0x80000000;
-    p->unk10 = 0;
+    p->childBoundsCapacity = 0x80000000;
+    p->childBounds = 0;
     p->unk18 = 0;
-    p->unk20 = shape;
+    p->shapeContainer = shape;
     p->unk28 = (*(const hkpShapeContainer_vtbl**)shape)->getNumChildShapes(shape);
     return self;
 }

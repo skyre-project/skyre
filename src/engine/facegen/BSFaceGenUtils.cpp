@@ -807,8 +807,8 @@ void BSFaceGenUtils::AddHeadPartOnActor(Actor* self_14043d490, BGSHeadPart* key 
             g_pMainShadowSceneNode->AddObject((NiAVObject*)headCopy);
         }
     }
-    list = (long long*)target->unk238;
-    count = target->unk240;
+    list = (long long*)target->headParts;
+    count = target->headPartCount;
     if (TESNPC_HasOverlays((char*)target)) {
         list = (long long*)TESNPC_GetBaseOverlays((long long)target);
         count = TESNPC_GetNumBaseOverlays((long long)target);
@@ -911,16 +911,16 @@ long long BSFaceGenUtils::InitFaceGenCoord(Struct_14043b4d0* record /* src: GUES
     SKD_FN(14043b460);
     Struct_14043b4d0* cur = record;  // src: GUESS (medium)
     // +0x18 holds a count and +0x1c a flag in each record
-    cur->unk18 = 0x32;
-    cur->unk1C = 1;
+    cur->rowCount = 0x32;
+    cur->columnCount = 1;
     ResizeUInt32Vector(record, 0x32, record);
     cur = (Struct_14043b4d0*)&record->unk20[0];
-    cur->unk18 = 0x1e;
-    cur->unk1C = 1;
+    cur->rowCount = 0x1e;
+    cur->columnCount = 1;
     ResizeUInt32Vector(cur, 0x1e, cur);
     cur = (Struct_14043b4d0*)&record->unk40;
-    cur->unk18 = 0x32;
-    cur->unk1C = 1;
+    cur->rowCount = 0x32;
+    cur->columnCount = 1;
     return ResizeUInt32Vector(cur, 0x32, cur);
 }
 
@@ -929,8 +929,8 @@ long long BSFaceGenUtils::InitFaceGenCoord(Struct_14043b4d0* record /* src: GUES
 void* BSFaceGenUtils::ResetFaceGenCoord(Struct_14043b4d0* self /* src: GUESS (medium) */) {
     SKD_FN(14043b4d0);
     Struct_14043b4d0* base = self;  // src: GUESS (medium)
-    base->unk18 = 0x32;
-    base->unk1C = 1;
+    base->rowCount = 0x32;
+    base->columnCount = 1;
     ((char* (*)(void*, unsigned long long, void*))ResizeUInt32Vector)(base, 0x32, base);
     base->unk38 = 0x1e;
     base->unk3C = 1;
@@ -938,7 +938,7 @@ void* BSFaceGenUtils::ResetFaceGenCoord(Struct_14043b4d0* self /* src: GUESS (me
     base->unk58 = 0x32;
     base->unk5C = 1;
     ((char* (*)(void*, unsigned long long, void*))ResizeUInt32Vector)(&base->unk40, 0x32, &base->unk40);
-    crt_memset(base->unk00, 0, 4ULL * (unsigned)((int)base->unk1C * (int)base->unk18));
+    crt_memset(base->valuesBegin, 0, 4ULL * (unsigned)((int)base->columnCount * (int)base->rowCount));
     return crt_memset(base->unk40, 0, 4ULL * (unsigned)(base->unk58 * base->unk5C));
 }
 
@@ -1128,7 +1128,7 @@ char* BSFaceGenUtils::GetAsNIFFile(char* apDest /* name src: FO4_PDB */, const c
     Struct_1401f2c80* dotPos = (Struct_1401f2c80*)crt_strrchr_a97fe(pathCopy, 0x2e);  // src: GUESS (high) last '.' in the copy (0x2e); strrchr-style lookup
     if (!dotPos)
         return 0;
-    dotPos->unk00 = 0;
+    dotPos->separatorChar = 0;
     crt_sprintf_s_18990(apDest, 0x104u, str_SSS, pathCopy, str_Empty_19, str_Nif);  // src: GUESS (low) sprintf_s-style format call
     return apDest;  // src: GUESS (low) the formatted output buffer
 }
@@ -1164,7 +1164,7 @@ char* BSFaceGenUtils::GetAsDDSFile(char* apDest /* name src: FO4_PDB */, const c
     if (!dotPos)
         return 0;
     // Truncate at the extension so the ".dds" suffix can be appended.
-    dotPos->unk00 = 0;
+    dotPos->separatorChar = 0;
     crt_sprintf_s_18990(apDest, 0x104, str_SSS, Destination, str_Empty_19, str_Dds);
     return apDest;
 }
@@ -1199,7 +1199,7 @@ char BSFaceGenUtils::VerifyFileOkay(void* Source__p, char mustVerify /* src: GUE
     strcpy_s(Destination, 0x104, (char*)Source);
     dot = (Struct_1401f2c80*)crt_strrchr_a97fe(Destination, 0x2e);
     if (dot) {
-        dot->unk00 = 0;
+        dot->separatorChar = 0;
         crt_sprintf_s_18990(Buffer, 0x104, str_SSS, Destination, str_Empty_19, str_Nif);
         nifPath = Buffer;
     }

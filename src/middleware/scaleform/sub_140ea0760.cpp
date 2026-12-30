@@ -16,11 +16,11 @@ static_assert(sizeof(Struct_140ea0760_mask) == 0x28, "Struct_140ea0760_mask layo
 }
 
 extern "C" void sub_140ea0760(Struct_140ea0760* cache, Struct_140ea29b0* dst, unsigned x, int y, unsigned w, unsigned h) {
-    if (cache->unk578 == nullptr) return;
+    if (cache->knockOutImage == nullptr) return;
     for (unsigned row = 0; row < h; ++row) {
-        Struct_140ea0760_mask* mask = (Struct_140ea0760_mask*)cache->unk578;
-        unsigned char* d = (unsigned char*)((unsigned long long)((row + (unsigned)y) * dst->unk1C) +
-                                            (unsigned long long)x + (unsigned long long)dst->unk20);
+        Struct_140ea0760_mask* mask = (Struct_140ea0760_mask*)cache->knockOutImage;
+        unsigned char* d = (unsigned char*)((unsigned long long)((row + (unsigned)y) * dst->pitch) +
+                                            (unsigned long long)x + (unsigned long long)dst->pixels);
         unsigned char* s = (unsigned char*)((unsigned long long)(mask->unk1C * row) +
                                             mask->unk20);
         for (unsigned i = 0; i < w; ++i) {

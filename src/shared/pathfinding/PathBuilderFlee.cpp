@@ -434,7 +434,7 @@ bool PathBuilderFlee::BuildFleePath(void** req /* src: GUESS (medium) */, char**
             }
         } else {
             Struct_140502030* out = (Struct_140502030*)*outPath;
-            out->unkA8 = out->unkA0 >= 2u;
+            out->unkA8 = out->pathPointCount >= 2u;
         }
     }
     return res;

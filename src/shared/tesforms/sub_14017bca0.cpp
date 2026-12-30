@@ -8,7 +8,7 @@ extern "C" long long sub_14017bca0(Struct_14017bca0* slot /* src: GUESS (medium)
 extern "C" long long sub_14017bca0(Struct_14017bca0* slot /* src: GUESS (medium) pointer slot holding the refcounted object */) {
     s64 result;
     try {
-        TESObjectREFR* refObj = (TESObjectREFR*)slot->unk00;  // src: GUESS (medium) ref-counted object pointed to by the slot
+        TESObjectREFR* refObj = (TESObjectREFR*)slot->reference;  // src: GUESS (medium) ref-counted object pointed to by the slot
         result = 0;
         if (refObj) {
             volatile long* refCount = (volatile long*)&refObj->_refCount;  // src: GUESS (medium) intrusive refcount at +0x28

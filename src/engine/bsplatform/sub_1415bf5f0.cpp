@@ -59,14 +59,14 @@ struct ScopedEntry {
 }  // namespace
 
 extern "C" void sub_1415bf5f0(Struct_1415bf5f0* self /* src: GUESS (medium) */, const EntryData* entry /* src: GUESS (medium) */) {
-    uint32_t entryCount = self->unkF0;  // src: GUESS (medium)
+    uint32_t entryCount = self->stringPairCount;  // src: GUESS (medium)
     uint32_t index = 0;  // src: GUESS (medium)
     if (entryCount) {
         for (;;) {
             int cmpResult;  // src: GUESS (medium)
             {
                 ScopedBSStr lhsStr(entry->first);  // src: GUESS (low)
-                const EntryData* entries = (const EntryData*)self->unkE0;  // src: GUESS (medium)
+                const EntryData* entries = (const EntryData*)self->stringPairs;  // src: GUESS (medium)
                 ScopedBSStr rhsStr(entries[index].first);  // src: GUESS (low)
                 const char* rhsText = rhsStr.c_str();  // src: GUESS (low)
                 const char* lhsText = lhsStr.c_str();  // src: GUESS (low)
@@ -78,10 +78,10 @@ extern "C" void sub_1415bf5f0(Struct_1415bf5f0* self /* src: GUESS (medium) */, 
             }
             if (!cmpResult)
                 return;
-            if (++index >= self->unkF0)
+            if (++index >= self->stringPairCount)
                 break;
         }
     }
     ScopedEntry newEntry(*entry);  // src: GUESS (medium)
-    AppendStringPairEntry(&self->unkE0, &newEntry);
+    AppendStringPairEntry(&self->stringPairs, &newEntry);
 }

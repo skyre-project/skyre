@@ -37,15 +37,15 @@ extern "C" void* sub_14108f110(hkAvoidBox* self /* src: GUESS (medium) */, unsig
         if (refObj && _InterlockedExchangeAdd(refObj + 2, -1) == 1) {
             (*(void (**)(volatile long*))(*(char**)refObj + 8))(refObj);
         }
-        *(int*)&self->unk138 = 0;
-        int cap = (int)self->unk13C;
+        *(int*)&self->collidableAreaCount = 0;
+        int cap = (int)self->areaCapacityAndFlags;
         if (cap >= 0) {
             unsigned int byteSize = (cap & 0x3FFFFFFF) * 4;
-            void* data = (void*)self->unk130;
+            void* data = (void*)self->collidableAreas;
             (*(void (**)(void*, void*, unsigned int))((Struct_14108f110_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(&hkContainerHeapAllocator_s_alloc, data, byteSize);
         }
-        *(void**)&self->unk130 = nullptr;
-        *(int*)&self->unk13C = 0x80000000;
+        *(void**)&self->collidableAreas = nullptr;
+        *(int*)&self->areaCapacityAndFlags = 0x80000000;
     }
 
     if (freeFlags & 1) {

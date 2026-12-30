@@ -25,7 +25,7 @@ extern "C" void GHeapAllocBitSet2_InitSegment(void* alloc, void* seg);  // 1411a
 extern "C" GHeapSegment* sub_141194a80(Struct_141193720* self, unsigned long long size /* src: GUESS (medium) */, unsigned long long minAlign /* src: GUESS (medium) */, unsigned long long granularity /* src: GUESS (low) */, void* limHandlerOK) {
     Struct_141194a80_g* g = (Struct_141194a80_g*)Scaleform_HeapPT_GlobalRoot;
     EnterCriticalSection((LPCRITICAL_SECTION)&g->unk888);
-    unsigned long long copy = self->unk20 + 1;
+    unsigned long long copy = self->minAlignMask + 1;
     if (minAlign > copy)
         copy = minAlign;
     unsigned long long doubledAlign = copy;
@@ -33,11 +33,11 @@ extern "C" GHeapSegment* sub_141194a80(Struct_141193720* self, unsigned long lon
         doubledAlign = 2 * copy;
     unsigned long long y = ((~(copy - 1)) & (doubledAlign + size - 1)) + granularity - 1;
     unsigned long long alignedSize = y - (y % granularity);
-    unsigned long long sh = self->unk28;
+    unsigned long long sh = self->bitSetShift;
     unsigned long long sz = ((((alignedSize + (1ULL << sh) - 1) >> sh) + 0xF) >> 4) << 2;
     Struct_141194860* r = GHeapAllocEngine_allocSegment(self, 0xA, alignedSize, 0x1000u, sz, limHandlerOK);
     if (r)
-        GHeapAllocBitSet2_InitSegment(&self->unk28, r);
+        GHeapAllocBitSet2_InitSegment(&self->bitSetShift, r);
     LeaveCriticalSection((LPCRITICAL_SECTION)&g->unk888);
     return (GHeapSegment*)r;
 }

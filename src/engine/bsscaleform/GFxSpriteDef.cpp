@@ -155,8 +155,8 @@ unsigned long long GFxSpriteDef::AddFrameName(Struct_140cfea00* nameNode /* src:
 
     if (this->NamedFrames) {
         unsigned long long nameHash = GString_BernsteinHashFunctionCIS(  // src: GUESS (medium)
-            (const void*)((nameNode->unk00 & 0xFFFFFFFFFFFFFFFCull) + 0xC),
-            *(unsigned long long*)(nameNode->unk00 & 0xFFFFFFFFFFFFFFFCull) & 0x7FFFFFFFFFFFFFFFull,
+            (const void*)((nameNode->taggedText & 0xFFFFFFFFFFFFFFFCull) + 0xC),
+            *(unsigned long long*)(nameNode->taggedText & 0xFFFFFFFFFFFFFFFCull) & 0x7FFFFFFFFFFFFFFFull,
             0x1505);
         tableData = *frameTable;
         long long bucket = nameHash & *(unsigned long long*)&((Struct_140d5c720_frameTable*)(*frameTable))->sizeMask;  // src: GUESS (low)
@@ -167,7 +167,7 @@ unsigned long long GFxSpriteDef::AddFrameName(Struct_140cfea00* nameNode /* src:
                 if (entry->homeBucket == bucket) {
                     nameChars = (unsigned char*)((entry->key & 0xFFFFFFFFFFFFFFFCull) + 0xC);
                     do {
-                        cmpByte = nameChars[(nameNode->unk00 & 0xFFFFFFFFFFFFFFFCull) - (entry->key & 0xFFFFFFFFFFFFFFFCull)];
+                        cmpByte = nameChars[(nameNode->taggedText & 0xFFFFFFFFFFFFFFFCull) - (entry->key & 0xFFFFFFFFFFFFFFFCull)];
                         cmpDiff = *nameChars - cmpByte;
                         if (cmpDiff) break;
                         ++nameChars;
@@ -185,7 +185,7 @@ unsigned long long GFxSpriteDef::AddFrameName(Struct_140cfea00* nameNode /* src:
                         GFxLogBase_LogError_FromSubobject(&log->log,
                                                           "AddFrameName(%d, '%s') -- frame name already assigned to frame %d; overriding\n",
                                                           this->LoadingFrame,
-                                                          (const char*)((nameNode->unk00 & 0xFFFFFFFFFFFFFFFCull) + 0xC),
+                                                          (const char*)((nameNode->taggedText & 0xFFFFFFFFFFFFFFFCull) + 0xC),
                                                           existing->frameNumber);
                 }
             }
@@ -193,7 +193,7 @@ unsigned long long GFxSpriteDef::AddFrameName(Struct_140cfea00* nameNode /* src:
     }
 LABEL_15:
     if (GString_GetLength(nameNode)) {
-        unsigned long long nameStr = nameNode->unk00 & 0xFFFFFFFFFFFFFFFCull;  // src: GUESS (medium)
+        unsigned long long nameStr = nameNode->taggedText & 0xFFFFFFFFFFFFFFFCull;  // src: GUESS (medium)
         if (((Struct_140d5c720_text*)nameStr)->chars == 0x5F) {
             long long overIdx = 0;  // src: GUESS (low)
             long long upIdx = 0;  // src: GUESS (low)
@@ -226,11 +226,11 @@ LABEL_15:
     }
 LABEL_28:
     unsigned frameNumber = this->LoadingFrame;  // src: GUESS (medium)
-    Struct_140d5d610* nameObj = (Struct_140d5d610*)(nameNode->unk00 & 0xFFFFFFFFFFFFFFFCull);  // src: GUESS (low)
+    Struct_140d5d610* nameObj = (Struct_140d5d610*)(nameNode->taggedText & 0xFFFFFFFFFFFFFFFCull);  // src: GUESS (low)
     unsigned long long pairArgs[2];  // src: GUESS (low)
     pairArgs[0] = (unsigned long long)nameNode;
     pairArgs[1] = (unsigned long long)&frameNumber;
-    long long frameHash = GString_BernsteinHashFunctionCIS(((Struct_140d5c720_nameObj*)nameObj)->chars, (unsigned long long)nameObj->unk00 & 0x7FFFFFFFFFFFFFFFull, 0x1505);  // src: GUESS (medium)
+    long long frameHash = GString_BernsteinHashFunctionCIS(((Struct_140d5c720_nameObj*)nameObj)->chars, (unsigned long long)nameObj->table & 0x7FFFFFFFFFFFFFFFull, 0x1505);  // src: GUESS (medium)
     Struct_140d5c720_tableBase* tableBase = (Struct_140d5c720_tableBase*)*frameTable;  // src: GUESS (low)
     s64 hashCopy = frameHash;  // src: GUESS (low)
     if (!*frameTable)
@@ -245,7 +245,7 @@ LABEL_28:
             unsigned char* nameChars2 = (unsigned char*)((entry2->key & 0xFFFFFFFFFFFFFFFCull) + 0xC);  // src: GUESS (low)
             int cmpByte2, cmpDiff2;  // src: GUESS (low)
             do {
-                cmpByte2 = nameChars2[(nameNode->unk00 & 0xFFFFFFFFFFFFFFFCull) - (entry2->key & 0xFFFFFFFFFFFFFFFCull)];
+                cmpByte2 = nameChars2[(nameNode->taggedText & 0xFFFFFFFFFFFFFFFCull) - (entry2->key & 0xFFFFFFFFFFFFFFFCull)];
                 cmpDiff2 = *nameChars2 - cmpByte2;
                 if (cmpDiff2) break;
                 ++nameChars2;

@@ -22,7 +22,7 @@ struct Struct_140517800 {
     uint32_t nodeState;                       // 40  std::uint32_t  // src: FO4_PDB (confidence: medium) BGSTerrainNode::uiNodeState (old: flags)
     unsigned char _pad_44[0x4];
     int16_t baseCellX;                        // 48  std::int16_t  // src: FO4_PDB (confidence: medium) BGSTerrainNode::sBaseCellX (old: unk48)
-    int16_t unk4A;                            // 4A  std::int16_t
+    int16_t baseCellY;                        // 4A  std::int16_t  // src: GUESS (confidence: medium) (second cell coordinate beside the base cell x)
     unsigned char _pad_4C[0x4];
 };
 
@@ -37,4 +37,4 @@ static_assert(offsetof(Struct_140517800, children) == 0x30, "Struct_140517800 la
 static_assert(offsetof(Struct_140517800, unk38) == 0x38, "Struct_140517800 layout");
 static_assert(offsetof(Struct_140517800, nodeState) == 0x40, "Struct_140517800 layout");
 static_assert(offsetof(Struct_140517800, baseCellX) == 0x48, "Struct_140517800 layout");
-static_assert(offsetof(Struct_140517800, unk4A) == 0x4A, "Struct_140517800 layout");
+static_assert(offsetof(Struct_140517800, baseCellY) == 0x4A, "Struct_140517800 layout");

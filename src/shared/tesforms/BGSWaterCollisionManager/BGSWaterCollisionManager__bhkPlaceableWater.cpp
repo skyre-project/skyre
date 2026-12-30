@@ -288,7 +288,7 @@ float BGSWaterCollisionManager__bhkPlaceableWater::GetWaterCollisionFloat() {
 void BGSWaterCollisionManager__bhkPlaceableWater::ProcessCollisionEntries() {
     SKD_FN(140525fa0);
     BGSWaterCollisionManager__BGSWaterUpdateI* self /* src: GUESS (medium) */ = (BGSWaterCollisionManager__BGSWaterUpdateI*)this;
-    unsigned count = self->unk10.size;  // src: GUESS (medium)
+    unsigned count = self->collisionEntries.size;  // src: GUESS (medium)
     ScrapArrayGuard scrap;  // src: GUESS (medium) (collects matching entries)
 
     {
@@ -301,7 +301,7 @@ void BGSWaterCollisionManager__bhkPlaceableWater::ProcessCollisionEntries() {
         size_t offset = 0;  // src: GUESS (medium) (byte offset into sub-array table)
         u64 rem = count;  // src: GUESS (medium) (remaining iterations)
         do {
-            Struct_140525fa0_sub* sub = (Struct_140525fa0_sub*)*(char**)((char*)self->unk10.data + offset);  // src: GUESS (low)
+            Struct_140525fa0_sub* sub = (Struct_140525fa0_sub*)*(char**)((char*)self->collisionEntries.data + offset);  // src: GUESS (low)
             uint32_t subCount = sub->subCount;  // src: GUESS (medium)
             if (subCount) {
                 int subFlags = sub->subFlags;  // src: GUESS (low)
@@ -358,7 +358,7 @@ void BGSWaterCollisionManager__bhkPlaceableWater::Update(float timeStep /* src: 
     BGSWaterCollisionManager__bhkPlaceableWater* outer = reinterpret_cast<BGSWaterCollisionManager__bhkPlaceableWater*>(reinterpret_cast<char*>(this) - 0x20);
     BGSWaterCollisionManager__BGSWaterUpdateI* self = (BGSWaterCollisionManager__BGSWaterUpdateI*)this;
     // Pair update runs only when either guard field at +0x48 or +0x20 is nonzero.
-    if ((((Struct_140526190_outer*)outer)->unk68) > 0 || (int)self->unk10.size != 0)
+    if ((((Struct_140526190_outer*)outer)->unk68) > 0 || (int)self->collisionEntries.size != 0)
         BGSWaterCollisionManager_BGSWaterUpdateI_CheckCollidablePenetrations(self, ((Struct_140526190_self*)self)->unk40);
     BGSWaterCollisionManager_ProcessWaterCollisions(self, timeStep);
 }

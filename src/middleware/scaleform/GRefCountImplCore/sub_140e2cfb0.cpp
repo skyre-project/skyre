@@ -193,15 +193,15 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* glyphCache /* src: GUESS (low) 
         glyphData->glyphPadding = 3;
         glyphData->textureWidth = 0x400;
         glyphData->textureHeight = 0x400;
-        arr->unk00 = 0;
-        arr->unk08 = 0;
-        arr->unk10 = 0;
+        arr->entries = 0;
+        arr->entryCount = 0;
+        arr->entryCapacity = 0;
         glyphData->unk40 = 0;
         glyphData->unk48 = 0;
 
-        uint64_t oldSize = arr->unk08;
+        uint64_t oldSize = arr->entryCount;
         if (newSize < oldSize) {
-            Struct_140e2cfb0_elem* elem = (Struct_140e2cfb0_elem*)((char*)arr->unk00 + oldSize * 0x38 - 0x38);
+            Struct_140e2cfb0_elem* elem = (Struct_140e2cfb0_elem*)((char*)arr->entries + oldSize * 0x38 - 0x38);
             uint64_t rem = oldSize - newSize;
             if (rem) {
                 do {
@@ -210,18 +210,18 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* glyphCache /* src: GUESS (low) 
                     --rem;
                 } while (rem);
             }
-            if (newSize < ((uint64_t)arr->unk10 >> 1)) {
+            if (newSize < ((uint64_t)arr->entryCapacity >> 1)) {
                 GArrayDataBase_Reserve_0ee10(arr, (long long)arr, newSize);
             }
         } else {
-            if (newSize >= (uint64_t)arr->unk10) {
+            if (newSize >= (uint64_t)arr->entryCapacity) {
                 GArrayDataBase_Reserve_0ee10(arr, (long long)arr, (newSize >> 2) + newSize);
             }
         }
 
-        arr->unk08 = newSize;
+        arr->entryCount = newSize;
         if (newSize > oldSize) {
-            Struct_140e2cfb0_elem* elem = (Struct_140e2cfb0_elem*)((Struct_140e2cfb0_unk00_el*)arr->unk00)[oldSize].unk00;
+            Struct_140e2cfb0_elem* elem = (Struct_140e2cfb0_elem*)((Struct_140e2cfb0_unk00_el*)arr->entries)[oldSize].unk00;
             uint64_t rem = newSize - oldSize;
             if (rem) {
                 do {
@@ -268,7 +268,7 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* glyphCache /* src: GUESS (low) 
             continue;
 
         __declspec(align(16)) float bounds[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-        (*(void(__fastcall**)(void*, float*))((Struct_140e2cfb0_unk00*)glyph->unk00)->unk28)(glyph, bounds);
+        (*(void(__fastcall**)(void*, float*))((Struct_140e2cfb0_unk00*)glyph->entries)->unk28)(glyph, bounds);
 
         float x1 = bounds[0];
         float y1 = bounds[1];
@@ -283,8 +283,8 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* glyphCache /* src: GUESS (low) 
             y2 = (y2 * scale) + pad;
 
             if ((x2 - x1) > 0.0f && (y2 - y1) > 0.0f) {
-                uint32_t h = (*(uint32_t(__fastcall**)(void*))((Struct_140e2cfb0_unk00*)glyph->unk00)->unk38)(glyph);
-                Struct_140e2cfb0* table = glyphCache->unk218;
+                uint32_t h = (*(uint32_t(__fastcall**)(void*))((Struct_140e2cfb0_unk00*)glyph->entries)->unk38)(glyph);
+                Struct_140e2cfb0* table = glyphCache->glyphTable;
 
                 HashKey key;
                 key.a3 = (uint64_t)fontSource;
@@ -302,7 +302,7 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* glyphCache /* src: GUESS (low) 
                                 void* nodeGlyph = node->nodeGlyph;
                                 if ((*(bool(__fastcall**)(void*, void*))(*(char**)nodeGlyph + 0x40))(nodeGlyph, key.glyph)) {
                                     if (cur >= 0) {
-                                        foundSlot = (Struct_140e2cfb0_foundSlot*)((Struct_140e2cfb0_unk218_el*)glyphCache->unk218)[cur].nodeEntry;
+                                        foundSlot = (Struct_140e2cfb0_foundSlot*)((Struct_140e2cfb0_unk218_el*)glyphCache->glyphTable)[cur].nodeEntry;
                                     }
                                     break;
                                 }
@@ -310,7 +310,7 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* glyphCache /* src: GUESS (low) 
                             cur = node->nextInChain;
                             if (cur == -1)
                                 break;
-                            node = (Struct_140e2cfb0_node*)((Struct_140e2cfb0_unk218_el*)glyphCache->unk218)[cur].hashNode;
+                            node = (Struct_140e2cfb0_node*)((Struct_140e2cfb0_unk218_el*)glyphCache->glyphTable)[cur].hashNode;
                         }
                     }
                 }
@@ -325,7 +325,7 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* glyphCache /* src: GUESS (low) 
                     pair.key = &key;
                     pair.val = &curOutLen;
                     uint64_t insHash = ((key.a3 >> 6) ^ (uint64_t)key.hashVal) ^ key.a3;
-                    sub_140e2bfc0(&glyphCache->unk218, &glyphCache->unk218, &pair, insHash);
+                    sub_140e2bfc0(&glyphCache->glyphTable, &glyphCache->glyphTable, &pair, insHash);
                     mappedIdx = 0xFFFFFFFF;
                 }
 

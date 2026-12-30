@@ -69,16 +69,16 @@ extern "C" char sub_140d0f790(GASFnCall* fnCall) {
                 obj, (long long)fnCall->Env + 0xF0, (long long*)&nameNode, &pr.a, buffer);
             Struct_140d0f6e0* result = (Struct_140d0f6e0*)fnCall->Result;
             GASValue_DropRefs((unsigned char*)result);
-            result->unk08 = resultValueAgain;
-            result->unk00 = 2;
+            result->boolValue = resultValueAgain;
+            result->valueType = 2;
             if (--nameNode->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)nameNode);
             GASValue_dtor((char*)buffer);
         } else {
             Struct_140d0f6e0* result = (Struct_140d0f6e0*)fnCall->Result;
             GASValue_DropRefs((unsigned char*)result);
-            result->unk00 = 2;
-            result->unk08 = 0;
+            result->valueType = 2;
+            result->boolValue = 0;
         }
         secondHeld = pr.f;
         if ((pr.f & 2) == 0) {

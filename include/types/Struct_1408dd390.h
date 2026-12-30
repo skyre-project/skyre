@@ -12,10 +12,10 @@
 struct Struct_1408dd390 {
     void* unk00;                              // 00
     void* unk08;                              // 08
-    void* unk10;                              // 10
+    void* pathingSolution;                    // 10  // src: GUESS (confidence: medium) (ref-counted path solution destroyed on the last release)
 };
 
 static_assert(sizeof(Struct_1408dd390) == 0x18, "Struct_1408dd390 layout");
 static_assert(offsetof(Struct_1408dd390, unk00) == 0x00, "Struct_1408dd390 layout");
 static_assert(offsetof(Struct_1408dd390, unk08) == 0x08, "Struct_1408dd390 layout");
-static_assert(offsetof(Struct_1408dd390, unk10) == 0x10, "Struct_1408dd390 layout");
+static_assert(offsetof(Struct_1408dd390, pathingSolution) == 0x10, "Struct_1408dd390 layout");

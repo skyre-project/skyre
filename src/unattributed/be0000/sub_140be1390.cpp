@@ -94,17 +94,17 @@ extern "C" unsigned char sub_140be1390(const Opaque_140be1390_key* key /* src: G
         }
         if (node) {
             Struct_140be1390_mgr* mgr = (Struct_140be1390_mgr*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (medium)
-            long cur = node->unk0C;  // src: GUESS (medium) refcount field
+            long cur = node->stateAndRefCount;  // src: GUESS (medium) refcount field
             for (;;) {
                 long prev = cur;  // src: GUESS (low)
                 if (cur == 0x30000001) {
-                    cur = _InterlockedCompareExchange((volatile long*)&node->unk0C, 0x40000000, 0x30000001);
+                    cur = _InterlockedCompareExchange((volatile long*)&node->stateAndRefCount, 0x40000000, 0x30000001);
                     if (cur == 0x30000001) {
                         BSResource_EntryQueue_Push_c8620(&mgr->releaseQueues, newRef.p, mgr->queueIndex + 1);
                         break;
                     }
                 } else {
-                    cur = _InterlockedCompareExchange((volatile long*)&node->unk0C, cur - 1, cur);
+                    cur = _InterlockedCompareExchange((volatile long*)&node->stateAndRefCount, cur - 1, cur);
                     if (cur == prev) {
                         break;
                     }

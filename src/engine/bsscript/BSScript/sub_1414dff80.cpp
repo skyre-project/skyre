@@ -214,7 +214,7 @@ static __forceinline const void* FindLineNumbers(const BSScript__UnlinkedTypes__
     const FunctionDebugInfo* const* infos = *(const FunctionDebugInfo* const**)&object.functionDebugInfoList[8];
     for (uint32_t i = 0; i < object.functionDebugInfoCount; ++i) {
         const FunctionDebugInfo* info = infos[i];
-        if (info->objectName == *ClassName(object) && info->stateName == sEmptyStateNameC_3 && info->functionName == name && info->functionKind == (int)function.unk14)
+        if (info->objectName == *ClassName(object) && info->stateName == sEmptyStateNameC_3 && info->functionName == name && info->functionKind == (int)function.functionType)
             return info->lineNumbers;
     }
     return nullptr;

@@ -72,8 +72,8 @@ extern "C" char sub_140350030(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
                 }
                 Struct_1402da3d0* xformOut = obj->GetOrientation((Struct_1402da3d0*)outBuf);  // src: GUESS (medium) rotated transform block
                 _mm_storeu_ps((float*)&xform->unk48, _mm_loadu_ps((float*)xformOut));
-                _mm_storeu_ps((float*)&xform->unk58, _mm_loadu_ps((float*)&xformOut->unk10));
-                xform->unk68 = xformOut->unk20;
+                _mm_storeu_ps((float*)&xform->unk58, _mm_loadu_ps((float*)&xformOut->rotationYy));
+                xform->unk68 = xformOut->rotationZz;
             }
         }
         return 1;

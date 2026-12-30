@@ -16,8 +16,8 @@ struct Element24 {
 }  // namespace
 
 extern "C" void sub_14121d510(Struct_14121d510* self, uint32_t index, uint32_t count) {
-    char* base = (char*)&self->unk08;
-    if ((int32_t)self->unk00 >= 0)
+    char* base = (char*)&self->entries;
+    if ((int32_t)self->capacityAndFlags >= 0)
         base = *(char**)base;
 
     char* p = base + (uint64_t)index * 0x24;

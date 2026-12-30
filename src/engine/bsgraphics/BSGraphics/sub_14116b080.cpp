@@ -77,10 +77,10 @@ extern "C" void sub_14116b080(Struct_1411693c0* self /* src: GUESS (high) */) {
     SpinLockGuard guard(&g_UI_pFastSpinLock);
     g_UI_RenderMenus_6ac80_int = GetDepthStencilTarget_MAIN(BSGraphics_gRenderTargetManager);
     // Walk the pointer array at self+0x110 (count at self+0x120), from begin to end.
-    char** cur = self->unk120 ? (char**)self->unk110 : nullptr;  // src: GUESS (medium)
+    char** cur = self->menuCount ? (char**)self->menuStack : nullptr;  // src: GUESS (medium)
     while (1) {
-        unsigned int count = self->unk120;  // src: GUESS (medium)
-        char** end = count ? ((char**)self->unk110) + count : nullptr;  // src: GUESS (medium)
+        unsigned int count = self->menuCount;  // src: GUESS (medium)
+        char** end = count ? ((char**)self->menuStack) + count : nullptr;  // src: GUESS (medium)
         if (cur == end)
             break;
         // Flag bit 12 of the object's field at +0x1C gates the call.

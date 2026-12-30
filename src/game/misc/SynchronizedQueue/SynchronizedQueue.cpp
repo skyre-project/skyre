@@ -283,7 +283,7 @@ void* SynchronizedQueue::AllocateRecord(int index /* src: GUESS (medium) */) {
 // Atomically decrements the 32-bit value at offset +0x30.
 void SynchronizedQueue::DecrementCount() {
     SKD_FN(14019c830);
-    _InterlockedDecrement((volatile long*)&this->unk30);
+    _InterlockedDecrement((volatile long*)&this->itemCount);
 }
 
 // sub_14059dea0  name: SynchronizedQueue<TextureCreator::createTask *>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of InterfacedClass; 4 of 4 other sourced functions in this slot have the name)
@@ -300,5 +300,5 @@ SynchronizedQueue* SynchronizedQueue::DeletingDtor_createTask(unsigned int flags
 // Atomically increments the 32-bit value at offset +0x30 of the object.
 void SynchronizedQueue::IncRef() {
     SKD_FN(14019cf30);
-    _InterlockedIncrement((volatile long*)&this->unk30);
+    _InterlockedIncrement((volatile long*)&this->itemCount);
 }

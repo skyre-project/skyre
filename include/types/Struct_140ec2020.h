@@ -11,10 +11,10 @@
 
 struct Struct_140ec2020 {
     void* unk00;                              // 00
-    uint32_t unk08;                           // 08  std::uint32_t
+    uint32_t handleCount;                     // 08  std::uint32_t  // src: GUESS (confidence: medium) (bound of the loop closing every handle)
     unsigned char _pad_C[0x4];
 };
 
 static_assert(sizeof(Struct_140ec2020) == 0x10, "Struct_140ec2020 layout");
 static_assert(offsetof(Struct_140ec2020, unk00) == 0x00, "Struct_140ec2020 layout");
-static_assert(offsetof(Struct_140ec2020, unk08) == 0x08, "Struct_140ec2020 layout");
+static_assert(offsetof(Struct_140ec2020, handleCount) == 0x08, "Struct_140ec2020 layout");

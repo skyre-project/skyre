@@ -330,7 +330,7 @@ void BSPlatform__BSBNETFile__marketplaceDownload::ParseDelimitedRecord(char* rec
         BSString_Set_0d710((BSStr*)&this->unk58, value14, 0);
         const char* numText = str_Empty_19;  // src: GUESS (medium)
         if (((char**)fields[0])[10]) numText = ((char**)fields[0])[10];
-        this->unk68 = (unsigned)strtoul(numText, 0, 10);
+        this->fileSize = (unsigned)strtoul(numText, 0, 10);
         char* value18 = str_Empty_19;  // src: GUESS (low)
         if (((char**)fields[0])[12]) value18 = ((char**)fields[0])[12];
         BSString_Set_0d710((BSStr*)&this->unk70, value18, 0);
@@ -391,7 +391,7 @@ uint64_t BSPlatform__BSBNETFile__marketplaceDownload::DownloadFile(const char* b
     if (dlCtx) {
         const char* urlCstr = urlStr.data ? urlStr.data : emptyStr;
         const char* pathCstr = pathStr.data ? pathStr.data : emptyStr;
-        Opaque_141295360_userField* userField = (Opaque_141295360_userField*)*(void**)&this->unk68;
+        Opaque_141295360_userField* userField = (Opaque_141295360_userField*)*(void**)&this->fileSize;
         uint64_t chunkSz = sub_1412b71a0();
 
         dlCtx->stInit = nullptr;
@@ -568,7 +568,7 @@ void* BSPlatform__BSBNETFile__marketplaceDownload::sub_141296550(void* sink /* s
     // A zero flag at 0x88 selects the short three-argument format.
     if (this->unk80.size == 0) {
         char* name30 = str_Empty_19;  // src: GUESS (low)
-        if (this->unk30) name30 = (char*)(*(void**)&this->unk30);
+        if (this->contentIdText) name30 = (char*)(*(void**)&this->contentIdText);
         return ((Fmt3)FormatString_27190)(sink, str_V2SINVALID, name30);
     }
     char* optA80 = str_Empty_19;  // src: GUESS (low)
@@ -585,11 +585,11 @@ void* BSPlatform__BSBNETFile__marketplaceDownload::sub_141296550(void* sink /* s
     char* label = (char*)(*(void**)&this->unk48);  // src: GUESS (low)
     char* pick48 = str_Empty_19;  // src: GUESS (low)
     if (label) pick48 = label;
-    if (this->unk30) optF30 = (char*)(*(void**)&this->unk30);
+    if (this->contentIdText) optF30 = (char*)(*(void**)&this->contentIdText);
     char* name8 = str_Empty_19;  // src: GUESS (low)
     if (this->fileName.data) name8 = this->fileName.data;
     return ((Fmt11)FormatString_27190)(sink, str_V2SSSSDSSSS, name8, optF30, pick48, optE58,
-                                       (void*)this->unk68, optD70, optA80, optB90, optC_A0);
+                                       (void*)this->fileSize, optD70, optA80, optB90, optC_A0);
 }
 
 // sub_141295f80  name: BSPlatform__BSBNETFile__marketplaceDownload::HasSize  // src: GUESS (confidence: medium) (reads the field at that offset; nothing else happens)

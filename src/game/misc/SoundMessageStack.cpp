@@ -77,7 +77,7 @@ void SoundMessageStack::Push(void* pending__p) {
     Struct_140cd50a0_pending* pending /* src: GUESS (medium) */ = (Struct_140cd50a0_pending*)pending__p;
     if (pending->message) {
         // Drop the entry if the list is busy and has waited over 1000 ms; otherwise push it onto the head.
-        if (self->unk04 && *(unsigned*)self > 0x200u && GetTickCount() - self->tickCount > 0x3E8) {
+        if (self->canAllocate && *(unsigned*)self > 0x200u && GetTickCount() - self->tickCount > 0x3E8) {
             if (pending->message) {
                 BSGameSound_dtor_d5300(pending->message, 1);
                 pending->message = 0;
@@ -106,7 +106,7 @@ void* SoundMessageStack::Pop() {
         --*(int*)self;
         return head;
     }
-    if (self->unk04 == 0) return 0;
+    if (self->canAllocate == 0) return 0;
     PoolNode* n = new PoolNode();  // src: GUESS (medium) (freshly allocated pool node)
     n->nextFree = 0;
     self->tickCount = GetTickCount();
@@ -118,8 +118,8 @@ void* SoundMessageStack::Pop() {
 long long SoundMessageStack::DrainPendingNodes() {
     SKD_FN(140cd5210);
     Struct_140cd50a0* self /* src: GUESS (medium) */ = (Struct_140cd50a0*)this;
-    char savedFlag = self->unk04;  // src: GUESS (low) flag byte at +4, restored after the drain
-    self->unk04 = 0;
+    char savedFlag = self->canAllocate;  // src: GUESS (low) flag byte at +4, restored after the drain
+    self->canAllocate = 0;
     Struct_140cd0040* head = (Struct_140cd0040*)SoundMessageStack_Pop(self);  // src: GUESS (medium) first node from the pool walk
     for (Struct_140cd0040* node = head; head; node = head) {  // src: GUESS (medium) current node
         if (node) {
@@ -145,6 +145,6 @@ long long SoundMessageStack::DrainPendingNodes() {
         }
         head = (Struct_140cd0040*)SoundMessageStack_Pop(self);
     }
-    self->unk04 = savedFlag;
+    self->canAllocate = savedFlag;
     return (long long)head;
 }

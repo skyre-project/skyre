@@ -2328,7 +2328,7 @@ long long NavMeshObstacleManager::ProcessPendingNavmeshObstacles() {
 // from the bounds, and if set re-register the sub-objects found by sub_1404d42d0 in a1's map.
 long long NavMeshObstacleManager::UpdateObstacle(Struct_1404cdfb0* recSlot /* src: GUESS (high) */) {
     SKD_FN(1404cdfb0);
-    Struct_1404cdfb0_rec* rec = (Struct_1404cdfb0_rec*)recSlot->unk00;  // src: GUESS (high)
+    Struct_1404cdfb0_rec* rec = (Struct_1404cdfb0_rec*)recSlot->obstacle;  // src: GUESS (high)
     if (rec->active) {
         unsigned idx = 0;  // src: GUESS (medium)
         if (rec->navMeshCount) {
@@ -2336,26 +2336,26 @@ long long NavMeshObstacleManager::UpdateObstacle(Struct_1404cdfb0* recSlot /* sr
                 ObstacleTaskData* subObj = ((ObstacleTaskData * (*)(NavMeshObstacleManager * a1, unsigned long long key))::NavMeshObstacleManager_GetTaskForNavMesh)(this, (((unsigned long long*)rec->navMeshIds))[idx]);  // src: GUESS (medium)
                 subObj->AddOperation(recSlot, 0x21);  // src: GUESS (low)
                 ++idx;
-                rec = (Struct_1404cdfb0_rec*)recSlot->unk00;
+                rec = (Struct_1404cdfb0_rec*)recSlot->obstacle;
             } while (idx < rec->navMeshCount);
         }
         void** holder = &rec->navMeshIds;  // src: GUESS (medium)
         if (*holder) {
             BSTArrayHeapAllocator_Deallocate(holder);
             rec->navMeshCount = 0;
-            rec = (Struct_1404cdfb0_rec*)recSlot->unk00;
+            rec = (Struct_1404cdfb0_rec*)recSlot->obstacle;
         }
     }
     NavMeshObstacleManager_UpdateObstacleData((char*)rec);
     float thrA = fObstacleManagerMinHeight_Pathfinding;  // src: GUESS (low)
     float thrB = fObstacleManagerMinWidth_Pathfinding;  // src: GUESS (low)
-    rec = (Struct_1404cdfb0_rec*)recSlot->unk00;
+    rec = (Struct_1404cdfb0_rec*)recSlot->obstacle;
     float extentX = rec->maxZ - rec->minZ;  // src: GUESS (low)
     float extentY = rec->maxY - rec->minY;  // src: GUESS (low)
     float extentZ = rec->maxX - rec->minX;  // src: GUESS (low)
     bool needsRegister = extentX >= thrA + thrA || (extentX >= thrA && (extentZ >= thrB || !(extentY >= thrB)));  // src: GUESS (medium)
     rec->active = needsRegister;
-    rec = (Struct_1404cdfb0_rec*)recSlot->unk00;
+    rec = (Struct_1404cdfb0_rec*)recSlot->obstacle;
     if (rec->active) {
         ScrapArr_1404cdfb0 scrap;  // src: GUESS (medium)
         scrap.heap = 0;
@@ -2373,7 +2373,7 @@ long long NavMeshObstacleManager::UpdateObstacle(Struct_1404cdfb0* recSlot /* sr
                     ObstacleTaskData* subObj = ((ObstacleTaskData * (*)(NavMeshObstacleManager * a1, unsigned long long key))::NavMeshObstacleManager_GetTaskForNavMesh)(this, key);  // src: GUESS (low)
                     subObj->AddOperation(recSlot, 0x11);  // src: GUESS (low)
                     u64 key2 = ((unsigned long long (*)(unsigned char* a))BSNavmesh_QNavmeshInfo)((*cur)->navMeshData);  // src: GUESS (low)
-                    Struct_1404cdfb0_list* list = (Struct_1404cdfb0_list*)&((Struct_1404cdfb0_rec*)recSlot->unk00)->navMeshIds;  // src: GUESS (medium)
+                    Struct_1404cdfb0_list* list = (Struct_1404cdfb0_list*)&((Struct_1404cdfb0_rec*)recSlot->obstacle)->navMeshIds;  // src: GUESS (medium)
                     AllocFunctor_1404cdfb0 functor;  // src: GUESS (low)
                     functor.vtbl = vtbl_1417e16e8;
                     functor.arr = list;

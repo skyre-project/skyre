@@ -108,20 +108,20 @@ extern "C" char sub_14032c680(Opaque_14032c680_table* table /* src: GUESS (mediu
         // no bucket array yet, or no free slot: grow the table and retry
         BSScatterTable_Grow_2cac0(table);
     }
-    mask = self_->unk04 - 1;
+    mask = self_->bucketCount - 1;
     maskU = mask;
     bucket = (Struct_14032c680_freeNode*)(buckets + 0x18ULL * (hash & maskU));
     if (bucket->next) {
         // home bucket occupied: walk its chain looking for an existing key
-        node = (Struct_14032c680_node*)(buckets + 0x18ULL * (hash & (unsigned)(self_->unk04 - 1)));
+        node = (Struct_14032c680_node*)(buckets + 0x18ULL * (hash & (unsigned)(self_->bucketCount - 1)));
         do {
             if (node->key == *key) {
                 node->unk08 = *value;
                 return 1;
             }
             node = node->next;
-        } while ((char*)node != (char*)self_->unk10);
-        freeCount = self_->unk08;
+        } while ((char*)node != (char*)self_->endMarker);
+        freeCount = self_->freeCount;
         freeNode = 0;
         if (!freeCount)
             goto LABEL_13;
@@ -135,9 +135,9 @@ extern "C" char sub_14032c680(Opaque_14032c680_table* table /* src: GUESS (mediu
                 candidate = (Struct_14032c680_candidate*)freeNode;
             freeNode = (Struct_14032c680_freeNode*)candidate;
         } while (!candidate);
-        self_->unk08 = freeCount - 1;
+        self_->freeCount = freeCount - 1;
         BSCRC32_CRC_4Bytes((unsigned*)hashOut, bucket->key);
-        homeBucket = (Struct_14032c680_homeBucket*)(buckets + 0x18ULL * ((unsigned)hashOut[0] & (unsigned)(self_->unk04 - 1)));
+        homeBucket = (Struct_14032c680_homeBucket*)(buckets + 0x18ULL * ((unsigned)hashOut[0] & (unsigned)(self_->bucketCount - 1)));
         if ((char*)bucket == (char*)homeBucket) {
             // occupant belongs here: new node goes into the free slot, linked after the head
             savedNext = (unsigned long long)bucket->next;
@@ -153,18 +153,18 @@ extern "C" char sub_14032c680(Opaque_14032c680_table* table /* src: GUESS (mediu
             *(__m128i*)freeNode = *(__m128i*)bucket;
             freeNode->next = bucket->next;
             homeBucket->next = (char*)freeNode;
-            oldHead = (Struct_14032c680_oldHead*)*(char**)&self_->unk10;
+            oldHead = (Struct_14032c680_oldHead*)*(char**)&self_->endMarker;
             bucket->key = *key;
             bucket->unk08 = *value;
             bucket->next = oldHead;
         }
     } else {
         // home bucket empty: store the entry directly
-        oldHead = (Struct_14032c680_oldHead*)*(char**)&self_->unk10;
+        oldHead = (Struct_14032c680_oldHead*)*(char**)&self_->endMarker;
         bucket->key = *key;
         bucket->unk08 = *value;
         bucket->next = oldHead;
-        --*(int*)&self_->unk08;
+        --*(int*)&self_->freeCount;
     }
     return 1;
 }

@@ -453,27 +453,27 @@ void hkaPose::enforceSkeletonConstraintsLocalSpace() {
     SKD_FN(140aa01e0);
     Struct_140a9f1e0* self /* src: GUESS (medium) */ = (Struct_140a9f1e0*)this;
     Struct_140a9f1e0* ctx = self;  // src: GUESS (medium) (ctx[1] and ctx[5] are data pointers)
-    long long count = ((Struct_140aa01e0_unk00*)self->unk00)->boneCount;  // src: GUESS (medium) (record count)
+    long long count = ((Struct_140aa01e0_unk00*)self->skeleton)->boneCount;  // src: GUESS (medium) (record count)
     hkaPose_syncLocalSpace(self);
     long long index = 0;  // src: GUESS (medium) (loop index over records)
     long long entryOff = 0;  // src: GUESS (medium) (stride 0x10 offset)
     long long recOff = 0;  // src: GUESS (medium) (stride 0x30 offset)
     if (count > 0) {
         do {
-            Struct_140aa01e0_rec* rec = (Struct_140aa01e0_rec*)self->unk00;  // src: GUESS (medium)
+            Struct_140aa01e0_rec* rec = (Struct_140aa01e0_rec*)self->skeleton;  // src: GUESS (medium)
             if (*(char*)((char*)rec->bones + entryOff + 8)) {
-                *(__m128*)((char*)ctx->unk08 + recOff) = *(__m128*)((char*)rec->referencePose + recOff);
-                *(unsigned*)((char*)ctx->unk28 + 4 * index) |= 2u;
+                *(__m128*)((char*)ctx->localPose + recOff) = *(__m128*)((char*)rec->referencePose + recOff);
+                *(unsigned*)((char*)ctx->boneFlags + 4 * index) |= 2u;
             } else {
                 short link = rec->parentIndices[index];  // src: GUESS (medium) (link index)
                 if (link == (short)-1)
                     goto L9;  // no linked record: skip the bit 4 update
-                char* flags = (char*)ctx->unk28;  // src: GUESS (medium) (flag array base)
+                char* flags = (char*)ctx->boneFlags;  // src: GUESS (medium) (flag array base)
                 if (!(*(unsigned char*)(flags + (long long)link * 4) & 4))
                     goto L9;  // linked record lacks bit 2: skip the bit 4 update
                 *(unsigned*)(flags + 4 * index) |= 2u;
             }
-            *(unsigned*)((char*)ctx->unk28 + 4 * index) |= 4u;
+            *(unsigned*)((char*)ctx->boneFlags + 4 * index) |= 4u;
         L9:
             index++;
             entryOff += 0x10;
@@ -484,7 +484,7 @@ void hkaPose::enforceSkeletonConstraintsLocalSpace() {
     long long i = 0;  // src: GUESS (medium) (clear-pass loop index)
     if (count2 > 0) {
         do {
-            *(unsigned*)((char*)ctx->unk28 + 4 * i) &= 0xFFFFFFE3u;
+            *(unsigned*)((char*)ctx->boneFlags + 4 * i) &= 0xFFFFFFE3u;
             i++;
         } while (i < count2);
     }
@@ -500,13 +500,13 @@ void* hkaPose::calculateBoneModelSpace(int idx /* src: GUESS (high) */) {
     SKD_FN(140aa0650);
     Struct_140aa0a10* self = (Struct_140aa0a10*)this;
     Xf* localPose = (Xf*)self->unk08;  // src: GUESS (medium)
-    Xf* worldPose = (Xf*)self->unk18;  // src: GUESS (medium)
-    unsigned* boneFlags = (unsigned*)self->unk28;  // src: GUESS (medium)
+    Xf* worldPose = (Xf*)self->modelSpacePose;  // src: GUESS (medium)
+    unsigned* boneFlags = (unsigned*)self->boneFlags;  // src: GUESS (medium)
     s64 targetBone = idx;  // src: GUESS (high)
     s64 bone = targetBone;  // src: GUESS (medium)
     // Walk up while the bone is dirty; stop at the root (parent == -1) and resolve it directly.
     while (boneFlags[bone] & 2) {
-        short* parentIdx = (short*)((Struct_140aa0650_unk00*)self->unk00)->unk18;  // src: GUESS (medium)
+        short* parentIdx = (short*)((Struct_140aa0650_unk00*)self->skeleton)->unk18;  // src: GUESS (medium)
         short parentBone = parentIdx[bone];  // src: GUESS (medium)
         if (parentBone == -1) {
             Xf* s = &localPose[(int)bone];  // src: GUESS (low)
@@ -523,7 +523,7 @@ void* hkaPose::calculateBoneModelSpace(int idx /* src: GUESS (high) */) {
     // Compose pending bones from the topmost dirty one down to the target.
     for (long long i = (int)bone + 1; i <= targetBone; ++i) {  // src: GUESS (medium)
         if (!(boneFlags[i] & 8)) continue;
-        short* parentIdx = (short*)((Struct_140aa0650_unk00*)self->unk00)->unk18;  // src: GUESS (medium)
+        short* parentIdx = (short*)((Struct_140aa0650_unk00*)self->skeleton)->unk18;  // src: GUESS (medium)
         Xf* pw = &worldPose[parentIdx[i]];  // src: GUESS (medium)
         __m128 a = localPose[i].pos;  // src: GUESS (low)
         __m128 q = pw->rot;  // src: GUESS (low)
@@ -580,16 +580,16 @@ Struct_140a9f000* hkaPose::Construct_140a9f000(void* arg2__p, unsigned long long
 
     // Zero-init the record: value at +0x0, then clear fields with 0x80000000 sentinels.
     *(unsigned long long*)&self->unk00 = value;
-    self->unk08 = 0;
+    self->localPose = 0;
     self->unk10 = 0;
     self->unk14 = 0x80000000u;
-    self->unk18 = 0;
+    self->modelPose = 0;
     self->unk20 = 0;
     self->unk24 = 0x80000000u;
-    self->unk28 = 0;
+    self->boneFlags = 0;
     self->unk30 = 0;
     self->unk34 = 0x80000000u;
-    self->unk40 = 0;
+    self->floatSlots = 0;
     self->unk48 = 0;
     self->unk4C = 0x80000000u;
     hkaPose_init(self, (int)(long long)arg2, value, pose);  // retail forwards rcx/rdx/r8/r9 (src: GUESS (low))
@@ -612,16 +612,16 @@ Struct_140a9f000* hkaPose::Construct_140a9f060(s64 space /* name src: FO4_PDB */
     slf_v7_t2& stackFlags = *reinterpret_cast<slf_v7_t2*>(slf_v7 + 0x0 + 0xc);  // src: GUESS (low)
     static_assert(sizeof(slf_v7_t2) <= 0x4, "splitlocal_fix: v9 overruns its retail slot");
     *(long long*)&outRecord->unk00 = skeleton;
-    outRecord->unk08 = 0;
+    outRecord->localPose = 0;
     outRecord->unk10 = 0;
     outRecord->unk14 = 0x80000000u;
-    outRecord->unk18 = 0;
+    outRecord->modelPose = 0;
     outRecord->unk20 = 0;
     outRecord->unk24 = 0x80000000u;
-    outRecord->unk28 = 0;
+    outRecord->boneFlags = 0;
     outRecord->unk30 = 0;
     outRecord->unk34 = 0x80000000u;
-    outRecord->unk40 = 0;
+    outRecord->floatSlots = 0;
     outRecord->unk48 = 0;
     stackCount = numBones;
     stackValue = pose;
@@ -724,20 +724,20 @@ struct PoseDirtyFlags_140aa0150 {
 void hkaPose::setToReferencePose() {
     SKD_FN(140aa0150);
     Struct_14106fbe0* self /* src: GUESS (medium) */ = (Struct_14106fbe0*)this;
-    hkString_memCpy((char*)self->unk08, (char*)((hkaSkeleton*)self->unk00)->referencePose.data,
-                    (char*)(unsigned int)((((Struct_140aa0150_unk00*)self->unk00)->boneCount * 3) << 4));
+    hkString_memCpy((char*)self->localPose, (char*)((hkaSkeleton*)self->skeleton)->referencePose.data,
+                    (char*)(unsigned int)((((Struct_140aa0150_unk00*)self->skeleton)->boneCount * 3) << 4));
     // fill the dword array at +0x28 with 2, one entry per bone
-    for (int i = 0; i < ((hkaSkeleton*)self->unk00)->bones.size; ++i) {
-        ((int*)self->unk28)[i] = 2;
+    for (int i = 0; i < ((hkaSkeleton*)self->skeleton)->bones.size; ++i) {
+        ((int*)self->boneFlags)[i] = 2;
     }
     PoseDirtyFlags_140aa0150* flags = (PoseDirtyFlags_140aa0150*)&self->unk38;
     flags->localDirty = 0;
     flags->modelDirty = 1;
     // zero the array at +0x40, one entry per float slot
-    const hkaSkeleton* source = (hkaSkeleton*)self->unk00;
+    const hkaSkeleton* source = (hkaSkeleton*)self->skeleton;
     int zeroIdx = 0;  // src: GUESS (medium)
     if (source->floatSlots.size > 0) {
-        unsigned int* cursor = (unsigned int*)self->unk40;  // src: GUESS (low)
+        unsigned int* cursor = (unsigned int*)self->floatSlotValues;  // src: GUESS (low)
         do {
             *cursor++ = 0;
             ++zeroIdx;

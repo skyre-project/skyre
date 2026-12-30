@@ -35,13 +35,13 @@ extern "C" void** sub_140ba70a0(hkpBallGun* self, __int64 flags, __int64 a3, __i
     *(void**)self = hkpBallGun_vftable;
     while (((Struct_140ba70a0_addedBodies*)self->addedBodies)->unk14) {
         Struct_140ba70a0* addedBodies = (Struct_140ba70a0*)self->addedBodies;
-        __int64 unk0C = addedBodies->unk0C;
-        hkpRigidBody* rigidBody = (hkpRigidBody*)((void**)addedBodies->unk00)[unk0C];
+        __int64 unk0C = addedBodies->head;
+        hkpRigidBody* rigidBody = (hkpRigidBody*)((void**)addedBodies->entries)[unk0C];
         int nextTail = (int)unk0C + 1;
-        if (nextTail == addedBodies->unk08)
+        if (nextTail == addedBodies->capacity)
             nextTail = 0;
-        --addedBodies->unk14;
-        addedBodies->unk0C = nextTail;
+        --addedBodies->count;
+        addedBodies->head = nextTail;
         int lastIndex = self->listeners.size - 1;
         for (__int64 i = lastIndex; i >= 0; --i) {
             char* listener = (char*)((void**)self->listeners.data)[i];

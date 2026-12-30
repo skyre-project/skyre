@@ -99,7 +99,7 @@ struct StrGuard {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_14042d600(char* context /* src: GUESS (low) */, Struct_14042ded0* entry /* src: GUESS (low) */) {
     Struct_14042d600_rbp_val* rbp_val = (Struct_14042d600_rbp_val*)context;
-    long edx = entry->unk0C;
+    long edx = entry->stateAndRefCount;
     bool r12b = false;
     long ecx_state;
     long edi;
@@ -110,7 +110,7 @@ extern "C" void sub_14042d600(char* context /* src: GUESS (low) */, Struct_14042
         if (_bittest(&edx, 27)) {
             long ecx_new = edx;
             _bittestandreset(&ecx_new, 27);
-            long eax = _InterlockedCompareExchange((volatile long*)&entry->unk0C, ecx_new, edx);
+            long eax = _InterlockedCompareExchange((volatile long*)&entry->stateAndRefCount, ecx_new, edx);
             edx = eax;
             r12b = (eax == r8d);
             if (r12b)
@@ -127,7 +127,7 @@ extern "C" void sub_14042d600(char* context /* src: GUESS (low) */, Struct_14042
         edi = edx;
         _bittestandset(&edi, 31);
         _bittestandreset(&edx, 31);
-        long eax = _InterlockedCompareExchange((volatile long*)&entry->unk0C, edi, edx);
+        long eax = _InterlockedCompareExchange((volatile long*)&entry->stateAndRefCount, edi, edx);
         if (eax == edx)
             break;
         edx = eax;
@@ -145,7 +145,7 @@ extern "C" void sub_14042d600(char* context /* src: GUESS (low) */, Struct_14042
             r13d = BSResource_Entry_GetOrLoadResource(rbp_val, (char*)entry, resourceName, (Loader*)rbp_val->loader, &resourceRef.p);
         } else {
             RefObj* previousRef;
-            RefObj* rbp_ptr = (RefObj*)entry->unk20;
+            RefObj* rbp_ptr = (RefObj*)entry->resource;
             previousRef = rbp_ptr;
             if (rbp_ptr) {
                 long eax = rbp_ptr->refCount;
@@ -156,7 +156,7 @@ extern "C" void sub_14042d600(char* context /* src: GUESS (low) */, Struct_14042
                 } while (eax != r8d);
                 rbp_ptr = previousRef;
             }
-            BSTSmartPointer_CompareExchange_51e20((volatile long long*)&entry->unk20, (long long*)&previousRef, (long long*)&resourceRef.p);
+            BSTSmartPointer_CompareExchange_51e20((volatile long long*)&entry->resource, (long long*)&previousRef, (long long*)&resourceRef.p);
             if (rbp_ptr) {
                 long eax = rbp_ptr->refCount;
                 long ecx_old, edx_new;
@@ -205,19 +205,19 @@ extern "C" void sub_14042d600(char* context /* src: GUESS (low) */, Struct_14042
     }
 
     if (r13d) {
-        long eax = entry->unk0C;
+        long eax = entry->stateAndRefCount;
         long edx_old;
         do {
             edx_old = eax;
             long ecx_new = (eax & 0x07FFFFFF) | 0x50000000;
-            eax = _InterlockedCompareExchange((volatile long*)&entry->unk0C, ecx_new, eax);
+            eax = _InterlockedCompareExchange((volatile long*)&entry->stateAndRefCount, ecx_new, eax);
         } while (eax != edx_old);
     } else {
         long edx_old;
         do {
             edx_old = edi;
             long ecx_new = (edi & 0x07FFFFFF) | 0x38000000;
-            long eax = _InterlockedCompareExchange((volatile long*)&entry->unk0C, ecx_new, edi);
+            long eax = _InterlockedCompareExchange((volatile long*)&entry->stateAndRefCount, ecx_new, edi);
             edi = eax;
             if (eax == edx_old)
                 break;

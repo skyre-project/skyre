@@ -147,7 +147,7 @@ extern "C" long long hkCpuPostCollideJob(long long* threads, void* queue, char* 
 extern "C" void sub_1410db270(hkpMultiThreadedSimulation* sim /* src: GUESS (medium) */, void** entries /* src: GUESS (medium) */, int numEntries /* src: GUESS (medium) */, char* collisionIn /* src: GUESS (medium) */, int* infoArr /* src: GUESS (medium) */, int collisionQualityOverride /* src: GUESS (medium) */) {
     void* firstA5 = *(void**)infoArr;
     *(void**)&infoArr = firstA5;
-    if (sim->unk128 == nullptr ||
+    if (sim->jobQueue == nullptr ||
         numEntries <= ((hkpWorld*)((void*)sim->world))->maxNumToiCollisionPairsSinglethreaded) {
         hkpContinuousSimulation_processAgentNnEntries(sim, entries, numEntries, collisionIn, firstA5, collisionQualityOverride);
         return;
@@ -184,7 +184,7 @@ extern "C" void sub_1410db270(hkpMultiThreadedSimulation* sim /* src: GUESS (med
 
     OutBuf out;
     hkpMultiThreadedSimulation_processAgentNnEntries_oneInfo(sim, (__int64)buf, (__int64)collisionIn, infoArr, collisionQualityOverride, (__int64)out.data);
-    hkJobQueue_processAllJobs((char*)sim->unk128);
+    hkJobQueue_processAllJobs((char*)sim->jobQueue);
 
     hkpWorld* v22 = (hkpWorld*)(void*)sim->world;
     out.savedA5 = infoArr;

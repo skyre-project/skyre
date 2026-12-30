@@ -10,13 +10,13 @@
 
 
 struct Struct_140250e80 {
-    void* unk00;                              // 00
-    int64_t unk08;                            // 08  std::int64_t
+    void* item;                               // 00  // src: GUESS (confidence: medium) (content of the list node, copied up when the next node is removed)
+    int64_t next;                             // 08  std::int64_t  // src: GUESS (confidence: medium) (next node of the simple list, walked and freed)
     uint8_t unk10;                            // 10  std::uint8_t
     unsigned char _pad_11[0x7];
 };
 
 static_assert(sizeof(Struct_140250e80) == 0x18, "Struct_140250e80 layout");
-static_assert(offsetof(Struct_140250e80, unk00) == 0x00, "Struct_140250e80 layout");
-static_assert(offsetof(Struct_140250e80, unk08) == 0x08, "Struct_140250e80 layout");
+static_assert(offsetof(Struct_140250e80, item) == 0x00, "Struct_140250e80 layout");
+static_assert(offsetof(Struct_140250e80, next) == 0x08, "Struct_140250e80 layout");
 static_assert(offsetof(Struct_140250e80, unk10) == 0x10, "Struct_140250e80 layout");

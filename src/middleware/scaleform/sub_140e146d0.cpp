@@ -24,14 +24,14 @@ static_assert(sizeof(Struct_140e146d0_v2) == 0x18, "Struct_140e146d0_v2 layout")
 
 extern "C" void sub_140e146d0(GWaitConditionImpl* self) {
     EnterCriticalSection((LPCRITICAL_SECTION)self);
-    Struct_140e146d0_v2* unk30 = (Struct_140e146d0_v2*)self->unk30;
+    Struct_140e146d0_v2* unk30 = (Struct_140e146d0_v2*)self->queueHead;
     if (unk30) {
         Struct_140e146d0_v3* unk08 = (Struct_140e146d0_v3*)unk30->unk08;
         if (unk08) {
-            self->unk30 = unk08;
+            self->queueHead = unk08;
             unk08->unk10 = 0;
         } else {
-            self->unk30 = 0;
+            self->queueHead = 0;
             self->unk38 = 0;
         }
         SetEvent((HANDLE)unk30->unk00);

@@ -486,51 +486,51 @@ void CompactingStore__Store::FlushBatchDeallocates() {
         CompactingStore_Store_ProcessBatchDeallocate(self, pool);
         void** chainHead = &pool->unk08;  // src: GUESS (high) address of the chain head field
         Struct_140ce5450_block* block;  // src: GUESS (high) block currently being released
-        if (pool->unk38 == 0) {
+        if (pool->itemCount == 0) {
             block = (Struct_140ce5450_block*)*chainHead;
         } else {
             do {
-                *(long long*)pool->unk30 = 0;
+                *(long long*)pool->headCursor = 0;
                 block = (Struct_140ce5450_block*)*chainHead;
-                *(long long*)&pool->unk30 += 8;
+                *(long long*)&pool->headCursor += 8;
                 char** linkPtr = &block->nextBlock;  // src: GUESS (medium) block's next link
-                if ((unsigned long long)linkPtr <= (unsigned long long)pool->unk30) {
+                if ((unsigned long long)linkPtr <= (unsigned long long)pool->headCursor) {
                     char* nextBlock = *linkPtr;  // src: GUESS (medium) next block in chain
                     char* newCursor = nextBlock;  // src: GUESS (low) cursor value after release
-                    if ((char*)block == (char*)pool->unk18) {
-                        pool->unk28 = 0;
-                        *(char***)&pool->unk10 = (char**)chainHead;
-                        pool->unk18 = nullptr;
+                    if ((char*)block == (char*)pool->tailBlock) {
+                        pool->tailCursor = 0;
+                        *(char***)&pool->tailLink = (char**)chainHead;
+                        pool->tailBlock = nullptr;
                         newCursor = 0;
                     }
-                    pool->unk30 = newCursor;
-                    *linkPtr = (char*)pool->unk20;
-                    pool->unk20 = *chainHead;
+                    pool->headCursor = newCursor;
+                    *linkPtr = (char*)pool->freeBlocks;
+                    pool->freeBlocks = *chainHead;
                     *chainHead = nextBlock;
                     block = (Struct_140ce5450_block*)nextBlock;
                 }
-                *(int*)&pool->unk38 -= 1;
-            } while (pool->unk38 != 0);
+                *(int*)&pool->itemCount -= 1;
+            } while (pool->itemCount != 0);
         }
         while (block != 0) {
             char* nextBlock = block->nextBlock;  // src: GUESS (medium) next block in chain
             char* newCursor = nextBlock;  // src: GUESS (low) cursor value after release
-            if ((char*)block == (char*)pool->unk18) {
-                pool->unk28 = 0;
-                *(char***)&pool->unk10 = (char**)chainHead;
-                pool->unk18 = nullptr;
+            if ((char*)block == (char*)pool->tailBlock) {
+                pool->tailCursor = 0;
+                *(char***)&pool->tailLink = (char**)chainHead;
+                pool->tailBlock = nullptr;
                 newCursor = 0;
             }
-            pool->unk30 = newCursor;
-            *(char**)((char*)*chainHead + 0x100) = (char*)pool->unk20;
-            pool->unk20 = *chainHead;
+            pool->headCursor = newCursor;
+            *(char**)((char*)*chainHead + 0x100) = (char*)pool->freeBlocks;
+            pool->freeBlocks = *chainHead;
             *chainHead = nextBlock;
             block = (Struct_140ce5450_block*)nextBlock;
         }
-        *(char***)&pool->unk10 = (char**)chainHead;
-        pool->unk18 = nullptr;
-        pool->unk28 = 0;
-        pool->unk30 = nullptr;
+        *(char***)&pool->tailLink = (char**)chainHead;
+        pool->tailBlock = nullptr;
+        pool->tailCursor = 0;
+        pool->headCursor = nullptr;
     }
 }
 
@@ -655,9 +655,9 @@ __int64* CompactingStore__Store::Deallocate(const char* context /* src: GUESS (l
 void CompactingStore__Store::RequestFullCompact() {
     SKD_FN(140ce57b0);
     Struct_140ce4c40* self /* src: GUESS (high) */ = (Struct_140ce4c40*)this;
-    SpinLockGuard slg((volatile long*)&self->unk08);
+    SpinLockGuard slg((volatile long*)&self->lock);
     self->currentThread = GetCurrentThreadId();  // owner thread ID, cleared on exit
-    CompactingStore_Store_RequestCompact(self, self->unk258 - self->unk10);
+    CompactingStore_Store_RequestCompact(self, self->reserveEnd - self->reserveStart);
     self->currentThread = 0;
 }
 
@@ -666,13 +666,13 @@ void CompactingStore__Store::RequestCompactForSize(size_t size /* src: GUESS (lo
     SKD_FN(140ce5840);
     Struct_140ce4c40* self = (Struct_140ce4c40*)this;
     u64 want = size + 0x10;  // src: GUESS (medium) required size incl. 0x10 header
-    if (self->unk288 >= want) {
-        if (_InterlockedCompareExchange((volatile long*)&self->unk08, 1, 0) == 0) {
+    if (self->freeSize >= want) {
+        if (_InterlockedCompareExchange((volatile long*)&self->lock, 1, 0) == 0) {
             _mm_mfence();
             self->currentThread = GetCurrentThreadId();
             CompactingStore_Store_RequestCompact(self, want);
             self->currentThread = 0;
-            self->unk08 = 0;
+            self->lock = 0;
             _mm_mfence();
         }
     }
@@ -684,7 +684,7 @@ u64 CompactingStore__Store::RequestStepMerge() {
     SKD_FN(140ce58b0);
     Struct_140ce4c40* self /* src: GUESS (high) */ = (Struct_140ce4c40*)this;
     // CAS on the lock byte at +8: 0 -> 1 means acquired; returns the previous value
-    unsigned int prevLockValue = _InterlockedCompareExchange((volatile long*)&self->unk08, 1, 0);  // src: GUESS (high)
+    unsigned int prevLockValue = _InterlockedCompareExchange((volatile long*)&self->lock, 1, 0);  // src: GUESS (high)
     if (prevLockValue == 0) {
         _mm_mfence();
         DWORD ownerThreadId = GetCurrentThreadId();  // src: GUESS (high)
@@ -697,7 +697,7 @@ u64 CompactingStore__Store::RequestStepMerge() {
         *(char**)&self->nextMerge = (char*)pendingBlk;
         CompactingStore_Store_TryDecommit(self);
         self->currentThread = 0;
-        self->unk08 = 0;  // release lock
+        self->lock = 0;  // release lock
         _mm_mfence();
         return 0;
     }
@@ -845,7 +845,7 @@ void CompactingStore__Store::TryDecommit() {
     unsigned long long headerWord = *header;  // src: GUESS (medium) (header's first qword, bit0 is the mark)
     if ((headerWord & 1) != 0) return;
     unsigned long long alignedEnd = (self->allocEnd + 0xffffULL) & ~0xffffULL;  // src: GUESS (medium) (64K-aligned end of block)
-    if (alignedEnd > self->unk258) return;
+    if (alignedEnd > self->reserveEnd) return;
     unsigned long long headerAlignedUp = ((unsigned long long)header + 0x10017ULL) & ~0xffffULL;  // src: GUESS (medium) (align_up(hdr+0x18))
     unsigned long long newStart = self->allocEndMin;  // src: GUESS (medium) (block start at this->+0x18)
     if (newStart < headerAlignedUp) newStart = headerAlignedUp;
@@ -854,7 +854,7 @@ void CompactingStore__Store::TryDecommit() {
     unsigned long long trimSize = alignedEnd - newStart;  // src: GUESS (medium) (bytes released from the tail)
     if (trimSize == 0) return;
     CompactingStore_Store_RemoveFreeBlock(self, header, headerWord);
-    self->unk288 -= trimSize;
+    self->freeSize -= trimSize;
     self->allocEnd = newStart;
     VirtualFree((void*)newStart, trimSize, 0x4000);
     *header = headerWord - trimSize;
@@ -871,7 +871,7 @@ void* CompactingStore__Store::AddPages(size_t size /* src: GUESS (medium) */) {
     if (!hasLiveBlock)
         base = cursor;
     unsigned long long newEnd = ((unsigned long long)base + size + 0x10017ULL) & 0xFFFFFFFFFFFF0000ULL;  // src: GUESS (medium) (page-rounded end)
-    unsigned long long limit = self->unk258 & 0xFFFFFFFFFFFF0000ULL;  // src: GUESS (medium) (arena capacity limit)
+    unsigned long long limit = self->reserveEnd & 0xFFFFFFFFFFFF0000ULL;  // src: GUESS (medium) (arena capacity limit)
     unsigned long long commitSize = newEnd - (unsigned long long)cursor;  // src: GUESS (medium) (bytes to commit)
     if (newEnd > limit)
         return 0;
@@ -884,7 +884,7 @@ void* CompactingStore__Store::AddPages(size_t size /* src: GUESS (medium) */) {
     self->allocEnd = newEnd;
     newEnd -= (unsigned long long)base;
     *(unsigned long long*)base = newEnd;
-    self->unk288 += commitSize;
+    self->freeSize += commitSize;
     return base;
 }
 
@@ -954,7 +954,7 @@ void CompactingStore__Store::InsertFreeBlock(void* node__p, size_t size /* src: 
 void CompactingStore__Store::ProcessBatchDeallocate(Struct_140ce61d0* arBatch /* name src: FO4_PDB */) {
     SKD_FN(140ce61d0);
     Struct_140ce6320* drainer /* src: GUESS (medium) */ = (Struct_140ce6320*)this;
-    if (arBatch->unk38 == 0)
+    if (arBatch->itemCount == 0)
         return;
 
     _InterlockedIncrement((volatile long*)&(*(int*)&CompactingStore_uiWantFree));
@@ -966,11 +966,11 @@ void CompactingStore__Store::ProcessBatchDeallocate(Struct_140ce61d0* arBatch /*
     }
     _mm_mfence();
 
-    unsigned long long* tail = (unsigned long long*)arBatch->unk28;  // src: GUESS (medium)
-    Struct_140ce61d0_chunkBase* chunkBase = (Struct_140ce61d0_chunkBase*)*(long long*)&arBatch->unk18;  // src: GUESS (medium)
+    unsigned long long* tail = (unsigned long long*)arBatch->tailCursor;  // src: GUESS (medium)
+    Struct_140ce61d0_chunkBase* chunkBase = (Struct_140ce61d0_chunkBase*)*(long long*)&arBatch->tailBlock;  // src: GUESS (medium)
     unsigned long long* cursor;  // src: GUESS (medium)
     Struct_140ce61d0_chunk* chunk;  // src: GUESS (medium)
-    if ((unsigned long long*)arBatch->unk30 == tail) {
+    if ((unsigned long long*)arBatch->headCursor == tail) {
         cursor = tail;
         if (chunkBase != 0 && (unsigned long long*)&chunkBase->nextChunk <= tail) {
             unsigned long long* nextChunk = (unsigned long long*)chunkBase->nextChunk;  // src: GUESS (medium)
@@ -982,7 +982,7 @@ void CompactingStore__Store::ProcessBatchDeallocate(Struct_140ce61d0* arBatch /*
         chunk = (Struct_140ce61d0_chunk*)*(unsigned long long**)&arBatch->unk08;
         cursor = 0;
         if (chunk != 0)
-            cursor = (unsigned long long*)arBatch->unk30;
+            cursor = (unsigned long long*)arBatch->headCursor;
     }
     if (chunkBase != 0 && (unsigned long long*)&chunkBase->nextChunk <= tail) {
         unsigned long long* nextChunk = (unsigned long long*)chunkBase->nextChunk;  // src: GUESS (medium)

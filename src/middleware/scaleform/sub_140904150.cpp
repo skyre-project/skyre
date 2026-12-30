@@ -64,6 +64,6 @@ extern "C" char* sub_140904150(Struct_140904150_a1* object /* src: GUESS (low) *
     loc.c = 0;
     GFxValue_assign(&object->rootValue, argsRec);
     bool flag = (argsRec->unk08 & 0x8F) == 8;
-    GFxValue_ObjectInterface_GetMember((void**)argsRec->unk00, (VObj*)argsRec->unk10, str_entryList, (char*)&object->entryList, flag);
+    GFxValue_ObjectInterface_GetMember((void**)argsRec->unk00, (VObj*)argsRec->managedObject, str_entryList, (char*)&object->entryList, flag);
     return (char*)object;
 }

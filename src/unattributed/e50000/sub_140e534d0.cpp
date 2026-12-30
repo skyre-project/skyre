@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 extern "C" void sub_140e534d0(Struct_140d95db0* self /* src: GUESS (high) */, char enable /* src: GUESS (medium) */, char setBit4 /* src: GUESS (medium) */) {
-    uint16_t flags = self->unk88;  // src: GUESS (medium)
+    uint16_t flags = self->editorFlags;  // src: GUESS (medium)
     uint16_t newFlags;  // src: GUESS (medium)
     if (flags & 1) {
         // bit 0 set: bit 3 is cleared
@@ -12,10 +12,10 @@ extern "C" void sub_140e534d0(Struct_140d95db0* self /* src: GUESS (high) */, ch
     } else {
         newFlags = flags | 8;
         if (!enable)
-            newFlags = self->unk88 & 0xFFF7;
+            newFlags = self->editorFlags & 0xFFF7;
     }
-    self->unk88 = newFlags;
+    self->editorFlags = newFlags;
     self->unk58 = 0;
     if (setBit4)
-        self->unk88 |= 0x10;
+        self->editorFlags |= 0x10;
 }

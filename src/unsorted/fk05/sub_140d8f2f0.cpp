@@ -98,7 +98,7 @@ struct TextFormat {
 }  // namespace
 
 extern "C" void sub_140d8f2f0(Struct_140d97ae0* view /* src: GUESS (low) */, int action /* src: GUESS (low) */, unsigned int slotIndex /* src: GUESS (low) */, Struct_140d8f2f0_a4* range /* src: GUESS (low) */) {
-    LinkData* linkData = (LinkData*)view->unk170;
+    LinkData* linkData = (LinkData*)view->cssLinkState;
     if (!linkData || !linkData->styleSheet)
         return;
 
@@ -112,7 +112,7 @@ extern "C" void sub_140d8f2f0(Struct_140d97ae0* view /* src: GUESS (low) */, int
             if (slot->active)
                 return;
             slot->active = 1;
-            LinkData* ld = (LinkData*)view->unk170;
+            LinkData* ld = (LinkData*)view->cssLinkState;
             entry = &ld->entries[ld->slots[slotIndex].indexPlus1 - 1];
             uint32_t c = entry->activeCount;
             if (c != 0) {
@@ -135,7 +135,7 @@ extern "C" void sub_140d8f2f0(Struct_140d97ae0* view /* src: GUESS (low) */, int
                     return;
             }
             slot->indexPlus1 = idx + 1;
-            ((LinkData*)view->unk170)->slots[slotIndex].active = 1;
+            ((LinkData*)view->cssLinkState)->slots[slotIndex].active = 1;
         }
         if (!entry)
             return;
@@ -153,11 +153,11 @@ extern "C" void sub_140d8f2f0(Struct_140d97ae0* view /* src: GUESS (low) */, int
         if (!linkData->slots[slotIndex].active)
             return;
         linkData->slots[slotIndex].active = 0;
-        LinkData* ld = (LinkData*)view->unk170;
+        LinkData* ld = (LinkData*)view->cssLinkState;
         uint32_t idx = ld->slots[slotIndex].indexPlus1 - 1;
         if (!ld->slots[slotIndex].hover) {
             ld->slots[slotIndex].indexPlus1 = 0;
-            ld = (LinkData*)view->unk170;
+            ld = (LinkData*)view->cssLinkState;
         }
         entry = &ld->entries[idx];
         uint32_t c = entry->activeCount;
@@ -178,7 +178,7 @@ extern "C" void sub_140d8f2f0(Struct_140d97ae0* view /* src: GUESS (low) */, int
             if (slot->hover)
                 return;
             slot->hover = 1;
-            LinkData* ld = (LinkData*)view->unk170;
+            LinkData* ld = (LinkData*)view->cssLinkState;
             entry = &ld->entries[ld->slots[slotIndex].indexPlus1 - 1];
             uint32_t c = entry->hoverCount;
             if (c != 0) {
@@ -201,7 +201,7 @@ extern "C" void sub_140d8f2f0(Struct_140d97ae0* view /* src: GUESS (low) */, int
                     return;
             }
             slot->indexPlus1 = idx + 1;
-            ((LinkData*)view->unk170)->slots[slotIndex].hover = 1;
+            ((LinkData*)view->cssLinkState)->slots[slotIndex].hover = 1;
         }
         if (!entry)
             return;
@@ -221,7 +221,7 @@ extern "C" void sub_140d8f2f0(Struct_140d97ae0* view /* src: GUESS (low) */, int
         if (!linkData->slots[slotIndex].hover)
             return;
         linkData->slots[slotIndex].hover = 0;
-        LinkData* ld = (LinkData*)view->unk170;
+        LinkData* ld = (LinkData*)view->cssLinkState;
         uint32_t idx = ld->slots[slotIndex].indexPlus1 - 1;
         entry = &ld->entries[idx];
         if (!ld->slots[slotIndex].active)
@@ -247,21 +247,21 @@ extern "C" void sub_140d8f2f0(Struct_140d97ae0* view /* src: GUESS (low) */, int
         uint64_t len = entry->length;
         if (start + len < start)
             len = 0;
-        Struct_140d8f2f0_doc* doc = (Struct_140d8f2f0_doc*)view->unk118;
+        Struct_140d8f2f0_doc* doc = (Struct_140d8f2f0_doc*)view->document;
         GFxStyledText_Remove((long long*)doc->unk10, start, len);
-        doc = (Struct_140d8f2f0_doc*)view->unk118;
+        doc = (Struct_140d8f2f0_doc*)view->document;
         GFxStyledText_InsertStyledText(doc->unk10, entry->savedFmt, start, ~0ULL);
     }
 
     if (!stateStr)
         return;
 
-    long long styleState = GFxTextStyleManager_GetStyle_35360(((LinkData*)view->unk170)->styleSheet + 0x68, 0, (char*)stateStr, ~0ULL);
+    long long styleState = GFxTextStyleManager_GetStyle_35360(((LinkData*)view->cssLinkState)->styleSheet + 0x68, 0, (char*)stateStr, ~0ULL);
     if (!styleState)
         return;
 
-    long long styleA = GFxTextStyleManager_GetStyle_35360(((LinkData*)view->unk170)->styleSheet + 0x68, 0, "a", ~0ULL);
-    Struct_140d403b0* styleLink = (Struct_140d403b0*)GFxTextStyleManager_GetStyle_35360(((LinkData*)view->unk170)->styleSheet + 0x68, 0, "a:link", ~0ULL);  // src: GUESS (confidence: low) (read off the code: styleLink -> Struct_140d403b0)
+    long long styleA = GFxTextStyleManager_GetStyle_35360(((LinkData*)view->cssLinkState)->styleSheet + 0x68, 0, "a", ~0ULL);
+    Struct_140d403b0* styleLink = (Struct_140d403b0*)GFxTextStyleManager_GetStyle_35360(((LinkData*)view->cssLinkState)->styleSheet + 0x68, 0, "a:link", ~0ULL);  // src: GUESS (confidence: low) (read off the code: styleLink -> Struct_140d403b0)
 
     void* mgr = GMemory_pGlobalHeap;
     uint64_t heap = (*(uint64_t (**)(void*, char*))(*(char**)mgr + 0x78))(mgr, (char*)view);
@@ -285,5 +285,5 @@ extern "C" void sub_140d8f2f0(Struct_140d97ae0* view /* src: GUESS (low) */, int
         GFxTextFormat_dtor((char*)tempFmt);
     }
 
-    GFxTextDocView_SetTextFormat((char*)view->unk118, (char*)&fmt, entry->start, entry->start + entry->length);
+    GFxTextDocView_SetTextFormat((char*)view->document, (char*)&fmt, entry->start, entry->start + entry->length);
 }

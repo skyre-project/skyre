@@ -43,14 +43,14 @@ extern "C" char sub_14121d560(PathingStreamLoadGame* self /* src: GUESS (medium)
     index = 0;
     newCount = count;
     if (count) {
-        oldCount = array->unk30;
+        oldCount = array->entryCount;
         if (count != oldCount) {
-            capacity = array->unk00 & 0x7FFFFFFFu;
+            capacity = array->capacityAndFlags & 0x7FFFFFFFu;
             if (count <= capacity) {
                 if (count < oldCount) goto L17;
-                base = (char*)&array->unk08;
+                base = (char*)&array->entries;
                 extra = count - oldCount;
-                if ((int)array->unk00 >= 0) base = *(char**)base;
+                if ((int)array->capacityAndFlags >= 0) base = *(char**)base;
                 slot = (unsigned*)base + 9 * oldCount;
                 if (!extra) goto L17;
                 slotTail = slot + 5;
@@ -74,18 +74,18 @@ extern "C" char sub_14121d560(PathingStreamLoadGame* self /* src: GUESS (medium)
                     liveCount = count;
                     goto L18;
                 }
-                ClearElementRange(array, array->unk30, newCount - array->unk30);
+                ClearElementRange(array, array->entryCount, newCount - array->entryCount);
             }
             liveCount = count;
         }
     }
 L17:
-    array->unk30 = newCount;
+    array->entryCount = newCount;
 L18:
     if (liveCount) {
         do {
-            elem = (char*)&array->unk08;
-            if ((int)array->unk00 >= 0) elem = (char*)array->unk08;
+            elem = (char*)&array->entries;
+            if ((int)array->capacityAndFlags >= 0) elem = (char*)array->entries;
             BSPathingAvoidNode_Read(elem + 0x24u * index, self);
             index = index + 1;
         } while (index < count);

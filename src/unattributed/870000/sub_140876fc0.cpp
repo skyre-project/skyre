@@ -105,7 +105,7 @@ extern "C" unsigned long long sub_140876fc0(Struct_140876fc0_arr* arr /* src: GU
         do {
             Struct_140875cb0* elem = (Struct_140875cb0*)((char*)arr->entries + offset);  // src: GUESS (medium)
             CombatAcquireItem_LoadGame(elem, stream);
-            CombatAcquireItem_LoadGame(&elem->unk18[0], stream);
+            CombatAcquireItem_LoadGame(&elem->secondaryItem[0], stream);
             stream->LoadDataEndian(&elem->unk30, 4);
             offset += 0x38;
         } while (--remaining);

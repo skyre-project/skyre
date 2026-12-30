@@ -23,34 +23,34 @@ extern "C" long long sub_1410db0c0(hkJobQueue* self, Struct_1410db0c0* jobQueue)
     char jobFlag = 0;
     switch (jobQueue->unk00) {
     case 0:
-        return integrateJob(jobQueue->unk28, self, jobQueue, &jobFlag);
+        return integrateJob(jobQueue->threadStructure, self, jobQueue, &jobFlag);
     case 1:
-        return hkCpuBuildAccumulatorsJob(jobQueue->unk28, self, jobQueue);
+        return hkCpuBuildAccumulatorsJob(jobQueue->threadStructure, self, jobQueue);
     case 3:
-        return hkpSingleThreadedJobsOnIsland_cpuFireJacobianSetupCallbackJob(jobQueue->unk28, self, jobQueue);
+        return hkpSingleThreadedJobsOnIsland_cpuFireJacobianSetupCallbackJob(jobQueue->threadStructure, self, jobQueue);
     case 4:
-        return hkCpuBuildJacobiansJob(jobQueue->unk28, self, jobQueue);
+        return hkCpuBuildJacobiansJob(jobQueue->threadStructure, self, jobQueue);
     case 5:
-        return hkCpuSplitSimulationIslandJob(jobQueue->unk28, self, jobQueue);
+        return hkCpuSplitSimulationIslandJob(jobQueue->threadStructure, self, jobQueue);
     case 6:
-        return hkCpuSolveConstraintsJob(jobQueue->unk28, self, jobQueue);
+        return hkCpuSolveConstraintsJob(jobQueue->threadStructure, self, jobQueue);
     case 7:
-        return hkCpuSolveApplyGravityJob(jobQueue->unk28, self, jobQueue);
+        return hkCpuSolveApplyGravityJob(jobQueue->threadStructure, self, jobQueue);
     case 8:
-        return hkCpuSolveConstraintBatchJob(jobQueue->unk28, self, jobQueue);
+        return hkCpuSolveConstraintBatchJob(jobQueue->threadStructure, self, jobQueue);
     case 9:
-        return hkCpuSolveIntegrateVelocitiesJob(jobQueue->unk28, self, jobQueue);
+        return hkCpuSolveIntegrateVelocitiesJob(jobQueue->threadStructure, self, jobQueue);
     case 0xA:
-        return hkCpuSolveExportResultsJob(jobQueue->unk28, self, jobQueue);
+        return hkCpuSolveExportResultsJob(jobQueue->threadStructure, self, jobQueue);
     case 0xB:
-        return hkCpuIntegrateMotionJob(jobQueue->unk28, self, jobQueue);
+        return hkCpuIntegrateMotionJob(jobQueue->threadStructure, self, jobQueue);
     case 0xC:
-        return hkpSingleThreadedJobsOnIsland_cpuBroadPhaseJob(jobQueue->unk28, self, jobQueue);
+        return hkpSingleThreadedJobsOnIsland_cpuBroadPhaseJob(jobQueue->threadStructure, self, jobQueue);
     case 0xD:
     case 0x12:
-        return hkCpuAgentSectorJob(jobQueue->unk28, self, jobQueue);
+        return hkCpuAgentSectorJob(jobQueue->threadStructure, self, jobQueue);
     case 0x11:
-        return hkCpuPostCollideJob(jobQueue->unk28, self, jobQueue);
+        return hkCpuPostCollideJob(jobQueue->threadStructure, self, jobQueue);
     default:
         return 1;
     }

@@ -9,9 +9,9 @@
 
 
 struct Struct_140d5a340 {
-    void* unk00;                              // 00
-    void* unk08;                              // 08
-    int32_t unk10;                            // 10
+    void* next;                               // 00  // src: GUESS (confidence: medium) (next node of the list of root definitions)
+    void* prev;                               // 08  // src: GUESS (confidence: medium) (previous node of the list of root definitions)
+    int32_t spriteRefCount;                   // 10  // src: GUESS (confidence: medium) (set to one, node is unlinked when it reaches zero)
     unsigned char _pad_14[0x4];
     int64_t unk18;                            // 18
     uint32_t unk20;                           // 20
@@ -22,9 +22,9 @@ struct Struct_140d5a340 {
 };
 
 static_assert(sizeof(Struct_140d5a340) == 0x38, "Struct_140d5a340 layout");
-static_assert(offsetof(Struct_140d5a340, unk00) == 0x00, "Struct_140d5a340 layout");
-static_assert(offsetof(Struct_140d5a340, unk08) == 0x08, "Struct_140d5a340 layout");
-static_assert(offsetof(Struct_140d5a340, unk10) == 0x10, "Struct_140d5a340 layout");
+static_assert(offsetof(Struct_140d5a340, next) == 0x00, "Struct_140d5a340 layout");
+static_assert(offsetof(Struct_140d5a340, prev) == 0x08, "Struct_140d5a340 layout");
+static_assert(offsetof(Struct_140d5a340, spriteRefCount) == 0x10, "Struct_140d5a340 layout");
 static_assert(offsetof(Struct_140d5a340, unk18) == 0x18, "Struct_140d5a340 layout");
 static_assert(offsetof(Struct_140d5a340, unk20) == 0x20, "Struct_140d5a340 layout");
 static_assert(offsetof(Struct_140d5a340, unk28) == 0x28, "Struct_140d5a340 layout");

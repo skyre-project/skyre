@@ -26,16 +26,16 @@ extern "C" void** sub_14113ffc0(hkgpMesh* self) {
         int unkFC = self->unkFC;
         self->unkF8 = 0;
         if (unkFC >= 0)
-            ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->unkF0, 8 * (unkFC & 0x3fffffff));
-        self->unkF0 = 0;
+            ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->planeFaces, 8 * (unkFC & 0x3fffffff));
+        self->planeFaces = 0;
         self->unkFC = 0x80000000;
     }
     {
         int unkEC = self->unkEC;
-        self->unkE8 = 0;
+        self->planeCount = 0;
         if (unkEC >= 0)
-            ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->unkE0, 16 * (unkEC & 0x3fffffff));
-        self->unkE0 = 0;
+            ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->planes, 16 * (unkEC & 0x3fffffff));
+        self->planes = 0;
         self->unkEC = 0x80000000;
     }
     {
@@ -46,12 +46,12 @@ extern "C" void** sub_14113ffc0(hkgpMesh* self) {
         self->unkD0 = 0;
         self->unkDC = 0x80000000;
     }
-    self->unk50 = vtbl_141a98478;
-    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_clear(&self->unk50);
+    self->faceTree = vtbl_141a98478;
+    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_clear(&self->faceTree);
     hkAabbTreeNodeManager_hkAabbTreeData_hkAabbTreeAabb_u32_dtor(&self->unk70);
     (*(void**)self) = vtbl_141a98f00;
-    hkgpAbstractMeshDefinitions_List_reset_58040(&self->unk28);
-    hkGeometryProcessing_PoolAllocator_dtor_50b20(&self->unk28);
+    hkgpAbstractMeshDefinitions_List_reset_58040(&self->faceList);
+    hkGeometryProcessing_PoolAllocator_dtor_50b20(&self->faceList);
     hkgpAbstractMeshDefinitions_List_reset_58160(&self->unk10);
     hkGeometryProcessing_PoolAllocator_dtor_50c00(&self->unk10);
     (*(void**)self) = vtbl_141820b98;

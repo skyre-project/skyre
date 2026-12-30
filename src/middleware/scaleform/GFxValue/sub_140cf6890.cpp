@@ -33,9 +33,9 @@ extern "C" void sub_140cf6890(Opaque_140cf6890_unused* unused, GFxValue* t, int*
     case 6:
     case 7: {
         Struct_140cf58e0* o = (Struct_140cf58e0*)GASObjectInterface_ToASObject_14790(p);
-        unsigned rc = o->unk10;
+        unsigned rc = o->refCount;
         if (rc & 0x3ffffff) {
-            o->unk10 = rc - 1;
+            o->refCount = rc - 1;
             GRefCountBaseGC_323_ReleaseInternal(o);
         }
         break;

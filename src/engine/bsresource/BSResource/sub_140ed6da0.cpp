@@ -19,7 +19,7 @@ extern "C" unsigned int BSResource_LooseFile_ReadBlockCached(void* self, void* s
 
 extern "C" unsigned sub_140ed6da0(Struct_140ed66d0* self /* src: GUESS (high) */, char* dst /* src: GUESS (medium) */, size_t pos /* src: GUESS (medium) */, size_t count /* src: GUESS (medium) */,
                                   u64* out /* src: GUESS (medium) */) {
-    if (!self->unk28) {
+    if (!self->bufferSize) {
         *out = 0;
         return 0;
     }
@@ -45,18 +45,18 @@ extern "C" unsigned sub_140ed6da0(Struct_140ed66d0* self /* src: GUESS (high) */
                 remaining -= chunk;
                 blockAvail = 0;
             } else {
-                unsigned readSize = self->unk28;  // src: GUESS (medium) block read size
+                unsigned readSize = self->bufferSize;  // src: GUESS (medium) block read size
                 blockLeft = 0;
                 if ((((unsigned)remaining + 0xFFF) & 0xFFFFF000u) != 0 && (((unsigned)remaining + 0xFFF) & 0xFFFFF000u) < readSize)
                     readSize = ((unsigned)remaining + 0xFFF) & 0xFFFFF000u;
-                status = BSResource_LooseFile_ReadBlockCached(self, self->unk08, (void*)self->unk30, readSize, &blockLeft);  // src: GUESS (low)
+                status = BSResource_LooseFile_ReadBlockCached(self, self->stream, (void*)self->buffer, readSize, &blockLeft);  // src: GUESS (low)
                 blockAvail = blockLeft;
-                buf = (void*)self->unk30;
+                buf = (void*)self->buffer;
                 if (blockLeft) {
-                    unsigned long long blockFilePos = self->unk20;  // src: GUESS (medium) file position of loaded block
-                    self->unk10 = blockFilePos;
-                    self->unk20 = blockFilePos + blockAvail;
-                    self->unk18 = blockFilePos + blockAvail;
+                    unsigned long long blockFilePos = self->filePosition;  // src: GUESS (medium) file position of loaded block
+                    self->bufferStart = blockFilePos;
+                    self->filePosition = blockFilePos + blockAvail;
+                    self->bufferEnd = blockFilePos + blockAvail;
                 }
                 chunk = remaining;
                 if ((unsigned)blockAvail < remaining) chunk = (unsigned)blockAvail;

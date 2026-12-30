@@ -873,7 +873,7 @@ void BSLightingShader::RestoreTechnique(uint32_t /*technique*/) {
 
     // Pending flag 0x8000 is latched when the state object at +0x1C0 reports both bytes set.
     Struct_1407f7ce0* shaderState = (Struct_1407f7ce0*)(*(char**)&ImageSpaceManager_pInstance->BSImagespaceShaderReflectionsRayTracing);  // src: GUESS (low)
-    if (shaderState != nullptr && (char)shaderState->unk10 != 0 && shaderState->unk11 != 0 && g_BSGraphics_Renderer_ptr != 0) {
+    if (shaderState != nullptr && (char)shaderState->isEnabled != 0 && shaderState->unk11 != 0 && g_BSGraphics_Renderer_ptr != 0) {
         g_BSGraphics_Renderer_ptr = 0;
         g_BSGraphics_Renderer_Init_07b70_index |= 0x8000;
     }
@@ -1644,14 +1644,14 @@ long long BSLightingShader::SetupGeometry(char* pass__p /* src: COMMONLIB (a_cur
     Struct_14154c370* vcbIdx = (Struct_14154c370*)vcbGroup;  // src: GUESS (low)
     BSPixelShaderState* pcbIdx = pcbGroup;  // src: GUESS (low)
 
-    if (vcb->unk00) MapBuffer((unsigned long long*)vcb);
+    if (vcb->graphicsBuffer) MapBuffer((unsigned long long*)vcb);
     LightingConstantBuffer* pcb = (LightingConstantBuffer*)&pcbGroup->perGeometryBuffer;  // src: GUESS (medium)
     if (pcb->d3dBuffer) MapBuffer((unsigned long long*)pcb);
 
-    unsigned char technique = pass->unk1C;  // src: GUESS (medium)
+    unsigned char technique = pass->renderMode;  // src: GUESS (medium)
     char useEyeBlend = 0;  // src: GUESS (low)
     char alphaTested;  // src: GUESS (low)
-    if (technique == 3 && (prop->unk38 & 0x100000000ull)) {
+    if (technique == 3 && (prop->shaderFlags & 0x100000000ull)) {
         alphaTested = 1;
         g_BSLightingShader_int = g_BSGraphics_RenderLocalMap_int;
         if (g_BSGraphics_RenderLocalMap_int != 1) {
@@ -1679,7 +1679,7 @@ long long BSLightingShader::SetupGeometry(char* pass__p /* src: COMMONLIB (a_cur
     case 0x13: {
         Struct_14154ddd0* lod = prop->unk78;  // src: GUESS (medium)
         float k = kFloat_0p2_copy3 / g_BSLightingShader_SetupGeometry_float;  // src: GUESS (low)
-        char* dst = (char*)vcb->unk08;  // src: GUESS (low)
+        char* dst = (char*)vcb->mappedConstants;  // src: GUESS (low)
         float t = (g_TES_UpdateCurrentGridCell_float - g_TES_float_5) * k;  // src: GUESS (low)
         float dx = g_TES_float_3 - g_TES_float;  // src: GUESS (low)
         float dy = g_TES_float_4 - g_TES_float_2;  // src: GUESS (low)
@@ -1707,9 +1707,9 @@ long long BSLightingShader::SetupGeometry(char* pass__p /* src: COMMONLIB (a_cur
         useEyeBlend = 1;
         break;
     case 0xc: {
-        char* tex = (char*)prop->unk60;  // src: GUESS (medium)
+        char* tex = (char*)prop->fadeNode;  // src: GUESS (medium)
         unsigned long long i = (unsigned char)BSGraphics_pDefaultContext[0x54];  // src: GUESS (low)
-        char* dst = (char*)vcb->unk08;  // src: GUESS (low)
+        char* dst = (char*)vcb->mappedConstants;  // src: GUESS (low)
         Struct_141549550_snow* snow;  // src: GUESS (medium)
         if (tex == NiPointer_BSFadeNode_BSFadeNode_spNullFadeNode || !tex)
             snow = 0;
@@ -1743,7 +1743,7 @@ long long BSLightingShader::SetupGeometry(char* pass__p /* src: COMMONLIB (a_cur
         o[3] = snow ? snow->unk160 : one;
         float six = kFloat_6_copy2;  // src: GUESS (low)
         unsigned long long j = (unsigned char)BSGraphics_pDefaultContext[0x55];  // src: GUESS (low)
-        float* snowMotion = (float*)&((Struct_141549550_unk08_el*)vcb->unk08)[j];  // src: GUESS (low)
+        float* snowMotion = (float*)&((Struct_141549550_unk08_el*)vcb->mappedConstants)[j];  // src: GUESS (low)
         snowMotion[0] = snow ? snow->leafPhase * six : 0.0f;
         snowMotion[1] = snow ? snow->previousLeafPhase * six : 0.0f;
         if (snow) snow->previousLeafPhase = snow->leafPhase;
@@ -1822,11 +1822,11 @@ long long BSLightingShader::SetupGeometry(char* pass__p /* src: COMMONLIB (a_cur
     }
 
     {
-        signed char b1e = pass->unk1E;  // src: GUESS (low)
+        signed char b1e = pass->fadeMode;  // src: GUESS (low)
         float* o = (float*)&((Struct_141549550_data_el*)pcb->data)[(unsigned char)g_BSGraphics_SetPixelShader_pBSPixelShaderState[0x47]];  // src: GUESS (low)
         float a = prop->unk30;  // src: GUESS (low)
         o[2] = a;
-        if (b1e < 0) o[2] = a * ((Struct_141549550_unk60*)prop->unk60)->alphaScale;
+        if (b1e < 0) o[2] = a * ((Struct_141549550_unk60*)prop->fadeNode)->alphaScale;
     }
     {
         float* c = (float*)prop->unkF0;  // src: GUESS (low)
@@ -1934,7 +1934,7 @@ long long BSLightingShader::SetupGeometry(char* pass__p /* src: COMMONLIB (a_cur
         unsigned* o = 0;  // src: GUESS (low)
         if (((long long (*)(char*))Vf(geom, SlotOf(BSMultiIndexTriShape, AsMultiIndexTriShape)))((char*)geom)) {
             proj = geom;
-            o = (unsigned*)&((Struct_141549550_unk08_el*)vcb->unk08)[(unsigned char)BSGraphics_pDefaultContext[0x56]];
+            o = (unsigned*)&((Struct_141549550_unk08_el*)vcb->mappedConstants)[(unsigned char)BSGraphics_pDefaultContext[0x56]];
             const unsigned* g = (const unsigned*)&geom->materialProjection;  // src: GUESS (low)
             o[0] = g[0];
             o[1] = g[4];
@@ -1981,7 +1981,7 @@ long long BSLightingShader::SetupGeometry(char* pass__p /* src: COMMONLIB (a_cur
                 memcpy(res, combinedMatrix, sizeof(res));
             }
             proj = 0;
-            float* of = (float*)&((Struct_141549550_unk08_el*)vcb->unk08)[(unsigned char)BSGraphics_pDefaultContext[0x56]];  // src: GUESS (low)
+            float* of = (float*)&((Struct_141549550_unk08_el*)vcb->mappedConstants)[(unsigned char)BSGraphics_pDefaultContext[0x56]];  // src: GUESS (low)
             of[0] = res[0];
             of[1] = res[4];
             of[2] = res[8];
@@ -2018,13 +2018,13 @@ long long BSLightingShader::SetupGeometry(char* pass__p /* src: COMMONLIB (a_cur
             g_BSGraphics_Renderer_Init_07b70_int |= 0x2000;
         }
         Opaque_141549550_p2* pixelSlot = (Opaque_141549550_p2*)&((Struct_141549550_data_el*)pcb->data)[(unsigned char)(char)pcbIdx->unk51];  // src: GUESS (low)
-        Opaque_141549550_p1* vertexSlot = (Opaque_141549550_p1*)&((Struct_141549550_unk08_el*)vcb->unk08)[(unsigned char)(char)vcbIdx->unk58];  // src: GUESS (low)
+        Opaque_141549550_p1* vertexSlot = (Opaque_141549550_p1*)&((Struct_141549550_unk08_el*)vcb->mappedConstants)[(unsigned char)(char)vcbIdx->unk58];  // src: GUESS (low)
         CopyFloat4((char*)vertexSlot, g_WorldCameraMode_DoImmediateTransition_float);
         CopyFloat4((char*)pixelSlot, g_WorldCameraMode_DoImmediateTransition_float_4);
     }
 
     if (needEye) {
-        float* o = &((float*)vcb->unk08)[((Struct_BSLightingShader_vertexShader*)BSGraphics_pDefaultContext)->unk50[2]];  // src: GUESS (low)
+        float* o = &((float*)vcb->mappedConstants)[((Struct_BSLightingShader_vertexShader*)BSGraphics_pDefaultContext)->unk50[2]];  // src: GUESS (low)
         BSShaderAccumulator* cam = (BSShaderAccumulator*)BSShaderManager_GetCurrentAccumulator();  // src: GUESS (medium)
         if (worldSpace == 1) {
             D3DXVec3TransformCoord_a9ca2(o, &cam->eyePosition, worldMat);
@@ -2038,9 +2038,9 @@ long long BSLightingShader::SetupGeometry(char* pass__p /* src: COMMONLIB (a_cur
     }
 
     unsigned st = g_BSGraphics_RenderLocalMap_pStateCache;  // src: GUESS (low)
-    if (pass->unk1C == 0xa) {
-        Struct_141549550_tex* tex = (Struct_141549550_tex*)prop->unk60;  // src: GUESS (low)
-        float a = ((signed char)pass->unk1E < 0) ? tex->alternateAlphaRef : tex->alphaRef;  // src: GUESS (low)
+    if (pass->renderMode == 0xa) {
+        Struct_141549550_tex* tex = (Struct_141549550_tex*)prop->fadeNode;  // src: GUESS (low)
+        float a = ((signed char)pass->fadeMode < 0) ? tex->alternateAlphaRef : tex->alphaRef;  // src: GUESS (low)
         int ref = (unsigned char)(long long)(a * kFloat_31);  // src: GUESS (low)
         if (g_UI3DSceneManager_DrawUIElements_int != 0xb || g_UI3DSceneManager_DrawUIElements_int_2 != ref) {
             g_UI3DSceneManager_DrawUIElements_int_2 = ref;
@@ -2054,7 +2054,7 @@ long long BSLightingShader::SetupGeometry(char* pass__p /* src: COMMONLIB (a_cur
     if (!alphaTested) {
         int ref = g_BSWaterShader_SetupGeometry_int;  // src: GUESS (low)
         int cur = g_BSGraphics_RenderLocalMap_index;  // src: GUESS (low)
-        if (!(prop->unk38 & 0x100000000ull)) {
+        if (!(prop->shaderFlags & 0x100000000ull)) {
             g_BSLightingShader_int_2 = cur;
             if (cur != 1) {
                 g_BSGraphics_RenderLocalMap_index = 1;
@@ -2066,7 +2066,7 @@ long long BSLightingShader::SetupGeometry(char* pass__p /* src: COMMONLIB (a_cur
                 g_BSGraphics_RenderLocalMap_pStateCache = st;
             }
         }
-        if (!(*(unsigned int*)&prop->unk38 & 0x80000000u)) {
+        if (!(*(unsigned int*)&prop->shaderFlags & 0x80000000u)) {
             g_BSLightingShader_int_2 = cur;
             if (cur) {
                 g_BSGraphics_RenderLocalMap_index = 0;
@@ -2089,7 +2089,7 @@ long long BSLightingShader::SetupGeometry(char* pass__p /* src: COMMONLIB (a_cur
         fog[3] = s * v;
     }
 
-    if (vcb->unk00) ((void (*)(void*, void*, unsigned))(*(const ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Unmap)(BSGraphics_pContext, (void*)vcb->unk00, 0);  // class: GUESS (confidence: medium) (read, not recorded)
+    if (vcb->graphicsBuffer) ((void (*)(void*, void*, unsigned))(*(const ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Unmap)(BSGraphics_pContext, (void*)vcb->graphicsBuffer, 0);  // class: GUESS (confidence: medium) (read, not recorded)
     if (pcb->d3dBuffer) ((void (*)(void*, void*, unsigned))(*(const ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Unmap)(BSGraphics_pContext, (void*)pcb->d3dBuffer, 0);  // class: GUESS (confidence: medium) (read, not recorded)
     ((void (*)(void*, unsigned, unsigned, void*))(*(const ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->VSSetConstantBuffers)(BSGraphics_pContext, 2, 1, vcb);  // class: GUESS (confidence: medium) (read, not recorded)
     return ((long long (*)(void*, unsigned, unsigned, void*))Vf(BSGraphics_pContext, SlotOf(ID3D11DeviceContext, PSSetConstantBuffers)))(BSGraphics_pContext, 2, 1, pcb);

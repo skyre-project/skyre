@@ -1941,15 +1941,15 @@ float Actor::GetCombatControllerValue_1408f2d80() {
         slot.zero = 0;
         char* keyAddr = off_1420b9ff0;  // src: GUESS (low)
         BSCRC32_CRC_8Bytes(&slot.hash, (unsigned long long)keyAddr);
-        char* buckets = (char*)table->unk28;  // src: GUESS (low)
+        char* buckets = (char*)table->buckets;  // src: GUESS (low)
         Struct_1408f2d80_node* node;  // src: GUESS (low)
-        if (buckets && (node = &((Struct_1408f2d80_node*)buckets)[(slot.hash & (table->unk0C - 1))], *(char**)&node->next)) {
+        if (buckets && (node = &((Struct_1408f2d80_node*)buckets)[(slot.hash & (table->capacity - 1))], *(char**)&node->next)) {
             while ((char*)node->unk00 != keyAddr) {
                 node = (Struct_1408f2d80_node*)node->next;
-                if ((char*)node == (char*)table->unk18)
+                if ((char*)node == (char*)table->sentinel)
                     goto L6;
             }
-            value = *(float*)((uintptr_t)table->unk30 + node->unk08);
+            value = *(float*)((uintptr_t)table->valueStorage + node->unk08);
         } else {
         L6:
             value = 0.0f;
@@ -1974,16 +1974,16 @@ void Actor::GetCombatMovementWeights(float* outFloat0 /* src: GUESS (low) */, fl
         unsigned sentinel = 0;  // src: GUESS (low)
         unsigned hash;  // src: GUESS (low)
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)g_CombatBlackboardKey_AITimeStamp);
-        char* table = (char*)ctrlState->unk28;  // src: GUESS (low)
+        char* table = (char*)ctrlState->buckets;  // src: GUESS (low)
         Struct_1408f3030_entry* entry = 0;  // src: GUESS (low)
         float* valuePtr;  // src: GUESS (low)
-        if (table && (entry = &((Struct_1408f3030_entry*)table)[(hash & (unsigned)(ctrlState->unk0C - 1))], *(char**)&entry->next)) {
+        if (table && (entry = &((Struct_1408f3030_entry*)table)[(hash & (unsigned)(ctrlState->capacity - 1))], *(char**)&entry->next)) {
             while (entry->unk00 != (void*)g_CombatBlackboardKey_AITimeStamp) {
                 entry = (Struct_1408f3030_entry*)entry->next;
-                if ((char*)entry == (char*)ctrlState->unk18)
+                if ((char*)entry == (char*)ctrlState->sentinel)
                     goto LABEL_6;
             }
-            valuePtr = (float*)((char*)ctrlState->unk30 + entry->unk08);
+            valuePtr = (float*)((char*)ctrlState->valueStorage + entry->unk08);
         } else {
         LABEL_6:
             valuePtr = (float*)&sentinel;

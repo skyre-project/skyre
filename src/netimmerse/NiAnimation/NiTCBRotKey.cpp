@@ -209,17 +209,17 @@ void NiTCBRotKey::SaveToStream(Struct_140f60230* self /* src: GUESS (high) */, v
         unsigned int remaining = count;  // src: GUESS (high) loop counter
         do {
             NiRotKey_SaveBinary(self, cursor - 0x18);
-            Struct_140f6ebf0* stream = self->unk2A0;  // src: GUESS (medium) transfer object
+            Struct_140f6ebf0* stream = self->outputStream;  // src: GUESS (medium) transfer object
             int xferSize = 4;  // src: GUESS (medium) in/out size argument
-            int firstWritten = ((int (*)(void*, void*, int, int*, int))(stream->unk18))(stream, cursor - 4, 4, &xferSize, 1);  // src: GUESS (medium) transferred bytes
+            int firstWritten = ((int (*)(void*, void*, int, int*, int))(stream->writeFunction))(stream, cursor - 4, 4, &xferSize, 1);  // src: GUESS (medium) transferred bytes
             xferSize = 4;
-            stream->unk08 += firstWritten;
-            Struct_140f6ebf0* stream2 = self->unk2A0;  // src: GUESS (medium) transfer object
-            int secondWritten = ((int (*)(void*, void*, int, int*, int))(stream2->unk18))(stream2, cursor, 4, &xferSize, 1);  // src: GUESS (medium) transferred bytes
+            stream->position += firstWritten;
+            Struct_140f6ebf0* stream2 = self->outputStream;  // src: GUESS (medium) transfer object
+            int secondWritten = ((int (*)(void*, void*, int, int*, int))(stream2->writeFunction))(stream2, cursor, 4, &xferSize, 1);  // src: GUESS (medium) transferred bytes
             xferSize = 4;
-            stream2->unk08 += secondWritten;
-            Struct_140f6ebf0* stream3 = self->unk2A0;  // src: GUESS (medium) transfer object
-            stream3->unk08 += ((int (*)(void*, void*, int, int*, int))(stream3->unk18))(stream3, cursor + 4, 4, &xferSize, 1);
+            stream2->position += secondWritten;
+            Struct_140f6ebf0* stream3 = self->outputStream;  // src: GUESS (medium) transfer object
+            stream3->position += ((int (*)(void*, void*, int, int*, int))(stream3->writeFunction))(stream3, cursor + 4, 4, &xferSize, 1);
             cursor += 0x40;
             --remaining;
         } while (remaining);
@@ -235,18 +235,18 @@ int NiTCBRotKey::SaveBinary(Struct_140f60230* selfPtr /* src: GUESS (medium) */,
     int v;  // src: GUESS (low) (size/count argument passed by pointer)
     int r;  // src: GUESS (medium) (result of the sub-call, returned)
     NiRotKey_SaveBinary(selfPtr, input);
-    Struct_140f6ebf0* obj = self->unk2A0;  // src: GUESS (low) (stream object at +0x2A0)
+    Struct_140f6ebf0* obj = self->outputStream;  // src: GUESS (low) (stream object at +0x2A0)
     v = 4;
-    r = (((int (*)(void*, void*, unsigned int, int*, int))obj->unk18))(obj, p + 0x14, 4, &v, 1);
+    r = (((int (*)(void*, void*, unsigned int, int*, int))obj->writeFunction))(obj, p + 0x14, 4, &v, 1);
     v = 4;
-    obj->unk08 += r;
-    obj = self->unk2A0;
-    r = (((int (*)(void*, void*, unsigned int, int*, int))obj->unk18))(obj, p + 0x18, 4, &v, 1);
+    obj->position += r;
+    obj = self->outputStream;
+    r = (((int (*)(void*, void*, unsigned int, int*, int))obj->writeFunction))(obj, p + 0x18, 4, &v, 1);
     v = 4;
-    obj->unk08 += r;
-    obj = self->unk2A0;
-    r = (((int (*)(void*, void*, unsigned int, int*, int))obj->unk18))(obj, p + 0x1c, 4, &v, 1);
-    obj->unk08 += r;
+    obj->position += r;
+    obj = self->outputStream;
+    r = (((int (*)(void*, void*, unsigned int, int*, int))obj->writeFunction))(obj, p + 0x1c, 4, &v, 1);
+    obj->position += r;
     return r;
 }
 

@@ -134,16 +134,16 @@ extern "C" unsigned __int64 __fastcall sub_1414ad650(Struct_1414ad650_table_owne
         if (result != 1)
             break;
 
-        writer->unk14 = 0;
+        writer->visitedCount = 0;
 
         bool keyOk = false;  // src: GUESS (low)
-        if (writer->unk10) {
+        if (writer->isWriteOk) {
             char* s = *(char**)writer;
-            char* h = (char*)writer->unk08;
+            char* h = (char*)writer->stringTable;
             if (WriteStr(h, s, (void* const*)entry))
                 keyOk = true;
         }
-        writer->unk10 = keyOk;
+        writer->isWriteOk = keyOk;
 
         RefGuard rg;
         volatile long* refHeld = nullptr;  // src: GUESS (medium)
@@ -155,9 +155,9 @@ extern "C" unsigned __int64 __fastcall sub_1414ad650(Struct_1414ad650_table_owne
             refHeld = &innerRef->refCount;
             _InterlockedIncrement(&innerRef->refCount);
             rg.p = &innerRef->refCount;
-            if (writer->unk10) {
+            if (writer->isWriteOk) {
                 char* s = *(char**)writer;
-                char* h = (char*)writer->unk08;
+                char* h = (char*)writer->stringTable;
                 if (WriteStr(h, s, (void* const*)&innerRef->name))
                     valueOk = true;
             }
@@ -165,12 +165,12 @@ extern "C" unsigned __int64 __fastcall sub_1414ad650(Struct_1414ad650_table_owne
             if (keyOk) {
                 void* defStr = GetEmptyUserEvent();  // src: GUESS (medium)
                 char* s = *(char**)writer;
-                char* h = (char*)writer->unk08;
+                char* h = (char*)writer->stringTable;
                 if (WriteStr(h, s, (void* const*)defStr))
                     valueOk = true;
             }
         }
-        writer->unk10 = valueOk;
+        writer->isWriteOk = valueOk;
 
         Struct_1414ad650_inner* inner = (Struct_1414ad650_inner*)entry[1];
         unsigned int flags = inner->flags;  // src: GUESS (medium)
@@ -180,18 +180,18 @@ extern "C" unsigned __int64 __fastcall sub_1414ad650(Struct_1414ad650_table_owne
             if (valueOk) {
                 w = WriteU32((char*)writer, (flags >> 8) & 0x3FF);
             }
-            writer->unk10 = w;
+            writer->isWriteOk = w;
             if (w) {
                 BSScript_ObjectTypeInfo_ForEachVariable_adb40((char*)entry[1], writer, 1);
             }
-            flagsOk = (writer->unk14 == ((*(unsigned int*)(entry[1] + 0x20) >> 8) & 0x3FF));
+            flagsOk = (writer->visitedCount == ((*(unsigned int*)(entry[1] + 0x20) >> 8) & 0x3FF));
         } else {
             if (valueOk) {
                 flagsOk = WriteU32((char*)writer, 0);
             }
         }
 
-        writer->unk10 = flagsOk;
+        writer->isWriteOk = flagsOk;
         result = flagsOk;
 
         if (refHeld && _InterlockedExchangeAdd(refHeld, -1) == 1) {

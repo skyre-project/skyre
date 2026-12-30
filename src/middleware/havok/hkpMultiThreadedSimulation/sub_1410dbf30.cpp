@@ -155,7 +155,7 @@ extern "C" void hkpContinuousSimulation_collideEntitiesOfOneIslandNarrowPhaseCon
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1410dbf30(hkpMultiThreadedSimulation* sim /* src: GUESS (medium) */, char** items /* src: GUESS (medium) */, int itemCount /* src: GUESS (medium) */, hkpProcessCollisionInput* input /* src: GUESS (medium) */, Map* table /* src: GUESS (medium) */) {
     intptr_t count = itemCount;
-    if (sim->unk128 == nullptr) {
+    if (sim->jobQueue == nullptr) {
         hkpContinuousSimulation_collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly((char*)sim, items, count, input, &sim->unk50);
         return;
     }

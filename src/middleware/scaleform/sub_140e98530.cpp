@@ -83,29 +83,29 @@ extern "C" unsigned long long* sub_140e98530(Struct_140e98530_a1* self /* src: G
                 if ((long long)(high - low) <= 9)
                     break;
                 char* tab = (char*)self->pages;
-                char* vt = (char*)comparator->unk18;
+                char* vt = (char*)comparator->vertexPages;
                 count = high - 1;
                 unsigned* mid = rec(tab, low + (unsigned long long)((long long)(high - low) / 2));
                 unsigned* first = rec(tab, low);
                 swap12(first, mid);
                 unsigned* lowRecord = rec((char*)self->pages, position);
                 unsigned* highRecord = rec((char*)self->pages, high - 1);
-                if (less((char*)comparator->unk18, highRecord, lowRecord))
+                if (less((char*)comparator->vertexPages, highRecord, lowRecord))
                     swap12(highRecord, lowRecord);
                 unsigned* pivotCandidate = rec((char*)self->pages, position);
                 unsigned* lowCandidate = rec((char*)self->pages, low);
-                if (less((char*)comparator->unk18, lowCandidate, pivotCandidate))
+                if (less((char*)comparator->vertexPages, lowCandidate, pivotCandidate))
                     swap12(lowCandidate, pivotCandidate);
                 unsigned* reloadedLow = rec((char*)self->pages, low);
                 unsigned* reloadedHigh = rec((char*)self->pages, count);
-                if (less((char*)comparator->unk18, reloadedHigh, reloadedLow))
+                if (less((char*)comparator->vertexPages, reloadedHigh, reloadedLow))
                     swap12(reloadedHigh, reloadedLow);
                 (void)tab;
                 (void)vt;
                 unsigned* rj;
                 while (true) {
                     char* t = (char*)self->pages;
-                    char* vv = (char*)comparator->unk18;
+                    char* vv = (char*)comparator->vertexPages;
                     unsigned* piv = rec(t, low);
                     unsigned* ri;
                     do {
@@ -145,7 +145,7 @@ extern "C" unsigned long long* sub_140e98530(Struct_140e98530_a1* self /* src: G
                 do {
                     while (true) {
                         char* t = (char*)self->pages;
-                        char* vv = (char*)comparator->unk18;
+                        char* vv = (char*)comparator->vertexPages;
                         unsigned* a = rec(t, insertIndex);
                         unsigned* b = rec(t, insertIndex + 1);
                         if (!less(vv, b, a))

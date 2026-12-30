@@ -5,11 +5,11 @@ extern "C" unsigned BSPlatform_BSAsyncRequestMap_Wait(unsigned long long key);  
 
 extern "C" unsigned sub_1412c1340(Struct_1412bdab0* queryResult /* src: GUESS (medium) */) {
     unsigned i = 0;
-    if (!queryResult->unk70)
-        return queryResult->unk50;
+    if (!queryResult->requestCount)
+        return queryResult->status;
     do {
-        BSPlatform_BSAsyncRequestMap_Wait(*(unsigned long long*)(queryResult->unk60 + 8 * (unsigned long long)i));
+        BSPlatform_BSAsyncRequestMap_Wait(*(unsigned long long*)(queryResult->pendingRequests + 8 * (unsigned long long)i));
         i = i + 1;
-    } while (i < queryResult->unk70);
-    return queryResult->unk50;
+    } while (i < queryResult->requestCount);
+    return queryResult->status;
 }

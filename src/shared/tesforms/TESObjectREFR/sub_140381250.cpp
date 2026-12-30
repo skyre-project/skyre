@@ -173,10 +173,10 @@ extern "C" char sub_140381250(SCRIPT_PARAMETER* params, SCRIPT_FUNCTION__ScriptD
 
         Struct_140381250_cur* cur = nullptr;
         char* end = nullptr;
-        char* table = (char*)col->unk168;
+        char* table = (char*)col->buckets;
         char* stop = nullptr;
         if (table) {
-            end = table + 0x10ULL * col->unk14C;
+            end = table + 0x10ULL * col->bucketCount;
             cur = (Struct_140381250_cur*)table;
             bool found = false;
             do {
@@ -187,7 +187,7 @@ extern "C" char sub_140381250(SCRIPT_PARAMETER* params, SCRIPT_FUNCTION__ScriptD
                 else
                     ++cur;
             } while (!found);
-            stop = table ? (table + 0x10ULL * col->unk14C) : nullptr;
+            stop = table ? (table + 0x10ULL * col->bucketCount) : nullptr;
         }
 
         unsigned handle = 0;

@@ -151,8 +151,8 @@ extern "C" void sub_140e0c700(Struct_140df8650* loader /* src: GUESS (medium) */
         recPool->BytesLeft = recPoolLeft - 0x30;
     }
     importRec[0] = 0;
-    ((Struct_140e0c700*)importRec)->unk08 = 0;
-    *(unsigned long long*)&((Struct_140e0c700*)importRec)->unk10 = 0;
+    ((Struct_140e0c700*)importRec)->entryCount = 0;
+    *(unsigned long long*)&((Struct_140e0c700*)importRec)->entryCapacity = 0;
     GStringLH_ctor_fd1b0(importRec + 3);
     ((Struct_140e0c700*)importRec)->unk20 = 0;
     ((Struct_140e0c700*)importRec)->unk28 = 0;
@@ -175,7 +175,7 @@ extern "C" void sub_140e0c700(Struct_140df8650* loader /* src: GUESS (medium) */
             GString_ctor_fc9d0(&nameStr);
             BSFixedString_Set(&nameStr, (char*)(importName & 0xFFFFFFFFFFFFFFFCll) + 0xc);
 
-            unsigned long long oldCount = ((Struct_140e0c700*)importRec)->unk08;  // src: GUESS (medium) entries before append
+            unsigned long long oldCount = ((Struct_140e0c700*)importRec)->entryCount;  // src: GUESS (medium) entries before append
             Rec16 pending;
             pending.id = importId;
             pending.aux = lookupAux;
@@ -190,16 +190,16 @@ extern "C" void sub_140e0c700(Struct_140df8650* loader /* src: GUESS (medium) */
                     entry -= 0x10;
                     --k;
                 } while (k);
-                needGrow = !(newCount >= (*(unsigned long long*)&((Struct_140e0c700*)importRec)->unk10 >> 1));
+                needGrow = !(newCount >= (*(unsigned long long*)&((Struct_140e0c700*)importRec)->entryCapacity >> 1));
                 newCap = newCount;
             } else {
-                needGrow = !(newCount < *(unsigned long long*)&((Struct_140e0c700*)importRec)->unk10);
+                needGrow = !(newCount < *(unsigned long long*)&((Struct_140e0c700*)importRec)->entryCapacity);
                 newCap = newCount + (newCount >> 2);
             }
             if (needGrow)
                 GArrayDataBase_Reserve_0ecd0(importRec, importRec, newCap);
             char* recData = (char*)importRec[0];  // src: GUESS (medium) entry array base
-            ((Struct_140e0c700*)importRec)->unk08 = newCount;
+            ((Struct_140e0c700*)importRec)->entryCount = newCount;
             Struct_140e0c700_slot* slot = (Struct_140e0c700_slot*)&((u64(*)[2])recData)[newCount - 1];  // src: GUESS (medium) new entry slot
             GString_ctor_fc640(slot, &nameStr);
             slot->importId = pending.id;

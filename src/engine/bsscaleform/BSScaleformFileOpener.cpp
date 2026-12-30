@@ -201,7 +201,7 @@ char* BSScaleformFileOpener::OpenFileEx(const char* path /* src: GUESS (high) */
         Struct_141174150_memFile* memFile = (Struct_141174150_memFile*)((char* (*)(void*, int, int))(*(const GMemoryHeap_vtbl**)GMemory_pGlobalHeap)->Alloc_A)(GMemory_pGlobalHeap, 0x38, 0);  // src: GUESS (medium)
         if (memFile) {
             Struct_1411760b0* cacheBuf = cacheEntry;  // src: GUESS (medium)
-            Struct_141174150_cacheData* cacheData = (Struct_141174150_cacheData*)cacheBuf->unk28;  // src: GUESS (medium)
+            Struct_141174150_cacheData* cacheData = (Struct_141174150_cacheData*)cacheBuf->loadedFile;  // src: GUESS (medium)
             int dataSize = cacheData->dataSize;  // src: GUESS (medium)
             char* dataPtr = (char*)&cacheData->fileBytes;  // src: GUESS (medium)
             if (!cacheData->dataSize)
@@ -228,18 +228,18 @@ LABEL_15:
         Struct_1411760b0* heldEntry = cacheEntry;  // src: GUESS (medium)
         if (heldEntry) {
             Struct_141174150_mgr* mgr = (Struct_141174150_mgr*)BSResource_EntryDB_ScaleformFil_pInstance;  // src: GUESS (medium)
-            unsigned cur = heldEntry->unk0C;  // src: GUESS (medium)
+            unsigned cur = heldEntry->stateAndRefCount;  // src: GUESS (medium)
             unsigned observed;  // src: GUESS (medium)
             do {
                 for (;;) {
                     observed = cur;
                     if (cur == 0x30000001u)
                         break;
-                    cur = _InterlockedCompareExchange((volatile long*)&heldEntry->unk0C, cur - 1, cur);
+                    cur = _InterlockedCompareExchange((volatile long*)&heldEntry->stateAndRefCount, cur - 1, cur);
                     if (cur == observed)
                         goto LABEL_20;
                 }
-                cur = _InterlockedCompareExchange((volatile long*)&heldEntry->unk0C, 0x40000000, 0x30000001);
+                cur = _InterlockedCompareExchange((volatile long*)&heldEntry->stateAndRefCount, 0x40000000, 0x30000001);
             } while (cur != 0x30000001u);
             BSResource_EntryQueue_Push_77120(&mgr->pendingQueue, cacheEntry, mgr->unk228 + 1, observed);
         }

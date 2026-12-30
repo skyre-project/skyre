@@ -65,7 +65,7 @@ extern "C" unsigned sub_140bc8220(Struct_140bc7980* handle /* src: GUESS (low) *
         Tmp tmp;
         tmp.p = 0;  // src: GUESS (low)
         if (!hintRecord && ((unsigned char (*)(void*, void*))(*(const BSResource__Stream_vtbl**)ref)->DoGetName)(ref, &tmp.p)) hintRecord = (Opaque_140bc8220_v6*)(tmp.p);  // class: RECORDED (receiver seen in the original game)
-        BShkbHkxDB_DBTraits_Create(&ref, hintRecord, ctx, &target->havokObject, &target->unk10);
+        BShkbHkxDB_DBTraits_Create(&ref, hintRecord, ctx, &target->havokObject, &target->poolSlot);
         result = 0;
         live = ref;
     }

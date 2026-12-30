@@ -20,7 +20,7 @@ extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" char DAT_14369ade0[];
 
 extern "C" void sub_141608200(UI_Text2* self) {
-    if (self->unk68) {
+    if (self->textLength) {
         UIDisplayNode* node = self->button3;  // src: GUESS (medium) walks parent/child chain
         float posX = self->left;  // src: GUESS (low) accumulated x
         float posY = self->top;  // src: GUESS (low) accumulated y
@@ -41,10 +41,10 @@ extern "C" void sub_141608200(UI_Text2* self) {
         pos[1] = posY;
         pos[2] = posZ;
         pos[3] = posW;
-        Struct_141608200_nameObj* nameObj = (Struct_141608200_nameObj*)((((char*)self)[0xE0] != 0) ? ((char*)&self->unk78) : ((char*)&self->unk58));  // src: GUESS (low) picks one of two name holders
+        Struct_141608200_nameObj* nameObj = (Struct_141608200_nameObj*)((((char*)self)[0xE0] != 0) ? ((char*)&self->upperCaseText) : ((char*)&self->text));  // src: GUESS (low) picks one of two name holders
         if (nameObj->unk18 >= 0x10u)  // long strings are stored behind a pointer
             nameObj = (Struct_141608200_nameObj*)nameObj->next;
-        DebugText* result = CreateTextField_815b0((*(char**)g_pGFxDrawTextManager), nameObj, pos, &self->unk98);  // src: GUESS (low) lookup result
+        DebugText* result = CreateTextField_815b0((*(char**)g_pGFxDrawTextManager), nameObj, pos, &self->textColor);  // src: GUESS (low) lookup result
         DebugText* oldObj = self->debugText;  // src: GUESS (medium) previously held object
         DebugText* newObj = result;  // src: GUESS (medium) new object to store
         if (oldObj)

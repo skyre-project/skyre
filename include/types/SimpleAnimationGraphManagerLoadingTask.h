@@ -74,7 +74,7 @@ static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, entryCapacity) ==
 static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, entryData) == 0x60, "SimpleAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, unk70) == 0x70, "SimpleAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, artObject) == 0x78, "SimpleAnimationGraphManagerLoadingTask layout");
-static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, unk80) == 0x80, "SimpleAnimationGraphManagerLoadingTask layout");
+static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, entryCount) == 0x80, "SimpleAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, arg) == 0x88, "SimpleAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, callback) == 0x90, "SimpleAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, projectFilenames) == 0x98, "SimpleAnimationGraphManagerLoadingTask layout");

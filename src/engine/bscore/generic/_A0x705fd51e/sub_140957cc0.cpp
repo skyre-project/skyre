@@ -32,7 +32,7 @@ extern "C" unsigned sub_140957cc0(_A0x705fd51e__StoreEnchantedItemsVisitor* self
     TESBoundObject* firstForm = formPair->object;  // src: GUESS (high)
     if (TESForm_GetFormByNumericID(firstForm->formID)) {
         Struct_140231280* secondPtr = (Struct_140231280*)formPair->extraLists;  // src: GUESS (medium)
-        BaseExtraList* fallback = (BaseExtraList*)(secondPtr ? secondPtr->unk00 : nullptr);  // src: GUESS (medium)
+        BaseExtraList* fallback = (BaseExtraList*)(secondPtr ? secondPtr->extraList : nullptr);  // src: GUESS (medium)
         TESForm* resolved = (TESForm*)TESEnchantableForm_GetFormEnchanting(formPair->object, fallback);
         if (resolved) {
             unsigned formId = resolved->formID;  // src: GUESS (high)

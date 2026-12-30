@@ -28,8 +28,8 @@ extern "C" void* sub_140e18470(Struct_140e18470_b* dest /* src: GUESS (medium) *
     Struct_140e18470_b* b = dest;
     Struct_140e18470* unk08 = object->unk08;
     b->resourceId = *(unsigned*)object->unk00;
-    if (unk08->unk00 == 0) {
-        Opaque_140e18470_v4* resource = (Opaque_140e18470_v4*)(unk08->unk08);
+    if (unk08->handleType == 0) {
+        Opaque_140e18470_v4* resource = (Opaque_140e18470_v4*)(unk08->resource);
         if (resource)
             GFxResource_AddRef_077d0((void**)resource);
     }
@@ -38,8 +38,8 @@ extern "C" void* sub_140e18470(Struct_140e18470_b* dest /* src: GUESS (medium) *
         if (unk10)
             GFxResource_Release_07fb0((void**)unk10);
     }
-    b->handleType = unk08->unk00;
-    Opaque_140e18470_result* result = (Opaque_140e18470_result*)(unk08->unk08);
+    b->handleType = unk08->handleType;
+    Opaque_140e18470_result* result = (Opaque_140e18470_result*)(unk08->resource);
     b->resource = result;
     return result;
 }

@@ -256,60 +256,60 @@ void ScriptLocals::CopyActionList(void* pCopy__p) {
     if (pCopy) {
         Struct_1403420d0* srcNode = (Struct_1403420d0*)pCopy->actionList;  // src: GUESS (medium) list head of source
         if (srcNode) {
-            if (srcNode->unk08 || srcNode->unk00) {
+            if (srcNode->next || srcNode->item) {
                 Struct_1403420d0* destTail = dest->actionList;  // src: GUESS (low) current dest chain position
                 // walk the source chain, copying each item into the dest list
                 do {
-                    Struct_1403420d0_newItem* srcItem = (Struct_1403420d0_newItem*)srcNode->unk00;  // src: GUESS (medium) payload of source node
+                    Struct_1403420d0_newItem* srcItem = (Struct_1403420d0_newItem*)srcNode->item;  // src: GUESS (medium) payload of source node
                     if (!srcItem)
                         break;
                     Struct_1403420d0_newItem* newItem = (Struct_1403420d0_newItem*)mm_alloc16();  // src: GUESS (medium) copied item
                     newItem->unk00 = srcItem->unk00;
                     newItem->unk08 = srcItem->unk08;
                     if (destTail) {
-                        void** nextNode = (void**)destTail->unk08;  // src: GUESS (medium) next dest node
-                        void*** slot = (void***)(&destTail->unk08);  // src: GUESS (low) link slot to update
+                        void** nextNode = (void**)destTail->next;  // src: GUESS (medium) next dest node
+                        void*** slot = (void***)(&destTail->next);  // src: GUESS (low) link slot to update
                         for (; nextNode; nextNode = (void**)nextNode[1])
                             destTail = (Struct_1403420d0*)nextNode;
-                        if (destTail->unk00) {
+                        if (destTail->item) {
                             Struct_1403420d0* newNode = (Struct_1403420d0*)mm_alloc16();  // src: GUESS (medium) new link node
                             if (newNode) {
-                                newNode->unk00 = newItem;
-                                newNode->unk08 = 0;
-                                destTail->unk08 = newNode;
+                                newNode->item = newItem;
+                                newNode->next = 0;
+                                destTail->next = newNode;
                             } else {
-                                destTail->unk08 = 0;
+                                destTail->next = 0;
                             }
                         } else {
-                            destTail->unk00 = newItem;
+                            destTail->item = newItem;
                         }
                         destTail = (Struct_1403420d0*)*slot;
                     } else {
                         Struct_1403420d0* allocNode = (Struct_1403420d0*)mm_alloc16();  // src: GUESS (medium) new list head node
                         Struct_1403420d0* newHead = allocNode;  // src: GUESS (medium) head to store in dest
                         if (allocNode) {
-                            allocNode->unk00 = 0;
-                            allocNode->unk08 = 0;
+                            allocNode->item = 0;
+                            allocNode->next = 0;
                         } else {
                             newHead = 0;
                         }
                         dest->actionList = newHead;
-                        if (newHead->unk00) {
+                        if (newHead->item) {
                             TESContainerEntryNode* copyNode = (TESContainerEntryNode*)mm_alloc16();  // src: GUESS (low) copy of head payload node
                             TESContainerEntryNode* copyNodeOrNull = copyNode;  // src: GUESS (low) copy or null on alloc failure
                             if (copyNode) {
-                                copyNode->item = newHead->unk00;
+                                copyNode->item = newHead->item;
                                 copyNode->next = 0;
                             } else {
                                 copyNodeOrNull = 0;
                             }
-                            *(void**)&copyNodeOrNull->next = newHead->unk08;
-                            newHead->unk08 = copyNodeOrNull;
+                            *(void**)&copyNodeOrNull->next = newHead->next;
+                            newHead->next = copyNodeOrNull;
                         }
-                        newHead->unk00 = newItem;
+                        newHead->item = newItem;
                         destTail = dest->actionList;
                     }
-                    srcNode = (Struct_1403420d0*)srcNode->unk08;
+                    srcNode = (Struct_1403420d0*)srcNode->next;
                 } while (srcNode);
             }
         }
@@ -436,31 +436,31 @@ void ScriptLocals::ClearActionList() {
     Struct_140341ed0* owner /* src: GUESS (medium) */ = (Struct_140341ed0*)this;
     Struct_1403420d0* head = owner->actionList;  // src: GUESS (medium)
     if (head) {
-        for (long long firstLink = (long long)head->unk00; (long long)head->unk00; firstLink = (long long)head->unk00) {  // src: GUESS (low)
-            TESContainerEntryNode* chainNode = (TESContainerEntryNode*)head->unk08;  // src: GUESS (medium)
+        for (long long firstLink = (long long)head->item; (long long)head->item; firstLink = (long long)head->item) {  // src: GUESS (low)
+            TESContainerEntryNode* chainNode = (TESContainerEntryNode*)head->next;  // src: GUESS (medium)
             if (chainNode) {
-                head->unk08 = chainNode->next;
-                head->unk00 = chainNode->item;
+                head->next = chainNode->next;
+                head->item = chainNode->item;
                 chainNode->next = 0;
                 chainNode->item = 0;
                 ((void (*)(void* block, unsigned int size))operator_delete_sized)(chainNode, 0x10);
             } else {
-                head->unk00 = 0;
+                head->item = 0;
             }
             ((void (*)(void* block, unsigned int size))operator_delete_sized)((void*)firstLink, 0x10);
             head = owner->actionList;
         }
         if (head) {
             // Unlink each remaining chained entry, releasing its payload before freeing the head.
-            for (Struct_140341ed0_cursor* cursor = (Struct_140341ed0_cursor*)head->unk08; cursor; head->unk08 = cursor) {  // src: GUESS (medium)
+            for (Struct_140341ed0_cursor* cursor = (Struct_140341ed0_cursor*)head->next; cursor; head->next = cursor) {  // src: GUESS (medium)
                 Struct_1403420d0* nextSlot = (Struct_1403420d0*)&cursor->next;  // src: GUESS (medium)
                 cursor = (Struct_140341ed0_cursor*)cursor->next;
-                nextSlot->unk00 = 0;
-                Struct_1403420d0* chainHead = (Struct_1403420d0*)head->unk08;  // src: GUESS (medium)
+                nextSlot->item = 0;
+                Struct_1403420d0* chainHead = (Struct_1403420d0*)head->next;  // src: GUESS (medium)
                 if (chainHead)
                     sub_140346940((TESContainerEntryNode*)chainHead, 1);
             }
-            head->unk00 = 0;
+            head->item = 0;
             ((void (*)(void* block, unsigned int size))operator_delete_sized)(head, 0x10);
         }
         owner->actionList = 0;
@@ -474,34 +474,34 @@ void ScriptLocals::ClearVariableList() {
     Struct_140341ed0* self /* src: GUESS (medium) */ = (Struct_140341ed0*)this;
     Struct_140342990* list = self->localList;  // src: GUESS (medium) list header at +0x18
     if (list) {
-        Opaque_140341fd0_node* node = (Opaque_140341fd0_node*)list->unk00;  // src: GUESS (medium) first chain
+        Opaque_140341fd0_node* node = (Opaque_140341fd0_node*)list->variable;  // src: GUESS (medium) first chain
         while (node) {
-            Struct_140341fd0* link = list->unk08;  // src: GUESS (low) second chain entry
+            Struct_140341fd0* link = list->next;  // src: GUESS (low) second chain entry
             if (link) {
-                list->unk08 = link->unk08;
-                list->unk00 = link->unk00;
-                link->unk08 = 0;
-                link->unk00 = 0;
+                list->next = link->next;
+                list->variable = link->variable;
+                link->next = 0;
+                link->variable = 0;
                 operator_delete_sized(link, 0x10);
             } else {
-                list->unk00 = 0;
+                list->variable = 0;
             }
             operator_delete_sized(node, 0x18);
             list = self->localList;
-            node = (Opaque_140341fd0_node*)list->unk00;
+            node = (Opaque_140341fd0_node*)list->variable;
         }
         if (list) {
-            Struct_140341fd0* cur = list->unk08;  // src: GUESS (low) second chain walk
+            Struct_140341fd0* cur = list->next;  // src: GUESS (low) second chain walk
             while (cur) {
-                void** nextPtr = (void**)&cur->unk08;  // src: GUESS (low) next link field
+                void** nextPtr = (void**)&cur->next;  // src: GUESS (low) next link field
                 cur = (Struct_140341fd0*)*nextPtr;
                 *nextPtr = 0;
-                Struct_140341fd0* chain = list->unk08;  // src: GUESS (low) chain head before relink
+                Struct_140341fd0* chain = list->next;  // src: GUESS (low) chain head before relink
                 if (chain)
                     sub_1403469d0(chain, 1);
-                list->unk08 = cur;
+                list->next = cur;
             }
-            list->unk00 = 0;
+            list->variable = 0;
             operator_delete_sized(list, 0x10);
         }
         self->localList = 0;
@@ -658,10 +658,10 @@ void* ScriptLocals::Revert() {
     ((void (*)(void* self))ScriptLocals_ClearVariableList)(self);
     // walk the list at +0x10 and clear each entry's flags word
     for (cursor = self->actionList; cursor;) {
-        Struct_140342990_entry* entry = (Struct_140342990_entry*)cursor->unk00;  // src: GUESS (medium) current list entry
+        Struct_140342990_entry* entry = (Struct_140342990_entry*)cursor->item;  // src: GUESS (medium) current list entry
         if (!entry)
             break;
-        cursor = (Struct_1403420d0*)cursor->unk08;
+        cursor = (Struct_1403420d0*)cursor->next;
         entry->flags = 0;  // clear flags on entry
     }
     // rebuild the copy at +0x18 only when the owner pointer is set

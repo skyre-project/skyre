@@ -27,13 +27,13 @@ extern "C" unsigned int sub_140c6e5c0(Struct_140c6d970* self /* src: GUESS (medi
         typeAttribute = Reader_getAttribute((char*)self, "type");
         if (!typeAttribute)
             return 1;
-        targetClass = (*(char* (**)(char*, char*))(*(char**)(self->unkB8) + 0x48))((char*)self->unkB8, typeAttribute);
+        targetClass = (*(char* (**)(char*, char*))(*(char**)(self->dataWorld) + 0x48))((char*)self->dataWorld, typeAttribute);
         if (!targetClass)
             return 1;
     }
     idAttribute = Reader_getAttribute((char*)self, "id");
     hkDataClass_ctor((char*)&classStorage, targetClass);
-    classObj = (*(char* (**)(char*, char*))(*(char**)(self->unkB8) + 0x20))((char*)self->unkB8, (char*)&classStorage);
+    classObj = (*(char* (**)(char*, char*))(*(char**)(self->dataWorld) + 0x20))((char*)self->dataWorld, (char*)&classStorage);
     hkRefPtr_ctor((char*)&objRef, classObj);
     result = Reader_parseObject((char*)self, (char*)&objRef);
     if (!result) {

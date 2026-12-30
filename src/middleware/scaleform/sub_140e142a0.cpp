@@ -8,14 +8,14 @@ extern "C" void GMutexImpl_Unlock(void* a, void* b);  // 140e14e50
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140e142a0(GVClass_141a3dc40* mutex /* src: GUESS (medium) */) {
-    Struct_140e13690* mutexImpl = (Struct_140e13690*)mutex->unk20;
-    if (mutexImpl->unk0C == 0)
+    Struct_140e13690* mutexImpl = (Struct_140e13690*)mutex->mutexState;
+    if (mutexImpl->lockCount == 0)
         return &mutex->unk18;
-    if (mutexImpl->unk0C == 0)
+    if (mutexImpl->lockCount == 0)
         return &mutexImpl->unk10;
-    if (WaitForSingleObject((HANDLE)mutexImpl->unk00, 0))
+    if (WaitForSingleObject((HANDLE)mutexImpl->handle, 0))
         return &mutex->unk18;
-    ++mutexImpl->unk0C;
+    ++mutexImpl->lockCount;
     GMutexImpl_Unlock(mutexImpl, mutex);
     return &mutexImpl->unk10;
 }

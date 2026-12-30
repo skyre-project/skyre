@@ -73,7 +73,7 @@ static_assert(offsetof(BSImagespaceShaderISDisplayDepth, effectParams) == 0xB8, 
 static_assert(offsetof(BSImagespaceShaderISDisplayDepth, effectTextures) == 0xD0, "BSImagespaceShaderISDisplayDepth layout");
 static_assert(offsetof(BSImagespaceShaderISDisplayDepth, effectInputs) == 0xE8, "BSImagespaceShaderISDisplayDepth layout");
 static_assert(offsetof(BSImagespaceShaderISDisplayDepth, effectOutput) == 0x100, "BSImagespaceShaderISDisplayDepth layout");
-static_assert(offsetof(BSImagespaceShaderISDisplayDepth, unk88) == 0x118, "BSImagespaceShaderISDisplayDepth layout");
+static_assert(offsetof(BSImagespaceShaderISDisplayDepth, usesDynamicResolution) == 0x118, "BSImagespaceShaderISDisplayDepth layout");
 static_assert(offsetof(BSImagespaceShaderISDisplayDepth, pad89) == 0x119, "BSImagespaceShaderISDisplayDepth layout");
 static_assert(offsetof(BSImagespaceShaderISDisplayDepth, pad8A) == 0x11A, "BSImagespaceShaderISDisplayDepth layout");
 static_assert(offsetof(BSImagespaceShaderISDisplayDepth, pad8C) == 0x11C, "BSImagespaceShaderISDisplayDepth layout");

@@ -74,6 +74,6 @@ static_assert(offsetof(AnimationSystemUtils__TESModelAndAnimationHandles, entryC
 static_assert(offsetof(AnimationSystemUtils__TESModelAndAnimationHandles, entryData) == 0x60, "AnimationSystemUtils__TESModelAndAnimationHandles layout");
 static_assert(offsetof(AnimationSystemUtils__TESModelAndAnimationHandles, unk70) == 0x70, "AnimationSystemUtils__TESModelAndAnimationHandles layout");
 static_assert(offsetof(AnimationSystemUtils__TESModelAndAnimationHandles, artObject) == 0x78, "AnimationSystemUtils__TESModelAndAnimationHandles layout");
-static_assert(offsetof(AnimationSystemUtils__TESModelAndAnimationHandles, unk80) == 0x80, "AnimationSystemUtils__TESModelAndAnimationHandles layout");
+static_assert(offsetof(AnimationSystemUtils__TESModelAndAnimationHandles, entryCount) == 0x80, "AnimationSystemUtils__TESModelAndAnimationHandles layout");
 static_assert(offsetof(AnimationSystemUtils__TESModelAndAnimationHandles, arg) == 0x88, "AnimationSystemUtils__TESModelAndAnimationHandles layout");
 static_assert(offsetof(AnimationSystemUtils__TESModelAndAnimationHandles, callback) == 0x90, "AnimationSystemUtils__TESModelAndAnimationHandles layout");

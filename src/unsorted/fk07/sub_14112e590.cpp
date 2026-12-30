@@ -13,7 +13,7 @@ extern "C" long long hkpMoppCodeGenerator_addCommand32(void* self, char opcode, 
 extern "C" long long hkpMoppCodeGenerator_addCommand8(void* self, char a2, char dataByte);  // 14112ecf0
 
 extern "C" void sub_14112e590(hkpMoppDefaultAssembler* writerState /* src: GUESS (low) */, int targetOffset /* src: GUESS (low) */) {
-    hkpMoppCodeGenerator* unk20 = (hkpMoppCodeGenerator*)writerState->unk20;
+    hkpMoppCodeGenerator* unk20 = (hkpMoppCodeGenerator*)writerState->codeGenerator;
     int offset = unk20->codeSize - targetOffset;
     if (offset > 0) {
         if (offset < 0xFF) {

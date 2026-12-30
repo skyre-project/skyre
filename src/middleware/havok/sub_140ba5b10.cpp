@@ -72,10 +72,10 @@ extern "C" void** sub_140ba5b10(hkpDisableEntityCollisionFilter* self) {
                 hkMemoryAllocator* mm = Value->heap;
                 newListeners = (Struct_1404041b0*)mm->blockAlloc(0x20);
                 if (newListeners) {
-                    newListeners->unk00 = 0;
-                    newListeners->unk08 = 0x80000000;
-                    newListeners->unk10 = 0;
-                    newListeners->unk18 = 0x80000000;
+                    newListeners->contactListeners = 0;
+                    newListeners->contactListenerCount = 0x80000000;
+                    newListeners->entityListeners = 0;
+                    newListeners->entityListenerCount = 0x80000000;
                 } else {
                     newListeners = 0;
                 }
@@ -84,9 +84,9 @@ extern "C" void** sub_140ba5b10(hkpDisableEntityCollisionFilter* self) {
             extendedListeners = (Struct_140b4abb0*)rigidBody->extendedListeners;
             listenerIndex = 0;
             searchIndex = 0;
-            unk18 = extendedListeners->unk18;
-            if (extendedListeners->unk18) {
-                unk10 = (void**)extendedListeners->unk10;
+            unk18 = extendedListeners->entityListenerCount;
+            if (extendedListeners->entityListenerCount) {
+                unk10 = (void**)extendedListeners->entityListeners;
                 while (*unk10 != (void*)unk48) {
                     ++listenerIndex;
                     ++searchIndex;

@@ -51,32 +51,32 @@ extern "C" void sub_140c45260(void* list, void* out);
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char* sub_140bf0bb0(Struct_140bf0bb0* self /* src: GUESS (high) */, hkaRagdollInstance* ragdoll /* src: GUESS (high) */) {
     int i = 0;
-    *(int*)&self->unk0C = 0x80000000;
-    self->unk00 = nullptr;
-    self->unk08 = 0;
+    *(int*)&self->gainSettingCapacity = 0x80000000;
+    self->gainSettings = nullptr;
+    self->gainSettingCount = 0;
     self->unk10 = 0;
     self->unk18 = 0;
     self->unk1C = 0x80000000;
     self->unk38 = 0;
     self->unk40 = 0;
-    self->unk48 = nullptr;
-    self->unk50 = 0;
-    self->unk54 = 0x80000000;
+    self->bodyStates = nullptr;
+    self->bodyStateCount = 0;
+    self->bodyStateCapacity = 0x80000000;
     self->unk58 = ragdoll;
-    self->unk60 = nullptr;
-    self->unk68 = 0;
-    *(int*)&self->unk6C = 0x80000000;
+    self->parentIndices = nullptr;
+    self->parentIndexCount = 0;
+    *(int*)&self->parentIndexCapacity = 0x80000000;
     ragdoll->AddReference();
 
-    int cap0 = self->unk0C & 0x3fffffff;
+    int cap0 = self->gainSettingCapacity & 0x3fffffff;
     if (cap0 < 1) {
         int c = 2 * cap0;
         hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, self, c > 1 ? c : 1, 0x30);
     }
-    long long sz = self->unk08;
+    long long sz = self->gainSettingCount;
     int n = 1 - (int)sz;
     if (n > 0) {
-        unsigned int* e = (unsigned int*)&((Struct_140bf0bb0_unk00_el*)self->unk00)[sz];
+        unsigned int* e = (unsigned int*)&((Struct_140bf0bb0_unk00_el*)self->gainSettings)[sz];
         for (long long k = n; k; --k, e += 12) {
             if (e) {
                 e[0] = 0x3E2E147B;
@@ -94,32 +94,32 @@ extern "C" char* sub_140bf0bb0(Struct_140bf0bb0* self /* src: GUESS (high) */, h
             }
         }
     }
-    self->unk08 = 1;
-    Struct_140bf0bb0_base* base = (Struct_140bf0bb0_base*)*(char**)&self->unk00;
+    self->gainSettingCount = 1;
+    Struct_140bf0bb0_base* base = (Struct_140bf0bb0_base*)*(char**)&self->gainSettings;
     memcpy(base, kElem0, 0x10);
     memcpy(&base->unk10, kElem1, 0x10);
     memcpy(&base->unk20, kElem2, 0x10);
 
     int bodyCount = ragdoll->rigidBodies.size;
-    int flags = self->unk6C;
+    int flags = self->parentIndexCapacity;
     if (bodyCount == *(int*)&ragdoll->skeleton->bones.size) {
         int c = flags & 0x3fffffff;
         if (c < bodyCount) {
             int c2 = 2 * c;
-            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &self->unk60, bodyCount < c2 ? c2 : bodyCount, 2);
+            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &self->parentIndices, bodyCount < c2 ? c2 : bodyCount, 2);
         }
-        int cnt = bodyCount - self->unk68;
-        unsigned short* p = &((unsigned short*)self->unk60)[self->unk68];
+        int cnt = bodyCount - self->parentIndexCount;
+        unsigned short* p = &((unsigned short*)self->parentIndices)[self->parentIndexCount];
         if (cnt > 0)
             for (long long k = cnt; k; --k) *p++ = 0xFFFF;
-        self->unk68 = bodyCount;
+        self->parentIndexCount = bodyCount;
         Struct_140bf0bb0_sk* sk = (Struct_140bf0bb0_sk*)*(char**)&ragdoll->skeleton;
         if (sk->boneCount > 0) {
             long long off = 0;
             do {
                 off += 2;
                 ++i;
-                *(unsigned short*)(off + (char*)self->unk60 - 2) = *(unsigned short*)(off + sk->parentIndices - 2);
+                *(unsigned short*)(off + (char*)self->parentIndices - 2) = *(unsigned short*)(off + sk->parentIndices - 2);
                 sk = (Struct_140bf0bb0_sk*)*(char**)&ragdoll->skeleton;
             } while (i < sk->boneCount);
         }
@@ -127,13 +127,13 @@ extern "C" char* sub_140bf0bb0(Struct_140bf0bb0* self /* src: GUESS (high) */, h
         int c = flags & 0x3fffffff;
         if (c < bodyCount) {
             int c2 = 2 * c;
-            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &self->unk60, bodyCount < c2 ? c2 : bodyCount, 2);
+            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &self->parentIndices, bodyCount < c2 ? c2 : bodyCount, 2);
         }
-        int cnt = bodyCount - self->unk68;
-        unsigned short* p = &((unsigned short*)self->unk60)[self->unk68];
+        int cnt = bodyCount - self->parentIndexCount;
+        unsigned short* p = &((unsigned short*)self->parentIndices)[self->parentIndexCount];
         if (cnt > 0)
             for (long long k = cnt; k; --k) *p++ = 0xFFFF;
-        self->unk68 = bodyCount;
+        self->parentIndexCount = bodyCount;
         Struct_140bf0bb0_sk* sk = (Struct_140bf0bb0_sk*)*(char**)&ragdoll->skeleton;
         if (sk->boneCount > 0) {
             long long off = 0;
@@ -148,7 +148,7 @@ extern "C" char* sub_140bf0bb0(Struct_140bf0bb0* self /* src: GUESS (high) */, h
                         if ((int)cur < 0) break;
                         mappedIndex = ((int*)tbl)[cur];
                     } while (mappedIndex < 0);
-                    ((unsigned short*)self->unk60)[dst] = mappedIndex;
+                    ((unsigned short*)self->parentIndices)[dst] = mappedIndex;
                 }
                 sk = (Struct_140bf0bb0_sk*)*(char**)&ragdoll->skeleton;
                 ++i;
@@ -158,13 +158,13 @@ extern "C" char* sub_140bf0bb0(Struct_140bf0bb0* self /* src: GUESS (high) */, h
     }
     self->unk20 = bodyCount;
     self->unk28 = (long long)ragdoll->rigidBodies.data;
-    self->unk30 = (long long)self->unk60;
-    int c3 = self->unk54 & 0x3fffffff;
+    self->unk30 = (long long)self->parentIndices;
+    int c3 = self->bodyStateCapacity & 0x3fffffff;
     if (c3 < bodyCount) {
         int c2 = 2 * c3;
-        hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &self->unk48, bodyCount < c2 ? c2 : bodyCount, 0x40);
+        hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &self->bodyStates, bodyCount < c2 ? c2 : bodyCount, 0x40);
     }
-    self->unk50 = bodyCount;
-    sub_140c45260(&self->unk20, self->unk48);
+    self->bodyStateCount = bodyCount;
+    sub_140c45260(&self->unk20, self->bodyStates);
     return (char*)self;
 }

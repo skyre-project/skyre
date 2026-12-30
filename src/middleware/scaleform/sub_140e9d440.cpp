@@ -40,18 +40,18 @@ extern "C" long long GHashSetBase_setRawCapacity_a2540(Struct_140e9e790* self, v
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" Struct_140e9ebb0* sub_140e9d440(Struct_140e9e790* self /* src: GUESS (medium) */, void* pheapAddr /* src: GUESS (medium) */, Struct_140e9d440_a3* entrySource /* src: GUESS (medium) */, unsigned long long hashKey /* src: GUESS (medium) */) {
-    Struct_140e9ebb0* t = self->unk00;
+    Struct_140e9ebb0* t = self->table;
     if (!t) {
         GHashSetBase_setRawCapacity_a2540(self, pheapAddr, 8);
     } else {
-        unsigned long long mask = t->unk08;
-        unsigned long long cap = t->unk00;
+        unsigned long long mask = t->sizeMask;
+        unsigned long long cap = t->entryCount;
         if (5 * cap > 4 * mask + 4)
             GHashSetBase_setRawCapacity_a2540(self, pheapAddr, 2 * mask + 2);
     }
-    unsigned long long bucket = hashKey & self->unk00->unk08;
-    ++*(unsigned long long*)self->unk00;
-    Struct_140e9ebb0* base = self->unk00;
+    unsigned long long bucket = hashKey & self->table->sizeMask;
+    ++*(unsigned long long*)self->table;
+    Struct_140e9ebb0* base = self->table;
     long long nextLink = ((Struct_140e9d440_base_el*)base)[bucket].nextInChain;
     Struct_140e9d440_e* e = (Struct_140e9d440_e*)((Struct_140e9d440_base_el*)base)[bucket].entry;
     Struct_140e9ebb0* result;
@@ -59,11 +59,11 @@ extern "C" Struct_140e9ebb0* sub_140e9d440(Struct_140e9e790* self /* src: GUESS 
         e->nextLink = -1;
         _mm_storeu_si128((__m128i*)&e->key, _mm_loadu_si128((const __m128i*)entrySource->key));
         result = (Struct_140e9ebb0*)entrySource->mappedRef;
-        e->mappedNode = result->unk00;
+        e->mappedNode = result->entryCount;
     } else {
         unsigned long long r = bucket;
         do {
-            r = base->unk08 & (r + 1);
+            r = base->sizeMask & (r + 1);
         } while (((Struct_140e9d440_base_el*)base)[r].nextInChain != -2);
         Struct_140e9d440_e* p = (Struct_140e9d440_e*)((Struct_140e9d440_base_el*)base)[r].entry;
         long long otherBucket = e->hashValue;
@@ -78,19 +78,19 @@ extern "C" Struct_140e9ebb0* sub_140e9d440(Struct_140e9e790* self /* src: GUESS 
             result = (Struct_140e9ebb0*)r;
         } else {
             Struct_140e9ebb0* q = (Struct_140e9ebb0*)(&((Struct_140e9d440_base_el*)base)[otherBucket].nextInChain);
-            long long i = q->unk00;
+            long long i = q->entryCount;
             while (i != (long long)bucket) {
                 q = (Struct_140e9ebb0*)(&((Struct_140e9d440_base_el*)base)[i].nextInChain);
-                i = q->unk00;
+                i = q->entryCount;
             }
             p->nextLink = nextLink;
             p->hashValue = e->hashValue;
             _mm_storeu_si128((__m128i*)&p->key, _mm_loadu_si128((const __m128i*)&e->key));
             p->mappedNode = e->mappedNode;
-            q->unk00 = (long long)r;
+            q->entryCount = (long long)r;
             _mm_storeu_si128((__m128i*)&e->key, _mm_loadu_si128((const __m128i*)entrySource->key));
             result = (Struct_140e9ebb0*)entrySource->mappedRef;
-            e->mappedNode = result->unk00;
+            e->mappedNode = result->entryCount;
             e->nextLink = -1;
         }
     }

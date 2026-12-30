@@ -511,11 +511,11 @@ char* CombatBehaviorTree::GetAttacker() {
     RelGuard guard;  // src: GUESS (medium) (releases the temporary strong ref on exit)
     Struct_1408742a0* ctx = (Struct_1408742a0*)((Struct_1408742a0_unk158*)(((Struct_1408742a0_boot_tls6a0_1408742a0*)boot_tls6a0)->unk158))->unk20;  // src: GUESS (low) (per-thread context sub-object)
     Handle handle;  // src: GUESS (medium) (handle entry looked up from ctx)
-    if (ctx->unkC8) {
+    if (ctx->isAttackerCached) {
         handle.n = 0;
-        handle.p = (char*)ctx->unkD0;
+        handle.p = (char*)ctx->cachedAttacker;
     } else {
-        handle.n = ctx->unk28;
+        handle.n = ctx->attackerHandle;
         handle.p = 0;
     }
     char* resolved = 0;  // src: GUESS (medium) (strong ref returned by the handle lookup)

@@ -39,7 +39,7 @@ extern "C" long long sub_140610440(Struct_140610230* self /* src: GUESS (low) */
     void* allocCtx[6];  // src: GUESS (medium) allocator functor context
     long long ret;  // src: GUESS (medium) return value
     ClearPendingEntitlement(self);
-    Struct_140610440_arr* arr = (Struct_140610440_arr*)(&self->unk08);  // src: GUESS (medium) BSTArray member at +8
+    Struct_140610440_arr* arr = (Struct_140610440_arr*)(&self->ownedContentNames);  // src: GUESS (medium) BSTArray member at +8
     void** entry = (void**)arr->unk00;  // src: GUESS (high) first element
     if (entry) {
         unsigned count = arr->count;  // src: GUESS (medium) element count

@@ -11,9 +11,9 @@
 
 struct Struct_140d15e20 {
     unsigned char _pad_0[0x10];
-    int32_t unk10;                            // 10  std::int32_t
+    int32_t refCount;                         // 10  std::int32_t  // src: GUESS (confidence: medium) (string node is freed when it reaches zero)
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(Struct_140d15e20) == 0x18, "Struct_140d15e20 layout");
-static_assert(offsetof(Struct_140d15e20, unk10) == 0x10, "Struct_140d15e20 layout");
+static_assert(offsetof(Struct_140d15e20, refCount) == 0x10, "Struct_140d15e20 layout");

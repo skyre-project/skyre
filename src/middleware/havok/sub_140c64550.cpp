@@ -11,18 +11,18 @@ extern "C" bool* hkClass_hasVtable(const hkClass* self, bool* result);  // 140ab
 extern "C" const char* hkClass_getName(const hkClass* self);  // 140ab16c0: hkClass::getName
 
 extern "C" void sub_140c64550(hkDataWorldNative* self /* src: GUESS (high) */, void* object /* src: GUESS (high) */, const hkClass* klass /* src: GUESS (high) */) {
-    self->unk38 = object;
+    self->rootObject = object;
     bool hasVtable;
     const hkClass* found = nullptr;
     if (*hkClass_hasVtable(klass, &hasVtable)) {
-        hkClassNameRegistry* classes = (hkClassNameRegistry*)self->unk10;
-        const hkClass* actual = ((hkVtableClassRegistry*)self->unk18)->getClassFromVirtualInstance(object);
+        hkClassNameRegistry* classes = (hkClassNameRegistry*)self->classNameRegistry;
+        const hkClass* actual = ((hkVtableClassRegistry*)self->vtableClassRegistry)->getClassFromVirtualInstance(object);
         if (actual)
             found = classes->getClassByName(hkClass_getName(actual));
     } else {
-        found = ((hkClassNameRegistry*)self->unk10)->getClassByName(hkClass_getName(klass));
+        found = ((hkClassNameRegistry*)self->classNameRegistry)->getClassByName(hkClass_getName(klass));
     }
     *(const hkClass**)&self->unk40 = found;
     if (!found)
-        self->unk38 = nullptr;
+        self->rootObject = nullptr;
 }

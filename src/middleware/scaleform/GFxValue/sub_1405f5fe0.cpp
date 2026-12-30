@@ -31,8 +31,8 @@ extern "C" void sub_1405f5fe0(Struct_1405f5fe0_a1* self /* src: GUESS (medium) *
     CSLock g((char*)&self->unk18);
     Struct_1405f3e70* unk08 = (Struct_1405f3e70*)self->unk08;
     if (unk08) {
-        while ((long long)unk08->unk30 != request) {
-            unk08 = (Struct_1405f3e70*)unk08->unk48;
+        while ((long long)unk08->request != request) {
+            unk08 = (Struct_1405f3e70*)unk08->next;
             if (!unk08) return;
         }
         BSString_Set_0d710((BSStr*)((long long)unk08 + 0x20), src, 0);

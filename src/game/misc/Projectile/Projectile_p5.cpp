@@ -1218,13 +1218,13 @@ void Projectile::AimProjectile() {
                 ((Struct_1407ffec0_DAT_1431a5720*)VATS_pInstance)->mode == 4) {
                 Struct_14032f6c0* st = VATS_GetFirstQueuedCommand(VATS_pInstance);  // src: GUESS (medium) global state object
                 if (st) {
-                    if (st->unk0C) {
-                        Box4* b = new Box4(((int)st->unk0C));  // src: GUESS (medium) heap copy of the global field
+                    if (st->targetHandle) {
+                        Box4* b = new Box4(((int)st->targetHandle));  // src: GUESS (medium) heap copy of the global field
                         this->aimTargetHandle = b;
                     }
                 }
             }
-            if (!this->unk118 && (this->flags & 0x200000) && this->shooter == hPlayer) {
+            if (!this->pickCache && (this->flags & 0x200000) && this->shooter == hPlayer) {
                 float facing = Actor_GetAngleX(g_pPlayer);  // src: GUESS (medium) current yaw
                 if ((void*)PlayerCamera_pInstance->currentState == (void*)PlayerCamera_pInstance->cameraStates[0] || ((Struct_1407ffec0_DAT_1431a5720*)VATS_pInstance)->mode == 4) {
                     TESAmmo* n = this->ammoSource;  // src: GUESS (low) ammo-related object

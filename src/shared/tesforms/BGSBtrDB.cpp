@@ -105,7 +105,7 @@ unsigned int BGSBtrDB::Request(Struct_1405108c0* outRef /* src: GUESS (medium) *
     long long lookupOut;  // src: GUESS (medium)
     unsigned int result;  // src: GUESS (high)
 
-    TESForm* node = (TESForm*)((Struct_1405108c0_unk00*)srcRef->unk00)->unk08;  // src: GUESS (low)
+    TESForm* node = (TESForm*)((Struct_1405108c0_unk00*)srcRef->terrainManager)->unk08;  // src: GUESS (low)
     void* resolved = (void*)node->GetFormEditorID();  // src: GUESS (medium)
     BGSTerrainUtils_BuildMeshFileName(frame.scratch, 0x104, (const char*)resolved, kind, extra, ctx);
     void* resolveCtx = BGSBtrDB_DBTraits_ArgsType_ctor(frame.outBuf, (BGSTerrainNode*)srcRef, ctx, kind, extra);  // src: GUESS (low)
@@ -121,9 +121,9 @@ unsigned int BGSBtrDB::Request(Struct_1405108c0* outRef /* src: GUESS (medium) *
     ReleasePooledNodeRef((NiRefObject*)frame.nodeB);
     ReleasePooledNodeRef((NiRefObject*)frame.nodeA);
     // Result 6 is handled above; only a successful non-6 result releases the old ref.
-    if (result && result != 6 && outRef->unk00) {
-        QueuedTerrainDowngradeLink* released = (QueuedTerrainDowngradeLink*)outRef->unk00;  // src: GUESS (medium)
-        outRef->unk00 = 0;
+    if (result && result != 6 && outRef->heldEntry) {
+        QueuedTerrainDowngradeLink* released = (QueuedTerrainDowngradeLink*)outRef->heldEntry;  // src: GUESS (medium)
+        outRef->heldEntry = 0;
         BSResource_ReleaseEntryRef_14e00(released);  // retail 0x1405109d9: rcx = old *a1 (ref released)
     }
     return result;

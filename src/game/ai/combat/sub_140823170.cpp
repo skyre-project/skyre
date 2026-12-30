@@ -9,21 +9,21 @@ extern "C" void ConstructElementRange(void* arr, unsigned int from, unsigned int
 extern "C" bool sub_140823170(Struct_140822d80* self, unsigned want /* src: GUESS (medium) */) {
     bool ok = true;  // src: GUESS (medium) (success flag from grow calls)
     if (want != 0) {
-        if (want == self->unk10) {
+        if (want == self->count) {
             ok = true;
         } else if (want > self->unk08) {
             // Grow: realloc path when a buffer already exists, fresh alloc otherwise
             if (self->unk08 == 0)
                 ok = BSTArrayHeapAllocator_Allocate(self, want, 0xA8);  // src: GUESS (low)
             else
-                ok = BSTArrayHeapAllocator_Reallocate(self, want, self->unk10, 0, 0, 0xA8);  // src: GUESS (low)
+                ok = BSTArrayHeapAllocator_Reallocate(self, want, self->count, 0, 0, 0xA8);  // src: GUESS (low)
             if (ok)
-                ConstructElementRange(self, self->unk10, want - self->unk10);
-        } else if (want >= self->unk10) {
-            ConstructElementRange(self, self->unk10, want - self->unk10);
+                ConstructElementRange(self, self->count, want - self->count);
+        } else if (want >= self->count) {
+            ConstructElementRange(self, self->count, want - self->count);
         }
     }
     if (ok)
-        self->unk10 = want;
+        self->count = want;
     return ok;  // src: GUESS (low)
 }

@@ -96,15 +96,15 @@ __forceinline void cpy24(Struct_140ed3410_cpy24_d* d, Struct_140ed3410_cpy24_d* 
 }
 // Rebuilds a 0x18-byte-entry hash table: doubles capacity (min 0x80), then reinserts live entries.
 extern "C" long long sub_140ed3410(Struct_140ecfb80* self /* src: GUESS (high) */) {
-    int oldSize = self->unk04;  // src: GUESS (medium)
-    Struct_140ed3410_oldEntries* oldEntries = (Struct_140ed3410_oldEntries*)*(char**)&self->unkC18;  // src: GUESS (medium)
+    int oldSize = self->tableCapacity;  // src: GUESS (medium)
+    Struct_140ed3410_oldEntries* oldEntries = (Struct_140ed3410_oldEntries*)*(char**)&self->entries;  // src: GUESS (medium)
     unsigned long long newSize = (unsigned)(2 * oldSize);  // src: GUESS (medium)
     if (!oldSize) newSize = 0x80;
-    self->unk04 = newSize;
+    self->tableCapacity = newSize;
     Struct_140ed3410_newEntries* newEntries = (Struct_140ed3410_newEntries*)&self->unk18;  // src: GUESS (medium)
-    self->unk08 = newSize;
-    *(char**)&self->unkC18 = (char*)newEntries;
-    self->unk0C = newSize;
+    self->freeCount = newSize;
+    *(char**)&self->entries = (char*)newEntries;
+    self->freeIndex = newSize;
     if (newEntries && (unsigned)newSize) {
         char* cursor = (char*)&newEntries->next;  // src: GUESS (medium)
         unsigned count = newSize;  // src: GUESS (medium)
@@ -118,24 +118,24 @@ extern "C" long long sub_140ed3410(Struct_140ecfb80* self /* src: GUESS (high) *
         do {
             --oldSize;
             if (oldEntries->next) {
-                char* entries = (char*)self->unkC18;  // src: GUESS (medium)
+                char* entries = (char*)self->entries;  // src: GUESS (medium)
                 if (entries) {
-                    int mask = self->unk04 - 1;  // src: GUESS (medium)
+                    int mask = self->tableCapacity - 1;  // src: GUESS (medium)
                     Struct_140ed3410_bucket* bucket = (Struct_140ed3410_bucket*)&((Struct_140ecfb80_unkC18_el*)entries)[((unsigned)mask & *(unsigned*)oldEntries)];  // src: GUESS (medium)
                     if (bucket->next) {
-                        int freeCount = self->unk08;  // src: GUESS (medium)
+                        int freeCount = self->freeCount;  // src: GUESS (medium)
                         Struct_140ed3410_freeSlot* freeSlot = 0;  // src: GUESS (medium)
                         if (freeCount) {
-                            unsigned freeIndex = self->unk0C;  // src: GUESS (medium)
+                            unsigned freeIndex = self->freeIndex;  // src: GUESS (medium)
                             Struct_140ed3410_candidate* candidate;  // src: GUESS (medium)
                             do {
                                 freeIndex = (unsigned)mask & (freeIndex - 1);
-                                self->unk0C = freeIndex;
+                                self->freeIndex = freeIndex;
                                 candidate = (Struct_140ed3410_candidate*)&((Struct_140ecfb80_unkC18_el*)entries)[freeIndex];
                                 if (candidate->next) candidate = (Struct_140ed3410_candidate*)freeSlot;
                                 freeSlot = (Struct_140ed3410_freeSlot*)candidate;
                             } while (!candidate);
-                            self->unk08 = freeCount - 1;
+                            self->freeCount = freeCount - 1;
                         }
                         Struct_140ed3410_bucketStart* bucketStart = (Struct_140ed3410_bucketStart*)&((Struct_140ecfb80_unkC18_el*)entries)[(bucket->key & (unsigned)mask)];  // src: GUESS (medium)
                         if ((char*)bucket == (char*)bucketStart) {
@@ -169,7 +169,7 @@ extern "C" long long sub_140ed3410(Struct_140ecfb80* self /* src: GUESS (high) *
                         cpy24((Struct_140ed3410_cpy24_d*)bucket, (Struct_140ed3410_cpy24_d*)oldEntries);
                         newSize = self->unk10;
                         bucket->next = newSize;
-                        --*(int*)&self->unk08;
+                        --*(int*)&self->freeCount;
                     }
                 }
             }

@@ -49,15 +49,15 @@ extern "C" __int64 sub_140b91170(
     __m128 bounds[2];
 
     *(uint64_t*)&rayCtx->unk78 = userPtr;
-    *(uint8_t**)&rayCtx->unk70 = (uint8_t*)cfgIn;
-    *(uint64_t*)&rayCtx->unk80 = treeOut;
-    *(uint64_t*)&rayCtx->unk68 = 0;
-    *(uint32_t*)&rayCtx->unk64 = cfgIn->unk08;
-    rayCtx->unk18 = blk;
+    *(uint8_t**)&rayCtx->hitCollector = (uint8_t*)cfgIn;
+    *(uint64_t*)&rayCtx->shapeContainer = treeOut;
+    *(uint64_t*)&rayCtx->rayOutput = 0;
+    *(uint32_t*)&rayCtx->hitFraction = cfgIn->unk08;
+    rayCtx->moppCode = blk;
 
     uint8_t* codeBase = (uint8_t*)blk[2].m128_u64[0];
     ctx.v0 = _mm_setzero_ps();
-    rayCtx->unk20 = kFloat_1_copy10 / blk[1].m128_f32[3];
+    rayCtx->inverseScale = kFloat_1_copy10 / blk[1].m128_f32[3];
 
     float scale = blk[1].m128_f32[3] * kFloat_1p525879em5;
     __m128 origin = blk[1];
@@ -78,11 +78,11 @@ extern "C" __int64 sub_140b91170(
 
     *(__m128*)&((Struct_140b91060_a0*)rayCtx)->unk40[0] = rayIn[1];
     rayCtx->unk50 = rayIn[2].m128_u32[0];
-    *(uint64_t*)&rayCtx->unk58 = rayIn[2].m128_u64[1];
+    *(uint64_t*)&rayCtx->rayFilter = rayIn[2].m128_u64[1];
     ((uint8_t*)rayCtx)[0x60] = 0;
 
     int32_t flag = (*codeBase != 0xD) ? 1 : 0;
-    rayCtx->unk88 = flag - 1;
+    rayCtx->chunkKeyMask = flag - 1;
 
     return hkpMoppLongRayVirtualMachine_queryRayOnTree(rayCtx, &ctx, codeBase, bounds, 0);
 }

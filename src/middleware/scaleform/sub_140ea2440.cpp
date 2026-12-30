@@ -19,15 +19,15 @@ extern "C" void GFxGlyphRasterCache_GlyphTable_Remove(void* self, void* glyph); 
 
 extern "C" long long sub_140ea2440(GFxGlyphSlotQueue* self, Struct_140ea0ae0* slot) {
     GFxGlyphSlotQueue_releaseGlyphTree(self, slot->glyphRoot->unk18);
-    GFxGlyphSlotQueue_releaseGlyphTree(self, (void*)slot->glyphRoot->unk20);
+    GFxGlyphSlotQueue_releaseGlyphTree(self, (void*)slot->glyphRoot->rightChild);
     Struct_140ea2820* unk10 = slot->glyphRoot;
     if (unk10->unk00)
         GFxGlyphRasterCache_GlyphTable_Remove(&self->GlyphHTable, unk10);
     Struct_140e9ff40* unk38 = (Struct_140e9ff40*)slot->band;
-    short unk06 = unk38->unk06;
+    short unk06 = unk38->remainingWidth;
     if (unk06 && (char*)slot == (char*)unk38->unk20) {
         *(short*)&slot->width += unk06;
-        unk38->unk06 = 0;
+        unk38->remainingWidth = 0;
     }
     *(unsigned long long*)(slot->glyphRoot) = 0;
     Struct_140e9ff40* textureEntry = (Struct_140e9ff40*)slot->band;
@@ -35,20 +35,20 @@ extern "C" long long sub_140ea2440(GFxGlyphSlotQueue* self, Struct_140ea0ae0* sl
     tmp[0] = slot->startX;
     tmp[1] = textureEntry->unk02;
     tmp[2] = (unsigned short)(short)slot->width;
-    tmp[3] = textureEntry->unk04;
-    *(unsigned long long*)&slot->glyphRoot->unk28 = *(unsigned long long*)tmp;
+    tmp[3] = textureEntry->height;
+    *(unsigned long long*)&slot->glyphRoot->x = *(unsigned long long*)tmp;
     slot->glyphRoot->unk18 = nullptr;
-    slot->glyphRoot->unk20 = 0;
+    slot->glyphRoot->rightChild = 0;
     unsigned short flags = slot->textureIndexAndState;
     slot->failedPackCount = 0;
     Struct_140ea2440_result* result = (Struct_140ea2440_result*)((char*)(flags));
     if (flags & 0x4000) {
         slot->textureIndexAndState = flags & 0xBFFF;
-        *(long long*)&slot->nextActive = (long long)self->unk90;
+        *(long long*)&slot->nextActive = (long long)self->activeSlotsTail;
         *(void**)&slot->prevActive = &self->ActiveSlots;
-        result = (Struct_140ea2440_result*)self->unk90;
+        result = (Struct_140ea2440_result*)self->activeSlotsTail;
         result->unk28 = slot;
-        self->unk90 = slot;
+        self->activeSlotsTail = slot;
     }
     return (long long)result;
 }

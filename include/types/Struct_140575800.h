@@ -11,10 +11,10 @@
 struct Struct_140593320;
 
 struct Struct_140575800 {
-    Struct_140593320* unk00;                  // 00
-    void* unk08;                              // 08
+    Struct_140593320* response;               // 00  // src: GUESS (confidence: medium) (result object with a status code, passed to the response reader)
+    void* controlBlock;                       // 08  // src: GUESS (confidence: medium) (reference count of the shared pointer pair)
 };
 
 static_assert(sizeof(Struct_140575800) == 0x10, "Struct_140575800 layout");
-static_assert(offsetof(Struct_140575800, unk00) == 0x00, "Struct_140575800 layout");
-static_assert(offsetof(Struct_140575800, unk08) == 0x08, "Struct_140575800 layout");
+static_assert(offsetof(Struct_140575800, response) == 0x00, "Struct_140575800 layout");
+static_assert(offsetof(Struct_140575800, controlBlock) == 0x08, "Struct_140575800 layout");

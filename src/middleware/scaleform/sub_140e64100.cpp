@@ -29,7 +29,7 @@ extern "C" void* sub_140e64100(GFxMeshSet* self) {
     self->VerticesCache = 0;
     self->VerticesCache_hData = 0;
     if ((unsigned char)((char*)self)[0x99] > 0xE)
-        ReleaseVF(self->unkA0);
+        ReleaseVF(self->keyStorage);
     Struct_140e64100* texture9Grids = (Struct_140e64100*)self->pTexture9Grids;
     if (texture9Grids) {
         ReleaseVF(texture9Grids->unk00);

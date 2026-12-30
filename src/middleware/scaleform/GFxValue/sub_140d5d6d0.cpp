@@ -20,7 +20,7 @@ extern "C" void* GFxSprite_GetMovieClipASObject(GFxSprite* p);  // 140d61be0
 
 extern "C" GFxMovieRoot* sub_140d5d6d0(GFxSprite* self, GFxASCharacter* source) {
     GFxASCharacter_CloneInternalData(self, source);
-    char* obj = (char*)&source->unk98;
+    char* obj = (char*)&source->objectInterface;
     if ((*(unsigned (**)(void*))(*(char**)obj + 0x10))(obj) == 2) {
         GFxSprite* sourceSprite = GASObjectInterface_ToSprite_14840(obj);
         if (GFxSprite_ActsAsButton(sourceSprite)) {

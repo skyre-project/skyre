@@ -65,12 +65,12 @@ extern "C" unsigned sub_140fcb560(Struct_140fcb560_self* self /* src: GUESS (hig
     unsigned result = sub_14020cc50(self, node, &status);  // src: GUESS (medium)
     if (status == 1) {
         // Swap the refcounted slot at node+0x28, releasing the old ref if it was replaced.
-        volatile Struct_140fcb560_oldRef* oldRef = (Struct_140fcb560_oldRef*)node->unk28;  // src: GUESS (medium)
+        volatile Struct_140fcb560_oldRef* oldRef = (Struct_140fcb560_oldRef*)node->resource;  // src: GUESS (medium)
         volatile int* newRef = *slot;  // src: GUESS (medium)
         if (&oldRef->unk00 != newRef) {
             if (newRef)
                 _InterlockedIncrement((volatile long*)&((NiRefObject*)newRef)->_refCount);
-            *(volatile int**)&node->unk28 = newRef;
+            *(volatile int**)&node->resource = newRef;
             if (oldRef) {
                 if (_InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
                     ((NiRefObject*)oldRef)->DeleteThis();
@@ -82,7 +82,7 @@ extern "C" unsigned sub_140fcb560(Struct_140fcb560_self* self /* src: GUESS (hig
         if (result == 6) {
             // Wait until the node's type bits leave the busy state; bail out on the 0x50000000 state.
             for (;;) {
-                unsigned typeBits = node->unk0C & 0x70000000u;  // src: GUESS (low)
+                unsigned typeBits = node->refCountAndState & 0x70000000u;  // src: GUESS (low)
                 if (((typeBits - 0x30000000u) & 0xEFFFFFFFu) == 0)
                     break;
                 if (typeBits == 0x50000000u) {
@@ -93,12 +93,12 @@ extern "C" unsigned sub_140fcb560(Struct_140fcb560_self* self /* src: GUESS (hig
                 BSResource_DrainSubmissionSlot((char*)self);
             }
             // Same refcounted slot swap as above, on the fallthrough path.
-            volatile Struct_140fcb560_oldRef2* oldRef2 = (Struct_140fcb560_oldRef2*)node->unk28;  // src: GUESS (medium)
+            volatile Struct_140fcb560_oldRef2* oldRef2 = (Struct_140fcb560_oldRef2*)node->resource;  // src: GUESS (medium)
             volatile Struct_140fcb560_newRef2* newRef2 = (Struct_140fcb560_newRef2*)*slot;  // src: GUESS (medium)
             if (&oldRef2->unk00 != &newRef2->unk00) {
                 if (newRef2)
                     _InterlockedIncrement((volatile long*)&newRef2->refCount);
-                *(volatile int**)&node->unk28 = &newRef2->unk00;
+                *(volatile int**)&node->resource = &newRef2->unk00;
                 if (oldRef2) {
                     if (_InterlockedExchangeAdd((volatile long*)&oldRef2->refCount, -1) == 1)
                         ((NiRefObject*)oldRef2)->DeleteThis();

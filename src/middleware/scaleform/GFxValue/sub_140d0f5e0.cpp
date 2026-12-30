@@ -30,8 +30,8 @@ extern "C" int sub_140d0f5e0(GASFnCall* object /* src: GUESS (low) */) {
     if ((*(int*)(uint32_t*)&object->NArgs) < 1) {
         Struct_140d0f5e0* resultValue = (Struct_140d0f5e0*)(*(char**)(uint64_t*)&object->Result);
         GASValue_DropRefs((unsigned char*)resultValue);
-        resultValue->unk00 = 2;
-        resultValue->unk08 = 0;
+        resultValue->valueType = 2;
+        resultValue->boolValue = 0;
         return result;
     }
     long long unk30 = (long long)(Struct_140d192f0*)object->Env;
@@ -49,15 +49,15 @@ extern "C" int sub_140d0f5e0(GASFnCall* object /* src: GUESS (low) */) {
         w_ff_t& w = *reinterpret_cast<w_ff_t*>(w_ff + 0x0);
         w = 0;
         (*(void (**)(void*, long long, long long*, unsigned short*))(*(char**)obj2 + 0x28))(
-            obj2, (long long)&ctx->unkF0, &propertyName, &w);
+            obj2, (long long)&ctx->stringContext, &propertyName, &w);
         if (w & 0x100)
             found = 0;
         GASValue_dtor((char*)&w);
     }
     Struct_140d0f6e0* resultValueAgain = (Struct_140d0f6e0*)(*(unsigned char**)(uint64_t*)&object->Result);
     GASValue_DropRefs((unsigned char*)resultValueAgain);
-    resultValueAgain->unk08 = found;
-    resultValueAgain->unk00 = 2;
+    resultValueAgain->boolValue = found;
+    resultValueAgain->valueType = 2;
     Struct_140d0f5e0_v9* keyNode = (Struct_140d0f5e0_v9*)propertyName;
     if (--keyNode->unk10 == 0)
         GASStringNode_ReleaseNode((Obj*)keyNode);

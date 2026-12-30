@@ -11,8 +11,8 @@
 
 struct Struct_14158ed40 {
     unsigned char _pad_0[0x128];
-    void* unk128;                             // 128
+    void* shaderProperty;                     // 128  // src: GUESS (confidence: medium) (property made by the renderer and set on the shape)
 };
 
 static_assert(sizeof(Struct_14158ed40) == 0x130, "Struct_14158ed40 layout");
-static_assert(offsetof(Struct_14158ed40, unk128) == 0x128, "Struct_14158ed40 layout");
+static_assert(offsetof(Struct_14158ed40, shaderProperty) == 0x128, "Struct_14158ed40 layout");

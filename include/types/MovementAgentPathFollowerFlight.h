@@ -60,7 +60,7 @@ struct MovementAgentPathFollowerFlight : public MovementAgent {
     void* __vftable_IMovementPathManagerAgent_; // 20
     void* __vftable_IMovementQueryPathFollowing_; // 28
     void* __vftable_IMovementQueryFlight_;    // 30
-    uint32_t unk38;                           // 38  std::uint32_t
+    uint32_t followState;                     // 38  std::uint32_t  // src: GUESS (confidence: medium) (one means pathing, two means the path end is reached)
     float stateCurveDistanceTraveled;         // 3C  // src: FO4_PDB (confidence: high) MovementAgentPathFollowerFlight::State.fCurveDistanceTraveled (same place in LoadGame and SaveGame, after the path solution)
     void* request;                            // 40  // src: FO4_PDB (confidence: high) MovementAgentPathFollowerFlight::spRequest (read with DoReadPathingRequest in LoadGame in both games)
     void* path;                               // 48  // src: FO4_PDB (confidence: medium) MovementAgentPathFollowerFlight::spPath (old: unk48)
@@ -108,7 +108,7 @@ static_assert(offsetof(MovementAgentPathFollowerFlight, __vftable_IMovementPlann
 static_assert(offsetof(MovementAgentPathFollowerFlight, __vftable_IMovementPathManagerAgent_) == 0x20, "MovementAgentPathFollowerFlight layout");
 static_assert(offsetof(MovementAgentPathFollowerFlight, __vftable_IMovementQueryPathFollowing_) == 0x28, "MovementAgentPathFollowerFlight layout");
 static_assert(offsetof(MovementAgentPathFollowerFlight, __vftable_IMovementQueryFlight_) == 0x30, "MovementAgentPathFollowerFlight layout");
-static_assert(offsetof(MovementAgentPathFollowerFlight, unk38) == 0x38, "MovementAgentPathFollowerFlight layout");
+static_assert(offsetof(MovementAgentPathFollowerFlight, followState) == 0x38, "MovementAgentPathFollowerFlight layout");
 static_assert(offsetof(MovementAgentPathFollowerFlight, stateCurveDistanceTraveled) == 0x3C, "MovementAgentPathFollowerFlight layout");
 static_assert(offsetof(MovementAgentPathFollowerFlight, request) == 0x40, "MovementAgentPathFollowerFlight layout");
 static_assert(offsetof(MovementAgentPathFollowerFlight, path) == 0x48, "MovementAgentPathFollowerFlight layout");

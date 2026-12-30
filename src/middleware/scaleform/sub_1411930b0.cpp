@@ -10,5 +10,5 @@ struct Opaque_1411930b0_a2;
 extern "C" long long GHeapGranulator_Alloc(void* obj, void* a2, void* a3, void* a4);  // 1411a4e70
 
 extern "C" long long sub_1411930b0(GVClass_141ab7960* self, Opaque_1411930b0_a2* size /* src: GUESS (medium) */, Opaque_1411930b0_a3* allocHint /* src: GUESS (low) */, Opaque_1411930b0_a4* alignSize) {
-    return GHeapGranulator_Alloc(self->unk08, size, allocHint, alignSize);
+    return GHeapGranulator_Alloc(self->granulator, size, allocHint, alignSize);
 }

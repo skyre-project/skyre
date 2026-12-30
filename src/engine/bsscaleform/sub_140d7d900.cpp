@@ -54,9 +54,9 @@ extern "C" void sub_140d7d900(Struct_140d7d900_self* self /* src: GUESS (medium)
     u64* keyCopy = key;  // src: GUESS (medium)
     Struct_140d5d610* table = (Struct_140d5d610*)&self->nameTable;  // src: GUESS (medium)
     long long index = HashSetBase_FindIndex(table, &keyCopy);  // src: GUESS (medium)
-    if (index >= 0 && table && ((long long)table->unk00) != 0 && index <= *(long long*)&((Struct_140d59ac0*)table->unk00)->unk08) {
+    if (index >= 0 && table && ((long long)table->table) != 0 && index <= *(long long*)&((Struct_140d59ac0*)table->table)->unk08) {
         // key already present: overwrite its stored dword in place
-        Struct_140d59ac0* entries = (Struct_140d59ac0*)table->unk00;  // src: GUESS (medium)
+        Struct_140d59ac0* entries = (Struct_140d59ac0*)table->table;  // src: GUESS (medium)
         *(unsigned int*)&((Struct_140d7d900_entries_el*)((Struct_140d7d900_entries_h*)entries)->entries)[index].unk00 = *valueSrc;
     } else {
         // key absent: build a new entry and insert it into the table
@@ -64,7 +64,7 @@ extern "C" void sub_140d7d900(Struct_140d7d900_self* self /* src: GUESS (medium)
         unsigned long long args[3];  // src: GUESS (low)
         args[0] = (unsigned long long)key;
         args[1] = (unsigned long long)valueSrc;
-        long long newEntry = GString_BernsteinHashFunctionCIS(((Struct_140d7d900_node*)node)->chars, (unsigned long long)node->unk00 & 0x7FFFFFFFFFFFFFFFULL, 0x1505);  // src: GUESS (low)
+        long long newEntry = GString_BernsteinHashFunctionCIS(((Struct_140d7d900_node*)node)->chars, (unsigned long long)node->table & 0x7FFFFFFFFFFFFFFFULL, 0x1505);  // src: GUESS (low)
         BSTScatterTable_Insert_59ac0(table, table, args, newEntry);
     }
     LeaveCriticalSection(lock);

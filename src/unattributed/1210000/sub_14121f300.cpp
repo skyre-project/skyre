@@ -20,7 +20,7 @@ inline void copyElem(char* d, const char* s) {
 }
 }
 extern "C" void sub_14121f300(Struct_14121fc10* self /* src: GUESS (medium) */, unsigned idx /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */, const char* elem /* src: GUESS (medium) */) {
-    char* dst = (char*)(((unsigned long long)idx << 6) + (unsigned long long)self->unk00);  // src: GUESS (medium)
+    char* dst = (char*)(((unsigned long long)idx << 6) + (unsigned long long)self->entries);  // src: GUESS (medium)
     unsigned filled = 0;  // src: GUESS (medium)
     if (count >= 4) {
         unsigned blockCount = ((count - 4) >> 2) + 1;  // src: GUESS (medium)

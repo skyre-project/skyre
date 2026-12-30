@@ -192,7 +192,7 @@ extern "C" GASFunctionRef* sub_140ddf870(GASFunctionRef* src /* src: GUESS (medi
     Struct_140ddf870_v29* flagWord;
     long long protoRef;
 
-    flagWord = (Struct_140ddf870_v29*)context->unk138;
+    flagWord = (Struct_140ddf870_v29*)context->filterClassName;
     flagWord->refCount += 1;
     if (!GASGlobalContext_GetBuiltinClassRegistrar((char*)context, (long long*)&flagWord)) {
         GASBitmapFilterCtorFunction_Register((char*)&valueHolder, context);
@@ -221,7 +221,7 @@ extern "C" GASFunctionRef* sub_140ddf870(GASFunctionRef* src /* src: GUESS (medi
         }
     }
 
-    void* heap = context->unk520;
+    void* heap = context->heap;
     ctxPair.vm = context;
     ctxPair.tag = 8;
     void** ctorObject = (void**)(*(void*(__fastcall**)(void*, size_t, size_t))(*(char**)heap + 0x50))(heap, 0x70, 0);
@@ -237,7 +237,7 @@ extern "C" GASFunctionRef* sub_140ddf870(GASFunctionRef* src /* src: GUESS (medi
     *(void**)&src->Function = ctorObject;
     src->LocalFrame = nullptr;
 
-    void* heap2 = context->unk520;
+    void* heap2 = context->heap;
     Struct_140ddf870_v12* filterProto = (Struct_140ddf870_v12*)(*(void*(__fastcall**)(void*, size_t, size_t))(*(char**)heap2 + 0x50))(heap2, 0x148, 0);
     if (filterProto) {
         Struct_140ddf870_old30* prototype = (Struct_140ddf870_old30*)GASGlobalContext_GetPrototype((char*)context, 0x25);
@@ -319,12 +319,12 @@ extern "C" GASFunctionRef* sub_140ddf870(GASFunctionRef* src /* src: GUESS (medi
         }
     }
 
-    Struct_140ddf870* obj548 = (Struct_140ddf870*)context->unk548;
+    Struct_140ddf870* obj548 = (Struct_140ddf870*)context->filtersPackage;
     *(unsigned char*)&flagWord = 0;
     Struct_140ddf870_vt* vt548 = (Struct_140ddf870_vt*)obj548->unk20;
     unsigned char* r = GASValue_ctor_0baa0((unsigned char*)&valueHolder, src);
     (*(void(__fastcall**)(char*, CtxPair*, char*, unsigned char*, long long*))vt548->unk50)(
-        (char*)((Struct_140ddf870_unk548*)context->unk548)->objectInterface,
+        (char*)((Struct_140ddf870_unk548*)context->filtersPackage)->objectInterface,
         &ctxPair,
         (char*)((Struct_140ddf870_a2*)context)->className,
         r,

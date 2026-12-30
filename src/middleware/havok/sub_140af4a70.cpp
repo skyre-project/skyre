@@ -150,7 +150,7 @@ extern "C" void sub_140af4a70(hkbStateMachine* self, Struct_140c40020* context, 
     hkbStateMachine_collectTransitionsInList(self, nullptr, self->sCurrentStateIndexAndEntered >> 1, -1, object->toStateId, 1, 0, 0, context, &array);
     Arr wildcardArr = {nullptr, 0, (int)0x80000000};
     hkbStateMachine_collectTransitionsInList(self, nullptr, -1, -1, object->toStateId, 1, 0, 1, context, &wildcardArr);
-    char* wildcardTransitions = ((Struct_140af4a70_unk00*)context->unk00)->wildcardTransitions;
+    char* wildcardTransitions = ((Struct_140af4a70_unk00*)context->character)->wildcardTransitions;
     Struct_140af4a70_v11* localTransition = nullptr;
     if (array.size)
         localTransition = (Struct_140af4a70_v11*)node((char*)self, wildcardTransitions, (const short*)array.data);

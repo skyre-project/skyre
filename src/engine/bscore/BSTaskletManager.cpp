@@ -97,17 +97,17 @@ BSWin32TaskletManager* BSTaskletManager::DestroyTaskGroup(Struct_140ec3aa0* aGro
     SKD_FN(140ec3aa0);
     BSWin32TaskletManager* self /* src: GUESS (medium) */ = (BSWin32TaskletManager*)this;
     BSWin32TaskletManager* vfResult;  // src: GUESS (low)
-    if (aGroup->unk00) {
-        aGroup->unk00->Cancel();
-        BSTaskletGroupData* held = aGroup->unk00;  // src: GUESS (medium)
+    if (aGroup->taskletGroupData) {
+        aGroup->taskletGroupData->Cancel();
+        BSTaskletGroupData* held = aGroup->taskletGroupData;  // src: GUESS (medium)
         if (held) {
             if (!((Struct_140ec3aa0_held*)held)->unk08) {
                 ((void (*)(void*, unsigned char))(*(BSTaskletGroupData_vtbl**)held)->WaitForCompletion)(held, abPoll);
             }
         }
-        BSTaskletGroupData* heldAgain = aGroup->unk00;  // src: GUESS (medium)
+        BSTaskletGroupData* heldAgain = aGroup->taskletGroupData;  // src: GUESS (medium)
         vfResult = (BSWin32TaskletManager*)((__int64 (*)(void*, void*))(*(const BSWin32TaskletManager_vtbl**)(self))->DestroyTaskGroupData)(self, heldAgain);
-        aGroup->unk00 = 0;
+        aGroup->taskletGroupData = 0;
     }
     return vfResult;  // src: GUESS (low)
 }

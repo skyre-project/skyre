@@ -42,13 +42,13 @@ extern "C" void sub_14148bb00(Struct_14148b8f0* serializer /* src: GUESS (medium
         void* handlePolicy = (*(void* (**)(void*))(*(char**)serializer->unk08 + 0x168))(serializer->unk08);
         long long objectHandle = (*(long long (**)(void*))(*(char**)handlePolicy + 0x18))(handlePolicy);
         BSScript_BoundScript_SimpleValue_AsObjectHandle(simpleValue, &objectHandle);
-        (*(void (**)(void*, void*, long long))(*(char**)serializer->unk10 + 0x10))(serializer->unk10, serializer->unk00, objectHandle);
+        (*(void (**)(void*, void*, long long))(*(char**)serializer->unk10 + 0x10))(serializer->unk10, serializer->stream, objectHandle);
         break;
     }
     case 2: {
         FixedStr s;
         BSScript_BoundScript_SimpleValue_AsString(simpleValue, &s.p);
-        Stream* st = (Stream*)serializer->unk00;
+        Stream* st = (Stream*)serializer->stream;
         size_t len = strlen(s.p);
         unsigned short slen = len;
         if (!Stream_WriteU16(st, slen) && slen) {
@@ -60,7 +60,7 @@ extern "C" void sub_14148bb00(Struct_14148b8f0* serializer /* src: GUESS (medium
         int intValue = 0;
         BSScript_BoundScript_SimpleValue_AsInt(simpleValue, &intValue);
         volatile unsigned int curIntValue = (unsigned int)intValue;
-        Stream* s = (Stream*)serializer->unk00;
+        Stream* s = (Stream*)serializer->stream;
         if (*((char*)&((BSStorage*)s)->swapBytes)) {
             curIntValue = _byteswap_ulong(curIntValue);
         }
@@ -79,7 +79,7 @@ extern "C" void sub_14148bb00(Struct_14148b8f0* serializer /* src: GUESS (medium
         float floatValue = 0.0f;
         BSScript_BoundScript_SimpleValue_AsFloat(simpleValue, &floatValue);
         volatile float savedFloatValue = floatValue;
-        Stream* s = (Stream*)serializer->unk00;
+        Stream* s = (Stream*)serializer->stream;
         if (*((char*)&((BSStorage*)s)->swapBytes)) {
             *(volatile unsigned int*)&savedFloatValue = _byteswap_ulong(*(volatile unsigned int*)&savedFloatValue);
         }
@@ -98,7 +98,7 @@ extern "C" void sub_14148bb00(Struct_14148b8f0* serializer /* src: GUESS (medium
     case 5: {
         char boolValue = 0;
         BSScript_BoundScript_SimpleValue_AsBool(simpleValue, &boolValue);
-        BSStorage_Write_unsigned_char(serializer->unk00, boolValue != 0);
+        BSStorage_Write_unsigned_char(serializer->stream, boolValue != 0);
         break;
     }
     default:

@@ -132,7 +132,7 @@ void DownloadProgressBar::Init() {
     SKD_FN(1415c39c0);
     V16 vec;  // src: GUESS (medium)
     Struct_1415c39c0_slotA* slotA = (Struct_1415c39c0_slotA*)find(0xb);  // src: GUESS (low)
-    Struct_1415c39c0_ctlA* ctlA = (Struct_1415c39c0_ctlA*)this->unk58;  // src: GUESS (medium)
+    Struct_1415c39c0_ctlA* ctlA = (Struct_1415c39c0_ctlA*)this->backgroundImage;  // src: GUESS (medium)
     *(unsigned char**)&ctlA->slotA = (unsigned char*)slotA;
     float zero = kFloat_50;  // src: GUESS (low)
     float px = zero, py = zero, pz = zero;  // src: GUESS (low)
@@ -146,7 +146,7 @@ void DownloadProgressBar::Init() {
     ((VF40*)ctlA->unk00)[8](ctlA, &vec);
 
     Struct_1415c39c0_slotA* slotB = (Struct_1415c39c0_slotA*)find(0x25);  // src: GUESS (low)
-    UI_image* ctlB = this->unk60;  // src: GUESS (medium)
+    UI_image* ctlB = this->fillImage;  // src: GUESS (medium)
     *(unsigned char**)&ctlB->picture = (unsigned char*)slotB;
     float pyB = zero;  // src: GUESS (low)
     if (slotB) {
@@ -159,24 +159,24 @@ void DownloadProgressBar::Init() {
     (*(VF40**)ctlB)[8](ctlB, &vec);
 
     // re-read this->ctl after the virtual calls, as the original does
-    ((Struct_1415c39c0_unk58*)this->unk58)->unk58 = 0;
-    ((Struct_1415c39c0_unk58*)this->unk58)->unk59 = 1;
-    unsigned* ctlAWords = (unsigned int*)this->unk58;  // src: GUESS (low)
+    ((Struct_1415c39c0_unk58*)this->backgroundImage)->unk58 = 0;
+    ((Struct_1415c39c0_unk58*)this->backgroundImage)->unk59 = 1;
+    unsigned* ctlAWords = (unsigned int*)this->backgroundImage;  // src: GUESS (low)
     ctlAWords[0x1B] = 0x40A00000;
     ctlAWords[0x1D] = 0x40C00000;
     ctlAWords[0x1F] = 0x40C00000;
     ctlAWords[0x21] = 0x40A00000;
-    unsigned* ctlAFloats = (unsigned int*)this->unk58;  // src: GUESS (low)
+    unsigned* ctlAFloats = (unsigned int*)this->backgroundImage;  // src: GUESS (low)
     ctlAFloats[0x1C] = 0x3E19999A;
     ctlAFloats[0x1E] = 0x3E19999A;
     ctlAFloats[0x20] = 0x3E19999A;
     ctlAFloats[0x22] = 0x3E19999A;
 
-    float pivotX = *(float*)&this->unk6C;  // src: GUESS (low)
+    float pivotX = *(float*)&this->barWidth;  // src: GUESS (low)
     vec.z = 0;
     vec.x = pivotX;
     vec.y = kFloat_70;
-    Struct_1415c39c0_ctlA2* ctlA2 = (Struct_1415c39c0_ctlA2*)this->unk58;  // src: GUESS (low)
+    Struct_1415c39c0_ctlA2* ctlA2 = (Struct_1415c39c0_ctlA2*)this->backgroundImage;  // src: GUESS (low)
     if (ctlA2->unk00 == (void*)vtbl_141b59880) {
         *(u64*)((Struct_1415c39c0_ctlA2_2*)ctlA2)->unk0C = 0;
         ctlA2->pivotX = pivotX;
@@ -185,7 +185,7 @@ void DownloadProgressBar::Init() {
         ((VF40*)ctlA2->unk00)[8](ctlA2, &vec);
 
     float levels[4] = {3.0f, 5.0f, 0.001f, 67.0f};  // src: GUESS (low)
-    UI_image* ctlB2 = this->unk60;  // src: GUESS (low)
+    UI_image* ctlB2 = this->fillImage;  // src: GUESS (low)
     if (*(void**)ctlB2 == (void*)vtbl_141b59880) {
         ctlB2->left = 3.0f;
         ctlB2->top = 5.0f;
@@ -213,5 +213,5 @@ void DownloadProgressBar::Init() {
         (*(void (***)(void*, bool))implRef)[4](implRef, implRef != (void**)&impl);
         implRef = 0;
     }
-    BSTArray_EmplaceMove(&this->unk88, &sp);
+    BSTArray_EmplaceMove(&this->callbacks, &sp);
 }

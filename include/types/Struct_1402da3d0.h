@@ -11,12 +11,12 @@
 
 struct Struct_1402da3d0 {
     unsigned char _pad_0[0x10];
-    uint32_t unk10;                           // 10  std::uint32_t  // src: SHAPE (gap member: 3 accesses in 3 functions, width from our code; no class evidence)
+    uint32_t rotationYy;                      // 10  std::uint32_t  // src: SHAPE (gap member: 3 accesses in 3 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (middle entry of the rotation matrix)
     unsigned char _pad_14[0xC];
-    int32_t unk20;                            // 20  std::int32_t
+    int32_t rotationZz;                       // 20  std::int32_t  // src: GUESS (confidence: medium) (last entry of the rotation matrix)
     unsigned char _pad_24[0x4];
 };
 
 static_assert(sizeof(Struct_1402da3d0) == 0x28, "Struct_1402da3d0 layout");
-static_assert(offsetof(Struct_1402da3d0, unk10) == 0x10, "Struct_1402da3d0 layout");
-static_assert(offsetof(Struct_1402da3d0, unk20) == 0x20, "Struct_1402da3d0 layout");
+static_assert(offsetof(Struct_1402da3d0, rotationYy) == 0x10, "Struct_1402da3d0 layout");
+static_assert(offsetof(Struct_1402da3d0, rotationZz) == 0x20, "Struct_1402da3d0 layout");

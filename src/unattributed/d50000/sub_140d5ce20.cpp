@@ -37,10 +37,10 @@ extern "C" char* sub_140d5ce20(char* self /* src: GUESS (medium) */, Struct_140d
     int key;  // src: GUESS (medium)
     (*(void (**)(char*, const char*))(*(char**)self + 0x38))(self, Table_Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t);
     entryId = sub_140d483a0(self);
-    entryCount = table->unk30;
+    entryCount = table->entryCount;
     key = entryId;
     if (entryCount <= 0) goto fallback;
-    entryArray = (char**)table->unk28;
+    entryArray = (char**)table->entries;
     // binary search over sorted entries by id at +0x14
     do {
         long long mid = (entryCount >> 1) + lo;  // src: GUESS (medium)

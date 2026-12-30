@@ -56,11 +56,11 @@ void MarketplaceContentCollection::Destruct_1415bfad0() noexcept {
     }
     BSTArrayBase_dtor_e0ca0(&self->arrayB0.size);
     BSTArrayHeapAllocator_dtor(&*(unsigned long long*)&self->arrayB0.data);
-    FreeBlockAndNull_Member08(&self->unk70[0]);
-    Opaque_1415bfad0_block* block = (Opaque_1415bfad0_block*)((*(void**)&self->unk60));  // src: GUESS (medium)
+    FreeBlockAndNull_Member08(&self->contentVersion[0]);
+    Opaque_1415bfad0_block* block = (Opaque_1415bfad0_block*)((*(void**)&self->contentName));  // src: GUESS (medium)
     if (block) {
         MMFree(block);
-        ((*(void**)&self->unk60)) = 0;
+        ((*(void**)&self->contentName)) = 0;
     }
     StrTidy((char*)&self->unk40);
     StrTidy((char*)&self->unk20);

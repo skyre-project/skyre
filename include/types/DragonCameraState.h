@@ -106,13 +106,13 @@ static_assert(offsetof(DragonCameraState, targetYaw) == 0x7C, "DragonCameraState
 static_assert(offsetof(DragonCameraState, currentYaw) == 0x80, "DragonCameraState layout");
 static_assert(offsetof(DragonCameraState, savedZoomOffset) == 0x84, "DragonCameraState layout");
 static_assert(offsetof(DragonCameraState, pitchZoomOffset) == 0x88, "DragonCameraState layout");
-static_assert(offsetof(DragonCameraState, unk8C) == 0x8C, "DragonCameraState layout");
+static_assert(offsetof(DragonCameraState, zoomTravel) == 0x8C, "DragonCameraState layout");
 static_assert(offsetof(DragonCameraState, collisionPos) == 0x90, "DragonCameraState layout");
 static_assert(offsetof(DragonCameraState, collisionPosValid) == 0x9C, "DragonCameraState layout");
 static_assert(offsetof(DragonCameraState, animatedBoneNode) == 0xA0, "DragonCameraState layout");
 static_assert(offsetof(DragonCameraState, animatedBoneName) == 0xA8, "DragonCameraState layout");
 static_assert(offsetof(DragonCameraState, animationRotation) == 0xB0, "DragonCameraState layout");
-static_assert(offsetof(DragonCameraState, unkC0) == 0xC0, "DragonCameraState layout");
+static_assert(offsetof(DragonCameraState, animationTranslationX) == 0xC0, "DragonCameraState layout");
 static_assert(offsetof(DragonCameraState, animationTranslationZ) == 0xC8, "DragonCameraState layout");
 static_assert(offsetof(DragonCameraState, animationBlend) == 0xCC, "DragonCameraState layout");
 static_assert(offsetof(DragonCameraState, animationBlendRate) == 0xD0, "DragonCameraState layout");

@@ -58,54 +58,54 @@ extern "C" void sub_141250680(Struct_141250680* self /* src: GUESS (medium) */, 
         // Drain the pending-chunk counter; each chunk drops one reference, and pages advance on overflow.
         if (self->unk38 != 0) {
             do {
-                RefObj* obj = (RefObj*)((Struct_141250680_chunk*)self->unk30)->refObject;  // src: GUESS (low)
+                RefObj* obj = (RefObj*)((Struct_141250680_chunk*)self->headCursor)->refObject;  // src: GUESS (low)
                 if (obj && _InterlockedExchangeAdd(&obj->refCount, -1) == 1) {
                     ((NiRefObject*)obj)->DeleteThis();
                 }
-                *(char**)&self->unk30 += 0x50;
-                if ((char*)self->unk30 >= (char*)((Struct_141250680_unk08*)self->unk08)->pageEnd) {
+                *(char**)&self->headCursor += 0x50;
+                if ((char*)self->headCursor >= (char*)((Struct_141250680_unk08*)self->headPage)->pageEnd) {
                     sub_141250870(self, releaseNow);
                 }
             } while (--(self->unk38) != 0);
         }
 
-        char** headPtr = (char**)&self->unk08;  // src: GUESS (medium)
+        char** headPtr = (char**)&self->headPage;  // src: GUESS (medium)
         Struct_141250680_cur* cur = (Struct_141250680_cur*)*headPtr;  // src: GUESS (medium)
         if (cur) {
             do {
                 char* next = cur->next;  // src: GUESS (medium)
-                if ((char*)cur == (char*)self->unk18) {
-                    *(char**)&self->unk28 = nullptr;
-                    self->unk30 = nullptr;
-                    *(char***)&self->unk10 = headPtr;
-                    *(char**)&self->unk18 = nullptr;
+                if ((char*)cur == (char*)self->tailPage) {
+                    *(char**)&self->tailCursor = nullptr;
+                    self->headCursor = nullptr;
+                    *(char***)&self->tailLink = headPtr;
+                    *(char**)&self->tailPage = nullptr;
                 } else {
-                    *(char**)&self->unk30 = next;
+                    *(char**)&self->headCursor = next;
                 }
                 if (releaseNow) {
                     DeallocateFromScrapHeap(self, cur);
                 } else {
                     // Park the chunk on the free list when not releasing immediately.
-                    cur->next = (char*)self->unk20;
-                    *(char**)&self->unk20 = *headPtr;
+                    cur->next = (char*)self->freePages;
+                    *(char**)&self->freePages = *headPtr;
                 }
                 *headPtr = next;
                 cur = (Struct_141250680_cur*)next;
             } while (cur);
         }
 
-        *(char***)&self->unk10 = headPtr;
-        *(char**)&self->unk18 = nullptr;
-        *(char**)&self->unk28 = nullptr;
-        self->unk30 = nullptr;
+        *(char***)&self->tailLink = headPtr;
+        *(char**)&self->tailPage = nullptr;
+        *(char**)&self->tailCursor = nullptr;
+        self->headCursor = nullptr;
 
-        if (releaseNow && self->unk20) {
+        if (releaseNow && self->freePages) {
             char* freePage;  // src: GUESS (medium)
             do {
-                BSTChunkedQueuePage* p = self->unk20;  // src: GUESS (medium)
+                BSTChunkedQueuePage* p = self->freePages;  // src: GUESS (medium)
                 freePage = (char*)p->nextPage;
                 DeallocateFromScrapHeap(self, p);
-                *(char**)&self->unk20 = freePage;
+                *(char**)&self->freePages = freePage;
             } while (freePage);
         }
     } catch (...) {

@@ -139,7 +139,7 @@ extern "C" unsigned int sub_14114f2f0(hkgpMesh* mesh /* src: GUESS (medium) */, 
     unsigned int count = 0;
     while (true) {
         bool changed = false;
-        void* firstFace = mesh->unk30;
+        void* firstFace = mesh->firstFace;
         Edge cur = make_edge(firstFace, 0);
         Edge curCopy = cur;
         Edge* it = firstFace ? &cur : nullptr;

@@ -10,10 +10,10 @@
 
 
 struct Struct_140231280 {
-    void* unk00;                              // 00
-    Struct_140231280* unk08;                  // 08
+    void* extraList;                          // 00  // src: GUESS (confidence: medium) (passed as extra data list of the inventory item)
+    Struct_140231280* next;                   // 08  // src: GUESS (confidence: medium) (link to the following list entry)
 };
 
 static_assert(sizeof(Struct_140231280) == 0x10, "Struct_140231280 layout");
-static_assert(offsetof(Struct_140231280, unk00) == 0x00, "Struct_140231280 layout");
-static_assert(offsetof(Struct_140231280, unk08) == 0x08, "Struct_140231280 layout");
+static_assert(offsetof(Struct_140231280, extraList) == 0x00, "Struct_140231280 layout");
+static_assert(offsetof(Struct_140231280, next) == 0x08, "Struct_140231280 layout");

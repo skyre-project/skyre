@@ -36,17 +36,17 @@ __forceinline void FreeMem(void* p, unsigned int size) {
 extern "C" void** sub_140ad9310(hkbWorld* self) {
     (*(void**)self) = hkbWorld_vftable;
 
-    long long i = self->unk28 - 1;
+    long long i = self->characterCount - 1;
     for (; i >= 0; i--)
-        hkbWorld_removeCharacter(self, ((void**)self->unk20)[i], true);
+        hkbWorld_removeCharacter(self, ((void**)self->characters)[i], true);
 
-    long long j = self->unk38 - 1;
+    long long j = self->listenerCount - 1;
     for (; j >= 0; j--) {
-        char* e = ((char**)self->unk30)[j];
+        char* e = ((char**)self->listeners)[j];
         (*(void (**)(void*, void*))(*(char**)e + 0x40))(e, self);
     }
 
-    char* p = (char*)self->unk130;
+    char* p = (char*)self->attachmentManager;
     if (p) {
         hkbAttachmentManager_dtor(p);
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -54,7 +54,7 @@ extern "C" void** sub_140ad9310(hkbWorld* self) {
         mm->blockFree(p, 0x10);
     }
 
-    char* o = (char*)self->unk148;
+    char* o = (char*)self->raycastInterface;
     if (o)
         (*(void (**)(void*, int))(*(char**)o))(o, 1);
 
@@ -77,22 +77,22 @@ extern "C" void** sub_140ad9310(hkbWorld* self) {
     hkLocalNamedMap_dtor((long long*)&self->unk78);
     hkLocalNamedMap_dtor((long long*)&self->unk40);
 
-    int c3 = self->unk3C;
-    self->unk38 = 0;
+    int c3 = self->listenerCapacity;
+    self->listenerCount = 0;
     if (c3 >= 0)
-        FreeMem(self->unk30, (unsigned int)((unsigned int)c3 & 0x3fffffff) << 3);
-    self->unk30 = 0;
-    self->unk3C = 0x80000000;
+        FreeMem(self->listeners, (unsigned int)((unsigned int)c3 & 0x3fffffff) << 3);
+    self->listeners = 0;
+    self->listenerCapacity = 0x80000000;
 
-    int c2 = self->unk2C;
-    self->unk28 = 0;
+    int c2 = self->characterCapacity;
+    self->characterCount = 0;
     if (c2 >= 0)
-        FreeMem(self->unk20, (unsigned int)((unsigned int)c2 & 0x3fffffff) << 3);
-    self->unk20 = 0;
-    self->unk2C = 0x80000000;
+        FreeMem(self->characters, (unsigned int)((unsigned int)c2 & 0x3fffffff) << 3);
+    self->characters = 0;
+    self->characterCapacity = 0x80000000;
 
-    char* arr = (char*)self->unk10;
-    long long k = self->unk18 - 1;
+    char* arr = (char*)self->sceneModifiers;
+    long long k = self->sceneModifierCount - 1;
     for (; k >= 0; k--) {
         char* v = ((char**)arr)[k];
         if (v)
@@ -100,12 +100,12 @@ extern "C" void** sub_140ad9310(hkbWorld* self) {
         ((void**)arr)[k] = 0;
     }
 
-    int c1 = self->unk1C;
-    self->unk18 = 0;
+    int c1 = self->sceneModifierCapacity;
+    self->sceneModifierCount = 0;
     if (c1 >= 0)
-        FreeMem(self->unk10, (unsigned int)((unsigned int)c1 & 0x3fffffff) << 3);
-    self->unk10 = 0;
-    self->unk1C = 0x80000000;
+        FreeMem(self->sceneModifiers, (unsigned int)((unsigned int)c1 & 0x3fffffff) << 3);
+    self->sceneModifiers = 0;
+    self->sceneModifierCapacity = 0x80000000;
 
     (*(void**)self) = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;

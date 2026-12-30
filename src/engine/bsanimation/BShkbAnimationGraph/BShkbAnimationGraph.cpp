@@ -2021,7 +2021,7 @@ char BShkbAnimationGraph::GetGraphVariableBool(unsigned long long* key__p /* src
         return 0;
     ShkbGraphVariableStore* projectDB = (ShkbGraphVariableStore*)this->projectDBData;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
-    BSCRC32_CRC_8Bytes(&hash, key->unk00);
+    BSCRC32_CRC_8Bytes(&hash, key->variableName);
     char* bucketArray = (char*)projectDB->valueArray;  // src: GUESS (medium)
     if (!bucketArray)
         return 0;
@@ -2030,7 +2030,7 @@ char BShkbAnimationGraph::GetGraphVariableBool(unsigned long long* key__p /* src
     Struct_140bca620_entry* entry = &((Struct_140bca620_entry*)bucketArray)[bucketIndex];  // src: GUESS (medium)
     if (!entry->next)
         return 0;
-    while (entry->key != key->unk00) {
+    while (entry->key != key->variableName) {
         entry = (Struct_140bca620_entry*)entry->next;
         if ((char*)entry == (char*)projectDB->entries)
             return 0;
@@ -2084,14 +2084,14 @@ bool BShkbAnimationGraph::GetGraphVariableInt(long long* key__p /* src: GUESS (m
     if (graphVars != 0) {
         unsigned hash;  // src: GUESS (medium)
         ShkbGraphVariableStore* hashMap = (ShkbGraphVariableStore*)*(long long*)&this->projectDBData;  // src: GUESS (medium)
-        BSCRC32_CRC_8Bytes(&hash, (long long)key->unk00);
+        BSCRC32_CRC_8Bytes(&hash, (long long)key->variableName);
         long long buckets = (long long)hashMap->valueArray;  // src: GUESS (medium)
         if (buckets != 0) {
             unsigned long long bucketIndex = (hashMap->entryCount - 1u) & hash;  // src: GUESS (medium)
             Struct_140bd34e0_entry* entry = (Struct_140bd34e0_entry*)&((Struct_140bca010_unk10_el*)buckets)[bucketIndex];  // src: GUESS (medium)
             if (((Struct_140bca010_unk10_el*)buckets)[bucketIndex].unk10 != 0) {
                 do {
-                    if (entry->unk00 == (long long)key->unk00) {
+                    if (entry->unk00 == (long long)key->variableName) {
                         int index = entry->index;  // src: GUESS (medium)
                         if (-1 < index && index < graphVars->count) {
                             *out = ((int*)graphVars->data)[(long long)index];

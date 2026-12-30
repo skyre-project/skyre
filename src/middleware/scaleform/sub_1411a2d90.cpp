@@ -27,8 +27,8 @@ extern "C" void sub_1411a2d90(void* readContext /* src: GUESS (medium) */, Struc
         png_warning_a16f0(readContext, str_LimitingGammaTo2147483);
         v = DAT_141ab93f8;
     }
-    info->unk08 |= 1;
+    info->validChunks |= 1;
     ((Struct_1411a2d90_p2*)info)->unk2C = v;
-    info->unk140 = (int)(v * kDouble_100000 + kDouble_0p5);
+    info->scaledGamma = (int)(v * kDouble_100000 + kDouble_0p5);
     if (v == 0.0) png_warning_a16f0(readContext, str_SettingGamma0);
 }

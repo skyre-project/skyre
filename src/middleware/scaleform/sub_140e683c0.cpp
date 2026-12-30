@@ -24,16 +24,16 @@ extern "C" void* sub_140e683c0(GFxMeshSet* self, char keyCat, const void* keyDat
     self->pInstance = inst;
     int unk99 = ((Struct_140e683c0_a1*)self)->unk99;
     unsigned int size = length;
-    *(char*)&self->unk98 = keyCat;
+    *(char*)&self->keyCategory = keyCat;
     if (length != (unsigned int)unk99) {
         if ((unsigned char)unk99 > 0xE)
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unkA0);
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->keyStorage);
         if (size > 0xE)
-            self->unkA0 = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (char*)self, size, nullptr);
+            self->keyStorage = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (char*)self, size, nullptr);
         ((Struct_140e683c0_a1*)self)->unk99 = (char)size;
     }
     void* unk9A = ((Struct_140e683c0_a1*)self)->unk9A;
     if (size > 0xE)
-        unk9A = self->unkA0;
+        unk9A = self->keyStorage;
     return crt_memcpy(unk9A, keyData, size);
 }

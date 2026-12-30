@@ -13,12 +13,12 @@ struct Struct_14043d490 {
     unsigned char _pad_0[0x158];
     void* unk158;                             // 158
     unsigned char _pad_160[0xD8];
-    void* unk238;                             // 238
-    uint8_t unk240;                           // 240  std::uint8_t
+    void* headParts;                          // 238  // src: GUESS (confidence: medium) (pointer array of head parts, compared by part type)
+    uint8_t headPartCount;                    // 240  std::uint8_t  // src: GUESS (confidence: medium) (bound of the loop over the head parts)
     unsigned char _pad_241[0x7];
 };
 
 static_assert(sizeof(Struct_14043d490) == 0x248, "Struct_14043d490 layout");
 static_assert(offsetof(Struct_14043d490, unk158) == 0x158, "Struct_14043d490 layout");
-static_assert(offsetof(Struct_14043d490, unk238) == 0x238, "Struct_14043d490 layout");
-static_assert(offsetof(Struct_14043d490, unk240) == 0x240, "Struct_14043d490 layout");
+static_assert(offsetof(Struct_14043d490, headParts) == 0x238, "Struct_14043d490 layout");
+static_assert(offsetof(Struct_14043d490, headPartCount) == 0x240, "Struct_14043d490 layout");

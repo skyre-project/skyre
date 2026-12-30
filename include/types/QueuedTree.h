@@ -89,7 +89,7 @@ static_assert(offsetof(QueuedTree, entryCapacity) == 0x58, "QueuedTree layout");
 static_assert(offsetof(QueuedTree, entryData) == 0x60, "QueuedTree layout");
 static_assert(offsetof(QueuedTree, unk70) == 0x70, "QueuedTree layout");
 static_assert(offsetof(QueuedTree, artObject) == 0x78, "QueuedTree layout");
-static_assert(offsetof(QueuedTree, unk80) == 0x80, "QueuedTree layout");
+static_assert(offsetof(QueuedTree, entryCount) == 0x80, "QueuedTree layout");
 static_assert(offsetof(QueuedTree, baseModelIndex) == 0x88, "QueuedTree layout");
 static_assert(offsetof(QueuedTree, projectToLoadA) == 0x90, "QueuedTree layout");
 static_assert(offsetof(QueuedTree, animationProjectPath) == 0x198, "QueuedTree layout");

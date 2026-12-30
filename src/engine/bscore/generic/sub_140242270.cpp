@@ -21,9 +21,9 @@ inline void AddUsedUniqueID_140242270(void* table, const unsigned short& id, con
 extern "C" long long sub_140242270(_A0x3f954fdf__CollectUsedUniqueIDsVisitor* self, InventoryEntryData* list) {
     unsigned resultValue = 0;  // src: GUESS (medium) out-param of sub_140171e90
     Struct_140231280* entry = (Struct_140231280*)list->extraLists;  // src: GUESS (medium) list node cursor
-    while (entry && entry->unk00) {
-        BaseExtraList* key = (BaseExtraList*)entry->unk00;  // src: GUESS (medium) list payload
-        entry = entry->unk08;  // advance before resolving so the loop survives the call
+    while (entry && entry->extraList) {
+        BaseExtraList* key = (BaseExtraList*)entry->extraList;  // src: GUESS (medium) list payload
+        entry = entry->next;  // advance before resolving so the loop survives the call
         unsigned short resultKey = 0;  // src: GUESS (medium) out-param of sub_140171e90
         ExtraDataList_GetUniqueID(key, &resultKey, &resultValue);
         if (resultKey != 0)

@@ -33,9 +33,9 @@ extern "C" GVClass_141a2aa40* sub_140d3d990(GVClass_141a2aa40* self, char* pls /
     self->unk14 = 0;
     if (pls)
         RefCountImpl_AddRef(pls);
-    self->unk18 = pls;
-    GString_ctor_fc640(&self->unk20, level0Path);
-    GString_ctor_fc640(&self->unk28, url);
+    self->loadStates = pls;
+    GString_ctor_fc640(&self->levelPath, level0Path);
+    GString_ctor_fc640(&self->url, url);
     void* v = xmlholder->unk20;
     if (v) {
         RefCountImpl_AddRef(v);

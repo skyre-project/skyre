@@ -10,8 +10,8 @@
 
 
 struct Struct_1404cdfb0 {
-    void* unk00;                              // 00
+    void* obstacle;                           // 00  // src: GUESS (confidence: medium) (obstacle record whose position and bounds are used)
 };
 
 static_assert(sizeof(Struct_1404cdfb0) == 0x8, "Struct_1404cdfb0 layout");
-static_assert(offsetof(Struct_1404cdfb0, unk00) == 0x00, "Struct_1404cdfb0 layout");
+static_assert(offsetof(Struct_1404cdfb0, obstacle) == 0x00, "Struct_1404cdfb0 layout");

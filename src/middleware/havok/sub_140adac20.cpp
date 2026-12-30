@@ -56,21 +56,21 @@ __forceinline void MMFree(void* p, unsigned int n) {
 }
 
 extern "C" __int64 sub_140adac20(Struct_140ad9980* self /* src: GUESS (high) */) {
-    if (((Struct_140adac20_unk140*)self->unk140)->entryCount > 0) {
+    if (((Struct_140adac20_unk140*)self->workingData)->entryCount > 0) {
         int i = 0;
         do {
-            hkLocalArray_void_dtor_d1920((char*)&((Struct_hkLifoAllocator_cur_el_9*)(((Struct_140adac20_unk140*)self->unk140)->localArrays))[(__int64)i]);
+            hkLocalArray_void_dtor_d1920((char*)&((Struct_hkLifoAllocator_cur_el_9*)(((Struct_140adac20_unk140*)self->workingData)->localArrays))[(__int64)i]);
             ++i;
-        } while (i < ((Struct_140adac20_unk140*)self->unk140)->entryCount);
+        } while (i < ((Struct_140adac20_unk140*)self->workingData)->entryCount);
 
-        MMFree(((Struct_140adac20_unk140*)self->unk140)->localArrays,
-               ((Struct_140adac20_unk140*)self->unk140)->entryCount << 7);
+        MMFree(((Struct_140adac20_unk140*)self->workingData)->localArrays,
+               ((Struct_140adac20_unk140*)self->workingData)->entryCount << 7);
 
         int j = 0;
-        if (((Struct_140adac20_unk140*)self->unk140)->entryCount > 0) {
+        if (((Struct_140adac20_unk140*)self->workingData)->entryCount > 0) {
             __int64 off = 0;
             do {
-                char* d = ((Struct_140adac20_unk140*)self->unk140)->ownedBuffers;
+                char* d = ((Struct_140adac20_unk140*)self->workingData)->ownedBuffers;
                 if (*(char*)&((Struct_140adac20_d*)((char*)d + off))->isOwned) {
                     void* q = *(void**)(off + (__int64)d);
                     Struct_140adac20_tls* tls = (Struct_140adac20_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -78,26 +78,26 @@ extern "C" __int64 sub_140adac20(Struct_140ad9980* self /* src: GUESS (high) */)
                 }
                 ++j;
                 off += 0x10;
-            } while (j < ((Struct_140adac20_unk140*)self->unk140)->entryCount);
+            } while (j < ((Struct_140adac20_unk140*)self->workingData)->entryCount);
         }
 
-        MMFree(((Struct_140adac20_unk140*)self->unk140)->ownedBuffers,
-               ((Struct_140adac20_unk140*)self->unk140)->entryCount << 4);
+        MMFree(((Struct_140adac20_unk140*)self->workingData)->ownedBuffers,
+               ((Struct_140adac20_unk140*)self->workingData)->entryCount << 4);
 
-        MMFree(*(void**)self->unk140,
-               ((Struct_140adac20_unk140*)self->unk140)->entryCount * 0x50);
+        MMFree(*(void**)self->workingData,
+               ((Struct_140adac20_unk140*)self->workingData)->entryCount * 0x50);
     }
 
-    void* cs = ((Struct_140adac20_unk140*)self->unk140)->criticalSection;
+    void* cs = ((Struct_140adac20_unk140*)self->workingData)->criticalSection;
     if (cs) {
         DeleteCriticalSection(cs);
         MMFree(cs, 0x28);
     }
 
-    char* p = (char*)self->unk140;
+    char* p = (char*)self->workingData;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
     __int64 result = ((__int64 (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)mm)->blockFree)(mm, p, 0x28);
-    self->unk140 = 0;
+    self->workingData = 0;
     return result;
 }

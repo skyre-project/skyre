@@ -316,7 +316,7 @@ extern "C" void sub_140bcc7e0(BShkbAnimationGraph* self, unsigned short interpol
                             Obj53 poseOutput((char*)&self->characterInstance, (unsigned long long)self->behaviorGraph);
                             {
                                 Obj51 output(poseOutput.p0, (unsigned char)isRagdollInWorld);
-                                *(unsigned short*)&self->unk240 = BShkbAnimationGraph_BlendPoses((char*)self, self->interpolationAmounts[0], &output, interpolates);
+                                *(unsigned short*)&self->poseBoneCount = BShkbAnimationGraph_BlendPoses((char*)self, self->interpolationAmounts[0], &output, interpolates);
                                 Struct_140bcc7e0_v21* ptr = (Struct_140bcc7e0_v21*)output.ptr;
                                 intptr_t transformOffset = ptr->transformOffset;
                                 transform.r0 = _mm_loadu_ps((const float*)((char*)ptr + transformOffset));
@@ -334,7 +334,7 @@ extern "C" void sub_140bcc7e0(BShkbAnimationGraph* self, unsigned short interpol
                                     char* ikWorld = hkbContext_getWorld(context);
                                     {
                                         LockGuard lg(ikWorld);
-                                        if (*(unsigned short*)&self->unk240 > 0 && (((Struct_140bcc7e0_a1_2*)self)->isFootIkEnabled) != 0 && bFootIK_Animation != 0 && (void*)self->rootNode != 0) {
+                                        if (*(unsigned short*)&self->poseBoneCount > 0 && (((Struct_140bcc7e0_a1_2*)self)->isFootIkEnabled) != 0 && bFootIK_Animation != 0 && (void*)self->rootNode != 0) {
                                             hkbFootIkDriver_doFootIk((char*)(void*)self->characterInstance.unk40, context, &output);
                                         } else {
                                             hkbFootIkDriver_reset((char*)(void*)self->characterInstance.unk40);
@@ -343,7 +343,7 @@ extern "C" void sub_140bcc7e0(BShkbAnimationGraph* self, unsigned short interpol
                                     ptr = (Struct_140bcc7e0_v21*)output.ptr;
                                 }
                                 char* poseData = (char*)ptr + ptr->poseOffset;
-                                unsigned int poseBytes = 0x30 * *(unsigned short*)&self->unk240;
+                                unsigned int poseBytes = 0x30 * *(unsigned short*)&self->poseBoneCount;
                                 char* localPose = (char*)hkbCharacter_accessPoseLocal((char*)&self->characterInstance);
                                 hkString_memCpy(localPose, poseData, (char*)(uintptr_t)poseBytes);
                             }

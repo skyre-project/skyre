@@ -1585,7 +1585,7 @@ void Actor::UpdateHeadTrackAngles() {
 
     Struct_14067f1d0* boneName1 = (Struct_14067f1d0*)boneTable->GetBodyPart(1u);  // src: GUESS (medium)
     Struct_14067f1d0* boneName2 = (Struct_14067f1d0*)boneTable->GetBodyPart(2u);  // src: GUESS (medium)
-    if (boneName1 && boneName1->unk00 && boneName2 && boneName2->unk00) {
+    if (boneName1 && boneName1->nodeName && boneName2 && boneName2->nodeName) {
         NiAVObject* rootNode1 = this->Get3D2();  // src: GUESS (low)
         NiPtr node1((RefNode*)BSUtilities_GetObjectByName((Obj*)rootNode1, boneName1, true));  // src: GUESS (low)
 

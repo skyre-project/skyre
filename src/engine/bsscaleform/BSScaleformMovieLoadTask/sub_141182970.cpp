@@ -77,7 +77,7 @@ static __forceinline void ReleaseTagged(unsigned long long tagged, long d) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" float* sub_141182970(Struct_141181360* self, float* out, void* text /* src: GUESS (high) */, float scale /* src: GUESS (medium) */, const TC* style /* src: GUESS (medium) */) {
     GFxDrawTextManager_CheckFontStatesChange(self);
-    Opaque_141182970_owner* owner = (Opaque_141182970_owner*)(self->unk20);
+    Opaque_141182970_owner* owner = (Opaque_141182970_owner*)(self->heap);
     Frame fr;  // src: GUESS (medium)
     TA& ta = fr.ta;  // src: GUESS (medium)
     TC& tc = fr.tc;  // src: GUESS (medium)
@@ -96,7 +96,7 @@ extern "C" float* sub_141182970(Struct_141181360* self, float* out, void* text /
     tb.b = 0;
     tb.c = 0;
     // a null style means "use the owner's default style block"
-    if (!style) style = (const TC*)(((char*)self->unk18) + 0x330);
+    if (!style) style = (const TC*)(((char*)self->sharedState) + 0x330);
     tc.f0 = style->f0;
     tc.f1 = style->f1;
     tc.f2 = style->f2;

@@ -98,11 +98,11 @@ extern "C" long long sub_140d2f370(Struct_140d1e7a0* self /* src: GUESS (medium)
             --remaining;
         } while (remaining);
     }
-    if (self->unk00) {
+    if (self->table) {
         unsigned long long offset = 0;
-        unsigned long long slotCount = *(unsigned long long*)&self->unk00->unk08 + 1;
+        unsigned long long slotCount = *(unsigned long long*)&self->table->sizeMask + 1;
         do {
-            char* unk00 = (char*)self->unk00;
+            char* unk00 = (char*)self->table;
             if (((Struct_140d2f370_unk00*)((char*)unk00 + offset))->nextInChain != 0xFFFFFFFFFFFFFFFEULL) {
                 GHashSetBase_GHashNode_GASString_GPtr_GASObject_add((void**)&object, heapOwner, unk00 + offset + 0x18,
                                                                     ((Struct_140d2f370_x18*)(((Struct_140d2f370_unk00_b*)((char*)unk00 + offset))->keyNode))->hashFlags);
@@ -122,9 +122,9 @@ extern "C" long long sub_140d2f370(Struct_140d1e7a0* self /* src: GUESS (medium)
             offset += 0x20;
             --slotCount;
         } while (slotCount);
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unk00);
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->table);
     }
-    *(long long*)&self->unk00 = (long long)object;
+    *(long long*)&self->table = (long long)object;
     object = nullptr;
     return GHashSetBase_dtor_1c910(&object);
 }

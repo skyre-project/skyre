@@ -64,7 +64,7 @@ static_assert(offsetof(ImageSpaceEffectRefraction, effectParams) == 0x28, "Image
 static_assert(offsetof(ImageSpaceEffectRefraction, effectTextures) == 0x40, "ImageSpaceEffectRefraction layout");
 static_assert(offsetof(ImageSpaceEffectRefraction, effectInputs) == 0x58, "ImageSpaceEffectRefraction layout");
 static_assert(offsetof(ImageSpaceEffectRefraction, effectOutput) == 0x70, "ImageSpaceEffectRefraction layout");
-static_assert(offsetof(ImageSpaceEffectRefraction, unk88) == 0x88, "ImageSpaceEffectRefraction layout");
+static_assert(offsetof(ImageSpaceEffectRefraction, usesDynamicResolution) == 0x88, "ImageSpaceEffectRefraction layout");
 static_assert(offsetof(ImageSpaceEffectRefraction, pad89) == 0x89, "ImageSpaceEffectRefraction layout");
 static_assert(offsetof(ImageSpaceEffectRefraction, pad8A) == 0x8A, "ImageSpaceEffectRefraction layout");
 static_assert(offsetof(ImageSpaceEffectRefraction, pad8C) == 0x8C, "ImageSpaceEffectRefraction layout");

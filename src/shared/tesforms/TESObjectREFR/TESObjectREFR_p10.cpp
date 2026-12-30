@@ -542,7 +542,7 @@ void TESObjectREFR::RemoveLight(char flag /* src: GUESS (medium) */) {
         holder = (Struct_1402ddd00*)((void** (*)(void*))ExtraDataList_GetSpellEffectLight)(&this->extraList);  // src: GUESS (low)
     else
         holder = (Struct_1402ddd00*)((void** (*)(void*))ExtraDataList_GetLight)(&this->extraList);  // src: GUESS (low)
-    if (holder && holder->unk00) g_pMainShadowSceneNode->RemoveLight((NiPointLight*)holder->unk00);  // src: GUESS (low)
+    if (holder && holder->light) g_pMainShadowSceneNode->RemoveLight((NiPointLight*)holder->light);  // src: GUESS (low)
 }
 
 // sub_1402e7970  name: TESObjectREFR::KillLight  // src: LE_MAP (?KillLight@TESObjectREFR@@QAEX_N@Z, matched within its source file (tools: small pool), confidence: medium: score 20.8, gap 8.6)

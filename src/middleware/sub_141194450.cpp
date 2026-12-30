@@ -7,6 +7,6 @@ extern "C" unsigned long long sub_141194450(Struct_141193720* self, unsigned lon
     unsigned long long v = GHeapAllocEngine_calcDynaSize(self);
     unsigned long long r = v + lim - 1;
     r -= r % v;
-    self->unk740 = r;
+    self->footprintLimit = r;
     return r;
 }

@@ -10,14 +10,14 @@
 
 
 struct Struct_140516c90 {
-    void* unk00;                              // 00
+    void* queuedUpdates;                      // 00  // src: GUESS (confidence: medium) (array of queued terrain updates walked by the manager)
     uint32_t unk08;                           // 08  std::uint32_t
     unsigned char _pad_C[0x4];
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t queuedUpdateCount;               // 10  std::uint32_t  // src: GUESS (confidence: medium) (number of queued updates, loop bound)
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(Struct_140516c90) == 0x18, "Struct_140516c90 layout");
-static_assert(offsetof(Struct_140516c90, unk00) == 0x00, "Struct_140516c90 layout");
+static_assert(offsetof(Struct_140516c90, queuedUpdates) == 0x00, "Struct_140516c90 layout");
 static_assert(offsetof(Struct_140516c90, unk08) == 0x08, "Struct_140516c90 layout");
-static_assert(offsetof(Struct_140516c90, unk10) == 0x10, "Struct_140516c90 layout");
+static_assert(offsetof(Struct_140516c90, queuedUpdateCount) == 0x10, "Struct_140516c90 layout");

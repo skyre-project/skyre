@@ -176,9 +176,9 @@ unsigned TESFile::FindInteriorCellOffset(TESObjectCELL* form) {
     unsigned r = 0;
     unsigned i = 0;
     do {
-        if (i >= t->unk10)
+        if (i >= t->count)
             break;
-        Entry12* e = &((Entry12*)t->unk00)[i];
+        Entry12* e = &((Entry12*)t->entries)[i];
         if (e->key == form->formID)
             r = e->val;
         ++i;

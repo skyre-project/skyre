@@ -71,9 +71,9 @@ extern "C" unsigned int sub_140cc5310(Struct_140cc5310* a1, Opaque_140cc5310_a2*
                 if (status != 3)
                     return status;
             } else {
-                const __m128* pointsB = (const __m128*)a1->unk78;
-                const __m128* pointsA = (const __m128*)a1->unk70;
-                const __m128* pointsC = (const __m128*)a1->unk80;
+                const __m128* pointsB = (const __m128*)a1->supportPointsB;
+                const __m128* pointsA = (const __m128*)a1->supportPointsA;
+                const __m128* pointsC = (const __m128*)a1->simplexVertices;
 
                 ws.numVerts = 4;
 
@@ -141,14 +141,14 @@ extern "C" unsigned int sub_140cc5310(Struct_140cc5310* a1, Opaque_140cc5310_a2*
             int retries = ++(a1->unk68);
             if (retries != 1)
                 break;
-            a1->unk88 = retries;
+            a1->simplexVertexCount = retries;
         }
 
         int retries = a1->unk68;
         if (retries >= 0x14)
             return status;
 
-        a1->unk88 = 0;
+        a1->simplexVertexCount = 0;
         float r = HashSeedToUnitFloat(retries) * 0.00019999999f - 0.000000019999998f;
         __m128 delta;
         delta.m128_f32[0] = r;

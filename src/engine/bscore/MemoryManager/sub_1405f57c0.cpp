@@ -33,7 +33,7 @@ extern "C" unsigned long long sub_1405f57c0(Struct_1405f3c30* handle /* src: GUE
     if (queryResult == -1) {
         BNETRequester_QueueRequestResponse(handle, opId, nullptr, 2);
     } else {
-        BNETRequestList_AddWithValue(&handle->unk08, opId, nullptr, reinterpret_cast<void*>(queryResult), extra);
+        BNETRequestList_AddWithValue(&handle->pendingRequests, opId, nullptr, reinterpret_cast<void*>(queryResult), extra);
     }
     return queryResult;
 }

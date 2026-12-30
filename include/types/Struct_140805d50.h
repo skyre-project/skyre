@@ -21,17 +21,17 @@ struct Struct_140805d50 {
     int64_t unk48;                            // 48  std::int64_t
     int64_t unk50;                            // 50  std::int64_t
     unsigned char _pad_58[0x8];
-    int64_t unk60;                            // 60  std::int64_t
-    int64_t unk68;                            // 68  std::int64_t
-    void* unk70;                              // 70
+    int64_t imageSpaceModifier;               // 60  std::int64_t  // src: GUESS (confidence: medium) (image space modifier instance, stopped on mode change)
+    int64_t camTransitionBlur;                // 68  std::int64_t  // src: GUESS (confidence: medium) (second modifier instance, the camera blur in the VATS class)
+    void* vatsLight;                          // 70  // src: GUESS (confidence: medium) (ref-counted light set by the VATS light setter)
     uint8_t wantsStranger;                    // 78  std::uint8_t  // src: FO4_PDB (confidence: medium) VATS::bWantsStranger (old: unk78)
     uint8_t unk79;                            // 79  std::uint8_t
     unsigned char _pad_7A[0x2];
     int32_t unk7C;                            // 7C  std::int32_t
     unsigned char _pad_80[0x8];
-    int64_t unk88;                            // 88  std::int64_t
-    int64_t unk90;                            // 90  std::int64_t
-    int64_t unk98;                            // 98  std::int64_t
+    int64_t item;                             // 88  std::int64_t  // src: GUESS (confidence: medium) (bound object the player unequips when the mode ends)
+    int64_t extraList;                        // 90  std::int64_t  // src: GUESS (confidence: medium) (extra data list passed with the item to unequip)
+    int64_t target;                           // 98  std::int64_t  // src: GUESS (confidence: medium) (ref-counted actor the VATS light follows)
     unsigned char _pad_A0[0x8];
     int64_t unkA8;                            // A8  std::int64_t
     int64_t unkB0;                            // B0  std::int64_t
@@ -45,14 +45,14 @@ static_assert(offsetof(Struct_140805d50, unk38) == 0x38, "Struct_140805d50 layou
 static_assert(offsetof(Struct_140805d50, unk40) == 0x40, "Struct_140805d50 layout");
 static_assert(offsetof(Struct_140805d50, unk48) == 0x48, "Struct_140805d50 layout");
 static_assert(offsetof(Struct_140805d50, unk50) == 0x50, "Struct_140805d50 layout");
-static_assert(offsetof(Struct_140805d50, unk60) == 0x60, "Struct_140805d50 layout");
-static_assert(offsetof(Struct_140805d50, unk68) == 0x68, "Struct_140805d50 layout");
-static_assert(offsetof(Struct_140805d50, unk70) == 0x70, "Struct_140805d50 layout");
+static_assert(offsetof(Struct_140805d50, imageSpaceModifier) == 0x60, "Struct_140805d50 layout");
+static_assert(offsetof(Struct_140805d50, camTransitionBlur) == 0x68, "Struct_140805d50 layout");
+static_assert(offsetof(Struct_140805d50, vatsLight) == 0x70, "Struct_140805d50 layout");
 static_assert(offsetof(Struct_140805d50, wantsStranger) == 0x78, "Struct_140805d50 layout");
 static_assert(offsetof(Struct_140805d50, unk79) == 0x79, "Struct_140805d50 layout");
 static_assert(offsetof(Struct_140805d50, unk7C) == 0x7C, "Struct_140805d50 layout");
-static_assert(offsetof(Struct_140805d50, unk88) == 0x88, "Struct_140805d50 layout");
-static_assert(offsetof(Struct_140805d50, unk90) == 0x90, "Struct_140805d50 layout");
-static_assert(offsetof(Struct_140805d50, unk98) == 0x98, "Struct_140805d50 layout");
+static_assert(offsetof(Struct_140805d50, item) == 0x88, "Struct_140805d50 layout");
+static_assert(offsetof(Struct_140805d50, extraList) == 0x90, "Struct_140805d50 layout");
+static_assert(offsetof(Struct_140805d50, target) == 0x98, "Struct_140805d50 layout");
 static_assert(offsetof(Struct_140805d50, unkA8) == 0xA8, "Struct_140805d50 layout");
 static_assert(offsetof(Struct_140805d50, unkB0) == 0xB0, "Struct_140805d50 layout");

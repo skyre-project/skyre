@@ -9,10 +9,10 @@ extern "C" unsigned char DAT_141ab7ad0[];
 
 extern "C" unsigned long long sub_141195170(Struct_141193720* self) {
     if (!self->unk6E9)
-        return self->unk6F8;
-    unsigned long long g = self->unk6F8;
-    unsigned long long used = (self->unk718 -
-                               (self->unk650 << (unsigned char)self->unk28) -
+        return self->granularity;
+    unsigned long long g = self->granularity;
+    unsigned long long used = (self->footprint -
+                               (self->unk650 << (unsigned char)self->bitSetShift) -
                                self->unk720 + 0x10) >>
                               4;
     unsigned long long v = used + g - 1;

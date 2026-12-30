@@ -11,8 +11,8 @@
 
 struct Struct_140bc70d0 {
     uint64_t unk00;                           // 00  std::uint64_t
-    uint32_t unk08;                           // 08  std::uint32_t
-    uint32_t unk0C;                           // 0C  std::uint32_t
+    uint32_t capacity;                        // 08  std::uint32_t  // src: GUESS (confidence: medium) (bound of the walk through the table slots)
+    uint32_t removedCount;                    // 0C  std::uint32_t  // src: GUESS (confidence: medium) (raised on removal, a high number starts a rebuild)
     uint32_t unk10;                           // 10  std::uint32_t
     uint32_t unk14;                           // 14  std::uint32_t
     uint32_t unk18;                           // 18  std::uint32_t
@@ -21,8 +21,8 @@ struct Struct_140bc70d0 {
 
 static_assert(sizeof(Struct_140bc70d0) == 0x20, "Struct_140bc70d0 layout");
 static_assert(offsetof(Struct_140bc70d0, unk00) == 0x00, "Struct_140bc70d0 layout");
-static_assert(offsetof(Struct_140bc70d0, unk08) == 0x08, "Struct_140bc70d0 layout");
-static_assert(offsetof(Struct_140bc70d0, unk0C) == 0x0C, "Struct_140bc70d0 layout");
+static_assert(offsetof(Struct_140bc70d0, capacity) == 0x08, "Struct_140bc70d0 layout");
+static_assert(offsetof(Struct_140bc70d0, removedCount) == 0x0C, "Struct_140bc70d0 layout");
 static_assert(offsetof(Struct_140bc70d0, unk10) == 0x10, "Struct_140bc70d0 layout");
 static_assert(offsetof(Struct_140bc70d0, unk14) == 0x14, "Struct_140bc70d0 layout");
 static_assert(offsetof(Struct_140bc70d0, unk18) == 0x18, "Struct_140bc70d0 layout");

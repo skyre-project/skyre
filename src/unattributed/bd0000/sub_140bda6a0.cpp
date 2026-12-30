@@ -75,16 +75,16 @@ extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
 extern "C" long long sub_140bda6a0(Struct_140bd5ab0* self /* src: GUESS (high) */) {
-    unsigned oldBucketCount = self->unk04;  // src: GUESS (medium)
-    Struct_140bda6a0_oldNodes* oldNodes = (Struct_140bda6a0_oldNodes*)*(char**)&self->unkD8;  // src: GUESS (medium)
+    unsigned oldBucketCount = self->capacity;  // src: GUESS (medium)
+    Struct_140bda6a0_oldNodes* oldNodes = (Struct_140bda6a0_oldNodes*)*(char**)&self->entries;  // src: GUESS (medium)
     unsigned long long resultVal = (unsigned)(2 * oldBucketCount);  // src: GUESS (low)
     if (!oldBucketCount)
         resultVal = 8;
-    self->unk04 = resultVal;
+    self->capacity = resultVal;
     Struct_140bda6a0_newNodes* newNodes = (Struct_140bda6a0_newNodes*)&self->unk18;  // src: GUESS (medium)
-    self->unk08 = resultVal;
-    *(char**)&self->unkD8 = (char*)newNodes;
-    self->unk0C = resultVal;
+    self->freeCount = resultVal;
+    *(char**)&self->entries = (char*)newNodes;
+    self->lastFree = resultVal;
     if (newNodes && (unsigned)resultVal) {
         char* cursor = (char*)&newNodes->next;  // src: GUESS (medium)
         do {
@@ -99,28 +99,28 @@ extern "C" long long sub_140bda6a0(Struct_140bd5ab0* self /* src: GUESS (high) *
             --oldBucketCount;
             if (oldNodes->resultVal) {
                 BSCRC32_CRC_8Bytes(&hashOld, *(unsigned long long*)oldNodes);
-                char* buckets = (char*)self->unkD8;  // src: GUESS (medium)
+                char* buckets = (char*)self->entries;  // src: GUESS (medium)
                 if (buckets) {
-                    unsigned mask = self->unk04 - 1;  // src: GUESS (medium)
+                    unsigned mask = self->capacity - 1;  // src: GUESS (medium)
                     Struct_140bda6a0_bucket* bucket = (Struct_140bda6a0_bucket*)(buckets + 0x18ULL * (hashOld & mask));  // src: GUESS (medium)
                     if (bucket->next) {
-                        unsigned count = self->unk08;  // src: GUESS (medium)
+                        unsigned count = self->freeCount;  // src: GUESS (medium)
                         Struct_140bda6a0_freeNode* freeNode = 0;  // src: GUESS (medium)
                         if (count) {
-                            unsigned idx = self->unk0C;  // src: GUESS (low)
+                            unsigned idx = self->lastFree;  // src: GUESS (low)
                             Struct_140bda6a0_probe* probe;  // src: GUESS (low)
                             do {
                                 idx = mask & (idx - 1);
-                                self->unk0C = idx;
+                                self->lastFree = idx;
                                 probe = (Struct_140bda6a0_probe*)(buckets + 0x18ULL * idx);
                                 if (probe->next)
                                     probe = (Struct_140bda6a0_probe*)freeNode;
                                 freeNode = (Struct_140bda6a0_freeNode*)probe;
                             } while (!probe);
-                            self->unk08 = count - 1;
+                            self->freeCount = count - 1;
                         }
                         BSCRC32_CRC_8Bytes(&hashNew, bucket->key);
-                        Struct_140bda6a0_prev* prev = (Struct_140bda6a0_prev*)(buckets + 0x18ULL * (hashNew & (unsigned)(self->unk04 - 1)));  // src: GUESS (low)
+                        Struct_140bda6a0_prev* prev = (Struct_140bda6a0_prev*)(buckets + 0x18ULL * (hashNew & (unsigned)(self->capacity - 1)));  // src: GUESS (low)
                         if ((char*)bucket == (char*)prev) {
                             if (freeNode) {
                                 _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)oldNodes));
@@ -151,15 +151,15 @@ extern "C" long long sub_140bda6a0(Struct_140bd5ab0* self /* src: GUESS (high) *
                             prev->freeNode = (char*)freeNode;
                             _mm_storeu_si128((__m128i*)bucket, _mm_loadu_si128((__m128i*)oldNodes));
                             *(unsigned long long*)&bucket->next = oldNodes->resultVal;
-                            resultVal = self->unk10;
+                            resultVal = self->sentinel;
                             *(unsigned long long*)&bucket->next = resultVal;
                         }
                     } else {
                         _mm_storeu_si128((__m128i*)bucket, _mm_loadu_si128((__m128i*)oldNodes));
                         *(unsigned long long*)&bucket->next = oldNodes->resultVal;
-                        resultVal = self->unk10;
+                        resultVal = self->sentinel;
                         *(unsigned long long*)&bucket->next = resultVal;
-                        --self->unk08;
+                        --self->freeCount;
                     }
                 }
             }

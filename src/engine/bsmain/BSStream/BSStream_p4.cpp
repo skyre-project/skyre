@@ -23,9 +23,9 @@ NiObject* BSStream::FindObjectByName(char* name /* src: GUESS (medium) */) {
     if (refMap && name) {
         unsigned hash;  // src: GUESS (medium) (hash of the key string)
         BSCRC32_GenerateCRC_e2240(&hash, name, 0);
-        char* buckets = (char*)refMap->unk28;  // src: GUESS (medium) (bucket array)
+        char* buckets = (char*)refMap->buckets;  // src: GUESS (medium) (bucket array)
         if (buckets) {
-            Struct_140fd2a70_node* node = (Struct_140fd2a70_node*)(buckets + 0x18ULL * (hash & (refMap->unk0C - 1)));  // src: GUESS (medium) (chain node)
+            Struct_140fd2a70_node* node = (Struct_140fd2a70_node*)(buckets + 0x18ULL * (hash & (refMap->bucketCount - 1)));  // src: GUESS (medium) (chain node)
             if (node->next) {
                 bool found = false;
                 do {

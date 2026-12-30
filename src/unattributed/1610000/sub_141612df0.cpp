@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_141612df0_ctx) == 0x18, "Struct_141612df0_ctx layout
 extern "C" unsigned long long SearchResultsPage_SetFocusIndex(void* self, void* range, int idx);  // 141613100
 
 extern "C" bool sub_141612df0(Struct_141612df0* self, Struct_141612df0_ctx* ctx /* src: GUESS (low) */) {
-    int oldBlock = self->unk78;  // src: GUESS (medium)
-    int oldOffset = self->unk74;  // src: GUESS (medium)
+    int oldBlock = self->focusedRow;  // src: GUESS (medium)
+    int oldOffset = self->focusedColumn;  // src: GUESS (medium)
     int newOffset = oldOffset;  // src: GUESS (medium)
     int elemCount = (*(long long*)&self->unk60 - *(long long*)&self->unk58) >> 3;  // src: GUESS (medium)
     int newBlock = oldBlock + 1;  // src: GUESS (medium)
@@ -37,13 +37,13 @@ extern "C" bool sub_141612df0(Struct_141612df0* self, Struct_141612df0_ctx* ctx 
     }
     bool consistent = true;  // src: GUESS (low)
     if (newBlock != oldBlock || newOffset != oldOffset) {
-        self->unk78 = newBlock;
-        self->unk74 = newOffset;
+        self->focusedRow = newBlock;
+        self->focusedColumn = newOffset;
         SearchResultsPage_SetFocusIndex(self, ctx, newOffset + 4 * newBlock);
         // Consistency check: last index's block must match the stored block.
         long long lastIdx = ((*(long long*)&self->unk60 - *(long long*)&self->unk58) >> 3) - 1;  // src: GUESS (medium)
         float lastBlockF = (float)(unsigned long long)((unsigned long long)lastIdx >> 2);  // src: GUESS (medium)
-        if (lastBlockF != (float)*(int*)&self->unk78)
+        if (lastBlockF != (float)*(int*)&self->focusedRow)
             return false;
     }
     return consistent;  // src: GUESS (low)

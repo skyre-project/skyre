@@ -76,7 +76,7 @@ struct BSSubIndexLandTriShape_14158dd30 {
 BSSubIndexLandTriShape* BSSubIndexLandTriShape::ctor() {
     SKD_FN(14158df90);
     this->Construct_140ff69f0();
-    this->unk178 = nullptr;  // 0x178 lies past the header's known layout
+    this->segmentIds = nullptr;  // 0x178 lies past the header's known layout
     (*(void**)this) = BSSubIndexLandTriShape_vftable;  // install vtable
     this->type = 9;
     return this;
@@ -88,7 +88,7 @@ void* BSSubIndexLandTriShape::Destruct() {
     SKD_FN(14158dfd0);
     // reset vptr to this class before releasing the owned buffer
     (*(void**)this) = BSSubIndexLandTriShape_vftable;
-    Opaque_14158dfd0_block* block = (Opaque_14158dfd0_block*)this->unk178;  // src: GUESS (medium)
+    Opaque_14158dfd0_block* block = (Opaque_14158dfd0_block*)this->segmentIds;  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager::Deallocate(mm, block, false)
@@ -101,7 +101,7 @@ void* BSSubIndexLandTriShape::Destruct() {
 BSSubIndexLandTriShape* BSSubIndexLandTriShape::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14158e0b0);
     (*(void**)this) = BSSubIndexLandTriShape_vftable;
-    Opaque_14158dfd0_block* buffer = (Opaque_14158dfd0_block*)this->unk178;  // src: GUESS (low) buffer owned at +0x178, released below
+    Opaque_14158dfd0_block* buffer = (Opaque_14158dfd0_block*)this->segmentIds;  // src: GUESS (low) buffer owned at +0x178, released below
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     MemoryManager_Instance_cbuffer.Deallocate(buffer, 0);  // MemoryManager::Deallocate (known name)

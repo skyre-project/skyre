@@ -388,7 +388,7 @@ void CombatAIFormulas::CalcAdvanceRanges(Actor* self, Actor* target /* src: GUES
         CombatController* combatCtrl = self->combatController;  // src: GUESS (low)
         float limitValue;  // src: GUESS (low)
         if (combatCtrl)
-            limitValue = ((CombatState*)combatCtrl->state)->unk28;
+            limitValue = ((CombatState*)combatCtrl->state)->lastDamagedTimeStamp;
         else
             limitValue = *(float*)kFloat_NegMax;
         // Fall back to the default pair when the computed values fall outside the allowed band

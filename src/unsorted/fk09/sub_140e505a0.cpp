@@ -185,13 +185,13 @@ extern "C" void* sub_140e505a0(Struct_140e505a0_a1* self, BSTask* task) {
     self->textFormat = 0;
     self->task = task;
 
-    Struct_140e505a0_v4* movieDefinition = (Struct_140e505a0_v4*)sub_140e51c30(*(char**)&task->unk10);
+    Struct_140e505a0_v4* movieDefinition = (Struct_140e505a0_v4*)sub_140e51c30(*(char**)&task->priority);
     if (movieDefinition) {
         ++movieDefinition->refCount;
     }
     self->movieDefinition = movieDefinition;
 
-    void* movieDef = sub_140e51c30(*(char**)&task->unk10);
+    void* movieDef = sub_140e51c30(*(char**)&task->priority);
     GParagraph_ctor(&((Struct_140e505a0_a1_2*)self)->paragraph, movieDef);
 
     self->unk70 = 0;
@@ -228,7 +228,7 @@ extern "C" void* sub_140e505a0(Struct_140e505a0_a1* self, BSTask* task) {
     fmt.v27 = 0;
     fmt.v28 = 0;
 
-    Struct_140194b90* loadTask = (Struct_140194b90*)*(char**)&task->unk10;
+    Struct_140194b90* loadTask = (Struct_140194b90*)*(char**)&task->priority;
     int* stateRef = &fmt.v20;
     int* sharedState = (int*)((Struct_140e505a0_unk10*)loadTask->unk10)->defaultFormat;
     if (sharedState) {

@@ -17,16 +17,16 @@ void ExtraFriendHits::RemoveOldHits() {
     Struct_140185180* self = (Struct_140185180*)this;
     TagScope tag(0x61);  // src: GUESS (low)
     u64 index = 0;  // src: GUESS (medium)
-    unsigned count = self->unk20;  // src: GUESS (medium)
+    unsigned count = self->hitCount;  // src: GUESS (medium)
     if (count != 0) {
         do {
-            if (fFriendHitTimer < AITimer_fTimer - ((float*)*(long long*)&self->unk10)[index]) {
+            if (fFriendHitTimer < AITimer_fTimer - ((float*)*(long long*)&self->hitTimes)[index]) {
                 // remove the entry at index; the run length is capped at 1
                 unsigned removeCount = (count - (unsigned)index - 1 < 1u) ? (count - (unsigned)index - 1) : 1u;  // src: GUESS (medium)
                 // ArrayBase::MoveElements: compact the tail over the removed entry
-                BSTArrayBase_MoveItems(&self->unk20, (void*)self->unk10, index, count - removeCount, removeCount, 4);
-                *(int*)&self->unk20 -= 1;
-                count = self->unk20;
+                BSTArrayBase_MoveItems(&self->hitCount, (void*)self->hitTimes, index, count - removeCount, removeCount, 4);
+                *(int*)&self->hitCount -= 1;
+                count = self->hitCount;
                 index = (unsigned)((int)index - 1);
             }
             index = (unsigned)((int)index + 1);

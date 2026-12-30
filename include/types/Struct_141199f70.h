@@ -11,13 +11,13 @@
 struct Struct_141199f70 {
     uint32_t unk00;                           // 00
     uint32_t unk04;                           // 04
-    uint32_t unk08;                           // 08
+    uint32_t validChunks;                     // 08  // src: GUESS (confidence: medium) (bits tell which optional chunks the image has)
     unsigned char _pad_C[0x4];
     void* unk10;                              // 10
     uint16_t unk18;                           // 18
-    uint16_t unk1A;                           // 1A
+    uint16_t transparencyCount;               // 1A  // src: GUESS (confidence: medium) (loop limit over the palette transparency entries)
     uint8_t unk1C;                            // 1C
-    uint8_t unk1D;                            // 1D
+    uint8_t colorType;                        // 1D  // src: GUESS (confidence: medium) (value three means a palette is required)
     uint8_t unk1E;                            // 1E
     uint8_t unk1F;                            // 1F
     uint8_t unk20;                            // 20
@@ -25,9 +25,9 @@ struct Struct_141199f70 {
     float unk2C;                              // 2C
     uint8_t unk30;                            // 30
     unsigned char _pad_31[0x3];
-    int32_t unk34;                            // 34
+    int32_t textCount;                        // 34  // src: GUESS (confidence: medium) (loop limit over the text entries)
     unsigned char _pad_38[0x8];
-    void* unk40;                              // 40
+    void* texts;                              // 40  // src: GUESS (confidence: medium) (array of text entries written as chunks)
     unsigned char _pad_48[0x10];
     void* unk58;                              // 58
     unsigned char _pad_60[0x14];
@@ -56,8 +56,8 @@ struct Struct_141199f70 {
     uint8_t unkD8;                            // D8
     uint8_t unkD9;                            // D9
     unsigned char _pad_DA[0x6];
-    void* unkE0;                              // E0
-    uint64_t unkE8;                           // E8
+    void* unknownChunks;                      // E0  // src: GUESS (confidence: medium) (array of chunks the library does not know)
+    uint64_t unknownChunkCount;               // E8  // src: GUESS (confidence: medium) (loop limit over the unknown chunks)
     void* unkF0;                              // F0
     void* unkF8;                              // F8
     int32_t unk100;                           // 100
@@ -75,19 +75,19 @@ struct Struct_141199f70 {
 static_assert(sizeof(Struct_141199f70) == 0x140, "Struct_141199f70 layout");
 static_assert(offsetof(Struct_141199f70, unk00) == 0x00, "Struct_141199f70 layout");
 static_assert(offsetof(Struct_141199f70, unk04) == 0x04, "Struct_141199f70 layout");
-static_assert(offsetof(Struct_141199f70, unk08) == 0x08, "Struct_141199f70 layout");
+static_assert(offsetof(Struct_141199f70, validChunks) == 0x08, "Struct_141199f70 layout");
 static_assert(offsetof(Struct_141199f70, unk10) == 0x10, "Struct_141199f70 layout");
 static_assert(offsetof(Struct_141199f70, unk18) == 0x18, "Struct_141199f70 layout");
-static_assert(offsetof(Struct_141199f70, unk1A) == 0x1A, "Struct_141199f70 layout");
+static_assert(offsetof(Struct_141199f70, transparencyCount) == 0x1A, "Struct_141199f70 layout");
 static_assert(offsetof(Struct_141199f70, unk1C) == 0x1C, "Struct_141199f70 layout");
-static_assert(offsetof(Struct_141199f70, unk1D) == 0x1D, "Struct_141199f70 layout");
+static_assert(offsetof(Struct_141199f70, colorType) == 0x1D, "Struct_141199f70 layout");
 static_assert(offsetof(Struct_141199f70, unk1E) == 0x1E, "Struct_141199f70 layout");
 static_assert(offsetof(Struct_141199f70, unk1F) == 0x1F, "Struct_141199f70 layout");
 static_assert(offsetof(Struct_141199f70, unk20) == 0x20, "Struct_141199f70 layout");
 static_assert(offsetof(Struct_141199f70, unk2C) == 0x2C, "Struct_141199f70 layout");
 static_assert(offsetof(Struct_141199f70, unk30) == 0x30, "Struct_141199f70 layout");
-static_assert(offsetof(Struct_141199f70, unk34) == 0x34, "Struct_141199f70 layout");
-static_assert(offsetof(Struct_141199f70, unk40) == 0x40, "Struct_141199f70 layout");
+static_assert(offsetof(Struct_141199f70, textCount) == 0x34, "Struct_141199f70 layout");
+static_assert(offsetof(Struct_141199f70, texts) == 0x40, "Struct_141199f70 layout");
 static_assert(offsetof(Struct_141199f70, unk58) == 0x58, "Struct_141199f70 layout");
 static_assert(offsetof(Struct_141199f70, unk74) == 0x74, "Struct_141199f70 layout");
 static_assert(offsetof(Struct_141199f70, unk78) == 0x78, "Struct_141199f70 layout");
@@ -111,8 +111,8 @@ static_assert(offsetof(Struct_141199f70, unkC8) == 0xC8, "Struct_141199f70 layou
 static_assert(offsetof(Struct_141199f70, unkD0) == 0xD0, "Struct_141199f70 layout");
 static_assert(offsetof(Struct_141199f70, unkD8) == 0xD8, "Struct_141199f70 layout");
 static_assert(offsetof(Struct_141199f70, unkD9) == 0xD9, "Struct_141199f70 layout");
-static_assert(offsetof(Struct_141199f70, unkE0) == 0xE0, "Struct_141199f70 layout");
-static_assert(offsetof(Struct_141199f70, unkE8) == 0xE8, "Struct_141199f70 layout");
+static_assert(offsetof(Struct_141199f70, unknownChunks) == 0xE0, "Struct_141199f70 layout");
+static_assert(offsetof(Struct_141199f70, unknownChunkCount) == 0xE8, "Struct_141199f70 layout");
 static_assert(offsetof(Struct_141199f70, unkF0) == 0xF0, "Struct_141199f70 layout");
 static_assert(offsetof(Struct_141199f70, unkF8) == 0xF8, "Struct_141199f70 layout");
 static_assert(offsetof(Struct_141199f70, unk100) == 0x100, "Struct_141199f70 layout");

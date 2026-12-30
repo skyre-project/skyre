@@ -13,11 +13,11 @@ struct RefObject {
 
 extern "C" void sub_140fcb740(Struct_140152b50* object /* src: GUESS (low) */, RefObject** newRef /* src: GUESS (high) */) {
     RefObject* next = *newRef;
-    RefObject* prev = (RefObject*)object->unk28;
+    RefObject* prev = (RefObject*)object->resource;
     if (prev != next) {
         if (next)
             _InterlockedIncrement(&next->refCount);
-        object->unk28 = next;
+        object->resource = next;
         if (prev) {
             if (_InterlockedExchangeAdd(&prev->refCount, -1) == 1)
                 ((NiRefObject*)prev)->DeleteThis();

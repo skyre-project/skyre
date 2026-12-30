@@ -22,8 +22,8 @@ inline float fmaxl(float a, float b) { return a > b ? a : b; }
 }
 
 extern "C" float sub_140ad6c00(Struct_140ad42b0* self, float errorUpDownBias) {
-    Struct_140ad6c00_r9* r9 = (Struct_140ad6c00_r9*)self->unk10;
-    long long rdx = self->unk18;
+    Struct_140ad6c00_r9* r9 = (Struct_140ad6c00_r9*)self->legs;
+    long long rdx = self->legCount;
     long long r8 = 1;
     float unk28 = r9->unk28;
     float minimumError = unk28;

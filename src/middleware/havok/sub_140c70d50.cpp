@@ -18,14 +18,14 @@ extern "C" char* sub_140c70d50(Struct_140c70d50* self /* src: GUESS (medium) */,
     if (unk20) {
         (*(void (**)(void*, void*))(*(char**)unk20 + 0x18))(unk20, &objHandle);
         if (hkDataObject_differs(&objHandle, valueIn)) {
-            if (self->unk30 == (int)(self->unk34 & 0x3fffffffu))
-                hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &self->unk28, 8);
-            char* newObject = (char*)&((unsigned long long*)self->unk28)[(long long)self->unk30];
+            if (self->seenObjectCount == (int)(self->unk34 & 0x3fffffffu))
+                hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &self->seenObjects, 8);
+            char* newObject = (char*)&((unsigned long long*)self->seenObjects)[(long long)self->seenObjectCount];
             if (newObject)
                 sub_140c5a8d0(newObject);
-            int idx = self->unk30;
-            char* slot = (char*)&((unsigned long long*)self->unk28)[(long long)idx];
-            self->unk30 = idx + 1;
+            int idx = self->seenObjectCount;
+            char* slot = (char*)&((unsigned long long*)self->seenObjects)[(long long)idx];
+            self->seenObjectCount = idx + 1;
             hkRefPtr_hkStreamReader_setAndDontIncrementRefCount(slot, &objHandle);
             hkDataObject_ctor_5a910(out, (char*)&objHandle);
             hkRefPtr_Release(&objHandle);

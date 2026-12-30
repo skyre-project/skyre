@@ -31,7 +31,7 @@ extern "C" char* sub_140e06100(GFxLineStyle* self, GFxFillStyle* fillStyle) {
                 RefCountImpl_Release(unk08);
         }
         if (complexFill->pImage == 0) {
-            void** unk18 = (void**)complexFill->unk18;
+            void** unk18 = (void**)complexFill->imageResource;
             if (unk18)
                 GFxResource_Release_07fb0(unk18);
         }

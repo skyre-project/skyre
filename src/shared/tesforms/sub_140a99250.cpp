@@ -5,7 +5,7 @@
 #include "types/Struct_140a985b0.h"
 extern "C" int sub_140a99250(Struct_140a985b0* self) {
     if (self == nullptr) return -2;
-    Struct_140a99040* record = self->unk28;  // src: GUESS (high)
+    Struct_140a99040* record = self->state;  // src: GUESS (high)
     if (record == nullptr) return -2;
     int kind = record->unk08;  // src: GUESS (high)
     switch (kind) {
@@ -22,24 +22,24 @@ extern "C" int sub_140a99250(Struct_140a985b0* self) {
     }
     typedef void (*FreeFn)(void*, void*);
 #define fr (*(FreeFn*)&self->unk38)
-    if (record->unk10 != nullptr) {
-        fr((void*)self->unk40, record->unk10);
-        record = self->unk28;
+    if (record->pendingBuffer != nullptr) {
+        fr((void*)self->allocatorContext, record->pendingBuffer);
+        record = self->state;
     }
-    if (record->unk68 != nullptr) {
-        fr((void*)self->unk40, record->unk68);
-        record = self->unk28;
+    if (record->hashTable != nullptr) {
+        fr((void*)self->allocatorContext, record->hashTable);
+        record = self->state;
     }
-    if (record->unk60 != nullptr) {
-        fr((void*)self->unk40, record->unk60);
-        record = self->unk28;
+    if (record->prevLinks != nullptr) {
+        fr((void*)self->allocatorContext, record->prevLinks);
+        record = self->state;
     }
-    if (record->unk50 != nullptr) {
-        fr((void*)self->unk40, record->unk50);
-        record = self->unk28;
+    if (record->window != nullptr) {
+        fr((void*)self->allocatorContext, record->window);
+        record = self->state;
     }
-    fr((void*)self->unk40, record);
-    self->unk28 = nullptr;
+    fr((void*)self->allocatorContext, record);
+    self->state = nullptr;
 #undef fr
     return (kind == 0x71) ? -3 : 0;
 }

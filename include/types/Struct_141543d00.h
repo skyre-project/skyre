@@ -11,14 +11,14 @@
 
 struct Struct_141543d00 {
     void* unk00;                              // 00
-    void* unk08;                              // 08
+    void* rawIndirectShader;                  // 08  // src: GUESS (confidence: medium) (shader that draws the raw indirect lighting pass)
     char unk10;                               // 10
     unsigned char _pad_11[0x3];
-    int32_t unk14;                            // 14  std::int32_t
+    int32_t frameSlot;                        // 14  std::int32_t  // src: GUESS (confidence: medium) (alternates between zero and one every frame)
 };
 
 static_assert(sizeof(Struct_141543d00) == 0x18, "Struct_141543d00 layout");
 static_assert(offsetof(Struct_141543d00, unk00) == 0x00, "Struct_141543d00 layout");
-static_assert(offsetof(Struct_141543d00, unk08) == 0x08, "Struct_141543d00 layout");
+static_assert(offsetof(Struct_141543d00, rawIndirectShader) == 0x08, "Struct_141543d00 layout");
 static_assert(offsetof(Struct_141543d00, unk10) == 0x10, "Struct_141543d00 layout");
-static_assert(offsetof(Struct_141543d00, unk14) == 0x14, "Struct_141543d00 layout");
+static_assert(offsetof(Struct_141543d00, frameSlot) == 0x14, "Struct_141543d00 layout");

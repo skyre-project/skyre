@@ -11,6 +11,6 @@ extern "C" bool sub_14060e960(int mode) {
     if (!singleton)
         return false;
     if (mode)
-        return singleton->unk68 == mode;
-    return singleton->unk68 != 0;
+        return singleton->activeMode == mode;
+    return singleton->activeMode != 0;
 }

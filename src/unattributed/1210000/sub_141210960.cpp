@@ -60,9 +60,9 @@ extern "C" long long sub_141210960(Struct_141210960* self /* src: GUESS (medium)
     Struct_141210960_recursiveLock* recursiveLock = (Struct_141210960_recursiveLock*)&self->unk04;  // src: GUESS (medium) lock word at +4: owner thread id, then recount
     BSRecursiveLock_Lock(recursiveLock, 0);
     unsigned int slotIndex = 0;  // src: GUESS (high) loop index over slot count
-    for (; slotIndex < self->unk20; ++slotIndex) {
+    for (; slotIndex < self->pendingOperationCount; ++slotIndex) {
         // Each slot is 0x50 bytes; its spin lock is at +0x10 of the slot's record.
-        Struct_141210960_slot* slot = (Struct_141210960_slot*)((Struct_141210960_unk10_el*)self->unk10)[(unsigned long long)slotIndex].unk48;  // src: GUESS (medium)
+        Struct_141210960_slot* slot = (Struct_141210960_slot*)((Struct_141210960_unk10_el*)self->pendingOperations)[(unsigned long long)slotIndex].unk48;  // src: GUESS (medium)
         while (_InterlockedCompareExchange((volatile long*)&slot->spinLock, -1, 0));
         slot->unk00 = 0;
         Struct_141210960_ownedRef* ownedRef = (Struct_141210960_ownedRef*)slot->refObject;  // src: GUESS (medium)
@@ -73,9 +73,9 @@ extern "C" long long sub_141210960(Struct_141210960* self /* src: GUESS (medium)
         }
         _InterlockedExchange((volatile long*)&slot->spinLock, 1);
     }
-    Struct_141210960_slotArray* slotArray = (Struct_141210960_slotArray*)*(char**)&self->unk10;  // src: GUESS (medium)
+    Struct_141210960_slotArray* slotArray = (Struct_141210960_slotArray*)*(char**)&self->pendingOperations;  // src: GUESS (medium)
     if (slotArray) {
-        unsigned int slotCount = self->unk20;  // src: GUESS (medium)
+        unsigned int slotCount = self->pendingOperationCount;  // src: GUESS (medium)
         if (slotCount) {
             char* slotEntry = (char*)&slotArray->location;  // src: GUESS (medium)
             u64 remaining = slotCount;  // src: GUESS (medium)
@@ -85,8 +85,8 @@ extern "C" long long sub_141210960(Struct_141210960* self /* src: GUESS (medium)
                 --remaining;
             } while (remaining);
         }
-        BSTArrayHeapAllocator_Deallocate(&self->unk10);
-        self->unk20 = 0;
+        BSTArrayHeapAllocator_Deallocate(&self->pendingOperations);
+        self->pendingOperationCount = 0;
     }
     if (recursiveLock) {
         _mm_lfence();
@@ -105,28 +105,28 @@ extern "C" long long sub_141210960(Struct_141210960* self /* src: GUESS (medium)
     int* threadState = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
     int savedState = *threadState;  // src: GUESS (medium)
     *threadState = 0x35;
-    volatile long* ref28 = *(volatile long**)&self->unk28;  // src: GUESS (medium)
+    volatile long* ref28 = *(volatile long**)&self->boxShape;  // src: GUESS (medium)
     if (ref28) {
-        self->unk28 = nullptr;
+        self->boxShape = nullptr;
         if (_InterlockedExchangeAdd(ref28 + 2, -1) == 1)
             ((NiRefObject*)ref28)->DeleteThis();
     }
     *threadState = 0x34;
-    volatile long* ref30 = *(volatile long**)&self->unk30;  // src: GUESS (medium)
+    volatile long* ref30 = *(volatile long**)&self->phantom;  // src: GUESS (medium)
     if (ref30) {
-        self->unk30 = nullptr;
+        self->phantom = nullptr;
         if (_InterlockedExchangeAdd(ref30 + 2, -1) == 1)
             ((NiRefObject*)ref30)->DeleteThis();
     }
     *threadState = savedState;
     // Second pass: re-read both refs in case a release above left one behind.
-    volatile long* ref30Again = *(volatile long**)&self->unk30;  // src: GUESS (medium)
+    volatile long* ref30Again = *(volatile long**)&self->phantom;  // src: GUESS (medium)
     if (ref30Again && _InterlockedExchangeAdd(ref30Again + 2, -1) == 1)
         ((NiRefObject*)ref30Again)->DeleteThis();
-    volatile long* ref28Again = *(volatile long**)&self->unk28;  // src: GUESS (medium)
+    volatile long* ref28Again = *(volatile long**)&self->boxShape;  // src: GUESS (medium)
     if (ref28Again && _InterlockedExchangeAdd(ref28Again + 2, -1) == 1)
         ((NiRefObject*)ref28Again)->DeleteThis();
-    long long teardownResult = sub_141211450(&self->unk10);  // src: GUESS (medium)
+    long long teardownResult = sub_141211450(&self->pendingOperations);  // src: GUESS (medium)
     MovementAvoidBoxManager_pInstance = 0;
     return teardownResult;  // src: GUESS (low)
 }

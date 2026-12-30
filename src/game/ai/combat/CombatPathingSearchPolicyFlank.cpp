@@ -544,11 +544,11 @@ char CombatPathingSearchPolicyFlank::GetNodeConnections(Struct_1408963e0* fromNo
     float goalAngle = (sideSign * fCombatFlankingDirectionGoalAngleOffset + flankData[17]) * kFloat_0p01745329;
     float v136_f = goalAngle;
 
-    float a2_z = fromNode->unk20;
+    float a2_z = fromNode->positionZ;
     float deltaZ = a2_z - goalZ;
-    float a2_y = fromNode->unk1C;
+    float a2_y = fromNode->positionY;
     float v2_sub = a2_y - goalY;
-    float a2_x = fromNode->unk18;
+    float a2_x = fromNode->positionX;
     float v10_sub = a2_x - goalX;
 
     Vec3 goalOffset;
@@ -588,9 +588,9 @@ char CombatPathingSearchPolicyFlank::GetNodeConnections(Struct_1408963e0* fromNo
     float parentHeading;
     if (parentPos) {
         Vec3 tmp_v;
-        tmp_v.z = fromNode->unk20 - parentPos[8];
-        tmp_v.y = fromNode->unk1C - parentPos[7];
-        tmp_v.x = fromNode->unk18 - parentPos[6];
+        tmp_v.z = fromNode->positionZ - parentPos[8];
+        tmp_v.y = fromNode->positionY - parentPos[7];
+        tmp_v.x = fromNode->positionX - parentPos[6];
         parentHeading = NiPoint3_GetZAngleFromVector(&tmp_v.x);
     } else {
         Struct_140899e80_p50* navSearch = (Struct_140899e80_p50*)policy->navmeshSearch;
@@ -600,8 +600,8 @@ char CombatPathingSearchPolicyFlank::GetNodeConnections(Struct_1408963e0* fromNo
     float baseHeading = parentHeading;
 
     float inv_grid = kFloat_1_copy10 / fCombatFlankingLocationGridSize;
-    int gx = inv_grid * fromNode->unk18;
-    int gy = inv_grid * fromNode->unk1C;
+    int gx = inv_grid * fromNode->positionX;
+    int gy = inv_grid * fromNode->positionY;
     uint64_t keyFlags = nodeFlags & 0xF;
     uint32_t cellKey = (((gx << 14) | (gy & 0x3FFF)) << 4) | (uint32_t)keyFlags;
 
@@ -672,7 +672,7 @@ not_found_1:
             float fromLocation[12];
             int candidateLocation[12];
             if (candidateList && candidateList->goalLocationCount != 0) {
-                BSPathingLocation_ctor((char*)fromLocation, (char*)&fromNode->unk08);
+                BSPathingLocation_ctor((char*)fromLocation, (char*)&fromNode->location);
                 GuardAb0 fromLocationGuard{fromLocation};
 
                 uint32_t candidateCount = policy->list->unk40;
@@ -698,9 +698,9 @@ not_found_1:
                     do {
                         char* candidateArray = (char*)candidateSource->goalLocations;
                         Struct_140899e80_elem* elem = ARRAY_ELEMENT(Struct_140899e80_elem, candidateArray, (size_t)candidateIndex);
-                        float dz = elem->positionZ - fromNode->unk20;
-                        float dy = elem->positionY - fromNode->unk1C;
-                        float dx = elem->positionX - fromNode->unk18;
+                        float dz = elem->positionZ - fromNode->positionZ;
+                        float dy = elem->positionY - fromNode->positionY;
+                        float dx = elem->positionX - fromNode->positionX;
                         float candidateDistSq = dx * dx + dy * dy + dz * dz;
 
                         uint32_t insertIndex = 0xFFFFFFFF;
@@ -767,9 +767,9 @@ not_found_1:
                         goalToCandidate.x = goalX - candidatePos[5];
 
                         Vec3 v146_v;
-                        v146_v.z = candidatePos[7] - fromNode->unk20;
-                        v146_v.y = candidatePos[6] - fromNode->unk1C;
-                        v146_v.x = candidatePos[5] - fromNode->unk18;
+                        v146_v.z = candidatePos[7] - fromNode->positionZ;
+                        v146_v.y = candidatePos[6] - fromNode->positionY;
+                        v146_v.x = candidatePos[5] - fromNode->positionX;
 
                         float goalCandidateAngle = NiPoint3_GetZAngleFromVector(&goalToCandidate.x);
                         float nodeCandidateAngle = NiPoint3_GetZAngleFromVector(&v146_v.x);
@@ -870,7 +870,7 @@ not_found_1:
                 BSPathingLocation_dtor_b6ab0(fromLocation);
                 parentNode = v132_ptr;
             } else {
-                BSPathingLocation_ctor((char*)candidateLocation, (char*)&fromNode->unk08);
+                BSPathingLocation_ctor((char*)candidateLocation, (char*)&fromNode->location);
                 GuardAb0 candidateLocationGuard{candidateLocation};
 
                 void* navSearchBase = policy->navmeshSearch;
@@ -1052,9 +1052,9 @@ not_found_1:
                 }
 
                 Vec3 cand_pos;
-                cand_pos.z = v118 * best_radius + fromNode->unk20;
-                cand_pos.y = v117 * best_radius + fromNode->unk1C;
-                cand_pos.x = unitX * best_radius + fromNode->unk18;
+                cand_pos.z = v118 * best_radius + fromNode->positionZ;
+                cand_pos.y = v117 * best_radius + fromNode->positionY;
+                cand_pos.x = unitX * best_radius + fromNode->positionX;
 
                 float ig = kFloat_1_copy10 / fCombatFlankingLocationGridSize;
                 int cx = ig * cand_pos.x;
@@ -1081,7 +1081,7 @@ not_found_1:
             try_cand: {
                 int v163_c[12];
                 float v161_c[12];
-                BSPathingLocation_ctor((char*)v163_c, (char*)&fromNode->unk08);
+                BSPathingLocation_ctor((char*)v163_c, (char*)&fromNode->location);
                 GuardAb0 g163_c{v163_c};
                 BSPathingLocation_ctor_b65c0(v161_c);
                 GuardAb0 g161_c{v161_c};
@@ -1137,8 +1137,8 @@ float CombatPathingSearchPolicyFlank::CalculateCost(void* query__p, Struct_1404e
         score = baseScore * (halfCount * fCombatFlankingDirectionOffsetCostMult);
     }
     float scale = kFloat_1_copy10 / fCombatFlankingLocationGridSize;  // src: GUESS (low)
-    unsigned key = flags | (0x10u * (((unsigned)((int)(scale * point->unk10) << 0xE))  // src: GUESS (low)
-                                     | ((unsigned)(int)(scale * point->unk14) & 0x3fffu)));
+    unsigned key = flags | (0x10u * (((unsigned)((int)(scale * point->locationX) << 0xE))  // src: GUESS (low)
+                                     | ((unsigned)(int)(scale * point->locationY) & 0x3fffu)));
     unsigned hash;  // src: GUESS (low)
     ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hash, key);  // src: GUESS (low)
     char* buckets = (char*)self->locationCountEntries;  // src: GUESS (medium)

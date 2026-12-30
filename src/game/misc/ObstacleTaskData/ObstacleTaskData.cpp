@@ -443,7 +443,7 @@ char ObstacleTaskData::AddOperation(Struct_1404cdfb0* key /* src: GUESS (high) *
     SKD_FN(1404d5680);
     using namespace obstacle_operations;
     Operations& operations = *(Operations*)&this->operations;
-    char* const& obstacle = *(char**)&key->unk00;
+    char* const& obstacle = *(char**)&key->obstacle;
     switch (kind) {
     case kAdd:
     case kAdd | 1:

@@ -110,11 +110,11 @@ long long Options::CreateYesNoDialog(long long labelText /* src: GUESS (medium) 
     if (allocated) {
         allocated->UI_Dialog::Construct();
         *(void**)(dialog) = UI_DialogYesNo_vftable;
-        dialog->unkA8 = 0;
+        dialog->messageText = 0;
         dialog->unkB8 = 0;
         dialog->unkC0 = 0;
-        dialog->unk100 = 0;
-        dialog->unk140 = 0;
+        dialog->yesHandler = 0;
+        dialog->noHandler = 0;
         dialog->unk50 = 7;
     } else {
         dialog = 0;
@@ -213,13 +213,13 @@ long long Options::RegisterCreationsSurePrompt() {
 void Options::SelectPreviousEntry() {
     SKD_FN(1416050d0);
     int newIndex = 0;  // src: GUESS (medium)
-    long long selectedIndex = this->unkC0;  // src: GUESS (medium)
+    long long selectedIndex = this->selectedIndex;  // src: GUESS (medium)
     if ((int)selectedIndex - 1 >= 0)
         newIndex = (int)selectedIndex - 1;
     if (newIndex != (int)selectedIndex) {
-        UI_Button3_SetHighlighted(((char**)this->unkA8)[selectedIndex], 0);
-        this->unkC0 = newIndex;
-        UI_Button3_SetHighlighted(((char**)this->unkA8)[(long long)newIndex], 1);
+        UI_Button3_SetHighlighted(((char**)this->buttonsBegin)[selectedIndex], 0);
+        this->selectedIndex = newIndex;
+        UI_Button3_SetHighlighted(((char**)this->buttonsBegin)[(long long)newIndex], 1);
     }
 }
 
@@ -227,7 +227,7 @@ void Options::SelectPreviousEntry() {
 // UI_image3 ctor-style init: stores a2, allocates/initialises three sub-objects, then tail-calls vfunc +0x88.
 long long Options::InitWidgets(OptionsValueList* arg /* src: GUESS (medium) */) {
     SKD_FN(141606a20);
-    this->unk60 = arg;
+    this->pageStack = arg;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void** elemA = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xb8, 0, false);  // src: GUESS (low)
@@ -248,7 +248,7 @@ long long Options::InitWidgets(OptionsValueList* arg /* src: GUESS (medium) */) 
     } else {
         elemB = 0;
     }
-    this->unk88 = elemB;
+    this->selectionImage = elemB;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -269,7 +269,7 @@ long long Options::InitWidgets(OptionsValueList* arg /* src: GUESS (medium) */) 
     *((unsigned char*)&this->unkC4) = 0;  // pad area, no member
     this->unk98 = 0;  // pad area, no member
     this->unkA0 = 0;  // pad area, no member
-    this->unkC0 = 0;
+    this->selectedIndex = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

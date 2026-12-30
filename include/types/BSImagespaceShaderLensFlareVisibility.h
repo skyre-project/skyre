@@ -88,7 +88,7 @@ static_assert(offsetof(BSImagespaceShaderLensFlareVisibility, effectParams) == 0
 static_assert(offsetof(BSImagespaceShaderLensFlareVisibility, effectTextures) == 0xD0, "BSImagespaceShaderLensFlareVisibility layout");
 static_assert(offsetof(BSImagespaceShaderLensFlareVisibility, effectInputs) == 0xE8, "BSImagespaceShaderLensFlareVisibility layout");
 static_assert(offsetof(BSImagespaceShaderLensFlareVisibility, effectOutput) == 0x100, "BSImagespaceShaderLensFlareVisibility layout");
-static_assert(offsetof(BSImagespaceShaderLensFlareVisibility, unk88) == 0x118, "BSImagespaceShaderLensFlareVisibility layout");
+static_assert(offsetof(BSImagespaceShaderLensFlareVisibility, usesDynamicResolution) == 0x118, "BSImagespaceShaderLensFlareVisibility layout");
 static_assert(offsetof(BSImagespaceShaderLensFlareVisibility, pad89) == 0x119, "BSImagespaceShaderLensFlareVisibility layout");
 static_assert(offsetof(BSImagespaceShaderLensFlareVisibility, pad8A) == 0x11A, "BSImagespaceShaderLensFlareVisibility layout");
 static_assert(offsetof(BSImagespaceShaderLensFlareVisibility, pad8C) == 0x11C, "BSImagespaceShaderLensFlareVisibility layout");

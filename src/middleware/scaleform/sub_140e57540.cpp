@@ -81,7 +81,7 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" long long sub_140e57540(Struct_140e5b0c0* self /* src: GUESS (medium) */, unsigned long long heapOwner /* src: GUESS (medium) */, Struct_140e57540_a3* object /* src: GUESS (low) */, unsigned long long hashMask /* src: GUESS (medium) */) {
     long long result;
     unsigned long long newCapacity;
-    Struct_140e57540_v4* unk00 = (Struct_140e57540_v4*)self->unk00;
+    Struct_140e57540_v4* unk00 = (Struct_140e57540_v4*)self->table;
     if (unk00) {
         unsigned long long unk08 = unk00->sizeMask;
         if (5ULL * (unsigned long long)unk00->entryCount <= (unsigned long long)(4 * unk08 + 4))
@@ -92,9 +92,9 @@ extern "C" long long sub_140e57540(Struct_140e5b0c0* self /* src: GUESS (medium)
     }
     GHashSetBase_setRawCapacity_62250(self, heapOwner, newCapacity);
 L6: {
-    unsigned long long homeSlot = ((Struct_140e57540_unk00*)self->unk00)->sizeMask & hashMask;
-    ++*(unsigned long long*)self->unk00;
-    Struct_140e57540_tbl* tbl = (Struct_140e57540_tbl*)self->unk00;
+    unsigned long long homeSlot = ((Struct_140e57540_unk00*)self->table)->sizeMask & hashMask;
+    ++*(unsigned long long*)self->table;
+    Struct_140e57540_tbl* tbl = (Struct_140e57540_tbl*)self->table;
     Struct_140e57540_ent* ent = (Struct_140e57540_ent*)&((Struct_140e5b0c0_unk00_el*)tbl)[homeSlot];
     unsigned long long unk10 = ent->freeSlot;
     if (unk10 == 0xFFFFFFFFFFFFFFFEULL) {

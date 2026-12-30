@@ -168,37 +168,37 @@ void** TrianglePathWaterAndLedgeSplitter::Destruct() {
     SKD_FN(1411c0890);
     *(void**)this = TrianglePathWaterAndLedgeSplitter_vftable;
     // first array (count at +0x60, data at +0x50): destroy each element, then free its block
-    for (unsigned firstIdx = 0; firstIdx < this->unk60; firstIdx = firstIdx + 1) {  // src: GUESS (medium)
-        char* elem = ((char**)this->unk50)[(u64)firstIdx];  // src: GUESS (medium)
+    for (unsigned firstIdx = 0; firstIdx < this->generatorCount; firstIdx = firstIdx + 1) {  // src: GUESS (medium)
+        char* elem = ((char**)this->generators)[(u64)firstIdx];  // src: GUESS (medium)
         ((PolymorphicObject*)elem)->DeletingDtor(0);
-        u64 firstData = this->unk50;  // src: GUESS (medium)
+        u64 firstData = this->generators;  // src: GUESS (medium)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
         heap->Deallocate(((u64*)firstData)[(u64)firstIdx]);
     }
     // second array (count at +0x40, data at +0x30): same release pattern
-    for (unsigned secondIdx = 0; secondIdx < this->unk40; secondIdx = secondIdx + 1) {  // src: GUESS (medium)
-        char* elem = ((char**)this->unk30)[(u64)secondIdx];  // src: GUESS (medium)
+    for (unsigned secondIdx = 0; secondIdx < this->validatorCount; secondIdx = secondIdx + 1) {  // src: GUESS (medium)
+        char* elem = ((char**)this->validators)[(u64)secondIdx];  // src: GUESS (medium)
         ((PolymorphicObject*)elem)->DeletingDtor(0);
-        u64 secondData = this->unk30;  // src: GUESS (medium)
+        u64 secondData = this->validators;  // src: GUESS (medium)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
         heap->Deallocate(((u64*)secondData)[(u64)secondIdx]);
     }
     // free each array's storage if it was allocated, otherwise just reset its embedded container
-    if (this->unk50) {
+    if (this->generators) {
         BSScrapArrayAllocator_Deallocate((ScrapArray*)&this->scrapAllocatedGenerators);
-        this->unk60 = 0;
+        this->generatorCount = 0;
     } else {
-        BSTArrayBase_dtor_e0ca0(&this->unk60);
+        BSTArrayBase_dtor_e0ca0(&this->generatorCount);
     }
-    if (this->unk30) {
+    if (this->validators) {
         BSScrapArrayAllocator_Deallocate((ScrapArray*)&this->scrapAllocatedValidators);
-        this->unk40 = 0;
+        this->validatorCount = 0;
     } else {
-        BSTArrayBase_dtor_e0ca0(&this->unk40);
+        BSTArrayBase_dtor_e0ca0(&this->validatorCount);
     }
     *(void**)this = ITrianglePathSplitter_vftable;
     return (void**)ITrianglePathSplitter_vftable;

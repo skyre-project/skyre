@@ -39,13 +39,13 @@ extern "C" void sub_1405b9a40(Struct_1405b9680* self /* src: GUESS (high) */, BS
         BSTEventSink* targetCopy = target;  // src: GUESS (medium) address-of source for sub_1405b93c0
         BSAutoLock_BSSpinLock_ctor(&guard.p, &self->unk48[0]);
         if (self->unk50) {
-            BSTEventSource* listB = (BSTEventSource*)&self->unk30;  // src: GUESS (low) array at +0x30, count at +0x40
+            BSTEventSource* listB = (BSTEventSource*)&self->pendingUnregisters;  // src: GUESS (low) array at +0x30, count at +0x40
             unsigned foundIdx = 0xFFFFFFFF;  // src: GUESS (medium) index of target, -1 if absent
             unsigned count = listB->sinks.size;  // src: GUESS (medium) element count
             unsigned i = 0;  // src: GUESS (medium) loop index
             if (count) {
                 while (foundIdx == 0xFFFFFFFF) {
-                    if (((void**)self->unk30)[i] == target) foundIdx = i;
+                    if (((void**)self->pendingUnregisters)[i] == target) foundIdx = i;
                     if (++i >= count) {
                         if (foundIdx != 0xFFFFFFFF) break;
                         goto LABEL_9;
@@ -61,7 +61,7 @@ extern "C" void sub_1405b9a40(Struct_1405b9680* self /* src: GUESS (high) */, BS
             unsigned listAIndex = 0;  // src: GUESS (medium) loop index
             if (count2) {
                 while (foundIdx2 == 0xFFFFFFFF) {
-                    if ((((void**)self->unk00))[listAIndex] == target) foundIdx2 = foundIdx2 = listAIndex;
+                    if ((((void**)self->sinks))[listAIndex] == target) foundIdx2 = foundIdx2 = listAIndex;
                     if (++listAIndex >= count2) {
                         if (foundIdx2 == 0xFFFFFFFF) goto LABEL_17;
                         break;
@@ -72,11 +72,11 @@ extern "C" void sub_1405b9a40(Struct_1405b9680* self /* src: GUESS (high) */, BS
         }
     LABEL_17: {
         unsigned foundIdx3 = 0xFFFFFFFF;  // src: GUESS (medium) index of target in second array
-        unsigned count3 = self->unk28;  // src: GUESS (medium) element count
+        unsigned count3 = self->pendingRegisterCount;  // src: GUESS (medium) element count
         unsigned listCIndex = 0;  // src: GUESS (medium) loop index
         if (count3) {
             while (foundIdx3 == 0xFFFFFFFF) {
-                if (((void**)self->unk18)[listCIndex] == target) foundIdx3 = listCIndex;
+                if (((void**)self->pendingRegisters)[listCIndex] == target) foundIdx3 = listCIndex;
                 if (++listCIndex >= count3) {
                     if (foundIdx3 == 0xFFFFFFFF) goto LABEL_26;
                     break;
@@ -84,8 +84,8 @@ extern "C" void sub_1405b9a40(Struct_1405b9680* self /* src: GUESS (high) */, BS
             }
             unsigned n = count3 - foundIdx3 - 1;  // src: GUESS (medium) number of trailing elements to move
             if (n > 1) n = 1;
-            BSTArrayBase_MoveItems(&self->unk28, (char*)self->unk18, foundIdx3, count3 - n, n, 8);
-            --*(int*)&self->unk28;
+            BSTArrayBase_MoveItems(&self->pendingRegisterCount, (char*)self->pendingRegisters, foundIdx3, count3 - n, n, 8);
+            --*(int*)&self->pendingRegisterCount;
         }
     }
     LABEL_26:;

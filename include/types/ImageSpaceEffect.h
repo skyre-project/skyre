@@ -55,7 +55,7 @@ struct ImageSpaceEffect {
     clib::NiTArray<ImageSpaceTexture*> effectTextures; // 40  NiTPrimitiveArray<ImageSpaceTexture*>
     clib::NiTArray<void*> effectInputs;       // 58  NiTPrimitiveArray<ImageSpaceEffect::EffectInput*>
     clib::NiTArray<int32_t> effectOutput;     // 70  NiTPrimitiveArray<std::int32_t>  // src: FNV_XBOX_PDB +0x70 (old: unk70)
-    bool unk88;                               // 88
+    bool usesDynamicResolution;               // 88  // src: GUESS (confidence: low) (sets a shader constant next to the framebuffer range, passed to sub effects)
     uint8_t pad89;                            // 89  std::uint8_t
     uint16_t pad8A;                           // 8A  std::uint16_t
     uint32_t pad8C;                           // 8C  std::uint32_t
@@ -87,7 +87,7 @@ static_assert(offsetof(ImageSpaceEffect, effectParams) == 0x28, "ImageSpaceEffec
 static_assert(offsetof(ImageSpaceEffect, effectTextures) == 0x40, "ImageSpaceEffect layout");
 static_assert(offsetof(ImageSpaceEffect, effectInputs) == 0x58, "ImageSpaceEffect layout");
 static_assert(offsetof(ImageSpaceEffect, effectOutput) == 0x70, "ImageSpaceEffect layout");
-static_assert(offsetof(ImageSpaceEffect, unk88) == 0x88, "ImageSpaceEffect layout");
+static_assert(offsetof(ImageSpaceEffect, usesDynamicResolution) == 0x88, "ImageSpaceEffect layout");
 static_assert(offsetof(ImageSpaceEffect, pad89) == 0x89, "ImageSpaceEffect layout");
 static_assert(offsetof(ImageSpaceEffect, pad8A) == 0x8A, "ImageSpaceEffect layout");
 static_assert(offsetof(ImageSpaceEffect, pad8C) == 0x8C, "ImageSpaceEffect layout");

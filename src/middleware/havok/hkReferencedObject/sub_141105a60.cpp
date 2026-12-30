@@ -81,10 +81,10 @@ extern "C" void sub_141105a60(Struct_141105a60_a1* self /* src: GUESS (medium) *
             int contactsNeeded = unk58;
             if (unk58 < doubledContacts)
                 contactsNeeded = doubledContacts;
-            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&element->unkF0, contactsNeeded, 0x30);
+            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&element->contacts, contactsNeeded, 0x30);
         }
-        element->unkF8 = unk58;
-        hkString_memCpy((char*)element->unkF0, (char*)stepInfo->contacts, (char*)(uintptr_t)(unsigned int)(0x30 * stepInfo->contactCount));
+        element->contactCount = unk58;
+        hkString_memCpy((char*)element->contacts, (char*)stepInfo->contacts, (char*)(uintptr_t)(unsigned int)(0x30 * stepInfo->contactCount));
 
         int unk68 = stepInfo->eventCount;
         int eventCapacity = element->unk10C & 0x3FFFFFFF;

@@ -6,17 +6,17 @@
 #include "types/Struct_140341fd0.h"
 extern "C" void operator_delete_sized(void*, unsigned long long) throw(...);  // 1415a743c
 extern "C" long long* sub_1403469d0(Struct_140341fd0* list /* src: GUESS (medium) */, unsigned flag /* src: GUESS (medium) */) noexcept {
-    long long node = (long long)list->unk08;  // src: GUESS (medium) head node of the chain
+    long long node = (long long)list->next;  // src: GUESS (medium) head node of the chain
     if (node != 0) {
         do {
             long long* link = (long long*)(node + 8);  // src: GUESS (medium) next-pointer slot of node
             node = *link;
             *link = 0;
-            if (list->unk08 != nullptr) sub_1403469d0(list->unk08, 1);
-            *(long long*)&list->unk08 = node;
+            if (list->next != nullptr) sub_1403469d0(list->next, 1);
+            *(long long*)&list->next = node;
         } while (node != 0);
     }
-    list->unk00 = 0;
+    list->variable = 0;
     if (flag & 1) operator_delete_sized(list, 0x10);  // free header only when deleting flag is set
     return (long long*)list;
 }

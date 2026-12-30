@@ -30,21 +30,21 @@ extern "C" void sub_140dc2380(Struct_140d0fdd0* gcObject /* src: GUESS (medium) 
             for (unsigned long long i = 0; i < n; ++i) {
                 Struct_140dc22c0* e = (Struct_140dc22c0*)((char**)(*(char**)(gcObject->childObjects)))[i];
                 if (e) {
-                    (e->unk10)--;
-                    if (e->unk10 & 0x3ffffff) {
+                    (e->refCountAndFlags)--;
+                    if (e->refCountAndFlags & 0x3ffffff) {
                         GRefCountBaseGC_323_ReleaseInternal((char*)e);
                     } else {
                         GRefCountCollector_323_RemoveFromRoots(collector, (char*)e);
-                        unsigned v = e->unk10 | 0x4000000u;
-                        e->unk10 = v;
+                        unsigned v = e->refCountAndFlags | 0x4000000u;
+                        e->refCountAndFlags = v;
                         if (((v >> 0x1b) & 1) == 0) {
                             GRefCountBaseGC_323* s = (GRefCountBaseGC_323*)(char*)collector->pLastPtr->pNext;
-                            e->unk18 = (void*)s->pPrev;
-                            e->unk08 = s;
+                            e->prev = (void*)s->pPrev;
+                            e->next = s;
                             *(void**)&s->pPrev = e;
                             *(char**)&collector->pLastPtr->pNext = (char*)e;
                             collector->pLastPtr = (GRefCountBaseGC_323*)e;
-                            e->unk10 |= 0x8000000u;
+                            e->refCountAndFlags |= 0x8000000u;
                         }
                     }
                 }

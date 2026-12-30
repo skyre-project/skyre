@@ -181,7 +181,7 @@ extern "C" __int64 __fastcall sub_1405137e0(
     Struct_140514060* cacheSlot /* src: GUESS (low) */,
     Struct_1405137e0_a4* entryOut /* src: GUESS (low) */,
     Struct_1405137e0_a5* streamSlots /* src: GUESS (low) */) {
-    volatile long* statePtr = (volatile long*)&cacheSlot->unk0C;
+    volatile long* statePtr = (volatile long*)&cacheSlot->stateAndRefCount;
     long r15d = *statePtr;
     unsigned int r13d = 0;
     RefStreamPtr streamRef;
@@ -207,7 +207,7 @@ extern "C" __int64 __fastcall sub_1405137e0(
             }
         }
 
-        RefStreamObj* oldStream = (RefStreamObj*)cacheSlot->unk20;
+        RefStreamObj* oldStream = (RefStreamObj*)cacheSlot->stream;
         RefStreamObj* newStream = streamRef.p;
         if (newStream != oldStream) {
             if (newStream) {
@@ -218,7 +218,7 @@ extern "C" __int64 __fastcall sub_1405137e0(
                     eax = _InterlockedCompareExchange(&newStream->refCount, eax + 0x1000, eax);
                 } while (eax != edx);
             }
-            cacheSlot->unk20 = newStream;
+            cacheSlot->stream = newStream;
             if (oldStream) {
                 long eax = oldStream->refCount;
                 long edx;
@@ -235,7 +235,7 @@ extern "C" __int64 __fastcall sub_1405137e0(
         }
 
         if (!streamRef.p) {
-            BSResource_EntryDB_BGSBtrDB_DBTraits_OpenEntryStream(context, cacheSlot, (long long)resourcePath, (char*)context->unk160, (long long*)&streamRef.p);
+            BSResource_EntryDB_BGSBtrDB_DBTraits_OpenEntryStream(context, cacheSlot, (long long)resourcePath, (char*)context->streamLocation, (long long*)&streamRef.p);
             if (!streamRef.p) {
                 r13d = 1;
                 goto LABEL_51;
@@ -252,9 +252,9 @@ extern "C" __int64 __fastcall sub_1405137e0(
 
     {
         FixedStrGuard pathGuard;
-        BSResourceCacheSlot* cacheNode = (BSResourceCacheSlot*)cacheSlot->unk10;
+        BSResourceCacheSlot* cacheNode = (BSResourceCacheSlot*)cacheSlot->requestNode;
         if (cacheNode) {
-            cacheSlot->unk10 = 0;
+            cacheSlot->requestNode = 0;
             uintptr_t base = (uintptr_t)context + 0x168;
             if ((uintptr_t)cacheNode >= base && (uintptr_t)cacheNode < base + 0x5000) {
                 BSFixedString_Release((char**)&cacheNode->name);
@@ -297,7 +297,7 @@ extern "C" __int64 __fastcall sub_1405137e0(
 
             if (BSStream_Load((char*)&loadedStream, resourcePath, (void**)streamBuffer.buf)) {
                 ChunkObj* obj = new ChunkObj(streamSlots->unk00, (char*)&loadedStream, streamSlots->unk08, streamSlots->unk0C);
-                cacheSlot->unk28 = obj;
+                cacheSlot->terrainChunk = obj;
                 obj->f20 = 1;
                 Struct_1405137e0_v32* chunkInfo = obj->f0;
                 int gridY = chunkInfo->gridY;

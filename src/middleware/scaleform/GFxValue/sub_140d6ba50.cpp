@@ -59,9 +59,9 @@ extern "C" void sub_140d6ba50(Struct_140cf42d0* self, GASEnvironment* scriptEnv 
     unsigned long long newSize;
     unsigned long long newCapacity;
 
-    if ((int)++self->unk90 >= 0xff) {
+    if ((int)++self->recursionDepth >= 0xff) {
         GFxLogBase_GFxLog_LogScriptError((__int64)((Struct_140d6ba50_unk68*)self->unk68)->scriptLog, "256 levels of recursion is reached\n");
-        --self->unk90;
+        --self->recursionDepth;
         return;
     }
     contextHeap = *(char**)(void**)&scriptEnv->StringContext_pContext->pHeap;
@@ -73,7 +73,7 @@ extern "C" void sub_140d6ba50(Struct_140cf42d0* self, GASEnvironment* scriptEnv 
             appendedValue = (long long)GASValue_ctor_0b700((char*)valueMemory, (char*)environment);
         else
             appendedValue = 0;
-        unk78 = self->unk78;
+        unk78 = self->elementCount;
         unk80 = self->unk80;
         newSize = unk78 + 1;
         if (newSize >= unk78) {
@@ -84,18 +84,18 @@ extern "C" void sub_140d6ba50(Struct_140cf42d0* self, GASEnvironment* scriptEnv 
         } else if (newSize < (unk80 >> 1)) {
             newCapacity = newSize;
         LABEL_21:
-            GArrayDataBase_Reserve_6d440(&self->unk70, &self->unk70, newCapacity);
+            GArrayDataBase_Reserve_6d440(&self->elements, &self->elements, newCapacity);
         }
-        self->unk78 = newSize;
-        *(long long*)((long long)self->unk70 + 8 * newSize - 8) = appendedValue;
-        --self->unk90;
+        self->elementCount = newSize;
+        *(long long*)((long long)self->elements + 8 * newSize - 8) = appendedValue;
+        --self->recursionDepth;
         return;
     }
     if (!argumentArray->elementCount) {
-        --self->unk90;
+        --self->recursionDepth;
         return;
     }
-    oldSize = *(unsigned int*)&self->unk78;
+    oldSize = *(unsigned int*)&self->elementCount;
     GASArrayObject_Resize((char*)self, argumentArray->elementCount + oldSize);
     for (i = 0; i < (unsigned long long)argumentArray->elementCount;) {
         elementMemory = (*(long long (**)(void*, int, int))(*(char**)contextHeap + 0x50))(contextHeap, 0x20, 0);
@@ -105,7 +105,7 @@ extern "C" void sub_140d6ba50(Struct_140cf42d0* self, GASEnvironment* scriptEnv 
             copiedValue = 0;
         destIndex = oldSize + (long long)i;
         i++;
-        ((long long*)self->unk70)[destIndex] = copiedValue;
+        ((long long*)self->elements)[destIndex] = copiedValue;
     }
-    --self->unk90;
+    --self->recursionDepth;
 }

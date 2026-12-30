@@ -105,7 +105,7 @@ extern "C" void sub_1405b1cd0(Struct_1405b1bf0* modEntry /* src: GUESS (high) */
     GFxValue entry;
     GFxValue strVal;
 
-    char* idStr = (char*)modEntry->unkE8;
+    char* idStr = (char*)modEntry->name;
     if (!idStr)
         idStr = str_Empty_19;
 
@@ -123,7 +123,7 @@ extern "C" void sub_1405b1cd0(Struct_1405b1bf0* modEntry /* src: GUESS (high) */
             if ((uint8_t)sub_141256c10((char*)g_pBSPlatform_BSBethesdaPlatform, &tmpRec)) {
                 entry.SetMember("blacklisted", GFxValue(true));
             } else {
-                char* idStr2 = (char*)modEntry->unkE8;
+                char* idStr2 = (char*)modEntry->name;
                 if (!idStr2)
                     idStr2 = str_Empty_19;
                 ContentMenu_SetMovieMember(g_ContentMenu, idStr2, &entry);
@@ -155,7 +155,7 @@ extern "C" void sub_1405b1cd0(Struct_1405b1bf0* modEntry /* src: GUESS (high) */
         entry.SetMember("downloads", GFxValue((double)(int64_t)modEntry->unk168));
         entry.SetMember("favorites", GFxValue((double)(int64_t)modEntry->unk160));
 
-        char* contentIdStr = (char*)modEntry->unkE8;
+        char* contentIdStr = (char*)modEntry->name;
         if (!contentIdStr)
             contentIdStr = str_Empty_19;
         GFxMovieView_CreateString(g_pMovieView, &strVal, contentIdStr);
@@ -165,9 +165,9 @@ extern "C" void sub_1405b1cd0(Struct_1405b1bf0* modEntry /* src: GUESS (high) */
         ContentMenu_SetDownloadDefinition(g_ContentMenu, modEntry, &entry);
 
         entry.SetMember("version", GFxValue((double)modEntry->unk98));
-        entry.SetMember("fileSizeDisplay", GFxValue((double)modEntry->unk138));
-        entry.SetMember("fileSizeUpper", GFxValue((double)(modEntry->unk138 >> 32)));
-        entry.SetMember("fileSizeLower", GFxValue((double)*(uint32_t*)&modEntry->unk138));
+        entry.SetMember("fileSizeDisplay", GFxValue((double)modEntry->fileSize));
+        entry.SetMember("fileSizeUpper", GFxValue((double)(modEntry->fileSize >> 32)));
+        entry.SetMember("fileSizeLower", GFxValue((double)*(uint32_t*)&modEntry->fileSize));
         entry.SetMember("rating", GFxValue((double)modEntry->unk154));
         entry.SetMember("ratingCount", GFxValue((double)(int64_t)modEntry->unk158));
         entry.SetMember("WIP", GFxValue(modEntry->unk103));

@@ -50,18 +50,18 @@ extern "C" void sub_1415c1290() {
     Struct_1415c1120* ptrVec = (Struct_1415c1120*)g_Marketplace_Initialize_ptr_3;  // src: GUESS (medium) vector {begin, end, capacity}
     if (ptrVec) {
         int idx = 0;  // src: GUESS (medium) element index
-        char* begin = (char*)ptrVec->unk00;  // src: GUESS (medium) vector buffer begin
-        if (((long long)ptrVec->unk08 - (long long)ptrVec->unk00) >> 3) {
+        char* begin = (char*)ptrVec->begin;  // src: GUESS (medium) vector buffer begin
+        if (((long long)ptrVec->end - (long long)ptrVec->begin) >> 3) {
             long long byteOff = 0;  // src: GUESS (medium) byte offset into buffer
             do {
-                operator_delete_sized(*(void**)(byteOff + (char*)ptrVec->unk00), 1);
+                operator_delete_sized(*(void**)(byteOff + (char*)ptrVec->begin), 1);
                 ++idx;
                 byteOff += 8;
-                begin = (char*)ptrVec->unk00;
-            } while ((unsigned long long)(long long)idx < (unsigned long long)(((long long)ptrVec->unk08 - (long long)ptrVec->unk00) >> 3));
+                begin = (char*)ptrVec->begin;
+            } while ((unsigned long long)(long long)idx < (unsigned long long)(((long long)ptrVec->end - (long long)ptrVec->begin) >> 3));
         }
         if (begin) {
-            unsigned long long bufSize = (unsigned long long)((long long)ptrVec->unk10 - (long long)begin) & ~7ull;  // src: GUESS (medium) capacity in bytes
+            unsigned long long bufSize = (unsigned long long)((long long)ptrVec->capacityEnd - (long long)begin) & ~7ull;  // src: GUESS (medium) capacity in bytes
             if (bufSize >= 0x1000) {
                 bufSize += 0x27;
                 char* rawBlock = *(char**)(begin - 8);  // src: GUESS (medium) original over-aligned allocation
@@ -69,9 +69,9 @@ extern "C" void sub_1415c1290() {
                 begin = rawBlock;
             }
             operator_delete_sized(begin, bufSize);
-            ptrVec->unk00 = 0;
-            ptrVec->unk08 = 0;
-            ptrVec->unk10 = 0;
+            ptrVec->begin = 0;
+            ptrVec->end = 0;
+            ptrVec->capacityEnd = 0;
         }
         operator_delete_sized(ptrVec, 0x18);
         g_Marketplace_Initialize_ptr_3 = 0;

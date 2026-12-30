@@ -10,10 +10,10 @@
 
 
 struct Struct_140e6e980 {
-    int64_t unk00;                            // 00  std::int64_t
-    int64_t unk08;                            // 08  std::int64_t
+    int64_t entryCount;                       // 00  std::int64_t  // src: GUESS (confidence: medium) (used entries, compared with the load limit)
+    int64_t sizeMask;                         // 08  std::int64_t  // src: GUESS (confidence: medium) (set to the capacity minus one)
 };
 
 static_assert(sizeof(Struct_140e6e980) == 0x10, "Struct_140e6e980 layout");
-static_assert(offsetof(Struct_140e6e980, unk00) == 0x00, "Struct_140e6e980 layout");
-static_assert(offsetof(Struct_140e6e980, unk08) == 0x08, "Struct_140e6e980 layout");
+static_assert(offsetof(Struct_140e6e980, entryCount) == 0x00, "Struct_140e6e980 layout");
+static_assert(offsetof(Struct_140e6e980, sizeMask) == 0x08, "Struct_140e6e980 layout");

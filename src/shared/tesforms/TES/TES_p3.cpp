@@ -355,7 +355,7 @@ void TES::Destruct_14019f8d0() {
     r = FLD<RefObj*>(self, 0x2b8);
     if (r) rel1(r);
     FLD<void*>(self, 0x298) = vtbl_1417f3e88;
-    BSTEventSource_RemoveEventSink_b5f10((char*)&((BSSystemUtility*)(BSWin32SystemUtility_func()))->sinks.data, &self->unk290.unk08);
+    BSTEventSource_RemoveEventSink_b5f10((char*)&((BSSystemUtility*)(BSWin32SystemUtility_func()))->sinks.data, &self->systemEventAdapter.unk08);
     FLD<void*>(self, 0x298) = vtbl_1417f3e70;
     r = FLD<RefObj*>(self, 0x178);
     if (r) rel0(r);

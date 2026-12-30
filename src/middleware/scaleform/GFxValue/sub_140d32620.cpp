@@ -101,7 +101,7 @@ extern "C" char sub_140d32620(GFxASCharacter* self, void (*function)(void*), Str
     f.buf = buffer;
     f.count = count;
     f.vt = GASFnCall_vftable;
-    f.ref = (long long*)&self->unk98;
+    f.ref = (long long*)&self->objectInterface;
     f.lo = 0;
     f.hi = 0;
     f.flags = 0;

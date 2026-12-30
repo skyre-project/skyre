@@ -16,10 +16,10 @@ extern "C" void GFxStream_Initialize(GVClass_141a2dab0* self, void* file, void* 
 
 extern "C" GVClass_141a2dab0* sub_140d77e00(GVClass_141a2dab0* self, void* file, GMemoryHeap* heap, void* log, void* parseControl) {
     self->__vftable = GFxStream_vftable;
-    self->unk20 = nullptr;
-    GFxValue_ctor_fcc30(&self->unk30, heap);  // the file's name
+    self->file = nullptr;
+    GFxValue_ctor_fcc30(&self->fileName, heap);  // the file's name
     self->unk60 = (char*)self + kBufferOffset;
-    self->unk68 = kBufferSize;
+    self->bufferSize = kBufferSize;
     GFxStream_Initialize(self, file, log, parseControl);
     return self;
 }

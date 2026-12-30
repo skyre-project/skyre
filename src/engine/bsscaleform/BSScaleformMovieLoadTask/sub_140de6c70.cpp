@@ -29,7 +29,7 @@ extern "C" void GString_assign_fd1f0(void* self, void* src);  // 140cfd1f0
 extern "C" long long GHashSet_SetCapacity_ec690(void* table, void* heap, unsigned long long newCount);  // 140dec690
 
 extern "C" void sub_140de6c70(Struct_140deb840* map /* src: GUESS (medium) */, Struct_140deb840* ctx /* src: GUESS (low) */, Struct_140de6c70_pair* pair /* src: GUESS (medium) */, unsigned long long hash /* src: GUESS (high) */) {
-    ScaleformHashSetTable* table = map->unk00;  // src: GUESS (medium)
+    ScaleformHashSetTable* table = map->table;  // src: GUESS (medium)
     unsigned long long newCap;  // src: GUESS (medium)
     if (table) {
         unsigned long long mask = table->entryCount;  // src: GUESS (medium)
@@ -42,9 +42,9 @@ extern "C" void sub_140de6c70(Struct_140deb840* map /* src: GUESS (medium) */, S
     GHashSet_SetCapacity_ec690(map, ctx, newCap);
 
 insert:
-    unsigned long long idx = (unsigned long long)((long long*)map->unk00)[1] & hash;  // src: GUESS (medium)
-    ++((long long*)map->unk00)[0];
-    long long base = (long long)map->unk00;  // src: GUESS (medium)
+    unsigned long long idx = (unsigned long long)((long long*)map->table)[1] & hash;  // src: GUESS (medium)
+    ++((long long*)map->table)[0];
+    long long base = (long long)map->table;  // src: GUESS (medium)
     unsigned long long* entry = (unsigned long long*)(base + (idx << 5));  // src: GUESS (medium)
     u64 next = entry[2];  // src: GUESS (medium)
     if (next == 0xFFFFFFFFFFFFFFFEULL) {

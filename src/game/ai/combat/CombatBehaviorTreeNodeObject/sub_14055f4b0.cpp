@@ -40,7 +40,7 @@ extern "C" __declspec(safebuffers) void sub_14055f4b0(CombatBehaviorTreeNodeObje
     unsigned long long buf[2];
     ByteBuffer_ReserveAdvance(apThread, buf, 0x10);
     unsigned recordOffset = ((Struct_14055f4b0_buf*)buf)->recordOffset;  // src: GUESS (confidence: medium)
-    Struct_14055f4b0_v3* rec = (Struct_14055f4b0_v3*)((char*)apThread->unk00 + recordOffset);  // src: GUESS (confidence: medium)
+    Struct_14055f4b0_v3* rec = (Struct_14055f4b0_v3*)((char*)apThread->buffer + recordOffset);  // src: GUESS (confidence: medium)
     rec->unk00 = 3;
     *(unsigned long long*)((Struct_14055f4b0_v3_2*)rec)->unk04 = 0x3a83126fULL;
     rec->unk0C = 0;

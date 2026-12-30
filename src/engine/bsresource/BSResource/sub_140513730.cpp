@@ -23,7 +23,7 @@ extern "C" long long sub_140513730(unsigned long long tableBase /* src: GUESS (m
                 unsigned spinCount = 0;  // src: GUESS (medium) retry counter for the backoff loop
                 // claim a slot: bump the ticket counter, then CAS the node into the slot
                 unsigned long long slot = tableBase + 8ULL * (unsigned)_InterlockedExchangeAdd((volatile long*)&((Struct_14020b8d0_a0*)tableBase)->unk6000, 1);  // src: GUESS (medium) slot address picked by the ticket
-                result = _InterlockedCompareExchange64((volatile long long*)&((Struct_14020c050_base*)slot)->unk5000, (long long)node, 0);
+                result = _InterlockedCompareExchange64((volatile long long*)&((Struct_14020c050_base*)slot)->freeSlots, (long long)node, 0);
                 while (result) {
                     DWORD sleepMs;  // src: GUESS (medium) backoff delay passed to Sleep
                     if (spinCount >= 0x2710) {
@@ -33,7 +33,7 @@ extern "C" long long sub_140513730(unsigned long long tableBase /* src: GUESS (m
                         sleepMs = 0;
                     }
                     Sleep(sleepMs);
-                    result = _InterlockedCompareExchange64((volatile long long*)&((Struct_14020c050_base*)slot)->unk5000, (long long)node, 0);
+                    result = _InterlockedCompareExchange64((volatile long long*)&((Struct_14020c050_base*)slot)->freeSlots, (long long)node, 0);
                 }
                 _mm_mfence();
             }

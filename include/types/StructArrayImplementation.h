@@ -96,11 +96,11 @@ struct StructArrayImplementation {
 
     // flat union member was: const StructArrayImplementation_vtbl* vtbl;   // classhdr: vtable access
 
-    uint64_t unk08;                           // 08  std::uint64_t
+    uint64_t allocatedSize;                   // 08  std::uint64_t  // src: GUESS (confidence: medium) (block size for freeing, a special mark means the default)
     Struct_140c5eb90* memberDataData;         // 10  (retail code: Struct_140c5eb90)  // src: FO4_PDB (confidence: high) StructArrayImplementation::m_memberData.m_data (per-member array indexed by the find-or-add result)
     int32_t memberDataSize;                   // 18  std::int32_t  // src: FO4_PDB (confidence: high) StructArrayImplementation::m_memberData.m_size (member count bounding the loops in reserve and setSize)
     uint32_t memberDataCapacityAndFlags;      // 1C  std::uint32_t  // src: FO4_PDB (confidence: high) StructArrayImplementation::m_memberData.m_capacityAndFlags (set to 0x80000000 in the constructor in both games)
-    void* unk20;                              // 20
+    void* elementClass;                       // 20  // src: GUESS (confidence: medium) (ref-counted class of the elements, returned as the class)
     uint32_t size;                            // 28  std::uint32_t  // src: FO4_PDB +0x28 (old: unk28)
     unsigned char _pad_2C[0x4];
     void* world;                              // 30  // src: FO4_PDB (confidence: high) StructArrayImplementation::m_world (last constructor argument stored after class and size)
@@ -121,10 +121,10 @@ struct StructArrayImplementation {
 };
 
 static_assert(sizeof(StructArrayImplementation) == 0x38, "StructArrayImplementation layout");
-static_assert(offsetof(StructArrayImplementation, unk08) == 0x08, "StructArrayImplementation layout");
+static_assert(offsetof(StructArrayImplementation, allocatedSize) == 0x08, "StructArrayImplementation layout");
 static_assert(offsetof(StructArrayImplementation, memberDataData) == 0x10, "StructArrayImplementation layout");
 static_assert(offsetof(StructArrayImplementation, memberDataSize) == 0x18, "StructArrayImplementation layout");
 static_assert(offsetof(StructArrayImplementation, memberDataCapacityAndFlags) == 0x1C, "StructArrayImplementation layout");
-static_assert(offsetof(StructArrayImplementation, unk20) == 0x20, "StructArrayImplementation layout");
+static_assert(offsetof(StructArrayImplementation, elementClass) == 0x20, "StructArrayImplementation layout");
 static_assert(offsetof(StructArrayImplementation, size) == 0x28, "StructArrayImplementation layout");
 static_assert(offsetof(StructArrayImplementation, world) == 0x30, "StructArrayImplementation layout");

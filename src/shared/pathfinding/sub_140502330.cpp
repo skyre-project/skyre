@@ -32,11 +32,11 @@ __forceinline void Fix(Pt* pts /* src: GUESS (medium) */, Pt* p /* src: GUESS (m
 
 extern "C" void sub_140502330(Struct_140502030** ref /* src: GUESS (low) */) {
     Struct_140502030* obj = *ref;  // src: GUESS (medium)
-    unsigned n = obj->unkA0;  // src: GUESS (medium)
+    unsigned n = obj->pathPointCount;  // src: GUESS (medium)
     if (n >= 2) {
         unsigned i = 0;  // src: GUESS (medium)
         if (n >= 4) {
-            Pt* pts = (Pt*)obj->unk90;  // src: GUESS (medium)
+            Pt* pts = (Pt*)obj->pathPoints;  // src: GUESS (medium)
             Pt* p = pts;  // src: GUESS (medium)
             do {
                 Fix(pts, p, n, i);
@@ -48,7 +48,7 @@ extern "C" void sub_140502330(Struct_140502030** ref /* src: GUESS (low) */) {
             } while (i < n - 3);
         }
         if (i < n) {
-            Pt* pts = (Pt*)obj->unk90;  // src: GUESS (medium)
+            Pt* pts = (Pt*)obj->pathPoints;  // src: GUESS (medium)
             Pt* p = pts + i;  // src: GUESS (medium)
             do {
                 Fix(pts, p, n, i);

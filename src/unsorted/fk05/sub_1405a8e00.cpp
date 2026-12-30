@@ -85,10 +85,10 @@ struct TempStr {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_1405a8e00(Struct_140575800* controlBlock /* src: GUESS (low) */, bool isForced /* src: GUESS (low) */) {
-    Struct_140593320* info = controlBlock->unk00;
-    int kind = info->unk18;
+    Struct_140593320* info = controlBlock->response;
+    int kind = info->resultCode;
     if (kind == 0x4B || kind == 0x31) {
-        NiRefObject* rep = (NiRefObject*)controlBlock->unk08;
+        NiRefObject* rep = (NiRefObject*)controlBlock->controlBlock;
         if (rep) {
             if (_InterlockedExchangeAdd((volatile long*)&rep->_refCount, -1) == 1) {
                 ((void (*)(void*))(*(const NiRefObject_vtbl**)rep)->__vecDelDtor)(rep);  // FIX vcall0: retail `mov rax,[p]; call [rax]` = vtable slot 0, was calling the vtable pointer
@@ -101,7 +101,7 @@ extern "C" bool sub_1405a8e00(Struct_140575800* controlBlock /* src: GUESS (low)
     }
 
     if (kind == 0) {
-        void* s = info->unk08;
+        void* s = info->contentName;
         TempStr ts(s ? s : (void*)str_Empty_19);
         {
             PtrVec vec;
@@ -111,7 +111,7 @@ extern "C" bool sub_1405a8e00(Struct_140575800* controlBlock /* src: GUESS (low)
         }
     } else {
         PtrVec vec;
-        void* s = info->unk08;
+        void* s = info->contentName;
         TempStr ts(s ? s : (void*)str_Empty_19);
         vec.push_back((unsigned long long)FindMarketplaceContent(ts.buf));
         BSPlatform_DispatchListenerEvent(0x36, &vec, 0xFFFFFFF8u);

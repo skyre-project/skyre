@@ -37,11 +37,11 @@ extern "C" void* sub_14158f150(Opaque_141573600_self* owner /* src: GUESS (mediu
         ret = (Struct_14158ed40*)service;
         if (service)
             ret = (Struct_14158ed40*)(*(void* (**)(void*, void*))(*(char**)service + 0x138))(service, resolved);
-        volatile Struct_14158f150_oldCache* oldCache = (Struct_14158f150_oldCache*)(*(char**)&resolved->unk128);  // src: GUESS (medium)
+        volatile Struct_14158f150_oldCache* oldCache = (Struct_14158f150_oldCache*)(*(char**)&resolved->shaderProperty);  // src: GUESS (medium)
         if ((char*)oldCache != (char*)service) {
             if (service)
                 _InterlockedIncrement((volatile long*)&service->unk08);
-            resolved->unk128 = service;
+            resolved->shaderProperty = service;
             if (oldCache) {
                 // Drop the reference held on the previous cache entry; free it when the count hits zero.
                 ret = (Struct_14158ed40*)(unsigned long long)(unsigned)_InterlockedExchangeAdd((volatile long*)&oldCache->unk08, -1);

@@ -12,10 +12,10 @@
 struct Struct_140391110 {
     void* unk00;                              // 00
     unsigned char _pad_8[0x8];
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t count;                           // 10  std::uint32_t  // src: GUESS (confidence: medium) (size of the head part array)
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(Struct_140391110) == 0x18, "Struct_140391110 layout");
 static_assert(offsetof(Struct_140391110, unk00) == 0x00, "Struct_140391110 layout");
-static_assert(offsetof(Struct_140391110, unk10) == 0x10, "Struct_140391110 layout");
+static_assert(offsetof(Struct_140391110, count) == 0x10, "Struct_140391110 layout");

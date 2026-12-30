@@ -96,8 +96,8 @@ extern "C" void sub_14100e750(
     ScratchImage img1;
     Struct_14100e750* mgr = (Struct_14100e750*)BSGraphics_pData;
     DirectX_CaptureTexture(
-        mgr->unk38,
-        mgr->unk40,
+        mgr->device,
+        mgr->context,
         *(void**)(renderer + 0x30ULL * slot + 0xA58),
         &img1);
     Opaque_14100e750_srcImg* srcImg = (Opaque_14100e750_srcImg*)DirectX_ScratchImage_GetImage(&img1, 0, 0, 0);

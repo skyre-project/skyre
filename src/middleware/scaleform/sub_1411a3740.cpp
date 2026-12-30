@@ -7,7 +7,7 @@ extern "C" void png_set_cHRM_fixed(void*, Struct_1411a3740*, int, int, int, int,
 extern "C" void png_set_cHRM(void*, Struct_1411a3740*, double, double, double, double, double, double, double, double);  // 1411a2850
 extern "C" void sub_1411a3740(char* png, Struct_1411a3740* info, unsigned char intent) {
     if (png != 0 && info != 0) {
-        info->unk08 = info->unk08 | 0x800;
+        info->validChunks = info->validChunks | 0x800;
         info->unk30 = intent;
         png_set_gAMA(png, info, 0.45455f);
         png_set_gAMA_fixed(png, info, 45455);

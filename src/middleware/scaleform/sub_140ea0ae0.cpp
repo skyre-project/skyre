@@ -59,27 +59,27 @@ extern "C" Struct_140ea0ae0* sub_140ea0ae0(GFxGlyphSlotQueue* self, Struct_140ea
     }
     slot->prevInBand->nextInBand = slot->nextInBand;
     slot->nextInBand->prevInBand = slot->prevInBand;
-    *(unsigned long long*)&slot->prev = (unsigned long long)(void*)self->unk38;
-    *(void**)&self->unk38 = slot;
+    *(unsigned long long*)&slot->prev = (unsigned long long)(void*)self->freeSlots;
+    *(void**)&self->freeSlots = slot;
     int unk28;
     bool isAdjacent;
-    if (unk10->unk00 || unk10->unk20 || unk10->unk2E != unk38->unk04 || ((unk28 = unk10->unk28, !isVertical) ? (isAdjacent = (unk28 + unk10->unk2C == unk42)) : (isAdjacent = (unk44 + unk42 == unk28)), !isAdjacent)) {
+    if (unk10->unk00 || unk10->rightChild || unk10->unk2E != unk38->height || ((unk28 = unk10->x, !isVertical) ? (isAdjacent = (unk28 + unk10->width == unk42)) : (isAdjacent = (unk44 + unk42 == unk28)), !isAdjacent)) {
         neighbor->unk18 = unk10;
-        neighbor->unk20 = 0;
+        neighbor->rightChild = 0;
         ((Struct_140ea0ae0_v9*)neighbor)->slot = unk20;
         unsigned short w[4];
         w[0] = unk42;
         w[1] = unk38->unk02;
         w[2] = unk44;
-        w[3] = unk38->unk04;
-        (*(uint64_t*)&neighbor->unk28) = *(unsigned long long*)w;
+        w[3] = unk38->height;
+        (*(uint64_t*)&neighbor->x) = *(unsigned long long*)w;
         unk20->glyphRoot = neighbor;
     } else {
-        *(unsigned long long*)&*(Struct_140ea0510**)&neighbor->unk00 = (unsigned long long)self->unkC0;
-        self->unkC0 = neighbor;
+        *(unsigned long long*)&*(Struct_140ea0510**)&neighbor->unk00 = (unsigned long long)self->freeGlyphs;
+        self->freeGlyphs = neighbor;
         if (isVertical)
-            unk10->unk28 = unk42;
-        unk10->unk2C += (unsigned short)unk44;
+            unk10->x = unk42;
+        unk10->width += (unsigned short)unk44;
     }
     if (isVertical)
         unk20->startX = unk42;
@@ -88,10 +88,10 @@ extern "C" Struct_140ea0ae0* sub_140ea0ae0(GFxGlyphSlotQueue* self, Struct_140ea
     if ((unk40 & 0x4000) != 0) {
         unk20->failedPackCount = 0;
         unk20->textureIndexAndState = unk40 & 0xBFFF;
-        *(unsigned long long*)&unk20->nextActive = (unsigned long long)self->unk90;
+        *(unsigned long long*)&unk20->nextActive = (unsigned long long)self->activeSlotsTail;
         *(unsigned long long*)&unk20->prevActive = (unsigned long long)&self->ActiveSlots;
-        ((Struct_140ea0ae0_unk90*)self->unk90)->activePrev = (unsigned long long)unk20;
-        self->unk90 = unk20;
+        ((Struct_140ea0ae0_unk90*)self->activeSlotsTail)->activePrev = (unsigned long long)unk20;
+        self->activeSlotsTail = unk20;
     }
     return unk20;
 }

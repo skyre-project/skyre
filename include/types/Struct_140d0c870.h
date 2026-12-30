@@ -25,7 +25,7 @@ struct Struct_140d0c870 {
     void* unkF0;                              // F0
     uint8_t unkF8;                            // F8
     unsigned char _pad_F9[0x7];
-    void* unk100;                             // 100
+    void* stackTop;                           // 100  // src: GUESS (confidence: medium) (top of the paged stack of script objects)
     uint64_t unk108;                          // 108
     unsigned char _pad_110[0x10];
     void* unk120;                             // 120
@@ -38,7 +38,7 @@ struct Struct_140d0c870 {
     unsigned char _pad_161[0x25];
     uint8_t unk186;                           // 186
     unsigned char _pad_187[0x1];
-    void* unk188;                             // 188
+    void* localFrames;                        // 188  // src: GUESS (confidence: medium) (array of the frames, indexed from the end)
     uint64_t unk190;                          // 190
 };
 
@@ -53,7 +53,7 @@ static_assert(offsetof(Struct_140d0c870, unkD8) == 0xD8, "Struct_140d0c870 layou
 static_assert(offsetof(Struct_140d0c870, unkE8) == 0xE8, "Struct_140d0c870 layout");
 static_assert(offsetof(Struct_140d0c870, unkF0) == 0xF0, "Struct_140d0c870 layout");
 static_assert(offsetof(Struct_140d0c870, unkF8) == 0xF8, "Struct_140d0c870 layout");
-static_assert(offsetof(Struct_140d0c870, unk100) == 0x100, "Struct_140d0c870 layout");
+static_assert(offsetof(Struct_140d0c870, stackTop) == 0x100, "Struct_140d0c870 layout");
 static_assert(offsetof(Struct_140d0c870, unk108) == 0x108, "Struct_140d0c870 layout");
 static_assert(offsetof(Struct_140d0c870, unk120) == 0x120, "Struct_140d0c870 layout");
 static_assert(offsetof(Struct_140d0c870, unk128) == 0x128, "Struct_140d0c870 layout");
@@ -61,5 +61,5 @@ static_assert(offsetof(Struct_140d0c870, unk148) == 0x148, "Struct_140d0c870 lay
 static_assert(offsetof(Struct_140d0c870, unk150) == 0x150, "Struct_140d0c870 layout");
 static_assert(offsetof(Struct_140d0c870, unk160) == 0x160, "Struct_140d0c870 layout");
 static_assert(offsetof(Struct_140d0c870, unk186) == 0x186, "Struct_140d0c870 layout");
-static_assert(offsetof(Struct_140d0c870, unk188) == 0x188, "Struct_140d0c870 layout");
+static_assert(offsetof(Struct_140d0c870, localFrames) == 0x188, "Struct_140d0c870 layout");
 static_assert(offsetof(Struct_140d0c870, unk190) == 0x190, "Struct_140d0c870 layout");

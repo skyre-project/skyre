@@ -51,9 +51,9 @@ extern "C" long long sub_14110b9d0(long long a1, Opaque_14110b9d0_a2* lpCritical
         cur->timeStamp = t;
         tls->streamCursor = (unsigned long long)&cur->nextCommand;
     }
-    Struct_14110b9d0_q* q = (Struct_14110b9d0_q*)jobIn->unk20;
+    Struct_14110b9d0_q* q = (Struct_14110b9d0_q*)jobIn->taskHeader;
     char* r = (char*)&q->splitInput;
-    void* p = jobIn->unk18;
+    void* p = jobIn->island;
     hkCpuSplitSimulationIslandJobImpl(p, r);
     tls = (Struct_14110b9d0_tls*)TlsGetValue(hkMonitorStream_m_instance);
     cur = (Struct_14110b9d0_cur*)tls->streamCursor;

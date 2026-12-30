@@ -368,8 +368,8 @@ ZoneEntry* BGSZoneTargetListener::CreateZoneEntry(int* priority /* src: GUESS (m
 void* BGSZoneTargetListener::AddZoneTargetPair(Struct_1403f7290* collisionPoint /* src: GUESS (medium) */, unsigned int* attackerHandle /* src: GUESS (medium) */, unsigned int* targetHandle /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (medium) */, bool a6) {
     SKD_FN(1403f7290);
     TESTrapListener* listener = (TESTrapListener*)this;
-    NiAVObject* firstObject = TESHavokUtilities_FindCollidableObject((char*)collisionPoint->unk20);
-    NiAVObject* secondObject = TESHavokUtilities_FindCollidableObject((char*)collisionPoint->unk30);
+    NiAVObject* firstObject = TESHavokUtilities_FindCollidableObject((char*)collisionPoint->collidableA);
+    NiAVObject* secondObject = TESHavokUtilities_FindCollidableObject((char*)collisionPoint->collidableB);
 
     RefGuard firstGuard((void*)firstObject);
     RefGuard secondGuard((void*)secondObject);
@@ -394,9 +394,9 @@ void* BGSZoneTargetListener::AddZoneTargetPair(Struct_1403f7290* collisionPoint 
     unsigned int attackerKey = *attackerHandle;
     char* col1;
     if (firstHandle == attackerKey) {
-        col1 = (char*)collisionPoint->unk20;
+        col1 = (char*)collisionPoint->collidableA;
     } else if (secondHandle == attackerKey) {
-        col1 = (char*)collisionPoint->unk30;
+        col1 = (char*)collisionPoint->collidableB;
     } else {
         col1 = nullptr;
     }
@@ -404,9 +404,9 @@ void* BGSZoneTargetListener::AddZoneTargetPair(Struct_1403f7290* collisionPoint 
     unsigned int v_a4 = *targetHandle;
     char* col2;
     if (firstHandle == v_a4) {
-        col2 = (char*)collisionPoint->unk20;
+        col2 = (char*)collisionPoint->collidableA;
     } else if (secondHandle == v_a4) {
-        col2 = (char*)collisionPoint->unk30;
+        col2 = (char*)collisionPoint->collidableB;
     } else {
         col2 = nullptr;
     }

@@ -10,11 +10,11 @@
 
 
 struct Struct_140ec01e0 {
-    uint32_t unk00;                           // 00  std::uint32_t
+    uint32_t openFlags;                       // 00  std::uint32_t  // src: GUESS (confidence: medium) (top bit tells that the file reads asynchronously)
     unsigned char _pad_4[0x4];
     void* fileHandle;                         // 08  // src: FO4_PDB (confidence: high) BSSystemFile::hFile (old: unk08)
 };
 
 static_assert(sizeof(Struct_140ec01e0) == 0x10, "Struct_140ec01e0 layout");
-static_assert(offsetof(Struct_140ec01e0, unk00) == 0x00, "Struct_140ec01e0 layout");
+static_assert(offsetof(Struct_140ec01e0, openFlags) == 0x00, "Struct_140ec01e0 layout");
 static_assert(offsetof(Struct_140ec01e0, fileHandle) == 0x08, "Struct_140ec01e0 layout");

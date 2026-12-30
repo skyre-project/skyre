@@ -341,10 +341,10 @@ extern "C" long long sub_140d9d6c0(GFxEditTextCharacter* self, char* text /* src
         }
     }
     Struct_140d8f0a0* unk118 = (Struct_140d8f0a0*)self->textDocView;
-    Struct_140d8f7e0* unk180 = unk118->unk180;
+    Struct_140d8f7e0* unk180 = unk118->editorKit;
     if (unk180) {
-        if ((unk180->unk88 & 1) == 0) {
-            unsigned long long textLength = StyledText_GetTextLength((char*)unk118->unk10);
+        if ((unk180->editorFlags & 1) == 0) {
+            unsigned long long textLength = StyledText_GetTextLength((char*)unk118->styledText);
             if (GFxTextEditorKit_GetCursorPos(((Struct_140d9d6c0_x118*)(*(char**)&self->textDocView))->editorKit) > textLength) GFxTextEditorKit_SetCursorPos(((Struct_140d9d6c0_x118*)(*(char**)&self->textDocView))->editorKit, textLength, 0);
         }
     }

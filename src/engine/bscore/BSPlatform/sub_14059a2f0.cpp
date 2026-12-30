@@ -47,9 +47,9 @@ extern "C" char DAT_141b58020[];
 // sub_141257a10  name: BSPlatform::BSBethesdaPlatform::IsValidDownloadRecord  // src: GUESS (confidence: medium) (forwards to 141292b90, which parses the V2 download text and accepts it only when complete and with a size)
 extern "C" int sub_14059a2f0(Struct_140575800* ownerSlot /* src: GUESS (high) */, int* outRecord /* src: GUESS (medium) */, const char** outPath /* src: GUESS (medium) */) {
     try {
-        if (BSPlatform_IsErrorResult((ownerSlot->unk00->unk18))) {
+        if (BSPlatform_IsErrorResult((ownerSlot->response->resultCode))) {
             // slot[1] is a refcounted handle; release it when the object is flagged
-            volatile long* refCounter = (volatile long*)ownerSlot->unk08;  // src: GUESS (low)
+            volatile long* refCounter = (volatile long*)ownerSlot->controlBlock;  // src: GUESS (low)
             if (refCounter && _InterlockedExchangeAdd(refCounter + 2, -1) == 1) {
                 (*(void (**)(void*))(*(char**)refCounter))((void*)refCounter);
                 if (_InterlockedExchangeAdd(refCounter + 3, -1) == 1)
@@ -57,12 +57,12 @@ extern "C" int sub_14059a2f0(Struct_140575800* ownerSlot /* src: GUESS (high) */
             }
             return -1;
         }
-        Struct_140593320* obj = ownerSlot->unk00;  // src: GUESS (medium)
-        if (obj->unk18) {
+        Struct_140593320* obj = ownerSlot->response;  // src: GUESS (medium)
+        if (obj->resultCode) {
             ReleaseSharedControlBlock_75800(ownerSlot);
             return -2;
         }
-        MarketplaceContent_AddOrUpdate((MarketplaceContentRecord*)&obj->unk38);
+        MarketplaceContent_AddOrUpdate((MarketplaceContentRecord*)&obj->userContent);
         Rec rec;  // src: GUESS (medium)
         rec.a = obj->unk108;
         rec.b = obj->unk10C;

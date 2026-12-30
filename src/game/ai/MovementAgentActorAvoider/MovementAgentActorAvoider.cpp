@@ -561,7 +561,7 @@ long long MovementAgentActorAvoider::SetNewPath(long long* objRef /* src: GUESS 
             Struct_1407a9f20* arrayToFree = (Struct_1407a9f20*)result->arrayToFree;  // src: GUESS (medium)
             if (arrayToFree) {
                 result->arrayToFree = 0;
-                if (_InterlockedExchangeAdd((volatile long*)&arrayToFree->unk18, -1) == 1) {
+                if (_InterlockedExchangeAdd((volatile long*)&arrayToFree->refCount, -1) == 1) {
                     BSTArray_dtor_6cf60((long long*)arrayToFree);
                     return ((long long (*)(void*, int))operator_delete_sized)(arrayToFree, 0x20);
                 }

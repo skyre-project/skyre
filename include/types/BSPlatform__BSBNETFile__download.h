@@ -16,13 +16,13 @@ struct BSPlatform__BSBNETFile__download {
 
     clib::BSString fileName;                  // 08  BSString  // src: GUESS (confidence: medium) (second part of the V2 text, appended to the base path as the download target)
     uint8_t contentId[24];                    // 18  std::uint8_t [0x18]  // src: GUESS (confidence: high) (set from a path by ContentId calls and read back as the ContentId text)
-    uint64_t unk30;                           // 30  std::uint64_t
+    uint64_t contentIdText;                   // 30  std::uint64_t  // src: GUESS (confidence: low) (string printed where the parsed record has the content id)
     unsigned char _pad_38[0x8];
     uint8_t unk40[8];                         // 40  std::uint8_t [0x8]
     uint64_t unk48;                           // 48  std::uint64_t
     unsigned char _pad_50[0x8];
     clib::BSString unk58;                     // 58  BSString
-    uint64_t unk68;                           // 68  std::uint64_t
+    uint64_t fileSize;                        // 68  std::uint64_t  // src: GUESS (confidence: low) (number parsed from the record, handed to the download context)
     clib::BSString unk70;                     // 70  BSString
 
     // ---- class methods (classhdr.py) ----
@@ -34,9 +34,9 @@ struct BSPlatform__BSBNETFile__download {
 static_assert(sizeof(BSPlatform__BSBNETFile__download) == 0x80, "BSPlatform__BSBNETFile__download layout");
 static_assert(offsetof(BSPlatform__BSBNETFile__download, fileName) == 0x08, "BSPlatform__BSBNETFile__download layout");
 static_assert(offsetof(BSPlatform__BSBNETFile__download, contentId) == 0x18, "BSPlatform__BSBNETFile__download layout");
-static_assert(offsetof(BSPlatform__BSBNETFile__download, unk30) == 0x30, "BSPlatform__BSBNETFile__download layout");
+static_assert(offsetof(BSPlatform__BSBNETFile__download, contentIdText) == 0x30, "BSPlatform__BSBNETFile__download layout");
 static_assert(offsetof(BSPlatform__BSBNETFile__download, unk40) == 0x40, "BSPlatform__BSBNETFile__download layout");
 static_assert(offsetof(BSPlatform__BSBNETFile__download, unk48) == 0x48, "BSPlatform__BSBNETFile__download layout");
 static_assert(offsetof(BSPlatform__BSBNETFile__download, unk58) == 0x58, "BSPlatform__BSBNETFile__download layout");
-static_assert(offsetof(BSPlatform__BSBNETFile__download, unk68) == 0x68, "BSPlatform__BSBNETFile__download layout");
+static_assert(offsetof(BSPlatform__BSBNETFile__download, fileSize) == 0x68, "BSPlatform__BSBNETFile__download layout");
 static_assert(offsetof(BSPlatform__BSBNETFile__download, unk70) == 0x70, "BSPlatform__BSBNETFile__download layout");

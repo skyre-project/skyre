@@ -7,6 +7,6 @@
 extern "C" int64_t sub_140d27e60(Struct_140d0c870* container /* src: GUESS (medium) */, int offsetFromEnd /* src: GUESS (medium) */) {
     s64 idx = (int64_t)container->unk190 - offsetFromEnd;
     if (idx)
-        return *(int64_t*)((int64_t)container->unk188 + 8 * idx - 8);
+        return *(int64_t*)((int64_t)container->localFrames + 8 * idx - 8);
     return 0;
 }

@@ -926,7 +926,7 @@ SkinPartitionIndexBuffer* BSGraphics__Renderer::Create(Struct_14100bac0* srcData
     record->data = 0;
     record->vtable = 0;
 
-    long long refObj = (long long)srcData->unk00;  // src: GUESS (medium)
+    long long refObj = (long long)srcData->buffer;  // src: GUESS (medium)
     Opaque_140feaf60_newBuf* oldBuf = 0;  // src: GUESS (medium)
     if (refObj) {
         *(long long*)&record->vtable = refObj;
@@ -938,11 +938,11 @@ SkinPartitionIndexBuffer* BSGraphics__Renderer::Create(Struct_14100bac0* srcData
         MemoryManager_Instance_cbuffer.Deallocate(oldBuf, false);
     }
 
-    unsigned long long srcSize = srcData->unk10;  // src: GUESS (medium)
+    unsigned long long srcSize = srcData->byteSize;  // src: GUESS (medium)
     mmOnce();
     Opaque_140feaf60_newBuf* buf1 = (Opaque_140feaf60_newBuf*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, srcSize, 0, false);  // src: GUESS (medium)
     record->data = buf1;
-    crt_memcpy_s_0c240(buf1, srcData->unk10, srcData->unk08, srcData->unk10);
+    crt_memcpy_s_0c240(buf1, srcData->byteSize, srcData->cpuCopy, srcData->byteSize);
 
     u64 hi;
     unsigned long long lo = _umul128(2, count, &hi);

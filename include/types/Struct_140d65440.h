@@ -9,14 +9,14 @@
 
 
 struct Struct_140d65440 {
-    void* unk00;                              // 00
+    void* items;                              // 00  // src: GUESS (confidence: medium) (array storage, freed or grown on reserve)
     int64_t unk08;                            // 08
-    uint64_t unk10;                           // 10
+    uint64_t capacity;                        // 10  // src: GUESS (confidence: medium) (set to zero when the storage is freed)
     int64_t unk18;                            // 18
 };
 
 static_assert(sizeof(Struct_140d65440) == 0x20, "Struct_140d65440 layout");
-static_assert(offsetof(Struct_140d65440, unk00) == 0x00, "Struct_140d65440 layout");
+static_assert(offsetof(Struct_140d65440, items) == 0x00, "Struct_140d65440 layout");
 static_assert(offsetof(Struct_140d65440, unk08) == 0x08, "Struct_140d65440 layout");
-static_assert(offsetof(Struct_140d65440, unk10) == 0x10, "Struct_140d65440 layout");
+static_assert(offsetof(Struct_140d65440, capacity) == 0x10, "Struct_140d65440 layout");
 static_assert(offsetof(Struct_140d65440, unk18) == 0x18, "Struct_140d65440 layout");

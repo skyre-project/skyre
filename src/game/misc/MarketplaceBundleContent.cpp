@@ -94,8 +94,8 @@ MarketplaceBundleContent* MarketplaceBundleContent::Construct_14058d1c0(void* sr
     labelData = 0;
     labelLen = 0;
     const char* labelCand = str_Empty_19;  // src: GUESS (medium)
-    if (src->unkE8)
-        labelCand = (const char*)src->unkE8;
+    if (src->contentId)
+        labelCand = (const char*)src->contentId;
     BSString_Set_0d710(&labelStr, labelCand, 0);
     if (labelData)
         fallback = labelData;

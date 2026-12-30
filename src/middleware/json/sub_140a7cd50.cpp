@@ -23,8 +23,8 @@ extern "C" void* sub_140a7cd50(Struct_140a7cd50_a1* dst /* src: GUESS (medium) *
     dst->valueType = *(unsigned char*)&other->valueType;
     *(unsigned char*)&other->valueType = b;
     long long t = dst->payload;
-    dst->payload = (long long)other->unk00;
-    *(long long*)&other->unk00 = t;
+    dst->payload = (long long)other->payload;
+    *(long long*)&other->payload = t;
     unsigned v = *(unsigned*)&dst->valueType;
     *(unsigned*)&dst->valueType = v ^ ((other->valueType ^ v) & 0x100u);
     other->valueType &= ~0x100u;

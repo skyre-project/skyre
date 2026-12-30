@@ -110,14 +110,14 @@ extern "C" long long sub_14056ffd0(Struct_14056ffd0* object /* src: GUESS (low) 
         }
         object->unk15C = 0;
         {
-            void** obj = (void**)object->unk48;
+            void** obj = (void**)object->movieView;
             (*(void (**)(void*, void*, long long, long long, int))((*(char**)obj) + 0x68))(obj, ((Struct_14056ffd0_a1*)object)->unk98, 0, 0, 0);
         }
         object->unk158 = 2;
         ImageLoader_AllocateSlots((char*)((Struct_14056ffd0_a1*)object)->imageLoader, 0xFA, ((Struct_14056ffd0_a1*)object)->unk98);
         *(unsigned short*)((Struct_14056ffd0_a1*)object)->unkF9 = 0x100;
-        GFxValue_ObjectInterface_Invoke((void**)object->unk68, (char*)object->unk78, 0, str_HideNewAccountPage, 0, 0,
-                                        (object->unk70 & 0x8F) == 8);
+        GFxValue_ObjectInterface_Invoke((void**)object->menuObjectInterface, (char*)object->menuObjectData, 0, str_HideNewAccountPage, 0, 0,
+                                        (object->menuObjectType & 0x8F) == 8);
         ContentMenu_ShowSpinner(object, str_LoggingYouIn);
         {
             void* systemUtility = BSWin32SystemUtility_func();

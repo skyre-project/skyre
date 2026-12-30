@@ -92,7 +92,7 @@ extern "C" bool sub_140eccb30(Struct_140eccb30_leftNode* leftNode /* src: GUESS 
         cp12((char*)lastSlot, (char*)parentEntry);
         unsigned leftChildSlot = leftCount + 1;  // src: GUESS (low)
         unsigned long long leftChildSlotWide = leftChildSlot;  // src: GUESS (low)
-        ((void**)(((Struct_140eccb30_leftNode_2*)leftNode)->children))[leftChildSlotWide] = rightNode->unk258;
+        ((void**)(((Struct_140eccb30_leftNode_2*)leftNode)->children))[leftChildSlotWide] = rightNode->children;
         int leftNewCount;  // src: GUESS (medium)
         if (insertPos <= insertLimit) {
             leftNewCount = moveCount + leftCount;
@@ -100,14 +100,14 @@ extern "C" bool sub_140eccb30(Struct_140eccb30_leftNode* leftNode /* src: GUESS 
                 parentEntry->keyFirst = newKey[0];
                 parentEntry->keyMiddle = newKey[1];
                 parentEntry->keyLast = newKey[2];
-                rightNode->unk258 = newChild;
+                rightNode->children = newChild;
                 BSResource_BPlusTree_CopyEntries(leftNode, leftChildSlotWide, rightNode, 0, insertLimit);
                 splitIndex = splitIndex + 1;
                 insertPos = insertLimit;
                 leftCount = 0x32 - insertLimit;
             } else {
                 crt_memcpy_s_0c240(parentEntry, 0xc, &((Struct_140eccb30_leftNode_el*)rightNode)[(unsigned long long)insertLimit].keyFirst, 0xc);
-                rightNode->unk258 = ((void**)(&rightNode->unk258))[moveCountWide];
+                rightNode->children = ((void**)(&rightNode->children))[moveCountWide];
                 BSResource_BPlusTree_CopyEntries(leftNode, leftChildSlot, rightNode, 0, insertPos);
                 moveCountWide = leftChildSlot + insertPos;
                 leftChildSlotWide = leftChildSlot + insertPos + 1;
@@ -128,7 +128,7 @@ extern "C" bool sub_140eccb30(Struct_140eccb30_leftNode* leftNode /* src: GUESS 
             char* entryDst = (char*)&((Struct_140eccb30_leftNode_el*)rightNode)[(unsigned long long)insertLimit].keyFirst;  // src: GUESS (low)
             cp12((char*)parentEntry, entryDst);
         }
-        rightNode->unk258 = ((void**)(&rightNode->unk258))[moveCountWide];
+        rightNode->children = ((void**)(&rightNode->children))[moveCountWide];
         insertLimit = insertPos - moveCount;
         leftChildSlotWide = insertLimit;
         sub_140ecc0b0(rightNode, 0, moveCountWide, insertLimit);
@@ -139,7 +139,7 @@ extern "C" bool sub_140eccb30(Struct_140eccb30_leftNode* leftNode /* src: GUESS 
         *(unsigned*)&((Struct_140eccb30_unk04_el_b*)(&rightNode->unk04))[leftChildSlotWide].keyMiddle = newKey[1];
         *(unsigned*)&((Struct_140eccb30_unk08_el_b*)(&rightNode->unk08))[leftChildSlotWide].keyLast = newKey[2];
         leftCount = 0x32 - insertPos;
-        ((void**)(&rightNode->unk258))[moveCountWide] = newChild;
+        ((void**)(&rightNode->children))[moveCountWide] = newChild;
     L_dce:
         sub_140ecc0b0(rightNode, moveCountWide, insertPos, leftCount);
         rightNode->unk3FC = splitIndex;

@@ -45,18 +45,18 @@ retry:
         goto retry;
     }
 
-    bucket = buckets + (hash & (unsigned)(self_->unk04 - 1));
+    bucket = buckets + (hash & (unsigned)(self_->bucketCount - 1));
     if (bucket->next) {
-        cur = buckets + (hash & (unsigned)(self_->unk04 - 1));
+        cur = buckets + (hash & (unsigned)(self_->bucketCount - 1));
         do {
             if (cur->key == *key) {
                 cur->value = *value;
                 return 1;
             }
             cur = cur->next;
-        } while (cur != (MapNode*)self_->unk10);
+        } while (cur != (MapNode*)self_->endMarker);
 
-        freeCount = self_->unk08;
+        freeCount = self_->freeCount;
         freeNode = 0;
         if (!freeCount) {
             BSTScatterTable_Grow_5b5e0(map);
@@ -64,17 +64,17 @@ retry:
         }
         freeIdx = self_->unk0C;
         do {
-            freeIdx = (unsigned)(self_->unk04 - 1) & (freeIdx - 1);
+            freeIdx = (unsigned)(self_->bucketCount - 1) & (freeIdx - 1);
             self_->unk0C = freeIdx;
             cand = buckets + freeIdx;
             if (cand->next)
                 cand = freeNode;
             freeNode = cand;
         } while (!cand);
-        self_->unk08 = freeCount - 1;
+        self_->freeCount = freeCount - 1;
 
         BSCRC32_CRC_8Bytes(&hash2, bucket->key);
-        homeBucket = buckets + (hash2 & (unsigned)(self_->unk04 - 1));
+        homeBucket = buckets + (hash2 & (unsigned)(self_->bucketCount - 1));
         if (bucket == homeBucket) {
             savedNext = bucket->next;
             BSFixedString_ctor_b1040(freeNode, key);
@@ -87,17 +87,17 @@ retry:
             *(__m128i*)freeNode = *(__m128i*)bucket;
             freeNode->next = bucket->next;
             homeBucket->next = freeNode;
-            savedSentinel = (MapNode*)self_->unk10;
+            savedSentinel = (MapNode*)self_->endMarker;
             BSFixedString_ctor_b1040(bucket, key);
             bucket->value = *value;
             bucket->next = savedSentinel;
         }
     } else {
-        sentinel = (MapNode*)self_->unk10;
+        sentinel = (MapNode*)self_->endMarker;
         BSFixedString_ctor_b1040(bucket, key);
         bucket->value = *value;
         bucket->next = sentinel;
-        --*(int*)&self_->unk08;
+        --*(int*)&self_->freeCount;
     }
     return 1;
 }

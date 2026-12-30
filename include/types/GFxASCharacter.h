@@ -192,7 +192,7 @@ struct GFxASCharacter : public GVClass_141a2b938 {
     unsigned char _pad_88[0xE];
     uint8_t Flags;                            // 96  // src: SCALEFORM_SDK +0x96 (old: unk96)
     unsigned char _pad_97[0x1];
-    void* unk98;                              // 98
+    void* objectInterface;                    // 98  // src: GUESS (confidence: medium) (embedded script object interface, passed as this to its functions)
     unsigned char _pad_A0[0x10];
     void* pPlayNext;                          // B0  // src: SCALEFORM_SDK +0xB0 (old: unkB0)
     void* pPlayPrev;                          // B8  // src: SCALEFORM_SDK +0xB8 (old: unkB8)
@@ -200,7 +200,7 @@ struct GFxASCharacter : public GVClass_141a2b938 {
     GFxCharacterHandle* pNameHandle;          // D0  // src: SCALEFORM_SDK (type)
     void* pGeomData;                          // D8  // src: SCALEFORM_SDK +0xD8 (old: unkD8)
     uint64_t EventHandlers;                   // E0  // src: SCALEFORM_SDK +0xE0 (old: unkE0)
-    uint32_t unkE8;                           // E8
+    uint32_t stateFlags;                      // E8  // src: GUESS (confidence: medium) (single bits set and tested, such as accept and focus)
     uint16_t TabIndex;                        // EC  // src: SCALEFORM_SDK +0xEC (old: unkEC)
     uint16_t FocusGroupMask;                  // EE  // src: SCALEFORM_SDK +0xEE (old: unkEE)
     char BlendMode;                           // F0  // src: SCALEFORM_SDK +0xF0 (old: unkF0)
@@ -226,11 +226,11 @@ static_assert(offsetof(GFxASCharacter, pMatrix3D_1) == 0x70, "GFxASCharacter lay
 static_assert(offsetof(GFxASCharacter, pPerspectiveMatrix3D) == 0x78, "GFxASCharacter layout");
 static_assert(offsetof(GFxASCharacter, pViewMatrix3D) == 0x80, "GFxASCharacter layout");
 static_assert(offsetof(GFxASCharacter, Flags) == 0x96, "GFxASCharacter layout");
-static_assert(offsetof(GFxASCharacter, unk98) == 0x98, "GFxASCharacter layout");
+static_assert(offsetof(GFxASCharacter, objectInterface) == 0x98, "GFxASCharacter layout");
 static_assert(offsetof(GFxASCharacter, pNameHandle) == 0xD0, "GFxASCharacter layout");
 static_assert(offsetof(GFxASCharacter, pGeomData) == 0xD8, "GFxASCharacter layout");
 static_assert(offsetof(GFxASCharacter, EventHandlers) == 0xE0, "GFxASCharacter layout");
-static_assert(offsetof(GFxASCharacter, unkE8) == 0xE8, "GFxASCharacter layout");
+static_assert(offsetof(GFxASCharacter, stateFlags) == 0xE8, "GFxASCharacter layout");
 static_assert(offsetof(GFxASCharacter, TabIndex) == 0xEC, "GFxASCharacter layout");
 static_assert(offsetof(GFxASCharacter, FocusGroupMask) == 0xEE, "GFxASCharacter layout");
 static_assert(offsetof(GFxASCharacter, BlendMode) == 0xF0, "GFxASCharacter layout");

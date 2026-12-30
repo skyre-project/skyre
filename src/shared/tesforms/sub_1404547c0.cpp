@@ -27,14 +27,14 @@ extern "C" long long sub_1404547c0() {
     BGSPackageDataList_ctor(guardBuf);
     Struct_1404524f0* registry = BSTSingletonImplicit_QInstance_50ac0();  // src: GUESS (medium) (singleton fetched before the lookup)
     BSCRC32_CRC_8Bytes(&hash, BGSPackageDataTopic_Type);
-    char* buckets = (char*)registry->unk1820;  // src: GUESS (low) (bucket array pointer)
+    char* buckets = (char*)registry->buckets;  // src: GUESS (low) (bucket array pointer)
     if (buckets) {
         // bucket index = hash & (bucketCount - 1)
-        Struct_1404547c0_entry* entry = (Struct_1404547c0_entry*)(buckets + 0x18 * (unsigned long long)(hash & (registry->unk0C - 1)));  // src: GUESS (low) (current chain node)
+        Struct_1404547c0_entry* entry = (Struct_1404547c0_entry*)(buckets + 0x18 * (unsigned long long)(hash & (registry->bucketCount - 1)));  // src: GUESS (low) (current chain node)
         if (entry->next) {
             while (entry->unk00 != BGSPackageDataTopic_Type) {
                 entry = (Struct_1404547c0_entry*)entry->next;
-                if ((char*)entry == (char*)registry->unk18)
+                if ((char*)entry == (char*)registry->endMarker)
                     goto LABEL_8;
             }
             {

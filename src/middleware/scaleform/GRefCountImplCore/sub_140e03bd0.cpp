@@ -63,22 +63,22 @@ extern "C" void* sub_140e03bd0(GFxFillStyle* destFill /* src: GUESS (medium) */,
     d->FillFlags = s->FillFlags;
     d->RawColor = s->RawColor;
     if ((unsigned int)s->pImage == 0) {
-        void* v = s->unk18;
+        void* v = s->imageResource;
         if (v)
             GFxResource_AddRef_077d0(v);
     }
     if ((unsigned int)d->pImage == 0) {
-        void* v = d->unk18;
+        void* v = d->imageResource;
         if (v)
             GFxResource_Release_07fb0((void**)v);
     }
     d->pImage = (unsigned int)s->pImage;
-    d->unk18 = s->unk18;
+    d->imageResource = s->imageResource;
     d->ImageMatrix_M_ = s->ImageMatrix_M_;
-    d->unk24 = s->unk24;
-    d->unk28 = s->unk28;
-    d->unk2C = s->unk2C;
-    d->unk30 = s->unk30;
-    d->unk34 = s->unk34;
+    d->imageSkewX = s->imageSkewX;
+    d->imageTranslateX = s->imageTranslateX;
+    d->imageSkewY = s->imageSkewY;
+    d->imageScaleY = s->imageScaleY;
+    d->imageTranslateY = s->imageTranslateY;
     return destFill;
 }

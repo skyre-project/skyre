@@ -7,11 +7,11 @@ extern "C" void GString_Clear(unsigned long long* s);  // 140cfe280
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 
 extern "C" long long sub_140d79d40(GVClass_141a2dab0* stream /* src: GUESS (low) */) {
-    GString_Clear((unsigned long long*)&stream->unk30);
-    Opaque_140d79d40_v* v = (Opaque_140d79d40_v*)stream->unk20;
+    GString_Clear((unsigned long long*)&stream->fileName);
+    Opaque_140d79d40_v* v = (Opaque_140d79d40_v*)stream->file;
     if (v)
         RefCountImpl_Release(v);
-    stream->unk20 = 0;
+    stream->file = 0;
     ((unsigned long long*)stream)[1] = 0;
     ((unsigned long long*)stream)[2] = 0;
     return 0;

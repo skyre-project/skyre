@@ -48,7 +48,7 @@ extern "C" void hkpMoppCodeGenerator_addCommand32(void* p, int code, unsigned in
 extern "C" void hkpMoppDefaultAssembler_addProperty(hkpMoppDefaultAssembler* self, int idx, int v);  // 14112e540
 
 extern "C" int sub_14112e420(hkpMoppDefaultAssembler* self /* src: GUESS (medium) */, Struct_14112e420_a2* leftNode /* src: GUESS (medium) */, Struct_14112e420_a3* rightNode /* src: GUESS (medium) */, Struct_14112e420_a4* parentNode /* src: GUESS (medium) */) {
-    hkpMoppCodeGenerator* unk20 = (hkpMoppCodeGenerator*)self->unk20;
+    hkpMoppCodeGenerator* unk20 = (hkpMoppCodeGenerator*)self->codeGenerator;
     int diff = *(int*)(leftNode->primitives) - parentNode->baseId;
     int r12 = unk20->codeSize;
     if ((unsigned int)diff < 0x20) {
@@ -76,5 +76,5 @@ extern "C" int sub_14112e420(hkpMoppDefaultAssembler* self /* src: GUESS (medium
             ++p;
         } while (r < *lim);
     }
-    return ((Struct_14112e420_unk20*)self->unk20)->size - r12;
+    return ((Struct_14112e420_unk20*)self->codeGenerator)->size - r12;
 }

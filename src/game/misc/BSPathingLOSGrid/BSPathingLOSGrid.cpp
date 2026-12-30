@@ -350,14 +350,14 @@ char BSPathingLOSGrid::SetLOSMapFromSeenTriangles(void** keyHolder /* src: GUESS
                 if (table) {
                     unsigned int count = entry->count;  // src: GUESS (medium)
                     if (count) {
-                        unsigned int n = table->unk10;  // src: GUESS (medium)
+                        unsigned int n = table->triangleCount;  // src: GUESS (medium)
                         if (count < n)
                             n = entry->count;
                         if (n) {
                             unsigned long long idx = 0;  // src: GUESS (medium)
                             u64 remaining = n;  // src: GUESS (medium)
                             do {
-                                *(unsigned char*)(((unsigned short*)table->unk00)[idx] + lookup) = *(unsigned char*)(idx + (char*)entry->buffer);
+                                *(unsigned char*)(((unsigned short*)table->triangleIndices)[idx] + lookup) = *(unsigned char*)(idx + (char*)entry->buffer);
                                 ++idx;
                                 --remaining;
                             } while (remaining);
@@ -365,19 +365,19 @@ char BSPathingLOSGrid::SetLOSMapFromSeenTriangles(void** keyHolder /* src: GUESS
                     } else {
                         unsigned int j = 0;  // src: GUESS (medium)
                         if (entry->anyOutOfRange) {
-                            if (table->unk10) {
+                            if (table->triangleCount) {
                                 do {
-                                    *(unsigned char*)(((unsigned short*)table->unk00)[(unsigned long long)j] + lookup) = 3;
+                                    *(unsigned char*)(((unsigned short*)table->triangleIndices)[(unsigned long long)j] + lookup) = 3;
                                     ++j;
-                                } while (j < table->unk10);
+                                } while (j < table->triangleCount);
                             }
-                        } else if (table->unk10) {
+                        } else if (table->triangleCount) {
                             do {
-                                unsigned long long slot = ((unsigned short*)table->unk00)[(unsigned long long)j];  // src: GUESS (low)
+                                unsigned long long slot = ((unsigned short*)table->triangleIndices)[(unsigned long long)j];  // src: GUESS (low)
                                 if (*(unsigned char*)(slot + lookup) == 0x7F)
                                     *(unsigned char*)(slot + lookup) = 0;
                                 ++j;
-                            } while (j < table->unk10);
+                            } while (j < table->triangleCount);
                         }
                     }
                 }
@@ -402,15 +402,15 @@ char BSPathingLOSGrid::SetSeenTrianglesFromLOSMap(void** ctx /* src: GUESS (low)
                 if (indexTable) {
                     if (record->buffer)
                         record->count = 0;
-                    BSTArray_char_BSTArrayHeapAllocator_SetSize(&record->buffer, indexTable->unk10);
+                    BSTArray_char_BSTArrayHeapAllocator_SetSize(&record->buffer, indexTable->triangleCount);
                     record->anyOutOfRange = 1;
                     unsigned j = 0;  // src: GUESS (medium)
                     unsigned char anyOutOfRange = 0;  // src: GUESS (low)
-                    if (!indexTable->unk10)
+                    if (!indexTable->triangleCount)
                         goto LABEL_23;
                     char* buf = (char*)record->buffer;  // src: GUESS (medium)
                     do {
-                        unsigned short idx = ((unsigned short*)indexTable->unk00)[j];  // src: GUESS (medium)
+                        unsigned short idx = ((unsigned short*)indexTable->triangleIndices)[j];  // src: GUESS (medium)
                         ((unsigned char*)buf)[j] = sourceBytes[idx];
                         buf = (char*)record->buffer;
                         if ((unsigned char)(((unsigned char*)buf)[j] - 1) <= 0x7D) {
@@ -420,7 +420,7 @@ char BSPathingLOSGrid::SetSeenTrianglesFromLOSMap(void** ctx /* src: GUESS (low)
                             anyOutOfRange = 0;
                         }
                         ++j;
-                    } while (j < indexTable->unk10);
+                    } while (j < indexTable->triangleCount);
                     if (anyOutOfRange) {
                     LABEL_23:
                         if (record->buffer) {
@@ -464,13 +464,13 @@ bool BSPathingLOSGrid::IsLocationSeen(char* key /* src: GUESS (medium) (key id r
     resolved = 0;
     if (!BSNavmeshInfo_GetNavMesh((char*)entry->navmeshInfo, (char**)&resolved) ||
         (list = BSNavmesh_GetTrianglesForGridCell(resolved, entry->cellIndex),
-         keyCount = list->unk10,
+         keyCount = list->triangleCount,
          keyCount != entry->triangleCount) ||
         !keyCount) {
         goto L11;
     }
     {
-        char* keys = (char*)list->unk00;  // src: GUESS (low)
+        char* keys = (char*)list->triangleIndices;  // src: GUESS (low)
         // Linear scan of 16-bit keys for the requested id.
         while (*(unsigned short*)(keys + 2 * (size_t)i) != ((Struct_1412017d0_key*)key)->triangleIndex) {
             if (++i >= keyCount)

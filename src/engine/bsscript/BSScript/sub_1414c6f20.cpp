@@ -11,11 +11,11 @@ extern "C" void DestroyNodeTree(void* a, void* b, void* c, bool d);  // 1414c286
 
 extern "C" void sub_1414c6f20(Struct_141498fc0* self /* src: GUESS (medium) */) {
     char scratch;  // src: GUESS (low) passed by address as an out-slot
-    Struct_141499650* head = self->unk10;  // src: GUESS (medium) head object at +0x10
+    Struct_141499650* head = self->root;  // src: GUESS (medium) head object at +0x10
     if (head) {
-        int slotCount = head->unk68;  // src: GUESS (medium) number of slots
+        int slotCount = head->keyCount;  // src: GUESS (medium) number of slots
         if (slotCount) {
-            char** slot = (char**)&head->unk20;  // src: GUESS (medium) slot array at +0x20
+            char** slot = (char**)&head->children;  // src: GUESS (medium) slot array at +0x20
             do {
                 // sub_1414c2860 is DestroyNodeTree per slot
                 DestroyNodeTree(self, slot++, &scratch, true);
@@ -24,15 +24,15 @@ extern "C" void sub_1414c6f20(Struct_141498fc0* self /* src: GUESS (medium) */) 
             DestroyNodeTree(self, slot, &scratch, true);
         }
         DeallocateFromScrapHeap(self, head);
-        *(int*)&self->unk0C -= 8;  // src: GUESS (low) byte count shrinks by one slot
+        *(int*)&self->allocatedSize -= 8;  // src: GUESS (low) byte count shrinks by one slot
     }
-    self->unk10 = nullptr;
-    Struct_1414c2860* node = (Struct_1414c2860*)*(char**)&self->unk18;  // src: GUESS (medium) linked list head at +0x18
+    self->root = nullptr;
+    Struct_1414c2860* node = (Struct_1414c2860*)*(char**)&self->freeNodes;  // src: GUESS (medium) linked list head at +0x18
     while (node) {
         Struct_1414c2860* current = node;  // src: GUESS (medium) node being freed
         node = node->unk20;  // next pointer at +0x20
         DeallocateFromScrapHeap(self, current);
     }
-    self->unk08 = 0;  // src: GUESS (low) reset counter
+    self->count = 0;  // src: GUESS (low) reset counter
     ScrapHeapAllocator_Dtor(self);
 }

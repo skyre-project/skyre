@@ -112,7 +112,7 @@ extern "C" long long sub_140df5550(GFxMovieImageLoadTask* self) {
     char* imageResource = 0;
     char* pimage = 0;
     char* pimageHeap = unk18->unk60->unk48;
-    char* builtinImage = GFxImageCreator_LoadBuiltinImage((char*)self->unk30, self->unk38, 1,
+    char* builtinImage = GFxImageCreator_LoadBuiltinImage((char*)self->fileInfo, self->unk38, 1,
                                                           (char*)unk18->unk18, (char*)unk18->unk48,
                                                           (char*)unk18->unk58, pimageHeap);
     if (builtinImage) {
@@ -138,29 +138,29 @@ extern "C" long long sub_140df5550(GFxMovieImageLoadTask* self) {
             char* resourceMemory = (*(char* (**)(char*, int, int))(*(char**)pimageHeap + 0x50))(pimageHeap, 0x38, 0);
             if (resourceMemory)
                 imageResource = GFxImageResource_ctor(resourceMemory, pimage, 1);
-            GFxImageResource* unk40 = self->unk40;
+            GFxImageResource* unk40 = self->imageResource;
             if (unk40)
                 GFxResource_Release_07fb0((void**)unk40);
-            self->unk40 = (GFxImageResource*)imageResource;
+            self->imageResource = (GFxImageResource*)imageResource;
         }
     }
-    char* pres = (char*)self->unk40;
+    char* pres = (char*)self->imageResource;
     int newState;
     if (pres) {
-        Struct_140df5550_v14* unk20 = (Struct_140df5550_v14*)self->unk20;
-        char* o2 = (char*)self->unk30;
+        Struct_140df5550_v14* unk20 = (Struct_140df5550_v14*)self->movieDataDef;
+        char* o2 = (char*)self->fileInfo;
         int v13 = (*(int (**)(char*))(*(char**)o2 + 0x30))(o2);
         GFxMovieDataDef_LoadTaskData_InitImageFileMovie((char*)unk20->loadData, v13, pres, true);
-        Struct_140df5550_v14* object = (Struct_140df5550_v14*)self->unk20;
+        Struct_140df5550_v14* object = (Struct_140df5550_v14*)self->movieDataDef;
         int unk50 = object->loadData->unk50;
-        char* unk38 = ((Struct_140df5550_unk28*)self->unk28)->bindData;
+        char* unk38 = ((Struct_140df5550_unk28*)self->movieDefImpl)->bindData;
         int imageHeight = (*(int (**)(char*))(object->unk00)->unk70)((char*)object);
         sub_140d82b90(unk38, (char*)(size_t)(unsigned)imageHeight, (char*)(size_t)(unsigned)unk50);
         newState = 0x302;
     } else {
         newState = 4;
     }
-    long long result = GFxMovieDefImpl_BindTaskData_SetBindState(((Struct_140df5550_unk28*)self->unk28)->bindData, newState);
+    long long result = GFxMovieDefImpl_BindTaskData_SetBindState(((Struct_140df5550_unk28*)self->movieDefImpl)->bindData, newState);
     if (pimage)
         result = GRefCountNTSImpl_Release(pimage);
     if (builtinImage)

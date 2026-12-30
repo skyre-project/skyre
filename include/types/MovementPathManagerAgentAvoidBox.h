@@ -50,12 +50,12 @@ struct MovementPathManagerAgentAvoidBox : public MovementPathManagerAgent {
 
     // flat union member was: const MovementPathManagerAgentAvoidBox_vtbl* vtbl; // classhdr: vtable access
 
-    uint32_t unk20;                           // 20  std::uint32_t
+    uint32_t operationId;                     // 20  std::uint32_t  // src: GUESS (confidence: medium) (identifies the operation added to and removed from the box manager)
     unsigned char _pad_24[0x4];
     MovementControllerNPC* registerInterface;     // 28  (run time: MovementControllerNPC)  // src: FO4_PDB (confidence: medium) MovementPathManagerAgentAvoidBox::pRegisterInterface (old: movementControllerNPC)
     int32_t state;                            // 30  std::int32_t  // src: FO4_PDB +0x30 (old: unk30)
     float normalizedDeceleration;             // 34  // src: FO4_PDB (confidence: high) MovementPathManagerAgentAvoidBox::fNormalizedDeceleration (second value in matched LoadGame, after the state)
-    float unk38;                              // 38
+    float avoidBoxQueryLocationX;             // 38  // src: GUESS (confidence: medium) (start of the query location, stands before its other two components)
     float avoidBoxQueryLocationY;             // 3C  // src: FO4_PDB (confidence: medium) MovementPathManagerAgentAvoidBox::AvoidBoxQuery.Location.Location.y (second float of the location at the start of the query)
     float avoidBoxQueryLocationZ;             // 40  // src: FO4_PDB (confidence: medium) MovementPathManagerAgentAvoidBox::AvoidBoxQuery.Location.Location.z (third float of the location at the start of the query)
     unsigned char _pad_44[0x1C];
@@ -64,7 +64,7 @@ struct MovementPathManagerAgentAvoidBox : public MovementPathManagerAgent {
     float avoidBoxQueryHeightOffset;          // 6C  // src: FO4_PDB (confidence: high) MovementPathManagerAgentAvoidBox::AvoidBoxQuery.fHeightOffset (Update sets it to a quarter of the movement height in both games)
     float avoidBoxQueryZAngle;                // 70  // src: FO4_PDB (confidence: high) MovementPathManagerAgentAvoidBox::AvoidBoxQuery.fZAngle (set from the actor angle or path direction in Update in both games)
     unsigned char _pad_74[0x4];
-    uint32_t unk78;                           // 78  std::uint32_t
+    uint32_t avoidBoxResultSignal;            // 78  std::uint32_t  // src: GUESS (confidence: medium) (signal through which the box manager returns the result)
     unsigned char _pad_7C[0x4];
     void* avoidBoxResultDoor;                 // 80  // src: FO4_PDB (confidence: high) MovementPathManagerAgentAvoidBox::AvoidBoxResult.Value.spDoor (door pointer copied out of the query result in Update in both games)
     uint32_t avoidBoxResultState;             // 88  std::uint32_t  // src: FO4_PDB (confidence: high) MovementPathManagerAgentAvoidBox::AvoidBoxResult.eState (swapped from 1 to -1 and back to 0 around the result copy in both)
@@ -94,18 +94,18 @@ static_assert(sizeof(MovementPathManagerAgentAvoidBox) == 0xB0, "MovementPathMan
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, _refCount) == 0x08, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, movementState) == 0x10, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, __vftable_IMovementPathManagerAgent_) == 0x18, "MovementPathManagerAgentAvoidBox layout");
-static_assert(offsetof(MovementPathManagerAgentAvoidBox, unk20) == 0x20, "MovementPathManagerAgentAvoidBox layout");
+static_assert(offsetof(MovementPathManagerAgentAvoidBox, operationId) == 0x20, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, registerInterface) == 0x28, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, state) == 0x30, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, normalizedDeceleration) == 0x34, "MovementPathManagerAgentAvoidBox layout");
-static_assert(offsetof(MovementPathManagerAgentAvoidBox, unk38) == 0x38, "MovementPathManagerAgentAvoidBox layout");
+static_assert(offsetof(MovementPathManagerAgentAvoidBox, avoidBoxQueryLocationX) == 0x38, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, avoidBoxQueryLocationY) == 0x3C, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, avoidBoxQueryLocationZ) == 0x40, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, unk60) == 0x60, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, avoidBoxQueryRadius) == 0x68, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, avoidBoxQueryHeightOffset) == 0x6C, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, avoidBoxQueryZAngle) == 0x70, "MovementPathManagerAgentAvoidBox layout");
-static_assert(offsetof(MovementPathManagerAgentAvoidBox, unk78) == 0x78, "MovementPathManagerAgentAvoidBox layout");
+static_assert(offsetof(MovementPathManagerAgentAvoidBox, avoidBoxResultSignal) == 0x78, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, avoidBoxResultDoor) == 0x80, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, avoidBoxResultState) == 0x88, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, lock) == 0x90, "MovementPathManagerAgentAvoidBox layout");

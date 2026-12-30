@@ -66,9 +66,9 @@ char TESFile::CloseTES(char force /* src: GUESS (medium) */) {
                     BSFile* s = this->file;  // src: GUESS (medium)
                     int sz = s->auxTrueFilePos;  // src: GUESS (low)
                     if (sz == -1) sz = s->trueFilePos;
-                    node->unk04 = sz - node->unk18;
+                    node->groupSize = sz - node->fileOffset;
                     void** streamFile = (void**)this->file;  // src: GUESS (medium)
-                    ((void (*)(void*, int, int))(*(const BSFile_vtbl**)streamFile)->seek_6)(streamFile, node->unk18, kInt32_0);  // class: GUESS (confidence: medium) (read, not recorded)
+                    ((void (*)(void*, int, int))(*(const BSFile_vtbl**)streamFile)->seek_6)(streamFile, node->fileOffset, kInt32_0);  // class: GUESS (confidence: medium) (read, not recorded)
                     this->EasyWrite(node, 0x18);
                 }
             } else {

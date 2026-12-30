@@ -59,19 +59,19 @@ extern "C" void sub_140852a80(Struct_140852a80_scatter* scatter /* src: GUESS (l
     unsigned hash;  // src: GUESS (low)
     BSCRC32_CRC_4Bytes(&hash, key);
 
-    Entry* buckets = (Entry*)tbl->unk28;  // src: GUESS (low)
+    Entry* buckets = (Entry*)tbl->entries;  // src: GUESS (low)
     if (buckets) {
-        uint32_t mask = tbl->unk0C - 1;  // src: GUESS (low)
+        uint32_t mask = tbl->capacity - 1;  // src: GUESS (low)
         Entry* cur = &buckets[hash & mask];  // src: GUESS (low)
         if (cur->next != nullptr) {
-            Entry* sentinel = (Entry*)tbl->unk18;  // src: GUESS (low)
+            Entry* sentinel = (Entry*)tbl->sentinel;  // src: GUESS (low)
             do {
                 if (cur->key == key) {
                     uint64_t oldVal = cur->val;  // src: GUESS (low)
                     uint64_t bit = 1ULL << *bitIndex;  // src: GUESS (medium)
                     if ((oldVal & bit) != 0) {
                         void* newVal = (void*)(oldVal & ~bit);  // src: GUESS (low)
-                        BSTScatterTable_int_T_insert_or_assign((Map*)&((Struct_140851a00*)scatter->table)->unk08[0], (const int*)&key, &newVal);
+                        BSTScatterTable_int_T_insert_or_assign((Map*)&((Struct_140851a00*)scatter->table)->targetingMap[0], (const int*)&key, &newVal);
                     }
                     return;
                 }

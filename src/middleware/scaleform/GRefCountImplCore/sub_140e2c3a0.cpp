@@ -51,7 +51,7 @@ extern "C" void sub_140e2c3a0(GVClass_141a3ebc8* self) {
     GArrayPagedBase_ClearAndRelease_25250(&self->unk1D0);
     GArrayPagedBase_ClearAndRelease_251c0(&self->unk1B0);
     GRasterizer_dtor((void**)self + 0x21);
-    GRectPacker_dtor(&self->unk50);
+    GRectPacker_dtor(&self->rectPacker);
     void* unk40 = self->unk40;
     if (unk40)
         RefCountImpl_Release(unk40);

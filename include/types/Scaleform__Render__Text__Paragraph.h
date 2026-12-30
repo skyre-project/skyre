@@ -15,9 +15,9 @@ struct Scaleform__Render__Text__Paragraph {
     void* unk00;                             // 00
     uint64_t unk08;                          // 08
     uint64_t unk10;                          // 10
-    void* unk18;                             // 18
-    void* unk20;                             // 20
-    uint64_t unk28;                          // 28
+    void* paragraphFormat;                   // 18  // src: GUESS (confidence: medium) (reference counted result of allocating a paragraph format)
+    void* formatRuns;                        // 20  // src: GUESS (confidence: medium) (array of start, length and text format copied from the source)
+    uint64_t formatRunCount;                 // 28  // src: GUESS (confidence: medium) (bound of the loop over the format runs)
     uint64_t unk30;                          // 30
     uint64_t unk38;                          // 38
     int32_t unk40;                           // 40

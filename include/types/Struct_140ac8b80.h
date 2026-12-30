@@ -15,12 +15,12 @@ struct Struct_140ac8b80 {
     uint8_t unk56;                            // 56
     unsigned char _pad_57[0x29];
     uint64_t unk80;                           // 80
-    void* unk88;                              // 88
+    void* ragdollInstance;                    // 88  // src: GUESS (confidence: medium) (passed to the ragdoll instance pose function, has a skeleton)
     uint64_t unk90;                           // 90
     unsigned char _pad_98[0x8];
-    void* unkA0;                              // A0
+    void* savedRagdollPose;                   // A0  // src: GUESS (confidence: medium) (buffer allocated by the save ragdoll pose function)
     unsigned char _pad_A8[0xC];
-    float unkB4;                              // B4
+    float previousBlendWeight;                // B4  // src: GUESS (confidence: medium) (keeps last blend weight, compared with the current one)
     float unkB8;                              // B8
     unsigned char _pad_BC[0x4];
     float unkC0;                              // C0
@@ -38,10 +38,10 @@ static_assert(sizeof(Struct_140ac8b80) == 0xD0, "Struct_140ac8b80 layout");
 static_assert(offsetof(Struct_140ac8b80, unk10) == 0x10, "Struct_140ac8b80 layout");
 static_assert(offsetof(Struct_140ac8b80, unk56) == 0x56, "Struct_140ac8b80 layout");
 static_assert(offsetof(Struct_140ac8b80, unk80) == 0x80, "Struct_140ac8b80 layout");
-static_assert(offsetof(Struct_140ac8b80, unk88) == 0x88, "Struct_140ac8b80 layout");
+static_assert(offsetof(Struct_140ac8b80, ragdollInstance) == 0x88, "Struct_140ac8b80 layout");
 static_assert(offsetof(Struct_140ac8b80, unk90) == 0x90, "Struct_140ac8b80 layout");
-static_assert(offsetof(Struct_140ac8b80, unkA0) == 0xA0, "Struct_140ac8b80 layout");
-static_assert(offsetof(Struct_140ac8b80, unkB4) == 0xB4, "Struct_140ac8b80 layout");
+static_assert(offsetof(Struct_140ac8b80, savedRagdollPose) == 0xA0, "Struct_140ac8b80 layout");
+static_assert(offsetof(Struct_140ac8b80, previousBlendWeight) == 0xB4, "Struct_140ac8b80 layout");
 static_assert(offsetof(Struct_140ac8b80, unkB8) == 0xB8, "Struct_140ac8b80 layout");
 static_assert(offsetof(Struct_140ac8b80, unkC0) == 0xC0, "Struct_140ac8b80 layout");
 static_assert(offsetof(Struct_140ac8b80, unkC6) == 0xC6, "Struct_140ac8b80 layout");

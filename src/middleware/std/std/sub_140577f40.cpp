@@ -10,7 +10,7 @@ extern "C" int DAT_14369ac98;
 extern "C" void sub_140577f40(_Ref_count_resource* resource /* src: GUESS (medium) */) {
     void* p;
     try {
-        p = resource->unk10;
+        p = resource->resource;
         if (MemoryManager_Instance_uiinitFence != 2)
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(p, false);

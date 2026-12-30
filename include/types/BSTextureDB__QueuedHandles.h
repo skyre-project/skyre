@@ -76,4 +76,4 @@ static_assert(offsetof(BSTextureDB__QueuedHandles, entryCapacity) == 0x58, "BSTe
 static_assert(offsetof(BSTextureDB__QueuedHandles, entryData) == 0x60, "BSTextureDB__QueuedHandles layout");
 static_assert(offsetof(BSTextureDB__QueuedHandles, unk70) == 0x70, "BSTextureDB__QueuedHandles layout");
 static_assert(offsetof(BSTextureDB__QueuedHandles, artObject) == 0x78, "BSTextureDB__QueuedHandles layout");
-static_assert(offsetof(BSTextureDB__QueuedHandles, unk80) == 0x80, "BSTextureDB__QueuedHandles layout");
+static_assert(offsetof(BSTextureDB__QueuedHandles, entryCount) == 0x80, "BSTextureDB__QueuedHandles layout");

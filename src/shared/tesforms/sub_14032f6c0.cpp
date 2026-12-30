@@ -63,20 +63,20 @@ extern "C" unsigned int sub_14032f6c0(TESObjectREFR* self /* src: GUESS (low) */
     if (ctx) {
         RefGuard guard;
         TESObjectREFR* out = nullptr;  // src: GUESS (low) (handle lookup result)
-        BSPointerHandleManagerInterface_GetSmartPointer(&ctx->unk0C, (char**)&out);
+        BSPointerHandleManagerInterface_GetSmartPointer(&ctx->targetHandle, (char**)&out);
         TESObjectREFR* refOut = out;  // src: GUESS (low)
         guard.p = (char*)out;
 
         switch (eventCase) {
         case 0:
-            if (argValue && ((char*)argValue) == (char*)ctx->unk48) {
+            if (argValue && ((char*)argValue) == (char*)ctx->weapon) {
                 *result = 1.0;
             }
             handled = true;
             break;
 
         case 1: {
-            TESForm* d = (TESForm*)ctx->unk48;  // src: GUESS (low)
+            TESForm* d = (TESForm*)ctx->weapon;  // src: GUESS (low)
             if (argValue && d && (int)argValue->GetItemIndex(d) >= 0) {
                 *result = 1.0;
             }
@@ -110,7 +110,7 @@ extern "C" unsigned int sub_14032f6c0(TESObjectREFR* self /* src: GUESS (low) */
             break;
 
         case 6:
-            if ((int)(long long)((char*)argValue) == ctx->unk00) {
+            if ((int)(long long)((char*)argValue) == ctx->actionType) {
                 *result = 1.0;
             }
             handled = true;
@@ -121,7 +121,7 @@ extern "C" unsigned int sub_14032f6c0(TESObjectREFR* self /* src: GUESS (low) */
             break;
 
         case 8:
-            if (test_bit(ctx->unk98, 3)) {
+            if (test_bit(ctx->resultFlags, 3)) {
                 *result = 1.0;
             } else {
                 *result = 0.0;
@@ -139,7 +139,7 @@ extern "C" unsigned int sub_14032f6c0(TESObjectREFR* self /* src: GUESS (low) */
         }
 
         case 11:
-            if (test_bit(ctx->unk98, 5)) {
+            if (test_bit(ctx->resultFlags, 5)) {
                 *result = 1.0;
             } else {
                 *result = 0.0;
@@ -148,7 +148,7 @@ extern "C" unsigned int sub_14032f6c0(TESObjectREFR* self /* src: GUESS (low) */
             break;
 
         case 12:
-            if (test_bit(ctx->unk98, 7)) {
+            if (test_bit(ctx->resultFlags, 7)) {
                 *result = 1.0;
             } else {
                 *result = 0.0;
@@ -157,7 +157,7 @@ extern "C" unsigned int sub_14032f6c0(TESObjectREFR* self /* src: GUESS (low) */
             break;
 
         case 13:
-            if (test_bit(ctx->unk98, 6)) {
+            if (test_bit(ctx->resultFlags, 6)) {
                 *result = 1.0;
             } else {
                 *result = 0.0;
@@ -166,7 +166,7 @@ extern "C" unsigned int sub_14032f6c0(TESObjectREFR* self /* src: GUESS (low) */
             break;
 
         case 14:
-            if (test_bit(ctx->unk98, 8)) {
+            if (test_bit(ctx->resultFlags, 8)) {
                 *result = 1.0;
             } else {
                 *result = 0.0;
@@ -175,7 +175,7 @@ extern "C" unsigned int sub_14032f6c0(TESObjectREFR* self /* src: GUESS (low) */
             break;
 
         case 15: {
-            Struct_14032f6c0_v14* unk48 = (Struct_14032f6c0_v14*)ctx->unk48;
+            Struct_14032f6c0_v14* unk48 = (Struct_14032f6c0_v14*)ctx->weapon;
             bool eq;
             if (unk48) {
                 int unk19D = unk48->unk19D;
@@ -213,8 +213,8 @@ extern "C" unsigned int sub_14032f6c0(TESObjectREFR* self /* src: GUESS (low) */
             break;
 
         case 18: {
-            Struct_14032f6c0_v14* unk48 = (Struct_14032f6c0_v14*)ctx->unk48;
-            int casterType = ctx->unk00;  // src: GUESS (medium)
+            Struct_14032f6c0_v14* unk48 = (Struct_14032f6c0_v14*)ctx->weapon;
+            int casterType = ctx->actionType;  // src: GUESS (medium)
             if (casterType == 4) {
                 if (unk48 && (unsigned char)((unsigned char)unk48->unk19D - 7) <= 2u) {
                     PlayerCharacter* p = (PlayerCharacter*)g_pPlayer;
@@ -230,7 +230,7 @@ extern "C" unsigned int sub_14032f6c0(TESObjectREFR* self /* src: GUESS (low) */
                 int innerIndex = 1;
                 bool isPerformingAction = Actor_GetIsDualCasting(g_pPlayer);
                 if (!isPerformingAction) {
-                    if (ctx->unk07 != 0) {
+                    if (ctx->isLeftHand != 0) {
                         innerIndex = 0;
                     }
                 }
@@ -265,7 +265,7 @@ extern "C" unsigned int sub_14032f6c0(TESObjectREFR* self /* src: GUESS (low) */
             int innerIndex = 1;
             bool isPerformingAction = Actor_GetIsDualCasting(g_pPlayer);
             if (!isPerformingAction) {
-                if (ctx->unk07 != 0) {
+                if (ctx->isLeftHand != 0) {
                     innerIndex = 0;
                 }
             }
@@ -293,7 +293,7 @@ extern "C" unsigned int sub_14032f6c0(TESObjectREFR* self /* src: GUESS (low) */
             int innerIndex = 1;
             bool isPerformingAction = Actor_GetIsDualCasting(g_pPlayer);
             if (!isPerformingAction) {
-                if (ctx->unk07 != 0) {
+                if (ctx->isLeftHand != 0) {
                     innerIndex = 0;
                 }
             }

@@ -73,7 +73,7 @@ static_assert(offsetof(BSImagespaceShaderWaterWadingHeightmap, effectParams) == 
 static_assert(offsetof(BSImagespaceShaderWaterWadingHeightmap, effectTextures) == 0xD0, "BSImagespaceShaderWaterWadingHeightmap layout");
 static_assert(offsetof(BSImagespaceShaderWaterWadingHeightmap, effectInputs) == 0xE8, "BSImagespaceShaderWaterWadingHeightmap layout");
 static_assert(offsetof(BSImagespaceShaderWaterWadingHeightmap, effectOutput) == 0x100, "BSImagespaceShaderWaterWadingHeightmap layout");
-static_assert(offsetof(BSImagespaceShaderWaterWadingHeightmap, unk88) == 0x118, "BSImagespaceShaderWaterWadingHeightmap layout");
+static_assert(offsetof(BSImagespaceShaderWaterWadingHeightmap, usesDynamicResolution) == 0x118, "BSImagespaceShaderWaterWadingHeightmap layout");
 static_assert(offsetof(BSImagespaceShaderWaterWadingHeightmap, pad89) == 0x119, "BSImagespaceShaderWaterWadingHeightmap layout");
 static_assert(offsetof(BSImagespaceShaderWaterWadingHeightmap, pad8A) == 0x11A, "BSImagespaceShaderWaterWadingHeightmap layout");
 static_assert(offsetof(BSImagespaceShaderWaterWadingHeightmap, pad8C) == 0x11C, "BSImagespaceShaderWaterWadingHeightmap layout");

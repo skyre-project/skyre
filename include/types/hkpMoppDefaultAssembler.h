@@ -39,12 +39,12 @@ struct hkpMoppDefaultAssembler : public hkpMoppAssembler {
 
     unsigned char _pad_10[0x8];
     void* unk18;                              // 18
-    void* unk20;                              // 20
+    void* codeGenerator;                      // 20  // src: GUESS (confidence: medium) (code bytes are written into it and its position read)
     void* unk28;                              // 28
     int32_t unk30;                            // 30
     unsigned char _pad_34[0x8];
     int32_t unk3C;                            // 3C
-    int32_t unk40;                            // 40
+    int32_t assembledNodeCount;               // 40  // src: GUESS (confidence: low) (raised per split node, stops when above the limit)
     unsigned char _pad_44[0x1C];
     void* unk60;                              // 60
     int32_t unk68;                            // 68
@@ -59,11 +59,11 @@ static_assert(sizeof(hkpMoppDefaultAssembler) == 0x98, "hkpMoppDefaultAssembler 
 static_assert(offsetof(hkpMoppDefaultAssembler, memSizeAndFlags) == 0x08, "hkpMoppDefaultAssembler layout");
 static_assert(offsetof(hkpMoppDefaultAssembler, referenceCount) == 0x0A, "hkpMoppDefaultAssembler layout");
 static_assert(offsetof(hkpMoppDefaultAssembler, unk18) == 0x18, "hkpMoppDefaultAssembler layout");
-static_assert(offsetof(hkpMoppDefaultAssembler, unk20) == 0x20, "hkpMoppDefaultAssembler layout");
+static_assert(offsetof(hkpMoppDefaultAssembler, codeGenerator) == 0x20, "hkpMoppDefaultAssembler layout");
 static_assert(offsetof(hkpMoppDefaultAssembler, unk28) == 0x28, "hkpMoppDefaultAssembler layout");
 static_assert(offsetof(hkpMoppDefaultAssembler, unk30) == 0x30, "hkpMoppDefaultAssembler layout");
 static_assert(offsetof(hkpMoppDefaultAssembler, unk3C) == 0x3C, "hkpMoppDefaultAssembler layout");
-static_assert(offsetof(hkpMoppDefaultAssembler, unk40) == 0x40, "hkpMoppDefaultAssembler layout");
+static_assert(offsetof(hkpMoppDefaultAssembler, assembledNodeCount) == 0x40, "hkpMoppDefaultAssembler layout");
 static_assert(offsetof(hkpMoppDefaultAssembler, unk60) == 0x60, "hkpMoppDefaultAssembler layout");
 static_assert(offsetof(hkpMoppDefaultAssembler, unk68) == 0x68, "hkpMoppDefaultAssembler layout");
 static_assert(offsetof(hkpMoppDefaultAssembler, unk6C) == 0x6C, "hkpMoppDefaultAssembler layout");

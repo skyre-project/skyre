@@ -29,7 +29,7 @@ extern "C" void sub_1411a2850(long long png, Struct_1411a3740* info, double whit
         return;
     }
     const unsigned int kHasChromaticities = 1 << 2;  // PNG_INFO_cHRM
-    info->unk08 |= kHasChromaticities;
+    info->validChunks |= kHasChromaticities;
     Chromaticities& stored = *(Chromaticities*)info;
     stored.asFloat[0] = (float)whiteX;
     stored.asFloat[1] = (float)whiteY;

@@ -271,7 +271,7 @@ extern "C" char* sub_140c2fc10(Struct_140c2fc10* fatPair /* src: GUESS (medium) 
     MonStart();
     unsigned char fl = ((unsigned char*)agentState)[0xb];
     float distAtT1 = fatPair->unk70;
-    CdBody** slots[2] = {(CdBody**)fatPair, (CdBody**)&fatPair->unk08};
+    CdBody** slots[2] = {(CdBody**)fatPair, (CdBody**)&fatPair->bodyB};
     Struct_140c2fc10_cache* cache = (Struct_140c2fc10_cache*)&agentState->manifold;
     int capsule[2] = {fl & 1, fl & 2};
     int expanded[2] = {fl & 4, fl & 8};
@@ -314,20 +314,20 @@ extern "C" char* sub_140c2fc10(Struct_140c2fc10* fatPair /* src: GUESS (medium) 
             expanded[i] = 1;
             ((unsigned char*)agentState)[0xb] |= (unsigned char)(4 << i);
         }
-        hkGskManifold_cleanup((unsigned char*)cache, (void**)fatPair->unk20, output->unk08);
+        hkGskManifold_cleanup((unsigned char*)cache, (void**)fatPair->contactManager, output->unk08);
         entry[2] = cache->contactPointCount;
     }
 
-    Struct_140c9a890* cin = (Struct_140c9a890*)fatPair->unk18;
+    Struct_140c9a890* cin = (Struct_140c9a890*)fatPair->collisionInput;
     Struct_140c2fc10_cfg* cfg = (Struct_140c2fc10_cfg*)cin->unk70;
     bool done = false;
     int gsk = 0;
     float sepW;
     if (cfg->isContinuousEnabled != 0) {
-        CdBody* ra = (CdBody*)fatPair->unk00;
+        CdBody* ra = (CdBody*)fatPair->bodyA;
         while (ra->parent)
             ra = ra->parent;
-        CdBody* rb = (CdBody*)fatPair->unk08;
+        CdBody* rb = (CdBody*)fatPair->bodyB;
         while (rb->parent)
             rb = rb->parent;
         float fb = ((Struct_140c2fc10_rb*)rb)->allowedPenetration;
@@ -356,9 +356,9 @@ extern "C" char* sub_140c2fc10(Struct_140c2fc10* fatPair /* src: GUESS (medium) 
         goto L72;
     Expand(expanded, slots, entries, saved);
     {
-        CdBody* A = (CdBody*)fatPair->unk00;
-        CdBody* B = (CdBody*)fatPair->unk08;
-        float tol = ((Struct_140c2fc10_unk18*)fatPair->unk18)->tolerance;
+        CdBody* A = (CdBody*)fatPair->bodyA;
+        CdBody* B = (CdBody*)fatPair->bodyB;
+        float tol = ((Struct_140c2fc10_unk18*)fatPair->collisionInput)->tolerance;
         gv.tol = tol;
         Struct_140c2fc10_shA* shA = (Struct_140c2fc10_shA*)A->shape;
         Struct_140c2fc10_shB* shB = (Struct_140c2fc10_shB*)B->shape;
@@ -378,7 +378,7 @@ extern "C" char* sub_140c2fc10(Struct_140c2fc10* fatPair /* src: GUESS (medium) 
             (*(void (**)(char*, unsigned short*, unsigned, __m128*))(*(char**)shB + 0x78))((char*)shB, ids + nA2, cache->vertexCountB, vb);
             ToWorld(vb, (int)cache->vertexCountB - 1, (const __m128*)B->motion);
         }
-        gsk = hkGskManifold_verifyAndGetPoints((unsigned char*)cache, gv.v, 0, (__m128**)output, (int64_t)fatPair->unk20);
+        gsk = hkGskManifold_verifyAndGetPoints((unsigned char*)cache, gv.v, 0, (__m128**)output, (int64_t)fatPair->contactManager);
         if (gsk != 0 && (((unsigned char*)agentState)[0xb] & 0x80)) {
             *(long long*)&output->unk00 += (long long)cache->contactPointCount * -0x30;
             sepW = ((float*)&sep)[3];
@@ -396,9 +396,9 @@ extern "C" char* sub_140c2fc10(Struct_140c2fc10* fatPair /* src: GUESS (medium) 
     }
 
 L47:
-    if (sepW >= ((Struct_140c2fc10_unk18*)fatPair->unk18)->tolerance) {
+    if (sepW >= ((Struct_140c2fc10_unk18*)fatPair->collisionInput)->tolerance) {
         if (cache->contactPointCount)
-            hkGskManifold_cleanup((unsigned char*)cache, (void**)fatPair->unk20, output->unk08);
+            hkGskManifold_cleanup((unsigned char*)cache, (void**)fatPair->contactManager, output->unk08);
     } else {
         if (!done)
             Expand(expanded, slots, entries, saved);

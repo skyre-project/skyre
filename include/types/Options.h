@@ -58,19 +58,19 @@ struct Options : public UI_page {
 
     // flat union member was: const Options_vtbl* vtbl;                     // classhdr: vtable access
 
-    OptionsValueList* unk60;                  // 60  (retail code: OptionsValueList)
-    void* unk68;                              // 68
+    OptionsValueList* pageStack;              // 60  (retail code: OptionsValueList)  // src: GUESS (confidence: medium) (back navigation opens the entry before the last one)
+    void* reportedEntries;                    // 68  // src: GUESS (confidence: low) (vector copied and passed to the entry name report)
     void* unk70;                              // 70
     void* unk78;                              // 78
     void* unk80;                              // 80
-    void* unk88;                              // 88
+    void* selectionImage;                     // 88  // src: GUESS (confidence: medium) (image that receives the rectangle of the selected button)
     UI_Text3* unk90;                          // 90  (retail code: UI_Text3)
     void* unk98;                              // 98
     void* unkA0;                              // A0
-    void* unkA8;                              // A8
-    int64_t unkB0;                            // B0  std::int64_t
+    void* buttonsBegin;                       // A8  // src: GUESS (confidence: medium) (start of the button vector)
+    int64_t buttonsEnd;                       // B0  std::int64_t  // src: GUESS (confidence: medium) (end of the button vector, minus start gives the count)
     void* unkB8;                              // B8
-    int32_t unkC0;                            // C0  std::int32_t
+    int32_t selectedIndex;                    // C0  std::int32_t  // src: GUESS (confidence: medium) (index of the highlighted button)
     uint8_t unkC4[4];                         // C4  std::uint8_t [0x4]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
 
     // ---- class methods (classhdr.py) ----
@@ -109,17 +109,17 @@ static_assert(offsetof(Options, childrenEnd) == 0x40, "Options layout");
 static_assert(offsetof(Options, childrenCapacityEnd) == 0x48, "Options layout");
 static_assert(offsetof(Options, unk50) == 0x50, "Options layout");
 static_assert(offsetof(Options, bottomBar) == 0x58, "Options layout");
-static_assert(offsetof(Options, unk60) == 0x60, "Options layout");
-static_assert(offsetof(Options, unk68) == 0x68, "Options layout");
+static_assert(offsetof(Options, pageStack) == 0x60, "Options layout");
+static_assert(offsetof(Options, reportedEntries) == 0x68, "Options layout");
 static_assert(offsetof(Options, unk70) == 0x70, "Options layout");
 static_assert(offsetof(Options, unk78) == 0x78, "Options layout");
 static_assert(offsetof(Options, unk80) == 0x80, "Options layout");
-static_assert(offsetof(Options, unk88) == 0x88, "Options layout");
+static_assert(offsetof(Options, selectionImage) == 0x88, "Options layout");
 static_assert(offsetof(Options, unk90) == 0x90, "Options layout");
 static_assert(offsetof(Options, unk98) == 0x98, "Options layout");
 static_assert(offsetof(Options, unkA0) == 0xA0, "Options layout");
-static_assert(offsetof(Options, unkA8) == 0xA8, "Options layout");
-static_assert(offsetof(Options, unkB0) == 0xB0, "Options layout");
+static_assert(offsetof(Options, buttonsBegin) == 0xA8, "Options layout");
+static_assert(offsetof(Options, buttonsEnd) == 0xB0, "Options layout");
 static_assert(offsetof(Options, unkB8) == 0xB8, "Options layout");
-static_assert(offsetof(Options, unkC0) == 0xC0, "Options layout");
+static_assert(offsetof(Options, selectedIndex) == 0xC0, "Options layout");
 static_assert(offsetof(Options, unkC4) == 0xC4, "Options layout");

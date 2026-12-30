@@ -25,12 +25,12 @@ extern "C" void* BSPathingLocation_ctor_b6600(void* self, const void* a2);
 
 extern "C" Struct_1411b6600* sub_141203dd0(Struct_1411b6600* obj /* src: GUESS (high) */, Struct_1411b6f20* arLocation /* name src: FO4_PDB */, Struct_141203dd0_aspActionAtNode* aspActionAtNode /* name src: FO4_PDB */, unsigned int* arTangent /* name src: FO4_PDB */) {
     BSPathingLocation_ctor_b6600(obj, arLocation);  // src: GUESS (low)
-    obj->unk30 = (MovementMessageActivateDoor*)aspActionAtNode->unk00;
+    obj->actionAtNode = (MovementMessageActivateDoor*)aspActionAtNode->unk00;
     if (aspActionAtNode->unk00)
         _InterlockedIncrement((volatile long*)&aspActionAtNode->unk00->unk08);
-    obj->unk38 = arTangent[0];
-    obj->unk3C = arTangent[1];
-    obj->unk40 = arTangent[2];
-    obj->unk2B = 0;
+    obj->tangentX = arTangent[0];
+    obj->tangentY = arTangent[1];
+    obj->tangentZ = arTangent[2];
+    obj->clientData = 0;
     return obj;  // src: GUESS (low)
 }

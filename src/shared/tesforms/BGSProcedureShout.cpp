@@ -403,7 +403,7 @@ char BGSProcedureShout::Process(void** args /* src: GUESS (low) */) {
         // Only process levels 1-3 take the dispatch path below.
         if ((unsigned)(guard - 1) <= 2) {
             Struct_14045c650* obj = (Struct_14045c650*)args[0];  // src: GUESS (low)
-            Actor* firstQword = (Actor*)obj->unk00;  // src: GUESS (low)
+            Actor* firstQword = (Actor*)obj->actor;  // src: GUESS (low)
             state = (unsigned long long)obj;
             if (firstQword->currentProcess) {
                 Struct_140483950_ctx* ctx = (Struct_140483950_ctx*)((Struct_140483950_args_b*)args)->execState;  // src: GUESS (low)
@@ -411,7 +411,7 @@ char BGSProcedureShout::Process(void** args /* src: GUESS (low) */) {
                 // Ensure the context's helper is ready before dispatching.
                 if (!helper || !helper->IsValid())
                     ((void (*)(void*, void**))(*(const BGSProcedureShout_vtbl**)this)->InitExecState)(this, args);
-                Struct_140483950_found* found = (Struct_140483950_found*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 4u, (unsigned long long)obj->unk10);  // src: GUESS (low)
+                Struct_140483950_found* found = (Struct_140483950_found*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 4u, (unsigned long long)obj->packageData);  // src: GUESS (low)
                 state = (unsigned long long)found;
                 if (!found || (state = found->flags >> 1, (state & 1) == 0)) {
                     state = ((IAIWorldLocation*)ctx->helper)->IsInSameSpaceAs((void*)firstQword);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -510,20 +510,20 @@ void BGSProcedureShout::ProcessHigh(void* context__p) {
             return;
         }
 
-        if (!state->unk28 && !state->shoutObjectType) {
+        if (!state->shout && !state->shoutObjectType) {
             // Package parameter 1: the shout itself, or the kind of shout to use.
             Opaque_140483b70_shoutRef* shoutRef = (Opaque_140483b70_shoutRef*)((PackageParam*)((void* (*)(void* params, unsigned index, void* package))BGSProcedureBase_ParameterArray_GetParam)(params, 1, package))->dataRef;
             switch (PackageTarget_GetTargType((char*)shoutRef)) {
             case 1: {
                 TESShout* shout = (TESShout*)PackageTarget_GetTargObject((char*)shoutRef);
                 if (shout && ((TESForm*)shout)->formType == 0x77) {
-                    state->unk28 = shout;
+                    state->shout = shout;
                     state->shoutObjectType = TESPackage_GetObjectTypeFromForm(shout);
                 }
                 break;
             }
             case 2:
-                state->unk28 = nullptr;
+                state->shout = nullptr;
                 state->shoutObjectType = PackageTarget_GetTargObjectType((char*)shoutRef);
                 break;
             case 0:
@@ -532,7 +532,7 @@ void BGSProcedureShout::ProcessHigh(void* context__p) {
                 BGSProcessContext_SetNodeFailed((char*)context);
                 break;
             }
-            if (!state->unk28 && !state->shoutObjectType) {
+            if (!state->shout && !state->shoutObjectType) {
                 state->shoutState = kShoutState_NoShoutChosen;
                 Actor_ClearLookAtTarget(actor);
                 AIProcess_SetScriptHeadtrackTarget((char*)process, nullptr);
@@ -585,7 +585,7 @@ void BGSProcedureShout::ProcessHigh(void* context__p) {
                 state->shoutPosition = kShoutPosition_Moving;
             }
 
-            if (!state->unk28 && state->shoutObjectType == 0x1C) {
+            if (!state->shout && state->shoutObjectType == 0x1C) {
                 // Any shout of the actor's own spell list will do.
                 Struct_140483b70_base* base = (Struct_140483b70_base*)actor->data.objectReference;
                 for (unsigned int i = 0;; ++i) {
@@ -594,17 +594,17 @@ void BGSProcedureShout::ProcessHigh(void* context__p) {
                         break;
                     void* shout = ((void**)shouts->shouts)[i];
                     if (TESPackage_FormMatchesPackageObjectType(shout, 0x1C)) {
-                        state->unk28 = (TESShout*)shout;
+                        state->shout = (TESShout*)shout;
                         break;
                     }
                 }
             }
 
-            if (!state->unk28) {
+            if (!state->shout) {
                 state->shoutState = kShoutState_NoShoutFound;
             } else {
                 bool avoidOthers = ParamIsTrue(params, 3, package);
-                actor->SetSelectedPower((long long*)state->unk28);
+                actor->SetSelectedPower((long long*)state->shout);
                 if (lookTarget.p) {
                     if (holdPosition) {
                         // The actor does not turn: count how long the target stays in front of the voice node.
@@ -652,7 +652,7 @@ void BGSProcedureShout::ProcessHigh(void* context__p) {
                     BSPointerHandleManagerInterface_GetSmartPointer(&state->targetHandle, &shoutTarget.p);
                     if (!shoutTarget.p)
                         break;
-                    TESShout* shout = state->unk28;
+                    TESShout* shout = state->shout;
                     MagicCaster* caster = ShoutCaster(actor);
                     if (!caster)
                         break;
@@ -713,7 +713,7 @@ char BGSProcedureShout::ProcessLow(Struct_1404696e0* ctx /* src: GUESS (medium) 
     SKD_FN(1404847a0);
     BGSProcedureShout* self /* src: GUESS (medium) */ = this;
     Struct_14045c650* obj = (Struct_14045c650*)ctx->params;  // src: GUESS (medium)
-    Struct_14046f1f0* vtbl = (Struct_14046f1f0*)obj->unk00;  // src: GUESS (medium)
+    Struct_14046f1f0* vtbl = (Struct_14046f1f0*)obj->actor;  // src: GUESS (medium)
     char result = (char)(unsigned long long)obj;  // src: GUESS (low)
     // a non-null slot at vtbl+0xf8 gates the whole lazy-child path
     if (vtbl->unkF8) {
@@ -721,7 +721,7 @@ char BGSProcedureShout::ProcessLow(Struct_1404696e0* ctx /* src: GUESS (medium) 
         PathingRequestFlee* child = (PathingRequestFlee*)node->location;  // src: GUESS (medium)
         if (!child || !(*(unsigned char (**)(void*))(*(char**)child + 0x90))(child))
             (*(void (**)(void*, void*))(*(char**)self + 0x48))(self, ctx);
-        Struct_1404847a0_found* found = (Struct_1404847a0_found*)((long long (*)(void* self, unsigned int n, void* key))BGSProcedureBase_ParameterArray_GetParam)(&self->parameters, 4u, obj->unk10);  // src: GUESS (medium)
+        Struct_1404847a0_found* found = (Struct_1404847a0_found*)((long long (*)(void* self, unsigned int n, void* key))BGSProcedureBase_ParameterArray_GetParam)(&self->parameters, 4u, obj->packageData);  // src: GUESS (medium)
         if (!found || (result = found->flags >> 1, !(result & 1))) {
             child = (PathingRequestFlee*)node->location;
             result = ((unsigned char (*)(void*, void*))(*(PathingRequestFlee_vtbl**)child)->Write)(child, vtbl);

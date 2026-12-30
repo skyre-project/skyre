@@ -50,11 +50,11 @@ extern "C" void GHashSetBase_setRawCapacity_736a0(Struct_140e6e410* table, long 
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_140e6d690(Struct_140e6e410* self, long long pmemAddr /* src: GUESS (medium) */, Struct_140e6d690_a3* key /* src: GUESS (medium) */, unsigned long long hashValue /* src: GUESS (medium) */) {
-    Struct_140e6e980* unk00 = (Struct_140e6e980*)self->unk00;
+    Struct_140e6e980* unk00 = (Struct_140e6e980*)self->table;
     long long newCapacity;
     if (unk00) {
-        long long unk08 = unk00->unk08;
-        if ((unsigned long long)(5 * (long long)unk00->unk00) <= (unsigned long long)(4 * unk08 + 4))
+        long long unk08 = unk00->sizeMask;
+        if ((unsigned long long)(5 * (long long)unk00->entryCount) <= (unsigned long long)(4 * unk08 + 4))
             goto LABEL_6;
         newCapacity = 2 * unk08 + 2;
     } else {
@@ -62,11 +62,11 @@ extern "C" long long sub_140e6d690(Struct_140e6e410* self, long long pmemAddr /*
     }
     GHashSetBase_setRawCapacity_736a0(self, pmemAddr, newCapacity);
 LABEL_6:;
-    unsigned long long homeSlot = (unsigned long long)(*(long long*)&((Struct_140e6e980*)self->unk00)->unk08) & hashValue;
-    ++*(long long*)self->unk00;
-    Struct_140e6d690_v11* table = (Struct_140e6d690_v11*)self->unk00;
-    long long chainNext = ((Struct_140e6e410_unk00_el*)self->unk00)[homeSlot].unk10;
-    Struct_140e6d690_v13* homeEntry = (Struct_140e6d690_v13*)&((Struct_140e6e410_unk00_el*)self->unk00)[homeSlot];
+    unsigned long long homeSlot = (unsigned long long)(*(long long*)&((Struct_140e6e980*)self->table)->sizeMask) & hashValue;
+    ++*(long long*)self->table;
+    Struct_140e6d690_v11* table = (Struct_140e6d690_v11*)self->table;
+    long long chainNext = ((Struct_140e6e410_unk00_el*)self->table)[homeSlot].unk10;
+    Struct_140e6d690_v13* homeEntry = (Struct_140e6d690_v13*)&((Struct_140e6e410_unk00_el*)self->table)[homeSlot];
     long long result;
     if (chainNext == -2) {
         homeEntry->chainNext = -1;

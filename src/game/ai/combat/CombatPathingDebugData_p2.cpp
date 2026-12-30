@@ -220,16 +220,16 @@ void CombatPathingDebugData::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUES
     }
 
     unsigned count1 = loadBuffer->ReadVarCount();
-    clib::BSTArray<void>* arr1 = &this->unk10;  // src: GUESS (confidence: medium) (read off the code: arr1 -> clib::BSTArray<void>)
+    clib::BSTArray<void>* arr1 = &this->pathSegments;  // src: GUESS (confidence: medium) (read off the code: arr1 -> clib::BSTArray<void>)
     if (!count1) {
         goto set_size_1;
     }
     {
-        unsigned curSize1 = this->unk10.size;
+        unsigned curSize1 = this->pathSegments.size;
         if (count1 == curSize1) {
             goto set_size_1;
         }
-        unsigned cap1 = this->unk10.capacity;
+        unsigned cap1 = this->pathSegments.capacity;
         if (count1 <= cap1) {
             if (count1 >= curSize1) {
                 unsigned diff = count1 - curSize1;
@@ -255,10 +255,10 @@ void CombatPathingDebugData::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUES
             firstOk = BSTArrayHeapAllocator_Reallocate(arr1, count1, curSize1, 0, 0, 0x40);
         }
         if (firstOk) {
-            unsigned s = this->unk10.size;
+            unsigned s = this->pathSegments.size;
             sub_1408e7890(arr1, s, count1 - s);
         set_size_1:
-            this->unk10.size = count1;
+            this->pathSegments.size = count1;
         }
     }
 
@@ -299,16 +299,16 @@ void CombatPathingDebugData::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUES
     }
 
     unsigned count2 = loadBuffer->ReadVarCount();
-    void** arr2 = (void**)&this->unk28;
+    void** arr2 = (void**)&this->pathPoints;
     if (!count2) {
         goto set_size_2;
     }
     {
-        unsigned curSize2 = this->unk28.size;
+        unsigned curSize2 = this->pathPoints.size;
         if (count2 == curSize2) {
             goto set_size_2;
         }
-        unsigned cap2 = this->unk28.capacity;
+        unsigned cap2 = this->pathPoints.capacity;
         if (count2 <= cap2) {
             if (count2 >= curSize2) {
                 unsigned diff = count2 - curSize2;
@@ -332,7 +332,7 @@ void CombatPathingDebugData::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUES
             secondOk = BSTArrayHeapAllocator_Reallocate((clib::BSTArray<void>*)arr2, count2, curSize2, 0, 0, 0x20);
         }
         if (secondOk) {
-            unsigned secondSize = this->unk28.size;
+            unsigned secondSize = this->pathPoints.size;
             unsigned diff = count2 - secondSize;
             uintptr_t off = ((uintptr_t)secondSize << 5) + 0x18;
             if (diff) {
@@ -345,7 +345,7 @@ void CombatPathingDebugData::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUES
                 } while (diff);
             }
         set_size_2:
-            this->unk28.size = count2;
+            this->pathPoints.size = count2;
         }
     }
 

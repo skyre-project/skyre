@@ -888,7 +888,7 @@ void StatsMenu::InterpolateCamera(float factor /* src: GUESS (medium) */) {
 // releases the functor's refcounted result on exit.
 void StatsMenu::GetNodeInfo(long long* outSlot /* src: GUESS (medium) */, long long* outValue /* src: GUESS (medium) */, Struct_1409794f0* recRef /* src: GUESS (medium) */) {
     SKD_FN(1409794f0);
-    Struct_140982010* rec = (Struct_140982010*)recRef->unk00;  // src: GUESS (medium)
+    Struct_140982010* rec = (Struct_140982010*)recRef->statsNode;  // src: GUESS (medium)
     if (rec->unk40 == 0) {
         int base = rec->unk44;  // src: GUESS (low)
         int cnt = rec->unk48;  // src: GUESS (low)
@@ -924,7 +924,7 @@ void StatsMenu::GetNodeInfo(long long* outSlot /* src: GUESS (medium) */, long l
         }
         // perkTree lives at +0x118 of the resolved ActorValueInfo.
         BGSSkillPerkTreeNode* form = ActorValueList_GetActorValueInfo(id)->perkTree;  // src: GUESS (medium)
-        int v = ((Struct_1409794f0_unk00*)recRef->unk00)->unk48;  // src: GUESS (low)
+        int v = ((Struct_1409794f0_unk00*)recRef->statsNode)->unk48;  // src: GUESS (low)
         Query q;  // src: GUESS (low)
         BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor((clib::BSTScatterTable*)&q);
         q.out = 0;

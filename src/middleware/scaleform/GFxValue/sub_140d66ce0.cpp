@@ -214,7 +214,7 @@ extern "C" unsigned int sub_140d66ce0(GFxSprite* self, int id, GASValue* val, un
         case 0x25: {
             GFxASCharacter* obj = GASValue_ToASCharacter(newVal, getRoot((char*)self));
             typedef int (*ClassIdFn2)(void*);
-            if (obj && ((ClassIdFn2)((void**)obj->unk98)[0x10 / 8])(&obj->unk98) == 2) {
+            if (obj && ((ClassIdFn2)((void**)obj->objectInterface)[0x10 / 8])(&obj->objectInterface) == 2) {
                 GFxSprite_SetHitArea(self, obj);
                 break;
             }

@@ -10,8 +10,8 @@
 
 
 struct Struct_1409794f0 {
-    void* unk00;                              // 00
+    void* statsNode;                          // 00  // src: GUESS (confidence: medium) (ref-counted node of the skill tree)
 };
 
 static_assert(sizeof(Struct_1409794f0) == 0x8, "Struct_1409794f0 layout");
-static_assert(offsetof(Struct_1409794f0, unk00) == 0x00, "Struct_1409794f0 layout");
+static_assert(offsetof(Struct_1409794f0, statsNode) == 0x00, "Struct_1409794f0 layout");

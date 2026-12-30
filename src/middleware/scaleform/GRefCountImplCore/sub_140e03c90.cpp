@@ -27,7 +27,7 @@ extern "C" void* sub_140e03c90(GFxLineStyle* self /* src: GUESS (medium) */, GFx
                 RefCountImpl_Release(unk08);
         }
         if ((unsigned int)complexFill->pImage == 0) {
-            char* unk18 = (char*)complexFill->unk18;
+            char* unk18 = (char*)complexFill->imageResource;
             if (unk18)
                 GFxResource_Release_07fb0((void**)unk18);
         }

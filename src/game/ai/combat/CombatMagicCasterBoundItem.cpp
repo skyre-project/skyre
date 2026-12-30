@@ -219,7 +219,7 @@ bool CombatMagicCasterBoundItem::CheckShouldEquip(CombatController* apCombatCont
                     unsigned rangeAux = 0;  // src: GUESS (low)
                     float maxRange = 0.0f;  // src: GUESS (low)
                     CombatUtilities_CalculateItemRanges(handleTarget, weapon, &rangeAux, &maxRange, weaponExtra);
-                    if (owner->unk1B0 < *(float*)fCombatMagicBoundItemDistance + maxRange)
+                    if (owner->targetDistance < *(float*)fCombatMagicBoundItemDistance + maxRange)
                         result = CombatController_IsTargetReachable(apCombatController, maxRange) != 0;
                 }
             }

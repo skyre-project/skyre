@@ -63,7 +63,7 @@ extern "C" long long sub_140586cf0(MarketplaceContentRecord* self /* src: GUESS 
     BSString_Set_0d710(&key.s1, str1, 0);
     key.s2.p = 0;
     key.s2.n = 0;
-    const char* str2 = (const char*)self->unkE8;  // src: GUESS (medium) second key string
+    const char* str2 = (const char*)self->contentId;  // src: GUESS (medium) second key string
     if (!str2) str2 = str_Empty_19;
     BSString_Set_0d710(&key.s2, str2, 0);
 

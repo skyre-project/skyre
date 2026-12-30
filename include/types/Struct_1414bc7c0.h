@@ -10,14 +10,14 @@
 
 
 struct Struct_1414bc7c0 {
-    void* unk00;                              // 00
+    void* stackEntries;                       // 00  // src: GUESS (confidence: medium) (array of suspended stack entries)
     uint32_t unk08;                           // 08  std::uint32_t
     unsigned char _pad_C[0x4];
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t stackEntryCount;                 // 10  std::uint32_t  // src: GUESS (confidence: medium) (number of entries walked in the stack array)
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(Struct_1414bc7c0) == 0x18, "Struct_1414bc7c0 layout");
-static_assert(offsetof(Struct_1414bc7c0, unk00) == 0x00, "Struct_1414bc7c0 layout");
+static_assert(offsetof(Struct_1414bc7c0, stackEntries) == 0x00, "Struct_1414bc7c0 layout");
 static_assert(offsetof(Struct_1414bc7c0, unk08) == 0x08, "Struct_1414bc7c0 layout");
-static_assert(offsetof(Struct_1414bc7c0, unk10) == 0x10, "Struct_1414bc7c0 layout");
+static_assert(offsetof(Struct_1414bc7c0, stackEntryCount) == 0x10, "Struct_1414bc7c0 layout");

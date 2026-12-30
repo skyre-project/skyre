@@ -10,19 +10,19 @@
 
 
 struct Struct_1409bfad0 {
-    uint64_t unk00;                           // 00  std::uint64_t
+    uint64_t key;                             // 00  std::uint64_t  // src: GUESS (confidence: medium) (compared with the searched key)
     int32_t unk08;                            // 08  std::int32_t
     unsigned char _pad_C[0x4];
-    void* unk10;                              // 10
+    void* scriptObject;                       // 10  // src: GUESS (confidence: low) (script object held by the entry)
     void* unk18;                              // 18
     void* unk20;                              // 20
-    Struct_1409bfad0* unk28;                  // 28
+    Struct_1409bfad0* next;                   // 28  // src: GUESS (confidence: medium) (next entry of the hash chain)
 };
 
 static_assert(sizeof(Struct_1409bfad0) == 0x30, "Struct_1409bfad0 layout");
-static_assert(offsetof(Struct_1409bfad0, unk00) == 0x00, "Struct_1409bfad0 layout");
+static_assert(offsetof(Struct_1409bfad0, key) == 0x00, "Struct_1409bfad0 layout");
 static_assert(offsetof(Struct_1409bfad0, unk08) == 0x08, "Struct_1409bfad0 layout");
-static_assert(offsetof(Struct_1409bfad0, unk10) == 0x10, "Struct_1409bfad0 layout");
+static_assert(offsetof(Struct_1409bfad0, scriptObject) == 0x10, "Struct_1409bfad0 layout");
 static_assert(offsetof(Struct_1409bfad0, unk18) == 0x18, "Struct_1409bfad0 layout");
 static_assert(offsetof(Struct_1409bfad0, unk20) == 0x20, "Struct_1409bfad0 layout");
-static_assert(offsetof(Struct_1409bfad0, unk28) == 0x28, "Struct_1409bfad0 layout");
+static_assert(offsetof(Struct_1409bfad0, next) == 0x28, "Struct_1409bfad0 layout");

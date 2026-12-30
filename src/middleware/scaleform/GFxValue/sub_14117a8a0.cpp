@@ -13,5 +13,5 @@ extern "C" long long sub_14117a8a0(Struct_14117a8a0* self /* src: GUESS (medium)
     long long* arguments = 0;
     unsigned int argCount = (*(unsigned int (**)(void*, long long**))(*(char**)fxResponseArgs + 8))(fxResponseArgs, &arguments);
     GFxValue_assign(arguments, (long long*)self);
-    return GFxMovieView_InvokeNoReturn(self->unk20, str_respond, arguments, argCount);
+    return GFxMovieView_InvokeNoReturn(self->movieView, str_respond, arguments, argCount);
 }

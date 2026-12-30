@@ -31,21 +31,21 @@ extern "C" char sub_140e43a80(BSScaleformTokenScanner* self /* src: GUESS (high)
     if ((self->tokenType) != 4)
         return 0;
     GFxSGMLParser_wchar_t_ParseName(self, outStart, outLen);
-    if (self->unk28 != 0x3e) {
+    if (self->charCode != 0x3e) {
         (self->tokenType) = 1;
         return 0;
     }
     (self->tokenType) = 0x8004;
     bool flag2c = self->currentChar == 0;  // src: GUESS (low) -- byte at +0x2c gates the escape branch
-    unsigned short* tokenCursor = (unsigned short*)self->unk18;  // src: GUESS (medium) -- 16-bit token cursor
-    self->unk10 = tokenCursor;
+    unsigned short* tokenCursor = (unsigned short*)self->nextCursor;  // src: GUESS (medium) -- 16-bit token cursor
+    self->cursor = tokenCursor;
     if (flag2c || *tokenCursor != 0x26) {
-        if ((unsigned long long)tokenCursor < (unsigned long long)self->unk20) {
-            self->unk28 = *tokenCursor;
-            self->unk18 = tokenCursor + 1;
+        if ((unsigned long long)tokenCursor < (unsigned long long)self->inputEnd) {
+            self->charCode = *tokenCursor;
+            self->nextCursor = tokenCursor + 1;
         }
         return 1;
     }
-    ParseXMLCharacterReference(&self->unk10);
+    ParseXMLCharacterReference(&self->cursor);
     return 1;
 }

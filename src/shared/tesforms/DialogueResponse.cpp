@@ -124,8 +124,8 @@ char* DialogueResponse::Construct(TESTopic* ctx /* src: GUESS (low) */, TESTopic
     (*(long long*)&self->voice.data) = 0;
     if (srcDesc) {
         BSString_Set_0d710(self, (const char*)sub_1403eccf0(srcDesc), 0);
-        (*(int*)&self->animFaceArchType) = srcDesc->unk00;
-        (*(int*)&self->percent) = srcDesc->unk04;
+        (*(int*)&self->animFaceArchType) = srcDesc->animFaceArchType;
+        (*(int*)&self->percent) = srcDesc->percent;
         Struct_1405ed020_ownerObj* ownerObj;  // src: GUESS (low)
         if (!topicInfo || !sub_1405ed570(topicInfo) || (ownerObj = (Struct_1405ed020_ownerObj*)sub_1405ed570(topicInfo), (owner = (TESForm*)((TESBoundObject*)ownerObj)->GetObjectVoiceType()) == nullptr)) {
             if (refr) {
@@ -139,9 +139,9 @@ char* DialogueResponse::Construct(TESTopic* ctx /* src: GUESS (low) */, TESTopic
         BSFixedString_write(&(*(long long*)&self->voice.data), buf);
         (*(long long*)&self->speakerIdle) = (long long)srcDesc->unk30;
         (*(long long*)&self->listenIdle) = (long long)srcDesc->unk38;
-        (*(long long*)&self->voiceSound) = (long long)srcDesc->unk18;
+        (*(long long*)&self->voiceSound) = (long long)srcDesc->voiceSound;
         (*(char*)&self->soundLip) = (topicInfo->data.flags & 0x800) == 0;
-        (*(char*)&self->useEmotion) = srcDesc->unk20;
+        (*(char*)&self->useEmotion) = srcDesc->useEmotion;
     } else {
         (*(long long*)&self->speakerIdle) = 0;
         (*(long long*)&self->listenIdle) = 0;

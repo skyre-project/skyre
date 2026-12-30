@@ -37,13 +37,13 @@ extern "C" void sub_140a67fa0(Struct_140a6aac0* obj /* src: GUESS (medium) */) {
     }
     BSTArrayBase_dtor_e0ca0(&self->secondCount);
     BSTArrayHeapAllocator_dtor(&self->secondBuffer);
-    if (self_->unk10) {
+    if (self_->entries) {
         BSTArrayHeapAllocator_Deallocate(&self->firstBuffer);
-        self_->unk20 = 0;
+        self_->entryCount = 0;
     }
     BSTArrayBase_dtor_e0ca0(&self->firstCount);
     BSTArrayHeapAllocator_dtor(&self->firstBuffer);
-    Struct_140a6caa0* child = (Struct_140a6caa0*)*(void**)&self_->unk08;  // src: GUESS (medium)
+    Struct_140a6caa0* child = (Struct_140a6caa0*)*(void**)&self_->contentCatalog;  // src: GUESS (medium)
     if (child) {
         sub_140a6cb10(child);
         operator_delete_sized(child, 0x130u);

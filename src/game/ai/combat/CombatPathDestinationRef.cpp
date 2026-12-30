@@ -246,7 +246,7 @@ uint8_t CombatPathDestinationRef::UpdateRef(CombatPathT* srcRec /* src: GUESS (l
         bool gotPos = false;
         if (state->refHandle == obj1->currentCombatTarget) {
             CombatController* combatCtrl = obj1->combatController;
-            if (((CombatState*)combatCtrl->state)->unk07 == 0) {
+            if (((CombatState*)combatCtrl->state)->isTargetVisible == 0) {
                 if (obj2->formType == FormType::kActorCharacter) {
                     optRef = (Actor*)obj2;
                 }

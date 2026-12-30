@@ -295,7 +295,7 @@ __forceinline void SetTexelSize(ImageSpaceShaderParam* params, int index, const 
     params->SetPixelConstant(index, 1.0f / (float)size.width, 1.0f / (float)size.height, 0.0f, 0.0f);
 }
 __forceinline void Draw(ImageSpaceEffect* effect, BSTriShape* screen, ImageSpaceShaderParam* params) {
-    effect->unk88 = false;
+    effect->usesDynamicResolution = false;
     effect->Render(screen, (ImageSpaceEffectParam*)params);
 }
 
@@ -392,9 +392,9 @@ void ImageSpaceEffectHDR::Render(BSTriShape* screen, ImageSpaceEffectParam* para
     blur->SetEffectTexture(1, smallScene.Ref(), kNearest);
     blur->SetEffectTexture(2, blurSwap.Ref(), kNearest);
     blur->SetEffectTexture(3, g_ImageSpaceEffectHDR_data, kNearest);
-    const bool oldFlag = blur->unk88;
+    const bool oldFlag = blur->usesDynamicResolution;
     Draw(blur, screen, params);
-    blur->unk88 = oldFlag;
+    blur->usesDynamicResolution = oldFlag;
 
     const int last = ImageSpaceManager_pInstance->data.modData.data[0] > 0.0f ? kBlendAndFade : kBlend;
     ImageSpaceEffect* const blend = EffectOf(this, last);

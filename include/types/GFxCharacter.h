@@ -82,8 +82,8 @@ struct GFxCharacter {
     float unk50;                              // 50
     unsigned char _pad_54[0x4];
     unsigned char Matrix_1[0x10];                      // 58
-    float unk68;                              // 68
-    float unk6C;                              // 6C
+    float matrixScaleY;                       // 68  // src: GUESS (confidence: medium) (factor of y in the y row of the matrix)
+    float matrixTranslateY;                   // 6C  // src: GUESS (confidence: medium) (added last in the y row of the matrix)
     GMatrix3DNewable* pMatrix3D_1;            // 70  // src: SCALEFORM_SDK +0x70 (old: unk70)
     GMatrix3DNewable* pPerspectiveMatrix3D;   // 78  // src: SCALEFORM_SDK +0x78 (old: unk78)
     GMatrix3DNewable* pViewMatrix3D;          // 80  // src: SCALEFORM_SDK +0x80 (old: unk80)
@@ -107,8 +107,8 @@ static_assert(offsetof(GFxCharacter, pParent) == 0x30, "GFxCharacter layout");
 static_assert(offsetof(GFxCharacter, ColorTransform) == 0x38, "GFxCharacter layout");
 static_assert(offsetof(GFxCharacter, unk50) == 0x50, "GFxCharacter layout");
 static_assert(offsetof(GFxCharacter, Matrix_1) == 0x58, "GFxCharacter layout");
-static_assert(offsetof(GFxCharacter, unk68) == 0x68, "GFxCharacter layout");
-static_assert(offsetof(GFxCharacter, unk6C) == 0x6C, "GFxCharacter layout");
+static_assert(offsetof(GFxCharacter, matrixScaleY) == 0x68, "GFxCharacter layout");
+static_assert(offsetof(GFxCharacter, matrixTranslateY) == 0x6C, "GFxCharacter layout");
 static_assert(offsetof(GFxCharacter, pMatrix3D_1) == 0x70, "GFxCharacter layout");
 static_assert(offsetof(GFxCharacter, pPerspectiveMatrix3D) == 0x78, "GFxCharacter layout");
 static_assert(offsetof(GFxCharacter, pViewMatrix3D) == 0x80, "GFxCharacter layout");

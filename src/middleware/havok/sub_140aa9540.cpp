@@ -18,6 +18,6 @@ extern "C" void sub_140aa9540(Struct_140aa89f0* mem, void* string, hkStatisticsC
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = Value->heap;
         int allocatedSize = obj->getAllocatedSize(string, stringSize);
-        collector->addChunk(1, (const char*)mem->unk00, string, stringSize, allocatedSize);
+        collector->addChunk(1, (const char*)mem->name, string, stringSize, allocatedSize);
     }
 }

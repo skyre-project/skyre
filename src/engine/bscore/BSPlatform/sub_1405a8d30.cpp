@@ -21,11 +21,11 @@ struct Tmp {
 }
 
 extern "C" char sub_1405a8d30(Struct_140575800* self /* src: GUESS (medium) */) {
-    Struct_140593320* payload = self->unk00;  // src: GUESS (low) first field is a record pointer
-    int tag = payload->unk18;  // src: GUESS (medium) tag at +0x18 selects the case
+    Struct_140593320* payload = self->response;  // src: GUESS (low) first field is a record pointer
+    int tag = payload->resultCode;  // src: GUESS (medium) tag at +0x18 selects the case
     if (tag == 0x4B || tag == 0x31 || tag == 2) {
         // drop one strong ref; last strong ref releases the object, last weak ref frees the block
-        volatile long* refBlock = (volatile long*)self->unk08;  // src: GUESS (medium) refcount block, counters at +8/+12
+        volatile long* refBlock = (volatile long*)self->controlBlock;  // src: GUESS (medium) refcount block, counters at +8/+12
         if (refBlock) {
             if (_InterlockedExchangeAdd(refBlock + 2, -1) == 1) {
                 (*(void (**)(void*))(*(char**)refBlock))((void*)refBlock);
@@ -37,8 +37,8 @@ extern "C" char sub_1405a8d30(Struct_140575800* self /* src: GUESS (medium) */) 
     }
     if (!tag) {
         const char* name = str_Empty_19;  // src: GUESS (medium) default name when none is stored
-        if (payload->unk08)
-            name = (const char*)payload->unk08;
+        if (payload->contentName)
+            name = (const char*)payload->contentName;
         Tmp nameTmp(name);  // src: GUESS (medium) temporary name wrapper
         sub_140589030(&nameTmp, 0);
     }

@@ -219,20 +219,20 @@ extern "C" unsigned int sub_140d32800(GFxASCharacter* self, Struct_140d32800_a2*
         index = 1;
     }
     Struct_140d32800_v83* handlerName;
-    GASValueProperty_delete_27890(id, (unsigned long long*)&handlerName, (char**)&object->unkF0);
+    GASValueProperty_delete_27890(id, (unsigned long long*)&handlerName, (char**)&object->stringContext);
     Struct_140d32800_v83* obj83 = handlerName;
     if (obj83->length != 0 &&
-        ((char (*)(void*, void*, void*, void*))((void**)self->unk98)[0x58 / 8])(&self->unk98, &object->unkF0, &handlerName, &eventVal)) {
+        ((char (*)(void*, void*, void*, void*))((void**)self->objectInterface)[0x58 / 8])(&self->objectInterface, &object->stringContext, &handlerName, &eventVal)) {
         if (eventVal.type == 9) {
             Val propVal;
             propVal.type = 0;
-            GASValue_GetPropertyValue((unsigned char*)&eventVal, (char*)object, &self->unk98, (unsigned char*)&propVal);
+            GASValue_GetPropertyValue((unsigned char*)&eventVal, (char*)object, &self->objectInterface, (unsigned char*)&propVal);
             GASValue_assign((unsigned char*)&eventVal, (unsigned char*)&propVal);
             GASValue_dtor(&propVal);
         }
         if (eventVal.type != 1) {
             unsigned char c = id->extraArgCount;
-            if (((Struct_140d32800_unkF0*)object->unkF0)->gfxExtensions == 1) {
+            if (((Struct_140d32800_unkF0*)object->stringContext)->gfxExtensions == 1) {
                 bool ok = true;
                 if (c) {
                     RefPair p;
@@ -255,7 +255,7 @@ extern "C" unsigned int sub_140d32800(GFxASCharacter* self, Struct_140d32800_a2*
                         GFxLogBase_LogAction((long long)object, "\n!!! ExecuteEvent started '%s' = %p for %s\n", handlerName->text, *r, x);
                         destroyPair(p);
                     }
-                    char* unk10 = (char*)&object->unk10;
+                    char* unk10 = (char*)&object->stackTop;
                     pushVal((char*)object, id->asciiCode);
                     unsigned int e = *(unsigned int*)id;
                     bool group1 = (e == 0x2000 || e == 0x4000 || e == 0x8000 || e == 0x10000 || e == 0x400000 || e == 0x800000);
@@ -272,14 +272,14 @@ extern "C" unsigned int sub_140d32800(GFxASCharacter* self, Struct_140d32800_a2*
                     }
                     pushVal((char*)object, id->index);
                     int remaining = keyboardIndex + 1;
-                    GAS_Invoke_26750(&eventVal, 0, (long long)&self->unk98, (long long)object, remaining,
-                                     (int)(((long long)object->unk10 - (long long)object->unk18) >> 5) + -0x20 +
+                    GAS_Invoke_26750(&eventVal, 0, (long long)&self->objectInterface, (long long)object, remaining,
+                                     (int)(((long long)object->stackTop - (long long)object->stackPageStart) >> 5) + -0x20 +
                                          (int)(object->unk38 << 5),
                                      handlerName->text);
                     do {
                         GASValue_dtor(*(void**)unk10);
                         *(long long*)unk10 -= 0x20;
-                        if ((unsigned long long)object->unk10 < (unsigned long long)object->unk18) GASPagedStack_GASValue_32_PopPage(&object->unk10);
+                        if ((unsigned long long)object->stackTop < (unsigned long long)object->stackPageStart) GASPagedStack_GASValue_32_PopPage(&object->stackTop);
                         --remaining;
                     } while (remaining);
                     if (GASEnvironment_IsVerboseAction(object)) {
@@ -303,8 +303,8 @@ extern "C" unsigned int sub_140d32800(GFxASCharacter* self, Struct_140d32800_a2*
                     GFxLogBase_LogAction((long long)object, "\n!!! ExecuteEvent started '%s' = %p for %s\n", handlerName->text, *r, x);
                     destroyPair(p);
                 }
-                GAS_Invoke_26750(&eventVal, 0, (long long)&self->unk98, (long long)object, 0,
-                                 (int)(((long long)object->unk10 - (long long)object->unk18) >> 5) +
+                GAS_Invoke_26750(&eventVal, 0, (long long)&self->objectInterface, (long long)object, 0,
+                                 (int)(((long long)object->stackTop - (long long)object->stackPageStart) >> 5) +
                                      (int)((object->unk38 << 5) - 0x1f),
                                  0);
                 if (GASEnvironment_IsVerboseAction(object)) {

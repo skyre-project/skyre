@@ -20,7 +20,7 @@ extern "C" __declspec(align(16)) char DAT_1419ba670[];
 // Walks the node list at self+0x30, stamps a 16-byte constant at node+0x40, and calls sub_141140480 per node.
 extern "C" char sub_141141580(hkgpMesh* mesh /* src: GUESS (medium) */) {
     char result;
-    Struct_141141580_i* i = (Struct_141141580_i*)mesh->unk30;
+    Struct_141141580_i* i = (Struct_141141580_i*)mesh->firstFace;
     for (; i; i = (Struct_141141580_i*)i->unk00) {
         *(__m128*)&i->unk40 = *(__m128*)kVec4_Zero_copy2;
         result = hkgpMesh_updatePlane((char*)mesh, (char*)i);

@@ -11,8 +11,8 @@
 
 struct Struct_1415c5d40 {
     unsigned char _pad_0[0x60];
-    void* unk60;                              // 60
-    void* unk68;                              // 68
+    void* uiManager;                          // 60  // src: GUESS (confidence: low) (holder of the load order that is refreshed and applied)
+    void* item;                               // 68  // src: GUESS (confidence: medium) (marketplace item shown, with description, sent in events)
     void* unk70;                              // 70
     unsigned char _pad_78[0x1A];
     char unk92;                               // 92
@@ -28,8 +28,8 @@ struct Struct_1415c5d40 {
 };
 
 static_assert(sizeof(Struct_1415c5d40) == 0x210, "Struct_1415c5d40 layout");
-static_assert(offsetof(Struct_1415c5d40, unk60) == 0x60, "Struct_1415c5d40 layout");
-static_assert(offsetof(Struct_1415c5d40, unk68) == 0x68, "Struct_1415c5d40 layout");
+static_assert(offsetof(Struct_1415c5d40, uiManager) == 0x60, "Struct_1415c5d40 layout");
+static_assert(offsetof(Struct_1415c5d40, item) == 0x68, "Struct_1415c5d40 layout");
 static_assert(offsetof(Struct_1415c5d40, unk70) == 0x70, "Struct_1415c5d40 layout");
 static_assert(offsetof(Struct_1415c5d40, unk92) == 0x92, "Struct_1415c5d40 layout");
 static_assert(offsetof(Struct_1415c5d40, unk100) == 0x100, "Struct_1415c5d40 layout");

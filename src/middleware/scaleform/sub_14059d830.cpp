@@ -34,7 +34,7 @@ extern "C" SynchronizedQueue* sub_14059d830(SynchronizedQueue* self /* src: GUES
     char* tls = (char*)__readgsqword(0x58);
     int* p = (int*)(((char**)tls)[(unsigned long long)g_tls_index] + 0x768);
     TagScope ts(p);
-    self->unk30 = 0;
+    self->itemCount = 0;
     if (MemoryManager_Instance_uiinitFence != 2)
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void** node = (void**)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x10, 0, 0);

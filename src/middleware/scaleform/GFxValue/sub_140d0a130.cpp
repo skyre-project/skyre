@@ -70,15 +70,15 @@ extern "C" void** sub_140d0a130(GASStringManager* self /* src: GUESS (medium) */
     if (tbl != 0) {
         unsigned long long idx = tbl->unk08 & (unsigned long long)(uVar1 & 0xffffff);
         Struct_140cf4d20* slot = (Struct_140cf4d20*)&((Struct_140d091b0_unk10_el*)tbl)[(idx + 1)];
-        if ((unsigned long long)slot->unk00 != 0xfffffffffffffffeULL &&
+        if ((unsigned long long)slot->chars != 0xfffffffffffffffeULL &&
             ((unsigned long long)*(unsigned*)&slot->unk08->unk14 & tbl->unk08) == idx) {
             unsigned long long cur = idx;
             Struct_140cf4d20* ent;
             while (ent = slot->unk08,
                    ((unsigned long long)ent->unk14 & tbl->unk08) != idx ||
                        ent->unk18 != (unsigned)len ||
-                       strncmp((char*)ent->unk00, str, len) != 0) {
-                cur = (unsigned long long)slot->unk00;
+                       strncmp((char*)ent->chars, str, len) != 0) {
+                cur = (unsigned long long)slot->chars;
                 if (cur == 0xffffffffffffffffULL) goto insert;
                 tbl = (Struct_140d09ca0*)self->StringSet;
                 slot = (Struct_140cf4d20*)&((Struct_140d091b0_unk10_el*)tbl)[(cur + 1)];
@@ -118,9 +118,9 @@ done:
             memcpy(buf, str, len);
             *((char*)buf + len) = 0;
         }
-        *(void**)&node->unk00 = buf;
+        *(void**)&node->chars = buf;
         if (buf != 0) {
-            node->unk10 = 0;
+            node->refCount = 0;
             node->unk18 = (int)len;
             node->unk14 = uVar1 & 0xffffff;
             node->unk08 = 0;

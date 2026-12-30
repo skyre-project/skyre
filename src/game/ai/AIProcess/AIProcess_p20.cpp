@@ -360,7 +360,7 @@ unsigned char AIProcess::ProcessGreet_High(Actor* actor /* src: GUESS (high) */,
     if (highData) {
         Struct_1406f5f90* highTask = highData->lipSynchAnimHandle;  // src: GUESS (low)
         if (highTask) {
-            if ((((highTask->unk0C & 0x70000000u) + 0xf0000000u) & 0xefffffffu) == 0) {
+            if ((((highTask->stateAndRefCount & 0x70000000u) + 0xf0000000u) & 0xefffffffu) == 0) {
                 result = 1;
                 done = true;
             } else {
@@ -383,8 +383,8 @@ unsigned char AIProcess::ProcessGreet_High(Actor* actor /* src: GUESS (high) */,
             HighProcessData* highPtr = this->high;  // src: GUESS (medium)
             Struct_1406f5f90* highTask;  // src: GUESS (low) [retyped highTask -> Struct_1406f5f90: GUESS (confidence: low), read off the code]
             bool invalid = !highPtr || (highTask = (Struct_1406f5f90*)(*(char**)&highPtr->lipSynchAnimHandle)) == 0 ||  // src: GUESS (low)
-                           ((((highTask->unk0C & 0x70000000u) + 0xd0000000u) & 0xefffffffu) != 0) ||
-                           (highTask = (Struct_1406f5f90*)(*(char**)&highPtr->lipSynchAnimHandle)) == 0 || (char*)highTask->unk28 == (char*)package;  // src: GUESS (low)
+                           ((((highTask->stateAndRefCount & 0x70000000u) + 0xd0000000u) & 0xefffffffu) != 0) ||
+                           (highTask = (Struct_1406f5f90*)(*(char**)&highPtr->lipSynchAnimHandle)) == 0 || (char*)highTask->lipAnim == (char*)package;  // src: GUESS (low)
             if (invalid) {
                 if (AIProcess_GetLipFileFailed(this)) skipToMain = true;
             } else {

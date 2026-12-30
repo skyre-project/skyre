@@ -11,10 +11,10 @@
 
 struct Struct_140474d60 {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
-    void* unk10;                              // 10
+    void* hoverLocation;                      // 08  // src: GUESS (confidence: medium) (world location whose coordinates are the hover target)
+    void* pathRequest;                        // 10  // src: GUESS (confidence: medium) (compared with the current movement request of the actor)
 };
 
 static_assert(sizeof(Struct_140474d60) == 0x18, "Struct_140474d60 layout");
-static_assert(offsetof(Struct_140474d60, unk08) == 0x08, "Struct_140474d60 layout");
-static_assert(offsetof(Struct_140474d60, unk10) == 0x10, "Struct_140474d60 layout");
+static_assert(offsetof(Struct_140474d60, hoverLocation) == 0x08, "Struct_140474d60 layout");
+static_assert(offsetof(Struct_140474d60, pathRequest) == 0x10, "Struct_140474d60 layout");

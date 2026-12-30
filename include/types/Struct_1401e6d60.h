@@ -15,10 +15,10 @@ struct Struct_1401e6d60 {
     int32_t unk0C;                            // 0C  std::int32_t
     void* unk10;                              // 10
     unsigned char _pad_18[0x10];
-    Struct_1401e3350* unk28;                  // 28  (retail code: Struct_1401e3350)
+    Struct_1401e3350* entries;                // 28  (retail code: Struct_1401e3350)  // src: GUESS (confidence: medium) (entry memory of the form map, freed on teardown)
 };
 
 static_assert(sizeof(Struct_1401e6d60) == 0x30, "Struct_1401e6d60 layout");
 static_assert(offsetof(Struct_1401e6d60, unk0C) == 0x0C, "Struct_1401e6d60 layout");
 static_assert(offsetof(Struct_1401e6d60, unk10) == 0x10, "Struct_1401e6d60 layout");
-static_assert(offsetof(Struct_1401e6d60, unk28) == 0x28, "Struct_1401e6d60 layout");
+static_assert(offsetof(Struct_1401e6d60, entries) == 0x28, "Struct_1401e6d60 layout");

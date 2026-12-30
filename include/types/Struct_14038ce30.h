@@ -10,14 +10,14 @@
 
 
 struct Struct_14038ce30 {
-    void* unk00;                              // 00
+    void* entries;                            // 00  // src: GUESS (confidence: medium) (array memory of the pointers)
     uint32_t unk08;                           // 08  std::uint32_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     unsigned char _pad_C[0x4];
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t entryCount;                      // 10  std::uint32_t  // src: GUESS (confidence: medium) (number of pointers in the array)
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(Struct_14038ce30) == 0x18, "Struct_14038ce30 layout");
-static_assert(offsetof(Struct_14038ce30, unk00) == 0x00, "Struct_14038ce30 layout");
+static_assert(offsetof(Struct_14038ce30, entries) == 0x00, "Struct_14038ce30 layout");
 static_assert(offsetof(Struct_14038ce30, unk08) == 0x08, "Struct_14038ce30 layout");
-static_assert(offsetof(Struct_14038ce30, unk10) == 0x10, "Struct_14038ce30 layout");
+static_assert(offsetof(Struct_14038ce30, entryCount) == 0x10, "Struct_14038ce30 layout");

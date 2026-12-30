@@ -1439,7 +1439,7 @@ bool TESQuest::Load(TESFile* mod) {
                     if (o) o = TESQuestStageItem_ctor(o);
                     logEntry = (Struct_1403e1f60*)o;
                     TESQuestStageItem_Load(o, mod);
-                    logEntry->unk15 = idx++;
+                    logEntry->itemIndex = idx++;
                     Struct_1403ce9d0_last* last = (Struct_1403ce9d0_last*)&stage->logEntries;
                     for (char** i = (char**)stage->nextLogEntry; i; i = (char**)i[1])
                         last = (Struct_1403ce9d0_last*)i;
@@ -2855,7 +2855,7 @@ void TESQuest::RemoveTypedListEntry(Struct_1403dab70* entry /* src: GUESS (mediu
         Struct_14038ce30* list = (Struct_14038ce30*)::TESQuest_GetTopicArray(this, listKind, entry->unk38);  // src: GUESS (medium)
         Struct_14038ce30* listCopy = list;  // src: GUESS (medium)
         if (list) {
-            unsigned int count = list->unk10;  // src: GUESS (medium)
+            unsigned int count = list->entryCount;  // src: GUESS (medium)
             unsigned int i = 0;  // src: GUESS (high)
             int foundIdx = -1;  // src: GUESS (medium)
             if (count) {
@@ -2864,20 +2864,20 @@ void TESQuest::RemoveTypedListEntry(Struct_1403dab70* entry /* src: GUESS (mediu
                     if (foundIdx != -1) break;
                     foundIdx = i;
                     s64 idx = i++;  // src: GUESS (medium)
-                    if (((void**)list->unk00)[idx] != entry) foundIdx = -1;
+                    if (((void**)list->entries)[idx] != entry) foundIdx = -1;
                 } while (i < count);
                 if (foundIdx > -1) {
-                    Opaque_1403dab70_data* data = (Opaque_1403dab70_data*)list->unk00;  // src: GUESS (medium)
+                    Opaque_1403dab70_data* data = (Opaque_1403dab70_data*)list->entries;  // src: GUESS (medium)
                     if (count == 1) {
-                        if (data) list->unk10 = 0;
+                        if (data) list->entryCount = 0;
                     } else {
-                        BSTArrayBase_MoveItems(&list->unk10, (char*)data, foundIdx, foundIdx + 1, count - foundIdx - 1, 8);
-                        --*(int*)&listCopy->unk10;
+                        BSTArrayBase_MoveItems(&list->entryCount, (char*)data, foundIdx, foundIdx + 1, count - foundIdx - 1, 8);
+                        --*(int*)&listCopy->entryCount;
                     }
                 }
             }
             // list is empty and of a kind that gets released
-            if (!listCopy->unk10 && listKind < 2) {
+            if (!listCopy->entryCount && listKind < 2) {
                 char unusedOut;  // src: GUESS (low)
                 Opaque_1403dab70_key* key;  // src: GUESS (medium)
                 Opaque_1403dab70_nullOut* nullOut;  // src: GUESS (low)

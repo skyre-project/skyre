@@ -33,11 +33,11 @@ extern "C" void sub_140dab920(Struct_140d59770* self, GRefCountCollector_323* po
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)self, pool);
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk80, (char*)pool);
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk98, (char*)pool);
-    Struct_140dab920_arr* arr = (Struct_140dab920_arr*)self->unkB0;
+    Struct_140dab920_arr* arr = (Struct_140dab920_arr*)self->childObjects;
     if (arr) {
         unsigned long long n = arr->count;
         for (unsigned long long i = 0; i < n; ++i) {
-            char* arr2 = self->unkB0;
+            char* arr2 = self->childObjects;
             Struct_140dab920_e* e = (Struct_140dab920_e*)((char**)(*(char**)arr2))[i];
             if (e) {
                 unsigned int rc = --e->refCount;

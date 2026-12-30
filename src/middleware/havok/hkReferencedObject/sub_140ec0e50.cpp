@@ -46,10 +46,10 @@ extern "C" bool sub_140ec0e50(const char* dirPath /* src: GUESS (medium) */, con
     if (needsSeparator) BSString_Append_bacf0(outPath, str_Backslash);
     const void* puVar5 = (pathObj.str != 0) ? (const void*)pathObj.str : (const void*)str_Empty_19;
     BSString_Append_bacf0(outPath, puVar5);
-    unsigned short unk110 = outPath->unk110;
+    unsigned short unk110 = outPath->pathLength;
     unsigned long long pathLength;
     if (unk110 == 0xffff) {
-        const char* s = (const char*)outPath->unk108;
+        const char* s = (const char*)outPath->pathText;
         pathLength = 0xffffffffffffffffull;
         do {
             pathLength = pathLength + 1;

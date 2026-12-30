@@ -26,7 +26,7 @@ struct MarketplaceContentRecord {
     uint32_t unkD4;                           // D4  std::uint32_t
     void* unkD8;                              // D8
     unsigned char _pad_E0[0x8];
-    void* unkE8;                              // E8
+    void* contentId;                          // E8  // src: GUESS (confidence: medium) (string passed to the request and used to find the content)
     unsigned char _pad_F0[0x8];
     void* unkF8;                              // F8
     unsigned char _pad_100[0x1];
@@ -85,7 +85,7 @@ static_assert(offsetof(MarketplaceContentRecord, unk98) == 0x98, "MarketplaceCon
 static_assert(offsetof(MarketplaceContentRecord, unkD0) == 0xD0, "MarketplaceContentRecord layout");
 static_assert(offsetof(MarketplaceContentRecord, unkD4) == 0xD4, "MarketplaceContentRecord layout");
 static_assert(offsetof(MarketplaceContentRecord, unkD8) == 0xD8, "MarketplaceContentRecord layout");
-static_assert(offsetof(MarketplaceContentRecord, unkE8) == 0xE8, "MarketplaceContentRecord layout");
+static_assert(offsetof(MarketplaceContentRecord, contentId) == 0xE8, "MarketplaceContentRecord layout");
 static_assert(offsetof(MarketplaceContentRecord, unkF8) == 0xF8, "MarketplaceContentRecord layout");
 static_assert(offsetof(MarketplaceContentRecord, unk101) == 0x101, "MarketplaceContentRecord layout");
 static_assert(offsetof(MarketplaceContentRecord, unk104) == 0x104, "MarketplaceContentRecord layout");

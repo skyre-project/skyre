@@ -4,7 +4,7 @@
 extern "C" unsigned int hkXmlStreamParser_advance_c0c70(Struct_140c6d970* p);  // 140cc0c70
 
 extern "C" unsigned int sub_140c6f8b0(Struct_140c6d970* reader /* src: GUESS (medium) */) {
-    unsigned int r = (unsigned int)reader->unkB0;
+    unsigned int r = (unsigned int)reader->currentToken;
     while (r == 5)
         r = hkXmlStreamParser_advance_c0c70(reader);
     return r;

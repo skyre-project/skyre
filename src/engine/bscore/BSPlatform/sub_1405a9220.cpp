@@ -75,11 +75,11 @@ struct alignas(16) FuncPtr {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_1405a9220(Struct_140575800* entry /* src: GUESS (medium) */, unsigned char useAltCallback /* src: GUESS (medium) */) {
-    Struct_140593320* nodeData = entry->unk00;  // src: GUESS (medium)
-    int nodeType = nodeData->unk18;  // src: GUESS (medium)
+    Struct_140593320* nodeData = entry->response;  // src: GUESS (medium)
+    int nodeType = nodeData->resultCode;  // src: GUESS (medium)
     if (nodeType == 0x4B || nodeType == 0x31) {
         // Release the refcounted object held in entry[1]; destroy it when both counts hit zero.
-        volatile long* counted = (volatile long*)entry->unk08;  // src: GUESS (medium)
+        volatile long* counted = (volatile long*)entry->controlBlock;  // src: GUESS (medium)
         if (counted) {
             if (_InterlockedExchangeAdd(counted + 2, -1) == 1) {
                 (**(void (***)(volatile long*))counted)(counted);
@@ -92,7 +92,7 @@ extern "C" char sub_1405a9220(Struct_140575800* entry /* src: GUESS (medium) */,
 
     if (nodeType == 0) {
         unsigned char* def = str_Empty_19;  // src: GUESS (medium)
-        const void* s = nodeData->unk08;  // src: GUESS (medium)
+        const void* s = nodeData->contentName;  // src: GUESS (medium)
         if (!s)
             s = def;
         StrObj nameStr(s);  // src: GUESS (medium)
@@ -117,7 +117,7 @@ extern "C" char sub_1405a9220(Struct_140575800* entry /* src: GUESS (medium) */,
     } else {
         // Collect the converted string id into a vector and report it through sub_1415bb460.
         PtrVec vec;  // src: GUESS (medium)
-        const void* s = nodeData->unk08;  // src: GUESS (medium)
+        const void* s = nodeData->contentName;  // src: GUESS (medium)
         if (!s)
             s = str_Empty_19;
         {

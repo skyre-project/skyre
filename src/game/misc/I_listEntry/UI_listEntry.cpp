@@ -457,9 +457,9 @@ long long UI_listEntry::SetSelected(bool active /* src: GUESS (medium) */) {
 // sub_141624510: UI_listEntry price/status display and title truncation with "..."
 void UI_listEntry::UpdateEntryText() {
     SKD_FN(141624510);
-    Struct_141624510* entryData = this->unk58;  // src: GUESS (medium) list entry data block
-    int primary = entryData->unkCC;  // src: GUESS (medium) primary value (printed as %d)
-    if (!primary && !entryData->unkE5) {
+    Struct_141624510* entryData = this->itemInfo;  // src: GUESS (medium) list entry data block
+    int primary = entryData->fullPrice;  // src: GUESS (medium) primary value (printed as %d)
+    if (!primary && !entryData->isCreationClub) {
         __m128 col = kVec4_0_0_864_190;
         (*(void(__fastcall**)(char*, void*, const char*, int, __m128*, int))(*(u64*)this + 0x80))(
             (char*)this, this->priceText, "", 0x3F, &col, 1);
@@ -478,26 +478,26 @@ void UI_listEntry::UpdateEntryText() {
         (*(void(__fastcall**)(char*, void*, const char*, int, __m128*, int))(*(u64*)this + 0x80))(
             (char*)this, this->priceText, textBuf, 0x3F, &col, 1);
 
-        Struct_141624510* curData = this->unk58;  // src: GUESS (medium) list entry data block
-        int secondary = curData->unkE8 ? curData->unkD0 : curData->unkC8;  // src: GUESS (low) secondary value
+        Struct_141624510* curData = this->itemInfo;  // src: GUESS (medium) list entry data block
+        int secondary = curData->usesAlternatePrice ? curData->alternatePrice : curData->salePrice;  // src: GUESS (low) secondary value
         crt_sprintf_s_18990(textBuf, 0x80, "%d", secondary);
         col = kVec4_0_0_864_190;
         (*(void(__fastcall**)(char*, void*, const char*, int, __m128*, int))(*(u64*)this + 0x80))(
             (char*)this, this->salePriceText, textBuf, 0x3F, &col, 1);
 
-        Struct_141624510* curData2 = this->unk58;  // src: GUESS (medium) list entry data block
-        int secondary2 = curData2->unkE8 ? curData2->unkD0 : curData2->unkC8;  // src: GUESS (low) secondary value
-        if (curData2->unkCC == secondary2) {
+        Struct_141624510* curData2 = this->itemInfo;  // src: GUESS (medium) list entry data block
+        int secondary2 = curData2->usesAlternatePrice ? curData2->alternatePrice : curData2->salePrice;  // src: GUESS (low) secondary value
+        if (curData2->fullPrice == secondary2) {
             UI_listEntry_Deactivate(this);
         } else {
             this->isOnSale = 1;
             Struct_141623c40* textA = this->priceText;  // src: GUESS (medium) text sub-object
-            if (textA->unk98 != 0xFF8C979Au) {
-                Opaque_141623c40_obj* oldA = (Opaque_141623c40_obj*)textA->unkD8;  // src: GUESS (low) cached handle
+            if (textA->textColor != 0xFF8C979Au) {
+                Opaque_141623c40_obj* oldA = (Opaque_141623c40_obj*)textA->cachedLayout;  // src: GUESS (low) cached handle
                 if (oldA)
                     GRefCountNTSImpl_Release(oldA);
-                textA->unkD8 = nullptr;
-                *(uint32_t*)&textA->unk98 = 0xFF8C979Au;
+                textA->cachedLayout = nullptr;
+                *(uint32_t*)&textA->textColor = 0xFF8C979Au;
             }
             UI_Text* textB = this->salePriceText;  // src: GUESS (medium) text sub-object
             if ((textB->textColor) != 0xFF14CD71u) {
@@ -507,11 +507,11 @@ void UI_listEntry::UpdateEntryText() {
                 textB->debugText = nullptr;
                 *(uint32_t*)&*(int32_t*)&textB->textColor = 0xFF14CD71u;
             }
-            ((Struct_141624510_unkC0*)this->saleBadge)->unk78 = this->unk58->unkD7;
-            Struct_141624510* data3 = this->unk58;  // src: GUESS (medium) list entry data block
-            int secondaryVal = data3->unkE8 ? data3->unkD0 : data3->unkC8;  // src: GUESS (low) secondary value
+            ((Struct_141624510_unkC0*)this->saleBadge)->unk78 = this->itemInfo->unkD7;
+            Struct_141624510* data3 = this->itemInfo;  // src: GUESS (medium) list entry data block
+            int secondaryVal = data3->usesAlternatePrice ? data3->alternatePrice : data3->salePrice;  // src: GUESS (low) secondary value
             Struct_141624510_bar* bar = (Struct_141624510_bar*)this->saleBadge;  // src: GUESS (medium) bar/gauge object
-            bar->unk70 = data3->unkCC;
+            bar->unk70 = data3->fullPrice;
             bar->secondaryVal = secondaryVal;
             CreationsMenuItem_SetupSaleBadge(this->saleBadge);
             char* barVt = (char*)this->saleBadge;  // src: GUESS (medium) bar/gauge object
@@ -525,7 +525,7 @@ void UI_listEntry::UpdateEntryText() {
 
     {
         __m128 col = kVec4_0_0_864_190;
-        Str_141624510* entryText = (Str_141624510*)this->unk58;
+        Str_141624510* entryText = (Str_141624510*)this->itemInfo;
         (*(void(__fastcall**)(char*, void*, const char*, int, __m128*, int))(*(u64*)this + 0x80))(
             (char*)this, this->titleText, entryText->c_str(), 0x3F, &col, 0);
     }
@@ -584,10 +584,10 @@ void UI_listEntry::UpdateEntryText() {
         }
 
         int extra = 0;
-        Struct_141624510* listData2 = this->unk58;  // src: GUESS (medium) list entry data block
-        if (listData2->unkCC > 0 && !listData2->unkDB)
+        Struct_141624510* listData2 = this->itemInfo;  // src: GUESS (medium) list entry data block
+        if (listData2->fullPrice > 0 && !listData2->unkDB)
             extra = 3;
-        if (listData2->unkD5 || listData2->unkE5 || listData2->unkD4)
+        if (listData2->unkD5 || listData2->isCreationClub || listData2->unkD4)
             extra += 3;
 
         u64 sz = workStr.size;
@@ -629,7 +629,7 @@ void UI_listEntry::UpdateEntryText() {
 // sub_140145260  name: UI_listEntry::GetField58  // src: GUESS (confidence: low) (reads the field at that offset; nothing else happens)
 Struct_141624510* UI_listEntry::GetField58() {
     SKD_FN(140145260);
-    return this->unk58;
+    return this->itemInfo;
 }
 
 // sub_141622de0  name: UI_listEntry::HitTest  // src: GUESS (confidence: high) (point against the entry's rectangle, writes entry and its id to the hit record; called from the lists' HitTest)
@@ -691,12 +691,12 @@ void UI_listEntry::Deactivate() {
     }
 
     Struct_141623c40* sub = this->priceText;  // src: GUESS (medium)
-    if (sub->unk98 != -1) {
-        Opaque_141623c40_obj* obj = (Opaque_141623c40_obj*)sub->unkD8;  // src: GUESS (medium)
+    if (sub->textColor != -1) {
+        Opaque_141623c40_obj* obj = (Opaque_141623c40_obj*)sub->cachedLayout;  // src: GUESS (medium)
         if (obj)
             GRefCountNTSImpl_Release(obj);
-        sub->unkD8 = 0;
-        sub->unk98 = -1;
+        sub->cachedLayout = 0;
+        sub->textColor = -1;
     }
 }
 

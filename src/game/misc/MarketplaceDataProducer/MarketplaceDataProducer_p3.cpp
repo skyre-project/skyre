@@ -150,7 +150,7 @@ char MarketplaceDataProducer::sub_140591c70() {
             if (!handled) {
                 code = ((Struct_140591c70_obj*)mgrSp.obj)->unk18;
                 if (code && code != 0xBE && code != 0x99) {
-                    result = MarketplaceMenu_ShowError((void*)this->unk08, code);
+                    result = MarketplaceMenu_ShowError((void*)this->marketplaceMenu, code);
                     goto done;
                 }
             }
@@ -211,10 +211,10 @@ bool MarketplaceDataProducer::sub_140593a00(void* refs__p) {
         isKnownType = false;
         break;
     }
-    int count = this->unk30;  // src: GUESS (medium)
+    int count = this->pendingRequestCount;  // src: GUESS (medium)
     if (count) {
         --count;
-        this->unk30 = count;
+        this->pendingRequestCount = count;
     }
     if (!refs->request->unk18) {
         Struct_140593a00_obj* obj = (Struct_140593a00_obj*)refs->request;
@@ -230,16 +230,16 @@ bool MarketplaceDataProducer::sub_140593a00(void* refs__p) {
         bool matched = IsVersionNewer(otherRec, keyRec);  // src: GUESS (medium)
         FreeBlockAndNull_Member08(otherRec);
         if (matched)
-            BSTArray_AppendAndInitElement((char*)&this->unk18.data, subobj);
+            BSTArray_AppendAndInitElement((char*)&this->updatedContents.data, subobj);
         FreeBlockAndNull_Member08(keyRec);
-        count = this->unk30;
+        count = this->pendingRequestCount;
     }
     if (!count) {
-        Struct_140593a00_entries* entries = (Struct_140593a00_entries*)&this->unk18.data;  // src: GUESS (medium)
+        Struct_140593a00_entries* entries = (Struct_140593a00_entries*)&this->updatedContents.data;  // src: GUESS (medium)
         BSPlatform_NotifyUserContentEvent(0x2Bu, (char*)entries, refs->request->unk24, true);
-        char* entry = (char*)this->unk18.data;  // src: GUESS (medium)
+        char* entry = (char*)this->updatedContents.data;  // src: GUESS (medium)
         if (entry) {
-            unsigned int entryCount = this->unk18.size;  // src: GUESS (medium)
+            unsigned int entryCount = this->updatedContents.size;  // src: GUESS (medium)
             if (entryCount) {
                 unsigned int remaining = entryCount;  // src: GUESS (medium)
                 do {

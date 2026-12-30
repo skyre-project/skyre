@@ -27,7 +27,7 @@ void UI_MarkdownText::Destruct() {
     SKD_FN(14160f3b0);
     *(void**)this = UI_MarkdownText_vftable;
     this->ClearRecordEntries();
-    u64 capacity = this->unk88;  // src: GUESS (medium) string capacity field
+    u64 capacity = this->textCapacity;  // src: GUESS (medium) string capacity field
     if (capacity >= 0x10) {
         char* buffer = *(char**)&this->unk70;  // src: GUESS (medium) heap string buffer
         if (capacity + 1 >= 0x1000) {
@@ -37,14 +37,14 @@ void UI_MarkdownText::Destruct() {
         }
         ((void (*)(char*))operator_delete_sized)(buffer);
     }
-    this->unk88 = 0xF;
+    this->textCapacity = 0xF;
     this->unk80 = 0;
     ((char*)this)[0x70] = 0;
-    char* vecFirst = (char*)this->unk58;  // src: GUESS (medium) vector begin
+    char* vecFirst = (char*)this->recordsBegin;  // src: GUESS (medium) vector begin
     if (vecFirst) {
-        UI_MarkdownText_DestroyRecordRange(vecFirst, this->unk60);
-        char* vecData = (char*)this->unk58;  // src: GUESS (medium) vector storage
-        long long count = (this->unk68 - (long long)vecData) / 0x58;  // src: GUESS (medium) 0x58-byte elements
+        UI_MarkdownText_DestroyRecordRange(vecFirst, this->recordsEnd);
+        char* vecData = (char*)this->recordsBegin;  // src: GUESS (medium) vector storage
+        long long count = (this->recordsCapacityEnd - (long long)vecData) / 0x58;  // src: GUESS (medium) 0x58-byte elements
         if ((unsigned long long)(0x58ULL * (unsigned long long)count) < 0x1000) {
             goto release;
         }
@@ -56,9 +56,9 @@ void UI_MarkdownText::Destruct() {
         _invalid_parameter_noinfo_noreturn();
     release:
         ((void (*)(char*))operator_delete_sized)(vecData);
-        this->unk58 = nullptr;
-        this->unk60 = nullptr;
-        this->unk68 = 0;
+        this->recordsBegin = nullptr;
+        this->recordsEnd = nullptr;
+        this->recordsCapacityEnd = 0;
         return this->UI_element::Destruct();
     }
     return this->UI_element::Destruct();
@@ -76,9 +76,9 @@ UI_MarkdownText* UI_MarkdownText::Construct(void* parent /* src: GUESS (low) */,
     V4 rect = *initRect;  // src: GUESS (high) (copy of the init rect passed to the base ctor)
     self->UI_element::Construct(parent, 0x320, (const float*)&rect);  // base init with a 0x320 size argument
     *(void**)self = vtbl_141b5adc8;
-    this->unk58 = nullptr;
-    this->unk60 = nullptr;
-    this->unk68 = 0;
+    this->recordsBegin = nullptr;
+    this->recordsEnd = nullptr;
+    this->recordsCapacityEnd = 0;
     struct Str { char buf[0x10]; unsigned long long size; unsigned long long cap; void Clear() { size = 0; cap = 0xf; buf[0] = 0; } };
     ((Str*)&this->unk70)->Clear();
     this->unk90 = 0x39;

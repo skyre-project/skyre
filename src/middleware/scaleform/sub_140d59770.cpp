@@ -58,21 +58,21 @@ extern "C" void sub_140d59770(void* object /* src: GUESS (low) */, long long prc
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((long long)object, prcc);
     GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&self->unk80), prcc);
     GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&self->unk98), prcc);
-    Struct_140d59770_v4* unkB0 = (Struct_140d59770_v4*)self->unkB0;
+    Struct_140d59770_v4* unkB0 = (Struct_140d59770_v4*)self->childObjects;
     if (unkB0) {
         unsigned long long unk08 = unkB0->childCount;
         for (unsigned long long i = 0; i < unk08; ++i) {
-            Struct_140d595a0* entryRef = (Struct_140d595a0*)((char**)(*(char**)(self->unkB0)))[i];
+            Struct_140d595a0* entryRef = (Struct_140d595a0*)((char**)(*(char**)(self->childObjects)))[i];
             if (entryRef) {
-                int newRefCount = ++*(int*)&entryRef->unk10;
+                int newRefCount = ++*(int*)&entryRef->refCountAndFlags;
                 if ((newRefCount & 0x70000000) != 0) {
                     unsigned int unk10 = newRefCount & 0x8FFFFFFF;
-                    entryRef->unk10 = unk10;
+                    entryRef->refCountAndFlags = unk10;
                     if ((unk10 & 0x8000000) != 0) {
-                        ((Struct_140d59770_unk18*)entryRef->unk18)->next = (char*)entryRef->unk08;
-                        ((Struct_140d59770_unk08*)entryRef->unk08)->prev = (char*)entryRef->unk18;
-                        entryRef->unk18 = ((Struct_140d59770_unk08*)ctx->lastNode->unk08)->prev;
-                        entryRef->unk08 = ctx->lastNode->unk08;
+                        ((Struct_140d59770_unk18*)entryRef->prev)->next = (char*)entryRef->next;
+                        ((Struct_140d59770_unk08*)entryRef->next)->prev = (char*)entryRef->prev;
+                        entryRef->prev = ((Struct_140d59770_unk08*)ctx->lastNode->unk08)->prev;
+                        entryRef->next = ctx->lastNode->unk08;
                         ((Struct_140d59770_unk08*)ctx->lastNode->unk08)->prev = (char*)entryRef;
                         ctx->lastNode->unk08 = (char*)entryRef;
                     }

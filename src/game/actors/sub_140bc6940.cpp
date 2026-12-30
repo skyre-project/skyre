@@ -27,17 +27,17 @@ extern "C" __int64 sub_140bc6940(__int64* self /* src: GUESS (medium) */) {
     Struct_140bc6940* target = (Struct_140bc6940*)self[0];  // src: GUESS (medium)
     if (target) {
         Struct_140bc6940_globalBase* globalBase = (Struct_140bc6940_globalBase*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (low)
-        unsigned int refCount = target->unk0C;  // src: GUESS (medium)
+        unsigned int refCount = target->stateAndRefCount;  // src: GUESS (medium)
         unsigned int expected;  // src: GUESS (low)
         do {
             for (;;) {
                 expected = refCount;
                 // 0x30000001: sentinel state, handled by the slow path below
                 if (refCount == 0x30000001) break;
-                refCount = _InterlockedCompareExchange((volatile long*)&target->unk0C, refCount - 1, refCount);
+                refCount = _InterlockedCompareExchange((volatile long*)&target->stateAndRefCount, refCount - 1, refCount);
                 if (refCount == expected) return refCount;
             }
-            refCount = _InterlockedCompareExchange((volatile long*)&target->unk0C, 0x40000000, 0x30000001);
+            refCount = _InterlockedCompareExchange((volatile long*)&target->stateAndRefCount, 0x40000000, 0x30000001);
         } while (refCount != 0x30000001);
         return ((__int64 (*)(char*, char*, unsigned int))BSResource_EntryQueue_Push_c8620)(
             (char*)&globalBase->unk1F8, (char*)target, globalBase->unk228 + 1);

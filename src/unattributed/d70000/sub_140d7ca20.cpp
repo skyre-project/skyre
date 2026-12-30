@@ -21,8 +21,8 @@ extern "C" long GFxResource_AddRef_077d0(void* p);  // 140d077d0
 extern "C" void GFxResource_Release_07fb0(void* self);  // 140d07fb0
 
 extern "C" void* sub_140d7ca20(Struct_140d7ca20_dst* dst /* src: GUESS (medium) */, Struct_140d7a450* src /* src: GUESS (medium) */) {
-    dst->unk00 = *(unsigned int*)src->unk00;
-    GFxObjectMapEntry* srcRec = src->unk08;  // src: GUESS (medium)
+    dst->unk00 = *(unsigned int*)src->resourceId;
+    GFxObjectMapEntry* srcRec = src->resourceHandle;  // src: GUESS (medium)
     if (srcRec->key == 0) {
         Opaque_140d7ca20_oldRef* oldRef = (Opaque_140d7ca20_oldRef*)(srcRec->value);  // src: GUESS (medium)
         if (oldRef)

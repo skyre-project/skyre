@@ -61,7 +61,7 @@ static_assert(offsetof(ImageSpaceEffectWorldMap, effectParams) == 0x28, "ImageSp
 static_assert(offsetof(ImageSpaceEffectWorldMap, effectTextures) == 0x40, "ImageSpaceEffectWorldMap layout");
 static_assert(offsetof(ImageSpaceEffectWorldMap, effectInputs) == 0x58, "ImageSpaceEffectWorldMap layout");
 static_assert(offsetof(ImageSpaceEffectWorldMap, effectOutput) == 0x70, "ImageSpaceEffectWorldMap layout");
-static_assert(offsetof(ImageSpaceEffectWorldMap, unk88) == 0x88, "ImageSpaceEffectWorldMap layout");
+static_assert(offsetof(ImageSpaceEffectWorldMap, usesDynamicResolution) == 0x88, "ImageSpaceEffectWorldMap layout");
 static_assert(offsetof(ImageSpaceEffectWorldMap, pad89) == 0x89, "ImageSpaceEffectWorldMap layout");
 static_assert(offsetof(ImageSpaceEffectWorldMap, pad8A) == 0x8A, "ImageSpaceEffectWorldMap layout");
 static_assert(offsetof(ImageSpaceEffectWorldMap, pad8C) == 0x8C, "ImageSpaceEffectWorldMap layout");

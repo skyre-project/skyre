@@ -52,7 +52,7 @@ extern "C" unsigned int sub_1403db3d0(s64* ctxPtr /* src: GUESS (low) */, TESObj
         do {
             if ((unsigned long long)cur >= end)
                 break;
-            if (*(__int64*)&((Struct_1401ace20*)cur)->unk08)
+            if (*(__int64*)&((Struct_1401ace20*)cur)->next)
                 found = 1;
             else
                 cur += 2;
@@ -67,7 +67,7 @@ extern "C" unsigned int sub_1403db3d0(s64* ctxPtr /* src: GUESS (low) */, TESObj
         result = CheckRefAgainstConditionsFunc_operator(ctx, (TESForm*)*cur);
         do
             cur += 2;
-        while ((unsigned long long)cur < end && !*(__int64*)&((Struct_1401ace20*)cur)->unk08);
+        while ((unsigned long long)cur < end && !*(__int64*)&((Struct_1401ace20*)cur)->next);
     }
     return result;
 }

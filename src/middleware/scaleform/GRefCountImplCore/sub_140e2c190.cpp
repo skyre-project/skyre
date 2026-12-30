@@ -43,7 +43,7 @@ extern "C" GVClass_141a3ebc8* sub_140e2c190(GVClass_141a3ebc8* self /* src: GUES
         RefCountImpl_AddRef(glyphRef);
     self->unk40 = glyphRef;
     self->unk48 = packerFlags;
-    GRectPacker_ctor(&self->unk50);
+    GRectPacker_ctor(&self->rectPacker);
     sub_140e853c0((char*)&self->unk108);
     self->unk1A8 = 0x3F800000;
     self->unk1AC = 0x3D800000;
@@ -67,7 +67,7 @@ extern "C" GVClass_141a3ebc8* sub_140e2c190(GVClass_141a3ebc8* self /* src: GUES
     Struct_140e2c190_v11* unk10 = (Struct_140e2c190_v11*)self->unk10;
     if (unk10)
         _mm_storeu_si128((__m128i*)&self->unk18, _mm_loadu_si128((const __m128i*)&unk10->unk18));
-    self->unk50 = self->unk20;
+    self->rectPacker = self->unk20;
     self->unk54 = self->unk24;
     return self;
 }

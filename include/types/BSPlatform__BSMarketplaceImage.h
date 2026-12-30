@@ -19,8 +19,8 @@ struct BSPlatform__BSMarketplaceImage : public BSPlatform__BSBNETImage {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSPlatform__BSMarketplaceImage();   // slot 000 (no vtable struct)
 
-    clib::BSString unk30;                     // 30  BSString
-    clib::BSString unk40;                     // 40  BSString
+    clib::BSString primaryUrl;                // 30  BSString  // src: GUESS (confidence: low) (first address of the image download request)
+    clib::BSString secondaryUrl;              // 40  BSString  // src: GUESS (confidence: low) (second address of the image download request)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD __int64 MediaImageDownload(uint64_t payload /* src: GUESS (low) */, uint64_t payloadSize /* src: GUESS (low) */, void* doneCallback__p); // sub_1412ea910
@@ -39,5 +39,5 @@ static_assert(offsetof(BSPlatform__BSMarketplaceImage, defaultHeight) == 0x14, "
 static_assert(offsetof(BSPlatform__BSMarketplaceImage, unk18) == 0x18, "BSPlatform__BSMarketplaceImage layout");
 static_assert(offsetof(BSPlatform__BSMarketplaceImage, unk20) == 0x20, "BSPlatform__BSMarketplaceImage layout");
 static_assert(offsetof(BSPlatform__BSMarketplaceImage, unk28) == 0x28, "BSPlatform__BSMarketplaceImage layout");
-static_assert(offsetof(BSPlatform__BSMarketplaceImage, unk30) == 0x30, "BSPlatform__BSMarketplaceImage layout");
-static_assert(offsetof(BSPlatform__BSMarketplaceImage, unk40) == 0x40, "BSPlatform__BSMarketplaceImage layout");
+static_assert(offsetof(BSPlatform__BSMarketplaceImage, primaryUrl) == 0x30, "BSPlatform__BSMarketplaceImage layout");
+static_assert(offsetof(BSPlatform__BSMarketplaceImage, secondaryUrl) == 0x40, "BSPlatform__BSMarketplaceImage layout");

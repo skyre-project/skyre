@@ -18,7 +18,7 @@ static __forceinline void Advance(char* parser /* src: GUESS (medium) */) {
     unsigned short* cur = (unsigned short*)((ScaleformXmlLexerState*)parser)->cursor;
     ((ScaleformXmlLexerState*)parser)->buffer = cur;
     if (noEnt || *cur != 0x26) {
-        if ((unsigned long long)cur < ((ScaleformXmlLexerState*)parser)->unk20) {
+        if ((unsigned long long)cur < ((ScaleformXmlLexerState*)parser)->inputEnd) {
             ((ScaleformXmlLexerState*)parser)->tokenType = *cur;
             ((ScaleformXmlLexerState*)parser)->cursor = cur + 1;
         }
@@ -28,12 +28,12 @@ static __forceinline void Advance(char* parser /* src: GUESS (medium) */) {
 }
 
 static __forceinline bool More(char* parser /* src: GUESS (medium) */) {
-    return (unsigned long long)((ScaleformXmlLexerState*)parser)->buffer < ((ScaleformXmlLexerState*)parser)->unk20;
+    return (unsigned long long)((ScaleformXmlLexerState*)parser)->buffer < ((ScaleformXmlLexerState*)parser)->inputEnd;
 }
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_140e409d0(ScaleformXmlLexerState* parser /* src: GUESS (medium) */) {
-    int state = parser->unk08;  // src: GUESS (medium) current state code
+    int state = parser->tokenKind;  // src: GUESS (medium) current state code
     if (state == 1)
         return 1;
     int lastState = state;  // src: GUESS (low) state used for the text/markup decision
@@ -70,7 +70,7 @@ extern "C" long long sub_140e409d0(ScaleformXmlLexerState* parser /* src: GUESS 
                     Advance((char*)parser);
                 } while (More((char*)parser));
             }
-            parser->unk08 = 0x8003;
+            parser->tokenKind = 0x8003;
             goto LABEL_23;
         case 4:
             if (!More((char*)parser))
@@ -80,7 +80,7 @@ extern "C" long long sub_140e409d0(ScaleformXmlLexerState* parser /* src: GUESS 
         case 8:
         LABEL_17:
             for (;;) {
-                state = parser->unk08;
+                state = parser->tokenKind;
                 if (state != 7 && state != 8)
                     break;
                 GFxSGMLParser_wchar_t_SkipAttribute((char*)parser);
@@ -92,7 +92,7 @@ extern "C" long long sub_140e409d0(ScaleformXmlLexerState* parser /* src: GUESS 
             if (parser->tokenType == 0x3E) {
                 sub_140e3ba70((char*)&parser->buffer);
                 lastState = 0x8002;
-                parser->unk08 = 0x8002;
+                parser->tokenKind = 0x8002;
             }
             goto LABEL_22;
         default:
@@ -107,10 +107,10 @@ extern "C" long long sub_140e409d0(ScaleformXmlLexerState* parser /* src: GUESS 
         if (parser->tokenType == 0x3E) {
         LABEL_47:
             sub_140e3ba70((char*)&parser->buffer);
-            parser->unk08 = 0x8004;
+            parser->tokenKind = 0x8004;
             goto LABEL_23;
         }
-        parser->unk08 = 1;
+        parser->tokenKind = 1;
         return 1;
     }
 LABEL_22:
@@ -150,7 +150,7 @@ LABEL_23:
                                     break;
                             }
                         }
-                        unsigned long long end = parser->unk20;  // src: GUESS (low)
+                        unsigned long long end = parser->inputEnd;  // src: GUESS (low)
                         if ((unsigned long long)parser->buffer < end && cdataMatch == 3)
                             Advance((char*)parser);
                     } else if (nextCh == 0x2F) {
@@ -165,7 +165,7 @@ LABEL_23:
                 goto LABEL_98;
             }
             {
-                int prevState = parser->unk08;  // src: GUESS (low)
+                int prevState = parser->tokenKind;  // src: GUESS (low)
                 if (prevState == 9 || prevState == 6)
                     break;
             }
@@ -188,6 +188,6 @@ LABEL_99:
 LABEL_100:
     if (tokenType == 0)
         tokenType = 0x8000;
-    parser->unk08 = tokenType;
+    parser->tokenKind = tokenType;
     return tokenType;  // src: GUESS (low)
 }

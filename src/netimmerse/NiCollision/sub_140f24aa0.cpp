@@ -74,7 +74,7 @@ extern "C" __int64 sub_140f24aa0(float f, Struct_140f228e0* listA /* src: GUESS 
                     if (++indexB >= countB)
                         goto next;
                 }
-                outFound->unk00 = 1;
+                outFound->hasCollision = 1;
                 goto done;
             }
         next:

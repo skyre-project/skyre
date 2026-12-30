@@ -35,10 +35,10 @@ void BGSSoundDescriptorForm::Destruct() {
         Struct_14032a3e0* hashMap = BSTSingletonImplicit_QInstance_2ac90();  // src: GUESS (low)
         unsigned bucketHash;  // src: GUESS (low)
         BSCRC32_CRC_4Bytes(&bucketHash, key);
-        char* buckets = (char*)hashMap->unkE0;  // src: GUESS (low)
+        char* buckets = (char*)hashMap->buckets;  // src: GUESS (low)
         if (buckets) {
-            Struct_14032a1c0_node* node = (Struct_14032a1c0_node*)(buckets + 0x18ULL * ((unsigned long long)(hashMap->unk0C - 1) & (unsigned long long)bucketHash));  // src: GUESS (low)
-            for (bool done = node->next == 0; !done; done = ((char*)node == (char*)hashMap->unk18)) {  // src: GUESS (low)
+            Struct_14032a1c0_node* node = (Struct_14032a1c0_node*)(buckets + 0x18ULL * ((unsigned long long)(hashMap->bucketCount - 1) & (unsigned long long)bucketHash));  // src: GUESS (low)
+            for (bool done = node->next == 0; !done; done = ((char*)node == (char*)hashMap->endMarker)) {  // src: GUESS (low)
                 if (node->unk00 == key) {
                     void* notifyTarget = node->notifyTarget;  // src: GUESS (low)
                     if (notifyTarget)

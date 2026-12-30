@@ -28,7 +28,7 @@ extern "C" void GArrayDataBase_Reserve_70300(Struct_140e70300* self, void* self2
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e70440(Struct_140e70300* self, unsigned long long n) {
     unsigned long long size = self->unk08;
-    unsigned long long cap = self->unk10;
+    unsigned long long cap = self->capacity;
     unsigned long long reserveCount;
     if (n >= size) {
         if (n < cap) goto set_size;
@@ -41,7 +41,7 @@ extern "C" void sub_140e70440(Struct_140e70300* self, unsigned long long n) {
 set_size:
     self->unk08 = n;
     if (n > size) {
-        Struct_140e70440_p* p = (Struct_140e70440_p*)((Struct_140e70440_unk00_el*)self->unk00)[size].unk00;
+        Struct_140e70440_p* p = (Struct_140e70440_p*)((Struct_140e70440_unk00_el*)self->items)[size].unk00;
         unsigned long long cnt = n - size;
         if (cnt != 0) {
             do {

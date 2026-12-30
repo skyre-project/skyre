@@ -40,7 +40,7 @@ struct CombatCoverSearch : public CombatObject {
     uint8_t searchDataActorRadius[4];         // 18  std::uint8_t [0x4]  // src: FO4_PDB (confidence: high) CombatCoverSearch::SearchData.fActorRadius (actor radius saved after the second value of the search data)
     uint8_t unk1C[4];                         // 1C  std::uint8_t [0x4]
     uint8_t searchDataActorStandCoverHeight[1]; // 20  std::uint8_t [0x1]  // src: FO4_PDB (confidence: high) CombatCoverSearch::SearchData.ucActorStandCoverHeight (byte that the search data constructor fills from the standing height)
-    uint8_t unk21[3];                         // 21  std::uint8_t [0x3]
+    uint8_t minCoverHeight[3];                // 21  std::uint8_t [0x3]  // src: GUESS (confidence: low) (cover height below it fails, saved after the standing height)
     uint8_t minDistance[4];                   // 24  std::uint8_t [0x4]  // src: GUESS (confidence: medium) (cover points closer than this to the point at 38 are rejected)
     uint8_t maxDistance[4];                   // 28  std::uint8_t [0x4]  // src: GUESS (confidence: medium) (cover points farther than this from the point at 38 are rejected)
     uint8_t searchDataActorLocation[12];      // 2C  std::uint8_t [0xC]  // src: FO4_PDB (confidence: high) CombatCoverSearch::SearchData.ActorLocation (first position of the search data, taken from the actor)
@@ -52,7 +52,7 @@ struct CombatCoverSearch : public CombatObject {
     void* searchDataAimController;            // 60  // src: FO4_PDB (confidence: high) CombatCoverSearch::SearchData.spAimController (object saved right after the threat array, last of the search data)
     void* coverSearchResult;                  // 68  // src: FO4_PDB (confidence: high) CombatCoverSearch::pCoverSearchResult (old: combatProjectileAimController)
     uint8_t result[4];                        // 70  std::uint8_t [0x4]  // src: FO4_PDB (confidence: high) CombatCoverSearch::eResult (result code saved after the object references, before the cover position)
-    uint8_t unk74[20];                        // 74  std::uint8_t [0x14]
+    uint8_t coverLocation[20];                // 74  std::uint8_t [0x14]  // src: GUESS (confidence: medium) (three position values copied from the chosen cover)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long Destruct();                    // sub_140814180
@@ -76,7 +76,7 @@ static_assert(offsetof(CombatCoverSearch, searchDataFlags) == 0x14, "CombatCover
 static_assert(offsetof(CombatCoverSearch, searchDataActorRadius) == 0x18, "CombatCoverSearch layout");
 static_assert(offsetof(CombatCoverSearch, unk1C) == 0x1C, "CombatCoverSearch layout");
 static_assert(offsetof(CombatCoverSearch, searchDataActorStandCoverHeight) == 0x20, "CombatCoverSearch layout");
-static_assert(offsetof(CombatCoverSearch, unk21) == 0x21, "CombatCoverSearch layout");
+static_assert(offsetof(CombatCoverSearch, minCoverHeight) == 0x21, "CombatCoverSearch layout");
 static_assert(offsetof(CombatCoverSearch, minDistance) == 0x24, "CombatCoverSearch layout");
 static_assert(offsetof(CombatCoverSearch, maxDistance) == 0x28, "CombatCoverSearch layout");
 static_assert(offsetof(CombatCoverSearch, searchDataActorLocation) == 0x2C, "CombatCoverSearch layout");
@@ -86,4 +86,4 @@ static_assert(offsetof(CombatCoverSearch, searchDataSize) == 0x58, "CombatCoverS
 static_assert(offsetof(CombatCoverSearch, searchDataAimController) == 0x60, "CombatCoverSearch layout");
 static_assert(offsetof(CombatCoverSearch, coverSearchResult) == 0x68, "CombatCoverSearch layout");
 static_assert(offsetof(CombatCoverSearch, result) == 0x70, "CombatCoverSearch layout");
-static_assert(offsetof(CombatCoverSearch, unk74) == 0x74, "CombatCoverSearch layout");
+static_assert(offsetof(CombatCoverSearch, coverLocation) == 0x74, "CombatCoverSearch layout");

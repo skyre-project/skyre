@@ -14,11 +14,11 @@ extern "C" void UIPageManager_NavigateToPage_ee420(const void* obj, int v, long 
 extern "C" void sub_141604760(Options* self /* src: GUESS (high) */) {
     {
         unsigned long long buf[4];  // src: GUESS (low) output buffer for helper
-        Opaque_141604760_helper* helper = (Opaque_141604760_helper*)std_vector_ctor_1cc90(buf, &self->unk68);  // src: GUESS (medium)
+        Opaque_141604760_helper* helper = (Opaque_141604760_helper*)std_vector_ctor_1cc90(buf, &self->reportedEntries);  // src: GUESS (medium)
         CollectAndReportEntryNames(0x19u, helper);
     }
     // the page stack at +0x60 opens the page before the last one; with fewer than two entries that page is 0
-    OptionsValueList* pages = self->unk60;  // src: GUESS (medium) vector storage at +0x60
+    OptionsValueList* pages = self->pageStack;  // src: GUESS (medium) vector storage at +0x60
     long long count = ((long long)pages->count - (long long)pages->data) >> 2;  // src: GUESS (medium)
     if ((unsigned long long)count > 1)
         UIPageManager_NavigateToPage_ee420(pages, *(unsigned int*)((char*)pages->data + count * 4 - 8), 0, true);

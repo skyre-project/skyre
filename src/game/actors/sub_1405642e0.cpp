@@ -17,17 +17,17 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long k
 extern "C" float sub_1405642e0(Struct_140563540* map /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */) {
     unsigned hash;  // src: GUESS (high) CRC32 of key, via CRC32Calculator::SizeOf64
     BSCRC32_CRC_8Bytes(&hash, key);
-    char* buckets = (char*)map->unk28;  // src: GUESS (medium) bucket array
+    char* buckets = (char*)map->buckets;  // src: GUESS (medium) bucket array
     if (!buckets)
         return 0.0f;
-    unsigned long long bucketIndex = hash & (unsigned long long)(unsigned)((int)map->unk0C - 1);  // src: GUESS (medium) power-of-two mask
+    unsigned long long bucketIndex = hash & (unsigned long long)(unsigned)((int)map->capacity - 1);  // src: GUESS (medium) power-of-two mask
     Struct_1405642e0_node* node = &((Struct_1405642e0_node*)buckets)[bucketIndex];  // src: GUESS (medium) 0x18-byte entries
     if (node->next == nullptr)
         return 0.0f;
     while (node->unk00 != key) {
         node = (Struct_1405642e0_node*)node->next;  // src: GUESS (medium) next-in-chain link
-        if ((char*)node == (char*)map->unk18)  // src: GUESS (low) chain end sentinel
+        if ((char*)node == (char*)map->sentinel)  // src: GUESS (low) chain end sentinel
             return 0.0f;
     }
-    return *(float*)(node->unk08 + (unsigned long long)map->unk30);  // src: GUESS (low) value offset in a side buffer
+    return *(float*)(node->unk08 + (unsigned long long)map->valueStorage);  // src: GUESS (low) value offset in a side buffer
 }

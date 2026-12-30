@@ -113,14 +113,14 @@ extern "C" void sub_1405ae7b0(clib::BSTArray<void>* outList /* src: GUESS (mediu
         Struct_1405869a0* e = (Struct_1405869a0*)(arr.data + 0x88ull * i);  // src: GUESS (high) current record
         if (!(((Struct_1405ae7b0_e*)e)->unk80)) continue;
         Key28 k;  // src: GUESS (medium) filter key copied from record
-        k.a = e->unk00;
-        k.b = e->unk04;
+        k.a = e->contentKind;
+        k.b = e->hasInnerFolder;
         k.s1 = 0;
         k.p1 = 0;
-        BSString_Set_0d710(&k.s1, orDefault((char*)e->unk08), 0);
+        BSString_Set_0d710(&k.s1, orDefault((char*)e->contentName), 0);
         k.s2 = 0;
         k.p2 = 0;
-        BSString_Set_0d710(&k.s2, orDefault((char*)e->unk18), 0);
+        BSString_Set_0d710(&k.s2, orDefault((char*)e->contentPath), 0);
         if (!BSPlatform_ContentId_IsSet_AndRelease(&k)) continue;
         MarketplaceContent* owner = FindMarketplaceContent(e);  // src: GUESS (medium) resolved owner of record
         if (owner && !IsStringBlank(orDefault((char*)owner->unk78))) {

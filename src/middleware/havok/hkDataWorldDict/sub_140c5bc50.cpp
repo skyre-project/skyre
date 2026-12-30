@@ -57,9 +57,9 @@ extern "C" hkDataObjectImpl* /* src: LE_MAP */ sub_140c5bc50(hkDataWorldDict* se
     Struct_140c5bc50* tracker = (Struct_140c5bc50*)self->tracker;
     void* objHandle = unk48;
     void* newObject = (*(void* (**)(void*))(unk00 + 0x10))(unk48);
-    hkSerializeMultiMap_insert_61700(&tracker->unk50, newObject, &objHandle);
+    hkSerializeMultiMap_insert_61700(&tracker->objectsByClass, newObject, &objHandle);
     void* result = unk48;
-    if (!tracker->unk48)
-        tracker->unk48 = unk48;
+    if (!tracker->rootObject)
+        tracker->rootObject = unk48;
     return (hkDataObjectImpl*)result;
 }

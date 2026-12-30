@@ -51,9 +51,9 @@ extern "C" unsigned sub_14059ee10(Struct_14059e680* self) {
 
         unsigned long long keptHead = 0;  // src: GUESS (medium)
         int keptCount = 0;  // src: GUESS (medium)
-        for (Struct_14059ee10_node* node = (Struct_14059ee10_node*)*(unsigned long long**)&self->unk20; node;
-             node = (Struct_14059ee10_node*)*(unsigned long long**)&self->unk20) {
-            *(unsigned long long*)&self->unk20 = node->keptHead;
+        for (Struct_14059ee10_node* node = (Struct_14059ee10_node*)*(unsigned long long**)&self->retiredHead; node;
+             node = (Struct_14059ee10_node*)*(unsigned long long**)&self->retiredHead) {
+            *(unsigned long long*)&self->retiredHead = node->keptHead;
             unsigned idx = 0;  // src: GUESS (medium)
             bool found = false;
             if (count) {
@@ -76,8 +76,8 @@ extern "C" unsigned sub_14059ee10(Struct_14059e680* self) {
                 operator_delete_sized(node, 16);
             }
         }
-        *(unsigned long long*)&self->unk20 = keptHead;
-        self->unk18 = keptCount;
+        *(unsigned long long*)&self->retiredHead = keptHead;
+        self->retiredCount = keptCount;
     }
     *tagSlot = prevTag;
     return prevTag;  // src: GUESS (low)

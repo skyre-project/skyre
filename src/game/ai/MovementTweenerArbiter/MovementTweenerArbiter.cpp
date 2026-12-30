@@ -291,10 +291,10 @@ MovementTweenerArbiter* MovementTweenerArbiter::Construct() {
 
     *(uint64_t*)&this->unk4C = 0;
     this->unk54 = 0;
-    this->unk80 = 0;
-    *(uint32_t*)&this->unk88 = 0;
+    this->inputTranslation = 0;
+    *(uint32_t*)&this->inputTranslationZ = 0;
 
-    Struct_141230990_subobj90* subobj90 = (Struct_141230990_subobj90*)&this->unk90[0];  // src: GUESS (medium) embedded sub-object at +0x90
+    Struct_141230990_subobj90* subobj90 = (Struct_141230990_subobj90*)&this->initialTransform[0];  // src: GUESS (medium) embedded sub-object at +0x90
     *(uint64_t*)((Struct_141230990_subobj90_2*)subobj90)->unk24 = 0;
     subobj90->unk2C = 0;
 
@@ -304,7 +304,7 @@ MovementTweenerArbiter* MovementTweenerArbiter::Construct() {
     this->stateLastFrameRotationSpeed = 0;
 
     NiTransform_MakeIdentity((char*)subobj90);
-    ZeroInit_0x78((char*)&this->unkD4[0]);
+    ZeroInit_0x78((char*)&this->movementCorrection[0]);
     this->myID = 0;
 
     Struct_141230990_subobj160* subobj160 = (Struct_141230990_subobj160*)&this->agentsA;  // src: GUESS (medium) embedded sub-object at +0x160
@@ -363,8 +363,8 @@ long long MovementTweenerArbiter::Reset() {
     SKD_FN(141230dd0);
     NiTransform_MakeIdentity((char*)&this->accumulatedTweenTransform[0]);
     NiTransform_MakeIdentity((char*)&this->accumulatedInputTransform[0]);
-    IMovementState_GetTransform((MovementTweenerArbiter*)this->movementState, (char*)&this->unk90[0]);
-    return MovementTweenerArbiter_SetInitialAgentXForms(this, (Struct_141232870*)&this->unk90[0]);
+    IMovementState_GetTransform((MovementTweenerArbiter*)this->movementState, (char*)&this->initialTransform[0]);
+    return MovementTweenerArbiter_SetInitialAgentXForms(this, (Struct_141232870*)&this->initialTransform[0]);
 }
 
 // sub_141230e50  name: MovementTweenerArbiter::SetupTweenerForNextAnim  // src: FO4_PDB (MovementTweenerArbiter::SetupTweenerForNextAnim, vtable sim 1.00)
@@ -389,7 +389,7 @@ __int64 MovementTweenerArbiter::ClearTweenerData() {
         unsigned char c[16];
     };
     Frame frame;  // src: GUESS (medium)
-    sub_141218ca0((char*)&outer->unkD4[0]);
+    sub_141218ca0((char*)&outer->movementCorrection[0]);
     MovementTweenerArbiter* owner = (MovementTweenerArbiter*)((Struct_141230e70_base*)base)[-1].unk00;  // src: GUESS (low)
     *(unsigned long long*)frame.c = 0;
     ((Struct_141230e70_c*)frame.c)->unk08 = 0;
@@ -398,11 +398,11 @@ __int64 MovementTweenerArbiter::ClearTweenerData() {
     unsigned int i = 0;
     __m128i transformLow = _mm_loadu_si128(&frame.a[0]);
     __m128i transformHigh = _mm_loadu_si128(&frame.a[1]);
-    _mm_storeu_si128((__m128i*)&outer->unk90[0], transformLow);
+    _mm_storeu_si128((__m128i*)&outer->initialTransform[0], transformLow);
     __m128i frameCopy = _mm_loadu_si128((__m128i*)frame.c);  // src: GUESS (confidence: low)
-    _mm_storeu_si128((__m128i*)(&outer->unk90[16]), transformHigh);  // src: GUESS (confidence: medium) (read off the code: member MovementTweenerArbiter)
+    _mm_storeu_si128((__m128i*)(&outer->initialTransform[16]), transformHigh);  // src: GUESS (confidence: medium) (read off the code: member MovementTweenerArbiter)
     outer->unkB0 = result;
-    _mm_storeu_si128((__m128i*)&outer->unkB4, frameCopy);
+    _mm_storeu_si128((__m128i*)&outer->initialTranslationX, frameCopy);
     // each 0x40-byte element is updated in place by the virtual call below
     for (i = 0; i < outer->agentsA.size; ++i) {
         // retail: r8 = the 0x40-byte element itself (the callee, e.g. sub_1412329c0, copies the 0x34-byte state into it)
@@ -483,8 +483,8 @@ unsigned int MovementTweenerArbiter::AddAgent(void** keyHolder /* src: GUESS (me
     Opaque_141231110_key* key = (Opaque_141231110_key*)((void* (*)(void*))(*(const MovementTweenerArbiter_vtbl**)this)->GetPipelineStage)(this);  // src: GUESS (medium) key from this's vfunc +8
     void* result = ((MovementAgent*)target)->GetPipelineStageInterface(key);  // src: GUESS (medium) resolved element
     if (result) {
-        Rec34 record = *(Rec34*)&this->unk90[0];  // src: GUESS (medium) working copy of the 0x34-byte record [retyped member none: GUESS (confidence: medium), read off the code]
-        ((IMovementTweenerAgent*)result)->GetInitialXForm((NiTransform*)&this->unk90[0], (NiTransform*)&record);
+        Rec34 record = *(Rec34*)&this->initialTransform[0];  // src: GUESS (medium) working copy of the 0x34-byte record [retyped member none: GUESS (confidence: medium), read off the code]
+        ((IMovementTweenerAgent*)result)->GetInitialXForm((NiTransform*)&this->initialTransform[0], (NiTransform*)&record);
         Rec34 rec;  // src: GUESS (medium) initialised record appended to the array
         *(unsigned long long*)((Struct_141231110_b*)rec.b)->translation = 0;
         ((Struct_141231110_b*)rec.b)->unk2C = 0;
@@ -571,10 +571,10 @@ long long MovementTweenerArbiter::SaveGame(PathingStreamSaveGame* sink /* src: G
         VF8(sink, rec->rotationZZ);
         VF8(sink, rec->scale);
     }
-    MovementCorrection_Write(&this->unkD4[0], sink);  // AIData::Save
+    MovementCorrection_Write(&this->movementCorrection[0], sink);  // AIData::Save
     NiTransform_SaveBinary_32b80(sink, &this->accumulatedTweenTransform[0]);  // ApplyCoefficientsToObject
     NiTransform_SaveBinary_32b80(sink, &this->accumulatedInputTransform[0]);  // ApplyCoefficientsToObject
-    NiTransform_SaveBinary_32b80(sink, &this->unk90[0]);  // ApplyCoefficientsToObject
+    NiTransform_SaveBinary_32b80(sink, &this->initialTransform[0]);  // ApplyCoefficientsToObject
     VF8(sink, this->stateLastFrameSpeedVector.x);
     VF8(sink, this->stateLastFrameSpeedVector.y);
     VF8(sink, this->stateLastFrameSpeedVector.z);

@@ -1728,7 +1728,7 @@ long long ExtraDataList::GetRoomLinkedRoomRefList() {
     if (!record)
         return 0;
     Struct_14016b900* fieldValue = (Struct_14016b900*)record->data;  // src: GUESS (low)
-    return fieldValue ? (long long)&fieldValue->unk10 : 0;
+    return fieldValue ? (long long)&fieldValue->linkedRoomHandle : 0;
 }
 
 // sub_14016b870  name: ExtraDataList::RemoveRoomLinkedPortalRef  // src: FO4_PDB (?RemoveRoomLinkedPortalRef@ExtraDataList@@QEAAXV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.3, 4.7 above the next one)
@@ -1761,7 +1761,7 @@ bool ExtraDataList::GetRoomIsLinked(unsigned int* key /* src: GUESS (medium) */)
     Struct_14016b900* listHead = (Struct_14016b900*)record->data;  // src: GUESS (medium) list head stored at +0x10
     if (!listHead)
         return 0;
-    Struct_14016b9c0_node* node = (Struct_14016b9c0_node*)&listHead->unk10;  // src: GUESS (medium) first node, key at +0x0, next at +0x8
+    Struct_14016b9c0_node* node = (Struct_14016b9c0_node*)&listHead->linkedRoomHandle;  // src: GUESS (medium) first node, key at +0x0, next at +0x8
     unsigned int wanted = *key;  // src: GUESS (medium) dword key to match
     while (node) {
         if (node->unk00 == wanted)

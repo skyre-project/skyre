@@ -52,17 +52,17 @@ extern "C" char sub_140671c80(Struct_140671c80_handle* handle /* src: GUESS (low
             NiPointer_Release_9adc0(nodeList->readCursor);
             head = nodeList->headBlock;
             *(unsigned long long*)&nodeList->readCursor += 8;
-            if ((unsigned long long)nodeList->readCursor < (unsigned long long)&head->unk80) {
+            if ((unsigned long long)nodeList->readCursor < (unsigned long long)&head->nextPage) {
                 node = (Struct_140671c80_node*)head;
             } else {
-                node = (Struct_140671c80_node*)head->unk80;
+                node = (Struct_140671c80_node*)head->nextPage;
                 if ((unsigned long long)head == (unsigned long long)nodeList->tailBlock) {
                     nodeList->unk20 = 0;
                     nextHead = 0;
                     nodeList->tailLink = nodeList;
                     nodeList->tailBlock = 0;
                 } else {
-                    nextHead = (unsigned long long)head->unk80;
+                    nextHead = (unsigned long long)head->nextPage;
                 }
                 *(unsigned long long*)&nodeList->readCursor = nextHead;
                 Free_e3eb0(nodeList, head);
@@ -98,7 +98,7 @@ extern "C" char sub_140671c80(Struct_140671c80_handle* handle /* src: GUESS (low
     if (!stop) {
         do {
             freed = nodeList->freeBlocks;
-            link = (unsigned long long)freed->unk80;
+            link = (unsigned long long)freed->nextPage;
             Free_e3eb0(nodeList, freed);
             *(unsigned long long*)&nodeList->freeBlocks = link;
         } while (link);

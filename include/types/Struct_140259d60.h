@@ -10,8 +10,8 @@
 
 
 struct Struct_140259d60 {
-    void* unk00;                              // 00
-    Struct_140259d60* unk08;                  // 08
+    void* point;                              // 00  // src: GUESS (confidence: medium) (region point used in the segment intersection test)
+    Struct_140259d60* next;                   // 08  // src: GUESS (confidence: medium) (link to the following list node)
     unsigned char _pad_10[0x8];
     char unk18;                               // 18
     unsigned char _pad_19[0x3];
@@ -25,8 +25,8 @@ struct Struct_140259d60 {
 };
 
 static_assert(sizeof(Struct_140259d60) == 0x38, "Struct_140259d60 layout");
-static_assert(offsetof(Struct_140259d60, unk00) == 0x00, "Struct_140259d60 layout");
-static_assert(offsetof(Struct_140259d60, unk08) == 0x08, "Struct_140259d60 layout");
+static_assert(offsetof(Struct_140259d60, point) == 0x00, "Struct_140259d60 layout");
+static_assert(offsetof(Struct_140259d60, next) == 0x08, "Struct_140259d60 layout");
 static_assert(offsetof(Struct_140259d60, unk18) == 0x18, "Struct_140259d60 layout");
 static_assert(offsetof(Struct_140259d60, unk1C) == 0x1C, "Struct_140259d60 layout");
 static_assert(offsetof(Struct_140259d60, unk20) == 0x20, "Struct_140259d60 layout");

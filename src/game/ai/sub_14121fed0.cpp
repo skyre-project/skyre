@@ -16,7 +16,7 @@ extern "C" bool sub_14121fed0(Opaque_14121fed0_arr* arr /* src: GUESS (medium) *
     unsigned curCount;  // src: GUESS (medium) current count at +0x10
     if (!newCount)
         goto L11;
-    curCount = hdr->unk10;
+    curCount = hdr->count;
     if (newCount == curCount)
         goto L11;
     {
@@ -32,7 +32,7 @@ extern "C" bool sub_14121fed0(Opaque_14121fed0_arr* arr /* src: GUESS (medium) *
         else
             success = BSTArrayHeapAllocator_Allocate(arr, newCount, 0x40);  // src: GUESS (low)
         if (success) {
-            curCount = hdr->unk10;
+            curCount = hdr->count;
             goto L10;
         }
         return success;  // src: GUESS (low)
@@ -40,6 +40,6 @@ extern "C" bool sub_14121fed0(Opaque_14121fed0_arr* arr /* src: GUESS (medium) *
 L10:
     BSTArray_ConstructDefaultItems_1fc10(arr, curCount, newCount - curCount);
 L11:
-    hdr->unk10 = newCount;
+    hdr->count = newCount;
     return success;  // src: GUESS (low)
 }

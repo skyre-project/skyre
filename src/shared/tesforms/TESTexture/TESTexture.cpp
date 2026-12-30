@@ -198,7 +198,7 @@ const char* TESTexture::GetAsNormalFile(clib::BSString* out /* src: GUESS (high)
     Struct_1401f2c80* dot = (Struct_1401f2c80*)crt_strrchr_a97fe(stemPath, 0x2e);  // src: GUESS (medium) search for '.'
     if (!dot)
         return nullptr;
-    dot->unk00 = 0;  // cut the extension off the copied name
+    dot->separatorChar = 0;  // cut the extension off the copied name
     crt_sprintf_s_18990(normalPath, 0x104, "%s_n.dds", stemPath);
     BSString_Set_0d710(out, normalPath, 0);  // BSString::Set
     const char* text = out->data;  // src: GUESS (medium)

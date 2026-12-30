@@ -465,8 +465,8 @@ char SearchResultsPage::HitTest(float* pt /* src: GUESS (medium) */, Struct_1416
                             float childY = pt[1];  // src: GUESS (medium)
                             if (childY <= child->bottom && childY >= child->top) {
                                 UI_Button3_SetHighlighted((char*)this->downArrow, 1);
-                                out->unk00 = child;
-                                out->unk14 = child->unk50;
+                                out->hitElement = child;
+                                out->hitCode = child->unk50;
                                 this->isDownArrowHovered = 1;
                                 return 1;
                             }
@@ -484,10 +484,10 @@ char SearchResultsPage::HitTest(float* pt /* src: GUESS (medium) */, Struct_1416
                 } else {
                     InfiniteList* fallback2 = this->resultList;  // src: GUESS (low)
                     this->isUpArrowHovered = 0;
-                    if (!fallback2->vf4(pt, out) || out->unk14 != 3) {
+                    if (!fallback2->vf4(pt, out) || out->hitCode != 3) {
                         // no child hit: report this as the hit object with code 0xA
-                        out->unk00 = this;
-                        out->unk14 = 0xA;
+                        out->hitElement = this;
+                        out->hitCode = 0xA;
                     }
                 }
             }
@@ -495,8 +495,8 @@ char SearchResultsPage::HitTest(float* pt /* src: GUESS (medium) */, Struct_1416
         }
     }
     // outside bounds: no hit
-    out->unk00 = 0;
-    out->unk14 = 0x10;
+    out->hitElement = 0;
+    out->hitCode = 0x10;
     return 0;
 }
 

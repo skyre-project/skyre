@@ -1545,7 +1545,7 @@ long long Actor::PreloadPermanentMagic() {
             Struct_1401f1440* effects = raceForm->actorEffects;  // src: GUESS (medium)
             if (!effects)
                 break;
-            if (i >= *(unsigned int*)&effects->unk18)
+            if (i >= *(unsigned int*)&effects->spellCount)
                 break;
             SpellItem* effect = (SpellItem*)(((char**)effects->spellsA)[i]);  // src: GUESS (medium)
             if (!effect)
@@ -1906,7 +1906,7 @@ void Actor::PostReanimate() {
         Actor_SetReanimated(this, true);
         this->actorState2.weaponState &= ~0x10u;
         Struct_1401944d0* bipedHolder = (Struct_1401944d0*)this->GetBiped2();  // src: GUESS (low)
-        volatile long* refCount = (volatile long*)bipedHolder->unk00;  // src: GUESS (medium)
+        volatile long* refCount = (volatile long*)bipedHolder->biped;  // src: GUESS (medium)
         volatile long* refCountCopy = refCount;  // src: GUESS (medium)
         if (refCount) {
             _InterlockedIncrement(refCount);
