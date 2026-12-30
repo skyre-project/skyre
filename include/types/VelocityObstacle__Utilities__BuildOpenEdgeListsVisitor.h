@@ -38,10 +38,10 @@ struct VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor : public BSPathing
 };
 
 static_assert(sizeof(VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor) == 0x30, "VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor layout");
-static_assert(offsetof(VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor, edgeDistancesAllocator) == 0x08, "VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor layout");
+static_assert(offsetof(VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor, unk08) == 0x08, "VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor layout");
 static_assert(offsetof(VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor, unk0C) == 0x0C, "VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor layout");
-static_assert(offsetof(VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor, edgeDistances) == 0x10, "VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor layout");
+static_assert(offsetof(VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor, unk10) == 0x10, "VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor layout");
 static_assert(offsetof(VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor, unk18) == 0x18, "VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor layout");
-static_assert(offsetof(VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor, edgeDistanceCount) == 0x20, "VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor layout");
+static_assert(offsetof(VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor, unk20) == 0x20, "VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor layout");
 static_assert(offsetof(VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor, unk24) == 0x24, "VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor layout");
 static_assert(offsetof(VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor, facingOnly) == 0x28, "VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor layout");

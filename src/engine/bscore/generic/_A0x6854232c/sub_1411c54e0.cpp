@@ -10,12 +10,12 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" _A0x6854232c__SortIntersectingEdgesFunctor* sub_1411c54e0(_A0x6854232c__SortIntersectingEdgesFunctor* self /* src: GUESS (high) */, char deleteFlag /* src: GUESS (medium) */) {
     // Vtable is set first, then the owned member is torn down if it exists.
     *(void**)self = SortIntersectingEdgesFunctor_vftable;
-    if (self->edgeDistances) {
+    if (self->unk10) {
         // sub_140ce11f0 is BSScrapArray::Clear, run on the member at +0x8.
-        BSScrapArrayAllocator_Deallocate(&self->edgeDistancesAllocator);
-        self->edgeDistanceCount = 0;
+        BSScrapArrayAllocator_Deallocate(&self->unk08);
+        self->unk20 = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->edgeDistanceCount);
+    BSTArrayBase_dtor_e0ca0(&self->unk20);
     *(void**)self = BSPathing_EdgeFoundVisitor_vftable;
     // Bit 0 requests releasing the 0x48-byte block itself.
     if (deleteFlag & 1)

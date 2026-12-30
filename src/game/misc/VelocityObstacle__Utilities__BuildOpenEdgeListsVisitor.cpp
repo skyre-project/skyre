@@ -164,7 +164,7 @@ unsigned long long VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor::Visit
     SKD_FN(14124a490);
     using namespace open_edges;
     const unsigned long long kGoOn = 1;
-    KeepNavmesh(*(ScrapArray<BSNavmesh*>*)this->edgeDistances, navmesh);
+    KeepNavmesh(*(ScrapArray<BSNavmesh*>*)this->unk10, navmesh);
     unsigned short from, to;
     if (!BSNavmesh_GetEdgeVertices_df6e0(navmesh, triangle, edge, &from, &to)) return kGoOn;
     const clib::NiPoint3* const vertices = *(const clib::NiPoint3* const*)&navmesh->vertices.data;
@@ -174,7 +174,7 @@ unsigned long long VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor::Visit
     if (!BSNavmeshMath_DoCircleAndSegmentIntersect(center, this->unk24, a, b)) return kGoOn;
     if (this->facingOnly && !BSNavmeshMath_IsPointLeft(a, b, center)) return kGoOn;
 
-    Chains& chains = **(Chains**)&this->edgeDistancesAllocator;
+    Chains& chains = **(Chains**)&this->unk08;
     const unsigned int before = FindEndingAt(chains, navmesh, from);
     const unsigned int after = FindStartingAt(chains, navmesh, to);
     if (before != kNone && after != kNone) {

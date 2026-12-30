@@ -16,11 +16,11 @@ void BSPathing__EdgeFoundVisitor::Destruct_1411c4c80() {
     try {
         // vtable is set to the derived class first, then to the base at the end
         (*(void**)this) = SortIntersectingEdgesFunctor_vftable;
-        if (this->edgeDistances) {
-            BSScrapArrayAllocator_Deallocate(&this->edgeDistancesAllocator);  // BSScrapArray::Clear
-            this->edgeDistanceCount = 0;
+        if (this->unk10) {
+            BSScrapArrayAllocator_Deallocate(&this->unk08);  // BSScrapArray::Clear
+            this->unk20 = 0;
         } else {
-            BSTArrayBase_dtor_e0ca0(&this->edgeDistanceCount);
+            BSTArrayBase_dtor_e0ca0(&this->unk20);
         }
         (*(void**)this) = BSPathing_EdgeFoundVisitor_vftable;
     } catch (...) {

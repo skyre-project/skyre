@@ -31,9 +31,9 @@ struct _A0x6854232c__CheckSphereVisitor : public BSPathing__EdgeFoundVisitor {
 };
 
 static_assert(sizeof(_A0x6854232c__CheckSphereVisitor) == 0x28, "_A0x6854232c__CheckSphereVisitor layout");
-static_assert(offsetof(_A0x6854232c__CheckSphereVisitor, edgeDistancesAllocator) == 0x08, "_A0x6854232c__CheckSphereVisitor layout");
+static_assert(offsetof(_A0x6854232c__CheckSphereVisitor, unk08) == 0x08, "_A0x6854232c__CheckSphereVisitor layout");
 static_assert(offsetof(_A0x6854232c__CheckSphereVisitor, unk0C) == 0x0C, "_A0x6854232c__CheckSphereVisitor layout");
-static_assert(offsetof(_A0x6854232c__CheckSphereVisitor, edgeDistances) == 0x10, "_A0x6854232c__CheckSphereVisitor layout");
+static_assert(offsetof(_A0x6854232c__CheckSphereVisitor, unk10) == 0x10, "_A0x6854232c__CheckSphereVisitor layout");
 static_assert(offsetof(_A0x6854232c__CheckSphereVisitor, unk18) == 0x18, "_A0x6854232c__CheckSphereVisitor layout");
-static_assert(offsetof(_A0x6854232c__CheckSphereVisitor, edgeDistanceCount) == 0x20, "_A0x6854232c__CheckSphereVisitor layout");
+static_assert(offsetof(_A0x6854232c__CheckSphereVisitor, unk20) == 0x20, "_A0x6854232c__CheckSphereVisitor layout");
 static_assert(offsetof(_A0x6854232c__CheckSphereVisitor, unk24) == 0x24, "_A0x6854232c__CheckSphereVisitor layout");
