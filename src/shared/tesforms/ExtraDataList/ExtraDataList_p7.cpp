@@ -148,9 +148,9 @@ namespace {
 // Struct_140162c40_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140162c40_table {
     unsigned char _pad_0[0x10];
-    Struct_140162c40_unk10_el* unk10;  // 10
+    Struct_140162c40_unk10_el* followers;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int followerCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140162c40_table) == 0x28, "Struct_140162c40_table layout");
@@ -457,10 +457,10 @@ bool ExtraDataList::HasFollower(unsigned* key /* src: GUESS (medium) */) {
     bool found;  // src: GUESS (medium)
     unsigned match, count, idx;  // src: GUESS (medium)
     Struct_140162c40_table* table = (Struct_140162c40_table*)((BaseExtraList*)this)->GetExtraByType(0x1d);  // src: GUESS (medium)
-    if (table && (match = 0xFFFFFFFF, count = table->unk20, idx = 0, count)) {
+    if (table && (match = 0xFFFFFFFF, count = table->followerCount, idx = 0, count)) {
         while (match == 0xFFFFFFFF) {
             match = idx;
-            if (table->unk10[(size_t)idx].unk00 != *key)
+            if (table->followers[(size_t)idx].unk00 != *key)
                 match = 0xFFFFFFFF;
             idx = idx + 1;
             if (idx >= count) {

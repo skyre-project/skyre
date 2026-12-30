@@ -9,7 +9,7 @@ namespace {
 // Struct_141152400_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141152400_p {
     unsigned char _pad_0[0xF80];
-    unsigned char unkF80[0x8];  // F80  src: SHAPE (embedded object: address only)
+    unsigned char lastElement[0x8];  // F80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141152400_p) == 0xF88, "Struct_141152400_p layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_141152400_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141152400_v6 {
     unsigned char _pad_0[0x1008];
-    long long unk1008;  // 1008
+    long long prev;  // 1008  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141152400_v6) == 0x1010, "Struct_141152400_v6 layout");
 }
@@ -28,7 +28,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" Struct_1411520d0* sub_141152400(__int64* blocks /* src: GUESS (low) */) {
     __int64 head = 0;
     Struct_1411520d0* p = (Struct_1411520d0*)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->blockAlloc(0x1020);
-    char* v = (char*)((Struct_141152400_p*)p)->unkF80;
+    char* v = (char*)((Struct_141152400_p*)p)->lastElement;
     int i = (int)head + 0x1f;
     do {
         *(__int64*)v = head;
@@ -43,6 +43,6 @@ extern "C" Struct_1411520d0* sub_141152400(__int64* blocks /* src: GUESS (low) *
     *blocks = (__int64)p;
     Struct_141152400_v6* prevPool = (Struct_141152400_v6*)p->unk1010;
     if (prevPool)
-        prevPool->unk1008 = (__int64)p;
+        prevPool->prev = (__int64)p;
     return p;
 }

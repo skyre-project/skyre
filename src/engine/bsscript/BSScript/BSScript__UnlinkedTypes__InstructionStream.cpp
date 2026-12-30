@@ -66,9 +66,9 @@ namespace {
 struct Struct_1414d7400_block {
     unsigned char _pad_0[0x8];
     Struct_1414d7400_block* nextBlock;      // 08  src: GUESS (low)
-    unsigned int unk10;                 // 10
+    unsigned int entryCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    Struct_1414d7400_unk18_el* unk18;  // 18
+    Struct_1414d7400_unk18_el* entries;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414d7400_block) == 0x20, "Struct_1414d7400_block layout");
 }
@@ -263,8 +263,8 @@ static __forceinline void put(BW& w, u64 v, unsigned nbits, u64 mask) {
 namespace {
 // Struct_1414d85d0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414d85d0_record {
-    unsigned int unk00;                 // 00
-    unsigned short unk04;               // 04
+    unsigned int opcode;                 // 00  src: GUESS (medium)
+    unsigned short argCount;               // 04  src: GUESS (medium)
     unsigned char _pad_6[0x2];
 };
 static_assert(sizeof(Struct_1414d85d0_record) == 0x8, "Struct_1414d85d0_record layout");
@@ -394,8 +394,8 @@ void BSScript__UnlinkedTypes__InstructionStream::Destruct_1414d7400() {
         if (block) {
             do {
                 Struct_1414d7400_block* nextBlock = block->nextBlock;  // src: GUESS (high) (+8 is the next link)
-                for (unsigned long long entryIndex = 0; (unsigned)entryIndex < block->unk10; entryIndex = (unsigned)(entryIndex + 1)) {  // src: GUESS (medium) (loop index over used entries)
-                    unsigned* entry = (unsigned*)(block->unk18)[entryIndex].unk00;  // src: GUESS (medium) (12-byte Value entry)
+                for (unsigned long long entryIndex = 0; (unsigned)entryIndex < block->entryCount; entryIndex = (unsigned)(entryIndex + 1)) {  // src: GUESS (medium) (loop index over used entries)
+                    unsigned* entry = (unsigned*)(block->entries)[entryIndex].unk00;  // src: GUESS (medium) (12-byte Value entry)
                     if (*entry - 1 <= 1) BSFixedString_Release(entry + 1);  // tag 1 or 2 holds a BSFixedString at +4
                 }
                 ScrapHeap_Deallocate(self->scrapHeap, block);  // ScrapHeap::Deallocate
@@ -765,11 +765,11 @@ void BSScript__UnlinkedTypes__InstructionStream::ForEachInstruction(BSScript__Un
         if (stop) break;
         Struct_1414d85d0_record* record = (Struct_1414d85d0_record*)ARRAY_ELEMENT(Struct_1414d85d0_unk18_el, self->instructions, outerIndex);  // src: GUESS (medium) 12-byte outer record
         int result = ((int (*)(void*, unsigned int, unsigned short))(*(BSScript__UnlinkedTypes__InstructionStream__InstructionFunctor_vtbl**)visitor)->operator___2)(
-            visitor, record->unk00, record->unk04);  // src: GUESS (medium) outer visit result
+            visitor, record->opcode, record->argCount);  // src: GUESS (medium) outer visit result
         stop = result == 0;
         if (result) {
             bool innerStop = false;  // src: GUESS (low) set when inner visit fails
-            for (unsigned int innerIdx = 0; innerIdx < record->unk04; ++innerIdx) {  // src: GUESS (medium)
+            for (unsigned int innerIdx = 0; innerIdx < record->argCount; ++innerIdx) {  // src: GUESS (medium)
                 if (!innerStop)
                     innerStop = ((unsigned int (*)(void*, void*))(*(BSScript__UnlinkedTypes__InstructionStream__InstructionFunctor_vtbl**)visitor)->operator__)(
                                     visitor, ARRAY_ELEMENT(Struct_1414d85d0_unk18_el, chunk->unk18, innerIndex)) == 0;

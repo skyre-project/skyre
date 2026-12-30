@@ -40,7 +40,7 @@ namespace {
 // Struct_140a535d0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a535d0_record {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a535d0_record) == 0x10, "Struct_140a535d0_record layout");
 }
@@ -90,9 +90,9 @@ extern "C" long long* sub_140a535d0(long long* result /* src: GUESS (medium) */,
         ScriptBoundObjectRef* out = 0;  // src: GUESS (low)
         Struct_140a535d0_host* host = (Struct_140a535d0_host*)(lookup->GetObjectHandlePolicy1());  // src: GUESS (low)
         Opaque_140a535d0_key* key = (Opaque_140a535d0_key*)((void*)((BSScript__IObjectHandlePolicy*)host)->GetHandleForObject(0x3d, (void*)objId));  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
-        bool fail = lookup->FindBoundObject((uint64_t)key, (const char*)record->unk08, (void*)&out) != 0;  // src: GUESS (low)
+        bool fail = lookup->FindBoundObject((uint64_t)key, (const char*)record->name, (void*)&out) != 0;  // src: GUESS (low)
         if (!fail)
-            fail = !lookup->CreateObject2((void*)&record->unk08, (void*)&out);
+            fail = !lookup->CreateObject2((void*)&record->name, (void*)&out);
         if (!fail) {
             if (out) {
                 Struct_140a535d0_host* host2 = (Struct_140a535d0_host*)(lookup->GetObjectHandlePolicy1());  // src: GUESS (low)

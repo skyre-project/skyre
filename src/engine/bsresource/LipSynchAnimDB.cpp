@@ -12,7 +12,7 @@ namespace {
 // Struct_140242910_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140242910_manager {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x8];  // D0  src: SHAPE (embedded object: address only)
+    unsigned char entryDatabase[0x8];  // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140242910_manager) == 0xD8, "Struct_140242910_manager layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140242910_managerB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140242910_managerB {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x8];  // D0  src: SHAPE (embedded object: address only)
+    unsigned char entryDatabase[0x8];  // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140242910_managerB) == 0xD8, "Struct_140242910_managerB layout");
 }
@@ -73,8 +73,8 @@ int LipSynchAnimDB::Request(unsigned* keyIds /* src: GUESS (low) */, void* ctx /
         outA = 0;
         int dispatchA = 1;  // src: GUESS (medium)
         keyA.v = valueA;
-        if (BSResource_GlobalTree_GetOrLoadEntry(&manager->unkD0, &keyA, &outA, 0)) {
-            dispatchA = sub_1402474c0(&manager->unkD0, 0, outA, ctx, 1, resultBufA);
+        if (BSResource_GlobalTree_GetOrLoadEntry(&manager->entryDatabase, &keyA, &outA, 0)) {
+            dispatchA = sub_1402474c0(&manager->entryDatabase, 0, outA, ctx, 1, resultBufA);
             if (dispatchA == 6) BSResource_IEntryDB_QRequestQueuedCB_instance();
         }
         if (dispatchA != 1) return dispatchA;
@@ -87,8 +87,8 @@ int LipSynchAnimDB::Request(unsigned* keyIds /* src: GUESS (low) */, void* ctx /
     Struct_140242910_managerB* managerB = (Struct_140242910_managerB*)(*(char**)&BSResource_EntryDB_LipSynchAnim_pInstance);  // src: GUESS (medium)
     outB = 0;
     keyB.v = valueB;
-    if (BSResource_GlobalTree_GetOrLoadEntry(&managerB->unkD0, &keyB, &outB, 0)) {
-        result = sub_1402474c0(&managerB->unkD0, 0, outB, ctx, 1, resultBufB);
+    if (BSResource_GlobalTree_GetOrLoadEntry(&managerB->entryDatabase, &keyB, &outB, 0)) {
+        result = sub_1402474c0(&managerB->entryDatabase, 0, outB, ctx, 1, resultBufB);
         if (result == 6) BSResource_IEntryDB_QRequestQueuedCB_instance();
     }
     return result;

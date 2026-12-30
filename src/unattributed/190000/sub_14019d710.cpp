@@ -5,7 +5,7 @@
 namespace {
 // Struct_14019d710_listTail: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019d710_listTail {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019d710_listTail) == 0x8, "Struct_14019d710_listTail layout");
 }
@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_14019d710_listTail) == 0x8, "Struct_14019d710_listTa
 namespace {
 // Struct_14019d710_slotLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019d710_slotLock {
-    long unk00;  // 00
+    long lock;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
     void* listTail;  // 10  src: GUESS (low)
 };
@@ -25,14 +25,14 @@ extern "C" void sub_14019d710(char* slotPool /* src: GUESS (low) */, char* item 
     if (item != 0) {
         // Each slot is 0x18 bytes: spin lock at +0, list tail pointer at +0x10.
         volatile Struct_14019d710_slotLock* slotLock = &((Struct_14019d710_slotLock*)slotPool)[(unsigned long long)(slotIndex & 1)];  // src: GUESS (medium)
-        while (_InterlockedCompareExchange(&slotLock->unk00, 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&slotLock->lock, 1, 0) != 0) {
             Sleep(0);
         }
         _mm_mfence();
         Struct_14019d710_listTail* listTail = (Struct_14019d710_listTail*)slotLock->listTail;  // src: GUESS (medium)
-        listTail->unk00 = item;
+        listTail->next = item;
         slotLock->listTail = item + 0x18;
-        slotLock->unk00 = 0;
+        slotLock->lock = 0;
         _mm_mfence();
     }
 }

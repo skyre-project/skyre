@@ -5,7 +5,7 @@ namespace {
 // Struct_140212400_shifted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140212400_shifted {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x8];  // 1F8  src: SHAPE (embedded object: address only)
+    unsigned char children[0x8];  // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140212400_shifted) == 0x200, "Struct_140212400_shifted layout");
 }
@@ -14,7 +14,7 @@ namespace {
 // Struct_140212400_leftNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140212400_leftNode {
     unsigned char _pad_0[0x3FC];
-    unsigned int unk3FC;  // 3FC
+    unsigned int keyCount;  // 3FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140212400_leftNode) == 0x400, "Struct_140212400_leftNode layout");
 }
@@ -24,7 +24,7 @@ namespace {
 struct Struct_140212400_rightNode {
     unsigned char _pad_0[0x1F0];
     long long childSave;                   // 1F0  src: GUESS (low)
-    unsigned char unk1F8[0x204];        // 1F8  src: SHAPE (embedded object: address only)
+    unsigned char children[0x204];        // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int keyCount;                // 3FC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140212400_rightNode) == 0x400, "Struct_140212400_rightNode layout");
@@ -54,7 +54,7 @@ extern "C" char sub_140212400(Struct_140212400_rightNode* rightNode /* src: GUES
             Struct_140212400_shifted* shifted = (Struct_140212400_shifted*)&((long long*)rightNode)[shiftCount];  // src: GUESS (low)
             u64 copyBytes = 8ull * keyCount;  // src: GUESS (low)
             crt_memmove_s_0c1d0(shifted, (unsigned)copyBytes, rightNode, (unsigned)copyBytes);
-            crt_memmove_s_0c1d0(&shifted->unk1F8, (unsigned)copyBytes, &rightNode->unk1F8, (unsigned)copyBytes);
+            crt_memmove_s_0c1d0(&shifted->children, (unsigned)copyBytes, &rightNode->children, (unsigned)copyBytes);
             childSave = pendingChild;
         }
         *(long long*)((char*)rightNode + 8 * shiftCount + 0x1f0) = rightNode->childSave;
@@ -100,7 +100,7 @@ extern "C" char sub_140212400(Struct_140212400_rightNode* rightNode /* src: GUES
                 *(long long*)(leftNode + 8ll * insertIdx) = *key;
                 *(long long*)(leftNode + 8ll * (insertIdx + 1) + 0x1f0) = childSave;
             l20:
-                ((Struct_140212400_leftNode*)leftNode)->unk3FC = leftKeep;
+                ((Struct_140212400_leftNode*)leftNode)->keyCount = leftKeep;
                 rightNode->keyCount = (unsigned)shiftCount + origCount;
                 return 1;
             }

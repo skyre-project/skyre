@@ -13,14 +13,14 @@ namespace {
 struct Struct_140df6220_a1 {
     unsigned int combined;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long prefixChars;           // 08  src: GUESS (medium)
+    unsigned long long swfNameChars;           // 10  src: GUESS (medium)
     unsigned short version;               // 18  src: GUESS (low)
     unsigned char _pad_1A[0x2];
     unsigned int flags;                 // 1C  src: GUESS (low)
     unsigned long long Prefix;           // 20
     unsigned long long SWFName;           // 28
-    void* unk30;                        // 30
+    void* codeOffsets;                        // 30  src: GUESS (low)
     unsigned long long outCount;           // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df6220_a1) == 0x40, "Struct_140df6220_a1 layout");
@@ -185,13 +185,13 @@ extern "C" void sub_140df6220(Struct_140df6220_a1* exportInfo /* src: GUESS (med
     BSFixedString_Set(&exportInfo->SWFName, swfName);
 
     exportInfo->flags = flags;
-    exportInfo->unk10 = (exportInfo->SWFName & ~3ULL) + 0xC;
-    exportInfo->unk08 = (exportInfo->Prefix & ~3ULL) + 0xC;
+    exportInfo->swfNameChars = (exportInfo->SWFName & ~3ULL) + 0xC;
+    exportInfo->prefixChars = (exportInfo->Prefix & ~3ULL) + 0xC;
 
-    GArrayData_Resize_f6770((unsigned long long*)&exportInfo->unk30, finalSize);
+    GArrayData_Resize_f6770((unsigned long long*)&exportInfo->codeOffsets, finalSize);
     uint64_t outCount = exportInfo->outCount;
     for (uint64_t i = 0; i < outCount; ++i) {
-        ((uint32_t*)exportInfo->unk30)[i] = finalData[i];
+        ((uint32_t*)exportInfo->codeOffsets)[i] = finalData[i];
     }
 
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, dataPtr);

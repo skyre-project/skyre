@@ -246,8 +246,8 @@ namespace {
 // Struct_140520cb0_pool: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140520cb0_pool {
     unsigned char _pad_0[0x1000];
-    unsigned char unk1000[0x810];       // 1000  src: SHAPE (embedded object: address only)
-    unsigned char unk1810[0x8];         // 1810  src: SHAPE (embedded object: address only)
+    unsigned char pendingQueue[0x810];       // 1000  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char freeChunks[0x8];         // 1810  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140520cb0_pool) == 0x1818, "Struct_140520cb0_pool layout");
 }
@@ -257,9 +257,9 @@ namespace {
 // Struct_140520cb0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140520cb0_p {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* childArray;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x4];
-    unsigned short unk124;  // 124
+    unsigned short childCount;  // 124  src: GUESS (medium)
     unsigned char _pad_126[0x2];
 };
 static_assert(sizeof(Struct_140520cb0_p) == 0x128, "Struct_140520cb0_p layout");
@@ -726,9 +726,9 @@ void* BGSAutoWater::Construct() {
         (void(__cdecl*)(void*))sub_1405225d0,
         (void(__cdecl*)(void*))sub_140522710);
 
-    LockFreeQueue* unusedQueue = new ((char*)&pool->unk1000) LockFreeQueue();  // src: GUESS (low) constructed but never used
+    LockFreeQueue* unusedQueue = new ((char*)&pool->pendingQueue) LockFreeQueue();  // src: GUESS (low) constructed but never used
     (void)unusedQueue;
-    LockFreeQueue* freeChunks = new ((char*)&pool->unk1810) LockFreeQueue();  // src: GUESS (medium) filled with pool chunks
+    LockFreeQueue* freeChunks = new ((char*)&pool->freeChunks) LockFreeQueue();  // src: GUESS (medium) filled with pool chunks
 
     char* chunk = (char*)pool;  // src: GUESS (medium)
     size_t remaining = 0x80;  // src: GUESS (high)
@@ -756,8 +756,8 @@ void* BGSAutoWater::Construct() {
     BSModelDB_Demand_c92c0(nifPath, (char**)&loadedNif.p, &waterLoadArgs);
 
     RefObj* childNode = nullptr;  // src: GUESS (medium)
-    if (loadedNif.p && ((Struct_140520cb0_p*)loadedNif.p)->unk124 != 0) {
-        childNode = *(RefObj**)((Struct_140520cb0_p*)loadedNif.p)->unk118;
+    if (loadedNif.p && ((Struct_140520cb0_p*)loadedNif.p)->childCount != 0) {
+        childNode = *(RefObj**)((Struct_140520cb0_p*)loadedNif.p)->childArray;
     }
     proceduralWaterNode->assign(childNode);
 

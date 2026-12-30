@@ -6,10 +6,10 @@
 namespace {
 // Struct_14058e060_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14058e060_arr {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* elements;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14058e060_arr) == 0x18, "Struct_14058e060_arr layout");
@@ -30,7 +30,7 @@ struct AllocFunctor {
 extern "C" unsigned sub_14058e060(Struct_14058e060_arr* arr /* src: GUESS (medium) */, unsigned long long* key /* src: GUESS (medium) */) {
     unsigned idx = 0xFFFFFFFF;  // src: GUESS (medium) 0xFFFFFFFF is the not-found sentinel
     try {
-        unsigned n = arr->unk10;  // src: GUESS (medium) element count
+        unsigned n = arr->count;  // src: GUESS (medium) element count
         unsigned i = 0;  // src: GUESS (high)
         if (n) {
             do {
@@ -45,7 +45,7 @@ extern "C" unsigned sub_14058e060(Struct_14058e060_arr* arr /* src: GUESS (mediu
             AllocFunctor f;  // src: GUESS (medium) allocator functor passed to the grow call
             f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             f.arr = (char*)arr;
-            unsigned r = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (medium) grow call
+            unsigned r = BSTArrayBase_AddUninitialized(&arr->count, &f, arr->capacity, 8);  // src: GUESS (medium) grow call
             idx = r;
             if (r != 0xFFFFFFFF)
                 ((unsigned long long*)*(char**)arr)[r] = *key;

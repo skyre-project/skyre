@@ -12,7 +12,7 @@ namespace {
 // Struct_140df22c0_cachedMeshSet: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140df22c0_cachedMeshSet {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_140df22c0_v4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140df22c0_v4 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df22c0_v4) == 0x10, "Struct_140df22c0_v4 layout");
 }
@@ -38,8 +38,8 @@ extern "C" long long sub_140df22c0(GFxMeshCache* self, GFxCachedMeshSet* cachedM
             ownerShape->cachedMeshSets = 0;
             ownerShape->meshCache = 0;
         } else {
-            (*(Struct_140df22c0**)ownerBag)->unk08 = (((Struct_140df22c0_v4*)ownerBag)->unk08);
-            *(void**)((((Struct_140df22c0_v4*)ownerBag)->unk08)) = *(Struct_140df22c0**)ownerBag;
+            (*(Struct_140df22c0**)ownerBag)->unk08 = (((Struct_140df22c0_v4*)ownerBag)->next);
+            *(void**)((((Struct_140df22c0_v4*)ownerBag)->next)) = *(Struct_140df22c0**)ownerBag;
         }
         *(void**)&(*(Struct_140df22c0**)ownerBag) = self->freeBags;
         self->freeBags = ownerBag;
@@ -47,7 +47,7 @@ extern "C" long long sub_140df22c0(GFxMeshCache* self, GFxCachedMeshSet* cachedM
     }
     --self->NumMeshes;
     self->NumStrokes -= GFxMeshSet_GetNumStrokes((char*)cachedMeshSet->pMeshSet);
-    ((Struct_140df22c0_cachedMeshSet*)(*(void**)cachedMeshSet))->unk08 = (cachedMeshSet->pNext);
+    ((Struct_140df22c0_cachedMeshSet*)(*(void**)cachedMeshSet))->next = (cachedMeshSet->pNext);
     *(void**)((cachedMeshSet->pNext)) = (*(void**)cachedMeshSet);
     GFxMeshSet* meshSet = cachedMeshSet->pMeshSet;
     if (meshSet)

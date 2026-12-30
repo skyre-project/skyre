@@ -10,7 +10,7 @@ namespace {
 // Struct_140b87d60_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b87d60_v4 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char atoms[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkpPrismaticConstraintData)
 };
 static_assert(sizeof(Struct_140b87d60_v4) == 0x28, "Struct_140b87d60_v4 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140b87d60_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b87d60_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char atoms[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkpPrismaticConstraintData)
 };
 static_assert(sizeof(Struct_140b87d60_a1) == 0x28, "Struct_140b87d60_a1 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140b87d60_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b87d60_v3 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSizeAndFlags;  // 08  src: GUESS (low) (field of hkpPrismaticConstraintData)
 };
 static_assert(sizeof(Struct_140b87d60_v3) == 0xA, "Struct_140b87d60_v3 layout");
 }
@@ -42,8 +42,8 @@ extern "C" __int64 sub_140b87d60(Struct_140b87d60_a1* src /* src: GUESS (high) *
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     Struct_140b87d60_v3* prismMem = (Struct_140b87d60_v3*)(char*)obj->blockAlloc(0xF0u);
-    prismMem->unk08 = 0xF0;
+    prismMem->memSizeAndFlags = 0xF0;
     Struct_140b87d60_v4* prismRec = (Struct_140b87d60_v4*)hkpPrismaticConstraintData_ctor_4f760((__int64)prismMem);
-    hkString_memCpy((char*)&prismRec->unk20, (char*)&src->unk20, (char*)(uintptr_t)0xC8u);
+    hkString_memCpy((char*)&prismRec->atoms, (char*)&src->atoms, (char*)(uintptr_t)0xC8u);
     return (__int64)prismRec;
 }

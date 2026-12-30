@@ -10,9 +10,9 @@ namespace {
 // Struct_141428030_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141428030_v4 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x1790];        // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk17B0[0x50];        // 17B0  src: SHAPE (embedded object: address only)
-    unsigned char unk1800[0x8];         // 1800  src: SHAPE (embedded object: address only)
+    unsigned char jsonDocument[0x1790];        // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char parsedRoot[0x50];        // 17B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char rootValue[0x8];         // 1800  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141428030_v4) == 0x1808, "Struct_141428030_v4 layout");
 }
@@ -34,10 +34,10 @@ extern "C" void** sub_141428030(void** out /* src: GUESS (medium) */, void* obje
     bnet_FreeLessHeap_ctor(document, 0x48 * jsonValuesCount);
     void* documentRef = document;
     unsigned long long stringLength = bnet_StringLength(object);
-    bnet_JsonDocument_ctor(&document->unk20, object, stringLength, &documentRef);
-    bnet_JsonDocument_Parse(&document->unk20);
-    void* r = JsonValue_Create(&document->unk17B0);
-    void** slot = (void**)&document->unk1800;
+    bnet_JsonDocument_ctor(&document->jsonDocument, object, stringLength, &documentRef);
+    bnet_JsonDocument_Parse(&document->jsonDocument);
+    void* r = JsonValue_Create(&document->parsedRoot);
+    void** slot = (void**)&document->rootValue;
     *slot = r;
     slot[1] = (void*)bnet_JsonValue_DeleteList_260b0;
     *out = document;

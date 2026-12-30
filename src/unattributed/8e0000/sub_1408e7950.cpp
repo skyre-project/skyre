@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1408e7950_entry) == 0x40, "Struct_1408e7950_entry la
 namespace {
 // Struct_1408e7950_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e7950_entries {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408e7950_entries) == 0x8, "Struct_1408e7950_entries layout");
 }
@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_1408e7950_entries) == 0x8, "Struct_1408e7950_entries
 extern "C" void* BSPathingLocation_ctor_b65c0(void*);  // 1411b65c0
 extern "C" void sub_1408e7950(Struct_1408e7950_entries* entries /* src: GUESS (medium) */, unsigned int startIndex /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     if (count) {
-        Struct_1408e7950_entry* entry = (Struct_1408e7950_entry*)((char*)entries->unk00 + ((unsigned long long)startIndex << 6));  // src: GUESS (medium) each entry is 0x40 bytes
+        Struct_1408e7950_entry* entry = (Struct_1408e7950_entry*)((char*)entries->entries + ((unsigned long long)startIndex << 6));  // src: GUESS (medium) each entry is 0x40 bytes
         s64 remaining = count;  // src: GUESS (high)
         do {
             BSPathingLocation_ctor_b65c0(entry);

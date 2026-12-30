@@ -8,7 +8,7 @@ namespace {
 // Struct_14092bd10_table_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14092bd10_table_h {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20
+    unsigned char objects[0x8];  // 20  src: GUESS (low) (field of BGSDefaultObjectManager)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 // Struct_14092bd10_table: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14092bd10_table {
     unsigned char _pad_0[0xBC0];
-    unsigned char unkBC0;  // BC0
+    unsigned char isInitialized;  // BC0  src: GUESS (low)
 };
 }
 struct BGSDefaultObjectManager;
@@ -25,7 +25,7 @@ namespace {
 // Struct_14092bd10_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14092bd10_entry {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char soundCategory[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14092bd10_entry) == 0x38, "Struct_14092bd10_entry layout");
 }
@@ -71,11 +71,11 @@ extern "C" void sub_14092bd10(int index /* src: GUESS (medium) */, unsigned shor
             guard.g = nullptr;
         }
     }
-    if (((Struct_14092bd10_table*)((char*)table + slot))->unkBC0 != 0) {
-        Struct_14092bd10_entry* entry = (Struct_14092bd10_entry*)((char**)((Struct_14092bd10_table_h*)table)->unk20)[slot];  // src: GUESS (medium)
+    if (((Struct_14092bd10_table*)((char*)table + slot))->isInitialized != 0) {
+        Struct_14092bd10_entry* entry = (Struct_14092bd10_entry*)((char**)((Struct_14092bd10_table_h*)table)->objects)[slot];  // src: GUESS (medium)
         if (entry) {
             Opaque_14092bd10_buf* buf;  // src: GUESS (low) output buffer
-            InitPointerHolder(&buf, &entry->unk30);
+            InitPointerHolder(&buf, &entry->soundCategory);
             BSSoundCategoryHandle_FadeTo(&buf, (void*)(uintptr_t)*keyPtr, *flagsPtr);
         }
     }

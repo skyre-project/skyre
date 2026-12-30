@@ -7,7 +7,7 @@ namespace {
 // Struct_1402cdac0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402cdac0_obj {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402cdac0_obj) == 0x2C, "Struct_1402cdac0_obj layout");
 }
@@ -18,7 +18,7 @@ struct Opaque_1402cdac0_held;
 namespace {
 // Struct_1402cdac0_srcRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402cdac0_srcRef {
-    void* unk00;  // 00
+    void* refObject;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402cdac0_srcRef) == 0x8, "Struct_1402cdac0_srcRef layout");
 }
@@ -34,12 +34,12 @@ extern "C" unsigned sub_1402cdac0(clib::BSScrapArray<void>* self, Struct_1402cda
     Struct_1402cdac0_fn pair = {vtbl_1417efb40, self};  // src: GUESS (medium)
     unsigned index = BSTArrayBase_AddUninitialized(&self->size, &pair, self->capacity, 8);  // src: GUESS (high)
     if (index != 0xffffffffu) {
-        Struct_1402cdac0_obj* obj = (Struct_1402cdac0_obj*)srcRef->unk00;  // src: GUESS (medium)
-        if (obj) _InterlockedIncrement((volatile long*)&obj->unk28);
+        Struct_1402cdac0_obj* obj = (Struct_1402cdac0_obj*)srcRef->refObject;  // src: GUESS (medium)
+        if (obj) _InterlockedIncrement((volatile long*)&obj->refCount);
         ((char**)self->data)[index] = (char*)obj;
         if (obj) RelHi(obj);
     }
-    Opaque_1402cdac0_held* held = (Opaque_1402cdac0_held*)srcRef->unk00;  // src: GUESS (low)
+    Opaque_1402cdac0_held* held = (Opaque_1402cdac0_held*)srcRef->refObject;  // src: GUESS (low)
     if (held) RelHi(held);
     return index;  // src: GUESS (low)
 }

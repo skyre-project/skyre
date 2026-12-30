@@ -82,8 +82,8 @@ namespace {
 // Struct_1405f1110_handleRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405f1110_handleRef {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f1110_handleRef) == 0x30, "Struct_1405f1110_handleRef layout");
 }
@@ -139,7 +139,7 @@ namespace {
 // Struct_1405eee10_item_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405eee10_item_2 {
     unsigned char _pad_0[0x50];
-    Struct_1405eee10_sub* unk50;  // 50
+    Struct_1405eee10_sub* topic;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405eee10_item_2) == 0x58, "Struct_1405eee10_item_2 layout");
 }
@@ -157,7 +157,7 @@ namespace {
 // Struct_1405f1110_validRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405f1110_validRef {
     unsigned char _pad_0[0xF8];
-    char* unkF8;  // F8
+    char* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_1405f1110_validRef) == 0x100, "Struct_1405f1110_validRef layout");
 }
@@ -228,7 +228,7 @@ namespace {
 // Struct_1405eee10_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405eee10_item {
     unsigned char _pad_0[0x50];
-    Struct_1405eee10_sub* unk50;  // 50
+    Struct_1405eee10_sub* topic;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405eee10_item) == 0x58, "Struct_1405eee10_item layout");
 }
@@ -1104,7 +1104,7 @@ void MenuTopicManager::UpdateDialogueQueue(bool skipSort /* src: GUESS (low) */,
                     Struct_1405eee10_item* item = (Struct_1405eee10_item*)node->item;  // src: GUESS (medium)
                     if (!item)
                         break;
-                    Struct_1405eee10_sub* sub = item->unk50;  // src: GUESS (low)
+                    Struct_1405eee10_sub* sub = item->topic;  // src: GUESS (low)
                     if (!sub)
                         break;
                     uint16_t idx = sub->index;  // src: GUESS (low)
@@ -1115,7 +1115,7 @@ void MenuTopicManager::UpdateDialogueQueue(bool skipSort /* src: GUESS (low) */,
                 }
             }
             if (node && node->item) {
-                Struct_1405eee10_sub* sub = ((Struct_1405eee10_item_2*)node->item)->unk50;  // src: GUESS (low)
+                Struct_1405eee10_sub* sub = ((Struct_1405eee10_item_2*)node->item)->topic;  // src: GUESS (low)
                 Opaque_1405eee10_arg* arg = (Opaque_1405eee10_arg*)sub->unk38;  // src: GUESS (low)
                 (*(void (**)(char*, void*))(*(uintptr_t*)actorRef + 0x270))(actorRef, arg);
             }
@@ -1479,8 +1479,8 @@ long long MenuTopicManager::SetTargetFromHandle(TESTopic* other /* src: GUESS (l
             validRef = (Struct_1405f1110_validRef*)handleRef;
         if (handleRef) {
             // Drop the reference; the last release calls the object's destructor slot.
-            NiRefObject* releaseOwner = (NiRefObject*)((Struct_1405f1110_handleRef*)handleRef)->unk20;  // src: GUESS (low) (sub-object holding a release vfunc)
-            long rc = _InterlockedExchangeAdd((volatile long*)((Struct_1405f1110_handleRef*)handleRef)->unk28, -1) - 1;  // src: GUESS (medium) (refcount after decrement)
+            NiRefObject* releaseOwner = (NiRefObject*)((Struct_1405f1110_handleRef*)handleRef)->handleRefObject;  // src: GUESS (low) (sub-object holding a release vfunc)
+            long rc = _InterlockedExchangeAdd((volatile long*)((Struct_1405f1110_handleRef*)handleRef)->refCount, -1) - 1;  // src: GUESS (medium) (refcount after decrement)
             result = (unsigned)rc;
             if ((rc & 0x3FF) == 0)
                 result = ((long long (*)(char*))(*(const NiRefObject_vtbl**)releaseOwner)->DeleteThis)((char*)releaseOwner);
@@ -1508,7 +1508,7 @@ long long MenuTopicManager::SetTargetFromHandle(TESTopic* other /* src: GUESS (l
                     *listHeadSlot = cursor;
                 }
             }
-            float ratio = AIProcess_GetGreetingTimer(validRef->unkF8);  // src: GUESS (low) (value compared against 0.5)
+            float ratio = AIProcess_GetGreetingTimer(validRef->currentProcess);  // src: GUESS (low) (value compared against 0.5)
             this->ProcessCurrentTopic(ratio <= 0.5f, 0);
             return MenuTopicManager_LoadNextTopicList(this);
         }

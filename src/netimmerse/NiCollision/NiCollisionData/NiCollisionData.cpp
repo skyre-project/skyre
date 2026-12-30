@@ -24,10 +24,10 @@ namespace {
 // Struct_140f23a20_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f23a20_src {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int propagationMode;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
-    void* unk18;                        // 18
+    unsigned long long hasModelVolume;           // 10  src: GUESS (medium)
+    void* stream;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f23a20_src) == 0x20, "Struct_140f23a20_src layout");
 }
@@ -361,10 +361,10 @@ long long NiCollisionData::Initialize(void* src /* src: GUESS (low) */) {
     SKD_FN(140f23a20);
     // Unk_25 is an unnamed vtable slot; called with the 64-bit word at src+0
     this->SetSceneGraphObject((NiAVObject*)(*(unsigned long long*)src));
-    unsigned int flags = ((Struct_140f23a20_src*)src)->unk08;  // src: GUESS (low)
+    unsigned int flags = ((Struct_140f23a20_src*)src)->propagationMode;  // src: GUESS (low)
     this->propagationMode = flags;
-    if (((Struct_140f23a20_src*)src)->unk10) {
-        void* converted = (void*)NiBoundingVolume_CreateFromStream((NiStream*)((Struct_140f23a20_src*)src)->unk18);  // src: GUESS (low)
+    if (((Struct_140f23a20_src*)src)->hasModelVolume) {
+        void* converted = (void*)NiBoundingVolume_CreateFromStream((NiStream*)((Struct_140f23a20_src*)src)->stream);  // src: GUESS (low)
         return NiCollisionData_SetModelSpaceABV(this, converted);
     }
     return flags;  // src: GUESS (low)

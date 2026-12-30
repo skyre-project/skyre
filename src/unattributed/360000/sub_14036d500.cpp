@@ -5,9 +5,9 @@ namespace {
 // Struct_14036d500_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14036d500_base {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x3F8];
-    int unk408;  // 408
+    int count;  // 408  src: GUESS (medium)
     unsigned char _pad_40C[0x4];
 };
 static_assert(sizeof(Struct_14036d500_base) == 0x410, "Struct_14036d500_base layout");
@@ -18,15 +18,15 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2
 extern "C" void sub_14036d500(int* rec /* src: GUESS (medium) */) {
     try {
         Struct_14036d500_base* base = (Struct_14036d500_base*)rec;  // src: GUESS (medium)
-        char* head = (char*)&base->unk08;  // src: GUESS (low)
+        char* head = (char*)&base->entries;  // src: GUESS (low)
         if (rec[0] >= 0)
-            head = (char*)base->unk08;
+            head = (char*)base->entries;
         // Only release and reset the counter when there is a live head entry.
         if (head) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(rec);
-            base->unk408 = 0;
+            base->count = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&base->unk408);
+        BSTArrayBase_dtor_e0ca0(&base->count);
     } catch (...) {
         throw;
     }

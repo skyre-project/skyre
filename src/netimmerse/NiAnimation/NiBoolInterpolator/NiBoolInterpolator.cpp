@@ -21,7 +21,7 @@ namespace {
 // Struct_140f758d0_kStream: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f758d0_kStream {
     unsigned char _pad_0[0x2A0];
-    void* unk2A0;  // 2A0
+    void* oStr;  // 2A0  src: GUESS (low) (field of NiStream)
 };
 static_assert(sizeof(Struct_140f758d0_kStream) == 0x2A8, "Struct_140f758d0_kStream layout");
 }
@@ -64,9 +64,9 @@ namespace {
 // Struct_140f758d0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f758d0_target {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* writeFn;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f758d0_target) == 0x20, "Struct_140f758d0_target layout");
 }
@@ -197,9 +197,9 @@ bool NiBoolInterpolator::RegisterStreamables(NiStream* kStream /* name src: FO4_
 void NiBoolInterpolator::SaveBinary(void** kStream /* name src: FO4_PDB */) {
     SKD_FN(140f758d0);
     NiKeyBasedInterpolator_SaveBinary();
-    Struct_140f758d0_target* target = (Struct_140f758d0_target*)((Struct_140f758d0_kStream*)kStream)->unk2A0;  // src: GUESS (low)
+    Struct_140f758d0_target* target = (Struct_140f758d0_target*)((Struct_140f758d0_kStream*)kStream)->oStr;  // src: GUESS (low)
     int flag = 1;  // src: GUESS (low)
-    target->unk08 += (((int (*)(void*, void*, int, int*, int))target->unk18))(
+    target->position += (((int (*)(void*, void*, int, int*, int))target->writeFn))(
         target, &this->boolValue, 1, &flag, 1);
     ((NiStream*)kStream)->SaveLinkID((NiObject*)this->boolData);
 }

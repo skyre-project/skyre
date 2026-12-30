@@ -17,7 +17,7 @@ namespace {
 // Struct_140f8d6f0_targetBase_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f8d6f0_targetBase_2 {
     unsigned char _pad_0[0x150];
-    float unk150;  // 150
+    float viewFrustum;  // 150  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f8d6f0_targetBase_2) == 0x154, "Struct_140f8d6f0_targetBase_2 layout");
 }
@@ -26,8 +26,8 @@ namespace {
 // Struct_140f8d6f0_targetBase: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f8d6f0_targetBase {
     unsigned char _pad_0[0x160];
-    unsigned long long unk160;          // 160
-    unsigned int unk168;                // 168
+    unsigned long long frustumDepth;          // 160  src: GUESS (low)
+    unsigned int frustumFlags;                // 168  src: GUESS (low)
     unsigned char _pad_16C[0x4];
 };
 static_assert(sizeof(Struct_140f8d6f0_targetBase) == 0x170, "Struct_140f8d6f0_targetBase layout");
@@ -168,9 +168,9 @@ do_update:
 
     Struct_140f8d6f0_targetBase* targetBase = (Struct_140f8d6f0_targetBase*)this->target;  // src: GUESS (medium)
     StackTransform xform;  // src: GUESS (medium)
-    _mm_storeu_ps(&xform.f0, _mm_loadu_ps(&((Struct_140f8d6f0_targetBase_2*)targetBase)->unk150));
-    xform.q10 = targetBase->unk160;
-    xform.d18 = targetBase->unk168;
+    _mm_storeu_ps(&xform.f0, _mm_loadu_ps(&((Struct_140f8d6f0_targetBase_2*)targetBase)->viewFrustum));
+    xform.q10 = targetBase->frustumDepth;
+    xform.d18 = targetBase->frustumFlags;
 
     float value = updated;  // src: GUESS (low)
     float negValue = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(value), kMask_AllS_copy3));  // src: GUESS (low)

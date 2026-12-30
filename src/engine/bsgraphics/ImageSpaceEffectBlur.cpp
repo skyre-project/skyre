@@ -31,7 +31,7 @@ namespace {
 // Struct_141583340_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141583340_data {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* blurParam;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141583340_data) == 0x10, "Struct_141583340_data layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_1415836d0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415836d0_data {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* sourceTexture;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415836d0_data) == 0x18, "Struct_1415836d0_data layout");
 }
@@ -49,7 +49,7 @@ namespace {
 // Struct_1415836d0_data_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415836d0_data_2 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* blurParam;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415836d0_data_2) == 0x10, "Struct_1415836d0_data_2 layout");
 }
@@ -138,12 +138,12 @@ __int64 ImageSpaceEffectBlur::Destruct() {
         // Release the second held ref via its vtable slot 0.
         ((PolymorphicObject*)child)->DeletingDtor(1);
         if (this->effectParams.freeIdx > 1) {
-            if (((Struct_141583340_data*)this->effectParams.data)->unk08)
+            if (((Struct_141583340_data*)this->effectParams.data)->blurParam)
                 this->effectParams.size += 0xffff;
         } else {
             this->effectParams.freeIdx = 2;
         }
-        ((Struct_141583340_data*)this->effectParams.data)->unk08 = 0;
+        ((Struct_141583340_data*)this->effectParams.data)->blurParam = 0;
     }
     // Tail call: base ImageSpaceEffect teardown.
     return ImageSpaceEffect_dtor_53a30(this);
@@ -228,7 +228,7 @@ char ImageSpaceEffectBlur::UpdateParams() {
     // retail passes the addresses of two 8-byte stack slots; only the low dword is written/read
     int wSlot[2];  // src: GUESS (medium)
     int hSlot[2];  // src: GUESS (medium)
-    ImageSpaceTexture_GetDimensions(((Struct_1415836d0_data*)this->effectTextures.data)->unk10, wSlot, hSlot);
+    ImageSpaceTexture_GetDimensions(((Struct_1415836d0_data*)this->effectTextures.data)->sourceTexture, wSlot, hSlot);
 
     int level = this->radius;  // src: GUESS (medium)
     int rowB = level > 7 ? 7 : level;  // src: GUESS (medium)
@@ -286,7 +286,7 @@ char ImageSpaceEffectBlur::UpdateParams() {
     int bytes = (rowB << 5) + 0x10;  // src: GUESS (medium)
     ImageSpaceShaderParam_SetPixelConstant_2b1b0(firstBuffer, nextIdx, (char*)&((Struct_g_ImageSpaceEffectHDR_Setup_data_el*)g_ImageSpaceEffectBlur_UpdateParams_data_3)[(long long)tblOff], bytes);
 
-    ImageSpaceShaderParam* secondBuffer = (ImageSpaceShaderParam*)((Struct_1415836d0_data_2*)this->effectParams.data)->unk08;  // src: GUESS (medium)
+    ImageSpaceShaderParam* secondBuffer = (ImageSpaceShaderParam*)((Struct_1415836d0_data_2*)this->effectParams.data)->blurParam;  // src: GUESS (medium)
     ((bool (*)(char* constBuffer /* src: GUESS (low) */))ImageSpaceShaderParam_SetBlurClearMode)((char*)secondBuffer);
     float x2 = *(unsigned char*)&this->usesDynamicResolution ? 0.0f : 1.0f;  // src: GUESS (low)
     float framebufferRange = g_SetFramebufferRange_Execute_float;  // src: GUESS (low)
@@ -319,12 +319,12 @@ ImageSpaceEffectBlur* ImageSpaceEffectBlur::DeletingDtor(unsigned int freeFlags 
     if (ref2) {
         ((PolymorphicObject*)ref2)->DeletingDtor(1);
         if (this->effectParams.freeIdx > 1) {
-            if (((Struct_141583340_data*)this->effectParams.data)->unk08)
+            if (((Struct_141583340_data*)this->effectParams.data)->blurParam)
                 --this->effectParams.size;
         } else {
             this->effectParams.freeIdx = 2;
         }
-        ((Struct_141583340_data*)this->effectParams.data)->unk08 = 0;
+        ((Struct_141583340_data*)this->effectParams.data)->blurParam = 0;
     }
     self->ImageSpaceEffect::Destruct();  // base-class cleanup
     if (freeFlags & 1)  // bit 0: free the storage (size 0x98)

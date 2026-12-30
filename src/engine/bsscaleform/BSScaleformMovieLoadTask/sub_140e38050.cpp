@@ -32,7 +32,7 @@ namespace {
 // Struct_140e38050_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e38050_self {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* paragraphs;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e38050_self) == 0x20, "Struct_140e38050_self layout");
 }
@@ -1088,7 +1088,7 @@ extern "C" char sub_140e38050(char* self, unsigned short* textChars /* src: GUES
     {
         // drop trailing empty paragraphs (keep formatting via sub_140e46150)
         i64 n = *(i64*)&((GFxStyledText*)self)->Paragraphs_Size;
-        char* arr = (char*)&(((Struct_140e38050_self*)self)->unk18);
+        char* arr = (char*)&(((Struct_140e38050_self*)self)->paragraphs);
         i64 i = n - 1;
         if (i >= 0 && i < (i64)(int)n) {
             char* p = ((TextLines*)arr)->data[i];

@@ -51,10 +51,10 @@ static_assert(sizeof(Struct_1411782c0_child) == 0x20, "Struct_1411782c0_child la
 namespace {
 // Struct_1411791a0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411791a0_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entryCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411791a0_arr) == 0x18, "Struct_1411791a0_arr layout");
 }
@@ -64,7 +64,7 @@ namespace {
 struct Struct_1411795a0_entry {
     unsigned char _pad_0[0x10];
     void* refCtrl;                        // 10  src: GUESS (low)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411795a0_entry) == 0x20, "Struct_1411795a0_entry layout");
 }
@@ -93,7 +93,7 @@ static_assert(sizeof(Struct_1411782c0_next) == 0x18, "Struct_1411782c0_next layo
 namespace {
 // Struct_1411795a0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411795a0_holder {
-    Struct_1411795a0_unk00* unk00;  // 00
+    Struct_1411795a0_unk00* node;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411795a0_holder) == 0x8, "Struct_1411795a0_holder layout");
 }
@@ -819,9 +819,9 @@ __int64 DebugText::Print(char* text /* src: GUESS (medium) */, float posX /* src
         IAllocatorFunctor fn;  // src: GUESS (medium)
         fn.vtbl = vtbl_1417e16e8;
         fn.data = arr;
-        unsigned int newIdx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, &fn, arr->unk08, 8);  // src: GUESS (medium)
+        unsigned int newIdx = BSTArrayBase_AddUninitialized((unsigned*)&arr->entryCount, &fn, arr->capacity, 8);  // src: GUESS (medium)
         if (newIdx != 0xFFFFFFFFu)
-            ((EntrySlot**)arr->unk00)[newIdx] = slot;
+            ((EntrySlot**)arr->entries)[newIdx] = slot;
     }
 
     return 0;
@@ -833,13 +833,13 @@ void DebugText::DeleteAllDebugText() {
     unsigned index = 0;  // src: GUESS (high)
     for (; index < this->printDataCount; index = index + 1) {
         Struct_1411795a0_holder* holder = (Struct_1411795a0_holder*)*(char**)((char*)this->printData + 8 * (size_t)index);  // src: GUESS (high)
-        GRefCountNTSImpl_Release(holder->unk00->unk40);
+        GRefCountNTSImpl_Release(holder->node->unk40);
         // retail: v4 = **(arr + 8*i) -- the array holds 0x20-byte holders whose first qword is the 0x48-byte entry.
         // Ours tore the holder itself down as the entry (BSString free through garbage: crash after `prid`, 11-08)
         Struct_1411795a0_entry* entry = (Struct_1411795a0_entry*)**(char***)((char*)this->printData + 8 * (size_t)index);  // src: GUESS (high)
         if (entry) {
-            BSString_Set_0d710((BSStr*)&entry->unk18, nullptr, 0);
-            FreeBlockAndNull((void**)&entry->unk18);
+            BSString_Set_0d710((BSStr*)&entry->text, nullptr, 0);
+            FreeBlockAndNull((void**)&entry->text);
             volatile signed __int32* refCtrl = (volatile int*)entry->refCtrl;  // src: GUESS (medium)
             if (refCtrl && _InterlockedExchangeAdd((long volatile*)(refCtrl + 2), -1) == 1)
                 ((NiRefObject*)refCtrl)->DeleteThis();

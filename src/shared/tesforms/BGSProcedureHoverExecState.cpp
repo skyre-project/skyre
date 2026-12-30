@@ -14,7 +14,7 @@ namespace {
 // Struct_140475820_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140475820_held {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140475820_held) == 0x10, "Struct_140475820_held layout");
@@ -69,9 +69,9 @@ namespace {
 // Struct_140475820_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140475820_mgr {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x180];
     void* table;  // 1A0  src: GUESS (low)
 };
@@ -81,7 +81,7 @@ static_assert(sizeof(Struct_140475820_mgr) == 0x1A8, "Struct_140475820_mgr layou
 namespace {
 // Struct_140475820_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140475820_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     void* ref;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
@@ -199,11 +199,11 @@ void BGSProcedureHoverExecState::LoadGame(BGSLoadGameBuffer* src /* src: GUESS (
         BSCRC32_CRC_8Bytes(&hash, keyStr[0]);
         char* table = (char*)mgr->table;  // src: GUESS (low) (hash table base)
         if (table) {
-            Struct_140475820_entry* entry = (Struct_140475820_entry*)(table + 0x18 * ((unsigned long long)hash & (unsigned)(mgr->unk0C - 1)));  // src: GUESS (low) (bucket entry)
+            Struct_140475820_entry* entry = (Struct_140475820_entry*)(table + 0x18 * ((unsigned long long)hash & (unsigned)(mgr->capacity - 1)));  // src: GUESS (low) (bucket entry)
             if (entry->next) {
-                while (entry->unk00 != keyStr[0]) {
+                while (entry->key != keyStr[0]) {
                     entry = (Struct_140475820_entry*)entry->next;
-                    if ((char*)entry == (char*)mgr->unk18)
+                    if ((char*)entry == (char*)mgr->sentinel)
                         goto label9;
                 }
                 char* ref = (char*)entry->ref;  // src: GUESS (low) (refcounted entry value)
@@ -220,7 +220,7 @@ void BGSProcedureHoverExecState::LoadGame(BGSLoadGameBuffer* src /* src: GUESS (
     Struct_140475820_held* held = (Struct_140475820_held*)this->pathRequest;  // src: GUESS (low) (refcounted slot released below)
     if (held) {
         this->pathRequest = 0;
-        if (_InterlockedExchangeAdd((volatile long*)&held->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&held->refCount, -1) == 1)
             ((PolymorphicObject*)held)->DeletingDtor(1);
     }
 }

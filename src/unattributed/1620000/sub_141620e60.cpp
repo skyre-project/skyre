@@ -18,7 +18,7 @@ struct Struct_141620e60_state {
     unsigned char _pad_0[0xA8];
     float unkA8;  // A8
     unsigned char _pad_AC[0x2C];
-    void* unkD8;  // D8
+    void* cachedRef;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141620e60_state) == 0xE0, "Struct_141620e60_state layout");
 }
@@ -28,10 +28,10 @@ extern "C" float DAT_141b5bec8;
 extern "C" void sub_141620e60(Struct_141620e60_self* self /* src: GUESS (medium) */) {
     Struct_141620e60_state* state = (Struct_141620e60_state*)self->state;  // src: GUESS (medium)
     if (state->unkA8 != kFloat_60) {
-        Opaque_141620e60_handle* handle = (Opaque_141620e60_handle*)(state->unkD8);  // src: GUESS (low)
+        Opaque_141620e60_handle* handle = (Opaque_141620e60_handle*)(state->cachedRef);  // src: GUESS (low)
         if (handle)
             GRefCountNTSImpl_Release(handle);
-        state->unkD8 = 0;
+        state->cachedRef = 0;
         state->unkA8 = 60.0f;
     }
 }

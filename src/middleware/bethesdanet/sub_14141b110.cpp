@@ -6,8 +6,8 @@ namespace {
 // Struct_14141b110_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14141b110_a1 {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    void* resource;                        // 18  src: GUESS (medium)
+    unsigned char deleter[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14141b110_a1) == 0x28, "Struct_14141b110_a1 layout");
 }
@@ -25,9 +25,9 @@ struct FreeGuard {
 }
 extern "C" char* sub_14141b110(Struct_14141b110_a1* self, char flags) {
     FreeGuard g = {(char*)self, (flags & 1) != 0};
-    void (*f)(void*) = *(void (**)(void*))(&self->unk20);
+    void (*f)(void*) = *(void (**)(void*))(&self->deleter);
     if (f)
-        f(self->unk18);
-    self->unk18 = NULL;
+        f(self->resource);
+    self->resource = NULL;
     return (char*)self;
 }

@@ -7,9 +7,9 @@ namespace {
 // Struct_140de7330_base: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140de7330_base {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long nextInChain;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    void* unk28;  // 28
+    void* resource;  // 28  src: GUESS (low)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_140de7330_hdr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de7330_hdr {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long hashMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de7330_hdr) == 0x10, "Struct_140de7330_hdr layout");
 }
@@ -29,15 +29,15 @@ extern "C" long long sub_140de7330(void** tableRef /* src: GUESS (medium) */) {
     Struct_140de7330_hdr* hdr = (Struct_140de7330_hdr*)*tableRef;
     if (!hdr)
         return 0;
-    unsigned long long n = hdr->unk08 + 1;
+    unsigned long long n = hdr->hashMask + 1;
     unsigned long long i = 0;
     do {
         char* base = (char*)*tableRef;
-        if (((Struct_140de7330_base*)((char*)base + i))->unk10 != -2) {
-            void* p = ((Struct_140de7330_base*)((char*)base + i))->unk28;
+        if (((Struct_140de7330_base*)((char*)base + i))->nextInChain != -2) {
+            void* p = ((Struct_140de7330_base*)((char*)base + i))->resource;
             if (p)
                 RefCountImpl_Release(p);
-            ((Struct_140de7330_base*)((char*)base + i))->unk10 = -2;
+            ((Struct_140de7330_base*)((char*)base + i))->nextInChain = -2;
         }
         i += 0x20;
         --n;

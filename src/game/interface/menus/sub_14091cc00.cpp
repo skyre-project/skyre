@@ -8,8 +8,8 @@
 namespace {
 // Struct_14091cc00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14091cc00_self {
-    void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    void* entryList;                        // 00  src: GUESS (low)
+    unsigned char knownIds[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
     void* sortedIds;                        // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
     int count;  // 20  src: GUESS (low)
@@ -125,7 +125,7 @@ extern "C" unsigned sub_14091cc00(Struct_14091cc00_self* self /* src: GUESS (med
     if (hitIdx != 0xFFFFFFFF)
         return 1;
 
-    ScrapArray* arr = (ScrapArray*)&self->unk08;
+    ScrapArray* arr = (ScrapArray*)&self->knownIds;
     unsigned insertIdx = hitIdx;  // src: GUESS (medium) insertion position
     if (!count) {
         insertIdx = 0;
@@ -171,11 +171,11 @@ LABEL_AFTER_INSERT:
     if (!obj->GetCastingType() &&
         !obj->GetDelivery()) {
         entry = new EnchantmentEntry(obj, 0x20);
-        sub_140916ba0(self->unk00, entry);
+        sub_140916ba0(self->entryList, entry);
     } else if ((unsigned)obj->GetCastingType() == 1 &&
                (unsigned)obj->GetDelivery() == 1) {
         entry = new EnchantmentEntry(obj, 0x10);
-        sub_140916ba0(self->unk00, entry);
+        sub_140916ba0(self->entryList, entry);
     }
     return 1;
 }

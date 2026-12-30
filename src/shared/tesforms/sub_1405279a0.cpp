@@ -5,9 +5,9 @@ namespace {
 // Struct_1405279a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405279a0_self {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long buffer;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1405279a0_self) == 0x20, "Struct_1405279a0_self layout");
@@ -19,11 +19,11 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void sub_1405279a0(Struct_1405279a0_self* self /* src: GUESS (high) */) {
     try {
         // Only clear and reset the counter when the array has entries.
-        if (self->unk08) {
+        if (self->buffer) {
             BSScrapArrayAllocator_Deallocate(self);
-            self->unk18 = 0;
+            self->count = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk18);
+        BSTArrayBase_dtor_e0ca0(&self->count);
     } catch (...) {
         throw;
     }

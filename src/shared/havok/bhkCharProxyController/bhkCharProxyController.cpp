@@ -61,9 +61,9 @@ namespace {
 // Struct_141098c90_a0: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141098c90_a0 {
     unsigned char _pad_0[0x218];
-    unsigned int unk218;  // 218
+    unsigned int flags;  // 218  src: GUESS (medium)
     unsigned char _pad_21C[0x37C];
-    unsigned char unk598;  // 598
+    unsigned char isMovingFast;  // 598  src: GUESS (medium)
 };
 }
 
@@ -79,9 +79,9 @@ namespace {
 // Struct_141097260_self: a record only this function uses, as far as it is known; src: SHAPE (used as bhkCharProxyController by the code it comes from or goes to, field names from there)
 struct Struct_141097260_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x330];         // 10  src: SHAPE (embedded object: address only)
+    unsigned char characterController[0x330];         // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char proxy[0x20];         // 340  src: SHAPE (embedded object: address only)
-    unsigned char unk360[0x8];          // 360  src: SHAPE (embedded object: address only)
+    unsigned char pointCollector[0x8];          // 360  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141097260_self) == 0x368, "Struct_141097260_self layout");
 }
@@ -99,7 +99,7 @@ namespace {
 // Struct_141098c90_subC: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141098c90_subC {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collisionInput[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141098c90_subC) == 0x28, "Struct_141098c90_subC layout");
 }
@@ -273,14 +273,14 @@ namespace {
 // field names: those of bhkCharProxyController at the same offsets
 struct Struct_141098e90_a1 {
     unsigned char _pad_0[0x1A0];
-    unsigned char unk1A0[0x78];         // 1A0
-    unsigned int unk218;                // 218
+    unsigned char surfaceInfo[0x78];         // 1A0  src: GUESS (low)
+    unsigned int flags;                // 218  src: GUESS (medium)
     unsigned char _pad_21C[0x114];
-    Struct_141098e90_unk330* unk330;  // 330
+    Struct_141098e90_unk330* characterProxy;  // 330  src: GUESS (medium)
     unsigned char _pad_338[0x8];
     void* proxy;  // 340
     unsigned char _pad_348[0x8];
-    unsigned char unk350[0x1];  // 350 only its address is used: extent unknown
+    unsigned char pointCollector[0x1];  // 350 only its address is used: extent unknown  src: GUESS (low)
     unsigned char _pad_351[0x7];
 };
 static_assert(sizeof(Struct_141098e90_a1) == 0x358, "Struct_141098e90_a1 layout");
@@ -491,14 +491,14 @@ bhkCharProxyController* bhkCharProxyController::Construct_141097260(bhkCharProxy
     Struct_141097260* const self_ = (Struct_141097260*)thisObj;
     Struct_141097260_self* self = (Struct_141097260_self*)thisObj;  // src: GUESS (low)
     self_->unk00 = hkpCharacterProxyListener_vftable;
-    bhkCharacterController_ctor(&self->unk10, ctorArg);
+    bhkCharacterController_ctor(&self->characterController, ctorArg);
     self_->unk00 = bhkCharProxyController_vftable;
     self_->unk10 = bhkCharProxyController_vftable_bhkCharacterController;
     bhkRefObject* blk = (bhkRefObject*)&self->proxy;
     blk->Construct();
     self_->unk358 = 0;
     self_->unk340 = bhkCharacterProxy_vftable;
-    bhkCharacterPointCollector_ctor((char*)&self->unk360, nullptr);
+    bhkCharacterPointCollector_ctor((char*)&self->pointCollector, nullptr);
     ++bhkCharacterProxy_iCount;
     self_->unk5A0 = 0;
     self_->unk5A8 = 0;
@@ -922,10 +922,10 @@ char bhkCharProxyController::IntegrateStepImpl() {
     __m128 squared = _mm_mul_ps(speedVec, speedVec);  // src: GUESS (medium)
     float speedSq = _mm_cvtss_f32(_mm_shuffle_ps(squared, squared, 0xAA)) +  // src: GUESS (medium)
                     (_mm_cvtss_f32(_mm_shuffle_ps(squared, squared, 0x55)) + _mm_cvtss_f32(squared));
-    ((Struct_141098c90_a0*)this)->unk598 = speedSq > 500.0f;
+    ((Struct_141098c90_a0*)this)->isMovingFast = speedSq > 500.0f;
     Struct_141098c90_charProxy* charProxy = (Struct_141098c90_charProxy*)(*(char**)&this->proxy.unk00);  // src: GUESS (low)
     int stateValue = 0xA;  // src: GUESS (low)
-    if (((((Struct_141098c90_a0*)this)->unk218) >> 20) & 1) stateValue = 1;
+    if (((((Struct_141098c90_a0*)this)->flags) >> 20) & 1) stateValue = 1;
     charProxy->stateValue = stateValue;
     bhkSerializable* ctrlSub = (bhkSerializable*)&this->characterProxy;  // src: GUESS (low)
     Opaque_141098c90_ctrlSubPtr* ctrlSubPtr = (Opaque_141098c90_ctrlSubPtr*)ctrlSub->referencedObject;  // src: GUESS (low)
@@ -944,7 +944,7 @@ char bhkCharProxyController::IntegrateStepImpl() {
         {
             Hold holdTmp((char*)&this->proxy.unk10);  // src: GUESS (low)
             Struct_141098c90_subC* subC = (Struct_141098c90_subC*)ctrlSub->GetWorld1();  // src: GUESS (low)
-            hkpCharacterProxy_integrateWithCollectors(ctrlSubPtr, (char*)&this->forwardVec, &subC->unk20, holdTmp.buf, (char*)&this->proxy.unk10);
+            hkpCharacterProxy_integrateWithCollectors(ctrlSubPtr, (char*)&this->forwardVec, &subC->collisionInput, holdTmp.buf, (char*)&this->proxy.unk10);
             bhkCharacterController_ProcessContactEvents((char*)&this->proxy.unk10);
         }
         if (nodeB) {
@@ -983,10 +983,10 @@ int bhkCharProxyController::PostIntegrateImpl() {
 void bhkCharProxyController::CheckSupportImpl() {
     SKD_FN(141098e90);
     Struct_141098e90_a1* controller = (Struct_141098e90_a1*)this;
-    controller->unk218 &= ~0x400u;
+    controller->flags &= ~0x400u;
     ahkpCharacterProxy* unk340 = (ahkpCharacterProxy*)controller->proxy;
     if (unk340) {
-        ahkpWorld* proxyWorld = (ahkpWorld*)(char*)((bhkSerializable*)&controller->unk330)->GetWorld1();
+        ahkpWorld* proxyWorld = (ahkpWorld*)(char*)((bhkSerializable*)&controller->characterProxy)->GetWorld1();
         ahkpWorld* copy = 0;
         bhkWorld* ownerWorld = (bhkWorld*)(proxyWorld ? (char*)proxyWorld->userData : 0);
         if (ownerWorld) {
@@ -999,8 +999,8 @@ void bhkCharProxyController::CheckSupportImpl() {
             }
         }
         {
-            Holder h((char*)&controller->unk350);
-            hkpCharacterProxy_checkSupport(unk340, g_bhkCharProxyController_CheckSupportImpl_data, &controller->unk1A0, h.buf);
+            Holder h((char*)&controller->pointCollector);
+            hkpCharacterProxy_checkSupport(unk340, g_bhkCharProxyController_CheckSupportImpl_data, &controller->surfaceInfo, h.buf);
         }
         if (copy) {
             Opaque_141098e90_v7* userData = (Opaque_141098e90_v7*)copy->userData;

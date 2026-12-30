@@ -20,7 +20,7 @@ namespace {
 // Struct_140c30ce0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c30ce0_a2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char agentTrack[0x18];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140c30ce0_a2) == 0x28, "Struct_140c30ce0_a2 layout");
@@ -30,7 +30,7 @@ namespace {
 // Struct_140c30ce0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c30ce0_v12 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char shapeContainer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c30ce0_v12) == 0x28, "Struct_140c30ce0_v12 layout");
 }
@@ -82,8 +82,8 @@ extern "C" unsigned int* sub_140c30ce0(hkpAgent3ProcessInput* self /* src: LE_MA
     tagRec(numShapeKeys, str_StNarrow);
     long long keyBuf = hkpShapeKeyTrackConsumer_getShapeKeysInBuffer(keyTrack, keyCount, numShapeKeys);
     long long keyBufStart = keyBuf;
-    void* shapeInfo = shape ? (void*)&shape->unk20 : (void*)0;
-    hkAgent1nMachine_Process(agentEntry->unk08, self, shapeInfo, (void*)keyBuf, keyConsumer);
+    void* shapeInfo = shape ? (void*)&shape->shapeContainer : (void*)0;
+    hkAgent1nMachine_Process(agentEntry->agentTrack, self, shapeInfo, (void*)keyBuf, keyConsumer);
     int maskedBits = (4 * keyCount + 0x87) & 0xFFFFFF80;
     hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int size = (maskedBits + 0xF) & 0xFFFFFFF0;

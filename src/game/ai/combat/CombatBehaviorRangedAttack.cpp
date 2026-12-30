@@ -12,7 +12,7 @@ namespace {
 // Struct_14055dc90_unk158: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14055dc90_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* threadContext;  // 20  src: GUESS (medium)
 };
 }
 extern "C" __declspec(thread) char* ptr_tls6a0;
@@ -51,13 +51,13 @@ namespace {
 // Struct_14055dc90_guard_ptr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14055dc90_guard_ptr {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int stateFlags;  // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14055dc90_guard_ptr) == 0xCC, "Struct_14055dc90_guard_ptr layout");
 // Struct_14055dc90_ptr_tls6a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14055dc90_ptr_tls6a0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* controller;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14055dc90_ptr_tls6a0) == 0x160, "Struct_14055dc90_ptr_tls6a0 layout");
 }
@@ -73,7 +73,7 @@ void CombatBehaviorRangedAttack::Exit() {
         target->unk3C &= 0xFFFFFEBF;
     }
 
-    CombatThreadContext* tlsObj = (CombatThreadContext*)((Struct_14055dc90_unk158*)(((Struct_14055dc90_ptr_tls6a0*)ptr_tls6a0)->unk158))->unk20;  // src: GUESS (medium)
+    CombatThreadContext* tlsObj = (CombatThreadContext*)((Struct_14055dc90_unk158*)(((Struct_14055dc90_ptr_tls6a0*)ptr_tls6a0)->controller))->threadContext;  // src: GUESS (medium)
     HandleEntry entry;  // src: GUESS (medium)
     if (tlsObj->useActorPointers != 0) {
         entry.ptr = (char*)tlsObj->actor;
@@ -85,7 +85,7 @@ void CombatBehaviorRangedAttack::Exit() {
 
     RefGuard guard(entry);  // src: GUESS (medium)
     if (guard.ptr) {
-        unsigned int stateBits = (((Struct_14055dc90_guard_ptr*)guard.ptr)->unkC8 >> 28) - 8;  // src: GUESS (low)
+        unsigned int stateBits = (((Struct_14055dc90_guard_ptr*)guard.ptr)->stateFlags >> 28) - 8;  // src: GUESS (low)
         if (stateBits <= 2) {
             // State update 7 is dispatched only for states 8..10.
             CombatAnimation_ConstructAndExecute_0e4c0(guard.ptr, 7);

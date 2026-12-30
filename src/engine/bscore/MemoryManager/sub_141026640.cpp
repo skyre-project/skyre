@@ -10,7 +10,7 @@ namespace {
 // Struct_141026640_block: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141026640_block {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long frameCount;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x10];
     long long unk30;  // 30
 };
@@ -62,7 +62,7 @@ extern "C" int sub_141026640(long long key /* src: GUESS (low) */, unsigned int 
             if (hr >= 0) {
                 int status;  // src: GUESS (low)
                 // multi-frame result with flag 0x10 takes the alternate builder
-                if (((Struct_141026640_block*)block)->unk18 > 1u && (flags & 0x10) != 0)
+                if (((Struct_141026640_block*)block)->frameCount > 1u && (flags & 0x10) != 0)
                     status = DecodeMultiframe(flags, block, g.p, outResult);
                 else
                     status = sub_141027380(flags, block, pair, (void*)resource, outResult);

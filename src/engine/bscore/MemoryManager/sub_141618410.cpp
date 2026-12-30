@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_141618410_mod) == sizeof(MarketplaceContent), "Struc
 struct Struct_141618410_archive {
     unsigned char _pad_0[0x68];
     MarketplaceVector installed;            // 68  the installed mods  src: GUESS (low)
-    MarketplaceVector unk80;            // 80  the loaded order
+    MarketplaceVector loadedOrder;            // 80  the loaded order  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141618410_archive) == 0x98, "Struct_141618410_archive layout");
 
@@ -74,13 +74,13 @@ __forceinline void Rotate(MarketplaceContent* first, MarketplaceContent* middle,
 
 extern "C" void sub_141618410(Struct_141618410_archive* archive /* src: GUESS (high) */) {
     MarketplaceVector& installed = archive->installed;  // src: GUESS (medium)
-    for (int i = 0; (size_t)(long long)i < Count(archive->unk80); ++i) {
-        const MarketplaceContent mod(archive->unk80.first[i]);  // src: GUESS (high)
+    for (int i = 0; (size_t)(long long)i < Count(archive->loadedOrder); ++i) {
+        const MarketplaceContent mod(archive->loadedOrder.first[i]);  // src: GUESS (high)
         const int found = FindInstalled(installed, Mod(mod));  // src: GUESS (high)
         MarketplaceContent* place = installed.first + i;  // src: GUESS (high)
         if (found >= 0)
             Rotate(place, installed.first + found, installed.last);
         else
-            Insert(&installed, place, place == installed.last ? &mod : &archive->unk80.first[i]);
+            Insert(&installed, place, place == installed.last ? &mod : &archive->loadedOrder.first[i]);
     }
 }

@@ -747,8 +747,8 @@ namespace {
 // Struct_1408d9ca0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d9ca0_target {
     char* unk00;                        // 00
-    unsigned char unk08[0x100];         // 08  src: SHAPE (embedded object: address only)
-    float unk108;                       // 108
+    unsigned char refCount[0x100];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float searchRadius;                       // 108  src: GUESS (medium)
     unsigned char _pad_10C[0x4];
 };
 static_assert(sizeof(Struct_1408d9ca0_target) == 0x110, "Struct_1408d9ca0_target layout");
@@ -791,7 +791,7 @@ namespace {
 // Struct_1408ede90_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ede90_tlsBlock {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_1408ede90_tlsBlock) == 0x2A10, "Struct_1408ede90_tlsBlock layout");
@@ -1482,10 +1482,10 @@ void* CombatPath::SetSearchRadius(float value /* src: GUESS (medium) */) {
     SKD_FN(1408d9ca0);
     Struct_1408d9ca0_target* target = (Struct_1408d9ca0_target*)((void* (*)(void*))(*(CombatPath_vtbl**)(this))->GetRequest)(this);  // src: GUESS (medium) (vslot 0x28 returns the held object)
     if (target) {
-        _InterlockedIncrement((volatile long*)&target->unk08);
-        target->unk108 = value;
+        _InterlockedIncrement((volatile long*)&target->refCount);
+        target->searchRadius = value;
         // Drop the reference taken above; delete via vslot 0 when it was the last one.
-        if (_InterlockedExchangeAdd((volatile long*)&target->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&target->refCount, -1) == 1)
             return (void*)((PolymorphicObject*)target)->DeletingDtor(1);
     }
     return target;  // src: GUESS (low)
@@ -1564,7 +1564,7 @@ CombatPathingRequest* CombatPath::ResolveCombatOwner() {
             unsigned tlsSlotIndex = g_tls_index;  // src: GUESS (medium) (index into TLS slot table)
             ModuleTlsBlock** tlsBase = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TEB thread-local storage pointer)
             Struct_1408ede90_tlsBlock* tlsBlock = (Struct_1408ede90_tlsBlock*)tlsBase[tlsSlotIndex];  // src: GUESS (medium) (per-thread block for this index)
-            if (CombatPathUtilities_GetPathingRequest_guard > tlsBlock->unk2A08) {
+            if (CombatPathUtilities_GetPathingRequest_guard > tlsBlock->initThreadEpoch) {
                 crt_Init_thread_header(&CombatPathUtilities_GetPathingRequest_guard);
                 if (CombatPathUtilities_GetPathingRequest_guard == -1) {
                     unsigned initValue = 0;  // src: GUESS (low) (one-time init output)

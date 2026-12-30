@@ -91,9 +91,9 @@ namespace {
 // Struct_140448100_handleOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140448100_handleOut {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float positionX;                        // 54  src: GUESS (medium)
+    float positionY;                        // 58  src: GUESS (medium)
+    float positionZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140448100_handleOut) == 0x60, "Struct_140448100_handleOut layout");
 }
@@ -273,8 +273,8 @@ namespace {
 // Struct_140447c90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140447c90_self {
     void* unk00;                        // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long ref;                    // 08  src: GUESS (low) (field of BGSAIWorldLocationRefRadius)
+    long long height;                    // 10  src: GUESS (low) (field of BGSAIWorldLocationRefRadius)
     unsigned char preferSoftPathing;    // 18  // src: FO4_PDB (confidence: medium) (BGSAIWorldLocationRefRadius::bPreferSoftPathing)
     unsigned char _pad_19[0x7];
 };
@@ -388,9 +388,9 @@ float BGSAIWorldLocationRefRadius::GetRefDistanceSqFrom(float* pos /* src: GUESS
     Struct_140448100_handleOut* target = handleOut;  // src: GUESS (medium)
     g.p = (char*)target;
     if (target && ((unsigned char (*)(void*, float*))(*(const BGSAIWorldLocationRefRadius_vtbl**)this)->vf3)(this, pos)) {
-        float y = target->unk58 - pos[0x16];  // src: GUESS (medium)
-        float x = target->unk54 - pos[0x15];  // src: GUESS (medium)
-        float z = target->unk5C - pos[0x17];  // src: GUESS (medium)
+        float y = target->positionY - pos[0x16];  // src: GUESS (medium)
+        float x = target->positionX - pos[0x15];  // src: GUESS (medium)
+        float z = target->positionZ - pos[0x17];  // src: GUESS (medium)
         dist2 = y * y + x * x + z * z;
     }
     return dist2;  // src: GUESS (low)
@@ -408,9 +408,9 @@ unsigned int BGSAIWorldLocationRefRadius::IsRefAt(float* pos /* src: GUESS (low)
     Struct_140448100_handleOut* candidate = (Struct_140448100_handleOut*)g.p;  // src: GUESS (medium) (ref-counted candidate from the handle)
     if (candidate &&
         ((unsigned char (*)(char*, float*))(*(const BGSAIWorldLocationRefRadius_vtbl**)this)->vf3)((char*)this, pos) &&
-        fabsf(pos[0x17] - candidate->unk5C) <= this->height) {
-        float dx = pos[0x15] - candidate->unk54;  // src: GUESS (medium) (x delta)
-        float dz = pos[0x16] - candidate->unk58;  // src: GUESS (medium) (z delta)
+        fabsf(pos[0x17] - candidate->positionZ) <= this->height) {
+        float dx = pos[0x15] - candidate->positionX;  // src: GUESS (medium) (x delta)
+        float dz = pos[0x16] - candidate->positionY;  // src: GUESS (medium) (z delta)
         float radius = this->radius;  // src: GUESS (medium) (squared-range test radius)
         inRange = (radius * radius) >= (dx * dx + dz * dz);
     }
@@ -630,8 +630,8 @@ char* BGSAIWorldLocationRefRadius::Construct_140447c90() {
     SKD_FN(140447c90);
     Struct_140447c90_self* self /* src: GUESS (high) */ = (Struct_140447c90_self*)this;
     self->unk00 = vtbl_1418c3d08;
-    self->unk08 = 0;
-    self->unk10 = 0;
+    self->ref = 0;
+    self->height = 0;
     self->preferSoftPathing = 1;
     return (char*)self;  // src: GUESS (low)
 }

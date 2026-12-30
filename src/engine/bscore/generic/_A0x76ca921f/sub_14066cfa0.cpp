@@ -35,9 +35,9 @@ namespace {
 // Struct_14066cfa0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14066cfa0_table {
     unsigned char _pad_0[0x70];
-    Struct_14066cfa0_unk70* unk70;      // 70
+    Struct_14066cfa0_unk70* keywordForm;      // 70  src: GUESS (medium)
     void* items;                        // 78  src: GUESS (low)
-    unsigned int unk80;                 // 80
+    unsigned int keywordCount;                 // 80  src: GUESS (medium)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_14066cfa0_table) == 0x88, "Struct_14066cfa0_table layout");
@@ -65,7 +65,7 @@ extern "C" BSEventNotifyControl sub_14066cfa0(_A0x76ca921f__ActorKillToMiscStatH
     if (table) {
         s64 idx = 0;  // src: GUESS (high) loop index over table entries
         self->hasCountedKill = 0;
-        if (table->unk80 != 0) {
+        if (table->keywordCount != 0) {
             do {
                 TESForm** items = (TESForm**)table->items;  // src: GUESS (medium) entry array
                 TESForm* item = items[idx];  // src: GUESS (medium) current entry
@@ -92,10 +92,10 @@ extern "C" BSEventNotifyControl sub_14066cfa0(_A0x76ca921f__ActorKillToMiscStatH
                 self->hasCountedKill = 1;
             next:
                 idx = (unsigned int)(idx + 1);
-            } while ((unsigned int)idx < table->unk80);
+            } while ((unsigned int)idx < table->keywordCount);
             entryForm = savedForm;
         }
-        TESForm* result = (TESForm*)((void*)((BGSKeywordForm*)&table->unk70)->GetDefaultKeyword());  // src: GUESS (low) virtual call result; class: GUESS (confidence: medium) (read, not recorded)
+        TESForm* result = (TESForm*)((void*)((BGSKeywordForm*)&table->keywordForm)->GetDefaultKeyword());  // src: GUESS (low) virtual call result; class: GUESS (confidence: medium) (read, not recorded)
         if (result)
             sub_14066f520(self, result);
         if (!self->hasCountedKill)

@@ -83,7 +83,7 @@ namespace {
 // Struct_140cd9940_newRes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd9940_newRes {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd9940_newRes) == 0xC, "Struct_140cd9940_newRes layout");
 }
@@ -131,7 +131,7 @@ namespace {
 // Struct_140cd9940_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cd9940_this {
     unsigned char _pad_0[0xE8];
-    unsigned int unkE8;  // E8
+    unsigned int curvePointCount;  // E8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd9940_this) == 0xEC, "Struct_140cd9940_this layout");
 }
@@ -766,9 +766,9 @@ void BSXAudio2GameSound::Copy(BSGameSound* other__p, bool reinit /* src: GUESS (
     TagScope_140cd9940 scope(0x2C);  // src: GUESS (low)
     BSGameSound_Copy((char*)this, (char*)other, true);
     this->sourceVoice = nullptr;
-    ((Struct_140cd9940_this*)this)->unkE8 = ((Struct_140cd9940_this*)other)->unkE8;
+    ((Struct_140cd9940_this*)this)->curvePointCount = ((Struct_140cd9940_this*)other)->curvePointCount;
 
-    size_t copySize = (size_t)(((Struct_140cd9940_this*)other)->unkE8) << 3;  // src: GUESS (medium)
+    size_t copySize = (size_t)(((Struct_140cd9940_this*)other)->curvePointCount) << 3;  // src: GUESS (medium)
     char* arrField = (char*)&this->volumeCurve;  // src: GUESS (medium)
     crt_memcpy_s_0c240(*(void**)arrField, copySize, *(const void**)&other->volumeCurve, copySize);
     this->emitter.pVolumeCurve = arrField;
@@ -791,7 +791,7 @@ void BSXAudio2GameSound::Copy(BSGameSound* other__p, bool reinit /* src: GUESS (
     BSXAudio2DataSrc* oldRes = this->src;  // src: GUESS (medium)
     if ((char*)newRes != (char*)oldRes) {
         if (newRes) {
-            _InterlockedIncrement((volatile long*)&newRes->unk08);
+            _InterlockedIncrement((volatile long*)&newRes->refCount);
         }
         *(char**)&this->src = (char*)newRes;
         if (oldRes) {

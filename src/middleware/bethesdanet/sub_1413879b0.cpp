@@ -6,7 +6,7 @@ namespace {
 // Struct_1413879b0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413879b0_v4 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413879b0_v4) == 0x18, "Struct_1413879b0_v4 layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_1413879b0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413879b0_v6 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413879b0_v6) == 0x18, "Struct_1413879b0_v6 layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_1413879b0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413879b0_v7 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* sharedState;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413879b0_v7) == 0x18, "Struct_1413879b0_v7 layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_1413879b0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413879b0_v8 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413879b0_v8) == 0x18, "Struct_1413879b0_v8 layout");
 }
@@ -52,19 +52,19 @@ struct CsHold {
 extern "C" void* sub_1413879b0(void** sharedState, void** result) {
     Struct_1413879b0_v4* outerState = (Struct_1413879b0_v4*)sharedState[1];
     if (outerState) {
-        CsHold h((char*)&outerState->unk10);
+        CsHold h((char*)&outerState->lock);
         Struct_1413879b0_v6* innerState = (Struct_1413879b0_v6*)sharedState[1];
         Struct_1413879b0_v7* sharedObject = 0;
         if (innerState) {
-            CsHold h2((char*)&innerState->unk10);
+            CsHold h2((char*)&innerState->lock);
             sharedObject = (Struct_1413879b0_v7*)sharedState[0];
         }
         if (sharedObject) {
-            Struct_1413879b0_v8* unk10 = (Struct_1413879b0_v8*)sharedObject->unk10;
+            Struct_1413879b0_v8* unk10 = (Struct_1413879b0_v8*)sharedObject->sharedState;
             result[0] = sharedState[0];
             result[1] = unk10;
             if (unk10)
-                ((CsFn)bnet_CriticalSection_Lock)(&unk10->unk10);
+                ((CsFn)bnet_CriticalSection_Lock)(&unk10->lock);
         } else {
             result[0] = 0;
             result[1] = 0;

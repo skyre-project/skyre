@@ -22,7 +22,7 @@
 namespace {
 // Struct_141550010_unk148_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141550010_unk148_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char shadowMatrix[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0xE8];
 };
 static_assert(sizeof(Struct_141550010_unk148_el) == 0xF0, "Struct_141550010_unk148_el layout");
@@ -58,9 +58,9 @@ namespace {
 // Struct_141550010_lightData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141550010_lightData {
     unsigned char _pad_0[0x11C];
-    float unk11C;                       // 11C
-    float unk120;                       // 120
-    float unk124;                       // 124
+    float directionX;                       // 11C  src: GUESS (low)
+    float directionY;                       // 120  src: GUESS (low)
+    float directionZ;                       // 124  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141550010_lightData) == 0x128, "Struct_141550010_lightData layout");
 }
@@ -350,7 +350,7 @@ char ImageSpaceEffectVolumetricLighting::SetupConstantBuffer() {
         uint32_t i = 0;
         do {
             __m128* dst = &shadowMats[i * 3];
-            char* src = (char*)((Struct_141550010_unk148_el*)shadowScene->unk148)[(size_t)i].unk00;
+            char* src = (char*)((Struct_141550010_unk148_el*)shadowScene->unk148)[(size_t)i].shadowMatrix;
 
             __m128 rowX = _mm_loadu_ps((const float*)(src + 0x00));
             __m128 rowY = _mm_loadu_ps((const float*)(src + 0x10));
@@ -392,7 +392,7 @@ char ImageSpaceEffectVolumetricLighting::SetupConstantBuffer() {
     ImageSpaceShaderParam_SetPixelConstant_2b1b0(cb, 9, shadowMats, 0x60);
 
     Struct_141550010_lightData* lightData = (Struct_141550010_lightData*)*(char**)((char*)g_pMainShadowSceneNode->sunShadowDirLight + 0x48);
-    cb->SetPixelConstant(0xF, lightData->unk11C, lightData->unk120, lightData->unk124, kFloat_0p41);
+    cb->SetPixelConstant(0xF, lightData->directionX, lightData->directionY, lightData->directionZ, kFloat_0p41);
 
     return 1;
 }

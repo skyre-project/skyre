@@ -11,7 +11,7 @@ namespace {
 // Struct_1401d6850_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d6850_refCounted {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1401d6850_refCounted) == 0x10, "Struct_1401d6850_refCounted layout");
@@ -21,7 +21,7 @@ namespace {
 // Struct_1401d6850_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401d6850_self {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* preloadedReplacementModels;  // 18  src: GUESS (low) (field of DestructibleObjectData)
 };
 static_assert(sizeof(Struct_1401d6850_self) == 0x20, "Struct_1401d6850_self layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_1401d6850_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d6850_entry {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* model;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401d6850_entry) == 0x28, "Struct_1401d6850_entry layout");
 }
@@ -50,7 +50,7 @@ extern "C" char* sub_1401d6850(DestructibleObjectData* self /* src: GUESS (mediu
         Struct_1401d6850_entry* entry = (Struct_1401d6850_entry*)*ARRAY_ELEMENT(char*, self->stagesArray, index);  // src: GUESS (medium)
         if (entry) {
             // Owned sub-object at entry+0x20 is released via its first vtable slot before the entry is freed.
-            void* owned = entry->unk20;  // src: GUESS (medium)
+            void* owned = entry->model;  // src: GUESS (medium)
             if (owned)
                 ((PolymorphicObject*)owned)->DeletingDtor(1);
             operator_delete_sized(entry, 0x28);
@@ -62,8 +62,8 @@ extern "C" char* sub_1401d6850(DestructibleObjectData* self /* src: GUESS (mediu
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(items, false);
     // Refcounted member: decrement at +8 and destroy when the count drops to zero.
-    Struct_1401d6850_refCounted* refCounted = (Struct_1401d6850_refCounted*)(((Struct_1401d6850_self*)self)->unk18);  // src: GUESS (medium)
-    if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->unk08, -1) == 1)
+    Struct_1401d6850_refCounted* refCounted = (Struct_1401d6850_refCounted*)(((Struct_1401d6850_self*)self)->preloadedReplacementModels);  // src: GUESS (medium)
+    if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->refCount, -1) == 1)
         ((PolymorphicObject*)refCounted)->DeletingDtor(1);
     if (flags & 1)
         operator_delete_sized(self, 0x20);

@@ -54,7 +54,7 @@ namespace {
 // Struct_1408e2eb0_srcArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e2eb0_srcArr {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* elements;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -103,7 +103,7 @@ extern "C" char sub_1408e2eb0(Struct_1408e2eb0_srcArr* srcArr /* src: GUESS (med
         if (dstArr->size >= srcCount) {
             unsigned copied = 0;  // src: GUESS (medium)
             if (srcCount) {
-                char* srcData = (char*)srcArr->unk08;  // src: GUESS (medium)
+                char* srcData = (char*)srcArr->elements;  // src: GUESS (medium)
                 char* srcEnd = (char*)&((Struct_1408e2eb0_srcData2_el*)srcData)[srcCount];  // src: GUESS (medium)
                 if (srcData != srcEnd) {
                     char* srcElem = srcData;  // src: GUESS (medium)
@@ -159,7 +159,7 @@ extern "C" char sub_1408e2eb0(Struct_1408e2eb0_srcArr* srcArr /* src: GUESS (med
             unsigned long long srcCount2 = srcArr->count;  // src: GUESS (medium)
             if (!(unsigned)srcCount2)
                 return 1;
-            char* srcData2 = (char*)srcArr->unk08;  // src: GUESS (medium)
+            char* srcData2 = (char*)srcArr->elements;  // src: GUESS (medium)
             char* srcEnd2 = (char*)&((Struct_1408e2eb0_srcData2_el*)srcData2)[srcCount2];  // src: GUESS (medium)
             if (srcData2 == srcEnd2)
                 return 1;

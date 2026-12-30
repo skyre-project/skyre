@@ -19,9 +19,9 @@ static_assert(sizeof(Struct_140ccbe60_value) == 0x10, "Struct_140ccbe60_value la
 namespace {
 // Struct_140ccbe60_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ccbe60_node {
-    unsigned int unk00;  // 00
+    unsigned int soundId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* state;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ccbe60_node) == 0x18, "Struct_140ccbe60_node layout");
@@ -52,8 +52,8 @@ extern "C" float sub_140ccbe60(BSAudioManager* self /* src: GUESS (high) */, uns
         Struct_140ccbe60_node* node = &buckets[hash & (self->stateMap.capacity - 1)];  // src: GUESS (medium)
         if (node->next) {
             do {
-                if (node->unk00 == key) {
-                    result = (Struct_140ccbe60_value*)node->unk08;  // src: GUESS (medium)
+                if (node->soundId == key) {
+                    result = (Struct_140ccbe60_value*)node->state;  // src: GUESS (medium)
                     break;
                 }
                 node = (Struct_140ccbe60_node*)node->next;

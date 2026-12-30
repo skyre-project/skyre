@@ -9,7 +9,7 @@ namespace {
 // Struct_140ae4f40_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ae4f40_self {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x26];
     void* unk30;  // 30
 };
@@ -38,7 +38,7 @@ extern "C" void* sub_140ae4f40(Obj* self, unsigned char flags) {
         ((void (*)(void*, unsigned))crt_global_delete)(self, 0x60);
         return self;
     }
-    unsigned short memSize = ((Struct_140ae4f40_self*)self)->unk08;
+    unsigned short memSize = ((Struct_140ae4f40_self*)self)->memSize;
     unsigned allocSize;
     if (memSize == 0xFFFF)
         allocSize = 0x60;

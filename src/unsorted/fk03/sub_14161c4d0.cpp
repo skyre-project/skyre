@@ -6,9 +6,9 @@ struct UIButtonControl;
 namespace {
 // Struct_14161c4d0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14161c4d0_a2 {
-    void* unk00;  // 00
+    void* target;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xC];
-    int unk14;  // 14
+    int keyCode;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14161c4d0_a2) == 0x18, "Struct_14161c4d0_a2 layout");
 }
@@ -17,9 +17,9 @@ namespace {
 // Struct_14161c4d0_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14161c4d0_v3 {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int kind;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0xC];
-    void* unk60;  // 60
+    void* control;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14161c4d0_v3) == 0x68, "Struct_14161c4d0_v3 layout");
 }
@@ -27,10 +27,10 @@ extern "C" unsigned long long UI_Button3_Activate(UIButtonControl* self);  // 14
 extern "C" void* FilterSideBar_ApplySelectedSort(FilterSideBar* self);  // 14161d150
 
 extern "C" void* sub_14161c4d0(FilterSideBar* filterSideBar, Struct_14161c4d0_a2* hit /* src: GUESS (medium) */) {
-    Struct_14161c4d0_v3* unk00 = (Struct_14161c4d0_v3*)hit->unk00;
-    if (unk00 && unk00->unk50 == 0xE)
-        return (void*)UI_Button3_Activate((UIButtonControl*)unk00->unk60);
-    if (hit->unk14 == 0xB)
+    Struct_14161c4d0_v3* unk00 = (Struct_14161c4d0_v3*)hit->target;
+    if (unk00 && unk00->kind == 0xE)
+        return (void*)UI_Button3_Activate((UIButtonControl*)unk00->control);
+    if (hit->keyCode == 0xB)
         return FilterSideBar_ApplySelectedSort(filterSideBar);
     return filterSideBar;
 }

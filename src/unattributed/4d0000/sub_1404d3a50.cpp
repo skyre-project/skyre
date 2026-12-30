@@ -6,10 +6,10 @@
 namespace {
 // Struct_1404d3a50_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d3a50_slot {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* primaryKey;                        // 00  src: GUESS (medium)
+    unsigned short secondaryKey;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
-    unsigned int unk10;  // 10
+    unsigned int tertiaryKey;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404d3a50_slot) == 0x18, "Struct_1404d3a50_slot layout");
@@ -32,9 +32,9 @@ extern "C" unsigned sub_1404d3a50(clib::BSTArray<void>* array /* src: GUESS (hig
                                                  array->capacity, 0x18);  // src: GUESS (medium)
     if (idx != 0xFFFFFFFFu) {
         Struct_1404d3a50_slot* slot = &((Struct_1404d3a50_slot*)(*(char**)array))[(size_t)idx];  // src: GUESS (medium)
-        slot->unk00 = (void*)record->primaryKey;
-        slot->unk08 = record->secondaryKey;
-        slot->unk10 = record->tertiaryKey;
+        slot->primaryKey = (void*)record->primaryKey;
+        slot->secondaryKey = record->secondaryKey;
+        slot->tertiaryKey = record->tertiaryKey;
     }
     return idx;
 }

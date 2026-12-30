@@ -23,7 +23,7 @@ namespace {
 // Struct_14087d4f0_tls_obj_6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14087d4f0_tls_obj_6a0 {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char currentNodeRef[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14087d4f0_tls_obj_6a0) == 0x130, "Struct_14087d4f0_tls_obj_6a0 layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_14087d4f0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14087d4f0_this {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char valueFunction[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14087d4f0_this) == 0x38, "Struct_14087d4f0_this layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_14087d550_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14087d550_this {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* valueFunction;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14087d550_this) == 0x38, "Struct_14087d550_this layout");
 }
@@ -71,11 +71,11 @@ namespace {
 // Struct_1408c3b60_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c3b60_this {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
-    int unk38;                          // 38
+    void* firstPredicate;                        // 30  src: GUESS (medium)
+    int firstOffset;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
-    void* unk40;                        // 40
-    int unk48;                          // 48
+    void* secondPredicate;                        // 40  src: GUESS (medium)
+    int secondOffset;                          // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_1408c3b60_this) == 0x50, "Struct_1408c3b60_this layout");
@@ -95,9 +95,9 @@ namespace {
 // Struct_1408c3be0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c3be0_this {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
-    void* unk38;                        // 38
-    int unk40;                          // 40
+    void* firstPredicate;                        // 30  src: GUESS (medium)
+    void* secondPredicate;                        // 38  src: GUESS (medium)
+    int secondOffset;                          // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_1408c3be0_this) == 0x48, "Struct_1408c3be0_this layout");
@@ -107,8 +107,8 @@ namespace {
 // Struct_1408c3c20_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c3c20_this {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    unsigned int unk38;                 // 38
+    unsigned char predicate[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int argument;                 // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408c3c20_this) == 0x3C, "Struct_1408c3c20_this layout");
 }
@@ -117,7 +117,7 @@ namespace {
 // Struct_1408c3c20_controller: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c3c20_controller {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* combatStyle;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408c3c20_controller) == 0x40, "Struct_1408c3c20_controller layout");
 }
@@ -148,7 +148,7 @@ namespace {
 // Struct_14087d550_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14087d550_tlsBlock {
     unsigned char _pad_0[0x6A0];
-    void* unk6A0;  // 6A0
+    void* currentThread;  // 6A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14087d550_tlsBlock) == 0x6A8, "Struct_14087d550_tlsBlock layout");
 }
@@ -244,10 +244,10 @@ CombatBehaviorTreeValueNodeT* CombatBehaviorTreeValueNodeT::DeletingDtor_UInt_TY
 void* CombatBehaviorTreeValueNodeT::ResolveTLSRefAndInvoke() {
     SKD_FN(14087d4f0);
     typedef void* (*Fn)(void*);
-    Ref rec = *(Ref*)((Struct_14087d4f0_tls_obj_6a0*)tls_obj_6a0)->unk128;  // src: GUESS (medium)
+    Ref rec = *(Ref*)((Struct_14087d4f0_tls_obj_6a0*)tls_obj_6a0)->currentNodeRef;  // src: GUESS (medium)
     if (rec.base)
-        return (*(Fn*)((Struct_14087d4f0_this*)this)->unk30)(*rec.base + rec.offset);
-    return (*(Fn*)((Struct_14087d4f0_this*)this)->unk30)(0);
+        return (*(Fn*)((Struct_14087d4f0_this*)this)->valueFunction)(*rec.base + rec.offset);
+    return (*(Fn*)((Struct_14087d4f0_this*)this)->valueFunction)(0);
 }
 
 // sub_14087d550  name: CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext,bool (__cdecl CombatBehaviorEquipContext::*)(void) __ptr64>,OpNot> > >::GetValue  // src: FO4_PDB (by vtable slot, confidence: medium: slot 0xa of CombatBehaviorTreeValueNode<unsigned int>; 13 of 14 other functions with a known name in this slot have it)
@@ -257,14 +257,14 @@ unsigned int CombatBehaviorTreeValueNodeT::GetValue_UInt_CombatBehaviorEquipCont
     unsigned int result = 0;  // src: GUESS (medium)
     char* threadLocal = (char*)__readgsqword(0x58);  // src: GUESS (medium)
     Struct_14087d550_tlsBlock* tlsBlock = (Struct_14087d550_tlsBlock*)((char**)threadLocal)[(unsigned long long)g_tls_index];  // src: GUESS (medium)
-    Struct_14087d4f0_tls_obj_6a0* btContext = (Struct_14087d4f0_tls_obj_6a0*)tlsBlock->unk6A0;  // TLS slot +0x6a0 holds a POINTER (the current behavior-tree context)  // src: GUESS (medium)
-    Pair16 argPair = *(Pair16*)btContext->unk128;  // src: GUESS (low)
+    Struct_14087d4f0_tls_obj_6a0* btContext = (Struct_14087d4f0_tls_obj_6a0*)tlsBlock->currentThread;  // TLS slot +0x6a0 holds a POINTER (the current behavior-tree context)  // src: GUESS (medium)
+    Pair16 argPair = *(Pair16*)btContext->currentNodeRef;  // src: GUESS (low)
     if (argPair.a) {
         unsigned int argHi = argPair.b;  // src: GUESS (low)
         unsigned long long argValue = *(unsigned long long*)argPair.a + argHi;  // src: GUESS (low)
-        result = (((Fn30)(((Struct_14087d550_this*)this)->unk30))(argValue) == 0);
+        result = (((Fn30)(((Struct_14087d550_this*)this)->valueFunction))(argValue) == 0);
     } else {
-        result = (((Fn30)(((Struct_14087d550_this*)this)->unk30))(0) == 0);
+        result = (((Fn30)(((Struct_14087d550_this*)this)->valueFunction))(0) == 0);
     }
     return result;
 }
@@ -305,9 +305,9 @@ CombatBehaviorTreeValueNodeT* CombatBehaviorTreeValueNodeT::DeletingDtor_float(u
 unsigned int CombatBehaviorTreeValueNodeT::GetValue_UInt_CombatBehaviorContextCloseMovement() {
     SKD_FN(14088b6b0);
     // Resolve the TLS slot at +0x128 into a base pointer plus offset.
-    Pair128 handle = *(Pair128*)((Struct_14087d4f0_tls_obj_6a0*)combat_tls6a0)->unk128;  // src: GUESS (medium)
+    Pair128 handle = *(Pair128*)((Struct_14087d4f0_tls_obj_6a0*)combat_tls6a0)->currentNodeRef;  // src: GUESS (medium)
     char* arg = handle.base ? (*handle.base + handle.offset) : nullptr;  // src: GUESS (medium)
-    return (*(FunctionPointer<bool(char*)>*)((Struct_14087d4f0_this*)this)->unk30)(arg);
+    return (*(FunctionPointer<bool(char*)>*)((Struct_14087d4f0_this*)this)->valueFunction)(arg);
 }
 
 // sub_14088b710  name: CombatBehaviorTreeValueNodeT<float,CombatBehaviorExpression<CombatBehaviorFunc1<float (__cdecl*)(Actor * __ptr64),CombatBehaviorTree::CombatBehaviorAttacker> > >::GetValue  // src: FO4_PDB (CombatBehaviorTreeValueNodeT<float,CombatBehaviorExpression<CombatBehaviorFunc1<float (__cdecl*)(Actor * __ptr64),CombatBehaviorTree::CombatBehaviorAttacker> > >::GetValue, vtable sim 1.00)
@@ -357,8 +357,8 @@ unsigned int CombatBehaviorTreeValueNodeT::GetValue_1408b1750() {
     Actor* attacker = (Actor*)((void* (*)())CombatBehaviorController_GetCurrentAttacker)();  // src: GUESS (medium) (callee is CombatBehaviorController::GetCurrentAttacker)
     // Predicate pointer at this+0x30 is not in the shared header, so it stays as a raw offset.
     if (attacker)
-        return (*(FunctionPointer<bool(void*)>*)((Struct_14087d4f0_this*)this)->unk30)(&static_cast<ActorState&>(*attacker));
-    return (*(FunctionPointer<bool(void*)>*)((Struct_14087d4f0_this*)this)->unk30)(0);
+        return (*(FunctionPointer<bool(void*)>*)((Struct_14087d4f0_this*)this)->valueFunction)(&static_cast<ActorState&>(*attacker));
+    return (*(FunctionPointer<bool(void*)>*)((Struct_14087d4f0_this*)this)->valueFunction)(0);
 }
 
 // sub_1408b3a10  name: CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatGroup,bool (__cdecl CombatGroup::*)(void)const __ptr64> > >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatGroup,bool (__cdecl CombatGroup::*)(void)const __ptr64> > >::`scalar deleting destructor', vtable sim 0.74)
@@ -395,7 +395,7 @@ unsigned int CombatBehaviorTreeValueNodeT::GetValue_UInt_CombatGroup() {
     SKD_FN(1408b3d70);
     Opaque_1408b3d70_combatGroup* combatGroup = (Opaque_1408b3d70_combatGroup*)CombatBehaviorController_GetCurrentCombatGroup();  // src: GUESS (medium) (callee is GetCurrentCombatGroup)
     // +0x30 is past the shared header prefix, so it stays a raw offset call
-    return (*(FunctionPointer<unsigned char(void*)>*)((Struct_14087d4f0_this*)this)->unk30)(combatGroup);
+    return (*(FunctionPointer<unsigned char(void*)>*)((Struct_14087d4f0_this*)this)->valueFunction)(combatGroup);
 }
 
 // sub_1408b3d90  name: CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatState,bool (__cdecl CombatState::*)(void)const __ptr64> > >::GetValue  // src: FO4_PDB (CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatState,bool (__cdecl CombatState::*)(void)const __ptr64> > >::GetValue, vtable sim 1.00)
@@ -405,7 +405,7 @@ unsigned int CombatBehaviorTreeValueNodeT::EvaluateCombatState() {
     SKD_FN(1408b3d90);
     // Current combat state is passed to the predicate stored at object+0x30
     Opaque_1408a8fe0_combatState* combatState = (Opaque_1408a8fe0_combatState*)CombatBehaviorController_GetCurrentCombatState(this);  // src: GUESS (medium)
-    return (*(FunctionPointer<unsigned char(void*)>*)((Struct_14087d4f0_this*)this)->unk30)(combatState);
+    return (*(FunctionPointer<unsigned char(void*)>*)((Struct_14087d4f0_this*)this)->valueFunction)(combatState);
 }
 
 // sub_1408b3db0  name: CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatState,bool (__cdecl CombatState::*)(void)const __ptr64>,OpNot> > >::GetValue  // src: FO4_PDB (CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatState,bool (__cdecl CombatState::*)(void)const __ptr64>,OpNot> > >::GetValue, vtable sim 1.00)
@@ -413,7 +413,7 @@ unsigned int CombatBehaviorTreeValueNodeT::EvaluateCombatState() {
 unsigned int CombatBehaviorTreeValueNodeT::EvaluateNot() {
     SKD_FN(1408b3db0);
     Opaque_1408a8fe0_combatState* combatState = (Opaque_1408a8fe0_combatState*)((void* (*)())CombatBehaviorController_GetCurrentCombatState)();  // src: GUESS (medium) (GetCurrentCombatState)
-    return (*(FunctionPointer<unsigned char(void*)>*)((Struct_14087d4f0_this*)this)->unk30)(combatState) == 0;
+    return (*(FunctionPointer<unsigned char(void*)>*)((Struct_14087d4f0_this*)this)->valueFunction)(combatState) == 0;
 }
 
 // sub_1408b6a70  name: CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMagic,MagicSystem::CastingType (__cdecl CombatBehaviorContextMagic::*)(void)const __ptr64> > >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMagic,MagicSystem::CastingType (__cdecl CombatBehaviorContextMagic::*)(void)const __ptr64> > >::`scalar deleting destructor', vtable sim 0.74)
@@ -443,7 +443,7 @@ long long CombatBehaviorTreeValueNodeT::GetValue_b7290() {
     unsigned int moduleIndex = g_tls_index;  // src: GUESS (medium) TLS slot index global
     char* threadLocal = (char*)__readgsqword(0x58);  // src: GUESS (medium) TEB->ThreadLocalStoragePointer
     Struct_14087d550_tlsBlock* tlsBlock = (Struct_14087d550_tlsBlock*)((char**)threadLocal)[(unsigned long long)moduleIndex];  // src: GUESS (medium) per-module TLS block
-    Struct_1408b7290_module* module = (Struct_1408b7290_module*)tlsBlock->unk6A0;  // src: GUESS (medium) module record
+    Struct_1408b7290_module* module = (Struct_1408b7290_module*)tlsBlock->currentThread;  // src: GUESS (medium) module record
     union {
         __m128i v;
         struct {
@@ -454,8 +454,8 @@ long long CombatBehaviorTreeValueNodeT::GetValue_b7290() {
 
     slot.v = _mm_loadu_si128((__m128i*)&module->unk128);
     if (slot.s.p)
-        return (*(FunctionPointer<long long(void*)>*)((Struct_14087d4f0_this*)this)->unk30)((void*)(*(unsigned long long*)slot.s.p + slot.s.off));
-    return (*(FunctionPointer<long long(void*)>*)((Struct_14087d4f0_this*)this)->unk30)(nullptr);
+        return (*(FunctionPointer<long long(void*)>*)((Struct_14087d4f0_this*)this)->valueFunction)((void*)(*(unsigned long long*)slot.s.p + slot.s.off));
+    return (*(FunctionPointer<long long(void*)>*)((Struct_14087d4f0_this*)this)->valueFunction)(nullptr);
 }
 
 // sub_1408c3990  name: CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor,bool (__cdecl Actor::*)(void)const __ptr64>,CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<Actor,bool (__cdecl Actor::*)(void) __ptr64>,OpNot> >,OpAnd> > >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of CombatBehaviorTreeNode; 199 of 199 other sourced functions in this slot have the name)
@@ -526,9 +526,9 @@ int CombatBehaviorTreeValueNodeT::EvaluateAttackerPredicates() {
     SKD_FN(1408c3b60);
     typedef bool (*Pred)(long long);
     long long attacker = ((long long (*)())CombatBehaviorController_GetCurrentAttacker)();  // src: GUESS (medium)
-    if (((Pred)((Struct_1408c3b60_this*)this)->unk30)(attacker + ((Struct_1408c3b60_this*)this)->unk38)) {
+    if (((Pred)((Struct_1408c3b60_this*)this)->firstPredicate)(attacker + ((Struct_1408c3b60_this*)this)->firstOffset)) {
         long long refreshedAttacker = ((long long (*)())CombatBehaviorController_GetCurrentAttacker)();  // src: GUESS (low)
-        if (!((Pred)((Struct_1408c3b60_this*)this)->unk40)(refreshedAttacker + ((Struct_1408c3b60_this*)this)->unk48))
+        if (!((Pred)((Struct_1408c3b60_this*)this)->secondPredicate)(refreshedAttacker + ((Struct_1408c3b60_this*)this)->secondOffset))
             return true;
     }
     return false;
@@ -551,11 +551,11 @@ int CombatBehaviorTreeValueNodeT::GetValue_UInt_CombatState_void_Actor() {
     // Offsets 0x30/0x38/0x40 are not yet in the header, so raw access stays.
     // Known as CombatBehaviorController::GetCurrentCombatState
     Opaque_1408a8fe0_combatState* combatState = (Opaque_1408a8fe0_combatState*)((void* (*)())CombatBehaviorController_GetCurrentCombatState)();  // src: GUESS (medium)
-    if (((bool (*)(void*))(((Struct_1408c3be0_this*)this)->unk30))(combatState))
+    if (((bool (*)(void*))(((Struct_1408c3be0_this*)this)->firstPredicate))(combatState))
         return true;
     // Known as CombatBehaviorController::GetCurrentAttacker; second check uses an int offset into its result
     Actor* attacker = (Actor*)((void* (*)())CombatBehaviorController_GetCurrentAttacker)();  // src: GUESS (medium)
-    if (((bool (*)(void*))(((Struct_1408c3be0_this*)this)->unk38))((char*)attacker + ((Struct_1408c3be0_this*)this)->unk40))
+    if (((bool (*)(void*))(((Struct_1408c3be0_this*)this)->secondPredicate))((char*)attacker + ((Struct_1408c3be0_this*)this)->secondOffset))
         return true;
     return false;
 }
@@ -565,9 +565,9 @@ int CombatBehaviorTreeValueNodeT::GetValue_UInt_CombatState_void_Actor() {
 unsigned int CombatBehaviorTreeValueNodeT::GetValue_UInt_TESCombatStyle() {
     SKD_FN(1408c3c20);
     Struct_14055d960* controller = (Struct_14055d960*)CombatBehaviorController_GetCurrentCombatController();  // src: GUESS (medium) CombatBehaviorController::GetCurrentCombatController
-    return (*(FunctionPointer<unsigned char(void*, unsigned int)>*)((Struct_1408c3c20_this*)this)->unk30)(
-        ((Struct_1408c3c20_controller*)controller)->unk38,
-        ((Struct_1408c3c20_this*)this)->unk38);
+    return (*(FunctionPointer<unsigned char(void*, unsigned int)>*)((Struct_1408c3c20_this*)this)->predicate)(
+        ((Struct_1408c3c20_controller*)controller)->combatStyle,
+        ((Struct_1408c3c20_this*)this)->argument);
 }
 
 // sub_1408c3c50  name: CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorMemberFunc<Actor,bool (__cdecl Actor::*)(void)const __ptr64> > >::GetValue  // src: FO4_PDB (CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorMemberFunc<Actor,bool (__cdecl Actor::*)(void)const __ptr64> > >::GetValue, vtable sim 1.00)
@@ -616,8 +616,8 @@ unsigned int CombatBehaviorTreeValueNodeT::EvaluateOnCurrentAttacker() {
     Actor* attacker = (Actor*)((void* (*)())CombatBehaviorController_GetCurrentAttacker)();  // src: GUESS (high) (name from known callee sub_14086ec30)
     // Without an attacker the stored predicate is still called, with a null argument.
     if (attacker)
-        return (*(FunctionPointer<bool(void*)>*)((Struct_14087d4f0_this*)this)->unk30)(&static_cast<ActorState&>(*attacker));
-    return (*(FunctionPointer<bool(void*)>*)((Struct_14087d4f0_this*)this)->unk30)(0);
+        return (*(FunctionPointer<bool(void*)>*)((Struct_14087d4f0_this*)this)->valueFunction)(&static_cast<ActorState&>(*attacker));
+    return (*(FunctionPointer<bool(void*)>*)((Struct_14087d4f0_this*)this)->valueFunction)(0);
 }
 
 // sub_1408c6170  name: CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextRangedMovement,bool (__cdecl CombatBehaviorContextRangedMovement::*)(void) __ptr64> > >::GetValue  // src: GUESS (confidence: medium) (by vtable slot: slot 0xa of CombatBehaviorTreeValueNode<unsigned int>; 13 of 14 other functions with a known name in this slot have it)

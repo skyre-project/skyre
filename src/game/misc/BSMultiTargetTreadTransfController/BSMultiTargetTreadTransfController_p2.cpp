@@ -20,7 +20,7 @@ namespace {
 // Struct_140f5f380_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f5f380_block {
     unsigned long long count;           // 00  src: GUESS (low)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char elements[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f5f380_block) == 0x10, "Struct_140f5f380_block layout");
 }
@@ -31,10 +31,10 @@ struct Opaque_140f5f2c0_oldLinks;
 namespace {
 // Struct_140f5f380_recOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f5f380_recOut {
-    unsigned short unk00;  // 00
+    unsigned short index;  // 00  src: GUESS (low)
     unsigned char _pad_2[0x6];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long node;           // 08  src: GUESS (low)
+    unsigned long long pose;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f5f380_recOut) == 0x18, "Struct_140f5f380_recOut layout");
 }
@@ -128,7 +128,7 @@ void BSMultiTargetTreadTransfController::AllocateStorage(unsigned short interpCo
         BSBlendTreadTransfInterpolator* objArray;  // src: GUESS (medium)
         if (block) {
             block->count = count;
-            objArray = (BSBlendTreadTransfInterpolator*)&block->unk08;
+            objArray = (BSBlendTreadTransfInterpolator*)&block->elements;
             EHVectorConstructorIterator(objArray, 0x50, count, (void(__cdecl*)(void*))BSBlendTreadTransfInterpolator_ctor,
                                         (void(__cdecl*)(void*))BSBlendTreadTransfInterpolator_dtor_6d040);
         } else {
@@ -155,9 +155,9 @@ void BSMultiTargetTreadTransfController::AllocateStorage(unsigned short interpCo
                 Struct_140f5f380_recOut* rec = (Struct_140f5f380_recOut*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
                 Struct_140f5f380_recOut* recOut = rec;  // src: GUESS (medium)
                 if (rec) {
-                    rec->unk00 = 0;
-                    rec->unk08 = 0;
-                    rec->unk10 = 0;
+                    rec->index = 0;
+                    rec->node = 0;
+                    rec->pose = 0;
                 } else {
                     recOut = nullptr;
                 }

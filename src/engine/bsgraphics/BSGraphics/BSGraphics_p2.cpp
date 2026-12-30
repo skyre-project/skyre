@@ -78,12 +78,12 @@ namespace {
 // Struct_1402485d0_renderCtx_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402485d0_renderCtx_2 {
     unsigned char _pad_0[0x301F8];
-    unsigned char unk301F8[0x10];       // 301F8  src: SHAPE (embedded object: address only)
-    void* unk30208;                     // 30208
+    unsigned char cullingProcess[0x10];       // 301F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* camera;                     // 30208  src: GUESS (medium)
     unsigned char _pad_30210[0x28];
-    void* unk30238;  // 30238
+    void* sceneRoot;  // 30238  src: GUESS (low)
     unsigned char _pad_30240[0x90];
-    unsigned char unk302D0[0x8];  // 302D0  src: SHAPE (embedded object: address only)
+    unsigned char shaderParam[0x8];  // 302D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402485d0_renderCtx_2) == 0x302D8, "Struct_1402485d0_renderCtx_2 layout");
 }
@@ -91,13 +91,13 @@ namespace {
 // Struct_1402485d0_renderCtx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402485d0_renderCtx {
     unsigned char _pad_0[0x30240];
-    char* unk30240;  // 30240
+    char* alwaysRenderChildren;  // 30240  src: GUESS (medium)
     unsigned char _pad_30248[0x70];
-    long long unk302B8;  // 302B8
+    long long camera;  // 302B8  src: GUESS (medium)
     unsigned char _pad_302C0[0x8];
-    long long unk302C8;  // 302C8
+    long long accumulator;  // 302C8  src: GUESS (medium)
     unsigned char _pad_302D0[0x88];
-    void* unk30358;  // 30358
+    void* fogNode;  // 30358  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402485d0_renderCtx) == 0x30360, "Struct_1402485d0_renderCtx layout");
 }
@@ -681,8 +681,8 @@ extern "C" BSShaderAccumulator* DAT_143436240;
 namespace {
 // Struct_1415377f0_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415377f0_result {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float minDepth;                        // 00  src: GUESS (medium)
+    float maxDepth;                        // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415377f0_result) == 0x8, "Struct_1415377f0_result layout");
 }
@@ -820,7 +820,7 @@ long long BSGraphics::RenderLocalMap(void* renderCtx__p) {
     uint8_t savedDisableLightUpdate = *(uint8_t*)&shadowNode->disableLightUpdate;  // src: GUESS (medium)
     *(uint8_t*)&shadowNode->disableLightUpdate = 1;
 
-    Struct_1402485d0_subObj* subObj = (Struct_1402485d0_subObj*)*(char**)&renderCtx->unk302C8;  // src: GUESS (low)
+    Struct_1402485d0_subObj* subObj = (Struct_1402485d0_subObj*)*(char**)&renderCtx->accumulator;  // src: GUESS (low)
     subObj->shadowNode = shadowNode;
 
     Struct_1402485d0_rootObj* rootObj = (Struct_1402485d0_rootObj*)*(char**)((char*)shadowNode->children.data + 0x18);  // src: GUESS (low)
@@ -874,40 +874,40 @@ long long BSGraphics::RenderLocalMap(void* renderCtx__p) {
         }
     }
 
-    assign_ref((RefObj**)&((Struct_1402485d0_renderCtx_2*)renderCtx)->unk30208, (RefObj*)renderCtx->unk302B8);
+    assign_ref((RefObj**)&((Struct_1402485d0_renderCtx_2*)renderCtx)->camera, (RefObj*)renderCtx->camera);
 
     // portal graph entry gives the portal graph used for the local map cull
     BSPortalGraphEntry* portalEntry = (BSPortalGraphEntry*)sub_14065c8f0();  // src: GUESS (low)
     if (portalEntry) {
         BSPortalGraph* portalGraph = portalEntry->portalGraph;  // src: GUESS (medium)
         if (portalGraph) {
-            renderCtx->unk30240 = (char*)&portalGraph->alwaysRenderChildren;
-            BSCullingProcess_Process_2b740(((Struct_1402485d0_renderCtx_2*)renderCtx)->unk301F8, 1, 0);
+            renderCtx->alwaysRenderChildren = (char*)&portalGraph->alwaysRenderChildren;
+            BSCullingProcess_Process_2b740(((Struct_1402485d0_renderCtx_2*)renderCtx)->cullingProcess, 1, 0);
         }
     }
 
     RefObj* childAt48 = (g_pMainShadowSceneNode->children.freeIdx > 9u)  // src: GUESS (low)
                             ? *(RefObj**)((char*)g_pMainShadowSceneNode->children.data + 0x48)
                             : nullptr;
-    assign_ref((RefObj**)&((Struct_1402485d0_renderCtx_2*)renderCtx)->unk30238, childAt48);
-    BSCullingProcess_Process_2b740(((Struct_1402485d0_renderCtx_2*)renderCtx)->unk301F8, 0, 0);
+    assign_ref((RefObj**)&((Struct_1402485d0_renderCtx_2*)renderCtx)->sceneRoot, childAt48);
+    BSCullingProcess_Process_2b740(((Struct_1402485d0_renderCtx_2*)renderCtx)->cullingProcess, 0, 0);
 
     RefObj* childAt40 = (g_pMainShadowSceneNode->children.freeIdx > 8u)  // src: GUESS (low)
                             ? *(RefObj**)((char*)g_pMainShadowSceneNode->children.data + 0x40)
                             : nullptr;
-    assign_ref((RefObj**)&((Struct_1402485d0_renderCtx_2*)renderCtx)->unk30238, childAt40);
-    BSCullingProcess_Process_2b740(((Struct_1402485d0_renderCtx_2*)renderCtx)->unk301F8, 0, 0);
+    assign_ref((RefObj**)&((Struct_1402485d0_renderCtx_2*)renderCtx)->sceneRoot, childAt40);
+    BSCullingProcess_Process_2b740(((Struct_1402485d0_renderCtx_2*)renderCtx)->cullingProcess, 0, 0);
 
     int slot = GetDepthStencilTarget_MAIN();  // src: GUESS (low)
     BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, slot, 0, 0, 0);
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, 0x11, 0, 1);
-    BSGraphics_Renderer_SubmitAccumulator((NiCamera*)renderCtx->unk302B8, (BSShaderAccumulator*)renderCtx->unk302C8, 0);
+    BSGraphics_Renderer_SubmitAccumulator((NiCamera*)renderCtx->camera, (BSShaderAccumulator*)renderCtx->accumulator, 0);
 
     if (LocalMapRenderer_bFogOfWarEnabled) {
-        BSShaderAccumulator_RenderFirstPersonView_End((void*)renderCtx->unk302C8, false);
+        BSShaderAccumulator_RenderFirstPersonView_End((void*)renderCtx->accumulator, false);
         BSShaderManager_SetRenderMode(0x13);
-        assign_ref((RefObj**)&((Struct_1402485d0_renderCtx_2*)renderCtx)->unk30238, (RefObj*)renderCtx->unk30358);
-        BSCullingProcess_Process_2b740(((Struct_1402485d0_renderCtx_2*)renderCtx)->unk301F8, 0, 0);
+        assign_ref((RefObj**)&((Struct_1402485d0_renderCtx_2*)renderCtx)->sceneRoot, (RefObj*)renderCtx->fogNode);
+        BSCullingProcess_Process_2b740(((Struct_1402485d0_renderCtx_2*)renderCtx)->cullingProcess, 0, 0);
 
         // render state flag shadow copies (0x1420cfc00 block) updated before and after the submit
         uint32_t renderFlags = (*(uint32_t*)&g_BSGraphics_RenderLocalMap_pStateCache);  // src: GUESS (low)
@@ -927,7 +927,7 @@ long long BSGraphics::RenderLocalMap(void* renderCtx__p) {
         }
 
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, 0x11, 3, 1);
-        BSGraphics_Renderer_SubmitAccumulator((NiCamera*)renderCtx->unk302B8, (BSShaderAccumulator*)renderCtx->unk302C8, 0);
+        BSGraphics_Renderer_SubmitAccumulator((NiCamera*)renderCtx->camera, (BSShaderAccumulator*)renderCtx->accumulator, 0);
 
         uint32_t renderFlags2 = (*(uint32_t*)&g_BSGraphics_RenderLocalMap_pStateCache);  // src: GUESS (low)
         if ((*(uint32_t*)&g_BSGraphics_RenderLocalMap_index) != 3) {
@@ -948,7 +948,7 @@ long long BSGraphics::RenderLocalMap(void* renderCtx__p) {
 
     BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, -1, 3, 0, 0);
 
-    ImageSpaceShaderParam* rectObj = (ImageSpaceShaderParam*)((Struct_1402485d0_renderCtx_2*)renderCtx)->unk302D0;  // src: GUESS (low)
+    ImageSpaceShaderParam* rectObj = (ImageSpaceShaderParam*)((Struct_1402485d0_renderCtx_2*)renderCtx)->shaderParam;  // src: GUESS (low)
     // inverse viewport size, used as the scale of the final blit rect
     float invH = unitScale / (float)(unsigned int)g_BSGraphics_RenderLocalMap_int_3;  // src: GUESS (medium)
     float invW = unitScale / (float)(unsigned int)g_BSGraphics_RenderLocalMap_int_2;  // src: GUESS (medium)
@@ -966,7 +966,7 @@ long long BSGraphics::RenderLocalMap(void* renderCtx__p) {
     BSFadeNode_iFadeEnableCounter = 0;
     BSWaterShaderProperty_bEnabled = savedD78;
 
-    return BSShaderAccumulator_RenderFirstPersonView_End((void*)renderCtx->unk302C8, false);
+    return BSShaderAccumulator_RenderFirstPersonView_End((void*)renderCtx->accumulator, false);
 }
 
 // sub_1402a6af0  name: BSGraphics::InitializeGlobalTables  // src: GUESS (confidence: medium) (zeroes globals, then loops two 0x28-stride tables clearing entries, then tail-calls init routines)
@@ -1682,9 +1682,9 @@ void BSGraphics::UpdateCameraProjection() {
                 camera->SetPerspectiveFrustum(fov, nearPlane, farPlane, (*(unsigned int*)&g_BSGraphics_Renderer_Init_07b70_int_33), (*(unsigned int*)&g_BSGraphics_Renderer_Init_07b70_int_34), false, false, kFloat_80);
                 char tmp[8];  // src: GUESS (low) (scratch output buffer)
                 Struct_1415377f0_result* result = (Struct_1415377f0_result*)sub_14101d730(g_BSGraphics_ShadowSampleSet, tmp);  // src: GUESS (low) (returned pointer to two floats)
-                g_BSGraphics_float_3 = result->unk00;
-                g_BSGraphics_float_4 = result->unk04;
-                float clampedY = fminf(result->unk04, kFloat_0p999998);  // src: GUESS (medium) (clamped second component)
+                g_BSGraphics_float_3 = result->minDepth;
+                g_BSGraphics_float_4 = result->maxDepth;
+                float clampedY = fminf(result->maxDepth, kFloat_0p999998);  // src: GUESS (medium) (clamped second component)
                 BSGraphics_State_SetViewDepthRange(g_BSGraphics_ShadowSampleSet, g_BSGraphics_float_3, clampedY);
             }
         }

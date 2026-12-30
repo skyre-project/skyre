@@ -5,9 +5,9 @@ namespace {
 // Struct_141409140_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141409140_a1 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int valueType;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int intValue;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141409140_a1) == 0x14, "Struct_141409140_a1 layout");
 }
@@ -16,9 +16,9 @@ namespace {
 // Struct_141409140_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141409140_r {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int valueType;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int intValue;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141409140_r) == 0x14, "Struct_141409140_r layout");
 }
@@ -31,7 +31,7 @@ extern "C" void* sub_141409140(Struct_141409140_a1* source /* src: GUESS (high) 
     void* volatile* vp = (void* volatile*)r;
     *vp = bnet_CustomData_Value_vftable;
     *vp = bnet_CustomData_Int32Value_vftable;
-    r->unk08 = source->unk08;
-    r->unk10 = source->unk10;
+    r->valueType = source->valueType;
+    r->intValue = source->intValue;
     return r;
 }

@@ -262,7 +262,7 @@ namespace {
 // Struct_1402ad340_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402ad340_unk00 {
     unsigned char _pad_0[0x128];
-    Struct_1402ad340_entryObject* unk128;  // 128
+    Struct_1402ad340_entryObject* shaderProperty;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402ad340_unk00) == 0x130, "Struct_1402ad340_unk00 layout");
 }
@@ -290,8 +290,8 @@ namespace {
 // Struct_1402b0850_ld: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402b0850_ld {
     unsigned char _pad_0[0x4888];
-    float unk4888;                      // 4888
-    float unk488C;                      // 488C
+    float minHeight;                      // 4888  src: GUESS (medium)
+    float maxHeight;                      // 488C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402b0850_ld) == 0x4890, "Struct_1402b0850_ld layout");
 }
@@ -409,7 +409,7 @@ namespace {
 // Struct_1402ad340_entryObject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402ad340_entryObject {
     unsigned char _pad_0[0x108];
-    float unk108;  // 108
+    float fadeAmount;  // 108  src: GUESS (medium)
     unsigned char _pad_10C[0x4];
 };
 static_assert(sizeof(Struct_1402ad340_entryObject) == 0x110, "Struct_1402ad340_entryObject layout");
@@ -453,7 +453,7 @@ struct Struct_1402ad340_quad {
     unsigned char _pad_0[0x118];
     void* entryTable;  // 118  src: GUESS (low)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1402ad340_quad) == 0x128, "Struct_1402ad340_quad layout");
@@ -833,12 +833,12 @@ namespace {
 // Struct_1402af440_outRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402af440_outRecord {
     float deltaX;                        // 00  src: GUESS (low)
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float deltaY;                        // 04  src: GUESS (medium)
+    float offsetX;                        // 08  src: GUESS (medium)
+    float offsetY;                        // 0C  src: GUESS (medium)
     int gridX;                          // 10  src: GUESS (low)
     int gridY;                          // 14  src: GUESS (low)
-    int unk18;                          // 18
+    int quadIndex;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x10];
     int cellX;                          // 2C  src: GUESS (low)
     float posX;                        // 30  src: GUESS (low)
@@ -1224,11 +1224,11 @@ float TESObjectLAND::GetFadeAmount() {
     if (!quadrants) return 1.0f;
     for (long long quadIndex = 0; quadIndex < 4; ++quadIndex) {  // src: GUESS (high) (loop over four quadrants)
         Struct_1402ad340_quad* quad = (Struct_1402ad340_quad*)quadrants[quadIndex];  // src: GUESS (medium) (one quadrant record)
-        if (quad && quad->unk122) {  // only quadrants with a nonzero count at +0x122
+        if (quad && quad->childCount) {  // only quadrants with a nonzero count at +0x122
             LandTextureLayerData* entryTable = (LandTextureLayerData*)quad->entryTable;  // src: GUESS (low) (table pointer at +0x118)
             if (entryTable->unk00) {
-                Struct_1402ad340_entryObject* entryObject = ((Struct_1402ad340_unk00*)entryTable->unk00)->unk128;  // src: GUESS (low) (object at +0x128 of first entry)
-                if (entryObject) return entryObject->unk108;  // float value read from the object
+                Struct_1402ad340_entryObject* entryObject = ((Struct_1402ad340_unk00*)entryTable->unk00)->shaderProperty;  // src: GUESS (low) (object at +0x128 of first entry)
+                if (entryObject) return entryObject->fadeAmount;  // float value read from the object
             }
         }
     }
@@ -1772,12 +1772,12 @@ void* TESObjectLAND::GetMinMaxLandHeight(char* out /* src: GUESS (medium) */) {
                 for (int i = 0; i < 4; ++i) {  // src: GUESS (high) loop index over four sub-ranges
                     this->GetMinMaxBlockHeight(pairBuf, i);
                     Struct_1402b0850_ld* ld = (Struct_1402b0850_ld*)this->loadedData;  // src: GUESS (medium)
-                    if (pairBuf[0] < ld->unk4888) {
-                        ld->unk4888 = pairBuf[0];
+                    if (pairBuf[0] < ld->minHeight) {
+                        ld->minHeight = pairBuf[0];
                     }
                     ld = (Struct_1402b0850_ld*)this->loadedData;
-                    if (pairBuf[1] > ld->unk488C) {
-                        ld->unk488C = pairBuf[1];
+                    if (pairBuf[1] > ld->maxHeight) {
+                        ld->maxHeight = pairBuf[1];
                     }
                 }
             } else {
@@ -1828,7 +1828,7 @@ unsigned long long TESObjectLAND::GetGeometry(long long position /* src: GUESS (
         if (landData != 0) {
             unsigned int idx = ((Struct_1402b0f50_buf*)buf)->unk18;  // src: GUESS (medium) index into loadedData
             Struct_1402ad340_quad* entry = (Struct_1402ad340_quad*)((long long*)landData)[(unsigned long long)idx];  // src: GUESS (medium) per-entry pointer
-            if (entry != 0 && entry->unk122 != 0) {
+            if (entry != 0 && entry->childCount != 0) {
                 return *(unsigned long long*)entry->entryTable;
             }
         }
@@ -2076,7 +2076,7 @@ void TESObjectLAND::InitDistantTextureBlending() {
         if (!quad || !mgr)
             continue;
 
-        NiObject* node = (NiObject*)((quad->unk122 != 0) ? *(void**)quad->entryTable : nullptr);  // src: GUESS (low) (scene node)
+        NiObject* node = (NiObject*)((quad->childCount != 0) ? *(void**)quad->entryTable : nullptr);  // src: GUESS (low) (scene node)
         BSGeometry* geom = node->AsGeometry();  // src: GUESS (low) (geometry)
         BSShaderProperty* prop = geom->shaderProperty;  // src: GUESS (low) (shader property)
         if (!prop)
@@ -2266,7 +2266,7 @@ unsigned char TESObjectLAND::InitLandscape() {
                 bitValue = 0;
             Struct_1402ad340_quad* entry3 = (Struct_1402ad340_quad*)*(char**)((char*)this->loadedData + slotOff);  // src: GUESS (medium)
             BSGeometry* node;  // src: GUESS (medium)
-            if (entry3->unk122)
+            if (entry3->childCount)
                 node = (BSGeometry*)*(char**)entry3->entryTable;
             else
                 node = 0;
@@ -2290,7 +2290,7 @@ unsigned char TESObjectLAND::InitLandscape() {
             }
             Struct_1402ad340_quad* entry4 = (Struct_1402ad340_quad*)*(char**)((char*)this->loadedData + slotOff);  // src: GUESS (medium)
             NiAVObject* node2;  // src: GUESS (medium)
-            if (entry4->unk122)
+            if (entry4->childCount)
                 node2 = (NiAVObject*)*(char**)entry4->entryTable;
             else
                 node2 = 0;
@@ -2445,7 +2445,7 @@ char TESObjectLAND::GetCoordData(void* outRecord__p, int cellX /* src: GUESS (lo
     float deltaY = posY - baseY;  // src: GUESS (medium)
     outRecord->deltaX = deltaX;
     int gridX = (int)(float)(deltaX * 0.00048828125f);  // src: GUESS (medium)
-    outRecord->unk04 = posY - baseY;
+    outRecord->deltaY = posY - baseY;
     outRecord->gridX = gridX;
     int gridXAdj = gridX;  // src: GUESS (medium)
     if (!((int)deltaX % 0x800) && (int)deltaX) {
@@ -2459,8 +2459,8 @@ char TESObjectLAND::GetCoordData(void* outRecord__p, int cellX /* src: GUESS (lo
         gridYAdj = gridY - 1;
         outRecord->gridY = gridY - 1;
     }
-    outRecord->unk18 = gridXAdj + 2 * gridYAdj;
-    outRecord->unk08 = posX - (float)((float)(gridXAdj << 0xB) + baseX);
-    outRecord->unk0C = posY - (float)((float)(gridYAdj << 0xB) + baseY);
+    outRecord->quadIndex = gridXAdj + 2 * gridYAdj;
+    outRecord->offsetX = posX - (float)((float)(gridXAdj << 0xB) + baseX);
+    outRecord->offsetY = posY - (float)((float)(gridYAdj << 0xB) + baseY);
     return 1;
 }

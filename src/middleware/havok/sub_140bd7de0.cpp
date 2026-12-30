@@ -6,7 +6,7 @@ namespace {
 // Struct_140bd7de0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd7de0_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd7de0_a1) == 0x18, "Struct_140bd7de0_a1 layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_140bd7de0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd7de0_v5 {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140bd7de0_v5) == 0x10, "Struct_140bd7de0_v5 layout");
@@ -27,13 +27,13 @@ extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void sub_140bd7de0(Struct_140bd7de0_a1* self) {
     try {
         void** cursor = (void**)((void**)self)[0];
-        unsigned int* unk10 = (unsigned int*)&self->unk10;
+        unsigned int* unk10 = (unsigned int*)&self->count;
         if (cursor) {
             if (*unk10) {
                 unsigned long long remaining = *unk10;
                 do {
                     Struct_140bd7de0_v5* object = (Struct_140bd7de0_v5*)*cursor;
-                    if (object && _InterlockedExchangeAdd((volatile long*)&object->unk08, -1) == 1)
+                    if (object && _InterlockedExchangeAdd((volatile long*)&object->refCount, -1) == 1)
                         (*(void (**)(void*, int))(object->unk00))(object, 1);
                     ++cursor;
                     --remaining;
@@ -42,7 +42,7 @@ extern "C" void sub_140bd7de0(Struct_140bd7de0_a1* self) {
             BSTArrayHeapAllocator_Deallocate((void**)self);
             *unk10 = 0;
         }
-        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&self->unk10);
+        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&self->count);
     } catch (...) {
         throw;
     }

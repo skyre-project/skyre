@@ -30,7 +30,7 @@ namespace {
 // Struct_140a3bf40_stackFrame: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a3bf40_stackFrame {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int argCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a3bf40_stackFrame) == 0x3C, "Struct_140a3bf40_stackFrame layout");
 }
@@ -50,9 +50,9 @@ struct Opaque_140a5b120_arg2Val;
 namespace {
 // Struct_140a374a0_slot1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a374a0_slot1 {
-    int unk00;  // 00
+    int typeTag;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    long long unk08;  // 08
+    long long payload;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a374a0_slot1) == 0x10, "Struct_140a374a0_slot1 layout");
 }
@@ -529,26 +529,26 @@ unsigned int NativeFunction3::MarshallAndDispatch(int* keyPtr /* src: GUESS (low
     bool flagA = 0;  // src: GUESS (low)
     if (argCount > 1) {
         Struct_140a374a0_slot1* slot1 = (Struct_140a374a0_slot1*)((BSScript__Stack*)frame->parent)->GetStackFrameVariable(frame, (void*)1, frameIndex);  // src: GUESS (low)
-        int typeA = slot1->unk00;  // src: GUESS (low)
+        int typeA = slot1->typeTag;  // src: GUESS (low)
         if (typeA >= 0x10) {
             bool useZero = (unsigned)(typeA - 0xB) <= 4 || (typeA & 1) != 0;  // src: GUESS (low)
             typeA = 1;
             if (useZero) typeA = 0xB;
         }
-        flagA = typeA == 5 && slot1->unk08 != 0;
+        flagA = typeA == 5 && slot1->payload != 0;
         argCount = frame->size;
     }
     bool flagB = 0;  // src: GUESS (low)
     if (argCount > 2) {
         Struct_140a374a0_slot1* slot2 = (Struct_140a374a0_slot1*)((BSScript__Stack*)frame->parent)->GetStackFrameVariable(frame, (void*)2, frameIndex);  // src: GUESS (low)
-        int typeB = slot2->unk00;  // src: GUESS (low)
+        int typeB = slot2->typeTag;  // src: GUESS (low)
         if (typeB >= 0x10) {
             bool useZero2 = (unsigned)(typeB - 0xB) <= 4 || (typeB & 1) != 0;  // src: GUESS (low)
             typeB = 1;
             if (useZero2) typeB = 0xB;
         }
         if (typeB == 5)
-            flagB = slot2->unk08 != 0;
+            flagB = slot2->payload != 0;
     }
     void (*callback)(void*, unsigned, void*, void*, bool, bool) =  // src: GUESS (medium)
         *(void (**)(void*, unsigned, void*, void*, bool, bool))(&this->stub);
@@ -582,7 +582,7 @@ NativeFunction3* NativeFunction3::DeletingDtor_TESLevItem(unsigned int flags /* 
 unsigned int NativeFunction3::MarshallAndDispatch(int* scriptObj /* src: GUESS (low) */, long long vmState /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, unsigned long long* retVal /* src: GUESS (medium) */, char** stackFrame /* src: GUESS (low) */) {
     SKD_FN(140a3bf40);
     unsigned int baseIdx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*stackFrame, (unsigned long long)stackFrame);  // src: GUESS (medium)
-    unsigned int count = ((Struct_140a3bf40_stackFrame*)stackFrame)->unk38;  // src: GUESS (medium)
+    unsigned int count = ((Struct_140a3bf40_stackFrame*)stackFrame)->argCount;  // src: GUESS (medium)
     void* form = 0;  // src: GUESS (medium)
 
     if (count) {
@@ -614,7 +614,7 @@ unsigned int NativeFunction3::MarshallAndDispatch(int* scriptObj /* src: GUESS (
                 }
             }
         }
-        count = ((Struct_140a3bf40_stackFrame*)stackFrame)->unk38;
+        count = ((Struct_140a3bf40_stackFrame*)stackFrame)->argCount;
     }
 
     int firstUint;  // src: GUESS (medium)
@@ -629,7 +629,7 @@ unsigned int NativeFunction3::MarshallAndDispatch(int* scriptObj /* src: GUESS (
         }
         int val = (firstType == 3) ? firstSlot[2] : 0;  // src: GUESS (medium)
         firstUint = (val >= 0) ? val : 0;
-        count = ((Struct_140a3bf40_stackFrame*)stackFrame)->unk38;
+        count = ((Struct_140a3bf40_stackFrame*)stackFrame)->argCount;
     } else {
         firstUint = 0;
     }
@@ -815,13 +815,13 @@ char NativeFunction3::MarshallAndDispatch(unsigned* ctx /* src: GUESS (low) */, 
 unsigned int NativeFunction3::Call(unsigned* baseVar /* src: GUESS (medium) */, void* vm /* src: GUESS (medium) */, unsigned int stackID /* src: GUESS (medium) */, unsigned long long* result /* src: GUESS (medium) */, void** frame /* src: GUESS (high) */) {
     SKD_FN(140a5ad20);
     unsigned int frameTag = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*frame, (unsigned long long)frame);  // src: GUESS (medium) tag from frame
-    unsigned int argCount = ((Struct_140a3bf40_stackFrame*)frame)->unk38;  // src: GUESS (medium) frame->size
+    unsigned int argCount = ((Struct_140a3bf40_stackFrame*)frame)->argCount;  // src: GUESS (medium) frame->size
 
     long long argObj;  // src: GUESS (medium) first Papyrus argument object
     if (argCount != 0) {
         unsigned* argVar = (unsigned*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, nullptr, frameTag);  // src: GUESS (low)
         argObj = ((long long (*)(unsigned*, void*))BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable)(argVar, vm);
-        argCount = ((Struct_140a3bf40_stackFrame*)frame)->unk38;
+        argCount = ((Struct_140a3bf40_stackFrame*)frame)->argCount;
     } else {
         argObj = 0;
     }
@@ -830,7 +830,7 @@ unsigned int NativeFunction3::Call(unsigned* baseVar /* src: GUESS (medium) */, 
     if (argCount > 1) {
         int* arg1Var = (int*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, (void*)1, frameTag);  // src: GUESS (low)
         isFirst = GetBool(arg1Var);
-        argCount = ((Struct_140a3bf40_stackFrame*)frame)->unk38;
+        argCount = ((Struct_140a3bf40_stackFrame*)frame)->argCount;
     } else {
         isFirst = false;
     }

@@ -16,7 +16,7 @@ namespace {
 // Struct_14060ef30_jobList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14060ef30_jobList {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* completionEvent;                        // 08  src: GUESS (medium)
     void* jobCursor;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14060ef30_jobList) == 0x18, "Struct_14060ef30_jobList layout");
@@ -26,7 +26,7 @@ namespace {
 // Struct_14060ef30_job: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14060ef30_job {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* completionEvent;                        // 08  src: GUESS (medium)
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_14060ef30_job) == 0x18, "Struct_14060ef30_job layout");
@@ -82,8 +82,8 @@ extern "C" void* sub_14060ef30(Opaque_14060ef30_reserved* reserved /* src: GUESS
     Struct_14060ef30_job* job = (Struct_14060ef30_job*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) 0x18-byte job object
     Struct_14060ef30_jobList* jobList = (Struct_14060ef30_jobList*)job;  // src: GUESS (medium)
     if (job) {
-        CreateTaskGroup(job, nameGuard.d, flags, priority, entryCount, workerCount, 1u, true, &job->unk08, false);
-        job->unk08 = CreateEventA(nullptr, 0, 0, nullptr);
+        CreateTaskGroup(job, nameGuard.d, flags, priority, entryCount, workerCount, 1u, true, &job->completionEvent, false);
+        job->completionEvent = CreateEventA(nullptr, 0, 0, nullptr);
         job->unk10 = 0;
     } else {
         jobList = nullptr;

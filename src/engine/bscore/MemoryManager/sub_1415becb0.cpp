@@ -11,7 +11,7 @@ namespace {
 // Struct_1415becb0_treeHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415becb0_treeHead {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* root;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415becb0_treeHead) == 0x10, "Struct_1415becb0_treeHead layout");
 }
@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1415becb0_treeHead) == 0x10, "Struct_1415becb0_treeH
 namespace {
 // Struct_1415becb0_keyRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415becb0_keyRef {
-    void* unk00;  // 00
+    void* key;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415becb0_keyRef) == 0x8, "Struct_1415becb0_keyRef layout");
 }
@@ -74,8 +74,8 @@ extern "C" long long sub_1415becb0(Struct_1415becb0_keyRef* keyRef /* src: GUESS
     long long ret;  // src: GUESS (medium) result handle value
     {
         char* key = str_Empty_19;  // src: GUESS (medium) lookup key string, empty default
-        if (keyRef->unk00)
-            key = (char*)keyRef->unk00;
+        if (keyRef->key)
+            key = (char*)keyRef->key;
         KeyBuf keyBuf;  // src: GUESS (medium) SSO string buffer for the key
         keyBuf.size = 0;
         keyBuf.cap = 0xF;
@@ -89,7 +89,7 @@ extern "C" long long sub_1415becb0(Struct_1415becb0_keyRef* keyRef /* src: GUESS
         Opaque_1415becb0_keyData* keyData = (Opaque_1415becb0_keyData*)keyBuf.data[0];  // src: GUESS (medium) key data pointer
         size_t keySize = keyBuf.size;  // src: GUESS (high) key length
         MemoryHandleTreeNode* best = (MemoryHandleTreeNode*)treeHead;  // src: GUESS (medium) best candidate node so far
-        MemoryHandleTreeNode* node = (MemoryHandleTreeNode*)treeHead->unk08;  // src: GUESS (medium) current tree node
+        MemoryHandleTreeNode* node = (MemoryHandleTreeNode*)treeHead->root;  // src: GUESS (medium) current tree node
         if (!node->color) {
             do {
                 const void* keyPtr = &keyBuf;  // src: GUESS (medium) pointer to key chars

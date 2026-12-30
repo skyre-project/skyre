@@ -9,7 +9,7 @@ namespace {
 // Struct_140db9510_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140db9510_v4 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140db9510_v4) == 0x18, "Struct_140db9510_v4 layout");
@@ -27,12 +27,12 @@ extern "C" void sub_140db9510(GASFnCall* fnCall) {
         if (!thisObject)
             object = 0;
         if (object)
-            object->unk10 = (object->unk10 + 1) & 0x8fffffff;
+            object->refCount = (object->refCount + 1) & 0x8fffffff;
         GASValue_SetAsObject((char*)fnCall->Result, (char*)object);
         if (object) {
-            unsigned unk10 = object->unk10;
+            unsigned unk10 = object->refCount;
             if ((unk10 & 0x3ffffff) != 0) {
-                object->unk10 = unk10 - 1;
+                object->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)object);
             }
         }

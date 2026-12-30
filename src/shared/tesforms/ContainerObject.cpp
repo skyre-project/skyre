@@ -30,9 +30,9 @@ extern "C" char desc_1420dba80[];
 namespace {
 // Struct_1401dfe60_lhs: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401dfe60_lhs {
-    unsigned int unk00;  // 00
+    unsigned int count;  // 00  src: GUESS (low) (field of ContainerObject)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
+    unsigned long long object;           // 08  src: GUESS (low) (field of ContainerObject)
     void* itemExtra;                    // 10  // src: FO4_PDB (confidence: high) (ContainerObject::pItemExtra)
 };
 static_assert(sizeof(Struct_1401dfe60_lhs) == 0x18, "Struct_1401dfe60_lhs layout");
@@ -95,9 +95,9 @@ bool ContainerObject::Compare(void* rhs__p) {
     Struct_1401dfe60_lhs* rhs /* src: GUESS (medium) */ = (Struct_1401dfe60_lhs*)rhs__p;
     if (!rhs)
         return true;
-    if (lhs->unk00 != rhs->unk00)
+    if (lhs->count != rhs->count)
         return true;
-    if (lhs->unk08 != rhs->unk08)
+    if (lhs->object != rhs->object)
         return true;
     Struct_140155ef0* lhsSub = (Struct_140155ef0*)lhs->itemExtra;  // src: GUESS (low)
     if (lhsSub && !ContainerItemExtra_IsDefault(lhsSub) && !rhs->itemExtra)

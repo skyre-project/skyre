@@ -15,14 +15,14 @@ struct Struct_141377020_a2 {
     unsigned char _pad_12[0x6];
     void* path;                        // 18  src: GUESS (medium)
     unsigned char headers[0x20420];       // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned long long unk20440;        // 20440
-    unsigned char unk20448[0x1E0];      // 20448  src: SHAPE (embedded object: address only)
-    unsigned long long unk20628;        // 20628
-    unsigned char unk20630[0x1E0];      // 20630  src: SHAPE (embedded object: address only)
-    unsigned long long unk20810;        // 20810
-    unsigned char unk20818[0x1E0];      // 20818  src: SHAPE (embedded object: address only)
-    unsigned long long unk209F8;        // 209F8
-    unsigned char unk20A00[0x8];        // 20A00  src: SHAPE (embedded object: address only)
+    unsigned long long maskedTextCount;        // 20440  src: GUESS (medium)
+    unsigned char maskedTexts[0x1E0];      // 20448  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long maskedFieldCount;        // 20628  src: GUESS (medium)
+    unsigned char maskedFields[0x1E0];      // 20630  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long maskedResponseCount;        // 20810  src: GUESS (medium)
+    unsigned char maskedResponseFields[0x1E0];      // 20818  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long extraMaskedCount;        // 209F8  src: GUESS (medium)
+    unsigned char extraMaskedFields[0x8];        // 20A00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141377020_a2) == 0x20A08, "Struct_141377020_a2 layout");
 }
@@ -42,8 +42,8 @@ extern "C" void bnet_AddMaskedField(void* self, void* p);  // 1413d4490
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141377020(Struct_14134dc00* self, Struct_141377020_a2* object /* src: GUESS (low) */, void** callbackRef /* src: GUESS (medium) */) {
     try {
-        bool hasLargeHeaders = object->unk20440 != 0 || object->unk20628 != 0 ||
-                               object->unk20810 != 0 || object->unk209F8 != 0;
+        bool hasLargeHeaders = object->maskedTextCount != 0 || object->maskedFieldCount != 0 ||
+                               object->maskedResponseCount != 0 || object->extraMaskedCount != 0;
         bnet_Request_ctor_d3800(self, object->host, object->port, object->path,
                                 object->unk00, false, hasLargeHeaders, true);
         self->unk00 = bnet_DownloadRequest_Base_vftable;
@@ -57,13 +57,13 @@ extern "C" void* sub_141377020(Struct_14134dc00* self, Struct_141377020_a2* obje
         bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &acceptType);
         self->unk00 = DAT_141afb898;
         bnet_Request_AddHeaders(self, &object->headers);
-        for (char* i = (char*)&object->unk20448; i < (char*)&object->unk20448 + 0x30 * object->unk20440; i += 0x30)
+        for (char* i = (char*)&object->maskedTexts; i < (char*)&object->maskedTexts + 0x30 * object->maskedTextCount; i += 0x30)
             bnet_Request_AddMaskedField_d4330((long long)self, i + 0x10);
-        for (char* j = (char*)&object->unk20630; j < (char*)&object->unk20630 + 0x30 * object->unk20628; j += 0x30)
+        for (char* j = (char*)&object->maskedFields; j < (char*)&object->maskedFields + 0x30 * object->maskedFieldCount; j += 0x30)
             bnet_Request_AddMaskedField(self, j + 0x10);
-        for (char* k = (char*)&object->unk20818; k < (char*)&object->unk20818 + 0x30 * object->unk20810; k += 0x30)
+        for (char* k = (char*)&object->maskedResponseFields; k < (char*)&object->maskedResponseFields + 0x30 * object->maskedResponseCount; k += 0x30)
             bnet_Request_AddMaskedResponseField(self, k + 0x10);
-        for (char* m = (char*)&object->unk20A00; m < (char*)&object->unk20A00 + 0x30 * object->unk209F8; m += 0x30)
+        for (char* m = (char*)&object->extraMaskedFields; m < (char*)&object->extraMaskedFields + 0x30 * object->extraMaskedCount; m += 0x30)
             bnet_AddMaskedField(self, m + 0x10);
         return self;
     } catch (...) {

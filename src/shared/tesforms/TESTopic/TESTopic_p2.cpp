@@ -30,7 +30,7 @@
 namespace {
 // Struct_1403efe80_DAT_14209cdd0_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403efe80_DAT_14209cdd0_el {
-    void* unk00;                        // 00
+    void* categoryName;                        // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -39,8 +39,8 @@ namespace {
 // Struct_1403efe80_nodeMem: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_1403efe80_nodeMem {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* defaultText;                        // 08  src: GUESS (medium)
+    void* name;                        // 10  src: GUESS (medium)
 };
 }
 
@@ -253,7 +253,7 @@ namespace {
 // Struct_1403f0420_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f0420_src {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* infos;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -265,7 +265,7 @@ namespace {
 struct Struct_1403f0420_array {
     unsigned char _pad_0[0x48];
     void* topicInfosA;                  // 48  // src: FO4_PDB (confidence: medium) (TESTopic::pTopicInfosA)
-    unsigned int unk50;                 // 50
+    unsigned int numTopicInfos;                 // 50  src: GUESS (low) (field of TESTopic)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1403f0420_array) == 0x58, "Struct_1403f0420_array layout");
@@ -768,7 +768,7 @@ void* TESTopic::InitSDM() {
         out.s = 0;
         out.n = 0;
         FormatString_27190(&out, "sTopicSubtypeText%s%s",
-                           ((Struct_1403efe80_DAT_14209cdd0_el*)g_pszPlayerDialogue)[(long long)entry->idx].unk00,
+                           ((Struct_1403efe80_DAT_14209cdd0_el*)g_pszPlayerDialogue)[(long long)entry->idx].categoryName,
                            (void*)entry->name);
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
@@ -788,8 +788,8 @@ void* TESTopic::InitSDM() {
         result = nodeMem;
         if (nodeMem) {
             void** node = (void**)nodeMem;  // src: GUESS (medium)
-            ((Struct_1403efe80_nodeMem*)node)->unk10 = *(void**)entry->val;
-            ((Struct_1403efe80_nodeMem*)node)->unk08 = (void*)entry->name;
+            ((Struct_1403efe80_nodeMem*)node)->name = *(void**)entry->val;
+            ((Struct_1403efe80_nodeMem*)node)->defaultText = (void*)entry->name;
             node[0] = SettingT_GameSettingCollection_vftable;
             unsigned savedTag = *tag;  // src: GUESS (high)
             *tag = 0x66;
@@ -934,7 +934,7 @@ void TESTopic::InsertTopicInfosAt(unsigned int keepCount /* src: GUESS (low) */,
     Struct_1403f0420_src* src /* src: GUESS (medium) */ = (Struct_1403f0420_src*)src__p;
     unsigned int srcCount = src->count;  // src: GUESS (medium)
     if (srcCount) {
-        unsigned int newCount = srcCount + ((Struct_1403f0420_array*)this)->unk50;  // src: GUESS (medium)
+        unsigned int newCount = srcCount + ((Struct_1403f0420_array*)this)->numTopicInfos;  // src: GUESS (medium)
         u64 hi;  // src: GUESS (high)
         unsigned long long lo = _umul128(8ULL, newCount, &hi);
         u64 size = hi ? 0xFFFFFFFFFFFFFFFFULL : lo;  // src: GUESS (medium)
@@ -954,11 +954,11 @@ void TESTopic::InsertTopicInfosAt(unsigned int keepCount /* src: GUESS (low) */,
         if (src->count) {
             do {
                 *(unsigned long long*)(newData + 8ULL * (unsigned int)(idx + keepCount)) =
-                    ((unsigned long long*)(src->unk08))[idx];
+                    ((unsigned long long*)(src->infos))[idx];
                 ++idx;
             } while (idx < src->count);
         }
-        for (idx = keepCount; idx < ((Struct_1403f0420_array*)this)->unk50; ++idx)
+        for (idx = keepCount; idx < ((Struct_1403f0420_array*)this)->numTopicInfos; ++idx)
             *(unsigned long long*)(newData + 8ULL * (unsigned int)(keepCount + idx + src->count)) =
                 ((unsigned long long*)(((Struct_1403f0420_array*)this)->topicInfosA))[idx];
         Opaque_1403f0420_newData* oldData = (Opaque_1403f0420_newData*)((Struct_1403f0420_array*)this)->topicInfosA;  // src: GUESS (medium)
@@ -966,6 +966,6 @@ void TESTopic::InsertTopicInfosAt(unsigned int keepCount /* src: GUESS (low) */,
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(oldData, false);
         ((Struct_1403f0420_array*)this)->topicInfosA = newData;
-        ((Struct_1403f0420_array*)this)->unk50 += src->count;
+        ((Struct_1403f0420_array*)this)->numTopicInfos += src->count;
     }
 }

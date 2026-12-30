@@ -12,7 +12,7 @@ namespace {
 // Struct_140d77f50_uintptr_t: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d77f50_uintptr_t {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -37,7 +37,7 @@ extern "C" void sub_140d77f50(GFxStream* self) {
     GFxStream* stream = self;
     uintptr_t fileName_pData = (uintptr_t)stream->FileName_pData;
     stream->unk00 = GFxStream_vftable;
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d77f50_uintptr_t*)(fileName_pData & ~(uintptr_t)3))->unk08[0], -1) == 1) {
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d77f50_uintptr_t*)(fileName_pData & ~(uintptr_t)3))->refCount[0], -1) == 1) {
         GMemoryHeap* mgr = GMemory_pGlobalHeap;
         mgr->vtbl->Free(mgr, (void*)(fileName_pData & ~(uintptr_t)3));
     }

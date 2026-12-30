@@ -29,12 +29,12 @@ static_assert(sizeof(Struct_1409b2680_buffer) == 0x18, "Struct_1409b2680_buffer 
 namespace {
 // Struct_1409b2680_sink: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409b2680_sink {
-    Struct_1409b2680_unk00* unk00;  // 00
+    Struct_1409b2680_unk00* _refCount;  // 00  src: GUESS (low) (field of BSStorage)
     unsigned char _pad_8[0x4];
-    char unk0C;  // 0C
+    char swapBytes;  // 0C  src: GUESS (low) (field of BSStorage)
     unsigned char _pad_D[0x3];
     Struct_1409b2680_buffer* buffer;     // 10  src: GUESS (low)
-    char unk18;                         // 18
+    char useStreamBuffer;                         // 18  src: GUESS (low) (field of BSStorage)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_1409b2680_sink) == 0x20, "Struct_1409b2680_sink layout");
@@ -70,7 +70,7 @@ char SkyrimScript__DelayFunctor::Save(void* stream /* src: GUESS (medium) */) {
     unsigned char byteValue = this->GetType();  // src: GUESS (low) (value from virtual call at +0x28)
     if (byteValue >= 0x19) return 0;
     unsigned char byteCopy = byteValue;  // src: GUESS (medium) (local copy of byteValue whose address is passed to the virtual write)
-    if (sink->unk18 == 0 || sink->buffer == nullptr) {
+    if (sink->useStreamBuffer == 0 || sink->buffer == nullptr) {
         if (((BSStorage*)stream)->Write(1, (const void*)&byteCopy)) return 0;
     } else {
         if (BSStorage_PrepareStreamBuffer(stream, 1)) return 0;
@@ -80,8 +80,8 @@ char SkyrimScript__DelayFunctor::Save(void* stream /* src: GUESS (medium) */) {
         ++buffer->dword;
     }
     unsigned int dword = this->stackID;  // src: GUESS (medium) (value stored at +0xC)
-    if (sink->unk0C != 0) dword = _byteswap_ulong(dword);  // flag at stream+0xC selects big-endian write
-    if (sink->unk18 && sink->buffer) {
+    if (sink->swapBytes != 0) dword = _byteswap_ulong(dword);  // flag at stream+0xC selects big-endian write
+    if (sink->useStreamBuffer && sink->buffer) {
         if (!BSStorage_PrepareStreamBuffer(stream, 4)) {
             Struct_1409b2680_buffer* buffer = sink->buffer;  // src: GUESS (low)
             *(unsigned int*)buffer->dword = dword;

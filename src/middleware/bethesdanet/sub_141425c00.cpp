@@ -18,7 +18,7 @@ namespace {
 // Struct_141425c00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141425c00_self {
     unsigned char _pad_0[0x23028];
-    char* unk23028;  // 23028
+    char* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141425c00_self) == 0x23030, "Struct_141425c00_self layout");
 }
@@ -48,7 +48,7 @@ extern "C" unsigned long long* sub_141425c00(void* object /* src: GUESS (low) */
     bnet_Account_DeviceAuthRequest_StoreErrorMessage(object, response);
     long long unk1E30 = bnet_ResultFromCoreError(src->httpStatus, src->errorCode, src->errorBody);
     if (bnet_HttpResponse_HasError((char*)src)) {
-        char* unk23028 = self->unk23028;
+        char* unk23028 = self->callback;
         unk23028[0x80] = 0;
         unk23028[0x4C0] = 1;
         (*(void (**)(void*, void*, long long))(*(char**)object + 0x20))(object, out, unk1E30);
@@ -56,14 +56,14 @@ extern "C" unsigned long long* sub_141425c00(void* object /* src: GUESS (low) */
         unsigned char accepted = 0;
         char* json = bnet_HttpResponse_GetJson((char*)src);
         bool zf = bnet_JsonNode_ReadBool(json, str_accepted, &accepted) == 0;
-        Struct_141425c00_v10* unk23028 = (Struct_141425c00_v10*)self->unk23028;
+        Struct_141425c00_v10* unk23028 = (Struct_141425c00_v10*)self->callback;
         if (zf) {
             unk23028->resultCode = unk1E30;
-            char* operation = self->unk23028;
+            char* operation = self->callback;
             operation[0x80] = accepted;
             operation[0x4C0] = 1;
-            char* answerOperation = self->unk23028;
-            self->unk23028 = 0;
+            char* answerOperation = self->callback;
+            self->callback = 0;
             *(char**)out = answerOperation;
             out[1] = (unsigned long long)bnet_DeleteObject_09e30;
         } else {

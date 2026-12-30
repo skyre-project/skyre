@@ -6,21 +6,21 @@ namespace {
 // Struct_140b884a0_atom_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b884a0_atom_h {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x8];  // 60
+    unsigned char pivots[0x8];  // 60  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140b884a0_atom_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b884a0_atom_el_b {
-    unsigned char unk00[0x40];  // 00
+    unsigned char pivot[0x40];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140b884a0_atom_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b884a0_atom_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char pivot[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140b884a0_atom_el) == 0x10, "Struct_140b884a0_atom_el layout");
@@ -30,7 +30,7 @@ namespace {
 // Struct_140b884a0_atom: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b884a0_atom {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* wrappedData;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b884a0_atom) == 0x38, "Struct_140b884a0_atom layout");
 }
@@ -45,7 +45,7 @@ extern "C" void sub_140b884a0(Struct_140b884a0_atom* atom, const __m128* pivot, 
         case 0:
         case 8:
         case 15:
-            *(__m128*)((Struct_140b884a0_atom_el*)atom)[((idx + 3) * 2)].unk00 = *pivot;
+            *(__m128*)((Struct_140b884a0_atom_el*)atom)[((idx + 3) * 2)].pivot = *pivot;
             return;
         case 1:
         case 2:
@@ -53,7 +53,7 @@ extern "C" void sub_140b884a0(Struct_140b884a0_atom* atom, const __m128* pivot, 
         case 7:
         case 9:
         case 14:
-            *(__m128*)&((Struct_140b884a0_atom_el_b*)((Struct_140b884a0_atom_h*)atom)->unk60)[idx].unk00[0] = *pivot;
+            *(__m128*)&((Struct_140b884a0_atom_el_b*)((Struct_140b884a0_atom_h*)atom)->pivots)[idx].pivot[0] = *pivot;
             return;
         case 3:
         case 4:
@@ -62,7 +62,7 @@ extern "C" void sub_140b884a0(Struct_140b884a0_atom* atom, const __m128* pivot, 
         case 11:
             return;
         case 12:
-            atom = (Struct_140b884a0_atom*)atom->unk30;
+            atom = (Struct_140b884a0_atom*)atom->wrappedData;
             break;
         case 13:
             atom = (Struct_140b884a0_atom*)hkpMalleableConstraintData_getWrappedConstraintData((char*)atom);

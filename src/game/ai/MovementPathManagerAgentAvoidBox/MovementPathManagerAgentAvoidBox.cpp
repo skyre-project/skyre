@@ -280,7 +280,7 @@ namespace {
 // Struct_14122f680_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14122f680_tlsBlock {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_14122f680_tlsBlock) == 0x2A10, "Struct_14122f680_tlsBlock layout");
@@ -576,7 +576,7 @@ unsigned long long* MovementPathManagerAgentAvoidBox::GetSingleton() {
     ModuleTlsBlock** tlsBlocks = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS block table
     Struct_14122f680_tlsBlock* tlsBlock = (Struct_14122f680_tlsBlock*)tlsBlocks[tlsIndex];  // src: GUESS (medium) this thread's block
     // Fast path: already initialised once the guard passes its threshold.
-    if (MovementPathManagerAgentAvoidBox_GetSingleton_guard <= tlsBlock->unk2A08) return &MovementPathManagerAgentAvoidBox_GetSingleton_static_data;
+    if (MovementPathManagerAgentAvoidBox_GetSingleton_guard <= tlsBlock->initThreadEpoch) return &MovementPathManagerAgentAvoidBox_GetSingleton_static_data;
     crt_Init_thread_header(&MovementPathManagerAgentAvoidBox_GetSingleton_guard);
     if (MovementPathManagerAgentAvoidBox_GetSingleton_guard != -1) return &MovementPathManagerAgentAvoidBox_GetSingleton_static_data;
     BSFixedString_ctor_b0f90(&MovementPathManagerAgentAvoidBox_GetSingleton_static_data, "Avoid Box");

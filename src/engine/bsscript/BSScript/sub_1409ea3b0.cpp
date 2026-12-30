@@ -21,7 +21,7 @@ namespace {
 // Struct_1409ea3b0_handle: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1409ea3b0_handle {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ea3b0_handle) == 0x10, "Struct_1409ea3b0_handle layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_1409ea3b0_recGuard_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409ea3b0_recGuard_p {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ea3b0_recGuard_p) == 0x10, "Struct_1409ea3b0_recGuard_p layout");
 }
@@ -142,8 +142,8 @@ extern "C" uint64_t* sub_1409ea3b0(uint64_t* result /* src: GUESS (medium) */, T
     void* subsystem = host->GetObjectHandlePolicy1();  // src: GUESS (low)
     void* bindKey = ((void* (*)(void*, unsigned int, void*))(*(const BSScript__IObjectHandlePolicy_vtbl**)subsystem)->GetHandleForObject)(subsystem, 0x4F, key);  // src: GUESS (low)
 
-    if (!host->FindBoundObject((uint64_t)bindKey, (const char*)(handle->unk08), (void*)&recGuard.p)) {
-        if (!host->CreateObject2((void*)&handle->unk08, (void*)&recGuard.p)) {
+    if (!host->FindBoundObject((uint64_t)bindKey, (const char*)(handle->name), (void*)&recGuard.p)) {
+        if (!host->CreateObject2((void*)&handle->name, (void*)&recGuard.p)) {
             goto LABEL_26;
         }
         if (!recGuard.p) {
@@ -154,7 +154,7 @@ extern "C" uint64_t* sub_1409ea3b0(uint64_t* result /* src: GUESS (medium) */, T
         uint32_t index = 0;  // src: GUESS (low)
         {
             RefPtr held;  // src: GUESS (medium)
-            RefObj* obj = (RefObj*)((Struct_1409ea3b0_recGuard_p*)recGuard.p)->unk08;  // src: GUESS (medium)
+            RefObj* obj = (RefObj*)((Struct_1409ea3b0_recGuard_p*)recGuard.p)->typeInfo;  // src: GUESS (medium)
             RefObj* objHeld = nullptr;  // src: GUESS (medium)
             if (obj) {
                 objHeld = obj;

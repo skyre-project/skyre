@@ -123,7 +123,7 @@ namespace {
 // Struct_14062bf20_cur: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14062bf20_cur {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
 };
 static_assert(sizeof(Struct_14062bf20_cur) == 0x18, "Struct_14062bf20_cur layout");
@@ -156,7 +156,7 @@ namespace {
 // Struct_140cfbf10_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cfbf10_entries {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cfbf10_entries) == 0x18, "Struct_140cfbf10_entries layout");
 }
@@ -257,9 +257,9 @@ void BSTHashMap::Destruct_14062bf20() {
             Struct_14062bf20_cur* cur = (Struct_14062bf20_cur*)(entries + 8);  // src: GUESS (medium)
             do {
                 --count;
-                if (cur->unk08) {
+                if (cur->next) {
                     EmptyFunction_2f260(entries, cur);
-                    cur->unk08 = nullptr;
+                    cur->next = nullptr;
                     BSFixedString_Release(cur);
                 }
                 entries += 0x18;
@@ -292,10 +292,10 @@ void BSTHashMap::Destruct_140cfbf10() {
             if (count) {
                 do {
                     --count;
-                    if (entries->unk10) {
+                    if (entries->next) {
                         // release the live slot's payload before the array is freed
                         EmptyFunction_fc190(entries, ((Struct_140cfbf10_entries_2*)entries)->unk08);
-                        entries->unk10 = 0;
+                        entries->next = 0;
                     }
                     ++entries;
                 } while (count);

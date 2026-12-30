@@ -14,7 +14,7 @@ namespace {
 // Struct_140aca000_x88: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140aca000_x88 {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float scale;  // 20  src: GUESS (medium)
 };
 }
 
@@ -22,9 +22,9 @@ namespace {
 // Struct_140aca000_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140aca000_self {
     unsigned char _pad_0[0x1D];
-    char unk1D;  // 1D
+    char useCurrentPose;  // 1D  src: GUESS (low)
     unsigned char _pad_1E[0x38];
-    char unk56;  // 56
+    char state;  // 56  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140aca000_self) == 0x57, "Struct_140aca000_self layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140aca000_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aca000_v4 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long world;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aca000_v4) == 0x18, "Struct_140aca000_v4 layout");
 }
@@ -78,7 +78,7 @@ extern "C" unsigned int* sub_140aca000(hkbRagdollDriver* self) {
     Struct_140aca000_v4* firstBody = (Struct_140aca000_v4*)**(long long**)&self->ragdoll->rigidBodies.data;
     long long unk10;
     if (firstBody)
-        unk10 = firstBody->unk10;
+        unk10 = firstBody->world;
     else
         unk10 = 0;
     hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -89,16 +89,16 @@ extern "C" unsigned int* sub_140aca000(hkbRagdollDriver* self) {
         poseWorldSpaceOut = hkLifoAllocator_allocateFromNewSlab(memoryRouter, allocBytes);
     else
         memoryRouter->stack.cur = newCurrent;
-    if (((Struct_140aca000_self*)self)->unk1D && unk10)
+    if (((Struct_140aca000_self*)self)->useCurrentPose && unk10)
         hkaRagdollInstance_getApproxCurrentPoseWorldSpace((long long)self->ragdoll, poseWorldSpaceOut);
     else
         sub_140bf3c40((long long)self->ragdoll, poseWorldSpaceOut);
     float one = kFloat_1_copy10;
-    float scale = ((Struct_140aca000_x88*)(*(long long*)&self->character->worldFromModel))->unk20;
+    float scale = ((Struct_140aca000_x88*)(*(long long*)&self->character->worldFromModel))->scale;
     if (!(scale > 0.0f))
         scale = one;
     hkbRagdollDriver_scalePose(0, numTransforms, poseWorldSpaceOut, self->ragdollPoseWS, one);
-    bool isSet = ((Struct_140aca000_self*)self)->unk56 == 4;
+    bool isSet = ((Struct_140aca000_self*)self)->state == 4;
     __m128* characterModel = *(__m128**)&self->character->worldFromModel;
     __m128 worldFromModel[3];
     worldFromModel[0] = characterModel[0];

@@ -25,10 +25,10 @@ static_assert(offsetof(Struct_1413bdc60_client, text) == 0x2B0, "text offset");
 // Struct_1413bdc60_owner: the object that holds the client; src: SHAPE (only the pointer at +0x23028 is used)
 struct Struct_1413bdc60_owner {
     unsigned char _pad_0[0x23028];
-    Struct_1413bdc60_client* client;  // 23028  // src: GUESS (confidence: low)
+    Struct_1413bdc60_client* callback;  // 23028  // src: GUESS (confidence: low)
 };
 static_assert(sizeof(Struct_1413bdc60_owner) == 0x23030, "Struct_1413bdc60_owner layout");
-static_assert(offsetof(Struct_1413bdc60_owner, client) == 0x23028, "client offset");
+static_assert(offsetof(Struct_1413bdc60_owner, callback) == 0x23028, "client offset");
 
 // The inlined clear of the string: retail stores the zero length even though it has just read it as zero.
 static __forceinline void ClearString(Struct_1413bdc60_string* str) {
@@ -40,7 +40,7 @@ static __forceinline void ClearString(Struct_1413bdc60_string* str) {
 extern "C" void FixedString_Append_28a50(char* self, const char* text);  // 141328a50
 
 extern "C" void sub_1413bdc60(Struct_1413bdc60_owner* owner /* src: GUESS (medium) */, const char* text /* src: GUESS (high) */) {
-    Struct_1413bdc60_client* client = owner->client;
+    Struct_1413bdc60_client* client = owner->callback;
     if (client->text.length != 0)
         return;
     ClearString(&client->text);

@@ -8,7 +8,7 @@ namespace {
 // Struct_14136f7b0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14136f7b0_self_2 {
     unsigned char _pad_0[0x21FB8];
-    unsigned char unk21FB8[0x8];  // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned char jsonWriter[0x8];  // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14136f7b0_self_2) == 0x21FC0, "Struct_14136f7b0_self_2 layout");
 }
@@ -17,9 +17,9 @@ namespace {
 // Struct_14136f7b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14136f7b0_self {
     unsigned char _pad_0[0x23028];
-    unsigned long long unk23028;        // 23028
-    unsigned long long unk23030;        // 23030
-    unsigned long long unk23038;        // 23038
+    unsigned long long callback;        // 23028  src: GUESS (medium)
+    unsigned long long callbackDeleter;        // 23030  src: GUESS (medium)
+    unsigned long long error;        // 23038  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14136f7b0_self) == 0x23040, "Struct_14136f7b0_self layout");
 }
@@ -129,12 +129,12 @@ extern "C" void* sub_14136f7b0(Struct_14136f7b0_self* self, SP session /* src: G
 
         bnet_Request_ctor_d39a0(self, 10, pathPtr, 2, 0, 0);
         *(void**)self = vtbl_141af34b8;
-        JsonWriter_ctor_ffec0(((Struct_14136f7b0_self_2*)self)->unk21FB8);
-        self->unk23028 = payload->result;
-        self->unk23030 = payload->resultDeleter;
+        JsonWriter_ctor_ffec0(((Struct_14136f7b0_self_2*)self)->jsonWriter);
+        self->callback = payload->result;
+        self->callbackDeleter = payload->resultDeleter;
         payload->result = 0;
         payload->resultDeleter = 0;
-        self->unk23038 = 0;
+        self->error = 0;
         bnet_Request_AddAgentHeader_51490(self);
 
         Opaque_14136f7b0_acceptMime* acceptMime = (Opaque_14136f7b0_acceptMime*)wstr_ApplicationJson;

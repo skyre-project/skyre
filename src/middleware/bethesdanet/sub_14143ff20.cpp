@@ -6,8 +6,8 @@ namespace {
 // Struct_14143ff20_text: the text object at +0x2B0 of the holder; src: SHAPE (a FixedString-like text: pointer, length, flag)
 struct Struct_14143ff20_text {
     char* unk00;                        // 00
-    unsigned long long unk08;           // 08  length; zero means empty
-    unsigned char unk10;                // 10  cleared together with the length
+    unsigned long long length;           // 08  length; zero means empty  src: GUESS (medium)
+    unsigned char inlineBuffer;                // 10  cleared together with the length  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_14143ff20_text) == 0x18, "Struct_14143ff20_text layout");
@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_14143ff20_state) == 0x2C8, "Struct_14143ff20_state l
 // Struct_14143ff20_owner: the object passed in as a1; src: SHAPE (only the field this function uses)
 struct Struct_14143ff20_owner {
     unsigned char _pad_0[0x23028];
-    Struct_14143ff20_state* unk23028;  // 23028
+    Struct_14143ff20_state* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14143ff20_owner) == 0x23030, "Struct_14143ff20_owner layout");
 }
@@ -31,11 +31,11 @@ static_assert(sizeof(Struct_14143ff20_owner) == 0x23030, "Struct_14143ff20_owner
 extern "C" void FixedString_Append_28a50(Struct_14143ff20_text* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */);  // 141328a50
 
 extern "C" void sub_14143ff20(Struct_14143ff20_owner* owner /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_14143ff20_state* state = owner->unk23028;
-    if (state->text.unk08 != 0)
+    Struct_14143ff20_state* state = owner->callback;
+    if (state->text.length != 0)
         return;
     Struct_14143ff20_text* slot = &state->text;
-    slot->unk08 = 0;
-    slot->unk10 = 0;
+    slot->length = 0;
+    slot->inlineBuffer = 0;
     FixedString_Append_28a50(slot, text);
 }

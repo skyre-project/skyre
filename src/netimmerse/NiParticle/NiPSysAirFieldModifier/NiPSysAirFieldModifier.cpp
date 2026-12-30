@@ -24,8 +24,8 @@ static_assert(sizeof(Struct_140fa5670_entryValue) == 0x38, "Struct_140fa5670_ent
 namespace {
 // Struct_140fa5670_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fa5670_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long clone;           // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa5670_node) == 0x18, "Struct_140fa5670_node layout");
@@ -251,12 +251,12 @@ unsigned long long NiPSysAirFieldModifier::ProcessClone(NiCloningProcess* table 
         successor = 3ULL * ((unsigned long long)hash & (unsigned)(table->cloneMap.capacity - 1));
         node = (Struct_140fa5670_node*)(buckets + 0x18 * ((unsigned long long)hash & (unsigned)(table->cloneMap.capacity - 1)));
         if (node->next) {
-            while (node->unk00 != (unsigned long long)this) {
+            while (node->key != (unsigned long long)this) {
                 node = (Struct_140fa5670_node*)node->next;
                 if ((unsigned long long*)node == (unsigned long long*)table->cloneMap.sentinel)
                     goto LABEL_7;
             }
-            entryValue = (Struct_140fa5670_entryValue*)node->unk08;
+            entryValue = (Struct_140fa5670_entryValue*)node->clone;
         }
     }
 LABEL_7:
@@ -266,12 +266,12 @@ LABEL_7:
         buckets2 = (char*)table->cloneMap.entries;
         node2 = 0;
         if (buckets2 && (node2 = (Struct_140fa5670_node*)(buckets2 + 0x18 * ((unsigned long long)hash & (unsigned)(table->cloneMap.capacity - 1))), node2->next)) {
-            while (node2->unk00 != key) {
+            while (node2->key != key) {
                 node2 = (Struct_140fa5670_node*)node2->next;
                 if ((unsigned long long*)node2 == (unsigned long long*)table->cloneMap.sentinel)
                     goto LABEL_12;
             }
-            successor = node2->unk08;
+            successor = node2->clone;
         } else {
         LABEL_12:
             successor = (unsigned long long)this->fieldObj;

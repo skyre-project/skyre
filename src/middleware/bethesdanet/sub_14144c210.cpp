@@ -8,7 +8,7 @@ namespace {
 // Struct_14144c210_p: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14144c210_p {
     unsigned char _pad_0[0xDC];
-    unsigned char unkDC;  // DC
+    unsigned char hasCurrencyInfo;  // DC  src: GUESS (medium)
     unsigned char _pad_DD[0x2A3];
 };
 static_assert(sizeof(Struct_14144c210_p) == 0x380, "Struct_14144c210_p layout");
@@ -74,9 +74,9 @@ extern "C" void sub_14144c210(Struct_14144c210_a1* list /* src: GUESS (medium) *
         char* p = (char*)&list->unk17C;
         do {
             std_vector_bnet_Catalog_Price_clear((void**)(p + 0xe4));
-            if (((Struct_14144c210_p*)p)->unkDC != 0) {
+            if (((Struct_14144c210_p*)p)->hasCurrencyInfo != 0) {
                 bnet_Catalog_CurrencyInfo_dtor(p + 0x4);
-                ((Struct_14144c210_p*)p)->unkDC = 0;
+                ((Struct_14144c210_p*)p)->hasCurrencyInfo = 0;
             }
             if (*(uint8_t*)p != 0) {
                 *(uint8_t*)p = 0;

@@ -34,7 +34,7 @@ namespace {
 // Struct_1406b5500_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b5500_target {
     unsigned char _pad_0[0xC4];
-    float unkC4;  // C4
+    float rotationSpeed;  // C4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b5500_target) == 0xC8, "Struct_1406b5500_target layout");
 }
@@ -109,7 +109,7 @@ float ActorState::DoGetRotationSpeed() {
     if (!holder) return 0.0f;
     Struct_1406b5500_target* target = holder->unk08;  // src: GUESS (medium) second link at +8
     if (!target) return 0.0f;
-    return target->unkC4;
+    return target->rotationSpeed;
 }
 
 // sub_1406e1460  name: ActorState::ActorState  // src: FO4_PDB (??0ActorState@@IEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.3, 8.3 above the next one)

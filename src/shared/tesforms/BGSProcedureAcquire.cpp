@@ -35,7 +35,7 @@ namespace {
 // Struct_14045db50_actionData: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_14045db50_actionData {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long packageData;  // 10  src: GUESS (low)
 };
 }
 
@@ -51,7 +51,7 @@ namespace {
 // Struct_14045e000_arContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14045e000_arContext {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long packageData;  // 10  src: GUESS (low)
 };
 }
 
@@ -215,10 +215,10 @@ namespace {
 struct Struct_14045e000_state {
     unsigned char _pad_0[0x8];
     unsigned int budget;                 // 08  src: GUESS (low)
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned int acquireRefHandle;                 // 0C  src: GUESS (low) (field of BGSProcedureAcquireExecState)
+    unsigned int acquireType;                 // 10  src: GUESS (low) (field of BGSProcedureAcquireExecState)
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;           // 18
+    unsigned long long acquireObject;           // 18  src: GUESS (low) (field of BGSProcedureAcquireExecState)
     void* handler;                        // 20  src: GUESS (low)
     unsigned char _pad_28[0x18];
     void* list;  // 40  src: GUESS (low)
@@ -373,7 +373,7 @@ void BGSProcedureAcquire::ProcessHigh(unsigned long long* actionData /* src: GUE
             if (state == 0) {
                 ctx->SubProcedureComplete(actionData, true);
             } else if (state == 3) {
-                Opaque_14045db50_found* found = (Opaque_14045db50_found*)BGSProcedureBase_ParameterArray_GetParam((char*)&ctx->parameters, 2u, (Struct_14044bcd0*)((Struct_14045db50_actionData*)(*actionData))->unk10);  // src: GUESS (medium)
+                Opaque_14045db50_found* found = (Opaque_14045db50_found*)BGSProcedureBase_ParameterArray_GetParam((char*)&ctx->parameters, 2u, (Struct_14044bcd0*)((Struct_14045db50_actionData*)(*actionData))->packageData);  // src: GUESS (medium)
                 if (found && test_bit1((Struct_14045d7e0_test_bit1_p*)found)) {
                     BGSProcedureAcquire_SubProcessSneakAndActivate((char*)ctx, actionData);
                 }
@@ -382,8 +382,8 @@ void BGSProcedureAcquire::ProcessHigh(unsigned long long* actionData /* src: GUE
                 if (!refTarget || ((bool (*)(char*, u64))(*(Actor_vtbl**)refObj)->IsDead)((char*)refObj, 0)) {
                     BGSProcedureAcquire_SubProcessActivate((char*)ctx, actionData);
                 } else {
-                    Opaque_14045db50_lookupA* lookupA = (Opaque_14045db50_lookupA*)BGSProcedureBase_ParameterArray_GetParam((char*)&ctx->parameters, 3u, (Struct_14044bcd0*)((Struct_14045db50_actionData*)(*actionData))->unk10);  // src: GUESS (low)
-                    Opaque_14045db50_lookupB* lookupB = (Opaque_14045db50_lookupB*)BGSProcedureBase_ParameterArray_GetParam((char*)&ctx->parameters, 4u, (Struct_14044bcd0*)((Struct_14045db50_actionData*)(*actionData))->unk10);  // src: GUESS (low)
+                    Opaque_14045db50_lookupA* lookupA = (Opaque_14045db50_lookupA*)BGSProcedureBase_ParameterArray_GetParam((char*)&ctx->parameters, 3u, (Struct_14044bcd0*)((Struct_14045db50_actionData*)(*actionData))->packageData);  // src: GUESS (low)
+                    Opaque_14045db50_lookupB* lookupB = (Opaque_14045db50_lookupB*)BGSProcedureBase_ParameterArray_GetParam((char*)&ctx->parameters, 4u, (Struct_14044bcd0*)((Struct_14045db50_actionData*)(*actionData))->packageData);  // src: GUESS (low)
                     if (lookupA && test_bit1((Struct_14045d7e0_test_bit1_p*)lookupA)) {
                         BGSProcedureAcquire_SubProcessSneakAndActivate((char*)ctx, actionData);
                     } else if (lookupB && test_bit1((Struct_14045d7e0_test_bit1_p*)lookupB)) {
@@ -525,7 +525,7 @@ void BGSProcedureAcquire::SubProcedureComplete(u64* arContext /* name src: FO4_P
     unsigned int stamp;  // src: GUESS (low)
 
     state = (Struct_14045e000_state*)((Struct_14045e000_a1*)arContext)->execState;
-    found = ((char* (*)(char* self, unsigned int z, u64 key))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 0, ((Struct_14045e000_arContext*)(*arContext))->unk10);
+    found = ((char* (*)(char* self, unsigned int z, u64 key))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 0, ((Struct_14045e000_arContext*)(*arContext))->packageData);
     obj = (IAITarget*)(found - 8);
     if (!found)
         obj = 0;
@@ -554,10 +554,10 @@ LABEL_10:
         if (entry)
             ((void (*)(char*, char*))(*(const AutoRegisterCreator_vtbl**)entry)->Destroy)((char*)entry, handler);  // class: GUESS (confidence: medium) (read, not recorded)
     }
-    state->unk0C = BSUntypedPointerHandle_16_10_hNull;
+    state->acquireRefHandle = BSUntypedPointerHandle_16_10_hNull;
     list = (Opaque_14045e000_list*)state->list;
-    state->unk18 = 0;
-    state->unk10 = 0;
+    state->acquireObject = 0;
+    state->acquireType = 0;
     state->handler = 0;
     PackageTarget_SetTargType((char*)list, 0);
     stamp = BSUntypedPointerHandle_16_10_hNull;

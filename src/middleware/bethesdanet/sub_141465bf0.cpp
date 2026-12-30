@@ -48,7 +48,7 @@ namespace {
 struct Struct_141465bf0_v4 {
     void* unk00;                        // 00
     char* sharedState;                        // 08  src: GUESS (low)
-    void* unk10;                        // 10
+    void* subscriberKey;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141465bf0_v4) == 0x18, "Struct_141465bf0_v4 layout");
 }
@@ -75,7 +75,7 @@ extern "C" unsigned long long sub_141465bf0(Struct_141465bf0_a1* subscription) {
             } else {
                 guardAddr = (char*)0x10;
             }
-            subscribers->unk10 = subscription->subscriberKey;
+            subscribers->subscriberKey = subscription->subscriberKey;
             subscribers->unk00 = 0;
             if (unk08)
                 ((void (*)(void*))bnet_CriticalSection_Unlock)(guardAddr);

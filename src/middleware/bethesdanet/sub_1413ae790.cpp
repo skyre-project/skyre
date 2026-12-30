@@ -8,7 +8,7 @@ namespace {
 // Struct_1413ae790_owner: the part of the owning object this function reads; src: SHAPE (a view, class not known)
 struct Struct_1413ae790_owner {
     unsigned char _pad_0[0x23028];
-    char* unk23028;  // 23028  // src: GUESS (confidence: low) (pointer to the record that holds the text at +0x2C0)
+    char* callback;  // 23028  // src: GUESS (confidence: low) (pointer to the record that holds the text at +0x2C0); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413ae790_owner) == 0x23030, "Struct_1413ae790_owner layout");
 }
@@ -24,7 +24,7 @@ extern "C" const char* sub_1413ae790(Struct_1413ae790_owner* owner /* src: GUESS
     const char* text = (statusCode == 0x191) ? &str_PossibleCausesInvalidOrMissingXClientAPI_2 : &str_Empty_19;
     if (*text)
         return text;
-    const char* record = owner->unk23028 ? owner->unk23028 + 0x2C0 : nullptr;
+    const char* record = owner->callback ? owner->callback + 0x2C0 : nullptr;
     if (record)
         return record;
     return bnet_Request_GetDefaultErrorMessage(owner, statusCode);

@@ -35,7 +35,7 @@ namespace {
 // Struct_1409a0fe0_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409a0fe0_sub {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int flags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1409a0fe0_sub) == 0x18, "Struct_1409a0fe0_sub layout");
@@ -46,7 +46,7 @@ namespace {
 struct Struct_1409a0fe0_obj {
     Struct_1409a0fe0_unk00* unk00;  // 00
     unsigned char _pad_8[0x38];
-    Struct_1409a0fe0_sub* unk40;  // 40
+    Struct_1409a0fe0_sub* baseForm;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409a0fe0_obj) == 0x48, "Struct_1409a0fe0_obj layout");
 }
@@ -158,8 +158,8 @@ extern "C" unsigned char sub_1409a0fe0(TESObjectCELL* self, Struct_1409a0fe0_a2*
     while (it.cur != end2) {
         Struct_1409a0fe0_obj* obj = it.cur->val;
         if (obj) {
-            Struct_1409a0fe0_sub* sub = obj->unk40;
-            if (hasBit28(sub->unk10)) {
+            Struct_1409a0fe0_sub* sub = obj->baseForm;
+            if (hasBit28(sub->flags)) {
                 Struct_1409a0fe0_res* res = (Struct_1409a0fe0_res*)(*(char* (**)(void*))(obj->unk00)->unk380)(obj);
                 void* mgr = res->mgr;
                 (*(void (**)(void*, char*))(*(char**)mgr + 0x1C0))(mgr, (char*)res);

@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1413a1f80_session) == 0x2C8, "Struct_1413a1f80_sessi
 // Struct_1413a1f80_owner: the part of the object this function reads; src: SHAPE (a view, class not known)
 struct Struct_1413a1f80_owner {
     unsigned char _pad_0[0x23028];
-    Struct_1413a1f80_session* session;  // 23028  // src: GUESS (confidence: low) (pointer to the object holding the text buffer)
+    Struct_1413a1f80_session* callback;  // 23028  // src: GUESS (confidence: low) (pointer to the object holding the text buffer)
 };
 static_assert(sizeof(Struct_1413a1f80_owner) == 0x23030, "Struct_1413a1f80_owner layout");
 }
@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_1413a1f80_owner) == 0x23030, "Struct_1413a1f80_owner
 extern "C" void FixedString_Append_28a50(char* self, const char* text);  // 141328a50
 
 extern "C" void sub_1413a1f80(Struct_1413a1f80_owner* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_1413a1f80_session* session = self->session;
+    Struct_1413a1f80_session* session = self->callback;
     if (session->text.length != 0)
         return;
     // Retail writes the zero length again; volatile keeps that 8-byte store.

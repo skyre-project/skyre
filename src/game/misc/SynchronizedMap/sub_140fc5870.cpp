@@ -10,7 +10,7 @@ namespace {
 // Struct_140fc5870_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc5870_node {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long task;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc5870_node) == 0x10, "Struct_140fc5870_node layout");
 }
@@ -62,14 +62,14 @@ extern "C" char sub_140fc5870(SynchronizedMapEntry* state /* src: GUESS (low) */
     _mm_mfence();
     if (oldTagged == (unsigned long long)casResult2) {
         node = (Struct_140fc5870_node*)(state->currentNode & 0xFFFFFFFFFFFFFFFEULL);
-        oldRef = node->unk08;
+        oldRef = node->task;
         if (oldRef) {
-            node->unk08 = 0;
+            node->task = 0;
             // Drop our reference; run the object's release slot when this was the last one.
             if (_InterlockedExchangeAdd((volatile long*)(oldRef + 8), -1) == 1)
                 ((PolymorphicObject*)oldRef)->DeletingDtor(1);
         }
-        node->unk08 = state->retiredList;
+        node->task = state->retiredList;
         ++state->state;
         owner = state->next;
         count = state->state;

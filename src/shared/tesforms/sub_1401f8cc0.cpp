@@ -15,7 +15,7 @@ namespace {
 // Struct_1401f8cc0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f8cc0_entry {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f8cc0_entry) == 0x20, "Struct_1401f8cc0_entry layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_1401f8cc0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f8cc0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char pointers[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401f8cc0_self) == 0x10, "Struct_1401f8cc0_self layout");
 }
@@ -40,9 +40,9 @@ extern "C" void sub_1401f8cc0(clib::BSTScatterTable* self /* src: GUESS (medium)
             do {
                 --count;
                 // Release the handle only if one is held in this entry.
-                if (entry->unk18) {
+                if (entry->next) {
                     EmptyFunction_fdc30(entry, ((Struct_1401f8cc0_entry_2*)entry)->unk08);
-                    entry->unk18 = 0;
+                    entry->next = 0;
                 }
                 ++entry;
             } while (count);
@@ -55,5 +55,5 @@ extern "C" void sub_1401f8cc0(clib::BSTScatterTable* self /* src: GUESS (medium)
     self->free = count;
     self->good = count;
     // Tail-call the base-class cleanup (PointerArray::Destroy, sub_1401fd7f0).
-    sub_1401fd7f0(((Struct_1401f8cc0_self*)self)->unk08);
+    sub_1401fd7f0(((Struct_1401f8cc0_self*)self)->pointers);
 }

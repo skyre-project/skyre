@@ -7,8 +7,8 @@
 namespace {
 // Struct_1411604f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411604f0_a1 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* firstBuffer;                        // 00  src: GUESS (low)
+    void* secondBuffer;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411604f0_a1) == 0x10, "Struct_1411604f0_a1 layout");
 }
@@ -17,17 +17,17 @@ extern "C" unsigned int DAT_14325a844;
 
 extern "C" long long sub_1411604f0(Struct_1411604f0_a1* bufPair /* src: GUESS (medium) */, int elemCount /* src: GUESS (medium) */) {
     if (elemCount <= 0) {
-        bufPair->unk00 = 0;
-        bufPair->unk08 = 0;
+        bufPair->firstBuffer = 0;
+        bufPair->secondBuffer = 0;
         return 0;
     }
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     unsigned int n = (unsigned int)elemCount << 5;
     hkMemoryAllocator* obj = tls->temp;
-    bufPair->unk00 = obj->blockAlloc(n);
+    bufPair->firstBuffer = obj->blockAlloc(n);
     tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     obj = tls->temp;
     void* r = obj->blockAlloc(n);
-    bufPair->unk08 = r;
+    bufPair->secondBuffer = r;
     return (long long)r;
 }

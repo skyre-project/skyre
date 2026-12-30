@@ -5,9 +5,9 @@ namespace {
 // Struct_140d456d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d456d0_a1 {
     unsigned char _pad_0[0x4C];
-    int unk4C;                          // 4C
-    int unk50;                          // 50
-    int unk54;                          // 54
+    int bufferPosition;                          // 4C  src: GUESS (low)
+    int dataSize;                          // 50  src: GUESS (low)
+    int filePosition;                          // 54  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d456d0_a1) == 0x58, "Struct_140d456d0_a1 layout");
 }
@@ -15,6 +15,6 @@ extern "C" int GFxStream_GetTagEndPosition(void* p);  // 140d78120
 
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_140d456d0(Struct_140d456d0_a1* stream /* src: GUESS (medium) */) {
-    int tagAdjust = stream->unk54 - stream->unk50 + stream->unk4C;
+    int tagAdjust = stream->filePosition - stream->dataSize + stream->bufferPosition;
     return (long long)(GFxStream_GetTagEndPosition(stream) - tagAdjust);
 }

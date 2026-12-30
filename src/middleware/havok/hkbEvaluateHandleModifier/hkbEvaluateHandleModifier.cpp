@@ -18,12 +18,12 @@ namespace {
 // Struct_140b09690_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b09690_v5 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (low)
     unsigned char _pad_8[0xC];
-    unsigned short unk14;  // 14
+    unsigned short worldFromModelOffset;  // 14  src: GUESS (medium)
     unsigned char _pad_16[0x1C];
-    unsigned short unk32;               // 32
-    unsigned short unk34;               // 34
+    unsigned short poseBoneCount;               // 32  src: GUESS (medium)
+    unsigned short poseOffset;               // 34  src: GUESS (medium)
     unsigned char _pad_36[0x2];
 };
 static_assert(sizeof(Struct_140b09690_v5) == 0x38, "Struct_140b09690_v5 layout");
@@ -75,12 +75,12 @@ void hkbEvaluateHandleModifier::modify_140b09690(u64* characterRef /* src: GUESS
             hkbHandle_getExtrapolatedWorldFromHandle((char*)handleRef, (char*)&tf, t);
         } else if ((uint64_t)handleRef->character == *characterRef) {
             Struct_140b09690_v5* poseData = (Struct_140b09690_v5*)output->poseData;
-            int numBones = (poseData->unk04 <= 2) ? 0 : (int16_t)poseData->unk32;
+            int numBones = (poseData->trackCount <= 2) ? 0 : (int16_t)poseData->poseBoneCount;
             hkbHandle_getWorldFromHandleTransform(
                 (char*)handleRef,
                 (char*)&tf,
-                (__m128*)((char*)poseData + (int16_t)poseData->unk14),
-                (char*)poseData + (int16_t)poseData->unk34,
+                (__m128*)((char*)poseData + (int16_t)poseData->worldFromModelOffset),
+                (char*)poseData + (int16_t)poseData->poseOffset,
                 numBones);
         } else {
             hkbHandle_getWorldFromHandleTransform((char*)handleRef, (char*)&tf, nullptr, nullptr, 0);

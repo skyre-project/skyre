@@ -27,10 +27,10 @@ struct Struct_NiTriShapeData_pusTriList_el {
 namespace {
 // Struct_1404ad5d0_bi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ad5d0_bi {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
-    unsigned char unk03;                // 03
+    unsigned char boneIndexX;                // 00  src: GUESS (medium)
+    unsigned char boneIndexY;                // 01  src: GUESS (medium)
+    unsigned char boneIndexZ;                // 02  src: GUESS (medium)
+    unsigned char boneIndexW;                // 03  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_1404ad5d0_bi) == 0x8, "Struct_1404ad5d0_bi layout");
@@ -72,10 +72,10 @@ extern "C" void sub_1404ad5d0(float* positions /* src: GUESS (medium) */, float*
         __m128 w3s = _mm_sub_ss(one, sum);
 
         const Struct_1404ad5d0_bi* bi = (Struct_1404ad5d0_bi*)ARRAY_ELEMENT(Struct_NiTriShapeData_pusTriList_el, boneIndices, i);
-        unsigned boneOffsetX = 3u * (const uint8_t)bi->unk00;
-        unsigned boneOffsetY = 3u * (const uint8_t)bi->unk01;
-        unsigned boneOffsetZ = 3u * (const uint8_t)bi->unk02;
-        unsigned boneOffsetW = 3u * (const uint8_t)bi->unk03;
+        unsigned boneOffsetX = 3u * (const uint8_t)bi->boneIndexX;
+        unsigned boneOffsetY = 3u * (const uint8_t)bi->boneIndexY;
+        unsigned boneOffsetZ = 3u * (const uint8_t)bi->boneIndexZ;
+        unsigned boneOffsetW = 3u * (const uint8_t)bi->boneIndexW;
 
         __m128 weightX = _mm_shuffle_ps(w, w, 0x00);
         __m128 weightY = _mm_shuffle_ps(wy, wy, 0x00);

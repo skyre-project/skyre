@@ -15,7 +15,7 @@
 namespace {
 // Struct_140b62350_disp_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b62350_disp_el {
-    unsigned char unk00[0x28];  // 00
+    unsigned char linearCast[0x28];  // 00  src: GUESS (medium)
 };
 }
 
@@ -23,7 +23,7 @@ namespace {
 // Struct_140b62350_other: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b62350_other {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
 };
 }
 
@@ -142,7 +142,7 @@ void hkpSimpleShapePhantom::setPositionAndLinearCast(void* a2__p, void* a3__p, v
             char** arr = (char**)this->collisionDetails.data;
             char* other = arr[i];
             int64_t typeA = *(int*)&((hkpShape*)(*(char**)&this->collidable.shape))->type;
-            int64_t typeB = ((Struct_140b62350_other*)(*(char**)other))->unk18;
+            int64_t typeB = ((Struct_140b62350_other*)(*(char**)other))->shapeType;
             uint8_t agentIdx = *(uint8_t*)(disp + (typeA << 5) + typeB + 0x2B0);
             auto fn = *(void(__fastcall**)(void*, void*, void*, void*, void*))(
                 (char*)&((Struct_140b62350_disp_el*)disp)[((uint64_t)agentIdx + 0x45)]);

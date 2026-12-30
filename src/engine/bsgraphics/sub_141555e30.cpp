@@ -10,33 +10,33 @@ namespace {
 // Struct_141555e30_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141555e30_base {
     unsigned char _pad_0[0x20004];
-    unsigned int unk20004;              // 20004
-    unsigned int unk20008;              // 20008
-    unsigned int unk2000C;              // 2000C
+    unsigned int readIndex;              // 20004  src: GUESS (medium)
+    unsigned int publishIndex;              // 20008  src: GUESS (medium)
+    unsigned int reserveIndex;              // 2000C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141555e30_base) == 0x20010, "Struct_141555e30_base layout");
 }
 extern "C" long long sub_141555e30(Struct_141555e30_base* base /* ring base, slots first, indices after 0x20000 (src: GUESS (low)) */, long long val /* src: GUESS (medium) */) {
-    unsigned reserve = base->unk2000C;  // src: GUESS (high)
+    unsigned reserve = base->reserveIndex;  // src: GUESS (high)
     for (;;) {
-        while ((((reserve + 1) ^ base->unk20004) & 0x3fff) == 0) {
+        while ((((reserve + 1) ^ base->readIndex) & 0x3fff) == 0) {
             Sleep(0);  // ring full, wait for consumers
-            reserve = base->unk2000C;
+            reserve = base->reserveIndex;
         }
-        unsigned prev = _InterlockedCompareExchange((long*)&base->unk2000C, reserve + 1, reserve);  // src: GUESS (medium)
+        unsigned prev = _InterlockedCompareExchange((long*)&base->reserveIndex, reserve + 1, reserve);  // src: GUESS (medium)
         if (reserve == prev) break;
-        reserve = base->unk2000C;
+        reserve = base->reserveIndex;
     }
     long long slot = reserve & 0x3fff;  // src: GUESS (medium)
     *ARRAY_ELEMENT(long long, base, slot) = val;
-    unsigned publish = base->unk20008;  // src: GUESS (medium)
+    unsigned publish = base->publishIndex;  // src: GUESS (medium)
     if (*ARRAY_ELEMENT(long long, base, (publish & 0x3fff)) != 0) {
         do {
-            if (base->unk20008 == base->unk2000C) break;
-            unsigned observed = _InterlockedCompareExchange((long*)&base->unk20008, publish + 1, publish);  // src: GUESS (medium)
+            if (base->publishIndex == base->reserveIndex) break;
+            unsigned observed = _InterlockedCompareExchange((long*)&base->publishIndex, publish + 1, publish);  // src: GUESS (medium)
             slot = observed;
             if (publish != observed) break;
-            publish = base->unk20008;
+            publish = base->publishIndex;
             slot = publish & 0x3fff;
         } while (*ARRAY_ELEMENT(long long, base, slot) != 0);
     }

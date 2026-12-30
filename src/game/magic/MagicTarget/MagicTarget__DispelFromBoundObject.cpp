@@ -24,8 +24,8 @@ struct Struct_1405d0e30_head;
 namespace {
 // Struct_1405d0e30_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405d0e30_head {
-    void* unk00;                        // 00
-    Struct_1405d0e30_head* unk08;       // 08
+    void* effect;                        // 00  src: GUESS (medium)
+    Struct_1405d0e30_head* next;       // 08  src: GUESS (medium)
 };
 }
 extern "C" char DAT_1418f8d30[];
@@ -95,12 +95,12 @@ int MagicTarget__DispelFromBoundObject::DispelFromBoundObject(SpellItem* ctx /* 
     rec.extra2 = extra2;
     Struct_1405d0e30_head* head = (Struct_1405d0e30_head*)((void* (*)(void*))(*(const MagicTarget_vtbl**)self)->GetActiveEffectList)(self);  // src: GUESS (medium)
     Struct_1405d0e30_head* node = head;  // src: GUESS (medium)
-    int result = (head != 0 && head->unk00 != nullptr) ? 1 : 0;  // src: GUESS (medium)
+    int result = (head != 0 && head->effect != nullptr) ? 1 : 0;  // src: GUESS (medium)
     // walk the list; stop as soon as a handler returns non-1
-    for (; node; node = node->unk08) {
+    for (; node; node = node->next) {
         if (result != 1)
             break;
-        result = ((int (*)(void*, void*))(*(const MagicTarget__ForEachActiveEffectVisitor_vtbl**)&rec)->Accept)(&rec, node->unk00);  // class: RECORDED (receiver seen in the original game)
+        result = ((int (*)(void*, void*))(*(const MagicTarget__ForEachActiveEffectVisitor_vtbl**)&rec)->Accept)(&rec, node->effect);  // class: RECORDED (receiver seen in the original game)
     }
     return result;
 }

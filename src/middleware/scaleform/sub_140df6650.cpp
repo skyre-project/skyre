@@ -19,7 +19,7 @@ namespace {
 // Struct_140df6650_unk38: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140df6650_unk38 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* prev;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df6650_unk38) == 0x10, "Struct_140df6650_unk38 layout");
 }
@@ -27,8 +27,8 @@ static_assert(sizeof(Struct_140df6650_unk38) == 0x10, "Struct_140df6650_unk38 la
 namespace {
 // Struct_140df6650_n: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df6650_n {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 00  src: GUESS (medium)
+    void* prev;                        // 08  src: GUESS (medium)
     void* loaderTask;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df6650_n) == 0x18, "Struct_140df6650_n layout");
@@ -56,9 +56,9 @@ extern "C" void sub_140df6650(GFxLoaderImpl* loader /* src: GUESS (medium) */, G
     else
         n = nullptr;
     void* head = (self->LoadProcesses);
-    n->unk08 = &(self->LoadProcesses);
-    n->unk00 = head;
-    ((Struct_140df6650_unk38*)(self->LoadProcesses))->unk08 = n;
+    n->prev = &(self->LoadProcesses);
+    n->next = head;
+    ((Struct_140df6650_unk38*)(self->LoadProcesses))->prev = n;
     (self->LoadProcesses) = n;
     LeaveCriticalSection((LPCRITICAL_SECTION)(*(unsigned char(*)[8])(&self->LoadProcessesLock_cs)));
 }

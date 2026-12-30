@@ -43,7 +43,7 @@ namespace {
 // Struct_140e51dd0_lineBuffer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e51dd0_lineBuffer {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char lines[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e51dd0_lineBuffer) == 0x50, "Struct_140e51dd0_lineBuffer layout");
 }
@@ -51,9 +51,9 @@ namespace {
 // Struct_140e51dd0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e51dd0_found {
     unsigned char _pad_0[0x4];
-    unsigned short unk04;  // 04
+    unsigned short lengthAndAdvance;  // 04  src: GUESS (low)
     unsigned char _pad_6[0x1];
-    unsigned char unk07;  // 07
+    unsigned char flags;  // 07  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e51dd0_found) == 0x8, "Struct_140e51dd0_found layout");
 }
@@ -233,7 +233,7 @@ void* GFxTextEditorKit::GFxLineBuffer_FindGlyphAtTextPos(unsigned long long text
     unsigned lineIdx = GFxTextDocView_GetLineIndexOfChar(self->lineBuffer, textPos);  // src: GUESS (medium)
     if (lineIdx == 0xFFFFFFFFu)
         return nullptr;
-    int* line = (int*)sub_140e33220(((Struct_140e51dd0_lineBuffer*)self->lineBuffer)->unk48, lineIdx);  // src: GUESS (medium)
+    int* line = (int*)sub_140e33220(((Struct_140e51dd0_lineBuffer*)self->lineBuffer)->lines, lineIdx);  // src: GUESS (medium)
     if (!line)
         return nullptr;
 
@@ -256,10 +256,10 @@ void* GFxTextEditorKit::GFxLineBuffer_FindGlyphAtTextPos(unsigned long long text
         end = it.end;
         if (!g || (char*)g >= end)
             break;
-        unsigned short w = g->unk04;  // src: GUESS (medium)
+        unsigned short w = g->lengthAndAdvance;  // src: GUESS (medium)
         if (w >= 0x1000)
             break;
-        if (g->unk07 & 1)
+        if (g->flags & 1)
             break;
         unsigned pending = it.pending;  // src: GUESS (medium)
         if (pending == 0) {
@@ -275,7 +275,7 @@ void* GFxTextEditorKit::GFxLineBuffer_FindGlyphAtTextPos(unsigned long long text
         pos += len;
         if (!g || (char*)g >= end)
             break;
-        len = (unsigned)g->unk04 >> 12;
+        len = (unsigned)g->lengthAndAdvance >> 12;
         found = g;
         unsigned pending = it.pending;  // src: GUESS (medium)
         total += len;

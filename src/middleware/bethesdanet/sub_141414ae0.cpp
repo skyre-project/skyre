@@ -27,16 +27,16 @@ static_assert(sizeof(Struct_141414ae0_holder) == 0x300, "Struct_141414ae0_holder
 // Struct_141414ae0_owner: the object passed in; src: SHAPE (only the holder pointer is used here)
 struct Struct_141414ae0_owner {
     unsigned char _pad_0[0x23028];
-    Struct_141414ae0_holder* holder;  // 23028
+    Struct_141414ae0_holder* callback;  // 23028  src: GUESS (medium)
 };
-static_assert(offsetof(Struct_141414ae0_owner, holder) == 0x23028, "Struct_141414ae0_owner holder offset");
+static_assert(offsetof(Struct_141414ae0_owner, callback) == 0x23028, "Struct_141414ae0_owner holder offset");
 }
 
 // sub_141328a50: appends a text, up to its zero terminator, to a FixedString; src: GUESS (confidence: high) (the messages name the class FixedString)
 extern "C" void FixedString_Append_28a50(char* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */);  // 141328a50
 
 extern "C" void sub_141414ae0(Struct_141414ae0_owner* owner /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_141414ae0_holder* holder = owner->holder;
+    Struct_141414ae0_holder* holder = owner->callback;
     if (holder->text.unk8 != 0)
         return;
     holder->text.unk8 = 0;

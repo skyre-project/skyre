@@ -23,10 +23,10 @@ struct Struct_140b11580_hand {
     void* handleVtbl;                   // 30  vtable of the handle object that starts at +0x30
     unsigned int handleTag;             // 38  0x1FFFF in the new-hand setup
     unsigned char _pad_3C[0x4];
-    unsigned long long unk40;           // 40  zeroed per hand
+    unsigned long long localFrame;           // 40  zeroed per hand  src: GUESS (medium)
     unsigned long long unk48;           // 48  zeroed per hand
     unsigned long long unk50;           // 50  zeroed per hand
-    unsigned short unk58;               // 58  0xFFFF per hand
+    unsigned short frameBoneIndex;               // 58  0xFFFF per hand  src: GUESS (medium)
     unsigned char _pad_5A[0x26];
 };
 static_assert(sizeof(Struct_140b11580_hand) == 0x80, "Struct_140b11580_hand layout");
@@ -88,8 +88,8 @@ extern "C" void sub_140b11580(
     const long long total = self->hands.size;
     for (long long i = 0; i < total; ++i) {
         Struct_140b11580_hand* hand = (Struct_140b11580_hand*)self->internalHandData.data + i;
-        hand->unk58 = 0xFFFF;
-        hand->unk40 = 0;
+        hand->frameBoneIndex = 0xFFFF;
+        hand->localFrame = 0;
         hand->unk48 = 0;
         hand->unk50 = 0;
         hkbHandleUtils_getHandleOnSkeleton(context, (const char*)((*(Struct_140b11580_handInfo**)&self->hands.data)[i].handleRef & 0xFFFFFFFFFFFFFFFEull),

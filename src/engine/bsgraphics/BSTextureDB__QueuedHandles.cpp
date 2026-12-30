@@ -23,7 +23,7 @@ struct Struct_140fd6850_packedArgs {
     unsigned char _pad_0[0x4];
     signed char unk04;                  // 04
     signed char unk05;                  // 05
-    signed char unk06;                  // 06
+    signed char isMatchingExtension;                  // 06  src: GUESS (medium)
 };
 }
 struct BSQueuedResourceCollectionBase;
@@ -215,7 +215,7 @@ void BSTextureDB__QueuedHandles::AddRequest(unsigned int* key /* src: GUESS (med
     *(int*)&packedArgs = keyHigh;
     ((Struct_140fd6850_packedArgs*)(&packedArgs))->unk04 = flagA;
     ((Struct_140fd6850_packedArgs*)(&packedArgs))->unk05 = flagB;
-    ((Struct_140fd6850_packedArgs*)(&packedArgs))->unk06 = entryKey == (unsigned)expectedKey;
+    ((Struct_140fd6850_packedArgs*)(&packedArgs))->isMatchingExtension = entryKey == (unsigned)expectedKey;
     long long shiftedHigh = (long long)owner->priority >> 0x10;  // src: GUESS (low)
     BSResourceLoaderContext* self = (BSResourceLoaderContext*)(g_BSTSingletonSDMBase_QInstancePtr_pinstanceS + 0xd0);
     g.p = 0;

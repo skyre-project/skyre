@@ -5,28 +5,28 @@
 namespace {
 // Struct_140e9b460_i0_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e9b460_i0_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char point[0xC];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140e9b460_i1_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e9b460_i1_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char point[0xC];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140e9b460_i2_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e9b460_i2_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char point[0xC];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140e9b460_i3_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e9b460_i3_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char point[0xC];  // 00  src: GUESS (medium)
 };
 }
 
@@ -66,17 +66,17 @@ extern "C" void sub_140e9b460(Struct_140e9b460_self* edgeSet /* src: GUESS (medi
     unsigned long long row0 = 0xFull * (unsigned char)(e0 >> 2);
     unsigned int* page0 = (unsigned int*)pagesV[e0 >> 10];
     unsigned int i0 = page0[row0 + tbl[e0 & 3]];
-    V2 A = *(V2*)&((Struct_140e9b460_i0_el*)(pagesP[i0 >> 8]))[(unsigned char)i0].unk00[0];
+    V2 A = *(V2*)&((Struct_140e9b460_i0_el*)(pagesP[i0 >> 8]))[(unsigned char)i0].point[0];
     unsigned int i1 = page0[row0 + tbl[(e0 & 3) + 1]];
-    V2 B = *(V2*)&((Struct_140e9b460_i1_el*)(pagesP[i1 >> 8]))[(unsigned char)i1].unk00[0];
+    V2 B = *(V2*)&((Struct_140e9b460_i1_el*)(pagesP[i1 >> 8]))[(unsigned char)i1].point[0];
 
     unsigned int e1 = ((unsigned int*)pagesE[lastEdge >> 6])[lastEdge & 0x3f];
     unsigned long long row1 = 0xFull * (unsigned char)(e1 >> 2);
     unsigned int* page1 = (unsigned int*)pagesV[e1 >> 10];
     unsigned int i2 = page1[row1 + tbl[e1 & 3]];
-    V2 C = *(V2*)&((Struct_140e9b460_i2_el*)(pagesP[i2 >> 8]))[(unsigned char)i2].unk00[0];
+    V2 C = *(V2*)&((Struct_140e9b460_i2_el*)(pagesP[i2 >> 8]))[(unsigned char)i2].point[0];
     unsigned int i3 = page1[row1 + tbl[(e1 & 3) + 1]];
-    V2 D = *(V2*)&((Struct_140e9b460_i3_el*)(pagesP[i3 >> 8]))[(unsigned char)i3].unk00[0];
+    V2 D = *(V2*)&((Struct_140e9b460_i3_el*)(pagesP[i3 >> 8]))[(unsigned char)i3].point[0];
 
     float L1 = crt_sqrt((B.y - A.y) * (B.y - A.y) + (B.x - A.x) * (B.x - A.x));
     float L2 = crt_sqrt((D.y - C.y) * (D.y - C.y) + (D.x - C.x) * (D.x - C.x));

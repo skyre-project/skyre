@@ -19,11 +19,11 @@ namespace {
 struct Struct_141618230_srcEntry {
     void* keyText;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;  // 18
+    unsigned long long nameCapacity;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x60];
     void* entryKey;  // 80  src: GUESS (low)
     unsigned char _pad_88[0x59];
-    char unkE1;  // E1
+    char isEnabled;  // E1  src: GUESS (low)
     unsigned char _pad_E2[0x6];
 };
 static_assert(sizeof(Struct_141618230_srcEntry) == 0xE8, "Struct_141618230_srcEntry layout");
@@ -102,7 +102,7 @@ extern "C" void sub_141618230(Struct_141617420* self, Struct_141618230_nameSrc* 
                 }
                 // found: copy the name into the existing slot and refresh its flag
                 keyText = (char*)srcEntry;
-                if (srcEntry->unk18 >= 0x10u)
+                if (srcEntry->nameCapacity >= 0x10u)
                     keyText = (char*)srcEntry->keyText;
                 keyLength = 0xFFFFFFFFFFFFFFFFull;
                 entryByteOffset = 0x170LL * entryIndex;
@@ -110,11 +110,11 @@ extern "C" void sub_141618230(Struct_141617420* self, Struct_141618230_nameSrc* 
                     ++keyLength;
                 } while (keyText[keyLength]);
                 std_string_assign_0d1b0((long long*)(entryByteOffset + *tableVecPtr), keyText, keyLength);
-                *(char*)(entryByteOffset + *tableVecPtr + 0xE1) = srcEntry->unkE1;
+                *(char*)(entryByteOffset + *tableVecPtr + 0xE1) = srcEntry->isEnabled;
             } else {
             LABEL_16:
                 // not found: mark as new and append (reallocate if full)
-                srcEntry->unkE1 = 1;
+                srcEntry->isEnabled = 1;
                 if (self->unk90 == self->contentsEnd) {
                     vector_Emplace_reallocate_1de30(&self->contents, (MarketplaceContent*)self->contentsEnd, (MarketplaceContent*)srcEntry);
                 } else {

@@ -30,9 +30,10 @@ static_assert(sizeof(Struct_140e473a0_innerObj) == 0x38, "Struct_140e473a0_inner
 
 namespace {
 // Struct_140e473a0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxParagraphFormatter at the same offsets
 struct Struct_140e473a0_obj {
     void* owner;                        // 00  src: GUESS (medium)
-    void* unk08;                        // 08
+    void* paragraph;                        // 08  src: GUESS (medium)
     void* unk10;                        // 10
     void* unk18;                        // 18
     unsigned char unk20[0x110];         // 20
@@ -63,7 +64,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void* sub_140e473a0(Struct_140e473a0_obj* self, GFxTextDocView* owner /* src: GUESS (medium) */, Opaque_140e473a0_value* value /* src: GUESS (low) */) {
     Struct_140e473a0_obj* obj = self;  // src: GUESS (high) alias of self for byte-offset access
     obj->owner = owner;
-    obj->unk08 = 0;
+    obj->paragraph = 0;
     obj->unk10 = 0;
     obj->unk18 = 0;
     Scaleform_Render_Text_GFxLineCursor_ctor(&obj->unk20);  // src: GUESS (low)

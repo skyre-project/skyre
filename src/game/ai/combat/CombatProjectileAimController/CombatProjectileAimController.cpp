@@ -305,9 +305,9 @@ namespace {
 // Struct_14080d1d0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14080d1d0_target {
     unsigned char _pad_0[0xA0];
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    float x;                        // A0  src: GUESS (medium)
+    float y;                        // A4  src: GUESS (medium)
+    float z;                        // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x4];
 };
 }
@@ -400,7 +400,7 @@ namespace {
 // Struct_14080db80_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14080db80_threadData {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_14080db80_threadData) == 0x2A10, "Struct_14080db80_threadData layout");
@@ -1029,9 +1029,9 @@ bool CombatProjectileAimController::CalculateReleaseOffset(float* outVec /* src:
             entry.resolved = (char*)ref;
         }
 
-        float dz = target->unkA8 - ref->data.location.z;  // src: GUESS (medium) (offset z)
-        float dy = target->unkA4 - ref->data.location.y;  // src: GUESS (medium) (offset y)
-        float dx = target->unkA0 - ref->data.location.x;  // src: GUESS (medium) (offset x)
+        float dz = target->z - ref->data.location.z;  // src: GUESS (medium) (offset z)
+        float dy = target->y - ref->data.location.y;  // src: GUESS (medium) (offset y)
+        float dx = target->x - ref->data.location.x;  // src: GUESS (medium) (offset x)
 
         float angleZ = Actor_GetAimHeading((char*)ref) + kFloat_1p570796;  // src: GUESS (medium) (yaw angle)
         __m128 scZ = sincosf_a8050(angleZ);  // src: GUESS (medium) (sin/cos pair of yaw)
@@ -1242,7 +1242,7 @@ unsigned CombatProjectileAimController::GetObjectType_14080db80() {
         ModuleTlsBlock** tlsBlocks = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TEB->ThreadLocalStoragePointer
         Struct_14080db80_threadData* threadData = (Struct_14080db80_threadData*)tlsBlocks[tlsSlot];  // src: GUESS (low) this thread's TLS block
         // Fast path: the cached generation is still current for this thread.
-        if (CombatProjectileAimController_GetObjectType_0db80_guard <= threadData->unk2A08)
+        if (CombatProjectileAimController_GetObjectType_0db80_guard <= threadData->initThreadEpoch)
             return CombatProjectileAimController_GetObjectType_0db80_static_int;
         crt_Init_thread_header(&CombatProjectileAimController_GetObjectType_0db80_guard);
         if (CombatProjectileAimController_GetObjectType_0db80_guard != -1)

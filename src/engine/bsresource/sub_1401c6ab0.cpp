@@ -28,14 +28,14 @@ static_assert(sizeof(Struct_1401c6ab0_oldObj) == 0x18, "Struct_1401c6ab0_oldObj 
 namespace {
 // Struct_1401c6ab0_dstRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401c6ab0_dstRef {
-    void* unk00;  // 00
+    void* heldRef;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401c6ab0_dstRef) == 0x8, "Struct_1401c6ab0_dstRef layout");
 }
 
 extern "C" char** sub_1401c6ab0(Struct_1401c6ab0_dstRef* dstRef /* src: GUESS (medium) */, Struct_1401c6ab0_dstRef* srcRef /* src: GUESS (medium) */) {
-    Struct_1401c6ab0_newObj* newObj = (Struct_1401c6ab0_newObj*)srcRef->unk00;  // src: GUESS (medium)
-    Struct_1401c6ab0_oldObj* oldObj = (Struct_1401c6ab0_oldObj*)dstRef->unk00;  // src: GUESS (medium)
+    Struct_1401c6ab0_newObj* newObj = (Struct_1401c6ab0_newObj*)srcRef->heldRef;  // src: GUESS (medium)
+    Struct_1401c6ab0_oldObj* oldObj = (Struct_1401c6ab0_oldObj*)dstRef->heldRef;  // src: GUESS (medium)
     if ((char*)newObj != (char*)oldObj) {
         if (newObj) {
             // add one reference to the incoming object (count unit 0x1000 in the high bits)
@@ -46,7 +46,7 @@ extern "C" char** sub_1401c6ab0(Struct_1401c6ab0_dstRef* dstRef /* src: GUESS (m
                 refWord = _InterlockedCompareExchange((long*)&newObj->refWord, prev + 0x1000, prev);
             } while (refWord != prev);
         }
-        dstRef->unk00 = newObj;
+        dstRef->heldRef = newObj;
         if (oldObj) {
             // drop one reference from the outgoing object
             int refWord = oldObj->refWord;  // src: GUESS (medium)

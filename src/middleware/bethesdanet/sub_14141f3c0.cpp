@@ -7,9 +7,9 @@ namespace {
 // Struct_14141f3c0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14141f3c0_obj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x2C0];         // 78  src: SHAPE (embedded object: address only)
+    unsigned char callbackImpl[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char callbackStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char message[0x2C0];         // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk338[0x8];          // 338  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14141f3c0_obj) == 0x340, "Struct_14141f3c0_obj layout");
@@ -34,7 +34,7 @@ extern "C" __int64* sub_14141f3c0(__int64 source /* src: GUESS (high) */, __int6
     Struct_14141f3c0_obj* obj = (Struct_14141f3c0_obj*)g_bnet_ModDetails_dtor_pItem(0x340);
     *reinterpret_cast<void**>(obj) = vtbl_141b12e48;
 
-    long long* dstCallable = reinterpret_cast<long long*>((char*)&obj->unk08);
+    long long* dstCallable = reinterpret_cast<long long*>((char*)&obj->callbackImpl);
     dstCallable[0] = 0;
     dstCallable[1] = 0;
 
@@ -45,7 +45,7 @@ extern "C" __int64* sub_14141f3c0(__int64 source /* src: GUESS (high) */, __int6
             TempHandle tmp;
             typedef long long*(__fastcall * MoveFn)(long long, TempHandle*, char*, int);
             MoveFn fn = *reinterpret_cast<MoveFn*>(*reinterpret_cast<long long*>(target) + 0x18);
-            long long* moved = fn(target, &tmp, (char*)&obj->unk18, 0x60);
+            long long* moved = fn(target, &tmp, (char*)&obj->callbackStorage, 0x60);
             bnet_std_Functional_assign_1d8f0(dstCallable, moved);
             if (tmp.deleter) {
                 tmp.deleter(tmp.ptr);
@@ -65,7 +65,7 @@ extern "C" __int64* sub_14141f3c0(__int64 source /* src: GUESS (high) */, __int6
         }
     }
 
-    bnet_CallbackParams_CallbackParams_MessageMove(&obj->unk78, reinterpret_cast<void*>(source + 0x78));
+    bnet_CallbackParams_CallbackParams_MessageMove(&obj->message, reinterpret_cast<void*>(source + 0x78));
     *(uint8_t*)&obj->unk338 = *reinterpret_cast<uint8_t*>(source + 0x338);
     *reinterpret_cast<void**>(obj) = vtbl_141b12e60;
 

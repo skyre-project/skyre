@@ -41,15 +41,15 @@ struct Ref {
 namespace {
 // Struct_140cd28f0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cd28f0_src {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int messageType;                 // 00  src: GUESS (medium)
+    unsigned int soundId;                 // 04  src: GUESS (medium)
     unsigned int tickCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
     unsigned char spData[0x8];           // 18  src: GUESS (medium)
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
+    unsigned int payloadX;                 // 20  src: GUESS (medium)
+    unsigned int payloadY;                 // 24  src: GUESS (medium)
+    unsigned int payloadZ;                 // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140cd28f0_src) == 0x30, "Struct_140cd28f0_src layout");
@@ -87,13 +87,13 @@ Struct_140ccdc90* BSSoundMessage::sub_140cd28f0(void* src__p) {
     SKD_FN(140cd28f0);
     Struct_140ccdc90* dst /* src: GUESS (medium) */ = (Struct_140ccdc90*)this;
     Struct_140cd28f0_src* src /* src: GUESS (medium) */ = (Struct_140cd28f0_src*)src__p;
-    dst->messageType = src->unk00;
-    dst->soundId = src->unk04;
+    dst->messageType = src->messageType;
+    dst->soundId = src->soundId;
     dst->tickCount = src->tickCount;
     *(unsigned long long*)&dst->payload = src->unk10;
     BSSoundMessage_SetSPData(dst, &src->spData);  // src: GUESS (low)
-    *(unsigned int*)&dst->payloadX = src->unk20;
-    *(unsigned int*)&dst->payloadY = src->unk24;
-    *(unsigned int*)&dst->payloadZ = src->unk28;
+    *(unsigned int*)&dst->payloadX = src->payloadX;
+    *(unsigned int*)&dst->payloadY = src->payloadY;
+    *(unsigned int*)&dst->payloadZ = src->payloadZ;
     return dst;  // src: GUESS (low)
 }

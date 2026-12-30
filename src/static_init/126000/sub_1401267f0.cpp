@@ -12,7 +12,7 @@ struct Struct_1401267f0_self {
     unsigned char _pad_10[0x8];
     void* unk18;                        // 18
     unsigned char _pad_20[0x8];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char menuTexture[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401267f0_self) == 0x30, "Struct_1401267f0_self layout");
 }
@@ -27,7 +27,7 @@ extern "C" void sub_1401267f0(Struct_1401267f0_self* self) {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(p, false);
-    ReleaseMenuTexture((void**)&self->unk28);
+    ReleaseMenuTexture((void**)&self->menuTexture);
     void* q = self->unk08;
     if (q) {
         if (MemoryManager_Instance_uiinitFence != 2)

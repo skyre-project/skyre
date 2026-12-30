@@ -24,7 +24,7 @@ namespace {
 // Struct_1410a98c0_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410a98c0_ptr {
     unsigned char _pad_0[0x90];
-    void* unk90;  // 90
+    void* entries;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410a98c0_ptr) == 0x98, "Struct_1410a98c0_ptr layout");
 }
@@ -243,7 +243,7 @@ extern "C" void sub_1410a98c0(void* self /* src: GUESS (medium) */,
     destArr->size = newSize;
 
     uint64_t* srcData = q.arr8.data;
-    uint64_t* dstData = (uint64_t*)((Struct_1410a98c0_ptr*)ev.obj.ptr)->unk90;  // src: GUESS (medium)
+    uint64_t* dstData = (uint64_t*)((Struct_1410a98c0_ptr*)ev.obj.ptr)->entries;  // src: GUESS (medium)
     s64 copyCount = q.arr8.size;
     if (copyCount > 0) {
         s64 i = 0;  // src: GUESS (high)
@@ -253,7 +253,7 @@ extern "C" void sub_1410a98c0(void* self /* src: GUESS (medium) */,
         } while (i < copyCount);
     }
 
-    RefObj* res = (RefObj*)sub_1410ac0e0(&q.arr32, &((Struct_1410a98c0_ptr*)ev.obj.ptr)->unk90);  // src: GUESS (low)
+    RefObj* res = (RefObj*)sub_1410ac0e0(&q.arr32, &((Struct_1410a98c0_ptr*)ev.obj.ptr)->entries);  // src: GUESS (low)
     hkpCompressedMeshShape_SetFromData(ev.obj.ptr, res);
     ev.val = kFloat_0p005;
     ev.vec = initVec;

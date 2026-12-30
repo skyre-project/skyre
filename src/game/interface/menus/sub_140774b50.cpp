@@ -11,9 +11,9 @@ namespace {
 // Struct_140774b50_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140774b50_self_2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char pendingAdds[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pendingRemoves[0x18];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140774b50_self_2) == 0x50, "Struct_140774b50_self_2 layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140774b50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140774b50_self {
     unsigned char _pad_0[0x50];
-    char unk50;  // 50
+    char isIterating;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140774b50_self) == 0x51, "Struct_140774b50_self layout");
 }
@@ -78,15 +78,15 @@ __forceinline void EraseOne(Arr* c /* src: GUESS (medium) */, unsigned idx /* sr
 }
 extern "C" void sub_140774b50(Struct_140774b50_self* self, HUDMenu* listener /* src: GUESS (medium) */) {
     if (!listener) return;
-    LockGuard g((char*)((Struct_140774b50_self_2*)self)->unk48);  // src: GUESS (low)
-    if (self->unk50) {
-        Arr* q = (Arr*)((Struct_140774b50_self_2*)self)->unk30;  // src: GUESS (medium)
+    LockGuard g((char*)((Struct_140774b50_self_2*)self)->lock);  // src: GUESS (low)
+    if (self->isIterating) {
+        Arr* q = (Arr*)((Struct_140774b50_self_2*)self)->pendingRemoves;  // src: GUESS (medium)
         if (Find(q, listener) == 0xFFFFFFFFu) BSTArray_Append_69e10(q, &listener);
     } else {
         unsigned idx = Find((Arr*)self, listener);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu) sub_140772920(self, idx, 1);
     }
-    Arr* c = (Arr*)((Struct_140774b50_self_2*)self)->unk18;  // src: GUESS (medium)
+    Arr* c = (Arr*)((Struct_140774b50_self_2*)self)->pendingAdds;  // src: GUESS (medium)
     unsigned idx = Find(c, listener);  // src: GUESS (medium)
     if (idx != 0xFFFFFFFFu) EraseOne(c, idx);
 }

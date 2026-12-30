@@ -6,7 +6,7 @@
 namespace {
 // Struct_140854a60_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140854a60_slot {
-    void* unk00;  // 00
+    void* newItem;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140854a60_slot) == 0x8, "Struct_140854a60_slot layout");
 }
@@ -32,7 +32,7 @@ struct PtrTable {
 }
 
 extern "C" unsigned int sub_140854a60(PtrTable* table /* src: GUESS (medium) */, Struct_140854a60_slot* slot /* src: GUESS (medium) */) {
-    Opaque_140854a60_value* value = (Opaque_140854a60_value*)slot->unk00;  // src: GUESS (medium)
+    Opaque_140854a60_value* value = (Opaque_140854a60_value*)slot->newItem;  // src: GUESS (medium)
     if (value == nullptr) return 0xFFFFFFFFu;
 
     unsigned short len = table->len;
@@ -80,7 +80,7 @@ extern "C" unsigned int sub_140854a60(PtrTable* table /* src: GUESS (medium) */,
                 for (unsigned short z = table->len; z < table->cap; ++z) table->arr[z] = nullptr;
             }
             crt_NiFree((const char*)oldArr);
-            value = (Opaque_140854a60_value*)slot->unk00;
+            value = (Opaque_140854a60_value*)slot->newItem;
         }
     }
 
@@ -93,8 +93,8 @@ extern "C" unsigned int sub_140854a60(PtrTable* table /* src: GUESS (medium) */,
         }
     } else {
         table->len = len + 1;
-        if (slot->unk00 != nullptr) table->count = table->count + 1;
+        if (slot->newItem != nullptr) table->count = table->count + 1;
     }
-    table->arr[len] = slot->unk00;
+    table->arr[len] = slot->newItem;
     return oldLen;  // src: GUESS (low)
 }

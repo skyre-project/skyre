@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1407ed530_owner_unk00) == 0x84, "Struct_1407ed530_ow
 namespace {
 // Struct_1407ed530_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407ed530_owner {
-    Struct_1407ed530_owner_unk00* unk00;  // 00
+    Struct_1407ed530_owner_unk00* hazard;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x30];
     void* handleSrc;  // 38  src: GUESS (low)
 };
@@ -43,7 +43,7 @@ struct RefBlk {
 }
 
 extern "C" void sub_1407ed530(Struct_1407ed000* self /* src: GUESS (medium) */, Struct_1407ed530_owner* owner /* src: GUESS (medium) */) {
-    if (owner->unk00->unk80) {
+    if (owner->hazard->unk80) {
         int* handleSrc = (int*)owner->handleSrc;  // src: GUESS (medium)
         if (handleSrc) {
             int handleId = *handleSrc;  // src: GUESS (medium)
@@ -56,7 +56,7 @@ extern "C" void sub_1407ed530(Struct_1407ed000* self /* src: GUESS (medium) */, 
                     guard.p = 0;
                     guard.n = 0;
                     Hazard_FindMatchingHazard_eefd0(self, &guard);
-                    if (guard.n >= owner->unk00->unk80) {
+                    if (guard.n >= owner->hazard->unk80) {
                         if (guard.p)
                             Hazard_Kill((TESObjectREFR*)guard.p);
                     }

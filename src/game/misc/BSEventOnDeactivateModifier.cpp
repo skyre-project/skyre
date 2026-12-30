@@ -14,7 +14,7 @@ namespace {
 struct Struct_140bb74e0_self {
     char* unk00;  // 00
     unsigned char _pad_8[0x30];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSEventOnDeactivateModifier)
 };
 static_assert(sizeof(Struct_140bb74e0_self) == 0x40, "Struct_140bb74e0_self layout");
 }
@@ -91,7 +91,7 @@ BSEventOnDeactivateModifier* BSEventOnDeactivateModifier::Construct_140bb74e0() 
     *(char*)&this->areBindablesCached = 0;
     self->unk00 = hkbNode_vftable;
     this->userData = 0;
-    hkStringPtr_ctor_a76c0((char*)&self->unk38);  // src: GUESS (low)
+    hkStringPtr_ctor_a76c0((char*)&self->name);  // src: GUESS (low)
     this->id = 0xFFFF;
     this->cloneState = 0;
     *(char*)&this->enable = 1;

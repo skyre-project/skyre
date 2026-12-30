@@ -6,8 +6,8 @@ namespace {
 // Struct_1414414e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414414e0_a1 {
     unsigned char _pad_0[0x1598];
-    unsigned char unk1598[0x20];        // 1598  src: SHAPE (embedded object: address only)
-    unsigned long long unk15B8;         // 15B8
+    unsigned char entries[0x20];        // 1598  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long inlineEntries;         // 15B8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414414e0_a1) == 0x15C0, "Struct_1414414e0_a1 layout");
 }
@@ -19,11 +19,11 @@ extern "C" void* DAT_143356370;
 extern "C" long long sub_1414414e0(Struct_1414414e0_a1* self /* src: GUESS (high) */) {
     if (!self)
         return 0;
-    unsigned long long* p = (unsigned long long*)&self->unk1598;
+    unsigned long long* p = (unsigned long long*)&self->entries;
     if (p[0] == p[1]) {
         unsigned long long i = 0;
         if (p[3]) {
-            unsigned long long* e = &self->unk15B8;
+            unsigned long long* e = &self->inlineEntries;
             do {
                 if (e[0]) {
                     if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
@@ -37,7 +37,7 @@ extern "C" long long sub_1414414e0(Struct_1414414e0_a1* self /* src: GUESS (high
             } while (i < p[3]);
         }
     } else {
-        std_Destroy_range_0x70_42b90(&self->unk1598, (char*)p[0], (char*)p[1]);
+        std_Destroy_range_0x70_42b90(&self->entries, (char*)p[0], (char*)p[1]);
         p[1] = p[0];
     }
     p[3] = 0;

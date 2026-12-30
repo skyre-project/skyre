@@ -9,21 +9,21 @@ namespace {
 // Struct_140522810_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140522810_self {
     unsigned char _pad_0[0x1810];
-    long long unk1810;  // 1810
+    long long slots;  // 1810  src: GUESS (medium)
     unsigned char _pad_1818[0x7F8];
-    int unk2010;                        // 2010
-    int unk2014;                        // 2014
-    int unk2018;                        // 2018
+    int head;                        // 2010  src: GUESS (medium)
+    int releaseIndex;                        // 2014  src: GUESS (low)
+    int tail;                        // 2018  src: GUESS (medium)
     unsigned char _pad_201C[0x4];
 };
 static_assert(sizeof(Struct_140522810_self) == 0x2020, "Struct_140522810_self layout");
 }
 
 extern "C" long long sub_140522810(Struct_140522810_self* self /* src: GUESS (high) ring-queue object */) {
-    volatile long long* slots = &self->unk1810;  // src: GUESS (high) 256-slot pointer ring
-    volatile long* head = (volatile long*)&self->unk2010;  // src: GUESS (high) pop cursor
-    volatile long* lag = (volatile long*)&self->unk2014;  // src: GUESS (high) lagging cursor
-    volatile long* tail = (volatile long*)&self->unk2018;  // src: GUESS (high) push cursor
+    volatile long long* slots = &self->slots;  // src: GUESS (high) 256-slot pointer ring
+    volatile long* head = (volatile long*)&self->head;  // src: GUESS (high) pop cursor
+    volatile long* lag = (volatile long*)&self->releaseIndex;  // src: GUESS (high) lagging cursor
+    volatile long* tail = (volatile long*)&self->tail;  // src: GUESS (high) push cursor
     long h = *head;  // src: GUESS (medium) claimed slot index
     if (h == *tail)
         return 0;

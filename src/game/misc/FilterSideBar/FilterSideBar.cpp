@@ -193,7 +193,7 @@ namespace {
 // Struct_14161d510_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14161d510_subObj {
     char* unk00;                        // 00
-    bool unk08;                         // 08
+    bool visible;                         // 08  src: GUESS (low) (field of ArrowScroller)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_14161d510_subObj) == 0x10, "Struct_14161d510_subObj layout");
@@ -751,7 +751,7 @@ long long FilterSideBar::UpdateScrollIndex() {
     if (idx <= maxIdx) {
         bool f = idx != maxIdx;  // src: GUESS (medium)
         if (vt == ArrowScroller_vftable)
-            subObj->unk08 = f;
+            subObj->visible = f;
         else
             (*(void (**)(void*, unsigned int))(vt + 0x28))(subObj, f);
         char* p = (char*)this->upArrow;  // src: GUESS (low)
@@ -764,7 +764,7 @@ long long FilterSideBar::UpdateScrollIndex() {
     } else {
         idx = maxIdx;
         if (vt == ArrowScroller_vftable)
-            subObj->unk08 = false;
+            subObj->visible = false;
         else
             (*(void (**)(void*, unsigned int))(vt + 0x28))(subObj, false);
     }

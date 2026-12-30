@@ -10,7 +10,7 @@ namespace {
 struct Struct_1408d4f20_oldObj {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d4f20_oldObj) == 0xC, "Struct_1408d4f20_oldObj layout");
 }
@@ -29,7 +29,7 @@ __int64 CombatPathingGoalPolicyFindFlankCover::sub_1408d4f20(BGSLoadGameBuffer* 
             _InterlockedIncrement((volatile long*)&newObj->_refCount);
         *smartPtr = (volatile long*)newObj;
         if (oldObj) {
-            newObj = (CombatProjectileAimController*)(unsigned long long)(unsigned int)_InterlockedExchangeAdd((volatile long*)&oldObj->unk08, 0xFFFFFFFF);
+            newObj = (CombatProjectileAimController*)(unsigned long long)(unsigned int)_InterlockedExchangeAdd((volatile long*)&oldObj->refCount, 0xFFFFFFFF);
             // last reference released: destroy via vtable slot 1
             if ((int)(__int64)newObj == 1)
                 return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)&oldObj->unk00)->DeleteThis)(&oldObj->unk00);

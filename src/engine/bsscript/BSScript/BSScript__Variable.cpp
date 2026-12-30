@@ -267,7 +267,7 @@ namespace {
 // Struct_141490c60_var: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSScript::Variable at the same offsets
 struct Struct_141490c60_var {
-    unsigned int unk00;  // 00
+    unsigned int typeTag;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned int value;  // 08
 };
@@ -856,7 +856,7 @@ bool BSScript__Variable::WriteVariable(BSMemStorage* stream /* src: GUESS (high)
     Struct_141490c60_var* var /* src: GUESS (high) */ = (Struct_141490c60_var*)this;
     char typeByte;
     unsigned value;
-    unsigned tag = var->unk00;
+    unsigned tag = var->typeTag;
     int kind = 1;
 
     // 1. type byte
@@ -879,7 +879,7 @@ bool BSScript__Variable::WriteVariable(BSMemStorage* stream /* src: GUESS (high)
     }
     bool ok = status == 0;
 
-    unsigned t = var->unk00;
+    unsigned t = var->typeTag;
     unsigned tagOffset = t - 0xB;
     unsigned long long raw;
     if (tagOffset <= 4) {
@@ -903,7 +903,7 @@ bool BSScript__Variable::WriteVariable(BSMemStorage* stream /* src: GUESS (high)
                     kind = 0xB;
             }
         } else {
-            kind = var->unk00;
+            kind = var->typeTag;
         }
         int k = kind - 1;
         if (k == 0) {
@@ -962,7 +962,7 @@ arrayPath: {
         if (tagOffset <= 4 || (t >= 0x10 && (t & 1)))
             kind2 = 0xB;
     } else {
-        kind2 = var->unk00;
+        kind2 = var->typeTag;
     }
     unsigned k = kind2 - 0xA;
     if (kind2 - 0xB > 4)

@@ -9,7 +9,7 @@ namespace {
 // Struct_140d7d130_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7d130_obj {
     unsigned char _pad_0[0xD4];
-    int unkD4;  // D4
+    int loadState;  // D4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7d130_obj) == 0xD8, "Struct_140d7d130_obj layout");
 }
@@ -21,8 +21,8 @@ struct Struct_140d7d130_self {
     void* __vftable;  // 00
     unsigned char _pad_8[0x18];
     void* __vftable_GFxResourceReport;                        // 20
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* keyInterface;                        // 28  src: GUESS (medium)
+    void* resourceKeyData;                        // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
     void* pData;  // 40
 };
@@ -43,15 +43,15 @@ extern "C" void* sub_140d7d130(Struct_140d7d130_self* p, char flags /* src: GUES
     self->__vftable = GFxMovieDataDef_vftable;
     self->__vftable_GFxResourceReport = GFxMovieDataDef_vftable_GFxResourceReport;
     Struct_140d7d130_obj* obj = (Struct_140d7d130_obj*)self->pData;
-    if (obj->unkD4 <= 1) {
+    if (obj->loadState <= 1) {
         ((char*)obj)[0xdc] = 1;
         obj = (Struct_140d7d130_obj*)self->pData;
     }
     if (obj)
         RefCountImpl_Release(obj);
-    char* v = (char*)self->unk28;
+    char* v = (char*)self->keyInterface;
     if (v)
-        (*(void (**)(void*, void*))(*(char**)v + 0x10))(v, self->unk30);
+        (*(void (**)(void*, void*))(*(char**)v + 0x10))(v, self->resourceKeyData);
     self->__vftable_GFxResourceReport = GFxResourceReport_vftable;
     self->__vftable = GFxResource_vftable;
     if (flags & 1) {

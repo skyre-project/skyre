@@ -7,7 +7,7 @@ namespace {
 struct Struct_141458d10_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141458d10_a1) == 0x18, "Struct_141458d10_a1 layout");
 }
@@ -17,8 +17,8 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141b10480[];
 
 extern "C" void* sub_141458d10(Struct_141458d10_a1* self /* src: GUESS (medium) */, int flags /* src: GUESS (medium) */) {
-    bnet_FixedVector_clear_59c40(&self->unk10);
-    std_vector_dtor_59ba0(&self->unk10);
+    bnet_FixedVector_clear_59c40(&self->entries);
+    std_vector_dtor_59ba0(&self->entries);
     self->unk00 = bnet_CustomData_Value_vftable;
     if ((flags & 1) != 0)
         ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x2830);

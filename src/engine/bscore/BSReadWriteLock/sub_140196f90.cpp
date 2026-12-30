@@ -8,7 +8,7 @@ struct Struct_140196f90_self {
     unsigned int unk14;                 // 14
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x7C];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140196f90_self) == 0xA0, "Struct_140196f90_self layout");
 }
@@ -16,7 +16,7 @@ extern "C" void BSReadWriteLock_LockForRead(void* lock) throw(...);  // 140ce325
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 
 extern "C" unsigned int sub_140196f90(Struct_140196f90_self* self /* src: GUESS (medium) */) {
-    char* lock = (char*)&self->unk98;  // src: GUESS (medium)
+    char* lock = (char*)&self->lock;  // src: GUESS (medium)
     unsigned int delta;  // src: GUESS (low)
     try {
         BSReadWriteLock_LockForRead(lock);

@@ -7,7 +7,7 @@ namespace {
 // Struct_140e2eae0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e2eae0_v7 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* resource;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e2eae0_v7) == 0x20, "Struct_140e2eae0_v7 layout");
 }
@@ -16,9 +16,9 @@ namespace {
 // Struct_140e2eae0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e2eae0_a2 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* resourceLib;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x20];
-    void* unk38;  // 38
+    void* bindData;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e2eae0_a2) == 0x40, "Struct_140e2eae0_a2 layout");
 }
@@ -40,8 +40,8 @@ extern "C" void sub_140e2eae0(GFxFontLib* self, Struct_140e2eae0_a2* movieDef /*
     Arr* impl = (Arr*)self->pImpl;
     if (!impl || !movieDef)
         return;
-    Struct_140e2eae0_v7* unk38 = (Struct_140e2eae0_v7*)movieDef->unk38;
-    void** unk18 = (void**)unk38->unk18;
+    Struct_140e2eae0_v7* unk38 = (Struct_140e2eae0_v7*)movieDef->bindData;
+    void** unk18 = (void**)unk38->resource;
     if (unk18) {
         GFxResource_AddRef_077d0(unk18);
         impl = (Arr*)self->pImpl;
@@ -75,7 +75,7 @@ label15:
     if (unk18)
         GFxResource_Release_07fb0(unk18);
     if (pin) {
-        char* unk10 = (char*)movieDef->unk10;
+        char* unk10 = (char*)movieDef->resourceLib;
         if (unk10)
             (*(void (**)(void*, void*))(*(char**)unk10 + 0x10))(unk10, movieDef);
     }

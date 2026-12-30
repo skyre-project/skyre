@@ -6,7 +6,7 @@ namespace {
 // Struct_1409728c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409728c0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409728c0_self) == 0x10, "Struct_1409728c0_self layout");
 }
@@ -14,9 +14,9 @@ static_assert(sizeof(Struct_1409728c0_self) == 0x10, "Struct_1409728c0_self layo
 namespace {
 // Struct_1409728c0_handleField: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409728c0_handleField {
-    void* unk00;  // 00
+    void* storage;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1409728c0_handleField) == 0x18, "Struct_1409728c0_handleField layout");
@@ -28,10 +28,10 @@ extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 
 extern "C" void sub_1409728c0(Struct_1409728c0_self* self /* src: GUESS (medium) */) {
     try {
-        Struct_1409728c0_handleField* handleField = (Struct_1409728c0_handleField*)&self->unk08;  // src: GUESS (medium) pointer-sized field at +8 holding a handle
-        if (handleField->unk00) {
+        Struct_1409728c0_handleField* handleField = (Struct_1409728c0_handleField*)&self->entries;  // src: GUESS (medium) pointer-sized field at +8 holding a handle
+        if (handleField->storage) {
             BSTArrayHeapAllocator_Deallocate(handleField);
-            handleField->unk10 = 0;  // clears the companion int at +0x10 after release
+            handleField->count = 0;  // clears the companion int at +0x10 after release
         }
         BSTArrayBase_dtor_e0ca0();
         BSTArrayHeapAllocator_dtor();

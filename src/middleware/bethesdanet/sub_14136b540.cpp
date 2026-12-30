@@ -24,9 +24,9 @@ static_assert(offsetof(Struct_14136b540_inner, text) == 0x2B0, "text offset");
 // Struct_14136b540_owner: the object passed in; src: SHAPE (a view, class not known)
 struct Struct_14136b540_owner {
     unsigned char _pad_0[0x23028];
-    Struct_14136b540_inner* inner;  // 23028
+    Struct_14136b540_inner* callback;  // 23028  src: GUESS (medium)
 };
-static_assert(offsetof(Struct_14136b540_owner, inner) == 0x23028, "inner offset");
+static_assert(offsetof(Struct_14136b540_owner, callback) == 0x23028, "inner offset");
 
 // Retail stores the zero again even though it was just read; keep that store.
 static __forceinline void ClearText(Struct_14136b540_text* text) {
@@ -40,7 +40,7 @@ static __forceinline void ClearText(Struct_14136b540_text* text) {
 extern "C" void FixedString_Append_28a50(void* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */);  // 141328a50
 
 extern "C" void sub_14136b540(Struct_14136b540_owner* owner /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_14136b540_inner* inner = owner->inner;
+    Struct_14136b540_inner* inner = owner->callback;
     if (inner->text.unk8 != 0)
         return;
     ClearText(&inner->text);

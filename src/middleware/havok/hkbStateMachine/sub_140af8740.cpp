@@ -6,8 +6,8 @@ namespace {
 // Struct_140af8740_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af8740_self {
     unsigned char _pad_0[0xC0];
-    unsigned char unkC0[0x10];          // C0  src: SHAPE (embedded object: address only)
-    unsigned char unkD0[0x8];           // D0  src: SHAPE (embedded object: address only)
+    unsigned char stateIntervals[0x10];          // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char wildcardIntervals[0x8];           // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af8740_self) == 0xD8, "Struct_140af8740_self layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_140af8740_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af8740_ent {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* transitions;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af8740_ent) == 0x58, "Struct_140af8740_ent layout");
 }
@@ -26,9 +26,9 @@ extern "C" void sub_140af8740(Struct_140af8650* self, float f) {
     unsigned long long idx = (unsigned long long)(self->unk102) >> 1;
     char* tbl = (char*)self->unk90;
     Struct_140af8740_ent* ent = (Struct_140af8740_ent*)((char**)tbl)[idx];
-    void* r8 = ent->unk50;
-    hkbStateMachine_updateTransitionIntervalsForTime_f8650(self, f, r8, ((Struct_140af8740_self*)self)->unkC0);
+    void* r8 = ent->transitions;
+    hkbStateMachine_updateTransitionIntervalsForTime_f8650(self, f, r8, ((Struct_140af8740_self*)self)->stateIntervals);
     void* v = self->unkA0;
     if (v)
-        hkbStateMachine_updateTransitionIntervalsForTime_f8650(self, f, v, ((Struct_140af8740_self*)self)->unkD0);
+        hkbStateMachine_updateTransitionIntervalsForTime_f8650(self, f, v, ((Struct_140af8740_self*)self)->wildcardIntervals);
 }

@@ -4,10 +4,10 @@
 namespace {
 // Struct_140813030_in: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140813030_in {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* navmesh;                        // 00  src: GUESS (medium)
+    unsigned short triangleIndex;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
-    unsigned short unk10;  // 10
+    unsigned short edgeIndex;  // 10  src: GUESS (low)
     unsigned char _pad_12[0x6];
 };
 static_assert(sizeof(Struct_140813030_in) == 0x18, "Struct_140813030_in layout");
@@ -16,7 +16,7 @@ extern "C" unsigned char BSNavmesh_GetCoverData(void* p, unsigned short a, unsig
 
 extern "C" unsigned char* sub_140813030(unsigned char* out /* src: GUESS (medium) */, Struct_140813030_in* in /* src: GUESS (low) */) {
     // Result code is stored in out[0]; out[1] and out[2] are passed to the callee as output buffers.
-    unsigned char result = BSNavmesh_GetCoverData(in->unk00, in->unk08, in->unk10, out + 1, out + 2);  // src: GUESS (medium)
+    unsigned char result = BSNavmesh_GetCoverData(in->navmesh, in->triangleIndex, in->edgeIndex, out + 1, out + 2);  // src: GUESS (medium)
     *out = result;
     out[3] = result == 2;
     if (result < 4)

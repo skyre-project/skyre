@@ -9,7 +9,7 @@ namespace {
 // Struct_140149f20_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140149f20_v2 {
     unsigned char _pad_0[0x10];
-    int unk10;                          // 10
+    int count;                          // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140149f20_v2) == 0x14, "Struct_140149f20_v2 layout");
 }
@@ -50,16 +50,16 @@ extern "C" void sub_140149f20(EffectSetting* self) {
     arrayRoot = (Struct_140149f20_v2*)((void**)self + 0x2D);
     if (((void**)self)[0x2D]) {
         BSTArrayHeapAllocator_Deallocate((void**)arrayRoot);
-        arrayRoot->unk10 = 0;
+        arrayRoot->count = 0;
     }
     TESCondition_ClearAllConditionItems((char*)(void**)self + 0x190);
     TESCondition_dtor((Node**)((char*)(void**)self + 0x190));
     ((ArgFn)BSFixedString_Release)((char*)(void**)self + 0x180);
     if (*(void**)arrayRoot) {
         BSTArrayHeapAllocator_Deallocate((void**)arrayRoot);
-        arrayRoot->unk10 = 0;
+        arrayRoot->count = 0;
     }
-    ((ArgFn)BSTArrayBase_dtor_e0ca0)((char*)&arrayRoot->unk10);
+    ((ArgFn)BSTArrayBase_dtor_e0ca0)((char*)&arrayRoot->count);
     ((ArgFn)BSTArrayHeapAllocator_dtor)(arrayRoot);
     BSSimpleList_dtor_4c550((char*)(void**)self + 0x158);
     BGSKeywordForm_dtor_d8600((char*)(void**)self + 0x40);

@@ -35,7 +35,7 @@ struct MemoryManager;
 namespace {
 // Struct_141244a20_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141244a20_unk00_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char avoidNode[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x1C];
 };
 static_assert(sizeof(Struct_141244a20_unk00_el) == 0x24, "Struct_141244a20_unk00_el layout");
@@ -166,7 +166,7 @@ long long BSPathingRestrictions::Read(PathingStreamLoadGame* src /* src: GUESS (
                     BSTArray_ConstructDefaultItems_bb900(arr, curSize2, wantCount - curSize2);
                 } else if (wantCount >= curSize) {
                     unsigned int addCount = wantCount - curSize;  // src: GUESS (medium)
-                    char* elemPtr = (char*)((Struct_141244a20_unk00_el*)arr->records)[curSize].unk00;  // src: GUESS (medium) first new element
+                    char* elemPtr = (char*)((Struct_141244a20_unk00_el*)arr->records)[curSize].avoidNode;  // src: GUESS (medium) first new element
                     if (wantCount != curSize) {
                         char* fieldPtr = elemPtr + 0x14;  // src: GUESS (low)
                         size_t remaining = addCount;  // src: GUESS (medium)

@@ -17,10 +17,10 @@ namespace {
 // Struct_140c738e0_data: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140c738e0_data {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int memberType;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    int unk18;                          // 18
+    void* typeName;                        // 10  src: GUESS (medium)
+    int tupleCount;                          // 18  src: GUESS (medium)
 };
 }
 
@@ -319,7 +319,7 @@ extern "C" unsigned int sub_140c738e0(PatchManager* patchManager /* src: GUESS (
                 break;
             case 2: {
                 char* d = (char*)act->data;
-                hkDataWorldDict_addClassMember(dict, &handle, *(void**)d, ((Struct_140c738e0_data*)d)->unk08, ((Struct_140c738e0_data*)d)->unk10, ((Struct_140c738e0_data*)d)->unk18, 0);
+                hkDataWorldDict_addClassMember(dict, &handle, *(void**)d, ((Struct_140c738e0_data*)d)->memberType, ((Struct_140c738e0_data*)d)->typeName, ((Struct_140c738e0_data*)d)->tupleCount, 0);
                 break;
             }
             case 3: {

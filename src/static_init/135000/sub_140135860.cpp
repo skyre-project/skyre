@@ -6,8 +6,8 @@ namespace {
 // Struct_140135860_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140135860_p {
     unsigned char _pad_0[0xE0];
-    unsigned char unkE0[0x10];          // E0  src: SHAPE (embedded object: address only)
-    unsigned char unkF0[0x8];           // F0  src: SHAPE (embedded object: address only)
+    unsigned char scrollingLists[0x10];          // E0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of UI_homePage)
+    unsigned char listCount[0x8];           // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140135860_p) == 0xF8, "Struct_140135860_p layout");
 }
@@ -23,11 +23,11 @@ extern "C" long long sub_140135860(UI_homePage* uiHomePage, char flags /* src: G
     UI_homePage* const self_ = (UI_homePage*)((long long)uiHomePage);
     Struct_140135860_p* p = (Struct_140135860_p*)((long long)uiHomePage);
     if (*(long long*)&self_->scrollingLists.data) {
-        BSTArrayHeapAllocator_Deallocate((void**)&p->unkE0);
+        BSTArrayHeapAllocator_Deallocate((void**)&p->scrollingLists);
         *(int*)&self_->scrollingLists.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0((char*)&p->unkF0);
-    BSTArrayHeapAllocator_dtor((char*)&p->unkE0);
+    BSTArrayBase_dtor_e0ca0((char*)&p->listCount);
+    BSTArrayHeapAllocator_dtor((char*)&p->scrollingLists);
     unsigned long long storageBuffer = *(unsigned long long*)&self_->emptyListsBegin;
     if (storageBuffer) {
         if (((self_->emptyListsCapacityEnd - storageBuffer) & 0xFFFFFFFFFFFFFFFCULL) >= 0x1000) {

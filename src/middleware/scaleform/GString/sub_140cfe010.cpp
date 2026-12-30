@@ -10,8 +10,8 @@ namespace {
 // Struct_140cfe010_buffer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfe010_buffer {
     long long size;                    // 00  src: GUESS (low)
-    int unk08;                          // 08
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    int refCount;                          // 08  src: GUESS (medium)
+    unsigned char chars[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cfe010_buffer) == 0x10, "Struct_140cfe010_buffer layout");
 }
@@ -41,14 +41,14 @@ extern "C" __int64 sub_140cfe010(Struct_140cfe3d0* handle /* src: GUESS (medium)
         // allocate a new string block: 0x10 header bytes plus the payload
         buffer = (Struct_140cfe010_buffer*)(*(char* (**)(char*, __int64, int))(*(char**)mem_mgr + 0x50))(mem_mgr, size + 0x10, 0);
         ((char*)buffer)[size + 0xC] = 0;
-        buffer->unk08 = 1;
+        buffer->refCount = 1;
         buffer->size = size;
     } else {
         // empty string uses the shared static buffer, bump its refcount
         _InterlockedExchangeAdd(&g_GString_data, 1);
         buffer = (Struct_140cfe010_buffer*)Scaleform_String_NullData;
     }
-    (*(void (**)(char*, char*, __int64))(*(char**)writer + 8))((char*)writer, (char*)&buffer->unk0C, size);
+    (*(void (**)(char*, char*, __int64))(*(char**)writer + 8))((char*)writer, (char*)&buffer->chars, size);
     handle->unk00 = (__int64)buffer | (*(int*)handle & 3);
     // drop the reference on the old block; free it if this was the last one
     __int64 prev_refs = (unsigned int)_InterlockedExchangeAdd(&((GString__DataDesc*)base_ptr)->RefCount, -1);  // src: GUESS (medium)

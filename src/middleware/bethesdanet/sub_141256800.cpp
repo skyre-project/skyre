@@ -17,9 +17,9 @@ namespace {
 // Struct_141256800_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141256800_self {
     unsigned char _pad_0[0x9];
-    unsigned char unk09;  // 09
+    unsigned char isInitialized;  // 09  src: GUESS (low)
     unsigned char _pad_A[0xBE];
-    void* unkC8;  // C8
+    void* userContentManager;  // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141256800_self) == 0xD0, "Struct_141256800_self layout");
 }
@@ -35,8 +35,8 @@ struct Buf64 {  // (fix 2026-10-27 split-local: retail buf @rsp+0x28 size 0x40 a
 
 extern "C" __int64 sub_141256800(Struct_141256800_self* self, Struct_141256800_obj* obj) {
     __int64 result = -1;
-    if (self->unk09) {
-        void* unkC8 = self->unkC8;
+    if (self->isInitialized) {
+        void* unkC8 = self->userContentManager;
         if (unkC8) {
             Buf64 b;
             __int64& copy = *reinterpret_cast<__int64*>(b.d + 0x38);
@@ -44,7 +44,7 @@ extern "C" __int64 sub_141256800(Struct_141256800_self* self, Struct_141256800_o
             char* unk38 = obj->function;
             if (unk38) {
                 copy = (*(__int64 (**)(void*, void*))(*(char**)unk38))(unk38, &b);
-                unkC8 = self->unkC8;
+                unkC8 = self->userContentManager;
             }
             result = sub_1412beae0(unkC8, &b);
         }

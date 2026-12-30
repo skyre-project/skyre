@@ -4,9 +4,9 @@
 namespace {
 // Struct_14125d6a0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14125d6a0_p {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int entryCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14125d6a0_p) == 0x18, "Struct_14125d6a0_p layout");
@@ -24,8 +24,8 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 
 extern "C" void sub_14125d6a0(Struct_14125d6a0_self* self) {
     Struct_14125d6a0_p* p = (Struct_14125d6a0_p*)&self->unk1C8;
-    if (p->unk00) {
+    if (p->entries) {
         BSTArrayHeapAllocator_Deallocate((void**)p);
-        p->unk10 = 0;
+        p->entryCount = 0;
     }
 }

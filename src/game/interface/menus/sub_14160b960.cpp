@@ -24,9 +24,9 @@ namespace {
 struct Struct_14160b960_self {
     unsigned char _pad_0[0x28];
     long long children;                    // 28  src: GUESS (low)
-    long long unk30;                    // 30
+    long long childrenEnd;                    // 30  src: GUESS (medium)
     unsigned char _pad_38[0x10];
-    long long unk48;  // 48
+    long long viewport;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14160b960_self) == 0x50, "Struct_14160b960_self layout");
 }
@@ -34,10 +34,10 @@ static_assert(sizeof(Struct_14160b960_self) == 0x50, "Struct_14160b960_self layo
 extern "C" void sub_1415e7590(UI_element* self, void* value);
 
 extern "C" unsigned long long sub_14160b960(Struct_14160b960_self* self /* src: GUESS (high) */, long long arg /* src: GUESS (medium) */) {
-    self->unk48 = arg;
+    self->viewport = arg;
     u64 i = 0;  // src: GUESS (high)
     long long children = self->children;  // src: GUESS (medium)
-    unsigned long long count = (self->unk30 - children) >> 3;  // src: GUESS (medium)
+    unsigned long long count = (self->childrenEnd - children) >> 3;  // src: GUESS (medium)
     if (count) {
         do {
             UI_element* child = (UI_element*)*(char**)(children + 8 * i);  // src: GUESS (medium)
@@ -60,7 +60,7 @@ extern "C" unsigned long long sub_14160b960(Struct_14160b960_self* self /* src: 
             }
             children = self->children;
             ++i;
-            count = (self->unk30 - children) >> 3;
+            count = (self->childrenEnd - children) >> 3;
         } while (i < count);
     }
     return count;  // src: GUESS (low)

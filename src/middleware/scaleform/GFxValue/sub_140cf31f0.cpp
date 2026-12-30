@@ -7,9 +7,9 @@
 namespace {
 // Struct_140cf31f0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf31f0_r {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* target;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf31f0_r) == 0x10, "Struct_140cf31f0_r layout");
 }
@@ -24,13 +24,13 @@ extern "C" void* sub_140cf31f0(GRefCountWeakSupportImpl* self) {
         r = (Struct_140cf31f0_r*)obj->vtbl->AllocAutoHeap_E(obj, (char*)self, 0x10, &v);
     }
     if (r) {
-        r->unk00 = 1;
-        r->unk08 = self;
+        r->refCount = 1;
+        r->target = self;
     }
     *(void**)&self->pWeakProxy = r;
     if (r) {
     LABEL_5:
-        ++r->unk00;
+        ++r->refCount;
         return self->pWeakProxy;
     }
     return r;

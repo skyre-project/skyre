@@ -25,7 +25,7 @@ namespace {
 // Struct_140fd9c70_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fd9c70_node {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* item;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd9c70_node) == 0x18, "Struct_140fd9c70_node layout");
 }
@@ -280,7 +280,7 @@ void** BSPortalGraph::Destruct() {
         while (v) {
             Struct_140fd9c70_node* node = (Struct_140fd9c70_node*)v;  // src: GUESS (medium)
             v = (void**)*v;
-            node->unk10 = 0;
+            node->item = 0;
             ((void (*)(char*, unsigned))operator_delete_sized)((char*)node, 0x18);
         }
     }
@@ -314,7 +314,7 @@ void** BSPortalGraph::Destruct() {
         while (v) {
             Struct_140fd9c70_node* node = (Struct_140fd9c70_node*)v;  // src: GUESS (medium)
             v = (void**)*v;
-            node->unk10 = 0;
+            node->item = 0;
             ((void (*)(char*, unsigned))operator_delete_sized)((char*)node, 0x18);
         }
     }
@@ -367,7 +367,7 @@ void** BSPortalGraph::Destruct() {
         while (v) {
             Struct_140fd9c70_node* node = (Struct_140fd9c70_node*)v;  // src: GUESS (medium)
             v = (void**)*v;
-            node->unk10 = 0;
+            node->item = 0;
             ((void (*)(char*, unsigned))operator_delete_sized)((char*)node, 0x18);
         }
     }
@@ -381,7 +381,7 @@ void** BSPortalGraph::Destruct() {
         while (v) {
             Struct_140fd9c70_node* node = (Struct_140fd9c70_node*)v;  // src: GUESS (medium)
             v = (void**)*v;
-            node->unk10 = 0;
+            node->item = 0;
             ((void (*)(char*, unsigned))operator_delete_sized)((char*)node, 0x18);
         }
     }

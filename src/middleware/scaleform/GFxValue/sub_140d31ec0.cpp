@@ -12,9 +12,9 @@ namespace {
 // Struct_140d31ec0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d31ec0_v3 {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* parent;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x20];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char matrix[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d31ec0_v3) == 0x60, "Struct_140d31ec0_v3 layout");
 }
@@ -39,8 +39,8 @@ extern "C" GFxScale9GridInfo* sub_140d31ec0(GFxCharacter* self, float pixelScale
     do {
         if ((*(long long (**)(void*))(*(char**)unk30 + 0x98))(unk30))
             goto found;
-        GMatrix2D_Append(shapeMtx, &unk30->unk58);
-        unk30 = (Struct_140d31ec0_v3*)unk30->unk30;
+        GMatrix2D_Append(shapeMtx, &unk30->matrix);
+        unk30 = (Struct_140d31ec0_v3*)unk30->parent;
     } while (unk30);
     return nullptr;
 found:
@@ -50,7 +50,7 @@ found:
     long long result = (long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0x180, &statId);
     if (result) {
         long long scale9Grid = (*(long long (**)(void*))(*(char**)unk30 + 0x98))(unk30);
-        return (GFxScale9GridInfo*)GFxScale9GridInfo_ctor(result, scale9Grid, &unk30->unk58, shapeMtx, pixelScale, bounds);
+        return (GFxScale9GridInfo*)GFxScale9GridInfo_ctor(result, scale9Grid, &unk30->matrix, shapeMtx, pixelScale, bounds);
     }
     return (GFxScale9GridInfo*)result;
 }

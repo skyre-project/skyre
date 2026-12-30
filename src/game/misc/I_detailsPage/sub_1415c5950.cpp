@@ -18,7 +18,7 @@ namespace {
 struct Struct_1415c5950_itemName {
     Struct_1415c5950_itemName* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c5950_itemName) == 0x20, "Struct_1415c5950_itemName layout");
 }
@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_1415c5950_itemName) == 0x20, "Struct_1415c5950_itemN
 namespace {
 // Struct_1415c5950_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c5950_item {
-    unsigned int unk00;  // 00
+    unsigned int typeId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x3C];
     void* cbObj;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x10];
@@ -39,7 +39,7 @@ namespace {
 // Struct_1415c5950_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c5950_self {
     unsigned char _pad_0[0x60];
-    void* unk60;                        // 60
+    void* pageManager;                        // 60  src: GUESS (medium)
     void* itemName;                        // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c5950_self) == 0x70, "Struct_1415c5950_self layout");
@@ -281,7 +281,7 @@ extern "C" void sub_1415c5950(Struct_1415c5950_self* self /* src: GUESS (medium)
 
     for (uint32_t i = 0; i < g_TESFileContainer_KillAll_BSTArrayBase; ++i) {  // src: GUESS (medium)
         Struct_1415c5950_item* item = (Struct_1415c5950_item*)g_pEntry_3[i];  // src: GUESS (medium)
-        if (item->unk00 == 0xB) {
+        if (item->typeId == 0xB) {
             Struct_1415c5950_listener* cbObj = (Struct_1415c5950_listener*)item->cbObj;  // src: GUESS (medium)
             if (cbObj) {
                 *(uint32_t*)&vecAddr = 0;
@@ -301,7 +301,7 @@ extern "C" void sub_1415c5950(Struct_1415c5950_self* self /* src: GUESS (medium)
         std_string_append_14530(msg.buf, " \"", 2);
 
         const Struct_1415c5950_itemName* itemName = (Struct_1415c5950_itemName*)self->itemName;  // src: GUESS (medium)
-        if ((const uint64_t)itemName->unk18 >= 0x10) {
+        if ((const uint64_t)itemName->capacity >= 0x10) {
             itemName = itemName->next;
         }
         u64 itemLen = -1;  // src: GUESS (medium)
@@ -317,6 +317,6 @@ extern "C" void sub_1415c5950(Struct_1415c5950_self* self /* src: GUESS (medium)
             cstr = (void*)msg.buf[0];
         }
         *(uint8_t*)&vecAddr = 0;
-        UIPageManager_OpenSearchResults(self->unk60, 0, cstr, (void*)vecAddr);
+        UIPageManager_OpenSearchResults(self->pageManager, 0, cstr, (void*)vecAddr);
     }
 }

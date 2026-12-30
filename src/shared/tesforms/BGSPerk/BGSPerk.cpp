@@ -53,11 +53,11 @@ struct BSStringPool__Entry;
 namespace {
 // Struct_140397900_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140397900_node {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned short unk18;  // 18
+    unsigned short functionID;  // 18  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
-    unsigned int unk20;  // 20
+    unsigned int actorValueID;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140397900_node) == 0x28, "Struct_140397900_node layout");
@@ -431,10 +431,10 @@ int BGSPerk::BuildDescriptionString(char* dst /* src: GUESS (medium) */, unsigne
     void* result = descBuf;  // src: GUESS (medium) last ActorValue lookup / strcat status
     char first = 1;  // src: GUESS (high) selects the leading separator
     *dst = 0;
-    for (; node; node = (Struct_140397900_node*)node->unk00) {
-        if (node->unk18 == 0x115) {
+    for (; node; node = (Struct_140397900_node*)node->next) {
+        if (node->functionID == 0x115) {
             // sub_140442fd0 is ActorValueList::GetActorValueName; returns null when the id is unknown
-            result = ActorValueList_GetActorValueName(node->unk20);
+            result = ActorValueList_GetActorValueName(node->actorValueID);
             if (result) {
                 if (first)
                     strcpy_s(dst, 0x104, sRequirementsText);

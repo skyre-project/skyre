@@ -24,9 +24,9 @@ namespace {
 // Struct_140474400_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140474400_mgr {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x180];
     unsigned long long bucketBase;  // 1A0  src: GUESS (low)
 };
@@ -36,8 +36,8 @@ static_assert(sizeof(Struct_140474400_mgr) == 0x1A8, "Struct_140474400_mgr layou
 namespace {
 // Struct_140474400_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140474400_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long creator;           // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140474400_node) == 0x18, "Struct_140474400_node layout");
@@ -143,15 +143,15 @@ void BGSProcedureHoldPositionExecState::LoadGame(BGSLoadGameBuffer* buffer /* sr
         unsigned long long bucketBase = mgr->bucketBase;  // src: GUESS (medium) bucket array
         if (bucketBase) {
             // bucket count is a power of two, so the hash is masked with (count - 1)
-            Struct_140474400_node* node = (Struct_140474400_node*)(bucketBase + 0x18ULL * (unsigned long long)(hash & (mgr->unk0C - 1)));  // src: GUESS (medium) bucket head
+            Struct_140474400_node* node = (Struct_140474400_node*)(bucketBase + 0x18ULL * (unsigned long long)(hash & (mgr->capacity - 1)));  // src: GUESS (medium) bucket head
             if (node->next) {
-                while (node->unk00 != guard.key) {
+                while (node->key != guard.key) {
                     node = (Struct_140474400_node*)node->next;
-                    if ((unsigned long long*)node == (unsigned long long*)mgr->unk18)
+                    if ((unsigned long long*)node == (unsigned long long*)mgr->sentinel)
                         goto LABEL_9;
                 }
                 {
-                    BSTDerivedCreator* entry = (BSTDerivedCreator*)node->unk08;  // src: GUESS (low) matching entry
+                    BSTDerivedCreator* entry = (BSTDerivedCreator*)node->creator;  // src: GUESS (low) matching entry
                     if (entry)
                         handler = (IAIWorldLocation*)entry->CreateImpl();
                 }

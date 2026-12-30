@@ -22,9 +22,9 @@ struct Struct_1402133c0_p {
     unsigned char unk2C[0x4];           // 2C  src: SHAPE (embedded object: address only)
     unsigned char unk30[0x4];           // 30  src: SHAPE (embedded object: address only)
     unsigned char unk34[0xC];           // 34  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned int unk60;                 // 60
+    unsigned char rotationRowX[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotationRowY[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int rotationRowZ;                 // 60  src: GUESS (low)
     unsigned char unk64[0x4];           // 64  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1402133c0_p) == 0x68, "Struct_1402133c0_p layout");
@@ -132,9 +132,9 @@ void* BGSPrimitiveBox::MakeMultiBoundShape(const float* akAngle /* name src: FO4
         M3 m;  // src: GUESS (medium)
         NiMatrix3_FromEulerAnglesXYZ(&m, akAngle[0], akAngle[1], akAngle[2]);
         Struct_1402133c0_p* p = (Struct_1402133c0_p*)obb;  // src: GUESS (high)
-        _mm_storeu_ps((float*)&p->unk40, m.r0);
-        _mm_storeu_ps((float*)&p->unk50, m.r1);
-        p->unk60 = m.r2;
+        _mm_storeu_ps((float*)&p->rotationRowX, m.r0);
+        _mm_storeu_ps((float*)&p->rotationRowY, m.r1);
+        p->rotationRowZ = m.r2;
         res = obb;
     }
     return res;

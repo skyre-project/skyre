@@ -21,7 +21,7 @@ namespace {
 // Struct_1404682f0_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404682f0_DAT_14219e5c0 {
     unsigned char _pad_0[0x160];
-    unsigned int unk160;  // 160
+    unsigned int numPausesGame;  // 160  src: GUESS (low) (field of UI)
 };
 static_assert(sizeof(Struct_1404682f0_DAT_14219e5c0) == 0x164, "Struct_1404682f0_DAT_14219e5c0 layout");
 }
@@ -53,7 +53,7 @@ struct Struct_1404682f0_link {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x4];
-    char unk14;  // 14
+    char isHandled;  // 14  src: GUESS (low)
     unsigned char _pad_15[0x3];
 };
 static_assert(sizeof(Struct_1404682f0_link) == 0x18, "Struct_1404682f0_link layout");
@@ -109,10 +109,10 @@ long long BGSProcedureFind::InitActorLocation(Struct_1404682f0* argBlock /* src:
     Opaque_1404682f0_slot8* slot8 = (Opaque_1404682f0_slot8*)link->unk08;  // src: GUESS (low) (checked for null before the gated path)
     long long firstResult = ((long long (*)(void*, void**))(*(const BGSProcedureFind_vtbl**)this)->InitExecState)(this, (void**)argBlock);  // src: GUESS (medium) (result of the first vtable dispatch, returned on the fallthrough path)
     if (!slot8) {
-        if (((Struct_1404682f0_DAT_14219e5c0*)UI_pInstance)->unk160) {
+        if (((Struct_1404682f0_DAT_14219e5c0*)UI_pInstance)->numPausesGame) {
             Struct_1404682f0_form* form = (Struct_1404682f0_form*)argBlock->unk00;  // src: GUESS (medium) (first entry of the argument block, flags read at +0x20)
             if (!*((char*)form->unk20)) {
-                link->unk14 = 1;  // marks the link as handled before the second dispatch
+                link->isHandled = 1;  // marks the link as handled before the second dispatch
                 return ((long long (*)(void*, void**))(*(const BGSProcedureFind_vtbl**)this)->Process)(this, (void**)argBlock);
             }
         }

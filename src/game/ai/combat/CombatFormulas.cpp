@@ -107,7 +107,7 @@ static_assert(sizeof(Struct_14041f230_attackerSub_unk00) == 0x38, "Struct_14041f
 namespace {
 // Struct_14041f230_attackerSub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14041f230_attackerSub {
-    Struct_14041f230_attackerSub_unk00* unk00;  // 00
+    Struct_14041f230_attackerSub_unk00* attackData;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14041f230_attackerSub) == 0x8, "Struct_14041f230_attackerSub layout");
 }
@@ -412,8 +412,8 @@ float CombatFormulas::CalcBashStagger(ActorValueOwner* attacker /* src: GUESS (m
     }
     Struct_14041f230_attackerSub* attackerSub = (Struct_14041f230_attackerSub*)Actor_GetCurrentAttackData(attackerBase);  // src: GUESS (low)
     float subMultiplier;  // src: GUESS (low)
-    if (attackerSub->unk00)
-        subMultiplier = attackerSub->unk00->unk34;
+    if (attackerSub->attackData)
+        subMultiplier = attackerSub->attackData->unk34;
     else
         subMultiplier = 0.0f;
     float baseA = *(float*)fStaggerAttackBase;  // src: GUESS (low)

@@ -5,7 +5,7 @@ namespace {
 // Struct_14037dcd0_waterBlend: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14037dcd0_waterBlend {
     unsigned char _pad_0[0x8];
-    char unk08;  // 08
+    char isEnabled;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14037dcd0_waterBlend) == 0x9, "Struct_14037dcd0_waterBlend layout");
 }
@@ -20,8 +20,8 @@ extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" char sub_14037dcd0() {
     Struct_14037dcd0_waterBlend* waterBlend = (Struct_14037dcd0_waterBlend*)(*(char**)&ImageSpaceManager_pInstance->BSImagespaceShaderISWaterBlend);  // src: GUESS (medium)
     // Flip the enable byte at +8 of the WaterBlend object.
-    waterBlend->unk08 = (waterBlend->unk08 == 0);
+    waterBlend->isEnabled = (waterBlend->isEnabled == 0);
     waterBlend = (Struct_14037dcd0_waterBlend*)(*(char**)&ImageSpaceManager_pInstance->BSImagespaceShaderISWaterBlend);
-    ConsoleLog_PrintLine(g_pConsoleLog, " WaterBlend is now %s", waterBlend->unk08 ? "ON" : "OFF");
+    ConsoleLog_PrintLine(g_pConsoleLog, " WaterBlend is now %s", waterBlend->isEnabled ? "ON" : "OFF");
     return 1;
 }

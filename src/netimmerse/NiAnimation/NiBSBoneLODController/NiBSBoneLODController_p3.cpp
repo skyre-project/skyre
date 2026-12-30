@@ -37,9 +37,9 @@ static_assert(sizeof(Struct_140febae0_child) == 0xF8, "Struct_140febae0_child la
 namespace {
 // Struct_140febae0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140febae0_entry {
-    void* unk00;  // 00
+    void* nodes;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;  // 0C
+    unsigned int nodeCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140febae0_entry) == 0x10, "Struct_140febae0_entry layout");
 }
@@ -195,9 +195,9 @@ char NiBSBoneLODController::SetBoneLOD(int lodIndex /* src: GUESS (medium) */) {
             unsigned childIdx = 0;  // src: GUESS (low)
             if ((int)i == lodIndex)
                 reachedTarget = true;
-            if (entry->unk0C) {
+            if (entry->nodeCount) {
                 do {
-                    Struct_140febae0_child* child = (Struct_140febae0_child*)*(char**)((char*)entry->unk00 + 8 * childIdx);  // src: GUESS (low)
+                    Struct_140febae0_child* child = (Struct_140febae0_child*)*(char**)((char*)entry->nodes + 8 * childIdx);  // src: GUESS (low)
                     if (child) {
                         unsigned oldFlags = child->flags;  // src: GUESS (low)
                         unsigned newFlags;  // src: GUESS (low)
@@ -208,7 +208,7 @@ char NiBSBoneLODController::SetBoneLOD(int lodIndex /* src: GUESS (medium) */) {
                         child->flags = newFlags;
                     }
                     ++childIdx;
-                } while (childIdx < entry->unk0C);
+                } while (childIdx < entry->nodeCount);
             }
         }
     }

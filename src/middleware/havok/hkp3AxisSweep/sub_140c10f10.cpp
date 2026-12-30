@@ -7,7 +7,7 @@ namespace {
 // Struct_140c10f10_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c10f10_a1 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long firstItem;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c10f10_a1) == 0x18, "Struct_140c10f10_a1 layout");
 }
@@ -52,7 +52,7 @@ extern "C" long long sub_140c10f10(Struct_140c10f10_a1* self /* src: GUESS (medi
     int idx = object->index;
     Struct_140c10f10_v6* newPair = &((Struct_140c10f10_v6*)(*(char**)object))[(long long)idx];
     object->index = idx + 1;
-    newPair->firstItem = self->unk10;
+    newPair->firstItem = self->firstItem;
     long long result = other->unk10;
     newPair->secondItem = result;
     return result;

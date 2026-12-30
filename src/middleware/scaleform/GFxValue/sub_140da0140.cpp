@@ -11,8 +11,8 @@ struct Struct_140da0140_p {
     unsigned char _pad_8[0x18];
     void* unk20;  // 20
     unsigned char _pad_28[0x40];
-    void* unk68;                        // 68
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+    void* targetProxy;                        // 68  src: GUESS (medium)
+    unsigned char prototypeBase[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da0140_p) == 0x78, "Struct_140da0140_p layout");
 }
@@ -29,10 +29,10 @@ extern "C" void* sub_140da0140(Struct_140da0140_p* self, char flags /* src: GUES
     Struct_140da0140_p* p = self;
     p->unk00 = GASPrototype_GASColorObject_GASEnvironment_vftable;
     p->unk20 = GASPrototype_GASColorObject_GASEnvironment_vftable_20;
-    void** sub = (void**)&self->unk70;
+    void** sub = (void**)&self->prototypeBase;
     *sub = GASPrototype_GASColorObject_GASEnvironment_vftable_70;
     GASPrototypeBase_dtor((Rec*)sub);
-    int* rc = (int*)p->unk68;
+    int* rc = (int*)p->targetProxy;
     if (rc) {
         if ((*rc)-- == 1) {
             void* mm = GMemory_pGlobalHeap;

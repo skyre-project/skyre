@@ -58,9 +58,9 @@ struct Opaque_140ac6020_a3;
 namespace {
 // Struct_140ac6020_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ac6020_a4 {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
-    unsigned short unk0C;               // 0C
+    unsigned long long sizeInBytes;           // 00  src: GUESS (medium)
+    unsigned int alignment;                 // 08  src: GUESS (medium)
+    unsigned short layoutFlags;               // 0C  src: GUESS (low)
     unsigned char _pad_E[0x2];
 };
 static_assert(sizeof(Struct_140ac6020_a4) == 0x10, "Struct_140ac6020_a4 layout");
@@ -117,8 +117,8 @@ uint64_t hkTrackerArrayLayoutHandler::calcTypeInfo_140ac6020(void* a2__p, void* 
     Opaque_140ac6020_a2* a2 = (Opaque_140ac6020_a2*)a2__p;
     Opaque_140ac6020_a3* a3 = (Opaque_140ac6020_a3*)a3__p;
     Struct_140ac6020_a4* typeInfo = (Struct_140ac6020_a4*)a4__p;
-    typeInfo->unk00 = 0x10;
-    typeInfo->unk08 = 8;
-    typeInfo->unk0C = 0x101;
+    typeInfo->sizeInBytes = 0x10;
+    typeInfo->alignment = 8;
+    typeInfo->layoutFlags = 0x101;
     return 0;
 }

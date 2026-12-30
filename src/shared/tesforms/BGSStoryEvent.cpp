@@ -28,7 +28,7 @@ namespace {
 // Struct_140532c50_eventOut: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140532c50_eventOut {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int eventIndex;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140532c50_eventOut) == 0x8, "Struct_140532c50_eventOut layout");
 }
@@ -46,9 +46,9 @@ static_assert(sizeof(Struct_140532c50_storyRecord) == 0x10, "Struct_140532c50_st
 namespace {
 // Struct_140532c50_def: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140532c50_def {
-    Struct_140532c50_unk00_el* unk00;  // 00
+    Struct_140532c50_unk00_el* members;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int memberCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140532c50_def) == 0x18, "Struct_140532c50_def layout");
@@ -151,7 +151,7 @@ void BGSStoryEvent::LoadGame(BGSLoadGameBuffer* loadBuf /* src: GUESS (medium) *
 
     BGSStoryEventManager* storyMgr = (BGSStoryEventManager*)BGSStoryEventManager_func();  // src: GUESS (medium)
     unsigned resolvedIdx = storyMgr->GetEventIndex(eventKey);  // src: GUESS (medium)
-    ((Struct_140532c50_eventOut*)eventOut)->unk04 = resolvedIdx;
+    ((Struct_140532c50_eventOut*)eventOut)->eventIndex = resolvedIdx;
 
     BGSStoryEventManager* storyMgrLookup = (BGSStoryEventManager*)BGSStoryEventManager_func();  // src: GUESS (medium)
     Struct_140532c50_storyRecord* storyRecord = (Struct_140532c50_storyRecord*)BGSStoryEventManager_GetEventData(storyMgrLookup, (char*)(uintptr_t)resolvedIdx);  // src: GUESS (low)
@@ -211,7 +211,7 @@ void BGSStoryEvent::LoadGame(BGSLoadGameBuffer* loadBuf /* src: GUESS (medium) *
 
         // Parameter is cleared when its index or type does not match the story record's signature
         Struct_140532c50_def* def = storyRecord->def;  // src: GUESS (low)
-        if (i >= def->unk10 || paramType != def->unk00[i].unk00) {
+        if (i >= def->memberCount || paramType != def->members[i].unk00) {
             *(uint64_t*)(eventOut + 8ULL * i + 8) = 0;
         }
     }

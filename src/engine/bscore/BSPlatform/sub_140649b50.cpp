@@ -6,8 +6,8 @@ namespace {
 // Struct_140649b50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140649b50_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0xC0];          // 08  src: SHAPE (embedded object: address only)
-    unsigned long long unkC8;           // C8
+    unsigned char callback[0xC0];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long requestHandle;           // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140649b50_self) == 0xD0, "Struct_140649b50_self layout");
 }
@@ -54,12 +54,12 @@ struct Func {
 }  // namespace
 
 extern "C" void sub_140649b50(Struct_140649b50_self* self, int arg /* src: GUESS (low) */) {
-    Func* callback = (Func*)&self->unk08;  // src: GUESS (medium)
+    Func* callback = (Func*)&self->callback;  // src: GUESS (medium)
     if (callback->impl) {
         // Mark the slot as consumed before the callback runs.
-        self->unkC8 = ~0ULL;
+        self->requestHandle = ~0ULL;
         Func local(*callback);  // src: GUESS (medium)
         local(arg, 0);
     }
-    self->unkC8 = ~0ULL;
+    self->requestHandle = ~0ULL;
 }

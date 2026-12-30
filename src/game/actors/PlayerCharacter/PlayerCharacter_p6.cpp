@@ -48,7 +48,7 @@ namespace {
 // Struct_140753580_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140753580_a2 {
     unsigned char _pad_0[0x30];
-    Struct_140753580_hk* unk30;  // 30
+    Struct_140753580_hk* rigidBody;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140753580_a2) == 0x38, "Struct_140753580_a2 layout");
 }
@@ -57,7 +57,7 @@ namespace {
 // Struct_140753580_act: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140753580_act {
     unsigned char _pad_0[0x30];
-    Struct_140753580_hk* unk30;  // 30
+    Struct_140753580_hk* rigidBody;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140753580_act) == 0x38, "Struct_140753580_act layout");
 }
@@ -66,7 +66,7 @@ namespace {
 // Struct_140753580_hk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140753580_hk {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* body;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140753580_hk) == 0x20, "Struct_140753580_hk layout");
 }
@@ -593,14 +593,14 @@ void PlayerCharacter::UpdateMouseSprings() {
     bool ok = false;  // src: GUESS (medium)
     if (ref && Elems((char*)this)[0]) {
         Struct_140753580_act* act = (Struct_140753580_act*)*(char**)(Elems((char*)this)[0] + 0x10);
-        Struct_140753580_hk* hk = (Struct_140753580_hk*)(act ? (char*)act->unk30 : 0);
-        if (hk && hk->unk18) {
+        Struct_140753580_hk* hk = (Struct_140753580_hk*)(act ? (char*)act->rigidBody : 0);
+        if (hk && hk->body) {
             ok = true;
             bhkCharacterController* held = (bhkCharacterController*)Actor_GetCharController((char*)this);
             if (held) {
                 Struct_140753580_a2* springEntry = (Struct_140753580_a2*)*(char**)(Elems((char*)this)[0] + 0x10);
-                Struct_140753580_hk* rigidBody = (Struct_140753580_hk*)(springEntry ? (char*)springEntry->unk30 : 0);
-                char* bhk2 = rigidBody ? (char*)rigidBody->unk18 : 0;
+                Struct_140753580_hk* rigidBody = (Struct_140753580_hk*)(springEntry ? (char*)springEntry->rigidBody : 0);
+                char* bhk2 = rigidBody ? (char*)rigidBody->body : 0;
                 if (bhkCharacterController_GetSupportBody((char*)held) == bhk2 && (int)held->supportCount == 1)
                     ok = false;
             }

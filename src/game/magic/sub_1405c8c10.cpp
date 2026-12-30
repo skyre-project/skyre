@@ -10,9 +10,9 @@
 namespace {
 // Struct_1405c8c10_BSPointerHandleManager_5_HandleEntries_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1405c8c10_BSPointerHandleManager_5_HandleEntries_el {
-    unsigned int unk00;  // 00
+    unsigned int handleBits;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    long long unk08;  // 08
+    long long refPointer;  // 08  src: GUESS (medium)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_1405c8c10_newPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405c8c10_newPtr {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -28,7 +28,7 @@ namespace {
 // Struct_1405c8c10_cached: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405c8c10_cached {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int handleRefBits;  // 28  src: GUESS (medium)
 };
 }
 
@@ -61,17 +61,17 @@ extern "C" bool sub_1405c8c10(unsigned* handle /* src: GUESS (medium) */,
     } else {
         unsigned slotIndex = handleVal & 0xfffff;  // src: GUESS (medium)
         cur = *cached;
-        long long slotPtr = ((Struct_1405c8c10_BSPointerHandleManager_5_HandleEntries_el*)BSPointerHandleManager_5_HandleEntries)[(unsigned long long)slotIndex].unk08;  // src: GUESS (medium)
+        long long slotPtr = ((Struct_1405c8c10_BSPointerHandleManager_5_HandleEntries_el*)BSPointerHandleManager_5_HandleEntries)[(unsigned long long)slotIndex].refPointer;  // src: GUESS (medium)
         long long newPtr = slotPtr - 0x20;  // src: GUESS (medium)
         if (slotPtr == 0) newPtr = 0;
         if (cur != newPtr) {
-            if (newPtr != 0) _InterlockedIncrement((long*)&((Struct_1405c8c10_newPtr*)newPtr)->unk28[0]);
+            if (newPtr != 0) _InterlockedIncrement((long*)&((Struct_1405c8c10_newPtr*)newPtr)->refCount[0]);
             *cached = newPtr;
             if (cur != 0) Rel((Struct_1405c8c10_Rel_cur*)cur);
         }
-        unsigned slotWord = *(unsigned*)&((Struct_1405c8c10_BSPointerHandleManager_5_HandleEntries_el*)BSPointerHandleManager_5_HandleEntries)[(unsigned long long)slotIndex].unk00;  // src: GUESS (medium)
+        unsigned slotWord = *(unsigned*)&((Struct_1405c8c10_BSPointerHandleManager_5_HandleEntries_el*)BSPointerHandleManager_5_HandleEntries)[(unsigned long long)slotIndex].handleBits;  // src: GUESS (medium)
         if (((slotWord >> 0x1a) & 1) != 0 && (slotWord & 0x3f00000) == (handleVal & 0x3f00000) &&
-            (((Struct_1405c8c10_cached*)(*cached))->unk28 >> 0xb) == slotIndex)
+            (((Struct_1405c8c10_cached*)(*cached))->handleRefBits >> 0xb) == slotIndex)
             goto end;
         *handle = 0;
         cur = *cached;

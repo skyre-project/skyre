@@ -8,7 +8,7 @@ namespace {
 // Struct_140ad6c00_r9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad6c00_r9 {
     unsigned char _pad_0[0x28];
-    float unk28;  // 28
+    float verticalError;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x5C];
     unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
 };
@@ -25,7 +25,7 @@ extern "C" float sub_140ad6c00(Struct_140ad42b0* self, float errorUpDownBias) {
     Struct_140ad6c00_r9* r9 = (Struct_140ad6c00_r9*)self->legs;
     long long rdx = self->legCount;
     long long r8 = 1;
-    float unk28 = r9->unk28;
+    float unk28 = r9->verticalError;
     float minimumError = unk28;
     if (rdx > r8) {
         long long t = rdx - 1;
@@ -48,7 +48,7 @@ extern "C" float sub_140ad6c00(Struct_140ad42b0* self, float errorUpDownBias) {
             } while (rax);
         }
         if (r8 < rdx) {
-            float* rcx = (float*)&r9->unk28 + 0xC * r8;
+            float* rcx = (float*)&r9->verticalError + 0xC * r8;
             rdx -= r8;
             do {
                 float currentValue = *rcx;

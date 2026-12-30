@@ -171,8 +171,8 @@ struct BGSLoadGameBuffer;
 namespace {
 // Struct_1408849a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408849a0_self {
-    void* unk00;                        // 00
-    float unk08;                        // 08
+    void* aimController;                        // 00  src: GUESS (low)
+    float timer;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408849a0_self) == 0x10, "Struct_1408849a0_self layout");
@@ -395,14 +395,14 @@ void CombatBehaviorFallbackToRanged::LoadGame(BGSLoadGameBuffer* stream /* src: 
     SKD_FN(1408849a0);
     Struct_1408849a0_self* self /* src: GUESS (medium) */ = (Struct_1408849a0_self*)this;
     CombatProjectileAimController* resolved = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
-    NiRefObject* oldRef = (NiRefObject*)self->unk00;  // src: GUESS (medium)
-    if ((char*)self->unk00 != (char*)resolved) {
+    NiRefObject* oldRef = (NiRefObject*)self->aimController;  // src: GUESS (medium)
+    if ((char*)self->aimController != (char*)resolved) {
         if (resolved)
             _InterlockedIncrement((volatile long*)&resolved->_refCount);
-        self->unk00 = resolved;
+        self->aimController = resolved;
         // release the old object; the last reference frees it through its vtable
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             oldRef->DeleteThis();
     }
-    AITimer_LoadGame(&self->unk08, stream);
+    AITimer_LoadGame(&self->timer, stream);
 }

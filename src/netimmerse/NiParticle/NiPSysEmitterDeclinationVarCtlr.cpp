@@ -36,7 +36,7 @@ namespace {
 // Struct_140fae220_listOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fae220_listOwner {
     unsigned char _pad_0[0x168];
-    Struct_140fae220_entry* unk168;  // 168
+    Struct_140fae220_entry* modifierListHead;  // 168  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fae220_listOwner) == 0x170, "Struct_140fae220_listOwner layout");
 }
@@ -130,7 +130,7 @@ bool NiPSysEmitterDeclinationVarCtlr::InterpTargetIsCorrectType(NiObjectNET* lis
     Struct_140fae220_entry* entry;  // src: GUESS (medium) list entry whose data matches this->unk50
     Struct_140fae220_chainPtr* chainPtr;  // src: GUESS (low) result of entry vfunc, walked down a chain
     if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)listOwner)) goto fail;
-    node = listOwner->unk168;
+    node = listOwner->modifierListHead;
     if (!node) goto fail;
     for (;;) {
         entry = node->unk10;

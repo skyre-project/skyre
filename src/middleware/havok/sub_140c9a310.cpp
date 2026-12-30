@@ -7,7 +7,7 @@ namespace {
 // Struct_140c9a310_object_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c9a310_object_el {
     unsigned char _pad_0[0x6];
-    unsigned short unk06;  // 06
+    unsigned short contactPointId;  // 06  src: GUESS (medium)
 };
 }
 
@@ -34,7 +34,7 @@ extern "C" void sub_140c9a310(Struct_140c9a310_a1* object /* src: GUESS (low) */
     unsigned i = 0;
     if (((unsigned char*)object)[2]) {
         do {
-            unsigned short id = ARRAY_ELEMENT(Struct_140c9a310_object_el, object, i)->unk06;
+            unsigned short id = ARRAY_ELEMENT(Struct_140c9a310_object_el, object, i)->contactPointId;
             if (id != 0xFFFF)
                 ((void (*)(void*, unsigned long long, long long))((*(char***)contactMgr)[0x28 / 8]))(contactMgr, id, ctx);
             i++;

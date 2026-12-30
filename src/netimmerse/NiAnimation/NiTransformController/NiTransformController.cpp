@@ -100,10 +100,10 @@ struct Struct_140f69b40_matchedInterp {
     float keyA;                        // 18  src: GUESS (low)
     float keyB;                        // 1C  src: GUESS (low)
     float keyC;                        // 20  src: GUESS (low)
-    float unk24;                        // 24
+    float rotation;                        // 24  src: GUESS (medium)
     unsigned char _pad_28[0xC];
     float keyD;                        // 34  src: GUESS (low)
-    void* unk38;                        // 38
+    void* transformData;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f69b40_matchedInterp) == 0x40, "Struct_140f69b40_matchedInterp layout");
 }
@@ -362,19 +362,19 @@ void NiTransformController::SynchronizePoseInterpolator(char* interp /* src: GUE
     float keyD = target->local.scale;  // src: GUESS (low) (float state copied to interpolator)
 
     if (rot[1] != kFloat_NegMax) {
-        _mm_storeu_ps(&matchedInterp->unk24, _mm_loadu_ps(rot));
-        NiTransformData* ctlrA = (NiTransformData*)matchedInterp->unk38;  // src: GUESS (low) (callee at interpolator+0x38)
+        _mm_storeu_ps(&matchedInterp->rotation, _mm_loadu_ps(rot));
+        NiTransformData* ctlrA = (NiTransformData*)matchedInterp->transformData;  // src: GUESS (low) (callee at interpolator+0x38)
         if (ctlrA)
             ctlrA->ReplaceRotAnim(0, 0, 0);
     }
     if (keyD != kFloat_NegMax) {
-        NiTransformData* ctlrB = (NiTransformData*)matchedInterp->unk38;  // src: GUESS (low) (callee at interpolator+0x38)
+        NiTransformData* ctlrB = (NiTransformData*)matchedInterp->transformData;  // src: GUESS (low) (callee at interpolator+0x38)
         matchedInterp->keyD = keyD;
         if (ctlrB)
             NiTransformData_ReplaceScaleAnim(ctlrB, 0, 0, 0);
     }
     if (keyA != kFloat_NegMax) {
-        NiTransformData* ctlrC = (NiTransformData*)matchedInterp->unk38;  // src: GUESS (low) (callee at interpolator+0x38)
+        NiTransformData* ctlrC = (NiTransformData*)matchedInterp->transformData;  // src: GUESS (low) (callee at interpolator+0x38)
         matchedInterp->keyA = keyA;
         matchedInterp->keyB = keyB;
         matchedInterp->keyC = keyC;

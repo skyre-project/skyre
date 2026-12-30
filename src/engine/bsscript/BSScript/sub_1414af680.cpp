@@ -20,7 +20,7 @@ namespace {
 // Struct_1414af680_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414af680_owner {
     Struct_1414af680_owner_unk00* unk00;  // 00
-    void* unk08;                          // 08
+    void* query;                          // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414af680_owner) == 0x10, "Struct_1414af680_owner layout");
 }
@@ -45,7 +45,7 @@ extern "C" char sub_1414af680(Struct_1414af680_owner* owner /* src: GUESS (low) 
     } else {
         status = storage->Write(4, &value);
     }
-    Opaque_1414af680_ptr1* ptr1 = (Opaque_1414af680_ptr1*)owner->unk08;  // src: GUESS (medium)
+    Opaque_1414af680_ptr1* ptr1 = (Opaque_1414af680_ptr1*)owner->query;  // src: GUESS (medium)
     if (status)
         return 0;
     bool flag = ptr1 != 0;  // src: GUESS (medium)
@@ -60,6 +60,6 @@ extern "C" char sub_1414af680(Struct_1414af680_owner* owner /* src: GUESS (low) 
             return 0;
     }
     if (ptr1)
-        return BSScript_Internal_IFuncCallQuery_WriteQuery((BSScript__Internal__IFuncCallQuery*)owner->unk08, storage, context);
+        return BSScript_Internal_IFuncCallQuery_WriteQuery((BSScript__Internal__IFuncCallQuery*)owner->query, storage, context);
     return 1;
 }

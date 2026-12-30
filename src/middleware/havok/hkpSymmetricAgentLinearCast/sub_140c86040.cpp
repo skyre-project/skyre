@@ -8,8 +8,8 @@ namespace {
 // Struct_140c86040_s_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c86040_s_2 {
     unsigned char _pad_0[0x3020];
-    unsigned char unk3020[0x10];        // 3020  src: SHAPE (embedded object: address only)
-    float unk3030;                      // 3030
+    unsigned char toiNormal[0x10];        // 3020  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float toiTime;                      // 3030  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c86040_s_2) == 0x3034, "Struct_140c86040_s_2 layout");
 }
@@ -36,7 +36,7 @@ extern "C" char DAT_1418ea790[];
 extern "C" char sub_140c86040(long long a1, long long bodyB /* src: GUESS (medium) */, long long bodyA /* src: GUESS (medium) */, long long input /* src: GUESS (medium) */, hkpProcessCollisionOutput* output /* src: GUESS (medium) */) {
     Struct_140c86040_s_2* s = (Struct_140c86040_s_2*)output;
     __m128* oldEnd = *(__m128**)s;
-    float v6 = s->unk3030;
+    float v6 = s->toiTime;
     unsigned char res = hkpCapsuleTriangleAgent_processCollision(a1, bodyA, bodyB, input, output);
     if ((unsigned long long)oldEnd < *(unsigned long long*)s) {
         __m128* cursor = oldEnd + 1;
@@ -47,8 +47,8 @@ extern "C" char sub_140c86040(long long a1, long long bodyB /* src: GUESS (mediu
             res = (unsigned long long)cursor - 0x10;
         } while ((unsigned long long)((char*)cursor - 0x10) < *(unsigned long long*)s);
     }
-    if (v6 != s->unk3030) {
-        *(__m128*)s->unk3020 = _mm_xor_ps(*(__m128*)s->unk3020, *(const __m128*)kMask_SSS0);
+    if (v6 != s->toiTime) {
+        *(__m128*)s->toiNormal = _mm_xor_ps(*(__m128*)s->toiNormal, *(const __m128*)kMask_SSS0);
         unsigned char dl = ((unsigned char*)s)[0x3048];
         unsigned char c = ((unsigned char*)s)[0x304a];
         unsigned char al = ((unsigned char*)s)[0x3049];

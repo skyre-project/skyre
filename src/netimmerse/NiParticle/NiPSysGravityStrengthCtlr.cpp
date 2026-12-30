@@ -15,7 +15,7 @@ namespace {
 // Struct_140fb1260_targetObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fb1260_targetObj {
     unsigned char _pad_0[0x168];
-    void* unk168;  // 168
+    void* modifierListHead;  // 168  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb1260_targetObj) == 0x170, "Struct_140fb1260_targetObj layout");
 }
@@ -132,7 +132,7 @@ bool NiPSysGravityStrengthCtlr::InterpTargetIsCorrectType(NiObjectNET* targetObj
     Struct_140fb1260_rtti* rtti;  // src: GUESS (medium) type info chain, walked via +8 (parent)
     if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)targetObj))
         goto fail;
-    listNode = (Struct_140fb1260_entry*)*(char***)&((Struct_140fb1260_targetObj*)targetObj)->unk168;
+    listNode = (Struct_140fb1260_entry*)*(char***)&((Struct_140fb1260_targetObj*)targetObj)->modifierListHead;
     if (!listNode)
         goto fail;
     // find a list entry whose payload matches this controller's unk50

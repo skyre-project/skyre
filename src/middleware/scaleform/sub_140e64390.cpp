@@ -5,7 +5,7 @@
 namespace {
 // Struct_140e64390_a3_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e64390_a3_el {
-    unsigned char unk00[0x20];  // 00
+    unsigned char path[0x20];  // 00  src: GUESS (medium)
 };
 }
 
@@ -13,7 +13,7 @@ namespace {
 // Struct_140e64390_ent_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e64390_ent_b {
     unsigned char _pad_0[0x20];
-    char** unk20;  // 20
+    char** pages;  // 20  src: GUESS (medium)
 };
 }
 
@@ -21,8 +21,8 @@ namespace {
 // Struct_140e64390_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e64390_ent {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int vertexCount;                 // 08  src: GUESS (medium)
+    unsigned int startVertex;                 // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int style;  // 18  src: GUESS (medium)
 };
@@ -56,11 +56,11 @@ extern "C" long long sub_140e64390(Struct_140e64390_a1* elem /* src: GUESS (low)
         base = 0;
         elem->Style = ent->style;
     }
-    unsigned n = ent->unk08;
+    unsigned n = ent->vertexCount;
     GArrayData_Resize_67f50(&elem->Coords, (unsigned)(2 * n + base));
     for (; i < n; ++i) {
-        unsigned idx = ent->unk0C + i;
-        float* pg = (float*)((((Struct_140e64390_ent_b*)(*(char**)ent))->unk20)[idx >> 8]);
+        unsigned idx = ent->startVertex + i;
+        float* pg = (float*)((((Struct_140e64390_ent_b*)(*(char**)ent))->pages)[idx >> 8]);
         unsigned slot = (idx & 0xff) * 2;
         short* out = (short*)elem->Coords;
         out[(unsigned)(base + 2 * i)] = (short)(int)(scale * pg[slot]);

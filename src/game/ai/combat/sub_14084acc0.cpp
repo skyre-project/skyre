@@ -5,12 +5,12 @@
 namespace {
 // Struct_14084acc0_slots: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14084acc0_slots {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* registrationCaster;                        // 00  src: GUESS (medium) (holds the method table that registers this class)
+    void* registrationMagicItem;                        // 08  src: GUESS (medium) (holds the method table that registers this class)
+    void* registrationShoutItem;                        // 10  src: GUESS (medium) (holds the method table that registers this class)
+    void* registrationStaffItem;                        // 18  src: GUESS (medium) (holds the method table that registers this class)
+    void* registrationPotionItem;                        // 20  src: GUESS (medium) (holds the method table that registers this class)
+    void* registrationScrollItem;                        // 28  src: GUESS (medium) (holds the method table that registers this class)
 };
 static_assert(sizeof(Struct_14084acc0_slots) == 0x30, "Struct_14084acc0_slots layout");
 }
@@ -51,45 +51,45 @@ extern "C" void** sub_14084acc0(Struct_14084acc0_slots* slots /* src: GUESS (med
 
     // Each slot gets its vtable pointer, then the factory is registered in the global map.
     key = CombatMagicCasterCloak_GetObjectType_508f0(slots);  // src: GUESS (low)
-    slots->unk00 = AutoRegisterFactory_int_CombatObject_256_vftable_58;
+    slots->registrationCaster = AutoRegisterFactory_int_CombatObject_256_vftable_58;
     val = (u64)slots;
     BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &key, &val, &tmp);
-    slots->unk00 = AutoRegisterCombatObject_CombatMagicCasterCloak_vftable;
+    slots->registrationCaster = AutoRegisterCombatObject_CombatMagicCasterCloak_vftable;
 
     key = CombatInventoryItemMagicT_GetObjectType_4dc60();
-    slots->unk08 = AutoRegisterFactory_int_CombatObject_256_vftable_59;
-    val = (u64)&slots->unk08;
+    slots->registrationMagicItem = AutoRegisterFactory_int_CombatObject_256_vftable_59;
+    val = (u64)&slots->registrationMagicItem;
     BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &key, &val, &tmp);
-    slots->unk08 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_10;
+    slots->registrationMagicItem = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_10;
 
     key = CombatInventoryItemMagicT_GetObjectType_4f5b0();
-    slots->unk10 = AutoRegisterFactory_int_CombatObject_256_vftable_60;
-    val = (u64)&slots->unk10;
+    slots->registrationShoutItem = AutoRegisterFactory_int_CombatObject_256_vftable_60;
+    val = (u64)&slots->registrationShoutItem;
     BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &key, &val, &tmp);
-    slots->unk10 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_11;
+    slots->registrationShoutItem = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_11;
 
     key = CombatInventoryItemMagicT_GetObjectType_4fe20();
-    slots->unk18 = AutoRegisterFactory_int_CombatObject_256_vftable_61;
-    val = (u64)&slots->unk18;
+    slots->registrationStaffItem = AutoRegisterFactory_int_CombatObject_256_vftable_61;
+    val = (u64)&slots->registrationStaffItem;
     BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &key, &val, &tmp);
-    slots->unk18 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_11;
+    slots->registrationStaffItem = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_11;
 
     key = CombatInventoryItemMagicT_GetObjectType_4e4d0();
-    slots->unk20 = AutoRegisterFactory_int_CombatObject_256_vftable_62;
-    val = (u64)&slots->unk20;
+    slots->registrationPotionItem = AutoRegisterFactory_int_CombatObject_256_vftable_62;
+    val = (u64)&slots->registrationPotionItem;
     BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &key, &val, &tmp);
-    slots->unk20 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_11;
+    slots->registrationPotionItem = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_11;
 
     key = CombatInventoryItemMagicT_GetObjectType_4ed40();
-    slots->unk28 = AutoRegisterFactory_int_CombatObject_256_vftable_63;
-    val = (u64)&slots->unk28;
+    slots->registrationScrollItem = AutoRegisterFactory_int_CombatObject_256_vftable_63;
+    val = (u64)&slots->registrationScrollItem;
     BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &key, &val, &tmp);
 
-    slots->unk00 = AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_vftable;
-    slots->unk08 = AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_vftable_AutoRegisterCombatObject;
-    slots->unk10 = AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_vftable_AutoRegisterCombatObject_2;
-    slots->unk18 = AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_vftable_AutoRegisterCombatObject_3;
-    slots->unk20 = AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_vftable_AutoRegisterCombatObject_4;
-    slots->unk28 = AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_vftable_AutoRegisterCombatObject_5;
+    slots->registrationCaster = AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_vftable;
+    slots->registrationMagicItem = AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_vftable_AutoRegisterCombatObject;
+    slots->registrationShoutItem = AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_vftable_AutoRegisterCombatObject_2;
+    slots->registrationStaffItem = AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_vftable_AutoRegisterCombatObject_3;
+    slots->registrationPotionItem = AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_vftable_AutoRegisterCombatObject_4;
+    slots->registrationScrollItem = AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_vftable_AutoRegisterCombatObject_5;
     return (void**)slots;  // src: GUESS (low)
 }

@@ -14,7 +14,7 @@ namespace {
 // Struct_14123dd40_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14123dd40_cursor {
     unsigned char _pad_0[0x13000];
-    long long unk13000;  // 13000
+    long long next;  // 13000  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14123dd40_cursor) == 0x13008, "Struct_14123dd40_cursor layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_14123dd40_chunk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14123dd40_chunk {
     unsigned char _pad_0[0x13000];
-    long long unk13000;  // 13000
+    long long next;  // 13000  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14123dd40_chunk) == 0x13008, "Struct_14123dd40_chunk layout");
 }
@@ -77,7 +77,7 @@ extern "C" void sub_14123dd40(long long* pool /* src: GUESS (medium) */) {
     }
     if (cursor) {
         do {
-            nextChunk = ((Struct_14123dd40_cursor*)cursor)->unk13000;
+            nextChunk = ((Struct_14123dd40_cursor*)cursor)->next;
             if (cursor == *(long long*)&((Struct_14021eab0*)pool)->tailBlock) {
                 ((Struct_14123dd40_free*)pool)->unk20 = 0;
                 *(long long*)&((Struct_14021eab0*)pool)->readCursor = 0;
@@ -98,7 +98,7 @@ extern "C" void sub_14123dd40(long long* pool /* src: GUESS (medium) */) {
     if (*(long long*)&((Struct_14021eab0*)pool)->freeBlocks) {
         do {
             chunk = (Struct_14123dd40_chunk*)*(long long*)&((Struct_14021eab0*)pool)->freeBlocks;
-            chunkNext = chunk->unk13000;
+            chunkNext = chunk->next;
             Free_e3eb0(pool, chunk);
             *(long long*)&((Struct_14021eab0*)pool)->freeBlocks = chunkNext;
         } while (chunkNext);

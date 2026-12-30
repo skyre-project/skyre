@@ -28,11 +28,11 @@ namespace {
 // Struct_140f71bc0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f71bc0_node {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* controllers;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0xF8];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140f71bc0_node) == 0x128, "Struct_140f71bc0_node layout");
@@ -428,7 +428,7 @@ void NiOldAnimationConverter::RecurseScene(void* kStream__p, void* pkObject__p) 
     Struct_140f71bc0_node* pkObject /* name src: FO4_PDB */ = (Struct_140f71bc0_node*)pkObject__p;
     if (!pkObject) return;
     if (!listHas(vcall10(pkObject), NiAVObject_ms_RTTI)) return;
-    NiTimeControllerRecord* child = (NiTimeControllerRecord*)pkObject->unk18;  // src: GUESS (medium)
+    NiTimeControllerRecord* child = (NiTimeControllerRecord*)pkObject->controllers;  // src: GUESS (medium)
     if (child) {
         do {
             // Capture the sibling link first; the dispatched callees may alter child.
@@ -444,8 +444,8 @@ void NiOldAnimationConverter::RecurseScene(void* kStream__p, void* pkObject__p) 
     }
     if (vcall18(pkObject)) {
         // Second pass: recurse over the child array (count at +0x122, storage at +0x118).
-        for (unsigned int index = 0; index < pkObject->unk122; ++index)  // src: GUESS (medium)
-            NiOldAnimationConverter_RecurseScene(kStream, (Struct_140f71bc0_node*)(*(void**)((char*)pkObject->unk118 + 8 * index)));
+        for (unsigned int index = 0; index < pkObject->childCount; ++index)  // src: GUESS (medium)
+            NiOldAnimationConverter_RecurseScene(kStream, (Struct_140f71bc0_node*)(*(void**)((char*)pkObject->children + 8 * index)));
     }
 }
 

@@ -12,7 +12,7 @@ namespace {
 // Struct_1409cf350_w: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409cf350_w {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* cursor;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409cf350_w) == 0x18, "Struct_1409cf350_w layout");
 }
@@ -49,9 +49,9 @@ extern "C" bool sub_1409cf350(Stream* stream /* src: GUESS (medium) */, Arr* arr
         if (status)
             return success;  // src: GUESS (low)
         Struct_1409cf350_w* w = (Struct_1409cf350_w*)(*(unsigned long long*)&s->streamBuffer);  // src: GUESS (medium) (buffered writer)
-        char* p = w->unk10;  // src: GUESS (medium) (write cursor)
+        char* p = w->cursor;  // src: GUESS (medium) (write cursor)
         *(unsigned int*)p = count;
-        w->unk10 = p + 4;
+        w->cursor = p + 4;
     } else {
         status = (*(int (**)(void*, unsigned long long, unsigned int*))(*(char**)s + 0x28))(stream, 4, &count);
     }
@@ -83,9 +83,9 @@ extern "C" bool sub_1409cf350(Stream* stream /* src: GUESS (medium) */, Arr* arr
                 if (s->useStreamBuffer && (*(unsigned long long*)&s->streamBuffer)) {
                     if (!BSStorage_PrepareStreamBuffer(stream, 4)) {
                         Struct_1409cf350_w* w = (Struct_1409cf350_w*)(*(unsigned long long*)&s->streamBuffer);  // src: GUESS (medium) (buffered writer)
-                        char* p = w->unk10;  // src: GUESS (medium) (write cursor)
+                        char* p = w->cursor;  // src: GUESS (medium) (write cursor)
                         *(unsigned int*)p = key;
-                        w->unk10 = p + 4;
+                        w->cursor = p + 4;
                         wrote = true;
                         goto LABEL_24;
                     }

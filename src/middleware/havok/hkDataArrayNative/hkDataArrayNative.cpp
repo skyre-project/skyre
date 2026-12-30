@@ -6,10 +6,10 @@ namespace {
 // Struct_140c64da0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c64da0_a1 {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long elements;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x4];
-    int unk24;                          // 24
-    int unk28;                          // 28
+    int stride;                          // 24  src: GUESS (medium)
+    int elementType;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140c64da0_a1) == 0x30, "Struct_140c64da0_a1 layout");
@@ -18,9 +18,9 @@ namespace {
 // Struct_140c65160_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c65160_a1 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* elements;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x4];
-    int unk24;                          // 24
+    int stride;                          // 24  src: GUESS (medium)
     int type;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
@@ -33,8 +33,8 @@ static_assert(sizeof(Struct_140c65160_a1) == 0x30, "Struct_140c65160_a1 layout")
 int hkDataArrayNative::asInt_140c64da0(int index /* src: GUESS (high) */) {
     SKD_FN(140c64da0);
     const Struct_140c64da0_a1* self = (const Struct_140c64da0_a1*)this;
-    const char* p = (const char* const)self->unk18 + (const int)self->unk24 * index;
-    switch ((const int)self->unk28) {
+    const char* p = (const char* const)self->elements + (const int)self->stride * index;
+    switch ((const int)self->elementType) {
     case 1:
     case 2:
     case 3:
@@ -64,13 +64,13 @@ float hkDataArrayNative::asReal_140c65160(int index /* src: GUESS (high) */) {
     Struct_140c65160_a1* self = (Struct_140c65160_a1*)this;
     int type = self->type;
     if (type == 0x0B) {
-        int offset = self->unk24 * index;
-        char* data = (char*)self->unk18;
+        int offset = self->stride * index;
+        char* data = (char*)self->elements;
         return *(float*)(data + offset);
     }
     if (type == 0x20) {
-        int offset = self->unk24 * index;
-        char* data = (char*)self->unk18;
+        int offset = self->stride * index;
+        char* data = (char*)self->elements;
         int bits = (int)*(int16_t*)(data + offset) << 16;
         return *(float*)&bits;
     }

@@ -10,8 +10,8 @@ struct Struct_140c07230_a2 {
     unsigned char _pad_0[0x8];
     int unk08;  // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* motion;                        // 10  src: GUESS (medium)
+    void* parent;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c07230_a2) == 0x20, "Struct_140c07230_a2 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140c07230_v5: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c07230_v5 {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* child;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c07230_v5) == 0x30, "Struct_140c07230_v5 layout");
 }
@@ -77,10 +77,10 @@ extern "C" __m128** sub_140c07230(__m128** body /* src: GUESS (medium) */, Struc
             o[9] = srcMotion[9];
             ((int*)&o[10])[0] = ((int*)&srcMotion[10])[0];
             if (bodies) {
-                bodies->unk18 = v6;
-                bodies->unk10 = o;
+                bodies->parent = v6;
+                bodies->motion = o;
             }
-            __m128* nxt = (__m128*)((Struct_140c07230_v5*)current)->unk28;
+            __m128* nxt = (__m128*)((Struct_140c07230_v5*)current)->child;
             v6 = (__m128**)bodies;
             *(__m128**)bodies = nxt;
             o += 11;

@@ -6,7 +6,7 @@ namespace {
 // Struct_140d11940_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d11940_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char userData[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d11940_self) == 0x20, "Struct_140d11940_self layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_140d11940_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d11940_p {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d11940_p) == 0x18, "Struct_140d11940_p layout");
@@ -35,14 +35,14 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char sub_140d11940(GASObject__Watchpoint* self) {
-    GASValue_dtor((char*)((Struct_140d11940_self*)self)->unk18);
+    GASValue_dtor((char*)((Struct_140d11940_self*)self)->userData);
     int callbackFlags = self->Callback_Flags;
     if ((callbackFlags & 2) == 0) {
         Struct_140d11940_p* p = (Struct_140d11940_p*)self->Callback_Function;
         if (p) {
-            int r = p->unk10;
+            int r = p->refCount;
             if (r & 0x3ffffff) {
-                p->unk10 = r - 1;
+                p->refCount = r - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)p);
                 callbackFlags = self->Callback_Flags;
             }

@@ -9,9 +9,9 @@ namespace {
 // Struct_140cbdb30_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cbdb30_e {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* storedAddress;                        // 10  src: GUESS (medium)
     unsigned char unk18;                // 18
-    unsigned char unk19;                // 19
+    unsigned char isStored;                // 19  src: GUESS (low)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_140cbdb30_e) == 0x20, "Struct_140cbdb30_e layout");
@@ -36,8 +36,8 @@ extern "C" unsigned char sub_140cbdb30(Struct_140cbdac0* self /* src: GUESS (med
         Struct_140cbdb30_e* e = &((Struct_140cbdb30_e*)self->unk00)[idx];
         self->entryCount = (int)idx + 1;
         _mm_storeu_si128((__m128i*)e, handle);
-        e->unk10 = pointer;
-        e->unk19 = storeFlag != 0;
+        e->storedAddress = pointer;
+        e->isStored = storeFlag != 0;
         e->unk18 = 0;
         return storeFlag != 0;
     }

@@ -7,7 +7,7 @@ namespace {
 // Struct_140572cc0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140572cc0_a2 {
     unsigned char _pad_0[0x88];
-    char* unk88;  // 88
+    char* downloadDefinition;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140572cc0_a2) == 0x90, "Struct_140572cc0_a2 layout");
 }
@@ -15,10 +15,10 @@ static_assert(sizeof(Struct_140572cc0_a2) == 0x90, "Struct_140572cc0_a2 layout")
 namespace {
 // Struct_140572cc0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140572cc0_a3 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* objectInterface;                        // 00  src: GUESS (medium)
+    unsigned int valueType;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    char* unk10;  // 10
+    char* objectData;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140572cc0_a3) == 0x18, "Struct_140572cc0_a3 layout");
 }
@@ -45,12 +45,12 @@ struct GFxValue {
 
 extern "C" void sub_140572cc0(void* a1, Struct_140572cc0_a2* definition /* src: GUESS (medium) */, Struct_140572cc0_a3* movie /* src: GUESS (medium) */) {
     (void)a1;
-    const char* str = definition->unk88;
+    const char* str = definition->downloadDefinition;
     const char* val = &str_Empty_19;
     if (str) {
         val = str;
     }
     GFxValue v(val);
-    bool resolve = (movie->unk08 & 0x8F) == 8;
-    GFxValue_ObjectInterface_SetMember((void**)movie->unk00, movie->unk10, "downloadDefinition", &v, resolve);
+    bool resolve = (movie->valueType & 0x8F) == 8;
+    GFxValue_ObjectInterface_SetMember((void**)movie->objectInterface, movie->objectData, "downloadDefinition", &v, resolve);
 }

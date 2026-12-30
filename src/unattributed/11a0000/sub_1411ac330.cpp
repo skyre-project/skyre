@@ -6,9 +6,9 @@
 namespace {
 // Struct_1411ac330_bytes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411ac330_bytes {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
+    unsigned char highByte;                // 00  src: GUESS (medium)
+    unsigned char midHighByte;                // 01  src: GUESS (medium)
+    unsigned char midLowByte;                // 02  src: GUESS (medium)
     unsigned char crc;                // 03  src: GUESS (low)
     unsigned char _pad_4[0x4];
 };
@@ -30,9 +30,9 @@ extern "C" long long sub_1411ac330(Struct_141196a30* self /* src: GUESS (high) *
         png_reset_crc(self);
         png_calculate_crc(self, (const unsigned char*)str_IEND, 4);  // CRC over the chunk type
         unsigned int crc = self->crc;  // src: GUESS (high) (CRC stored at +0x238)
-        bytes->unk00 = crc >> 24;
-        bytes->unk01 = crc >> 16;
-        bytes->unk02 = crc >> 8;
+        bytes->highByte = crc >> 24;
+        bytes->midHighByte = crc >> 16;
+        bytes->midLowByte = crc >> 8;
         bytes->crc = crc;
         ret = png_write_data_a1850((char*)self, &zero, 4);  // src: GUESS (low)
         self->flags |= 0x10u;

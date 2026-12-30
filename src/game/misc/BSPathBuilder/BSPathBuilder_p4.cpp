@@ -10,7 +10,7 @@ namespace {
 // Struct_141207430_entries2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141207430_entries2 {
     unsigned char _pad_0[0x2B];
-    unsigned char unk2B;  // 2B
+    unsigned char flags;  // 2B  src: GUESS (medium)
 };
 }
 
@@ -33,7 +33,7 @@ struct NiPoint3;
 namespace {
 // Struct_141207430_unk90_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141207430_unk90_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char pathNode[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x40];
 };
 static_assert(sizeof(Struct_141207430_unk90_el) == 0x48, "Struct_141207430_unk90_el layout");
@@ -76,7 +76,7 @@ char BSPathBuilder::BuildStraightPathForVirtualNodes(unsigned firstIdx /* src: G
             if (store2->virtualNodeCapacity >= 0)
                 entries2 = (char*)store2->virtualNodes;
             // flag bit 2 clear: entry needs its owned sub-object resolved first
-            if ((((Struct_141207430_entries2*)((char*)entries2 + entryOff))->unk2B & 2) == 0) {
+            if ((((Struct_141207430_entries2*)((char*)entries2 + entryOff))->flags & 2) == 0) {
                 unsigned long long resolvedRec = BSPathingLocation_GetBestNavMeshInfo(tmpA);  // src: GUESS (low) owned sub-object handle
                 BSPathingLocation_SetLocation(tmpA, (char*)(resolvedRec + 4));
             }
@@ -99,7 +99,7 @@ char BSPathBuilder::BuildStraightPathForVirtualNodes(unsigned firstIdx /* src: G
                 vec[0] = vecX;
                 vec[1] = vecY;
                 vec[2] = vecZ;
-                BSPathBuilder_ctor_03cd0(((Struct_141207430_unk90_el*)store->pathNodes)[slotIdx].unk00, (void*)payload, (const NiPoint3*)vec);
+                BSPathBuilder_ctor_03cd0(((Struct_141207430_unk90_el*)store->pathNodes)[slotIdx].pathNode, (void*)payload, (const NiPoint3*)vec);
                 BSPathingLocation_dtor_b6ab0((char*)payload);
             }
             BSPathingLocation_dtor_b6ab0((char*)insertedEntry);
@@ -119,7 +119,7 @@ char BSPathBuilder::BuildStraightPathForVirtualNodes(unsigned firstIdx /* src: G
         unsigned count = tailStore->pathNodeCount;  // src: GUESS (medium) element count
         Struct_1411bf0c0* lastSlot;  // src: GUESS (medium) last allocated element or null
         if (count)
-            lastSlot = (Struct_1411bf0c0*)((Struct_141207430_unk90_el*)tailStore->pathNodes)[(unsigned)(count - 1)].unk00;
+            lastSlot = (Struct_1411bf0c0*)((Struct_141207430_unk90_el*)tailStore->pathNodes)[(unsigned)(count - 1)].pathNode;
         else
             lastSlot = 0;
         BSPathingNode_SetActionAtNode(lastSlot, (char*)&((Struct_141204a20_unk10_el_3*)tailBase)[last].unk30[0]);

@@ -91,7 +91,7 @@ namespace {
 // Struct_140677c90_item: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140677c90_item {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESBoundObject)
 };
 }
 
@@ -216,8 +216,8 @@ static_assert(sizeof(Struct_1405d18b0_vt) == 0x10, "Struct_1405d18b0_vt layout")
 namespace {
 // Struct_1405d18b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405d18b0_node {
-    void* unk00;                        // 00
-    Struct_1405d18b0_node* unk08;       // 08
+    void* effect;                        // 00  src: GUESS (medium)
+    Struct_1405d18b0_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d18b0_node) == 0x10, "Struct_1405d18b0_node layout");
 }
@@ -372,8 +372,8 @@ namespace {
 // Struct_140677c90_heldObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140677c90_heldObj {
     unsigned char _pad_0[0x19D];
-    signed char unk19D;                 // 19D
-    unsigned char unk19E;               // 19E
+    signed char weaponType;                 // 19D  src: GUESS (medium)
+    unsigned char weaponFlags;               // 19E  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140677c90_heldObj) == 0x19F, "Struct_140677c90_heldObj layout");
 }
@@ -381,7 +381,7 @@ namespace {
 // Struct_140677c90_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140677c90_p {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* rootNode;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140677c90_p) == 0x10, "Struct_140677c90_p layout");
 }
@@ -533,10 +533,10 @@ namespace {
 // Struct_140679330_refObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140679330_refObj {
     unsigned char _pad_0[0x20];
-    Struct_140679330_unk20* unk20;      // 20
-    long unk28;                         // 28
+    Struct_140679330_unk20* handleRefObject;      // 20  src: GUESS (low)
+    long refCount;                         // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x14];
-    void* unk40;  // 40
+    void* furniture;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140679330_refObj) == 0x48, "Struct_140679330_refObj layout");
 }
@@ -641,11 +641,11 @@ unsigned char Actor::VisitActiveEffects() {
     visitor.flag = 0;
     Struct_1405d18b0_node* list = (Struct_1405d18b0_node*)((void* (*)(void*))(*(const MagicTarget_vtbl**)this)->GetActiveEffectList)(this);  // src: GUESS (medium)
     Struct_1405d18b0_node* node = list;  // src: GUESS (medium)
-    int cont = (list && list->unk00) ? 1 : 0;  // src: GUESS (low)
-    for (; node; node = node->unk08) {
+    int cont = (list && list->effect) ? 1 : 0;  // src: GUESS (low)
+    for (; node; node = node->next) {
         if (cont != 1)
             break;
-        cont = ((MagicTarget__ForEachActiveEffectVisitor*)&visitor)->Accept((ActiveEffect*)node->unk00);
+        cont = ((MagicTarget__ForEachActiveEffectVisitor*)&visitor)->Accept((ActiveEffect*)node->effect);
     }
     return visitor.flag;
 }
@@ -1082,7 +1082,7 @@ void Actor::DropAddOnObjects() {
 
     if (held1 &&
         !ExtraDataList_GetCanNotWear(*(char**)held1->entryData) &&
-        (((Struct_140677c90_item*)held1->item)->unk1A != 0x1A ||
+        (((Struct_140677c90_item*)held1->item)->formType != 0x1A ||
          ((TESBoundObject*)held1->item)->GetPlayable())) {
         Opaque_140677c90_biped1* biped1 = (Opaque_140677c90_biped1*)this->GetBiped1(0);  // src: GUESS (low)
         NiNode* node1 = AIProcess_GetShieldBone(this->currentProcess, (char**)biped1);  // src: GUESS (low)
@@ -1220,7 +1220,7 @@ void Actor::DropAddOnObjects() {
         if (held4) {
             Opaque_140677c90_excludedObj* excludedObj = (Opaque_140677c90_excludedObj*)AIProcess_GetLastBoundWeapon(this->currentProcess);  // src: GUESS (low)
             Struct_140677c90_heldObj* heldObj = (Struct_140677c90_heldObj*)held4->object;  // src: GUESS (low)
-            if ((heldObj->unk19E & 0x28) == 0 &&
+            if ((heldObj->weaponFlags & 0x28) == 0 &&
                 (this->actorState2.weaponState & 0xE0u) >= 0x60 &&
                 !ExtraDataList_GetCanNotWear(*(char**)held4->extraLists) &&
                 (void*)heldObj != excludedObj) {
@@ -1229,8 +1229,8 @@ void Actor::DropAddOnObjects() {
 
                 NiNode* node4;  // src: GUESS (low)
                 if (cellRef.p) {
-                    int kind4 = heldObj->unk19D;  // src: GUESS (low)
-                    Obj* obj4 = (Obj*)((Struct_140677c90_p*)cellRef.p)->unk08;  // src: GUESS (low)
+                    int kind4 = heldObj->weaponType;  // src: GUESS (low)
+                    Obj* obj4 = (Obj*)((Struct_140677c90_p*)cellRef.p)->rootNode;  // src: GUESS (low)
                     Struct_14069e080* key4 = WeaponUtils_GetWeaponHandBoneName(kind4, isLeft);  // src: GUESS (low)
                     node4 = BSUtilities_GetObjectByName(obj4, key4, true);
                 } else {
@@ -1397,7 +1397,7 @@ bool Actor::IsCurrentProcessTargetOfClass(int expectedClass /* src: GUESS (mediu
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, (char**)&resolved);
         Struct_140679330_refObj* refObj = (Struct_140679330_refObj*)resolved;  // src: GUESS (medium)
         if (refObj) {
-            TESFurniture* target = (TESFurniture*)refObj->unk40;  // src: GUESS (medium)
+            TESFurniture* target = (TESFurniture*)refObj->furniture;  // src: GUESS (medium)
             if (TESFurniture_CanSitOn(target)) {
                 classification = 1;
             } else if (TESFurniture_CanSleepOn(target)) {
@@ -1408,9 +1408,9 @@ bool Actor::IsCurrentProcessTargetOfClass(int expectedClass /* src: GUESS (mediu
         }
         if (refObj) {
             // Drop the reference taken by the resolver; free when the count hits zero.
-            long oldRefCount = _InterlockedExchangeAdd(&refObj->unk28, -1);  // src: GUESS (high)
+            long oldRefCount = _InterlockedExchangeAdd(&refObj->refCount, -1);  // src: GUESS (high)
             if (((oldRefCount - 1) & 0x3FF) == 0)
-                ((NiRefObject*)&refObj->unk20)->DeleteThis();  // class: GUESS (confidence: medium) (read, not recorded)
+                ((NiRefObject*)&refObj->handleRefObject)->DeleteThis();  // class: GUESS (confidence: medium) (read, not recorded)
         }
     }
     return classification == expectedClass;  // src: GUESS (low)

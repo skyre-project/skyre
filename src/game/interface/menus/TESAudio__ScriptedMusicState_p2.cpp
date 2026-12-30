@@ -9,9 +9,9 @@
 namespace {
 // Struct_1405ea010_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ea010_arr {
-    int unk00;  // 00
+    int capacity;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ea010_arr) == 0x10, "Struct_1405ea010_arr layout");
 }
@@ -36,7 +36,7 @@ long long TESAudio__ScriptedMusicState::Remove(BGSMusicType* entry /* src: GUESS
     if (count) {
         while (found == 0xFFFFFFFFu) {
             // Inline storage when the flag is clear, otherwise a heap pointer.
-            char* base = (arr->unk00 >= 0) ? (char*)arr->unk08 : (char*)&arr->unk08;  // src: GUESS (medium)
+            char* base = (arr->capacity >= 0) ? (char*)arr->entries : (char*)&arr->entries;  // src: GUESS (medium)
             unsigned cur = i++;  // src: GUESS (high)
             found = (((char**)base)[cur] == (char*)entry) ? cur : 0xFFFFFFFFu;
             if (i >= count) {

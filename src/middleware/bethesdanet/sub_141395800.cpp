@@ -11,12 +11,12 @@ struct Struct_141395800_a1 {
     unsigned char _pad_0[0x40];
     void* mgr;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x48];
-    char* unk90;  // 90
+    char* systemName;  // 90  src: GUESS (medium)
     unsigned char _pad_98[0x8];
-    char* unkA0;  // A0
+    char* systemNameEnd;  // A0  src: GUESS (low)
     unsigned char _pad_A8[0x8];
-    unsigned char unkB0[0x260];         // B0  src: SHAPE (embedded object: address only)
-    unsigned char unk310[0x8];          // 310  src: SHAPE (embedded object: address only)
+    unsigned char systemNameBuffer[0x260];         // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char weakSession[0x8];          // 310  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141395800_a1) == 0x318, "Struct_141395800_a1 layout");
 }
@@ -106,7 +106,7 @@ struct RequestContext {
 
 extern "C" void sub_141395800(Struct_141395800_a1* self /* src: GUESS (medium) */) {
     SharedPtr sp;
-    WeakPtr_Lock_13320(&self->unk310, &sp);
+    WeakPtr_Lock_13320(&self->weakSession, &sp);
     void* p = sp.ptr;
     if (!p) {
         (*(void (**)(char*, uint64_t))(*(uint64_t*)self + 0x28))((char*)self, 0x3000000000002ULL);
@@ -140,9 +140,9 @@ extern "C" void sub_141395800(Struct_141395800_a1* self /* src: GUESS (medium) *
     sp_copy.ctrl = sp.ctrl;
 
     int64_t zero_val = 0;
-    const char* str = self->unk90;
-    if ((const char*)self->unkA0 == str) {
-        str = (char*)&self->unkB0;
+    const char* str = self->systemName;
+    if ((const char*)self->systemNameEnd == str) {
+        str = (char*)&self->systemNameBuffer;
     }
     const char* str_slot = str;
     long long* mgr = (long long*)self->mgr;

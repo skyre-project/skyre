@@ -18,7 +18,7 @@ namespace {
 // Struct_1405479b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405479b0_self {
     unsigned char _pad_0[0x38];
-    Struct_1405479b0_unk38* unk38;  // 38
+    Struct_1405479b0_unk38* graphHolder;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405479b0_self) == 0x40, "Struct_1405479b0_self layout");
 }
@@ -29,7 +29,7 @@ extern "C" unsigned char sub_1405479b0(Struct_1405479b0_self* self /* src: GUESS
     unsigned char result = 0;  // src: GUESS (medium)
     long long refObj = 0;  // src: GUESS (medium)
     try {
-        (*(void (**)(void*, long long*))(self->unk38)->unk10)(&self->unk38, &refObj);
+        (*(void (**)(void*, long long*))(self->graphHolder)->unk10)(&self->graphHolder, &refObj);
         if (refObj) {
             result = AnimationSystemUtils_GetClipInfoFromEvent((void*)refObj, -1, (void*)event, clipInfo);
         }

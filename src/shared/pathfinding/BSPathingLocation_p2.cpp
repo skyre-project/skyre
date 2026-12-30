@@ -121,9 +121,9 @@ namespace {
 // Struct_1411b6df0_req: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b6df0_req {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long buffer;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1411b6df0_req) == 0x20, "Struct_1411b6df0_req layout");
@@ -267,8 +267,8 @@ bool BSPathingLocation::GetNavMeshInfos(void* req__p) {
     Struct_1411b6df0_req* req /* src: GUESS (low) */ = (Struct_1411b6df0_req*)req__p;
     clib::BSPathingLocation* self = owner;  // src: GUESS (medium) (object the function works on)
     Struct_1411b6df0_req* request = req;  // src: GUESS (medium) (request record)
-    if (request->unk08)
-        request->unk18 = 0;  // request is consumed once its flag word is set
+    if (request->buffer)
+        request->count = 0;  // request is consumed once its flag word is set
     if (self->navMeshInfo) {
         BSTScrapArray_Push_b8a50(req, &self->navMeshInfo);
     } else {
@@ -276,7 +276,7 @@ bool BSPathingLocation::GetNavMeshInfos(void* req__p) {
         if (subobj)
             BSTArray_CopyTo_b8840((void*)subobj, req);
     }
-    return request->unk18 != 0;
+    return request->count != 0;
 }
 
 // sub_1411b6e50  name: BSPathingLocation::GetNavMesh  // src: FO4_PDB (order: between 1411b6cf0 and 1411b6ec0; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 87, here 91)

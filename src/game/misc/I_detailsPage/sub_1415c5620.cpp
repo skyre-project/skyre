@@ -6,7 +6,7 @@ namespace {
 // Struct_1415c5620_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c5620_value {
     unsigned char _pad_0[0xDF];
-    char unkDF;  // DF
+    char isDownloading;  // DF  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c5620_value) == 0xE0, "Struct_1415c5620_value layout");
 }
@@ -28,7 +28,7 @@ extern "C" long long I_detailsPage_StartDownload(Struct_1415c6540* self);
 
 extern "C" long long sub_1415c5620(Struct_1415c6540* self /* src: GUESS (high) */) {
     Struct_1415c5620_value* value = (Struct_1415c5620_value*)self->marketplaceItem;  // src: GUESS (low) (pointer at +0x68, later reused as return value)
-    if (!value->unkDF) {
+    if (!value->isDownloading) {
         value = (Struct_1415c5620_value*)I_detailsPage_StartDownload(self);  // src: GUESS (low)
         self->unk20B = 0;
         self->unk92 = 1;

@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1413ad680_holder) == 0x2C8, "Struct_1413ad680_holder
 // Struct_1413ad680_owner: the object that holds the message holder at +0x23028; src: SHAPE (unk<offset>)
 struct Struct_1413ad680_owner {
     unsigned char _pad_0[0x23028];
-    Struct_1413ad680_holder* holder;  // 23028
+    Struct_1413ad680_holder* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413ad680_owner) == 0x23030, "Struct_1413ad680_owner layout");
 }
@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_1413ad680_owner) == 0x23030, "Struct_1413ad680_owner
 extern "C" void FixedString_Append_28a50(char* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */);  // 141328a50
 
 extern "C" void sub_1413ad680(Struct_1413ad680_owner* owner /* src: SHAPE (owner object) */, const char* text /* src: GUESS (high) */) {
-    Struct_1413ad680_holder* holder = owner->holder;
+    Struct_1413ad680_holder* holder = owner->callback;
     if (holder->text.unk8 != 0)
         return;
     holder->text.unk8 = 0;

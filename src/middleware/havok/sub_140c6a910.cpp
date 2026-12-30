@@ -4,9 +4,9 @@
 namespace {
 // Struct_140c6a910_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c6a910_p {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned long long entries;           // 00  src: GUESS (medium)
+    unsigned int count;                 // 08  src: GUESS (medium)
+    unsigned int hashMask;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c6a910_p) == 0x10, "Struct_140c6a910_p layout");
 }
@@ -15,9 +15,9 @@ extern "C" char DAT_1420bce08[];
 
 extern "C" void* sub_140c6a910(Struct_140c6a910_p* self, unsigned int n) {
     Struct_140c6a910_p* p = self;
-    p->unk0C = 0xFFFFFFFF;
-    p->unk00 = 0;
-    p->unk08 = 0;
+    p->hashMask = 0xFFFFFFFF;
+    p->entries = 0;
+    p->count = 0;
     if (n)
         ReserveCapacityPow2(p, hkContainerHeapAllocator_s_alloc, n);
     return p;

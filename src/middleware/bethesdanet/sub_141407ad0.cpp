@@ -11,10 +11,10 @@
 namespace {
 // Struct_141407ad0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141407ad0_a1 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long bufferStart;           // 00  src: GUESS (medium)
+    unsigned long long bufferEnd;           // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long length;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141407ad0_a1) == 0x20, "Struct_141407ad0_a1 layout");
 }
@@ -51,9 +51,9 @@ extern "C" char sub_141407ad0(Struct_141407ad0_a1* self /* src: GUESS (medium) *
     unsigned long long numberChars = *numberText;
     if (numberText[2] == *numberText)
         numberChars = (unsigned long long)(numberText + 4);
-    self->unk18 = 0;
+    self->length = 0;
     ((char*)self)[0x20] = 0;
-    self->unk08 = self->unk00;
+    self->bufferEnd = self->bufferStart;
     char result = bnet_FixedString_Append_00740(self, (void*)numberChars);
     return result;
 }

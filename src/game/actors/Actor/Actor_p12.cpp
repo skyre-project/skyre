@@ -301,7 +301,7 @@ namespace {
 // Struct_1406a56b0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406a56b0_unk00 {
     unsigned char _pad_0[0x98];
-    void* unk98;  // 98
+    void* avoidNodes;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406a56b0_unk00) == 0xA0, "Struct_1406a56b0_unk00 layout");
 }
@@ -311,7 +311,7 @@ struct Struct_1406a56b0_owner;
 namespace {
 // Struct_1406a56b0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a56b0_holder {
-    Struct_1406a56b0_owner* unk00;  // 00
+    Struct_1406a56b0_owner* pathingRequest;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406a56b0_holder) == 0x8, "Struct_1406a56b0_holder layout");
 }
@@ -486,7 +486,7 @@ namespace {
 // Struct_1406a7660_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a7660_entry {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nodeName[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406a7660_entry) == 0x18, "Struct_1406a7660_entry layout");
 }
@@ -494,9 +494,9 @@ namespace {
 // Struct_1406a7660_keyList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406a7660_keyList {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* elements;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int count;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1406a7660_keyList) == 0x30, "Struct_1406a7660_keyList layout");
@@ -1051,12 +1051,12 @@ bool Actor::SetPathfindingGoal(void* holder__p) {
     SKD_FN(1406a56b0);
     Struct_1406a56b0_holder* holder /* src: GUESS (low) */ = (Struct_1406a56b0_holder*)holder__p;
     TagScope_1406a56b0 scope(0x4e);
-    if (holder->unk00 != nullptr && this->currentProcess != 0) {
-        RC* replacement = (RC*)((Struct_1406a56b0_unk00*)holder->unk00)->unk98;  // src: GUESS (medium) (preloaded current object)
+    if (holder->pathingRequest != nullptr && this->currentProcess != 0) {
+        RC* replacement = (RC*)((Struct_1406a56b0_unk00*)holder->pathingRequest)->avoidNodes;  // src: GUESS (medium) (preloaded current object)
         AIProcess_AddAvoidNodesForActor(this->currentProcess, this, &replacement);
         RC* newRef = replacement;  // src: GUESS (medium) (replacement after lookup)
         if (newRef) _InterlockedIncrement(&newRef->rc);
-        Struct_1406a56b0_owner* owner = holder->unk00;  // src: GUESS (medium) (object whose [0x98] slot is refreshed)
+        Struct_1406a56b0_owner* owner = holder->pathingRequest;  // src: GUESS (medium) (object whose [0x98] slot is refreshed)
         RC* oldRef = (RC*)owner->ref;  // src: GUESS (medium) (previously cached object)
         if (oldRef != newRef) {
             if (newRef) _InterlockedIncrement(&newRef->rc);
@@ -1417,9 +1417,9 @@ char Actor::ApplyScaleToNamedNodes(NiObjectNET* container /* src: GUESS (low) */
     float scale = self->GetScale();  // src: GUESS (medium) (GetScale)
     if (!node || !keyList)
         return 0;
-    for (unsigned i = 0; i < keyList->unk28; i++) {  // src: GUESS (medium) (loop index over key list)
-        Struct_1406a7660_entry* entry = (Struct_1406a7660_entry*)((char**)keyList->unk18)[(size_t)i];  // src: GUESS (low)
-        NiAVObject* hit = node->GetObjectByName(&entry->unk10);  // src: GUESS (low)
+    for (unsigned i = 0; i < keyList->count; i++) {  // src: GUESS (medium) (loop index over key list)
+        Struct_1406a7660_entry* entry = (Struct_1406a7660_entry*)((char**)keyList->elements)[(size_t)i];  // src: GUESS (low)
+        NiAVObject* hit = node->GetObjectByName(&entry->nodeName);  // src: GUESS (low)
         if (hit)
             bhkRagdollInstance_ScaleRagdoll(entry, hit, scale);
     }

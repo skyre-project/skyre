@@ -13,8 +13,8 @@ struct Struct_140502800_head;
 namespace {
 // Struct_140502800_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140502800_head {
-    Struct_140502800_head* unk00;       // 00
-    Struct_140502800_head* unk08;       // 08
+    Struct_140502800_head* next;       // 00  src: GUESS (low)
+    Struct_140502800_head* prev;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140502800_head) == 0x10, "Struct_140502800_head layout");
 }
@@ -42,14 +42,14 @@ extern "C" void sub_140502800(void*** listHeadRef /* src: GUESS (medium) */) noe
     Struct_140502800_head** head = (Struct_140502800_head**)listHeadRef;
     // Clear: frees every node except the sentinel, then closes the ring again
     if (*head) {
-        Struct_140502800_head* node = (Struct_140502800_head*)(*head)->unk00;
+        Struct_140502800_head* node = (Struct_140502800_head*)(*head)->next;
         while (node != *head) {
-            Struct_140502800_head* next = (Struct_140502800_head*)node->unk00;
+            Struct_140502800_head* next = (Struct_140502800_head*)node->next;
             ScrapFree_140502800(node);
             node = next;
         }
-        (*head)->unk08 = *head;
-        (*head)->unk00 = *head;
+        (*head)->prev = *head;
+        (*head)->next = *head;
     }
     // destructor tail: the sentinel goes back to the scrap heap and the list head is cleared
     if (*head) {

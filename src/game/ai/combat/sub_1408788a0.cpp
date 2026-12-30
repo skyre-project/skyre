@@ -6,9 +6,9 @@ namespace {
 // Struct_1408788a0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408788a0_self {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long storage;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408788a0_self) == 0x20, "Struct_1408788a0_self layout");
 }
@@ -22,12 +22,12 @@ extern "C" void sub_1408788a0(ScrapArray* self /* src: GUESS (medium) */) {
     try {
         void* fieldAt18;  // src: GUESS (low)
         // A non-null qword at +0x8 means the array is live; reset its count at +0x18.
-        if (((Struct_1408788a0_self*)self)->unk08) {
+        if (((Struct_1408788a0_self*)self)->storage) {
             BSScrapArrayAllocator_Deallocate(self);
-            fieldAt18 = ((Struct_1408788a0_self*)self)->unk18;
+            fieldAt18 = ((Struct_1408788a0_self*)self)->count;
             *(unsigned*)fieldAt18 = 0;
         } else {
-            fieldAt18 = ((Struct_1408788a0_self*)self)->unk18;
+            fieldAt18 = ((Struct_1408788a0_self*)self)->count;
         }
         BSTArrayBase_dtor_e0ca0(fieldAt18);
     } catch (...) {

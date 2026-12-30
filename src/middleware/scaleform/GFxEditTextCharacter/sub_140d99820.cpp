@@ -22,7 +22,7 @@ namespace {
 // Struct_140d99820_unk118: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d99820_unk118 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long styledText;  // 10  src: GUESS (medium)
 };
 }
 
@@ -154,9 +154,9 @@ extern "C" long long sub_140d99820(GFxEditTextCharacter* self /* src: GUESS (hig
             GFxTextParagraphFormat_FreeTabStops(&tmpParams2);
         }
     }
-    GFxStyledText* obj = (GFxStyledText*)((Struct_140d99820_unk118*)self->textDocView)->unk10;
+    GFxStyledText* obj = (GFxStyledText*)((Struct_140d99820_unk118*)self->textDocView)->styledText;
     GFxStyledText_SetDefaultTextFormat_45180((long long)obj, &effect);
-    GFxStyledText_SetDefaultParagraphFormat_450a0(((Struct_140d99820_unk118*)self->textDocView)->unk10, &params);
+    GFxStyledText_SetDefaultParagraphFormat_450a0(((Struct_140d99820_unk118*)self->textDocView)->styledText, &params);
     GFxTextParagraphFormat_FreeTabStops(&params);
     DestroyT(&effect);
     return 0;

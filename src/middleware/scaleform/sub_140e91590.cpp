@@ -6,7 +6,7 @@ namespace {
 // Struct_140e91590_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e91590_v4 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int vertex;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140e91590_v4) == 0x18, "Struct_140e91590_v4 layout");
@@ -16,7 +16,7 @@ namespace {
 // Struct_140e91590_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e91590_v5 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int vertex;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140e91590_v5) == 0x18, "Struct_140e91590_v5 layout");
@@ -31,13 +31,13 @@ extern "C" long long sub_140e91590(GTessellator* self, unsigned int below, unsig
     if (chainBelow) {
         if (!chainAbove)
             goto LABEL_11;
-        if (chainBelow->unk10 == chainAbove->unk10)
+        if (chainBelow->vertex == chainAbove->vertex)
             return 0;
     }
-    if (chainAbove && chainAbove->unk10 == vertex)
+    if (chainAbove && chainAbove->vertex == vertex)
         return 2;
 LABEL_11:
-    if (chainBelow && chainBelow->unk10 == vertex)
+    if (chainBelow && chainBelow->vertex == vertex)
         return 3;
     return 0;
 }

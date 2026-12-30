@@ -9,7 +9,7 @@ namespace {
 // Struct_140887cf0_member0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140887cf0_member0 {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140887cf0_member0) == 0x10, "Struct_140887cf0_member0 layout");
@@ -38,7 +38,7 @@ extern "C" void sub_140887cf0(Struct_140887cf0_owner* owner /* src: GUESS (mediu
         // Drop the ref on owner[0]; the last release calls its deleting-destructor slot with -1.
         Struct_140887cf0_member0* member0 = (Struct_140887cf0_member0*)owner->unk00;  // src: GUESS (low)
         if (member0) {
-            long prevRefs = _InterlockedExchangeAdd((volatile long*)&member0->unk08, -1);  // src: GUESS (high)
+            long prevRefs = _InterlockedExchangeAdd((volatile long*)&member0->refCount, -1);  // src: GUESS (high)
             if (prevRefs == 1) {
                 ((PolymorphicObject*)member0)->DeletingDtor(1);
             }

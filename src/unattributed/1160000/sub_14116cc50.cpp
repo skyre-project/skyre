@@ -14,7 +14,7 @@ namespace {
 // Struct_14116cc50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14116cc50_self {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* sharedRef;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
     void* context;                        // 18  src: GUESS (low)
 };
@@ -32,7 +32,7 @@ extern "C" void* sub_14116cc50(Struct_14116cc50_self* self /* src: GUESS (medium
         RefCountImpl_AddRef(first);
         first = (GRefCountImplCore*)handle_pair->unk00;
     }
-    self->unk08 = first;
+    self->sharedRef = first;
     Opaque_14116cc50_second* second = (Opaque_14116cc50_second*)handle_pair->unk08;  // src: GUESS (medium)
     self->unk10 = second;
     self->context = ctx;

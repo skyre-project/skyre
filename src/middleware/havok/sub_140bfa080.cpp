@@ -6,7 +6,7 @@ namespace {
 // Struct_140bfa080_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bfa080_data_el {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C
+    unsigned char capacityAndFlags[0x4];  // 0C  src: GUESS (medium)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 struct Struct_140bfa080_self {
     unsigned char _pad_0[0x10];
     void* threadIdsSharingCaches;                        // 10
-    int unk18;                          // 18
+    int count;                          // 18  src: GUESS (medium)
     int capacityAndFlags;                          // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bfa080_self) == 0x20, "Struct_140bfa080_self layout");
@@ -28,10 +28,10 @@ extern "C" char DAT_1420bce08[];
 extern "C" void sub_140bfa080(Struct_140bfa080_self* cacheSet /* src: GUESS (medium) */) {
     Struct_140bfa080_self* self = cacheSet;
     char* data = (char*)self->threadIdsSharingCaches;
-    int i = self->unk18 - 1;
+    int i = self->count - 1;
     long long idx = i;
     if (i >= 0) {
-        char* e = (char*)&((Struct_140bfa080_data_el*)data)[idx].unk0C[0];
+        char* e = (char*)&((Struct_140bfa080_data_el*)data)[idx].capacityAndFlags[0];
         do {
             int f = *(int*)e;
             *(int*)(e - 4) = 0;
@@ -48,7 +48,7 @@ extern "C" void sub_140bfa080(Struct_140bfa080_self* cacheSet /* src: GUESS (med
         } while (idx >= 0);
     }
     int capacityAndFlags = self->capacityAndFlags;
-    self->unk18 = 0;
+    self->count = 0;
     if (capacityAndFlags >= 0) {
         void** vt = *(void***)hkContainerHeapAllocator_s_alloc;
         ((void (*)(void*, void*, unsigned))vt[4])(

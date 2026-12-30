@@ -8,9 +8,9 @@ namespace {
 // Struct_140a0c100_unk30: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a0c100_unk30 {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long boolParamType;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;  // 28
+    unsigned long long lastParamType;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a0c100_unk30) == 0x30, "Struct_140a0c100_unk30 layout");
 }
@@ -21,7 +21,7 @@ struct Struct_140a36160_self {
     char* unk00;  // 00
     unsigned char _pad_8[0x20];
     long long _retType;                    // 28
-    char* unk30;                        // 30
+    char* paramTypes;                        // 30  src: GUESS (medium)
     unsigned char _pad_38[0x18];
     long long stub;  // 50
 };
@@ -32,7 +32,7 @@ namespace {
 // Struct_140a0c100_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a0c100_handle {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long formParamType;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a0c100_handle) == 0x10, "Struct_140a0c100_handle layout");
 }
@@ -62,16 +62,16 @@ NativeFunction3* NativeFunction3::Construct(long long name /* src: GUESS (medium
     *tlsTag = 0x14;
     self_->unk28 = 0;
     Struct_140a0c100_handle* handle = (Struct_140a0c100_handle*)self_->unk30;  // src: GUESS (low)
-    handle->unk08 = *BSScript_TypeTraits_TESForm_QTypeInfo(&argPtr, (BSScript__IVirtualMachine*)*argPtr);
+    handle->formParamType = *BSScript_TypeTraits_TESForm_QTypeInfo(&argPtr, (BSScript__IVirtualMachine*)*argPtr);
     {
         unsigned long long typeTag = 0;
         *(unsigned*)&typeTag = 5;
-        ((Struct_140a0c100_unk30*)self_->unk30)->unk18 = typeTag;
+        ((Struct_140a0c100_unk30*)self_->unk30)->boolParamType = typeTag;
     }
     {
         unsigned long long typeTag = 0;
         *(unsigned*)&typeTag = 5;
-        ((Struct_140a0c100_unk30*)self_->unk30)->unk28 = typeTag;
+        ((Struct_140a0c100_unk30*)self_->unk30)->lastParamType = typeTag;
     }
     *tlsTag = savedTag;
     return thisObj;  // src: GUESS (low)
@@ -92,17 +92,17 @@ NativeFunction3* NativeFunction3::Construct_TESFaction(long long funcName /* src
     unsigned savedTag = *tlsTag;  // src: GUESS (medium)
     *tlsTag = 0x14;
     self->_retType = 0;
-    Struct_140a0c100_handle* subObj = (Struct_140a0c100_handle*)self->unk30;  // src: GUESS (low)
-    subObj->unk08 = *BSScript_TypeTraits_TESFaction_QTypeInfo(&argRef, (BSScript__IVirtualMachine*)*argRef);
+    Struct_140a0c100_handle* subObj = (Struct_140a0c100_handle*)self->paramTypes;  // src: GUESS (low)
+    subObj->formParamType = *BSScript_TypeTraits_TESFaction_QTypeInfo(&argRef, (BSScript__IVirtualMachine*)*argRef);
     {
         unsigned long long value = 0;  // src: GUESS (low)
         *(unsigned*)&value = 5;
-        ((Struct_140a0c100_unk30*)self->unk30)->unk18 = value;
+        ((Struct_140a0c100_unk30*)self->paramTypes)->boolParamType = value;
     }
     {
         unsigned long long value = 0;  // src: GUESS (low)
         *(unsigned*)&value = 5;
-        ((Struct_140a0c100_unk30*)self->unk30)->unk28 = value;
+        ((Struct_140a0c100_unk30*)self->paramTypes)->lastParamType = value;
     }
     *tlsTag = savedTag;
     return thisObj;  // src: GUESS (low)

@@ -10,7 +10,7 @@ namespace {
 // Struct_140a6b9c0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a6b9c0_elem {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char contentId[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a6b9c0_elem) == 0x50, "Struct_140a6b9c0_elem layout");
 }
@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_140a6b9c0_elem) == 0x50, "Struct_140a6b9c0_elem layo
 namespace {
 // Struct_140a6b9c0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a6b9c0_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char contentId[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x20];
 };
 static_assert(sizeof(Struct_140a6b9c0_data_el) == 0x28, "Struct_140a6b9c0_data_el layout");
@@ -123,7 +123,7 @@ extern "C" void sub_140a6b9c0(Struct_140a67fa0* self /* src: GUESS (medium) */) 
     unsigned count = self->entryCount;  // src: GUESS (medium)
     for (unsigned i = 0; i < count; ++i) {  // src: GUESS (high)
         Struct_140a6b9c0_elem* elem = (Struct_140a6b9c0_elem*)((char**)*(void**)&self->entries)[i];  // src: GUESS (medium)
-        BSPlatform_ContentId_ContentId_Copy(&scratch.rec, &elem->unk48);
+        BSPlatform_ContentId_ContentId_Copy(&scratch.rec, &elem->contentId);
         if (BSPlatform_ContentId_IsSet_AndRelease(&scratch.rec)) {
             Struct_140a6b9c0_item* item = (Struct_140a6b9c0_item*)((char**)*(void**)&self->entries)[i];  // src: GUESS (medium)
             Rec copy;  // src: GUESS (medium)
@@ -147,7 +147,7 @@ extern "C" void sub_140a6b9c0(Struct_140a67fa0* self /* src: GUESS (medium) */) 
             unsigned slot = BSTArrayBase_AddUninitialized(&records.size, &allocFunc, records.cap, 0x28);  // src: GUESS (medium)
             allocFunc.vtbl = vtbl_1417e1408;
 
-            BSPlatform_ContentId_ContentId_Copy(((Struct_140a6b9c0_data_el*)records.data)[slot].unk00, &copy);
+            BSPlatform_ContentId_ContentId_Copy(((Struct_140a6b9c0_data_el*)records.data)[slot].contentId, &copy);
             BSPlatform_ContentId_dtor(&copy);
         }
         count = self->entryCount;

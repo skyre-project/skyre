@@ -8,7 +8,7 @@ namespace {
 // Struct_141351950_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141351950_a1 {
     unsigned char _pad_0[0x21FB8];
-    unsigned char unk21FB8[0x8];  // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned char jsonWriter[0x8];  // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141351950_a1) == 0x21FC0, "Struct_141351950_a1 layout");
 }
@@ -92,7 +92,7 @@ struct TempStr {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141351950(Struct_141351950_a1* writer /* src: GUESS (medium) */, Struct_141351950_a2* object /* src: GUESS (low) */) {
-    char* unk21FB8 = (char*)&writer->unk21FB8;
+    char* unk21FB8 = (char*)&writer->jsonWriter;
     JsonWriter_BeginObject(unk21FB8);
 
     void* unk00 = object->note;

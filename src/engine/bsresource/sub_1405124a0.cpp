@@ -31,9 +31,9 @@ static_assert(sizeof(Struct_1405124a0_queue) == 0xC8, "Struct_1405124a0_queue la
 namespace {
 // Struct_1405124a0_dispatchCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405124a0_dispatchCtx {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* owner;                        // 00  src: GUESS (low)
+    void* notifyTarget;                        // 08  src: GUESS (medium)
+    int processedCount;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1405124a0_dispatchCtx) == 0x18, "Struct_1405124a0_dispatchCtx layout");
@@ -115,11 +115,11 @@ extern "C" void sub_1405124a0(Struct_1405124a0_queue* queue /* src: GUESS (mediu
         while (item) {
             Struct_1405124a0_item* nextItem = (Struct_1405124a0_item*)item->nextItem;
             item->nextItem = 0;
-            BSResource_ReleaseQueueEntryRef(dispatcher->unk00, item);
-            LoadNotifyTarget_1405124a0* target = (LoadNotifyTarget_1405124a0*)dispatcher->unk08;
+            BSResource_ReleaseQueueEntryRef(dispatcher->owner, item);
+            LoadNotifyTarget_1405124a0* target = (LoadNotifyTarget_1405124a0*)dispatcher->notifyTarget;
             if (target)
                 target->Notify();
-            ++dispatcher->unk10;
+            ++dispatcher->processedCount;
             item = nextItem;
         }
     }

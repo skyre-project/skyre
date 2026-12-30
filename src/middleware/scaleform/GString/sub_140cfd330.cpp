@@ -12,7 +12,7 @@ namespace {
 // Struct_140cfd330_oldBuf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfd330_oldBuf {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cfd330_oldBuf) == 0xC, "Struct_140cfd330_oldBuf layout");
 }
@@ -21,8 +21,8 @@ namespace {
 // Struct_140cfd330_newBuf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfd330_newBuf {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    int refCount;                          // 08  src: GUESS (medium)
+    unsigned char chars[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cfd330_newBuf) == 0x10, "Struct_140cfd330_newBuf layout");
 }
@@ -55,18 +55,18 @@ extern "C" __int64 sub_140cfd330(__int64* handle /* src: GUESS (medium) */, GStr
     if (srcLen) {
         newBuf = (Struct_140cfd330_newBuf*)(*(void* (**)(void*, size_t, int))(*(char**)heap + 0x50))(heap, srcLen + 0x10, 0);
         ((char*)newBuf)[srcLen + 0xc] = 0;
-        newBuf->unk08 = 1;
+        newBuf->refCount = 1;
         *(size_t*)newBuf = srcLen;
     } else {
         // Empty string: share the static empty buffer and take a reference on it.
         _InterlockedExchangeAdd((volatile long*)g_GString_data, 1);
         newBuf = (Struct_140cfd330_newBuf*)Scaleform_String_NullData;
     }
-    crt_memcpy(&newBuf->unk0C, srcChars, srcLen);
+    crt_memcpy(&newBuf->chars, srcChars, srcLen);
     // Publish the new buffer while keeping the tag bits of the old handle.
     *handle = (__int64)newBuf | (__int64)(*(unsigned int*)handle & 3u);
     // Drop our reference on the old buffer; free it when the count hits zero.
-    __int64 prevRefs = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldBuf->unk08, -1);  // src: GUESS (medium)
+    __int64 prevRefs = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldBuf->refCount, -1);  // src: GUESS (medium)
     if ((unsigned int)prevRefs == 1)
         return ((__int64 (*)(void*, char*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (char*)oldBuf);
     return prevRefs;  // src: GUESS (low)

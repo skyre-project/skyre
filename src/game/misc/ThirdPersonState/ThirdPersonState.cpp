@@ -26,7 +26,7 @@
 namespace {
 // Struct_1408fdd20_self_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408fdd20_self_b {
-    char* unk00;                        // 00
+    char* camera;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -89,7 +89,7 @@ struct Opaque_1408fdd20_o;
 namespace {
 // Struct_1408fdd20_obj1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408fdd20_obj1 {
-    void* unk00;  // 00
+    void* eventName;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408fdd20_obj1) == 0x8, "Struct_1408fdd20_obj1 layout");
 }
@@ -483,11 +483,11 @@ char ThirdPersonState::ProcessButton(float* ctx /* src: GUESS (low) */) {
     } else if (timerA != 0.0f && ((ButtonEvent*)ctx)->heldDownSecs == 0.0f) {
         UserEvents* gPlayer = g_pUserEvents;  // src: GUESS (medium) reloaded global camera
         Struct_1408fdd20_obj1* obj1 = (Struct_1408fdd20_obj1*)((ButtonEvent*)ctx)->QUserEvent();  // src: GUESS (low) object from ctx vtable
-        bool isMatch = obj1->unk00 == (void*)gPlayer->zoomIn.data;  // src: GUESS (low) vtable match flag
+        bool isMatch = obj1->eventName == (void*)gPlayer->zoomIn.data;  // src: GUESS (low) vtable match flag
         if (!isMatch) {
             gPlayer = g_pUserEvents;
             Struct_1408fdd20_obj1* obj2 = (Struct_1408fdd20_obj1*)((ButtonEvent*)ctx)->QUserEvent();  // src: GUESS (low) second object
-            isMatch = obj2->unk00 == (void*)gPlayer->zoomOut.data;
+            isMatch = obj2->eventName == (void*)gPlayer->zoomOut.data;
         }
         if (isMatch) {
             PlayerControls* actorRef = PlayerControls_pInstance;  // src: GUESS (low) actor-like global
@@ -495,7 +495,7 @@ char ThirdPersonState::ProcessButton(float* ctx /* src: GUESS (low) */) {
             if (!actorRef->data.fovSlideMode && !*(char*)&self->animationTranslationX && !((char*)&self->animationRotation.z)[1]) {
                 UserEvents* zoomEvents = g_pUserEvents;  // src: GUESS (low) global camera for check
                 Struct_1408fdd20_obj1* zoomEventRef = (Struct_1408fdd20_obj1*)((ButtonEvent*)ctx)->QUserEvent();  // src: GUESS (low) object for check
-                bool bad = zoomEventRef->unk00 != (void*)zoomEvents->zoomIn.data;  // src: GUESS (low) early-out flag
+                bool bad = zoomEventRef->eventName != (void*)zoomEvents->zoomIn.data;  // src: GUESS (low) early-out flag
                 if (!bad)
                     bad = fMinCurrentZoom_Camera < outer->currentZoomOffset;
                 if (!bad)
@@ -518,7 +518,7 @@ char ThirdPersonState::ProcessButton(float* ctx /* src: GUESS (low) */) {
                         *(unsigned int*)&self->rotation.y = 0x3F800000;
                     }
                 } else {
-                    Opaque_1408fdd20_o* o = (Opaque_1408fdd20_o*)((Struct_1408fdd20_self_b*)self)[-1].unk00;  // src: GUESS (medium) owner pointer
+                    Opaque_1408fdd20_o* o = (Opaque_1408fdd20_o*)((Struct_1408fdd20_self_b*)self)[-1].camera;  // src: GUESS (medium) owner pointer
                     outer->savedZoomOffset = fMinCurrentZoom_Camera;
                     return ((char (*)(char*))PlayerCamera_ForceFirstPerson)((char*)o);
                 }

@@ -80,7 +80,7 @@ namespace {
 // Struct_1401726c0_newHolder: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401726c0_newHolder {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int flags;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401726c0_newHolder) == 0x14, "Struct_1401726c0_newHolder layout");
 }
@@ -98,7 +98,7 @@ namespace {
 // Struct_1401726c0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401726c0_holder {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int flags;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401726c0_holder) == 0x14, "Struct_1401726c0_holder layout");
 }
@@ -391,7 +391,7 @@ namespace {
 // Struct_1401682c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401682c0_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ExtraDataList)
 };
 static_assert(sizeof(Struct_1401682c0_self) == 0x20, "Struct_1401682c0_self layout");
 }
@@ -401,7 +401,7 @@ namespace {
 // Struct_1401682c0_activateRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401682c0_activateRef {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* parentData;                        // 10  src: GUESS (medium)
     void* next;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401682c0_activateRef) == 0x20, "Struct_1401682c0_activateRef layout");
@@ -762,7 +762,7 @@ void ExtraDataList::SetExtraFlag(unsigned flags /* src: GUESS (medium) */, char 
         if (newHolder != 0) {
             newHolder->next = 0;
             (*(void**)newHolder) = &ExtraFlags_vftable;
-            ((Struct_1401726c0_newHolder*)newHolder)->unk10 = 0;
+            ((Struct_1401726c0_newHolder*)newHolder)->flags = 0;
         }
         this->Add(newHolder);
         holder = (Struct_1401726c0_holder*)newHolder;
@@ -770,12 +770,12 @@ void ExtraDataList::SetExtraFlag(unsigned flags /* src: GUESS (medium) */, char 
     }
 
     if (set == 0)
-        holder->unk10 &= ~flags;
+        holder->flags &= ~flags;
     else
-        holder->unk10 |= flags;
+        holder->flags |= flags;
 
     // no flags left: drop the holder
-    if ((int)holder->unk10 == 0)
+    if ((int)holder->flags == 0)
         ((BaseExtraList*)this)->RemoveExtraByType(0xa0);
 }
 
@@ -1122,7 +1122,7 @@ void ExtraDataList::AddActivateParent(TESObjectREFR* parentHandle /* src: GUESS 
     SKD_FN(1401682c0);
     Opaque_1401682c0_self* self = (Opaque_1401682c0_self*)this;
     TagScope tag(0x61);
-    LockGuard lock((char*)((Struct_1401682c0_self*)self)->unk18);
+    LockGuard lock((char*)((Struct_1401682c0_self*)self)->_lock);
 
     if (parentHandle != nullptr) {
         // holder 0x52 is the existing ExtraActivateRef, if any
@@ -1149,12 +1149,12 @@ void ExtraDataList::AddActivateParent(TESObjectREFR* parentHandle /* src: GUESS 
                 void* outVal = 0;  // src: GUESS (low)
                 int* got = (int*)parentHandle->GetHandle((unsigned*)&outVal);  // src: GUESS (low)
                 *(int*)record = *got;
-                if (activateRef->unk10 != nullptr) {
-                    SNode* node = new SNode(activateRef->unk10);  // src: GUESS (medium)
+                if (activateRef->parentData != nullptr) {
+                    SNode* node = new SNode(activateRef->parentData);  // src: GUESS (medium)
                     node->next = activateRef->next;
                     activateRef->next = node;
                 }
-                activateRef->unk10 = record;
+                activateRef->parentData = record;
             }
         }
     }

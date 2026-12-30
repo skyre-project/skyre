@@ -10,7 +10,7 @@ struct Struct_140226510_obj {
     unsigned char _pad_8[0x8];
     void* name;  // 10  src: GUESS (low)
     unsigned char _pad_18[0xDC];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140226510_obj) == 0xF8, "Struct_140226510_obj layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140226510_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140226510_node {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -44,13 +44,13 @@ extern "C" unsigned long long sub_140226510(Struct_140226510_obj* obj /* src: GU
          BSstristr(name, str_LRTMarker) != nullptr ||
          BSstristr(name, str_AnimInteractionMarker) != nullptr ||
          BSstristr(name, str_FurnitureMarker) != nullptr)) {
-        unsigned int bits = obj->unkF4;  // src: GUESS (medium) flag word at +0xf4
+        unsigned int bits = obj->flags;  // src: GUESS (medium) flag word at +0xf4
         if (*flagPtr == 0) {
             bits = bits & 0xfffffffeu;
         } else {
             bits = bits | 1u;
         }
-        obj->unkF4 = bits;
+        obj->flags = bits;
     }
     Struct_140226510_node* node = (Struct_140226510_node*)((void* (*)(void*))(((void**)obj->unk00))[3])(obj);  // src: GUESS (low) child container from vtable slot 3
     if (node != nullptr) {
@@ -61,7 +61,7 @@ extern "C" unsigned long long sub_140226510(Struct_140226510_obj* obj /* src: GU
                 if ((unsigned int)acc == 1) {
                     return acc;
                 }
-                void** arr = (void**)node->unk118;  // src: GUESS (medium) child array
+                void** arr = (void**)node->children;  // src: GUESS (medium) child array
                 acc = sub_140226510((Struct_140226510_obj*)arr[i], flagPtr);
                 i++;
             } while (i < cnt);

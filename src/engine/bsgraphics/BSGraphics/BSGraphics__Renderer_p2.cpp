@@ -293,7 +293,7 @@ namespace {
 // Struct_14100e6d0_DAT_143330198: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14100e6d0_DAT_143330198 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* swapChain;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100e6d0_DAT_143330198) == 0x20, "Struct_14100e6d0_DAT_143330198 layout");
 }
@@ -996,7 +996,7 @@ __int64 BSGraphics__Renderer::SaveRenderTargetToFile(ptrdiff_t index /* src: GUE
         result = (Opaque_14100e6d0_result*)renderTarget;
     } else {
         // index 0: fetch the manager and ask its virtual getter for the target
-        Struct_14100e6d0_manager* manager = (Struct_14100e6d0_manager*)((Struct_14100e6d0_DAT_143330198*)BSGraphics_pCurrentRenderWindow)->unk18;  // src: GUESS (medium)
+        Struct_14100e6d0_manager* manager = (Struct_14100e6d0_manager*)((Struct_14100e6d0_DAT_143330198*)BSGraphics_pCurrentRenderWindow)->swapChain;  // src: GUESS (medium)
         Struct_14100e6d0_vtbl* vtbl = (Struct_14100e6d0_vtbl*)manager->unk00;  // src: GUESS (medium)
         (*(void (**)(void*, long long, void*, void**))vtbl->unk48)(manager, index, desc_141a74388, (void**)&result);
         renderTarget = result;

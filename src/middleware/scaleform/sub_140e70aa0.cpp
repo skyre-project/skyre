@@ -6,8 +6,8 @@ namespace {
 // Struct_140e70aa0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e70aa0_v2 {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0xE20];         // 90  src: SHAPE (embedded object: address only)
-    unsigned char unkEB0[0x8];          // EB0  src: SHAPE (embedded object: address only)
+    unsigned char glyphCache[0xE20];         // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];          // EB0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e70aa0_v2) == 0xEB8, "Struct_140e70aa0_v2 layout");
 }
@@ -19,8 +19,8 @@ extern "C" void GFxFontCacheManagerImpl_VisitGlyphs_9f9a0(void* a, void* b);  //
 extern "C" void sub_140e70aa0(GFxFontCacheManager* self, void* visitor) {
     Struct_140e70aa0_v2* unk58 = (Struct_140e70aa0_v2*)self->pCache;
     if (unk58) {
-        EnterCriticalSection(&unk58->unkEB0);
-        GFxFontCacheManagerImpl_VisitGlyphs_9f9a0(&unk58->unk90, visitor);
-        LeaveCriticalSection(&unk58->unkEB0);
+        EnterCriticalSection(&unk58->lock);
+        GFxFontCacheManagerImpl_VisitGlyphs_9f9a0(&unk58->glyphCache, visitor);
+        LeaveCriticalSection(&unk58->lock);
     }
 }

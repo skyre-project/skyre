@@ -9,7 +9,7 @@ namespace {
 // Struct_140df9560_tlsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140df9560_tlsBase {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_140df9560_tlsBase) == 0x2A10, "Struct_140df9560_tlsBase layout");
@@ -36,7 +36,7 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" char* sub_140df9560(Struct_140df9560_a1* object /* src: GUESS (low) */, GFxSubImageResourceInfo* subImageResourceInfo) {
     char** tlsArr = (char**)__readgsqword(0x58);
     Struct_140df9560_tlsBase* tlsBase = (Struct_140df9560_tlsBase*)tlsArr[g_tls_index];
-    if (GFxSubImageResourceCreator_CreateResourceData_guard > tlsBase->unk2A08) {
+    if (GFxSubImageResourceCreator_CreateResourceData_guard > tlsBase->initThreadEpoch) {
         crt_Init_thread_header(&GFxSubImageResourceCreator_CreateResourceData_guard);
         if (GFxSubImageResourceCreator_CreateResourceData_guard == -1) {
             crt_atexit(sub_1417b16a0);

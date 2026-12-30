@@ -65,10 +65,10 @@ namespace {
 // Struct_140156860_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140156860_slot {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int changeCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    long long unk18;                    // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    long long cachedList;                    // 18  src: GUESS (medium)
+    unsigned char extraCache[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140156860_slot) == 0x28, "Struct_140156860_slot layout");
 }
@@ -234,7 +234,7 @@ namespace {
 // Struct_140167860_extra_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140167860_extra_2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140167860_extra_2) == 0x20, "Struct_140167860_extra_2 layout");
 }
@@ -244,7 +244,7 @@ struct Struct_140167860_extra {
     unsigned char _pad_0[0x10];
     int capacity;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x14];
-    unsigned int unk28;  // 28
+    unsigned int count;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140167860_extra) == 0x2C, "Struct_140167860_extra layout");
 }
@@ -283,11 +283,11 @@ __int64 BaseExtraList::ClearLastExtraAll() {
     ++GlobalStateCounter;
     Struct_140156860_slot* slot = (Struct_140156860_slot*)*(char**)(tls + (unsigned __int64)g_tls_index * 8);  // src: GUESS (medium) per-thread entry for this TLS index
     __int64 result = 0x10;  // src: GUESS (low) default return value
-    __int64* keySlot = &slot->unk18;  // src: GUESS (medium) key stored in the entry
-    ++slot->unk10;  // src: GUESS (low) entry use counter
-    if (apList == slot->unk18) {
+    __int64* keySlot = &slot->cachedList;  // src: GUESS (medium) key stored in the entry
+    ++slot->changeCount;  // src: GUESS (low) entry use counter
+    if (apList == slot->cachedList) {
         // Key matches: wipe the 0x5B0-byte payload and release the key.
-        result = (__int64)crt_memset(&slot->unk20, 0, 0x5B0u);
+        result = (__int64)crt_memset(&slot->extraCache, 0, 0x5B0u);
         *keySlot = 0;
     }
     return result;
@@ -437,17 +437,17 @@ bool BaseExtraList::TESForm_FindPairFirstBySecond(u64 target /* src: GUESS (medi
     if (extra) {
         unsigned int index = 0;  // src: GUESS (medium)
         do {
-            if (index >= extra->unk28) {
+            if (index >= extra->count) {
                 break;
             }
             int cap = extra->capacity;  // src: GUESS (low) sign bit selects inline vs heap storage
-            Pair* entries = (Pair*)((Struct_140167860_extra_2*)extra)->unk18;  // src: GUESS (medium)
+            Pair* entries = (Pair*)((Struct_140167860_extra_2*)extra)->entries;  // src: GUESS (medium)
             if (cap >= 0) {
                 entries = *(Pair**)entries;  // heap-allocated array pointer
             }
             if (entries[index].second == target) {
                 if (out) {
-                    Pair* entries2 = (Pair*)((Struct_140167860_extra_2*)extra)->unk18;  // src: GUESS (medium)
+                    Pair* entries2 = (Pair*)((Struct_140167860_extra_2*)extra)->entries;  // src: GUESS (medium)
                     if (cap >= 0) {
                         entries2 = *(Pair**)entries2;
                     }

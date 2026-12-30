@@ -8,7 +8,7 @@ namespace {
 // Struct_14076f7a0_entry96: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14076f7a0_entry96 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char outputModel[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14076f7a0_entry96) == 0x28, "Struct_14076f7a0_entry96 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_14076f7a0_entry95: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14076f7a0_entry95 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char outputModel[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14076f7a0_entry95) == 0x28, "Struct_14076f7a0_entry95 layout");
 }
@@ -31,17 +31,17 @@ extern "C" long long sub_14076f7a0(BSFadeNode* self /* src: GUESS (low) */, BSFa
     TESForm* form96 = BGSDefaultObjectManager_GetDefaultObject(0x96);  // src: GUESS (medium)
     Struct_14076f7a0_entry96* entry96 = (Struct_14076f7a0_entry96*)form96;  // src: GUESS (medium)
     if (entry95) {
-        BSAudioManager_SetObjectOutputOverride((void*)BSAudioManager_GetSingleton_ca610(), self, ((Struct_14076f7a0_entry95*)entry95)->unk20);
+        BSAudioManager_SetObjectOutputOverride((void*)BSAudioManager_GetSingleton_ca610(), self, ((Struct_14076f7a0_entry95*)entry95)->outputModel);
         if (!entry96)
-            return BSAudioManager_SetObjectOutputOverride((void*)BSAudioManager_GetSingleton_ca610(), second, ((Struct_14076f7a0_entry95*)entry95)->unk20);
+            return BSAudioManager_SetObjectOutputOverride((void*)BSAudioManager_GetSingleton_ca610(), second, ((Struct_14076f7a0_entry95*)entry95)->outputModel);
     } else if (!form96) {
         return (long long)form96;
     }
-    long long dispatchRet = BSAudioManager_SetObjectOutputOverride((void*)BSAudioManager_GetSingleton_ca610(), second, &entry96->unk20);  // src: GUESS (medium)
+    long long dispatchRet = BSAudioManager_SetObjectOutputOverride((void*)BSAudioManager_GetSingleton_ca610(), second, &entry96->outputModel);  // src: GUESS (medium)
     if (!entry95) {
         char* target = 0;  // src: GUESS (medium)
         if (entry96)
-            target = (char*)&entry96->unk20;
+            target = (char*)&entry96->outputModel;
         return BSAudioManager_SetObjectOutputOverride((void*)BSAudioManager_GetSingleton_ca610(), self, target);
     }
     return dispatchRet;  // src: GUESS (low)

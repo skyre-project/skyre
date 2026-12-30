@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_14054a9f0_owner) == 0x48, "Struct_14054a9f0_owner la
 // Struct_14054a9f0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054a9f0_holder {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only; a polymorphic sub-object)
+    unsigned char graphHolder[0x8];  // 38  src: SHAPE (embedded object: address only; a polymorphic sub-object); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14054a9f0_holder) == 0x40, "Struct_14054a9f0_holder layout");
 }
@@ -111,7 +111,7 @@ extern "C" void sub_14054a9f0(Struct_14054a9f0_owner* owner /* src: GUESS (low) 
                               Opaque_14054a9f0_arg5* arg5 /* src: GUESS (low) */) {
     GlobalSpinLockGuard lockGuard(&g_TESObjectREFR_ForwardToAnimationManagerLocked_data);  // src: GUESS (medium) // recursive global lock held for the whole call
     RefGuard ref;  // src: GUESS (medium)
-    char* subObj = (char*)holder->unk38;  // src: GUESS (medium)
+    char* subObj = (char*)holder->graphHolder;  // src: GUESS (medium)
     if ((*(bool (**)(void*, RefObj**))(*(char**)subObj + 0x10))(subObj, &ref.p)) {
         CallParams params;  // src: GUESS (medium)
         params.p0 = owner->unk10;

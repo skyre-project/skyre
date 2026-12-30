@@ -152,7 +152,7 @@ namespace {
 // Struct_140414fe0_flagNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140414fe0_flagNode {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140414fe0_flagNode) == 0xF8, "Struct_140414fe0_flagNode layout");
 }
@@ -172,7 +172,7 @@ struct Struct_140415d50_this {
     unsigned char _pad_0[0xB4];
     unsigned char unkB4[0x18];          // B4  src: SHAPE (embedded object: address only)
     unsigned char unkCC[0x6C];          // CC  src: SHAPE (embedded object: address only)
-    unsigned char unk138[0x8];          // 138  src: SHAPE (embedded object: address only)
+    unsigned char fogFarColor[0x8];          // 138  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140415d50_this) == 0x140, "Struct_140415d50_this layout");
 }
@@ -217,7 +217,7 @@ namespace {
 // Struct_140419150_weatherState: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140419150_weatherState {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char stateFlags[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140419150_weatherState) == 0x8, "Struct_140419150_weatherState layout");
 }
@@ -242,7 +242,7 @@ namespace {
 // Struct_140419150_sceneRoot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140419150_sceneRoot {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140419150_sceneRoot) == 0xF8, "Struct_140419150_sceneRoot layout");
 }
@@ -530,9 +530,9 @@ __forceinline void rel(char* o) {
 namespace {
 // Struct_1404187b0_storedArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404187b0_storedArray {
-    void* unk00;  // 00
+    void* textures;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int textureCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404187b0_storedArray) == 0x18, "Struct_1404187b0_storedArray layout");
@@ -786,9 +786,9 @@ void Sky::HandleClimateChange() {
             }
             Struct_140414fe0_flagNode* flagNode = (Struct_140414fe0_flagNode*)this->sun->sunBaseNode;  // src: GUESS (low)
             if (haveTexture)
-                flagNode->unkF4 |= 0x20;
+                flagNode->flags |= 0x20;
             else
-                flagNode->unkF4 &= ~0x20u;
+                flagNode->flags &= ~0x20u;
         }
         {
             Struct_140414fe0_texGeom* texGeom = (Struct_140414fe0_texGeom*)this->sun->sunGlare;  // src: GUESS (low)
@@ -805,9 +805,9 @@ void Sky::HandleClimateChange() {
             }
             Struct_140414fe0_flagNode* flagNode = (Struct_140414fe0_flagNode*)this->sun->sunGlareNode;  // src: GUESS (low)
             if (haveTexture)
-                flagNode->unkF4 |= 0x20;
+                flagNode->flags |= 0x20;
             else
-                flagNode->unkF4 &= ~0x20u;
+                flagNode->flags &= ~0x20u;
         }
         if (nameStr.data) {
             if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
@@ -1048,7 +1048,7 @@ void Sky::UpdateColorsFromTemplate() {
         c.r = (b3.r - prevRoomThird.r) * t + prevRoomThird.r;
         c.g = (b3.g - prevRoomThird.g) * t + prevRoomThird.g;
         c.b = (b3.b - prevRoomThird.b) * t + prevRoomThird.b;
-        *(Color3*)((Struct_140415d50_this*)this)->unk138 = c;
+        *(Color3*)((Struct_140415d50_this*)this)->fogFarColor = c;
     } else {
         this->GetColorsFromTemplate(Sky_GetCurrentRoomLightingTemplate(this), (clib::BSTArray<void>*)out0, &this->skyColor[3], &this->skyColor[1], (Struct_140416ca0*)&this->skyColor[12]);
     }
@@ -1744,9 +1744,9 @@ void Sky::ClearStoredCloudTextures() {
     }
     // Same address as this->storedCloudTextures (+0x280); the second array's header is not modelled.
     Struct_1404187b0_storedArray* storedArray = (Struct_1404187b0_storedArray*)&this->storedCloudTextures;  // src: GUESS (high)
-    void** cursor = (void**)storedArray->unk00;  // src: GUESS (medium)
+    void** cursor = (void**)storedArray->textures;  // src: GUESS (medium)
     if (cursor) {
-        unsigned remaining = storedArray->unk10;  // src: GUESS (medium)
+        unsigned remaining = storedArray->textureCount;  // src: GUESS (medium)
         if (remaining) {
             do {
                 void* entry = *cursor;  // src: GUESS (medium)
@@ -1756,7 +1756,7 @@ void Sky::ClearStoredCloudTextures() {
             } while (--remaining);
         }
         BSTArrayHeapAllocator_Deallocate((void**)storedArray);
-        storedArray->unk10 = 0;
+        storedArray->textureCount = 0;
     }
 }
 
@@ -1955,7 +1955,7 @@ unsigned char Sky::UpdateSkyStaticReference(int* weatherState /* src: GUESS (low
         f.flag = 0;
         float currentHit /* src: GUESS (low) */ = 0.0f, lastHit /* src: GUESS (low) */ = 0.0f;
         TESWeather* curWeather /* src: GUESS (high) */ = this->currentWeather;
-        unsigned char* stateBits /* src: GUESS (medium) */ = ((Struct_140419150_weatherState*)weatherState)->unk04;
+        unsigned char* stateBits /* src: GUESS (medium) */ = ((Struct_140419150_weatherState*)weatherState)->stateFlags;
         unsigned char bits /* src: GUESS (low) */;
         if (curWeather) {
             if ((unsigned char)(this->flags >> 22) & 1) {
@@ -2025,9 +2025,9 @@ unsigned char Sky::UpdateSkyStaticReference(int* weatherState /* src: GUESS (low
         }
         Struct_140419150_sceneRoot* sceneRoot /* src: GUESS (low) */ = (Struct_140419150_sceneRoot*)obj->Get3D2();
         if (blend >= 0.0099999998f)
-            sceneRoot->unkF4 &= ~1u;
+            sceneRoot->flags &= ~1u;
         else
-            sceneRoot->unkF4 |= 1u;
+            sceneRoot->flags |= 1u;
         ret = 1;
     }
     return ret;

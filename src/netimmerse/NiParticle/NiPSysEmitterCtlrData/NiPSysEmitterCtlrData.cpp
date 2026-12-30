@@ -31,12 +31,12 @@ namespace {
 // Struct_140fad830_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fad830_p {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long pkBirthRateKeys;  // 18  src: GUESS (low) (field of NiPSysEmitterCtlrData)
     unsigned char _pad_20[0x4];
-    unsigned char unk24[0xC];           // 24  src: SHAPE (embedded object: address only)
-    long long unk30;                    // 30
+    unsigned char birthRateSize[0xC];           // 24  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiPSysEmitterCtlrData)
+    long long pkEmitterActiveKeys;                    // 30  src: GUESS (low) (field of NiPSysEmitterCtlrData)
     unsigned char _pad_38[0x4];
-    unsigned char unk3C[0x4];  // 3C  src: SHAPE (embedded object: address only)
+    unsigned char emitterActiveSize[0x4];  // 3C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiPSysEmitterCtlrData)
 };
 static_assert(sizeof(Struct_140fad830_p) == 0x40, "Struct_140fad830_p layout");
 }
@@ -57,12 +57,12 @@ namespace {
 // Struct_140fada60_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fada60_p {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long pkBirthRateKeys;  // 18  src: GUESS (low) (field of NiPSysEmitterCtlrData)
     unsigned char _pad_20[0x4];
-    unsigned char unk24[0xC];           // 24  src: SHAPE (embedded object: address only)
-    long long unk30;                    // 30
+    unsigned char birthRateSize[0xC];           // 24  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiPSysEmitterCtlrData)
+    long long pkEmitterActiveKeys;                    // 30  src: GUESS (low) (field of NiPSysEmitterCtlrData)
     unsigned char _pad_38[0x4];
-    unsigned char unk3C[0x4];  // 3C  src: SHAPE (embedded object: address only)
+    unsigned char emitterActiveSize[0x4];  // 3C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiPSysEmitterCtlrData)
 };
 static_assert(sizeof(Struct_140fada60_p) == 0x40, "Struct_140fada60_p layout");
 }
@@ -208,13 +208,13 @@ int* NiPSysEmitterCtlrData::CreateObject() {
         ((NiObject * (*)(NiObject * self)) NiObject_ctor)((NiObject*)p);
         *(void**)p = NiPSysEmitterCtlrData_vftable;
         ((int*)p)[4] = 0;
-        p->unk18 = 0;
+        p->pkBirthRateKeys = 0;
         ((int*)p)[8] = 0;
-        *((char*)p->unk24) = 0;
+        *((char*)p->birthRateSize) = 0;
         ((int*)p)[10] = 0;
-        p->unk30 = 0;
+        p->pkEmitterActiveKeys = 0;
         ((int*)p)[14] = 0;
-        *((char*)p->unk3C) = 0;
+        *((char*)p->emitterActiveSize) = 0;
     } else {
         p = nullptr;
     }
@@ -235,13 +235,13 @@ int* NiPSysEmitterCtlrData::Create() {
         ((NiObject * (*)(NiObject * self)) NiObject_ctor)((NiObject*)p);
         *(void**)p = NiPSysEmitterCtlrData_vftable;
         ((int*)p)[4] = 0;
-        p->unk18 = 0;
+        p->pkBirthRateKeys = 0;
         ((int*)p)[8] = 0;
-        *((char*)p->unk24) = 0;
+        *((char*)p->birthRateSize) = 0;
         ((int*)p)[10] = 0;
-        p->unk30 = 0;
+        p->pkEmitterActiveKeys = 0;
         ((int*)p)[14] = 0;
-        *((char*)p->unk3C) = 0;
+        *((char*)p->emitterActiveSize) = 0;
     } else {
         p = nullptr;
     }

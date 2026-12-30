@@ -7,7 +7,7 @@ namespace {
 // Struct_141357630_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141357630_v6 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141357630_v6) == 0x28, "Struct_141357630_v6 layout");
 }
@@ -15,9 +15,9 @@ static_assert(sizeof(Struct_141357630_v6) == 0x28, "Struct_141357630_v6 layout")
 namespace {
 // Struct_141357630_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141357630_a2 {
-    char* unk00;  // 00
+    char* contentId;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* product;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141357630_a2) == 0x18, "Struct_141357630_a2 layout");
 }
@@ -61,14 +61,14 @@ extern "C" void* sub_141357630(char* self, Struct_141357630_a2* object /* src: G
         f.st = 0;
         Struct_141357630_v6* url = (Struct_141357630_v6*)bnet_Url_ctor((char*)f.v, str_ugcmodsV2Content_3);
         f.st = 1;
-        bnet_Url_AppendPath((char*)f.v, object->unk00);
+        bnet_Url_AppendPath((char*)f.v, object->contentId);
         if (((char*)object)[9]) {
             char* draftText = ((char*)object)[8] ? str_true : str_false;
             bnet_Url_AppendParameter(f.v, str_draft, draftText);
         }
-        if (!bnet_IsNullOrEmpty(object->unk10))
-            bnet_Url_AppendParameter(f.v, str_product, object->unk10);
-        char* urlBase = (((long long*)url)[2] == ((long long*)url)[0]) ? (char*)&url->unk20 : (char*)((long long*)url)[0];
+        if (!bnet_IsNullOrEmpty(object->product))
+            bnet_Url_AppendParameter(f.v, str_product, object->product);
+        char* urlBase = (((long long*)url)[2] == ((long long*)url)[0]) ? (char*)&url->inlineBuffer : (char*)((long long*)url)[0];
         bnet_Mods_ContentRequest_Base_ctor(self, 10, urlBase, 0, contentType, false, false);
     }
     *(void**)self = DAT_141af4a68;

@@ -5,7 +5,7 @@ namespace {
 // Struct_141250870_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141250870_block {
     unsigned char _pad_0[0x5000];
-    long long unk5000;  // 5000
+    long long freePages;  // 5000  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141250870_block) == 0x5008, "Struct_141250870_block layout");
 }
@@ -40,7 +40,7 @@ extern "C" void sub_141250870(Struct_141250680* list /* src: GUESS (low) */, cha
         DeallocateFromScrapHeap(list, block);  // retail rdx = *slot (the block)
         *slot = next;
     } else {
-        block->unk5000 = (long long)list->freePages;
+        block->freePages = (long long)list->freePages;
         unsigned long long oldBlock = *slot;  // src: GUESS (medium)
         *slot = next;
         *(long long*)&list->freePages = oldBlock;

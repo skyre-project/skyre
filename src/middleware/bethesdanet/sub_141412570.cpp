@@ -12,7 +12,7 @@ namespace {
 // Struct_141412570_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141412570_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineEntries[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141412570_a1) == 0x28, "Struct_141412570_a1 layout");
 }
@@ -56,7 +56,7 @@ extern "C" long long sub_141412570(Struct_141412570_a1* elements /* src: GUESS (
 
     unsigned long long n = (unsigned long long)((long long*)elements)[3] + 1;
     if (n <= kInline) {
-        char* slot = (char*)&elements->unk20 + (n - 1) * kElem;
+        char* slot = (char*)&elements->inlineEntries + (n - 1) * kElem;
         memset(slot, 0, kElem);
         long long r = bnet_Messages_MessagePart_ctor(slot);
         ++((long long*)elements)[3];
@@ -76,7 +76,7 @@ extern "C" long long sub_141412570(Struct_141412570_a1* elements /* src: GUESS (
     }
     unsigned long long count = ((long long*)elements)[3];
     if (count) {
-        char* src = (char*)&elements->unk20;
+        char* src = (char*)&elements->inlineEntries;
         for (unsigned long long i = 0; i < count; ++i, src += kElem) {
             if (((long long*)elements)[2] == ((long long*)elements)[1]) {
                 std_vector_0x968_Emplace_reallocate(elements, (void*)((long long*)elements)[1], src);
@@ -88,7 +88,7 @@ extern "C" long long sub_141412570(Struct_141412570_a1* elements /* src: GUESS (
         }
     }
     if (count) {
-        char* p = (char*)&elements->unk20;
+        char* p = (char*)&elements->inlineEntries;
         for (unsigned long long i = 0; i < (unsigned long long)((long long*)elements)[3]; ++i, p += kElem)
             bnet_Messages_MessagePart_dtor(p);
     }

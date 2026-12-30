@@ -9,8 +9,8 @@ struct Struct_14137fb30_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x21FB0];
     unsigned char unk21FB8[0x1070];     // 21FB8  src: SHAPE (embedded object: address only)
-    unsigned char unk23028[0x8];        // 23028  src: SHAPE (embedded object: address only)
-    unsigned char unk23030[0x8];        // 23030  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x8];        // 23028  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char callbackDeleter[0x8];        // 23030  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14137fb30_self) == 0x23038, "Struct_14137fb30_self layout");
 }

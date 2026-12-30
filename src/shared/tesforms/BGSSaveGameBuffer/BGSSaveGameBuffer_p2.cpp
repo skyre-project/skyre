@@ -55,8 +55,8 @@ namespace {
 // Struct_14029b540_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14029b540_cursor {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0xC];           // 04  src: SHAPE (embedded object: address only)
-    void* unk10;                        // 10
+    unsigned char payload[0xC];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14029b540_cursor) == 0x18, "Struct_14029b540_cursor layout");
 }
@@ -352,7 +352,7 @@ void BGSSaveGameBuffer::SaveLiveEntries() {
         cursor = (Struct_14029b540_cursor*)entryTable;
         do {
             if ((char*)cursor >= rangeEnd) break;
-            if (cursor->unk10)
+            if (cursor->next)
                 found = true;
             else
                 ++cursor;
@@ -365,13 +365,13 @@ void BGSSaveGameBuffer::SaveLiveEntries() {
         entryPayload = 0;
         if (cursor) {
             entryKey = *(unsigned*)cursor;
-            entryPayload = *(unsigned long long*)cursor->unk04;
+            entryPayload = *(unsigned long long*)cursor->payload;
         }
         BGSSaveGameBuffer_SaveFormID_39a80(this, entryKey, 0);
         this->SaveDataEndian(&entryPayload, 8);
         do
             ++cursor;
-        while ((char*)cursor < rangeEnd && !cursor->unk10);
+        while ((char*)cursor < rangeEnd && !cursor->next);
         entryTable = g_BGSLocation_ptr;
     }
 }

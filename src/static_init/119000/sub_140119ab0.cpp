@@ -6,7 +6,7 @@ namespace {
 // Struct_140119ab0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140119ab0_a2 {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
+    void* impl;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140119ab0_a2) == 0x40, "Struct_140119ab0_a2 layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_140119ab0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140119ab0_self {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
+    void* impl;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140119ab0_self) == 0x40, "Struct_140119ab0_self layout");
 }
@@ -23,11 +23,11 @@ static_assert(sizeof(Struct_140119ab0_self) == 0x40, "Struct_140119ab0_self layo
 extern "C" void* sub_140119ab0(void* dest /* src: GUESS (low) */, Struct_140119ab0_a2* source /* src: GUESS (low) */) {
     try {
         Struct_140119ab0_self* self = (Struct_140119ab0_self*)dest;
-        self->unk38 = 0;
-        void** v = (void**)source->unk38;
+        self->impl = 0;
+        void** v = (void**)source->impl;
         if (v) {
             void* r = (*(void* (**)(void*, void*))(*(char**)v))(v, dest);
-            self->unk38 = r;
+            self->impl = r;
         }
         return dest;
     } catch (...) {

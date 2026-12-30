@@ -71,7 +71,7 @@ namespace {
 // Struct_1407f5dd0_newParent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f5dd0_newParent {
     unsigned char _pad_0[0x7C];
-    float unk7C;  // 7C
+    float worldRotation;  // 7C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f5dd0_newParent) == 0x80, "Struct_1407f5dd0_newParent layout");
 }
@@ -79,7 +79,7 @@ namespace {
 // Struct_1407f5dd0_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f5dd0_unk18 {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x4];  // 7C  src: SHAPE (embedded object: address only)
+    unsigned char world[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
 };
 static_assert(sizeof(Struct_1407f5dd0_unk18) == 0x80, "Struct_1407f5dd0_unk18 layout");
 }
@@ -183,7 +183,7 @@ void MuzzleFlash::Position3D(TESObjectREFR* obj) {
         inv.t[2] = 0.0f;
         XF cp;  // src: GUESS (low) parent transform copy used as first operand
         if (newParent != 0) {
-            float* src = &newParent->unk7C;  // src: GUESS (medium) world transform of the parent
+            float* src = &newParent->worldRotation;  // src: GUESS (medium) world transform of the parent
             inv.m[0] = src[0];
             inv.m[1] = src[3];
             inv.m[2] = src[6];
@@ -200,9 +200,9 @@ void MuzzleFlash::Position3D(TESObjectREFR* obj) {
             inv.t[0] = -((inv.m[1] * ty + inv.m[0] * tx + inv.m[2] * tz) * inv.s);
             cp = inv;
         }
-        res = *(XF*)NiTransform_times(&cp, &inv, ((Struct_1407f5dd0_unk18*)self->projectileNode)->unk7C);
+        res = *(XF*)NiTransform_times(&cp, &inv, ((Struct_1407f5dd0_unk18*)self->projectileNode)->world);
     } else {
-        res = *(XF*)((Struct_1407f5dd0_unk18*)self->projectileNode)->unk7C;
+        res = *(XF*)((Struct_1407f5dd0_unk18*)self->projectileNode)->world;
         NiNode* objNode = TESObjectCELL_Get3D(obj->parentCell);  // src: GUESS (medium) node of obj's 3D
         if (objNode == 0 || objNode->children.size < 5) goto store;
         newParent = (Struct_1407f5dd0_newParent*)((void**)objNode->children.data)[4];

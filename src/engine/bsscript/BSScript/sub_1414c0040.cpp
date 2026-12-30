@@ -9,9 +9,9 @@ namespace {
 // Struct_1414c0040_vm: a record only this function uses, as far as it is known; src: SHAPE (the class is BSScript::Internal::VirtualMachine, field names from there)
 struct Struct_1414c0040_vm {
     unsigned char _pad_0[0x9328];
-    unsigned char unk9328[0x4];         // 9328  src: SHAPE (embedded object: address only)
-    unsigned int unk932C;               // 932C
-    unsigned int unk9330;               // 9330
+    unsigned char stackTable[0x4];         // 9328  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int capacity;               // 932C  src: GUESS (medium)
+    unsigned int freeCount;               // 9330  src: GUESS (medium)
     unsigned char _pad_9334[0x4C];
     unsigned int nextStackID;  // 9380
 };
@@ -46,13 +46,13 @@ extern "C" unsigned char sub_1414c0040(Struct_1414c0040_vm* vm /* src: GUESS (lo
         if (akStorage->Write(4, &word))
             goto fail;
     }
-    if (BSStream_WriteUInt32(akStorage, vm->unk932C - vm->unk9330) != 0) goto fail;
+    if (BSStream_WriteUInt32(akStorage, vm->capacity - vm->freeCount) != 0) goto fail;
     {
         Ctx ctx;  // src: GUESS (medium)
         ctx.stream = (char*)akStorage;
         ctx.vm = (char*)vm;
         ctx.f = 1;
-        BSScript_Internal_WriteStackTableFunctor_call(&vm->unk9328, &ctx);
+        BSScript_Internal_WriteStackTableFunctor_call(&vm->stackTable, &ctx);
         result = ctx.f;
         if (result)
             return result;

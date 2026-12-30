@@ -14,10 +14,10 @@ namespace {
 // Struct_14109ae50_body: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14109ae50_body {
     unsigned char _pad_0[0x170];
-    unsigned char unk170[0x10];         // 170  src: SHAPE (embedded object: address only)
-    unsigned char unk180[0x10];         // 180  src: SHAPE (embedded object: address only)
-    unsigned char unk190[0x10];         // 190  src: SHAPE (embedded object: address only)
-    unsigned char unk1A0[0x8];          // 1A0  src: SHAPE (embedded object: address only)
+    unsigned char rotationColumnX[0x10];         // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotationColumnY[0x10];         // 180  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotationColumnZ[0x10];         // 190  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char position[0x8];          // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14109ae50_body) == 0x1A8, "Struct_14109ae50_body layout");
 }
@@ -102,10 +102,10 @@ void bhkCharRigidBodyController::GetPositionImpl(void* outPos__p, bool applyCent
             rb = (char*)this->charRigidBodyCharRigidObject;
             if (rb)
                 body = (hkpEntity*)hkpCharacterRigidBody_getRigidBody(rb);
-            outPosArr[0] = *(__m128*)((Struct_14109ae50_body*)body)->unk170;
-            outPosArr[1] = *(__m128*)((Struct_14109ae50_body*)body)->unk180;
-            outPosArr[2] = *(__m128*)((Struct_14109ae50_body*)body)->unk190;
-            outPosArr[3] = *(__m128*)((Struct_14109ae50_body*)body)->unk1A0;
+            outPosArr[0] = *(__m128*)((Struct_14109ae50_body*)body)->rotationColumnX;
+            outPosArr[1] = *(__m128*)((Struct_14109ae50_body*)body)->rotationColumnY;
+            outPosArr[2] = *(__m128*)((Struct_14109ae50_body*)body)->rotationColumnZ;
+            outPosArr[3] = *(__m128*)((Struct_14109ae50_body*)body)->position;
         }
         if (applyCenterOffset)
             hkVector4_setRotatedDir(&shift, outPosArr, this->direction);

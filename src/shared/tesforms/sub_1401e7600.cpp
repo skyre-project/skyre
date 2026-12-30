@@ -18,7 +18,7 @@ namespace {
 // Struct_1401e7600_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401e7600_entries {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401e7600_entries) == 0x18, "Struct_1401e7600_entries layout");
 }
@@ -46,11 +46,11 @@ extern "C" void sub_1401e7600(BSTHashMap* self) noexcept {
         int count = self->capacity;  // src: GUESS (medium)
         while (count) {
             --count;
-            if (entries->unk10) {
+            if (entries->next) {
                 // the guard releases the string when this scope ends, after the slot is cleared
                 EntryGuard_1401e7600 release(entries);
                 BSTScatterTableKernel_NoOpFunctor_e7cd0(entries, ((Struct_1401e7600_entries_2*)entries)->unk08);
-                entries->unk10 = 0;
+                entries->next = 0;
             }
             ++entries;
         }

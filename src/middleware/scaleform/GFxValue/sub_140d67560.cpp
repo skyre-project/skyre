@@ -15,15 +15,15 @@ namespace {
 // Struct_140d67560_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d67560_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    Struct_140d67560_a1_unk10* unk10;   // 10
+    void* stringContext;                        // 08  src: GUESS (low)
+    Struct_140d67560_a1_unk10* target;   // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d67560_a1) == 0x18, "Struct_140d67560_a1 layout");
 }
 extern "C" long long sub_140d67560(Struct_140d67560_a1* self /* src: GUESS (medium) */, void* memberName /* src: GUESS (medium) */, void* value /* src: GUESS (low) */) {
     char propertyFlags;
     propertyFlags = 0;
-    char* obj = (char*)&self->unk10->unk98;
+    char* obj = (char*)&self->target->unk98;
     return (*(long long (**)(void*, void*, void*, void*, char*))(*(char**)obj + 0x18))(
-        obj, self->unk08, memberName, value, &propertyFlags);
+        obj, self->stringContext, memberName, value, &propertyFlags);
 }

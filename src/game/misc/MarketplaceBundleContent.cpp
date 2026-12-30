@@ -12,7 +12,7 @@ struct MarketplaceContent;
 namespace {
 // Struct_14058d1c0_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14058d1c0_entries {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14058d1c0_entries) == 0x8, "Struct_14058d1c0_entries layout");
 }
@@ -81,7 +81,7 @@ MarketplaceBundleContent* MarketplaceBundleContent::Construct_14058d1c0(void* sr
     BSTArrayBase_ctor(&entryCount);
     CopyPlatformEntries_AtOffset_0x240(srcRecord, entries);
     for (unsigned i = 0; i < entryCount; ++i)
-        sub_14058d800(this, (char*)entries->unk00 + 0x28 * i);
+        sub_14058d800(this, (char*)entries->entries + 0x28 * i);
     ids[0] = src->unkD0;
     ids[1] = src->unkD4;
     nameData = 0;
@@ -101,8 +101,8 @@ MarketplaceBundleContent* MarketplaceBundleContent::Construct_14058d1c0(void* sr
         fallback = labelData;
     BNETRequester_SearchContentList(g_pRequester, 0xdd, entries, fallback);
     BSPlatform_ContentId_dtor(&rec);
-    char* it = (char*)entries->unk00;  // src: GUESS (medium)
-    if (entries->unk00) {
+    char* it = (char*)entries->entries;  // src: GUESS (medium)
+    if (entries->entries) {
         if (entryCount) {
             u64 remaining = entryCount;  // src: GUESS (medium)
             do {

@@ -12,7 +12,7 @@
 namespace {
 // Struct_1407ad240_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407ad240_data_el {
-    long long unk00;  // 00
+    long long key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1407ad240_data_el) == 0x10, "Struct_1407ad240_data_el layout");
@@ -22,7 +22,7 @@ namespace {
 // Struct_1407ad240_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407ad240_data {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char idleResult[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407ad240_data) == 0x10, "Struct_1407ad240_data layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_1407ad240_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407ad240_entry {
     long long keyValue;                    // 00  src: GUESS (low)
-    long long unk08;                    // 08
+    long long idleResult;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407ad240_entry) == 0x10, "Struct_1407ad240_entry layout");
 }
@@ -63,11 +63,11 @@ extern "C" __int64* sub_1407ad240(clib::BSScrapArray<void>* cache /* src: GUESS 
         do {
             if (hitIdx != 0xFFFFFFFFu) break;
             hitIdx = scanIdx;
-            if (*key != ((Struct_1407ad240_data_el*)cache->data)[(size_t)scanIdx].unk00) hitIdx = 0xFFFFFFFFu;
+            if (*key != ((Struct_1407ad240_data_el*)cache->data)[(size_t)scanIdx].key) hitIdx = 0xFFFFFFFFu;
             scanIdx++;
         } while (scanIdx < entryCount);
         if (hitIdx != 0xFFFFFFFFu)
-            return BSTSmartPointer_assign_aca60((char*)((Struct_1407ad240_data*)cache->data)->unk08 + 16 * (size_t)hitIdx, valueRef);
+            return BSTSmartPointer_assign_aca60((char*)((Struct_1407ad240_data*)cache->data)->idleResult + 16 * (size_t)hitIdx, valueRef);
     }
     __int64* value = (long long*)*valueRef;  // src: GUESS (medium)
     if (value) ((IMovementPlayIdleResult*)value)->SelectIdleResultIncRef();
@@ -82,7 +82,7 @@ extern "C" __int64* sub_1407ad240(clib::BSScrapArray<void>* cache /* src: GUESS 
         if (value) ((IMovementPlayIdleResult*)value)->SelectIdleResultIncRef();
         Struct_1407ad240_entry* entry = &((Struct_1407ad240_entry*)cache->data)[(size_t)newSlot];  // src: GUESS (medium)
         entry->keyValue = keyValue;
-        entry->unk08 = (__int64)value;
+        entry->idleResult = (__int64)value;
         IMovementPlayIdleResult* valueCopy = (IMovementPlayIdleResult*)value;  // src: GUESS (low)
         if (valueCopy) valueCopy->SelectIdleResultIncRef();
         if (valueCopy) {

@@ -36,8 +36,8 @@ namespace {
 // Struct_1410837a0_container: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410837a0_container {
     unsigned char _pad_0[0x20];
-    int unk20;                          // 20
-    int unk24;                          // 24
+    int count;                          // 20  src: GUESS (medium)
+    int capacityAndFlags;                          // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410837a0_container) == 0x28, "Struct_1410837a0_container layout");
 }
@@ -309,14 +309,14 @@ void bhkAabbPhantom::ReleaseSerializable(char freeBuffer /* src: GUESS (low) */)
     if (freeBuffer) {
         bhkSerializable* container = this->serializable;  // src: GUESS (medium)
         if (container) {
-            ((Struct_1410837a0_container*)container)->unk20 = 0;
-            int allocBits = ((Struct_1410837a0_container*)container)->unk24;  // src: GUESS (low)
+            ((Struct_1410837a0_container*)container)->count = 0;
+            int allocBits = ((Struct_1410837a0_container*)container)->capacityAndFlags;  // src: GUESS (low)
             if (allocBits >= 0) {
                 unsigned bufferBytes = (unsigned)(allocBits & 0x3fffffff) * 8u;  // src: GUESS (medium)
                 ((void (*)(char*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, container->serializable, bufferBytes);
             }
             container->serializable = 0;
-            ((Struct_1410837a0_container*)container)->unk24 = 0x80000000u;
+            ((Struct_1410837a0_container*)container)->capacityAndFlags = 0x80000000u;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)

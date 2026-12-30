@@ -10,7 +10,7 @@ namespace {
 // Struct_1413cf240_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413cf240_v8 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413cf240_v8) == 0x28, "Struct_1413cf240_v8 layout");
 }
@@ -20,9 +20,9 @@ namespace {
 struct Struct_1413cf240_vs {
     char* vsd;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* bufferEnd;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413cf240_vs) == 0x28, "Struct_1413cf240_vs layout");
 }
@@ -83,8 +83,8 @@ extern "C" char* sub_1413cf240(Struct_14134b2f0* self, unsigned long long* sessi
     firstChar = 0;
     Struct_1413cf240_vs* vs = (Struct_1413cf240_vs*)FixedString_FixedString_Format_9deb0(numberText, "%lli", parameter);
     const char* vsd = vs->vsd;  // string data: heap ptr, or inline buffer at +0x20
-    if ((const char*)vs->unk10 == vsd)
-        vsd = (char*)&vs->unk20;
+    if ((const char*)vs->bufferEnd == vsd)
+        vsd = (char*)&vs->inlineBuffer;
     bnet_Url_AppendPath((char*)urlBuilder, vsd);
     if (numberText[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
@@ -96,12 +96,12 @@ extern "C" char* sub_1413cf240(Struct_14134b2f0* self, unsigned long long* sessi
     bnet_Url_AppendPath((char*)urlBuilder, str_combinedEntitlements);
     unk20 = *(unsigned long long*)url;
     if (((unsigned long long*)url)[2] == *(unsigned long long*)url)
-        unk20 = (unsigned long long)&url->unk20;
+        unk20 = (unsigned long long)&url->inlineBuffer;
     bnet_Request_ctor_d39a0(self, 5, (void*)unk20, 0, 0, 1);
     self->unk00 = bnet_Entitlements_ListCombinedRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->jsonWriter);
     self->callback = callback[0];
-    self->callbackControl = callback[1];
+    self->callbackDeleter = callback[1];
     callback[0] = 0;
     callback[1] = 0;
     self->unk23038 = 0;

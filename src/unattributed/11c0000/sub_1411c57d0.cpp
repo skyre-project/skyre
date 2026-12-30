@@ -12,7 +12,7 @@
 namespace {
 // Struct_1411c57d0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c57d0_ctx {
-    void* unk00;  // 00
+    void* visited;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];
     float ctxScale;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -114,7 +114,7 @@ extern "C" long long sub_1411c57d0(Struct_1411c57d0_ctx* ctx, Struct_1411c57d0* 
             srcProbe[0] = srcStep * srcDir[0] + curX;
             srcProbe[1] = srcStep * srcDir[1] + curY;
             srcProbe[2] = srcStep * srcDir[2] + curZ;
-            if (!(unsigned char)CombatNavmeshSearch_WalkStraightPath(&srcQuery, ctx->unk00, (void*)sub_1411c13c0, &srcSwept)) {
+            if (!(unsigned char)CombatNavmeshSearch_WalkStraightPath(&srcQuery, ctx->visited, (void*)sub_1411c13c0, &srcSwept)) {
                 float dy = srcSwept.pos[1] - srcLoc->positionY;  // src: GUESS (medium) (offset to swept point y)
                 float dx = srcSwept.pos[0] - srcLoc->positionX;  // src: GUESS (medium) (offset to swept point x)
                 float srcDist = sqrtf(dy * dy + dx * dx) * 3.0f;  // src: GUESS (medium) (blocked distance, scaled)
@@ -126,14 +126,14 @@ extern "C" long long sub_1411c57d0(Struct_1411c57d0_ctx* ctx, Struct_1411c57d0* 
             dstProbe[0] = dstStep * dstDir[0] + dstBase.pos[0];
             dstProbe[1] = dstStep * dstDir[1] + dstBase.pos[1];
             dstProbe[2] = dstStep * dstDir[2] + dstBase.pos[2];
-            if (!(unsigned char)CombatNavmeshSearch_WalkStraightPath(&dstQuery, ctx->unk00, (void*)sub_1411c13c0, &dstSwept)) {
+            if (!(unsigned char)CombatNavmeshSearch_WalkStraightPath(&dstQuery, ctx->visited, (void*)sub_1411c13c0, &dstSwept)) {
                 float dy = dstSwept.pos[1] - dstLoc->pos.y;  // src: GUESS (medium) (offset to swept point y)
                 float dx = dstSwept.pos[0] - dstLoc->pos.x;  // src: GUESS (medium) (offset to swept point x)
                 float dstDist = sqrtf(dy * dy + dx * dx) * 3.0f;  // src: GUESS (medium) (blocked distance, scaled)
                 *dstMaxLen = MinSS(dstDist, *dstMaxLen);
             }
         }
-        long long result = CombatNavmeshSearch_WalkStraightPath(&lineQuery, ctx->unk00, (void*)sub_1411c13c0, &lineOut);  // src: GUESS (medium) (straight-line test result)
+        long long result = CombatNavmeshSearch_WalkStraightPath(&lineQuery, ctx->visited, (void*)sub_1411c13c0, &lineOut);  // src: GUESS (medium) (straight-line test result)
         if ((unsigned char)result)
             return result;
         ++tries;

@@ -25,7 +25,7 @@ namespace {
 // Struct_1410b0830_scaleInfo: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b0830_scaleInfo {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float scale;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b0830_scaleInfo) == 0x6C, "Struct_1410b0830_scaleInfo layout");
 }
@@ -45,8 +45,8 @@ namespace {
 // Struct_1410b09a0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b09a0_record {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* spheres;                        // 08  src: GUESS (medium)
+    unsigned int sphereCount;                 // 10  src: GUESS (medium)
     int packedSize;                          // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410b09a0_record) == 0x18, "Struct_1410b09a0_record layout");
@@ -57,9 +57,9 @@ namespace {
 struct Struct_1410b08c0_record {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
-    int unk10;                          // 10
-    unsigned int unk14;                 // 14
+    unsigned long long spheres;           // 08  src: GUESS (medium)
+    int sphereCount;                          // 10  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b08c0_record) == 0x18, "Struct_1410b08c0_record layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_1410b0830_buffer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410b0830_buffer {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* spheres;                        // 08  src: GUESS (medium)
     int count;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
@@ -210,7 +210,7 @@ namespace {
 // Struct_1410b0e40_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b0e40_owner {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char sphereArray[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b0e40_owner) == 0x10, "Struct_1410b0e40_owner layout");
 }
@@ -218,7 +218,7 @@ namespace {
 // Struct_1410b0e40_refObj2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b0e40_refObj2 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char spheres[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b0e40_refObj2) == 0x38, "Struct_1410b0e40_refObj2 layout");
 }
@@ -226,7 +226,7 @@ namespace {
 // Struct_1410b0e40_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b0e40_refObj {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int sphereCount;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b0e40_refObj) == 0x24, "Struct_1410b0e40_refObj layout");
 }
@@ -311,7 +311,7 @@ __int64 bhkMultiSphereShape::CopyMembers(bhkShape* context /* src: GUESS (low) (
     SKD_FN(1410b0830);
     char outFlag;  // src: GUESS (low) (out-param of vtbl Unk_2F)
     Struct_1410b0830_buffer* buffer = (Struct_1410b0830_buffer*)this->CreateCinfo((bool*)&outFlag);  // src: GUESS (low) (buffer pointer at +8, count at +0x10)
-    float scale = ((Struct_1410b0830_scaleInfo*)scaleInfo)->unk68;  // src: GUESS (medium) (scale factor compared against 1.0)
+    float scale = ((Struct_1410b0830_scaleInfo*)scaleInfo)->scale;  // src: GUESS (medium) (scale factor compared against 1.0)
     if (scale != 1.0f) {  // skip the work when no scaling is needed
         __int64 count = buffer->count;  // src: GUESS (medium) (entry count)
         if (buffer->count) {
@@ -319,8 +319,8 @@ __int64 bhkMultiSphereShape::CopyMembers(bhkShape* context /* src: GUESS (low) (
             __int64 offset = 0x10 * count;  // src: GUESS (medium) (byte offset of the current entry)
             do {
                 offset -= 0x10;
-                *(__m128*)(offset + (char*)buffer->unk08) =
-                    _mm_mul_ps(scaleVec, *(__m128*)(offset + (char*)buffer->unk08));
+                *(__m128*)(offset + (char*)buffer->spheres) =
+                    _mm_mul_ps(scaleVec, *(__m128*)(offset + (char*)buffer->spheres));
                 --count;
             } while (count);
         }
@@ -341,9 +341,9 @@ bhkSerializable* bhkMultiSphereShape::GetOrCreateSerializable(bool* out /* src: 
         ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) (returned by MemoryManager::GetThreadScrapHeap)
         Struct_1410b08c0_record* record = (Struct_1410b08c0_record*)heap->Allocate(0x18, 0x10);  // src: GUESS (medium) (ScrapHeap::Allocate result, 0x18-byte record)
         record->unk00 = 0;
-        record->unk08 = 0;
-        record->unk10 = 0;
-        record->unk14 = 0x80000000u;
+        record->spheres = 0;
+        record->sphereCount = 0;
+        record->capacityAndFlags = 0x80000000u;
         this->serializable = (bhkSerializable*)record;
         if (this->referencedObject)
             bhkMultiSphereShape_CopySphereArray(this, (char*)record);
@@ -358,13 +358,13 @@ void bhkMultiSphereShape::ReleaseSerializedData(char doRelease /* src: GUESS (me
     if (doRelease) {
         Struct_1410b09a0_record* record = (Struct_1410b09a0_record*)this->serializable;  // src: GUESS (medium)
         if (record) {
-            record->unk10 = 0;
+            record->sphereCount = 0;
             int packedSize = record->packedSize;  // src: GUESS (low)
             if (packedSize >= 0) {
                 ((void (*)(char*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
-                    hkContainerHeapAllocator_s_alloc, record->unk08, ((unsigned)packedSize & 0x3fffffff) << 4);
+                    hkContainerHeapAllocator_s_alloc, record->spheres, ((unsigned)packedSize & 0x3fffffff) << 4);
             }
-            record->unk08 = 0;
+            record->spheres = 0;
             record->packedSize = 0x80000000;
             if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
@@ -519,8 +519,8 @@ void bhkMultiSphereShape::CopySphereArray(void* owner__p) {
     TagScope_1410b0e40 scope(0x35);  // src: GUESS (low) (RAII tag for core1 allocations)
     bhkShape_GetCinfo(self, owner);
     Struct_1410b0e40_refObj* refObj = (Struct_1410b0e40_refObj*)self->referencedObject;  // src: GUESS (medium)
-    int count = refObj ? refObj->unk20 : 0;  // src: GUESS (medium)
-    ArrData* arr = (ArrData*)&owner->unk08;  // src: GUESS (medium)
+    int count = refObj ? refObj->sphereCount : 0;  // src: GUESS (medium)
+    ArrData* arr = (ArrData*)&owner->sphereArray;  // src: GUESS (medium)
     arr->size = 0;
     int cap = arr->cap & 0x3FFFFFFF;  // src: GUESS (medium)
     if (cap < count) {
@@ -531,7 +531,7 @@ void bhkMultiSphereShape::CopySphereArray(void* owner__p) {
     }
     arr->size = count;
     Struct_1410b0e40_refObj2* refObj2 = (Struct_1410b0e40_refObj2*)self->referencedObject;  // src: GUESS (medium)
-    char* src = refObj2 ? (char*)&refObj2->unk30 : nullptr;  // src: GUESS (medium)
+    char* src = refObj2 ? (char*)&refObj2->spheres : nullptr;  // src: GUESS (medium)
     ptrdiff_t n = count;  // src: GUESS (low)
     if (count > 0) {
         ptrdiff_t offset = 0;  // src: GUESS (low)

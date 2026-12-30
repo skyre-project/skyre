@@ -8,13 +8,13 @@ namespace {
 // Struct_140120fb0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140120fb0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char filePath[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
     void* buffer;                        // 18  src: GUESS (low)
     unsigned int buffSize;                 // 20  src: GUESS (low)
-    unsigned int unk24;                 // 24
-    unsigned char unk28;                // 28
+    unsigned int position;                 // 24  src: GUESS (low)
+    unsigned char isValid;                // 28  src: GUESS (medium)
     unsigned char _pad_29[0x7];
 };
 static_assert(sizeof(Struct_140120fb0_a1) == 0x30, "Struct_140120fb0_a1 layout");
@@ -27,13 +27,13 @@ extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
 extern "C" void* sub_140120fb0(GMemoryFile* self, const char* str /* src: GUESS (medium) */, void* buffer, int buffSize) {
     Struct_140120fb0_a1* file = (Struct_140120fb0_a1*)self;
     *(void* volatile*)file = (void*)vtbl_1418ef390;
-    file->unk08 = 1;
+    file->refCount = 1;
     *(void* volatile*)file = (void*)vtbl_141a9aed0;
-    GString_ctor_fc860((void**)&file->unk10, str);
+    GString_ctor_fc860((void**)&file->filePath, str);
     file->buffer = buffer;
     file->buffSize = (unsigned)buffSize;
-    file->unk24 = 0;
+    file->position = 0;
     bool v = (str != 0) && (buffer != 0) && (buffSize > 0);
-    file->unk28 = (unsigned char)v;
+    file->isValid = (unsigned char)v;
     return file;
 }

@@ -11,7 +11,7 @@ namespace {
 struct Struct_140403030_arr {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140403030_arr) == 0x20, "Struct_140403030_arr layout");
@@ -41,9 +41,9 @@ extern "C" void sub_140403030(Struct_140403030_self* self) noexcept {
         if (n != 0) {
             do {
                 n = n - 1;
-                if (arr->unk10 != 0) {
+                if (arr->next != 0) {
                     EmptyFunction_03550(arr, &arr->unk08);
-                    arr->unk10 = zero;
+                    arr->next = zero;
                 }
                 arr = (Struct_140403030_arr*)(&arr->unk18);
             } while (n != 0);

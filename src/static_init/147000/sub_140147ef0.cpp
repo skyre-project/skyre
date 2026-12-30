@@ -5,7 +5,7 @@ namespace {
 // Struct_140147ef0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140147ef0_a1 {
     unsigned char _pad_0[0x118];
-    unsigned char unk118[0x8];          // 118  src: SHAPE (embedded object: address only)
+    unsigned char settingsMap[0x8];          // 118  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140147ef0_a1) == 0x120, "Struct_140147ef0_a1 layout");
 }
@@ -20,9 +20,9 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" void** sub_140147ef0(Struct_140147ef0_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
   try {
     ((void**)self)[0] = (void*)SettingCollectionMap_Setting_vftable;
-    BSTHashMap_Clear_49b10((char*)&self->unk118);
-    *(void**)&self->unk118 = (void*)BSTCaseInsensitiveStringMap_Setting_ptr64_vftable;
-    NiTStringTemplateMap_dtor_49460((char*)&self->unk118);
+    BSTHashMap_Clear_49b10((char*)&self->settingsMap);
+    *(void**)&self->settingsMap = (void*)BSTCaseInsensitiveStringMap_Setting_ptr64_vftable;
+    NiTStringTemplateMap_dtor_49460((char*)&self->settingsMap);
     ((void**)self)[0] = (void*)SettingCollection_Setting_vftable;
     if ((flags & 1) != 0)
       operator_delete_sized(self, 0x140);

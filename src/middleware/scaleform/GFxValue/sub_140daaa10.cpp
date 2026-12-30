@@ -8,7 +8,7 @@ namespace {
 struct Struct_140daaa10_a1 {
     unsigned char _pad_0[0x68];
     void* unk68;                        // 68
-    void* unk70;                        // 70
+    void* characterHandle;                        // 70  src: GUESS (medium)
     unsigned char _pad_78[0x50];
     void* unkC8;  // C8
 };
@@ -27,7 +27,7 @@ extern "C" long long sub_140daaa10(Struct_140daaa10_a1* self) {
         ((GMemoryHeap*)mgr)->vtbl->Free((GMemoryHeap*)mgr, self->unkC8);
     }
     self->unk68 = 0;
-    int* unk70 = (int*)self->unk70;
+    int* unk70 = (int*)self->characterHandle;
     if (unk70) {
         if (--*unk70 <= 0) {
             GFxCharacterHandle_dtor((char*)unk70);

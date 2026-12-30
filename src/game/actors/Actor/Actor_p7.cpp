@@ -223,7 +223,7 @@ namespace {
 // Struct_140679d50_n: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140679d50_n {
     unsigned char _pad_0[0x60];
-    char* unk60;  // 60
+    char* crimeFaction;  // 60  src: GUESS (medium)
 };
 }
 
@@ -270,9 +270,9 @@ namespace {
 // Struct_1406aee40_this: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1406aee40_this {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* animGraphHolder;  // 38  src: GUESS (medium)
     unsigned char _pad_40[0x80];
-    void* unkC0;  // C0
+    void* actorState;  // C0  src: GUESS (medium)
 };
 }
 
@@ -501,8 +501,8 @@ namespace {
 // Struct_140693050_mountRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140693050_mountRef {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140693050_mountRef) == 0x2C, "Struct_140693050_mountRef layout");
 }
@@ -558,7 +558,7 @@ namespace {
 // Struct_1406a65b0_oldParams: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a65b0_oldParams {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1406a65b0_oldParams) == 0x10, "Struct_1406a65b0_oldParams layout");
@@ -648,7 +648,7 @@ namespace {
 // Struct_14069dc40_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14069dc40_this {
     unsigned char _pad_0[0x206];
-    unsigned char unk206;  // 206
+    unsigned char crimeFlags;  // 206  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14069dc40_this) == 0x207, "Struct_14069dc40_this layout");
 }
@@ -657,7 +657,7 @@ namespace {
 // Struct_14069dc40_objRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14069dc40_objRef {
     unsigned char _pad_0[0x230];
-    char* unk230;  // 230
+    char* crimeFaction;  // 230  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14069dc40_objRef) == 0x238, "Struct_14069dc40_objRef layout");
 }
@@ -734,7 +734,7 @@ namespace {
 // Struct_1406a8620_msg: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406a8620_msg {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int targetHandle;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406a8620_msg) == 0x14, "Struct_1406a8620_msg layout");
 }
@@ -743,9 +743,9 @@ namespace {
 // Struct_1406a8620_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406a8620_p {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float x;                        // 54  src: GUESS (medium)
+    float y;                        // 58  src: GUESS (medium)
+    float z;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406a8620_p) == 0x60, "Struct_1406a8620_p layout");
 }
@@ -766,7 +766,7 @@ namespace {
 // Struct_1406ac260_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406ac260_p {
     unsigned char _pad_0[0x1F8];
-    Struct_1406ac260_mountData* unk1F8;  // 1F8
+    Struct_1406ac260_mountData* race;  // 1F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_1406ac260_p) == 0x200, "Struct_1406ac260_p layout");
 }
@@ -875,7 +875,7 @@ namespace {
 // Struct_140693050_mount: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140693050_mount {
     unsigned char _pad_0[0xCC];
-    unsigned int unkCC;  // CC
+    unsigned int stateFlags;  // CC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140693050_mount) == 0xD0, "Struct_140693050_mount layout");
 }
@@ -943,7 +943,7 @@ namespace {
 // Struct_1406a7d80_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a7d80_result {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int overrideFlags;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406a7d80_result) == 0x30, "Struct_1406a7d80_result layout");
 }
@@ -1107,7 +1107,7 @@ namespace {
 // Struct_1406a65b0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a65b0_tls {
     unsigned char _pad_0[0x768];
-    unsigned int unk768;  // 768
+    unsigned int allocTag;  // 768  src: GUESS (medium)
     unsigned char _pad_76C[0x4];
 };
 static_assert(sizeof(Struct_1406a65b0_tls) == 0x770, "Struct_1406a65b0_tls layout");
@@ -1126,9 +1126,9 @@ namespace {
 // Struct_1406ac260_mountData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406ac260_mountData {
     unsigned char _pad_0[0x174];
-    float unk174;                       // 174
-    float unk178;                       // 178
-    float unk17C;                       // 17C
+    float offsetX;                       // 174  src: GUESS (low)
+    float offsetY;                       // 178  src: GUESS (low)
+    float offsetZ;                       // 17C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406ac260_mountData) == 0x180, "Struct_1406ac260_mountData layout");
 }
@@ -1164,9 +1164,9 @@ static_assert(sizeof(Struct_1406d39c0_entry_unk08) == 0xC, "Struct_1406d39c0_ent
 namespace {
 // Struct_1406d39c0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406d39c0_entry {
-    unsigned int unk00;  // 00
+    unsigned int handleBits;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    Struct_1406d39c0_entry_unk08* unk08;  // 08
+    Struct_1406d39c0_entry_unk08* refObject;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406d39c0_entry) == 0x10, "Struct_1406d39c0_entry layout");
 }
@@ -1266,9 +1266,9 @@ namespace {
 // Struct_140679d50_gs: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140679d50_gs {
     unsigned char _pad_0[0x4F8];
-    void* unk4F8;  // 4F8
+    void* keyword;  // 4F8  src: GUESS (medium)
     unsigned char _pad_500[0x75B];
-    char unkC5B;  // C5B
+    char hasKeyword;  // C5B  src: GUESS (medium)
     unsigned char _pad_C5C[0x4];
 };
 static_assert(sizeof(Struct_140679d50_gs) == 0xC60, "Struct_140679d50_gs layout");
@@ -1696,8 +1696,8 @@ namespace {
 // Struct_14069dc40_extraEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14069dc40_extraEntry {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
-    char unk30;                         // 30
+    void* faction;                        // 28  src: GUESS (medium)
+    char hasOverride;                         // 30  src: GUESS (low)
     unsigned char _pad_31[0x7];
 };
 static_assert(sizeof(Struct_14069dc40_extraEntry) == 0x38, "Struct_14069dc40_extraEntry layout");
@@ -2262,9 +2262,9 @@ namespace {
 // Struct_1406a7d80_process: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406a7d80_process {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int overrideFlags;  // 2C  src: GUESS (medium)
     unsigned char _pad_30[0x20];
-    void* unk50;  // 50
+    void* movementOverrides;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406a7d80_process) == 0x58, "Struct_1406a7d80_process layout");
 }
@@ -3735,7 +3735,7 @@ timersDone:
         if (Calendar_GetDay(Calendar_pInstance) != wasDay) BaseExtraList_RemoveExtraByType_0x4c((char*)xl);
         if (AIProcess_GetEndAlarmOnActor(((PlayerCharacter*)g_pPlayer)->currentProcess)) {
             for (void** n = (void**)ExtraDataList_GetPlayerCrimeList(xl); n && *n; n = (void**)n[1]) {
-                TESFaction* fac = (TESFaction*)((Struct_140679d50_n*)(*n))->unk60;
+                TESFaction* fac = (TESFaction*)((Struct_140679d50_n*)(*n))->crimeFaction;
                 if (fac) TESFaction_SetPCAnEnemy(fac, false);
             }
             unsigned f = this->boolFlags;
@@ -3766,7 +3766,7 @@ timersDone:
                 if (Actor_IsBeingRidden(this)) {
                     BGSKeyword* arg = 0;
                     Struct_140679d50_gs* gs = (Struct_140679d50_gs*)BGSDefaultObjectManager_func();
-                    if (gs->unkC5B) arg = (BGSKeyword*)gs->unk4F8;
+                    if (gs->hasKeyword) arg = (BGSKeyword*)gs->keyword;
                     if ((this->HasKeywordHelper(arg) ||
                          (this->race && BIT(((TESRace*)(*(char**)&this->race))->data.flags2, 3)) ||
                          BIT(this->boolFlags, 3)) &&
@@ -4757,7 +4757,7 @@ void Actor::AdjustLookPitch(float delta /* src: GUESS (medium) */) {
     minLimit = kFloat_Neg1p570796;
     if (this->GetMountedBy(&mount) &&
         ((flagBits = this->actorState1.lifeState & 0x1c0000) == 0 || flagBits == 0x140000)) {
-        unsigned bucket = (mount->unkCC & 0xe0) - 0x60;  // src: GUESS (low)
+        unsigned bucket = (mount->stateFlags & 0xe0) - 0x60;  // src: GUESS (low)
         if (bucket <= 0x5f)
             maxLimit = fMountedMaxLookingDown * kFloat_0p01745329;
         minLimit = fHorseMaxUpwardPitch * kFloat_Neg0p01745329;
@@ -4786,8 +4786,8 @@ void Actor::AdjustLookPitch(float delta /* src: GUESS (medium) */) {
     }
     Struct_140693050_mountRef* mountRef = (Struct_140693050_mountRef*)mount;  // src: GUESS (medium)
     if (mountRef) {
-        NiRefObject* mountObj = (NiRefObject*)&mountRef->unk20;  // src: GUESS (medium)
-        unsigned prevCount = _InterlockedExchangeAdd((volatile long*)&mountRef->unk28, -1);  // src: GUESS (high)
+        NiRefObject* mountObj = (NiRefObject*)&mountRef->handleRefObject;  // src: GUESS (medium)
+        unsigned prevCount = _InterlockedExchangeAdd((volatile long*)&mountRef->refCount, -1);  // src: GUESS (high)
         if (((prevCount - 1) & 0x3ff) == 0)
             ((NiRefObject*)mountObj)->DeleteThis();
     }
@@ -5094,16 +5094,16 @@ unsigned Actor::CalculateCrimeGold(int sel /* src: GUESS (medium) */, TESFaction
 bool Actor::HasFactionThatCaresAboutCrime(TESForm* other /* src: GUESS (low) */) {
     SKD_FN(14069dc40);
     // flag bit 0 at +0x206 excludes the owner lookup entirely
-    if ((((Struct_14069dc40_this*)this)->unk206 & 1) == 0) {
+    if ((((Struct_14069dc40_this*)this)->crimeFlags & 1) == 0) {
         Struct_14069dc40_extraEntry* extraEntry = (Struct_14069dc40_extraEntry*)((char* (*)(void* p))ExtraDataList_GetFactionChangesExtra)(&this->extraList);  // src: GUESS (low)
         char* target = nullptr;  // src: GUESS (medium)
         if (extraEntry != nullptr) {
-            target = (char*)extraEntry->unk28;
-            if (target == nullptr && extraEntry->unk30 != 0) return false;
+            target = (char*)extraEntry->faction;
+            if (target == nullptr && extraEntry->hasOverride != 0) return false;
         }
         if (target == nullptr) {
             Struct_14069dc40_objRef* objRef = (Struct_14069dc40_objRef*)this->data.objectReference;  // src: GUESS (medium)
-            if (objRef != nullptr) target = objRef->unk230;
+            if (objRef != nullptr) target = objRef->crimeFaction;
         }
         if (target != nullptr) {
             if (target == (char*)other) return true;
@@ -6345,9 +6345,9 @@ void Actor::BuildRequest(void* requestSlot /* src: GUESS (medium) */, void* reco
 MovementParameters* Actor::MakeMovementParametersWalk(void** paramsSlot /* src: GUESS (medium) */) {
     SKD_FN(1406a65b0);
     Struct_1406a65b0_tls* tls = (Struct_1406a65b0_tls*)*((void**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
-    unsigned savedTag = tls->unk768;  // src: GUESS (medium)
+    unsigned savedTag = tls->allocTag;  // src: GUESS (medium)
     TagRestore guard = {(char*)tls, savedTag};  // src: GUESS (medium)
-    tls->unk768 = 0x4E;
+    tls->allocTag = 0x4E;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MovementParameters* movementParams = (MovementParameters*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
@@ -6381,7 +6381,7 @@ MovementParameters* Actor::MakeMovementParametersWalk(void** paramsSlot /* src: 
     *paramsSlot = movementParams;
     if (!oldParams)
         return movementParams;
-    if (_InterlockedExchangeAdd((volatile long*)&oldParams->unk08, -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&oldParams->refCount, -1) == 1)
         ((PolymorphicObject*)oldParams)->DeletingDtor(1);
     return (MovementParameters*)((__int64)savedTag);
 }
@@ -6499,11 +6499,11 @@ void* Actor::UpdateProcessRunSpeed() {
     Struct_1406a7d80_result* result = (Struct_1406a7d80_result*)this->currentProcess;  // src: GUESS (low)
     Struct_1406a7d80_process* process = (Struct_1406a7d80_process*)result;  // src: GUESS (medium)
     if (process) {
-        Struct_1406a7d80_child* child = (Struct_1406a7d80_child*)process->unk50;  // src: GUESS (medium)
+        Struct_1406a7d80_child* child = (Struct_1406a7d80_child*)process->movementOverrides;  // src: GUESS (medium)
         if (child) {
             child->speed = speed;
-            result = (Struct_1406a7d80_result*)process->unk50;
-            result->unk2C |= 0x2000u;
+            result = (Struct_1406a7d80_result*)process->movementOverrides;
+            result->overrideFlags |= 0x2000u;
         }
     }
     return result;
@@ -6575,16 +6575,16 @@ int Actor::OnActorCollision(char* msg /* src: GUESS (medium) */) {
     SKD_FN(1406a8620);
     Actor* const actor = this;  // src: GUESS (high)
     TagScope_1406a8620 tag(0x68);
-    unsigned handle = ((Struct_1406a8620_msg*)msg)->unk10;  // src: GUESS (medium)
+    unsigned handle = ((Struct_1406a8620_msg*)msg)->targetHandle;  // src: GUESS (medium)
     RefPtr_1406a8620 target;
     ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&handle, &target.p);
 
     if (target.p && handle != actor->cartHandle) {
         if ((*(const Actor_vtbl**)(actor))->ShouldRespondToActorCollision(actor, (MovementMessageActorCollision*)msg, &target.p)) {
             float diff[3];  // src: GUESS (medium)
-            diff[0] = ((Struct_1406a8620_p*)target.p)->unk54 - actor->data.location.x;
-            diff[1] = ((Struct_1406a8620_p*)target.p)->unk58 - actor->data.location.y;
-            diff[2] = ((Struct_1406a8620_p*)target.p)->unk5C - actor->data.location.z;
+            diff[0] = ((Struct_1406a8620_p*)target.p)->x - actor->data.location.x;
+            diff[1] = ((Struct_1406a8620_p*)target.p)->y - actor->data.location.y;
+            diff[2] = ((Struct_1406a8620_p*)target.p)->z - actor->data.location.z;
             float dist = NiPoint3_GetZAngleFromVector(diff);  // src: GUESS (medium)
             float reach = ((float (*)(char*, unsigned))(*(const Actor_vtbl**)(actor))->GetHeading)((char*)this, 0);  // src: GUESS (medium)
             float netDist = dist - reach;  // src: GUESS (medium)
@@ -6866,8 +6866,8 @@ bool Actor::InitiateDismountPackage() {
         }
         if (jumpFree) {
             if (((char*)this) == ((char*)TESObjectREFR_pPlayerRefr)) {
-                Struct_1406ac260_mountData* mountData = ((Struct_1406ac260_p*)mountRef.p)->unk1F8;  // src: GUESS (medium) (mount's dismount offset block)
-                this->currentProcess->CalculateMountPosition((Actor*)mountRef.p, mountData->unk174, mountData->unk178, mountData->unk17C);
+                Struct_1406ac260_mountData* mountData = ((Struct_1406ac260_p*)mountRef.p)->race;  // src: GUESS (medium) (mount's dismount offset block)
+                this->currentProcess->CalculateMountPosition((Actor*)mountRef.p, mountData->offsetX, mountData->offsetY, mountData->offsetZ);
                 Actor* controller = (Actor*)AIProcess_GetCharController(this->currentProcess);  // src: GUESS (medium) (movement controller)
                 if (controller) {
                     SweepFlags fl;  // src: GUESS (low) (sweep flags)
@@ -7180,7 +7180,7 @@ char Actor::SetSneaking(char on /* src: GUESS (high) */) {
         }
     }
     // +0x38 is the IAnimationGraphManagerHolder sub-object
-    IAnimationGraphManagerHolder_SetGraphVariableInt(&(((Struct_1406aee40_this*)this)->unk38), g_striIsInSneak, on);
+    IAnimationGraphManagerHolder_SetGraphVariableInt(&(((Struct_1406aee40_this*)this)->animGraphHolder), g_striIsInSneak, on);
     if (on) {
         TESForm* pspell /* name src: FO4_PDB */ = 0;  // name was: ev (GUESS medium) (event out-param filled by sub_14038cff0)
         BGSEntryPoint_HandleEntryPoint(0x45, this, (void**)&pspell);
@@ -7188,10 +7188,10 @@ char Actor::SetSneaking(char on /* src: GUESS (high) */) {
     }
     if (on) {
         // +0xC0 is the ActorState flag set
-        ActorState_DoSetMoveModeBits(&(((Struct_1406aee40_this*)this)->unkC0), 0x200);
+        ActorState_DoSetMoveModeBits(&(((Struct_1406aee40_this*)this)->actorState), 0x200);
         return 1;
     }
-    ActorState_DoClearMoveModeBits(&(((Struct_1406aee40_this*)this)->unkC0), 0x200);
+    ActorState_DoClearMoveModeBits(&(((Struct_1406aee40_this*)this)->actorState), 0x200);
     return 1;
 }
 
@@ -8667,14 +8667,14 @@ unsigned* Actor::GetInteractionHandle(unsigned* out /* src: GUESS (medium) */, O
         unsigned index /* src: GUESS (high) */ = ownId & 0xFFFFF;
         Struct_1406d39c0_entry* entry /* src: GUESS (medium) */ = &((Struct_1406d39c0_entry*)BSPointerHandleManager_5_HandleEntries)[(unsigned long long)index];
         // own id is usable only if its form table entry is flagged and points back at this index
-        if ((((entry->unk00 >> 0x1A) & 1) != 0) && ((entry->unk00 & 0x3F00000) == (ownId & 0x3F00000)) &&
-            (entry->unk08->unk08 >> 0xB) == index) {
+        if ((((entry->handleBits >> 0x1A) & 1) != 0) && ((entry->handleBits & 0x3F00000) == (ownId & 0x3F00000)) &&
+            (entry->refObject->unk08 >> 0xB) == index) {
             *out = ownId;
             return out;
         }
         if (Actor_IsOnHorse(this) != 0) {
             RefGuard_1406d39c0 guard /* src: GUESS (medium) */;
-            if (TESObjectREFR_GetInteraction(this, &guard.p) != 0) *out = ((Struct_1406a8620_msg*)guard.p)->unk10;
+            if (TESObjectREFR_GetInteraction(this, &guard.p) != 0) *out = ((Struct_1406a8620_msg*)guard.p)->targetHandle;
         }
     }
     return out;

@@ -10,8 +10,8 @@ namespace {
 // Struct_1402aeef0_outTile: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402aeef0_outTile {
     unsigned char _pad_0[0x4C];
-    unsigned char unk4C;                // 4C
-    bool unk4D;                         // 4D
+    unsigned char isFlippedDiagonal;                // 4C  src: GUESS (medium)
+    bool isSecondTriangle;                         // 4D  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402aeef0_outTile) == 0x4E, "Struct_1402aeef0_outTile layout");
 }
@@ -116,7 +116,7 @@ unsigned long long TESObjectLAND::GetCoordData(float* outTile /* src: GUESS (med
 
     bool isFlipped;
     if (((iD + iC) & 1) == 0) {
-        ((Struct_1402aeef0_outTile*)outTile)->unk4C = 0;
+        ((Struct_1402aeef0_outTile*)outTile)->isFlippedDiagonal = 0;
         pi[0x11] = iE;
         pi[0x12] = pi[10] * 0x11 + pi[9] + 0x12;
         int tileIndex = pi[10] * 0x11 + pi[9];
@@ -125,7 +125,7 @@ unsigned long long TESObjectLAND::GetCoordData(float* outTile /* src: GUESS (med
         if (outTile[7] <= cellMinX) iv = tileIndex + 0x11;
         *cornerSlot = iv;
     } else {
-        ((Struct_1402aeef0_outTile*)outTile)->unk4C = 1;
+        ((Struct_1402aeef0_outTile*)outTile)->isFlippedDiagonal = 1;
         pi[0x11] = iE + 1;
         pi[0x12] = (pi[10] + 1) * 0x11 + pi[9];
         int iv = pi[10] * 0x11 + pi[9];
@@ -133,7 +133,7 @@ unsigned long long TESObjectLAND::GetCoordData(float* outTile /* src: GUESS (med
         if (isFlipped) iv = iv + 0x12;
         *cornerSlot = iv;
     }
-    ((Struct_1402aeef0_outTile*)outTile)->unk4D = isFlipped;
+    ((Struct_1402aeef0_outTile*)outTile)->isSecondTriangle = isFlipped;
 
     int iF;
     if ((flags & 4) == 0) {

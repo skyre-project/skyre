@@ -10,7 +10,7 @@
 namespace {
 // Struct_14099f280_arr_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14099f280_arr_el {
-    unsigned char unk00[0x38];  // 00
+    unsigned char marker[0x38];  // 00  src: GUESS (low)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_14099f280_arr_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099f280_arr_3 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14099f280_arr_3) == 0x14, "Struct_14099f280_arr_3 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_14099f280_arr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099f280_arr_2 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14099f280_arr_2) == 0xC, "Struct_14099f280_arr_2 layout");
 }
@@ -39,7 +39,7 @@ struct Struct_14099f280_arr;
 namespace {
 // Struct_14099f280_arrHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14099f280_arrHolder {
-    Struct_14099f280_arr* unk00;  // 00
+    Struct_14099f280_arr* markers;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14099f280_arrHolder) == 0x8, "Struct_14099f280_arrHolder layout");
 }
@@ -162,11 +162,11 @@ extern "C" int sub_14099f280(Struct_14099f280_arrHolder* arrHolder /* src: GUESS
 
             ExtraTemp tmp1(base);  // src: GUESS (low) temporary copy of base
             int h = *handle;  // src: GUESS (low) handle value
-            Struct_14099f280_arr_2* arr = (Struct_14099f280_arr_2*)arrHolder->unk00;  // src: GUESS (medium) BSTArray storage
+            Struct_14099f280_arr_2* arr = (Struct_14099f280_arr_2*)arrHolder->markers;  // src: GUESS (medium) BSTArray storage
             unsigned idx;  // src: GUESS (medium) index of the appended slot
             {
                 IAllocatorFunctor functor(((char*)arr));
-                idx = BSTArrayBase_AddUninitialized(&((Struct_14099f280_arr_3*)arr)->unk10, &functor, arr->unk08, 0x38);
+                idx = BSTArrayBase_AddUninitialized(&((Struct_14099f280_arr_3*)arr)->count, &functor, arr->capacity, 0x38);
             }
             if (idx != 0xFFFFFFFFu) {
                 ExtraTemp tmp2(&tmp1);  // src: GUESS (low) copy passed to the append callee

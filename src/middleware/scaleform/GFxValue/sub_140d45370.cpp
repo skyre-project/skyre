@@ -6,8 +6,8 @@ namespace {
 // Struct_140d45370_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d45370_b {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    void* unk18;                        // 18
+    long long nextInChain;                    // 10  src: GUESS (medium)
+    void* stringNode;                        // 18  src: GUESS (medium)
 };
 }
 
@@ -15,7 +15,7 @@ namespace {
 // Struct_140d45370_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d45370_a1 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long nextInChain;  // 10  src: GUESS (medium)
 };
 }
 
@@ -23,7 +23,7 @@ namespace {
 // Struct_140d45370_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d45370_result {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long hashMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d45370_result) == 0x10, "Struct_140d45370_result layout");
 }
@@ -40,14 +40,14 @@ extern "C" long long sub_140d45370(long long* table /* src: GUESS (low) */) {
     Struct_140d45370_result* result = (Struct_140d45370_result*)(*table);
     if (result) {
         long long walkOff = 0;
-        long long remainingCount = result->unk08 + 1;
+        long long remainingCount = result->hashMask + 1;
         do {
             char* b = (char*)*table;
-            if (((Struct_140d45370_b*)((char*)b + walkOff))->unk10 != -2LL) {
-                Obj* o = *(Obj**)&((Struct_140d45370_b*)((char*)b + walkOff))->unk18;
+            if (((Struct_140d45370_b*)((char*)b + walkOff))->nextInChain != -2LL) {
+                Obj* o = *(Obj**)&((Struct_140d45370_b*)((char*)b + walkOff))->stringNode;
                 if (--o->rc == 0)
                     GASStringNode_ReleaseNode(o);
-                ((Struct_140d45370_a1*)((char*)(*table) + walkOff))->unk10 = -2LL;
+                ((Struct_140d45370_a1*)((char*)(*table) + walkOff))->nextInChain = -2LL;
             }
             walkOff += 0x18;
             --remainingCount;

@@ -47,14 +47,14 @@ extern "C" void* DAT_143245338;
 namespace {
 // Struct_140931d60_entry: a record only this function uses (one 0x20-byte entry: two fixed strings first); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_140931d60_entry {
-    unsigned char unk00[0x8];           // 00  src: SHAPE (embedded object: address only; fixed string)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only; fixed string)
+    unsigned char eventName[0x8];           // 00  src: SHAPE (embedded object: address only; fixed string); name src: GUESS (medium)
+    unsigned char messageText[0x8];           // 08  src: SHAPE (embedded object: address only; fixed string); name src: GUESS (low)
     unsigned char _pad_10[0x10];
 };
 static_assert(sizeof(Struct_140931d60_entry) == 0x20, "Struct_140931d60_entry layout");
 // Struct_140931d60_item: a record only this function uses (one 8-byte fixed-string slot); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_140931d60_item {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char eventName[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140931d60_item) == 0x8, "Struct_140931d60_item layout");
 }
@@ -62,9 +62,9 @@ namespace {
 // Struct_1409311c0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409311c0_list {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int messageCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409311c0_list) == 0x14, "Struct_1409311c0_list layout");
 }
@@ -162,7 +162,7 @@ namespace {
 // Struct_140931f70_currentSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140931f70_currentSlot {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int refCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140931f70_currentSlot) == 0x20, "Struct_140931f70_currentSlot layout");
@@ -171,8 +171,8 @@ namespace {
 // Struct_140931f70_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140931f70_slot {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    int unk18;                          // 18
+    unsigned char messageText[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int refCount;                          // 18  src: GUESS (medium)
     int unk1C;                          // 1C
 };
 static_assert(sizeof(Struct_140931f70_slot) == 0x20, "Struct_140931f70_slot layout");
@@ -188,8 +188,8 @@ void HelpMessageManager::sub_140931d60() {
         if (entryCount) {
             u64 remaining = entryCount;  // src: GUESS (medium) (loop counter)
             do {
-                BSFixedString_Release((clib::BSFixedString*)entries->unk08);
-                BSFixedString_Release((clib::BSFixedString*)entries->unk00);
+                BSFixedString_Release((clib::BSFixedString*)entries->messageText);
+                BSFixedString_Release((clib::BSFixedString*)entries->eventName);
                 ++entries;
                 --remaining;
             } while (remaining);
@@ -203,7 +203,7 @@ void HelpMessageManager::sub_140931d60() {
         if (itemCount) {
             u64 remainingItems = itemCount;  // src: GUESS (medium) (loop counter)
             do {
-                BSFixedString_Release((clib::BSFixedString*)items->unk00);
+                BSFixedString_Release((clib::BSFixedString*)items->eventName);
                 ++items;
                 --remainingItems;
             } while (remainingItems);
@@ -276,7 +276,7 @@ void HelpMessageManager::AddHelpMessage(void* const* key1 /* src: GUESS (medium)
     int slotPrio = -1;  // src: GUESS (medium)
 
     unsigned int matchIdx1 = 0xFFFFFFFF;  // src: GUESS (medium)
-    unsigned int count1 = list->unk10;  // src: GUESS (medium)
+    unsigned int count1 = list->messageCount;  // src: GUESS (medium)
     unsigned int loop1 = 0;  // src: GUESS (medium)
     if (count1) {
         do {
@@ -312,7 +312,7 @@ void HelpMessageManager::AddHelpMessage(void* const* key1 /* src: GUESS (medium)
     IAllocatorFunctor alloc;  // src: GUESS (medium)
     alloc.vftable = vtbl_1417e16e8;
     alloc.allocator = list;
-    unsigned int newIdx = BSTArrayBase_AddUninitialized(&list->unk10, &alloc, list->unk08, 0x20);  // src: GUESS (medium)
+    unsigned int newIdx = BSTArrayBase_AddUninitialized(&list->messageCount, &alloc, list->capacity, 0x20);  // src: GUESS (medium)
     alloc.vftable = vtbl_1417e1408;
 
     if (newIdx != 0xFFFFFFFF) {
@@ -388,14 +388,14 @@ void HelpMessageManager::ReleaseSlot(unsigned int index /* src: GUESS (medium) *
     SKD_FN(140931f70);
     if (index < this->activeArray.size) {
         Struct_140931f70_slot* slot = (Struct_140931f70_slot*)((char*)this->activeArray.data + ((unsigned long long)index << 5));  // src: GUESS (medium)
-        ((HUDData * (*)(const void* p)) UIMessageQueue_CreateAndAddHUDMessage)(&slot->unk08);
-        --slot->unk18;
+        ((HUDData * (*)(const void* p)) UIMessageQueue_CreateAndAddHUDMessage)(&slot->messageText);
+        --slot->refCount;
         slot->unk1C = 0;
         // Re-arm the current index; only touch its slot if it is still in range.
         unsigned int currentIndex = this->currentMessageIndex;  // src: GUESS (medium)
         if (currentIndex < this->activeArray.size) {
             Struct_140931f70_currentSlot* currentSlot = (Struct_140931f70_currentSlot*)((char*)this->activeArray.data + ((unsigned long long)currentIndex << 5));  // src: GUESS (medium)
-            if (!currentSlot->unk18)
+            if (!currentSlot->refCount)
                 ((unsigned int (*)(void* p, void* q))BSTArray_AppendPointer_2e490)(&this->completedEvents, currentSlot);
         }
         this->currentMessageIndex = index;

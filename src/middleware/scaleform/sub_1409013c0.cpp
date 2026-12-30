@@ -9,8 +9,8 @@ namespace {
 // Struct_1409013c0_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409013c0_v2 {
     unsigned char _pad_0[0x30];
-    long long unk30;                    // 30
-    void* unk38;                        // 38
+    long long itemList;                    // 30  src: GUESS (medium)
+    void* itemCard;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409013c0_v2) == 0x40, "Struct_1409013c0_v2 layout");
 }
@@ -46,15 +46,15 @@ extern "C" void sub_1409013c0(FxDelegateArgs* self) {
         EHVectorConstructorIterator(f.arr, 0x18ULL, 2ULL, GFxValue_ctor_75550, GFxValue_Release);
         ArrGuard g{f.arr};
         f.v8 = 1;
-        long long* selectedItem = ItemList_GetSelectedItem(handler->unk30);
+        long long* selectedItem = ItemList_GetSelectedItem(handler->itemList);
         if (selectedItem) {
             long long entryObject = selectedItem[1];
             if (entryObject) {
-                ItemCard_SetItem((long long)handler->unk38, entryObject, 0);
+                ItemCard_SetItem((long long)handler->itemCard, entryObject, 0);
                 if (f.v8 <= 1) {
                     long long* newArgument = &f.arr[3 * f.v8];
                     f.v8++;
-                    GFxValue_assign(newArgument, (long long*)handler->unk38);
+                    GFxValue_assign(newArgument, (long long*)handler->itemCard);
                 }
                 FxDelegateArgs_Respond((char*)self, &f.vt);
             }

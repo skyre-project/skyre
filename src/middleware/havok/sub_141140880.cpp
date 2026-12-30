@@ -8,7 +8,7 @@ namespace {
 // Struct_141140880_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141140880_DAT_1420bce08 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char bufFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141140880_DAT_1420bce08) == 0x28, "Struct_141140880_DAT_1420bce08 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_141140880_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141140880_a1 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* firstTriangle;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141140880_a1) == 0x38, "Struct_141140880_a1 layout");
 }
@@ -62,13 +62,13 @@ __forceinline void PushBack(ArrData& arr, const Item& item) {
 }  // namespace
 
 extern "C" uint32_t sub_141140880(Struct_141140880_a1* mesh /* src: GUESS (medium) */) {
-    Node* head = (Node*)mesh->unk30;
+    Node* head = (Node*)mesh->firstTriangle;
     uint32_t count = 0;
     for (Node* p = head; p; p = p->next) {
         p->comp = 0xFFFFFFFF;
     }
 
-    Node* cur = (Node*)mesh->unk30;
+    Node* cur = (Node*)mesh->firstTriangle;
     ArrData stack;
     stack.data = nullptr;
     stack.size = 0;
@@ -124,7 +124,7 @@ extern "C" uint32_t sub_141140880(Struct_141140880_a1* mesh /* src: GUESS (mediu
 
     stack.size = 0;
     if (stack.capAndFlags >= 0) {
-        (*(void(__fastcall**)(void***, Item*, unsigned int))((Struct_141140880_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void***, Item*, unsigned int))((Struct_141140880_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, stack.data, (stack.capAndFlags & 0x3FFFFFFF) << 4);
     }
     return count;

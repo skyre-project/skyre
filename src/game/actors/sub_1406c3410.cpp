@@ -10,10 +10,10 @@ namespace {
 // Struct_1406c3410_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406c3410_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    char unk50;                         // 50
+    unsigned char pendingAdds[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pendingRemoves[0x18];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char isNotifying;                         // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406c3410_self) == 0x51, "Struct_1406c3410_self layout");
 }
@@ -72,15 +72,15 @@ __forceinline void EraseOne(Arr* c /* src: GUESS (medium) */, unsigned idx /* sr
 }
 extern "C" void sub_1406c3410(Struct_1406c3410_self* self /* src: GUESS (high) */, Opaque_14066fbb0_obj* listener /* src: GUESS (medium) */) {
     if (!listener) return;
-    LockGuard guard((char*)&self->unk48);  // src: GUESS (medium) recursive lock at +0x48
-    if (self->unk50) {  // "iterating" flag: defer removal
-        Arr* pendingRemove = (Arr*)&self->unk30;  // src: GUESS (medium) pending-remove list
+    LockGuard guard((char*)&self->lock);  // src: GUESS (medium) recursive lock at +0x48
+    if (self->isNotifying) {  // "iterating" flag: defer removal
+        Arr* pendingRemove = (Arr*)&self->pendingRemoves;  // src: GUESS (medium) pending-remove list
         if (Find(pendingRemove, listener) == 0xFFFFFFFFu) BSTArray_PushBack_bca40(pendingRemove, &listener);
     } else {
         unsigned idx = Find((Arr*)self, listener);  // src: GUESS (medium) index in active list
         if (idx != 0xFFFFFFFFu) ArrayErase_RemoveRangeMoveTail(self, idx, 1);
     }
-    Arr* pendingAdd = (Arr*)&self->unk18;  // src: GUESS (medium) pending-add list
+    Arr* pendingAdd = (Arr*)&self->pendingAdds;  // src: GUESS (medium) pending-add list
     unsigned idx = Find(pendingAdd, listener);  // src: GUESS (medium) index in pending-add list
     if (idx != 0xFFFFFFFFu) EraseOne(pendingAdd, idx);
 }

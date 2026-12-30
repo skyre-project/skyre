@@ -8,8 +8,8 @@ namespace {
 // Struct_1413fdcb0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413fdcb0_a2 {
     unsigned char _pad_0[0x60];
-    unsigned long long unk60;           // 60
-    unsigned long long unk68;           // 68
+    unsigned long long contentCount;           // 60  src: GUESS (medium)
+    unsigned long long collectionsCount;           // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413fdcb0_a2) == 0x70, "Struct_1413fdcb0_a2 layout");
 }
@@ -44,8 +44,8 @@ extern "C" char sub_1413fdcb0(char* json /* src: GUESS (low) */, Struct_1413fdcb
     if (!bnet_Json_ReadStringMember((void**)&ctx, str_name, (char*)object, 0, 0))
         return 0;
 
-    object->unk60 = 0;
-    object->unk68 = 0;
+    object->contentCount = 0;
+    object->collectionsCount = 0;
 
     void* metaNode = nullptr;
     int err = ((int (*)(char*, char*, char*))FindJsonMemberDefault)(json, str_countMetadata, (char*)&metaNode);
@@ -56,8 +56,8 @@ extern "C" char sub_1413fdcb0(char* json /* src: GUESS (low) */, Struct_1413fdcb
     ctx.node = metaNode;
     ctx.errOut = out;
     ctx.user = request;
-    if (!ReadJsonUInt64((void**)&ctx, str_contentCount, &object->unk60, 0, 0))
+    if (!ReadJsonUInt64((void**)&ctx, str_contentCount, &object->contentCount, 0, 0))
         return 1;
 
-    return ReadJsonUInt64((void**)&ctx, str_collectionsCount, &object->unk68, 0, 0);
+    return ReadJsonUInt64((void**)&ctx, str_collectionsCount, &object->collectionsCount, 0, 0);
 }

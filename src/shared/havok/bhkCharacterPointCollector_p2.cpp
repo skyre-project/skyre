@@ -24,11 +24,11 @@ namespace {
 // Struct_1410dd570_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410dd570_slot {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10
+    unsigned char contactNormal[0x10];          // 10  src: GUESS (low)
     void* rootA;                        // 20  src: GUESS (low)
-    int unk28;                          // 28
+    int hitType;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    void* unk30;                        // 30
+    void* rootCollidableB;                        // 30  src: GUESS (medium)
     unsigned int valB;                 // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
@@ -210,10 +210,10 @@ void bhkCharacterPointCollector::addCdPoint(void* contact__p) {
             Struct_1410dd570_slot* slot = &((Struct_1410dd570_slot*)this->hits.data)[(int64_t)size];
             this->hits.size = size + 1;
             *(__m128*)slot = vecA;
-            (*(__m128*)&slot->unk10) = vecB;
+            (*(__m128*)&slot->contactNormal) = vecB;
             slot->rootA = rootA;
-            slot->unk28 = mode;
-            slot->unk30 = rootB2;
+            slot->hitType = mode;
+            slot->rootCollidableB = rootB2;
             slot->valB = valB;
         }
 

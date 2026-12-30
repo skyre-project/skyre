@@ -5,7 +5,7 @@ namespace {
 // Struct_1401320f0_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401320f0_dst {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
+    void* impl;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401320f0_dst) == 0x40, "Struct_1401320f0_dst layout");
 }
@@ -14,7 +14,7 @@ namespace {
 // Struct_1401320f0_first: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401320f0_first {
     unsigned char _pad_0[0x38];
-    char* unk38;                        // 38
+    char* impl;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401320f0_first) == 0x40, "Struct_1401320f0_first layout");
 }
@@ -23,10 +23,10 @@ extern "C" void* sub_1401320f0(Struct_1401320f0_first* first, char* last, Struct
     if ((char*)first == last)
       return dst;
     do {
-      dst->unk38 = 0;
-      char* obj = first->unk38;
+      dst->impl = 0;
+      char* obj = first->impl;
       if (obj)
-        dst->unk38 = (*(void* (**)(void*, void*))(*(char**)obj))(obj, dst);
+        dst->impl = (*(void* (**)(void*, void*))(*(char**)obj))(obj, dst);
       ++dst;
       ++first;
     } while ((char*)first != last);

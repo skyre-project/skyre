@@ -10,8 +10,8 @@ namespace {
 struct Struct_140d06f80_obj {
     void* unk00;  // 00
     unsigned char _pad_8[0x20];
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* keyInterface;                        // 28  src: GUESS (medium)
+    void* hashKeyData;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d06f80_obj) == 0x38, "Struct_140d06f80_obj layout");
 }
@@ -32,8 +32,8 @@ extern "C" bool sub_140d06f80(GFxResourceWeakLib__ResourceNode* self, GFxResourc
         if (tmp.a != 0) ((void (*)(void*, long long))((void**)*tmp.a)[2])(tmp.a, tmp.b);
         return ok;
     }
-    void** o5 = (void**)obj->unk28;
+    void** o5 = (void**)obj->keyInterface;
     if (o5 != 0 && arg->pKeyInterface != nullptr)
-        return ((bool (*)(void*, void*, long long*))((void**)*o5)[5])(o5, obj->unk30, (long long*)arg);
+        return ((bool (*)(void*, void*, long long*))((void**)*o5)[5])(o5, obj->hashKeyData, (long long*)arg);
     return false;
 }

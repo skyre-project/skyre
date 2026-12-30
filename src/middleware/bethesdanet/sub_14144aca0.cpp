@@ -7,7 +7,7 @@ namespace {
 // Struct_14144aca0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14144aca0_p {
     unsigned char _pad_0[0x20];
-    unsigned char unk20;  // 20
+    unsigned char inlineBuffer;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14144aca0_p) == 0x21, "Struct_14144aca0_p layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_14144aca0_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14144aca0_q {
     unsigned char _pad_0[0x20];
-    unsigned char unk20;  // 20
+    unsigned char inlineBuffer;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14144aca0_q) == 0x21, "Struct_14144aca0_q layout");
 }
@@ -31,10 +31,10 @@ extern "C" void* sub_14144aca0(void* self, void* other /* src: GUESS (medium) */
         ((unsigned long long*)p)[1] = 0;
         ((unsigned long long*)p)[2] = 0;
         ((unsigned long long*)p)[3] = 0;
-        p->unk20 = 0;
+        p->inlineBuffer = 0;
         ((unsigned long long*)p)[1] = ((unsigned long long*)p)[0];
         if (((unsigned long long*)q)[2] == ((unsigned long long*)q)[0]) {
-            FixedString_Append_702c0((unsigned long long*)p, (const char*)&q->unk20, ((unsigned long long*)q)[3]);
+            FixedString_Append_702c0((unsigned long long*)p, (const char*)&q->inlineBuffer, ((unsigned long long*)q)[3]);
         } else {
             if ((unsigned long long*)p != (unsigned long long*)q) {
                 ((unsigned long long*)p)[0] = ((unsigned long long*)q)[0];
@@ -47,7 +47,7 @@ extern "C" void* sub_14144aca0(void* self, void* other /* src: GUESS (medium) */
             ((unsigned long long*)p)[3] = ((unsigned long long*)q)[3];
         }
         ((unsigned long long*)q)[3] = 0;
-        q->unk20 = 0;
+        q->inlineBuffer = 0;
         ((unsigned long long*)q)[1] = ((unsigned long long*)q)[0];
         return self;
     } catch (...) {

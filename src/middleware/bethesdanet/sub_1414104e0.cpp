@@ -5,8 +5,8 @@ namespace {
 // Struct_1414104e0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414104e0_p {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* entriesEnd;                        // 08  src: GUESS (medium)
+    char* capacityEnd;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414104e0_p) == 0x18, "Struct_1414104e0_p layout");
 }
@@ -16,11 +16,11 @@ extern "C" __int64 bnet_FixedVector_T970_1_EmplaceReallocate(void*, void*);  // 
 
 extern "C" __int64 sub_1414104e0(void* object /* src: GUESS (low) */) {
     Struct_1414104e0_p* p = (Struct_1414104e0_p*)object;
-    char* unk08 = p->unk08;
-    if (p->unk10 == unk08)
+    char* unk08 = p->entriesEnd;
+    if (p->capacityEnd == unk08)
         return bnet_FixedVector_T970_1_EmplaceReallocate(object, unk08);
     crt_memset(unk08, 0, 0x970u);
     __int64 result = bnet_Messages_MessagePart_ctor(unk08);
-    *(long long*)&p->unk08 += 0x970LL;
+    *(long long*)&p->entriesEnd += 0x970LL;
     return result;
 }

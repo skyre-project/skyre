@@ -7,7 +7,7 @@ namespace {
 // Struct_140533d10_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140533d10_self {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140533d10_self) == 0x10, "Struct_140533d10_self layout");
 }
@@ -16,8 +16,8 @@ struct Opaque_140533d10_arg;
 namespace {
 // Struct_140533d10_bytes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140533d10_bytes {
-    signed char unk00;                  // 00
-    signed char unk01;                  // 01
+    signed char idLowByte;                  // 00  src: GUESS (medium)
+    signed char idHighByte;                  // 01  src: GUESS (medium)
     unsigned char _pad_2[0x6];
 };
 static_assert(sizeof(Struct_140533d10_bytes) == 0x8, "Struct_140533d10_bytes layout");
@@ -35,11 +35,11 @@ unsigned* BGSStoryEventMember::Construct_140533d10(unsigned aeType /* name src: 
     try {
         ((unsigned*)self)[0] = aeType;
         // zero the 8-byte sub-object at self+2 before it is initialised below
-        self->unk08 = 0;
+        self->name = 0;
         ((unsigned*)self)[4] = 0;
         // pack two signed bytes into one 16-bit value: bytes[1] is the high byte
-        ((unsigned*)self)[1] = apUniqueID->unk01 * 0x100 + (int)apUniqueID->unk00;
-        BSString_Set_0d710(&self->unk08, (const char*)apName, 0);
+        ((unsigned*)self)[1] = apUniqueID->idHighByte * 0x100 + (int)apUniqueID->idLowByte;
+        BSString_Set_0d710(&self->name, (const char*)apName, 0);
     } catch (...) { throw; }
     return (unsigned*)self;
 }

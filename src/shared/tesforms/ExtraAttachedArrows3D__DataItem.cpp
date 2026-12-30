@@ -181,11 +181,11 @@ namespace {
 // Struct_14018a8c0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14018a8c0_target {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int nodeFlags;  // F4  src: GUESS (medium)
     unsigned char _pad_F8[0x11];
-    char unk109;  // 109
+    char flags;  // 109  src: GUESS (low)
     unsigned char _pad_10A[0x26];
-    float unk130;  // 130
+    float currentFade;  // 130  src: GUESS (medium)
     unsigned char _pad_134[0x4];
 };
 static_assert(sizeof(Struct_14018a8c0_target) == 0x138, "Struct_14018a8c0_target layout");
@@ -209,7 +209,7 @@ namespace {
 struct Struct_14018ff30_refObj {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14018ff30_refObj) == 0xC, "Struct_14018ff30_refObj layout");
 }
@@ -415,12 +415,12 @@ bool ExtraAttachedArrows3D__DataItem::IsVisible() {
         if (!target)
             return true;
         // flag 0x8000 at +0xF4 exempts the target from the float check below
-        if ((target->unkF4 & 0x8000) == 0 && BSFadeNode_bFadeEnabled && target->unk130 <= 0.0f)
+        if ((target->nodeFlags & 0x8000) == 0 && BSFadeNode_bFadeEnabled && target->currentFade <= 0.0f)
             return false;
     } else {
         target = 0;
     }
-    return !target || (target->unk109 & 1) == 0 || target->unk130 != 1.0f;
+    return !target || (target->flags & 1) == 0 || target->currentFade != 1.0f;
 }
 
 // sub_14018a980  name: ExtraAttachedArrows3D::DataItem::FadeOut  // src: FO4_PDB (?FadeOut@DataItem@ExtraAttachedArrows3D@@QEAAXXZ, best candidate within its source file (tools: small pool), confidence: low: score 6.3, 3.4 above the next one)
@@ -447,7 +447,7 @@ long long ExtraAttachedArrows3D__DataItem::Release() {
     if (refObj) {
         // Clear the owning pointer before dropping the reference.
         *(void**)self = 0;
-        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1);
+        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);
         // Last reference released: call the object's vtable slot 1 to destroy it.
         if ((int)result == 1)
             result = ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)&refObj->unk00)->DeleteThis)(&refObj->unk00);

@@ -16,7 +16,7 @@ namespace {
 // Struct_141137fa0_ptr: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_141137fa0_ptr {
     unsigned char _pad_0[0x28];
-    unsigned short unk28;  // 28
+    unsigned short flags;  // 28  src: GUESS (low)
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_141137fa0_ptr) == 0x30, "Struct_141137fa0_ptr layout");
@@ -57,7 +57,7 @@ extern "C" void sub_141137fa0(Pool48* a1, uint16_t key /* src: GUESS (low) */, c
     if (count > 0) {
         do {
             if (ptr) {
-                ptr->unk28 = 0;
+                ptr->flags = 0;
             }
             ++ptr;
             --rem;

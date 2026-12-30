@@ -7,7 +7,7 @@ namespace {
 // Struct_140d0b530_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0b530_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* payload;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0b530_a1) == 0x10, "Struct_140d0b530_a1 layout");
 }
@@ -31,16 +31,16 @@ __forceinline bool is_queued(const Node* n) {
 extern "C" void sub_140d0b530(Struct_140d0b530_a1* entry /* src: GUESS (high) */, GRefCountCollector_323* collector /* src: GUESS (low) */) {
     uint8_t tag = *(uint8_t*)entry;
     if (tag == 8) {
-        GASFunctionRefBase_ForEachChild_GC_15850(&entry->unk08, collector);
+        GASFunctionRefBase_ForEachChild_GC_15850(&entry->payload, collector);
         return;
     }
     Node* n;
     if (tag == 6) {
-        n = (Node*)entry->unk08;
+        n = (Node*)entry->payload;
         if (!n)
             return;
     } else if (tag == 9) {
-        n = (Node*)entry->unk08;
+        n = (Node*)entry->payload;
     } else {
         return;
     }

@@ -13,7 +13,7 @@ struct Struct_Scaleform_HeapPT_GlobalPageTable_el {
 namespace {
 // Struct_14117d220_l1_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14117d220_l1_el {
-    char* unk00;                        // 00
+    char* subTable;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -21,7 +21,7 @@ struct Struct_14117d220_l1_el {
 namespace {
 // Struct_14117d220_l2_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14117d220_l2_el {
-    char* unk00;                        // 00
+    char* subTable;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -29,7 +29,7 @@ struct Struct_14117d220_l2_el {
 namespace {
 // Struct_14117d220_l3_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14117d220_l3_el {
-    char* unk00;                        // 00
+    char* subTable;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_14117d220_pg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14117d220_pg {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* segment;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14117d220_pg) == 0x30, "Struct_14117d220_pg layout");
 }
@@ -46,9 +46,9 @@ extern "C" char* DAT_1433408b0;
 
 extern "C" void* sub_14117d220(void* self, unsigned long long p) {
     char* l1 = ((Struct_Scaleform_HeapPT_GlobalPageTable_el*)Scaleform_HeapPT_GlobalPageTable)[(p >> 52)].unk08;
-    char* l2 = ((Struct_14117d220_l1_el*)l1)[((p >> 40) & 0xFFF)].unk00;
-    char* l3 = ((Struct_14117d220_l2_el*)l2)[((p >> 28) & 0xFFF)].unk00;
-    char* l4 = ((Struct_14117d220_l3_el*)l3)[(unsigned char)(p >> 20)].unk00;
+    char* l2 = ((Struct_14117d220_l1_el*)l1)[((p >> 40) & 0xFFF)].subTable;
+    char* l3 = ((Struct_14117d220_l2_el*)l2)[((p >> 28) & 0xFFF)].subTable;
+    char* l4 = ((Struct_14117d220_l3_el*)l3)[(unsigned char)(p >> 20)].subTable;
     Struct_14117d220_pg* pg = (Struct_14117d220_pg*)((char**)l4)[(unsigned char)(p >> 12)];
-    return pg->unk28;
+    return pg->segment;
 }

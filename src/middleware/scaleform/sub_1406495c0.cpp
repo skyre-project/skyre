@@ -8,9 +8,9 @@ namespace {
 // Struct_1406495c0_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406495c0_v5 {
     unsigned char _pad_0[0x60];
-    long long unk60;  // 60
+    long long requestHandle;  // 60  src: GUESS (medium)
     unsigned char _pad_68[0x10];
-    unsigned char unk78;  // 78
+    unsigned char isComplete;  // 78  src: GUESS (low)
     unsigned char _pad_79[0x7];
 };
 static_assert(sizeof(Struct_1406495c0_v5) == 0x80, "Struct_1406495c0_v5 layout");
@@ -32,11 +32,11 @@ extern "C" unsigned int sub_1406495c0(Struct_140648d70* object /* src: GUESS (lo
         unsigned int index = 0;
         do {
             Struct_1406495c0_v5* slot = &((Struct_1406495c0_v5*)object->entries)[(unsigned long long)index];
-            if (!slot->unk78) {
-                long long unk60 = slot->unk60;
+            if (!slot->isComplete) {
+                long long unk60 = slot->requestHandle;
                 if (unk60 != -1) {
                     FileStreamRequests_Cancel((void*)unk60);
-                    slot->unk60 = -1;
+                    slot->requestHandle = -1;
                 }
             }
             ++index;

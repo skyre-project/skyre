@@ -8,19 +8,19 @@ namespace {
 // Struct_1413e3790_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413e3790_self {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    unsigned long long unk18;           // 18
-    char* unk20;                        // 20
+    char* bufferStart;                        // 10  src: GUESS (medium)
+    unsigned long long capacity;           // 18  src: GUESS (medium)
+    char* cursor;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413e3790_self) == 0x28, "Struct_1413e3790_self layout");
 }
 extern "C" char DAT_143356368[];
 
 extern "C" char* sub_1413e3790(Struct_1413e3790_self* self, unsigned long long n) {
-    char* cur = self->unk20;
-    char* end = self->unk10 + self->unk18;
+    char* cur = self->cursor;
+    char* end = self->bufferStart + self->capacity;
     char* nx = cur + n;
     if (nx > end) return (*(char* (**)(unsigned long long))g_bnet_ModDetails_dtor_pItem)(n);
-    self->unk20 = nx;
+    self->cursor = nx;
     return cur;
 }

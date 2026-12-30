@@ -9,9 +9,9 @@ namespace {
 struct Struct_14019aa30_self {
     int flags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x298];
-    unsigned char unk2A8[0x8];  // 2A8  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 2A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019aa30_self) == 0x2B0, "Struct_14019aa30_self layout");
 }
@@ -21,10 +21,10 @@ extern "C" long long sub_14019b540(void* p);
 
 extern "C" void sub_14019aa30(Struct_14019aa30_self* self /* src: GUESS (low) */) {
     int flags = self->flags;  // src: GUESS (low)
-    Opaque_14019aa30_data* data = (Opaque_14019aa30_data*)((flags >= 0) ? self->unk08 : (void*)&self->unk08);  // src: GUESS (low)
-    unsigned* countPtr = (unsigned*)&self->unk2A8;  // src: GUESS (medium)
+    Opaque_14019aa30_data* data = (Opaque_14019aa30_data*)((flags >= 0) ? self->entries : (void*)&self->entries);  // src: GUESS (low)
+    unsigned* countPtr = (unsigned*)&self->count;  // src: GUESS (medium)
     if (data) {
-        char* rec = (char*)&self->unk08;  // src: GUESS (medium)
+        char* rec = (char*)&self->entries;  // src: GUESS (medium)
         if (flags >= 0)
             rec = *(char**)rec;
         if (*countPtr) {

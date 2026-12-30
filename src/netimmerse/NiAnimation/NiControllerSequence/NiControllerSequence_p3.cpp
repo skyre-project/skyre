@@ -57,7 +57,7 @@ namespace {
 // Struct_140f5a060_otherNames: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f5a060_otherNames {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f5a060_otherNames) == 0x10, "Struct_140f5a060_otherNames layout");
 }
@@ -66,7 +66,7 @@ namespace {
 // Struct_140f5a060_ownNames: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f5a060_ownNames {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f5a060_ownNames) == 0x10, "Struct_140f5a060_ownNames layout");
 }
@@ -313,10 +313,10 @@ extern "C" char DAT_14331d7c8[];
 namespace {
 // Struct_140f59b40_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f59b40_item {
-    void* unk00;  // 00
+    void* attachedInterpolator;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     void* interpolator;                        // 10  src: GUESS (low)
-    unsigned char unk18;                // 18
+    unsigned char blendIndex;                // 18  src: GUESS (medium)
     unsigned char priority;                // 19  src: GUESS (low)
     unsigned char _pad_1A[0x6];
 };
@@ -1743,16 +1743,16 @@ void NiControllerSequence::AttachInterpolators(unsigned char defaultPriority /* 
     for (i = 0; i < this->arraySize; ++i) {
         // interp array items are 0x20 bytes each
         Struct_140f59b40_item* item = (Struct_140f59b40_item*)((char*)this->interpArray.unk00 + 0x20 * i);  // src: GUESS (medium)
-        if (item->unk00) {
+        if (item->attachedInterpolator) {
             char* interpolator = (char*)item->interpolator;  // src: GUESS (medium)
             if (interpolator) {
                 unsigned int priority = defaultPriority;  // src: GUESS (medium)
                 // per-item priority overrides the sequence default unless 0xFF
                 if (item->priority != 0xFF)
                     priority = item->priority;
-                item->unk18 =
+                item->blendIndex =
                     (*(unsigned char (**)(void*, void*, void*, unsigned int, float))(*(char**)interpolator + 0x1c8))(
-                        interpolator, item->unk00, updateData, priority, 1.0f);
+                        interpolator, item->attachedInterpolator, updateData, priority, 1.0f);
             }
         }
     }
@@ -1777,8 +1777,8 @@ bool NiControllerSequence::VerifyMatchingMorphKeys(NiControllerSequence* other /
     unsigned ownCount = ownKeys->numKeys;  // src: GUESS (medium)
     Struct_140f5a060_ownNames* ownNames = (Struct_140f5a060_ownNames*)ownKeys->keys;  // src: GUESS (medium)
     if (!otherCount) return false;
-    long long* otherEntry = (long long*)&otherNames->unk08;  // src: GUESS (medium)
-    const char** otherEntryPtr = (const char**)&otherNames->unk08;  // src: GUESS (medium)
+    long long* otherEntry = (long long*)&otherNames->text;  // src: GUESS (medium)
+    const char** otherEntryPtr = (const char**)&otherNames->text;  // src: GUESS (medium)
     // Pass 1: every prefixed name in `other` must have an exact match in `own`.
     do {
         const char* nameA = *otherEntryPtr;  // src: GUESS (medium)
@@ -1786,7 +1786,7 @@ bool NiControllerSequence::VerifyMatchingMorphKeys(NiControllerSequence* other /
             int idxB = 0;  // src: GUESS (medium)
             hasPrefixedA = 1;
             if (!ownCount) return false;
-            long long* entryB = (long long*)&ownNames->unk08;  // src: GUESS (medium)
+            long long* entryB = (long long*)&ownNames->text;  // src: GUESS (medium)
             for (;; entryB += 2) {
                 const char* pa = nameA;  // src: GUESS (low)
                 int cb;  // src: GUESS (low)
@@ -1810,7 +1810,7 @@ bool NiControllerSequence::VerifyMatchingMorphKeys(NiControllerSequence* other /
     char hasPrefixedB = 0;  // src: GUESS (medium)
     unsigned idxOwn = 0;  // src: GUESS (medium)
     if (!ownCount) return false;
-    const char** ownEntryPtr = (const char**)&ownNames->unk08;  // src: GUESS (medium)
+    const char** ownEntryPtr = (const char**)&ownNames->text;  // src: GUESS (medium)
     do {
         const char* nameB = *ownEntryPtr;  // src: GUESS (medium)
         if (!((int (*)(const char* a, const char* b, unsigned n))NiStrnicmp)(nameB, NiControllerSequence_pMorphTag, (NiControllerSequence_iMorphTagLen))) {

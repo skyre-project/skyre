@@ -96,7 +96,7 @@ static_assert(sizeof(Struct_140f084c0_child) == 0x180, "Struct_140f084c0_child l
 namespace {
 // Struct_140f07040_partitionData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f07040_partitionData {
-    unsigned long long unk00;  // 00
+    unsigned long long vertexDesc;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x40];
     char* geom;  // 48  src: GUESS (low)
 };
@@ -173,7 +173,7 @@ struct Opaque_1404ab410_rawVerts;
 namespace {
 // Struct_140f07040_tmpBuf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f07040_tmpBuf {
-    void* unk00;                        // 00
+    void* rawVertices;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_140f07040_tmpBuf) == 0x10, "Struct_140f07040_tmpBuf layout");
@@ -381,7 +381,7 @@ void NiSkinPartition::SaveBinary(NiStream* stream /* src: COMMONLIB (param a_str
     Struct_140f07040_partitionData* partitionData = (Struct_140f07040_partitionData*)*(char**)&this->partitions;  // src: GUESS (medium) partition table pointer
     if (partitionData) {
         int vertCount = this->vertexCount;  // src: GUESS (low)
-        stride = (partitionData->unk00 << 2) & 0x3C;
+        stride = (partitionData->vertexDesc << 2) & 0x3C;
         NiBinaryStream* outStr2 = stream->oStr;  // src: GUESS (low)
         elemSize = 4;
         writeSize = vertCount * stride;
@@ -401,7 +401,7 @@ void NiSkinPartition::SaveBinary(NiStream* stream /* src: COMMONLIB (param a_str
         Struct_140f07040_tmpBuf* tmpBuf = (Struct_140f07040_tmpBuf*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 16, 0, 0);  // src: GUESS (low) 16-byte temp allocation
         Opaque_1404ab410_rawVerts* data = (Opaque_1404ab410_rawVerts*)geom->unk20;  // src: GUESS (low) data block pointer
         elemSize = 1;
-        tmpBuf->unk00 = data;
+        tmpBuf->rawVertices = data;
         tmpBuf->unk08 = geom->unk28;
         NiBinaryStream* outStr5 = stream->oStr;  // src: GUESS (low)
         written = (((int (*)(char*, char*, int, int*, int))outStr5->_writeFn))((char*)outStr5, (char*)data, writeSize, &elemSize, 1);

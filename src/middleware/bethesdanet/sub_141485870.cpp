@@ -15,7 +15,7 @@ namespace {
 // Struct_141485870_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141485870_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* operation;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141485870_a1) == 0x10, "Struct_141485870_a1 layout");
 }
@@ -24,8 +24,8 @@ namespace {
 // Struct_141485870_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141485870_v6 {
     unsigned char _pad_0[0x108];
-    unsigned char unk108[0x1020];       // 108  src: SHAPE (embedded object: address only)
-    long long unk1128;                  // 1128
+    unsigned char inputBuffer[0x1020];       // 108  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    long long inputSize;                  // 1128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141485870_v6) == 0x1130, "Struct_141485870_v6 layout");
 }
@@ -49,7 +49,7 @@ extern "C" long long sub_141485870(Struct_141485870_a1* self /* src: GUESS (medi
     Frame f;
     FixedString_FixedString_Move_60320(f.v11, (long long*)handshake + 4);
     volatile long long unk240 = handshake->unk240;
-    Struct_141485870_v6* unk08 = (Struct_141485870_v6*)self->unk08;
+    Struct_141485870_v6* unk08 = (Struct_141485870_v6*)self->operation;
     long long result;
     if (c.q3) {
         char* message = &f.v12;
@@ -57,7 +57,7 @@ extern "C" long long sub_141485870(Struct_141485870_a1* self /* src: GUESS (medi
             message = (char*)f.v11[0];
         Operation_SetError_86700((char*)unk08, c.q3, message);
     } else {
-        FixedVector_resize_6e500(&unk08->unk108, unk08->unk1128 + c.q2);
+        FixedVector_resize_6e500(&unk08->inputBuffer, unk08->inputSize + c.q2);
         result = bnet_SecureSocket_HandshakeStep((char*)unk08);
     }
     if (f.v11[0] && g_bnet_ModDetails_dtor_pItem) {

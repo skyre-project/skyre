@@ -158,7 +158,7 @@ namespace {
 // Struct_140f6e440_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f6e440_self_2 {
     unsigned char _pad_0[0x2C];
-    unsigned char unk2C[0x4];  // 2C  src: SHAPE (embedded object: address only)
+    unsigned char keySizes[0x4];  // 2C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f6e440_self_2) == 0x30, "Struct_140f6e440_self_2 layout");
 }
@@ -166,10 +166,10 @@ namespace {
 // Struct_140f6e440_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f6e440_self {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int keyCounts;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x14];
-    unsigned char unk2C[0x4];           // 2C  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char keySizes[0x4];           // 2C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char keys[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f6e440_self) == 0x38, "Struct_140f6e440_self layout");
 }
@@ -414,15 +414,15 @@ __int64 NiEulerRotKey::FillDerivedVals(void* self__p) {
     SKD_FN(140f6e440);
     Struct_140f6e440_self* self /* src: GUESS (medium) */ = (Struct_140f6e440_self*)self__p;
     __int64 index = 0;  // src: GUESS (high) (loop counter 0..2)
-    unsigned int* field = &self->unk14;  // src: GUESS (medium) (4-byte entries at 0x14)
-    void** target = (void**)&self->unk30;  // src: GUESS (medium) (8-byte pointers at 0x30)
+    unsigned int* field = &self->keyCounts;  // src: GUESS (medium) (4-byte entries at 0x14)
+    void** target = (void**)&self->keys;  // src: GUESS (medium) (8-byte pointers at 0x30)
     ptrdiff_t remaining = 3;  // src: GUESS (high) (three iterations)
     __int64 result;  // src: GUESS (high) (holds the last dispatch return value)
     do {
         if (*target) {
             // dispatch through the function table, indexed by the byte stored at field[3]
             result = ((__int64 (*)(void*, unsigned int, unsigned int))((void**)NiAnimationKey_ms_fillderived)[(int)field[3]])(
-                *target, *field, *(unsigned char*)(index + (char*)((Struct_140f6e440_self_2*)self)->unk2C));
+                *target, *field, *(unsigned char*)(index + (char*)((Struct_140f6e440_self_2*)self)->keySizes));
         }
         ++index;
         ++target;

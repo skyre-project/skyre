@@ -8,8 +8,8 @@ namespace {
 // Struct_141381bd0_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141381bd0_a1_3 {
     unsigned char _pad_0[0x21FD8];
-    unsigned char unk21FD8[0x1050];     // 21FD8  src: SHAPE (embedded object: address only)
-    unsigned char unk23028[0x8];        // 23028  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x1050];     // 21FD8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char callback[0x8];        // 23028  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141381bd0_a1_3) == 0x23030, "Struct_141381bd0_a1_3 layout");
 }
@@ -18,8 +18,8 @@ namespace {
 // Struct_141381bd0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141381bd0_a1_2 {
     unsigned char _pad_0[0x21FB8];
-    unsigned char unk21FB8[0x10];       // 21FB8  src: SHAPE (embedded object: address only)
-    unsigned char unk21FC8[0x8];        // 21FC8  src: SHAPE (embedded object: address only)
+    unsigned char begin[0x10];       // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char capacityEnd[0x8];        // 21FC8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141381bd0_a1_2) == 0x21FD0, "Struct_141381bd0_a1_2 layout");
 }
@@ -31,7 +31,7 @@ struct Struct_141381bd0_a1 {
     unsigned char unk21FB8[0x10];       // 21FB8  src: SHAPE (embedded object: address only)
     unsigned char unk21FC8[0x10];       // 21FC8  src: SHAPE (embedded object: address only)
     unsigned char unk21FD8[0x1050];     // 21FD8  src: SHAPE (embedded object: address only)
-    unsigned char unk23028[0x8];        // 23028  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x8];        // 23028  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141381bd0_a1) == 0x23030, "Struct_141381bd0_a1 layout");
 }
@@ -129,14 +129,14 @@ extern "C" void** sub_141381bd0(Struct_141381bd0_a1_2* self /* src: GUESS (mediu
     if (bnet_HttpResponse_HasError((char*)object)) {
         (*reinterpret_cast<void (**)(char*, void**, long long)>(*reinterpret_cast<char**>(self) + 0x20))((char*)self, out, errorCode);
     } else {
-        const char* s = *reinterpret_cast<const char**>((char*)self->unk21FB8);
-        if (*reinterpret_cast<const char**>((char*)self->unk21FC8) == s) {
-            s = (char*)&(*(unsigned char(*)[4176])((Struct_141381bd0_a1_3*)self)->unk21FD8);
+        const char* s = *reinterpret_cast<const char**>((char*)self->begin);
+        if (*reinterpret_cast<const char**>((char*)self->capacityEnd) == s) {
+            s = (char*)&(*(unsigned char(*)[4176])((Struct_141381bd0_a1_3*)self)->inlineBuffer);
         }
         FixedString512 tmp(s);
 
-        *reinterpret_cast<long long*>(*(char**)&(*(unsigned char(*)[8])((Struct_141381bd0_a1_3*)self)->unk23028) + 0x298) = errorCode;
-        Struct_141381bd0_v9* operation = (Struct_141381bd0_v9*)*(char**)&(*(unsigned char(*)[8])((Struct_141381bd0_a1_3*)self)->unk23028);
+        *reinterpret_cast<long long*>(*(char**)&(*(unsigned char(*)[8])((Struct_141381bd0_a1_3*)self)->callback) + 0x298) = errorCode;
+        Struct_141381bd0_v9* operation = (Struct_141381bd0_v9*)*(char**)&(*(unsigned char(*)[8])((Struct_141381bd0_a1_3*)self)->callback);
         FixedString512* dst = reinterpret_cast<FixedString512*>((char*)&operation->result);
 
         dst->len = 0;
@@ -170,8 +170,8 @@ extern "C" void** sub_141381bd0(Struct_141381bd0_a1_2* self /* src: GUESS (mediu
         tmp.end = tmp.begin;
 
         *(char*)&operation->hasResponse = 1;
-        void* answerOperation = *(void**)&(*(unsigned char(*)[8])((Struct_141381bd0_a1_3*)self)->unk23028);
-        *(void**)&(*(unsigned char(*)[8])((Struct_141381bd0_a1_3*)self)->unk23028) = nullptr;
+        void* answerOperation = *(void**)&(*(unsigned char(*)[8])((Struct_141381bd0_a1_3*)self)->callback);
+        *(void**)&(*(unsigned char(*)[8])((Struct_141381bd0_a1_3*)self)->callback) = nullptr;
         out[0] = answerOperation;
         out[1] = reinterpret_cast<void*>(&bnet_DeleteObject_09e30);
     }

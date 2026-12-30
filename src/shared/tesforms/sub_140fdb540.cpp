@@ -10,7 +10,7 @@ namespace {
 // Struct_140fdb540_self: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140fdb540_self {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fdb540_self) == 0x18, "Struct_140fdb540_self layout");
 }
@@ -25,7 +25,7 @@ struct RelRef {
 };
 }
 extern "C" void sub_140fdb540(clib::BSTArray<void>* self, unsigned index /* src: GUESS (high) */, unsigned count /* src: GUESS (high) */) {
-    unsigned size = ((Struct_140fdb540_self*)self)->unk10;  // src: GUESS (medium) element count
+    unsigned size = ((Struct_140fdb540_self*)self)->count;  // src: GUESS (medium) element count
     unsigned avail = (size - index) - count;  // src: GUESS (medium) elements after the removed range
     unsigned m = count;  // src: GUESS (medium) clamped removal count
     if (avail < count) m = avail;
@@ -42,10 +42,10 @@ extern "C" void sub_140fdb540(clib::BSTArray<void>* self, unsigned index /* src:
             slot = slot + 1;
             n = n - 1;
         } while (n != 0);
-        size = ((Struct_140fdb540_self*)self)->unk10;
+        size = ((Struct_140fdb540_self*)self)->count;
         data = (char*)self->data;
     }
     // Close the gap; the helper receives the clamped count.
     BSTArrayBase_MoveItems(&self->size, data, index, size - m, m, 8);
-    self->size = (unsigned)((Struct_140fdb540_self*)self)->unk10 - count;
+    self->size = (unsigned)((Struct_140fdb540_self*)self)->count - count;
 }

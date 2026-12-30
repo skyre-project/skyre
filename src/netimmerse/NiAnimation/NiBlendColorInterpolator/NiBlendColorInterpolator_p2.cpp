@@ -20,10 +20,10 @@ struct NiStream;
 namespace {
 // Struct_140f732e0_DAT_1420cf2d0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f732e0_DAT_1420cf2d0 {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float red;                        // 00  src: GUESS (medium)
+    float green;                        // 04  src: GUESS (medium)
+    float blue;                        // 08  src: GUESS (medium)
+    float alpha;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f732e0_DAT_1420cf2d0) == 0x10, "Struct_140f732e0_DAT_1420cf2d0 layout");
 }
@@ -66,7 +66,7 @@ void NiBlendColorInterpolator::LoadBinary(NiStream* context__p /* src: GUESS (lo
     // Read the color quad at +0x48.
     NiColorA_LoadBinary_f31c0(&this->colorValueR, context);
     // Flag the object when its color differs from the default color table entry.
-    if (((Struct_140f732e0_DAT_1420cf2d0*)g_NiBlendColorInterpolator_float)->unk00 != this->colorValueR || ((Struct_140f732e0_DAT_1420cf2d0*)g_NiBlendColorInterpolator_float)->unk04 != this->colorValueG || ((Struct_140f732e0_DAT_1420cf2d0*)g_NiBlendColorInterpolator_float)->unk08 != this->colorValueB || ((Struct_140f732e0_DAT_1420cf2d0*)g_NiBlendColorInterpolator_float)->unk0C != this->colorValueA) {
+    if (((Struct_140f732e0_DAT_1420cf2d0*)g_NiBlendColorInterpolator_float)->red != this->colorValueR || ((Struct_140f732e0_DAT_1420cf2d0*)g_NiBlendColorInterpolator_float)->green != this->colorValueG || ((Struct_140f732e0_DAT_1420cf2d0*)g_NiBlendColorInterpolator_float)->blue != this->colorValueB || ((Struct_140f732e0_DAT_1420cf2d0*)g_NiBlendColorInterpolator_float)->alpha != this->colorValueA) {
         this->validValue = 1;
     }
     return;  // src: GUESS (low)

@@ -21,7 +21,7 @@ namespace {
 // Struct_1411f3580_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f3580_entry {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f3580_entry) == 0x2C, "Struct_1411f3580_entry layout");
 }
@@ -29,8 +29,8 @@ static_assert(sizeof(Struct_1411f3580_entry) == 0x2C, "Struct_1411f3580_entry la
 namespace {
 // Struct_1411f3580_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f3580_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long entry;           // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f3580_node) == 0x18, "Struct_1411f3580_node layout");
@@ -88,10 +88,10 @@ extern "C" unsigned int sub_1411f3580(long long* ownerPtr /* src: GUESS (medium)
         Struct_1411f3580_node* node = &((Struct_1411f3580_node*)table)[((unsigned long long)keyHash & (unsigned long long)(owner->unk10A4 - 1))];  // src: GUESS (medium) current chain node
         bool done = node->next == 0;  // src: GUESS (low)
         for (; !done; done = ((unsigned long long*)node == (unsigned long long*)owner->unk10B0)) {
-            if (node->unk00 == keyValue) {
-                Struct_1411f3580_entry* entry = (Struct_1411f3580_entry*)node->unk08;  // src: GUESS (medium)
+            if (node->key == keyValue) {
+                Struct_1411f3580_entry* entry = (Struct_1411f3580_entry*)node->entry;  // src: GUESS (medium)
                 if (entry) {
-                    _InterlockedIncrement((volatile long*)&entry->unk28);  // take a reference before the lock is dropped
+                    _InterlockedIncrement((volatile long*)&entry->refCount);  // take a reference before the lock is dropped
                     entryRef.p = (char*)entry;
                 }
                 result = PathingTaskData_GetRayCastPath(entryRef.p, (void*)rayOrigin, (void*)rayDirection, rayResult);

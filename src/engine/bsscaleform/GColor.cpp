@@ -20,9 +20,9 @@ static_assert(sizeof(Struct_140e75590_rgb) == 0x8, "Struct_140e75590_rgb layout"
 namespace {
 // Struct_140e75b30_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e75b30_out {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
+    unsigned char blue;                // 00  src: GUESS (medium)
+    unsigned char green;                // 01  src: GUESS (medium)
+    unsigned char red;                // 02  src: GUESS (medium)
     unsigned char _pad_3[0x5];
 };
 static_assert(sizeof(Struct_140e75b30_out) == 0x8, "Struct_140e75b30_out layout");
@@ -30,9 +30,9 @@ static_assert(sizeof(Struct_140e75b30_out) == 0x8, "Struct_140e75b30_out layout"
 namespace {
 // Struct_140e75c80_bgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e75c80_bgr {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
+    unsigned char blue;                // 00  src: GUESS (medium)
+    unsigned char green;                // 01  src: GUESS (medium)
+    unsigned char red;                // 02  src: GUESS (medium)
     unsigned char _pad_3[0x5];
 };
 static_assert(sizeof(Struct_140e75c80_bgr) == 0x8, "Struct_140e75c80_bgr layout");
@@ -184,9 +184,9 @@ long long GColor::SetHSV(int angle /* src: GUESS (medium) */, int weight /* src:
 L18:
     out1 = t_hi;
 L19:
-    out->unk01 = (unsigned char)out1;
-    out->unk02 = (unsigned char)out2;
-    out->unk00 = (unsigned char)out0;
+    out->green = (unsigned char)out1;
+    out->red = (unsigned char)out2;
+    out->blue = (unsigned char)out0;
     return (long long)packed;
 }
 
@@ -244,7 +244,7 @@ void GColor::SetHSV_140e75c80(float h, float s, float v) {
         }
     }
     float channelScale = kFloat_255;  // src: GUESS (medium) maps 0..1 to 0..255
-    bgr->unk02 = (uint8_t)(int)(r * channelScale);
-    bgr->unk01 = (uint8_t)(int)(g * channelScale);
-    bgr->unk00 = (uint8_t)(int)(b * channelScale);
+    bgr->red = (uint8_t)(int)(r * channelScale);
+    bgr->green = (uint8_t)(int)(g * channelScale);
+    bgr->blue = (uint8_t)(int)(b * channelScale);
 }

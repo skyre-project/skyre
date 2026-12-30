@@ -13,7 +13,7 @@ struct Struct_1415cfde0_entry {
     void* itemsBegin;                        // 20  src: GUESS (low)
     void* itemsEnd;                        // 28  src: GUESS (low)
     void* itemsCapacity;                        // 30  src: GUESS (low)
-    void* unk38;                        // 38
+    void* buffer;                        // 38  src: GUESS (low)
     void* unk40;                        // 40
     void* unk48;                        // 48
 };
@@ -45,10 +45,10 @@ extern "C" void sub_1415cfde0() {
         Struct_1415cfde0_entry* entry = (Struct_1415cfde0_entry*)((void**)g_Marketplace_GetSideBarNodeForCommand_BSTArrayHeapAllocator)[idx];  // src: GUESS (medium)
         if (entry) {
             // entry layout: 0x00 data ptr, 0x10/0x18 short-string buffer and capacity, 0x20/0x38 vector-like buffers
-            char* buf = (char*)entry->unk38;  // src: GUESS (medium)
+            char* buf = (char*)entry->buffer;  // src: GUESS (medium)
             if (buf) {
                 freeBlock(buf, ((size_t)entry->unk48 - (size_t)buf) & ~(size_t)7);
-                entry->unk38 = 0;
+                entry->buffer = 0;
                 entry->unk40 = 0;
                 entry->unk48 = 0;
             }

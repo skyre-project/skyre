@@ -16,7 +16,7 @@ namespace {
 struct Struct_1410875d0_self {
     Struct_1410875d0_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* child;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410875d0_self) == 0x18, "Struct_1410875d0_self layout");
 }
@@ -44,7 +44,7 @@ struct Hook430 {
 
 extern "C" void sub_1410875d0(Struct_1410875d0_self* self /* src: GUESS (medium) */, long long arg /* src: GUESS (low) */) {
     // child is only forwarded to when present; the guard brackets that call
-    char* child = (char*)self->unk10;  // src: GUESS (medium)
+    char* child = (char*)self->child;  // src: GUESS (medium)
     if (child) {
         Hook430 guard((char*)(*(char* (**)(void*))(self->unk00)->unk140)(self));  // src: GUESS (medium)
         (*(void (**)(void*, long long, int))(*(char**)child + 0x88))(child, arg, 0);

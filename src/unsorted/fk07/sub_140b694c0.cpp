@@ -6,17 +6,17 @@ namespace {
 // Struct_140b694c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b694c0_a1 {
     unsigned char _pad_0[0xD0];
-    float unkD0;                        // D0
-    float unkD4;                        // D4
-    float unkD8;                        // D8
+    float scaleX;                        // D0  src: GUESS (medium)
+    float scaleY;                        // D4  src: GUESS (medium)
+    float scaleZ;                        // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b694c0_a1) == 0xDC, "Struct_140b694c0_a1 layout");
 }
 
 extern "C" void sub_140b694c0(const Struct_140b694c0_a1* source /* src: GUESS (low) */, float* matrixOut /* src: GUESS (low) */) {  // src: GUESS (confidence: low) (read off the code: matrixOut -> float*)
-    float x = source->unkD0;
-    float y = source->unkD4;
-    float z = source->unkD8;
+    float x = source->scaleX;
+    float y = source->scaleY;
+    float z = source->scaleZ;
     __m128 zero = _mm_setzero_ps();
     _mm_store_ps(matrixOut + 0, zero);
     _mm_store_ps(matrixOut + 4, zero);

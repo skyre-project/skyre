@@ -11,9 +11,9 @@ namespace {
 // Struct_140fda4e0_registry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fda4e0_registry {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10
+    unsigned char count[0x8];  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fda4e0_registry) == 0x18, "Struct_140fda4e0_registry layout");
 }
@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140fda4e0_registry) == 0x18, "Struct_140fda4e0_regis
 namespace {
 // Struct_140fda4e0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fda4e0_list {
-    void* unk00;                        // 00
+    void* entries;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -109,7 +109,7 @@ void BSPortalGraph::DetachAlwaysRenderChild(BSFadeNode* item /* src: GUESS (medi
   functor.vt = vtbl_1417e16e8;
   functor.a = registry;
   unsigned slot;  // src: GUESS (medium) -- index returned by sub_140ce0a20
-  EHCALL(slot = BSTArrayBase_AddUninitialized((char*)&((Struct_140fda4e0_registry*)registry)->unk10[0], &functor, *(unsigned*)&((Struct_140fda4e0_registry*)registry)->unk08, 8));
+  EHCALL(slot = BSTArrayBase_AddUninitialized((char*)&((Struct_140fda4e0_registry*)registry)->count[0], &functor, *(unsigned*)&((Struct_140fda4e0_registry*)registry)->capacity, 8));
   if (slot != 0xFFFFFFFFu) {
     (*(char***)registry)[slot] = (char*)item;
     if (item != nullptr) _InterlockedIncrement((volatile long*)&item->_refCount);  // acquire the stored object
@@ -126,7 +126,7 @@ void BSPortalGraph::DetachAlwaysRenderChild(BSFadeNode* item /* src: GUESS (medi
       if ((int)foundIdx != -1) goto call;
       next = (unsigned)cursor + 1;
       hit = cursor;
-      if (((char**)list->unk00)[cursor] != (char*)item) hit = 0xFFFFFFFFu;
+      if (((char**)list->entries)[cursor] != (char*)item) hit = 0xFFFFFFFFu;
       foundIdx = hit;
       scanPos = next;
     } while (next < count);

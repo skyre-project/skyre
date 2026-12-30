@@ -17,7 +17,7 @@ namespace {
 // Struct_140d8aa70_unkF0: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d8aa70_unkF0 {
     unsigned char _pad_0[0x4F8];
-    long long unk4F8;  // 4F8
+    long long stringManager;  // 4F8  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_140d8aa70_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8aa70_v3 {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char documentView[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d8aa70_v3) == 0x88, "Struct_140d8aa70_v3 layout");
 }
@@ -73,7 +73,7 @@ extern "C" void sub_140d8aa70(GASFnCall* self /* src: GUESS (medium) */) {
     }
 
     unsigned long long plen = 0;
-    char** docViewSlot = (char**)(textField ? (char*)&textField->unk80 : (char*)0x118ULL);
+    char** docViewSlot = (char**)(textField ? (char*)&textField->documentView : (char*)0x118ULL);
     long long lineText = GFxTextDocView_GetLineText(*docViewSlot, lineIndex, &plen);
     if (lineText) {
         unsigned long long tempString;
@@ -81,7 +81,7 @@ extern "C" void sub_140d8aa70(GASFnCall* self /* src: GUESS (medium) */) {
         GString_AppendString_fde30(&tempString, (void*)lineText, plen);
 
         unsigned long long node = tempString & ~3ULL;
-        long long pool = ((Struct_140d8aa70_unkF0*)((Struct_140d192f0*)self->Env)->stringContext)->unk4F8;
+        long long pool = ((Struct_140d8aa70_unkF0*)((Struct_140d192f0*)self->Env)->stringContext)->stringManager;
         GASStringNode* stringNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(pool, (char*)&((GString__DataDesc*)node)->Data[0], *(unsigned long long*)node & 0x7FFFFFFFFFFFFFFFULL);
         ++stringNode->RefCount;
 
@@ -103,7 +103,7 @@ extern "C" void sub_140d8aa70(GASFnCall* self /* src: GUESS (medium) */) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, stringData);
         }
     } else {
-        char* pool = *(char**)&((Struct_140d8aa70_unkF0*)((Struct_140d192f0*)self->Env)->stringContext)->unk4F8;
+        char* pool = *(char**)&((Struct_140d8aa70_unkF0*)((Struct_140d192f0*)self->Env)->stringContext)->stringManager;
         Struct_140d0cbf0* constStringNode = (Struct_140d0cbf0*)GASStringManager_CreateConstStringNode(pool, &str_Empty_19, 0, 0);
         ++constStringNode->refCount;
 

@@ -14,9 +14,9 @@ namespace {
 struct Struct_1401b35b0_container {
     unsigned char _pad_0[0x8];
     void* items;                        // 08  src: GUESS (low)
-    unsigned int unk10;                 // 10
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401b35b0_container) == 0x20, "Struct_1401b35b0_container layout");
 }
@@ -24,8 +24,8 @@ static_assert(sizeof(Struct_1401b35b0_container) == 0x20, "Struct_1401b35b0_cont
 namespace {
 // Struct_1401b35b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401b35b0_self {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* baseObject;                        // 00  src: GUESS (low)
+    void* resultArray;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401b35b0_self) == 0x10, "Struct_1401b35b0_self layout");
 }
@@ -43,11 +43,11 @@ extern "C" long long sub_1401b35b0(Struct_1401b35b0_self* self /* src: GUESS (me
     if (item) {
         // extra ref held while the item sits in the array
         _InterlockedIncrement((volatile long*)&item->refCount);
-        if ((void*)item->unk40 == self->unk00) {
-            container = (Struct_1401b35b0_container*)*(char**)self->unk08;
+        if ((void*)item->unk40 == self->baseObject) {
+            container = (Struct_1401b35b0_container*)*(char**)self->resultArray;
             allocCtx[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
             allocCtx[1] = container;
-            index = BSTArrayBase_AddUninitialized(&container->unk18, allocCtx, container->unk10, 8);
+            index = BSTArrayBase_AddUninitialized(&container->count, allocCtx, container->capacity, 8);
             allocCtx[0] = BSTArrayBase_IAllocatorFunctor_vftable;
             if (index != 0xFFFFFFFFu) {
                 Opaque_1401b35b0_items* items = (Opaque_1401b35b0_items*)container->items;  // src: GUESS (medium)

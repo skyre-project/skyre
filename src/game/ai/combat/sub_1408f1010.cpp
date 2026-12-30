@@ -13,7 +13,7 @@ namespace {
 // Struct_1408f1010_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f1010_owner {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408f1010_owner) == 0x10, "Struct_1408f1010_owner layout");
@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1408f1010_owner) == 0x10, "Struct_1408f1010_owner la
 namespace {
 // Struct_1408f1010_owner_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f1010_owner_slot {
-    void* unk00;  // 00
+    void* request;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f1010_owner_slot) == 0x8, "Struct_1408f1010_owner_slot layout");
 }
@@ -49,9 +49,9 @@ extern "C" unsigned char sub_1408f1010(Struct_1408f1010_owner_slot* owner_slot /
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle_key, &handle_out);
     Actor* obj = handle_out;  // src: GUESS (medium)
     if (obj) {
-        owner = (Struct_1408f1010_owner*)owner_slot->unk00;
+        owner = (Struct_1408f1010_owner*)owner_slot->request;
         if (owner)
-            _InterlockedIncrement((volatile long*)&owner->unk08);
+            _InterlockedIncrement((volatile long*)&owner->refCount);
         obj = handle_out;
         owner_held = true;
         handle_state = 1;
@@ -60,7 +60,7 @@ extern "C" unsigned char sub_1408f1010(Struct_1408f1010_owner_slot* owner_slot /
     // release the owner reference taken above
     if (owner_held) {
         if (owner) {
-            if (_InterlockedExchangeAdd((volatile long*)&owner->unk08, -1) == 1) {
+            if (_InterlockedExchangeAdd((volatile long*)&owner->refCount, -1) == 1) {
                 ((PolymorphicObject*)owner)->DeletingDtor(1);
             }
             obj = handle_out;

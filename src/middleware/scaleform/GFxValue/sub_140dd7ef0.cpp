@@ -11,7 +11,7 @@ namespace {
 // Struct_140dd7ef0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd7ef0_v6 {
     unsigned char _pad_0[0xF0];
-    unsigned char unkF0[0x8];  // F0  src: SHAPE (embedded object: address only)
+    unsigned char stringContext[0x8];  // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd7ef0_v6) == 0xF8, "Struct_140dd7ef0_v6 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140dd7ef0_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd7ef0_v13 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd7ef0_v13) == 0x14, "Struct_140dd7ef0_v13 layout");
 }
@@ -51,7 +51,7 @@ extern "C" void* sub_140dd7ef0(GFxButtonCharacter* self) {
         object->weakProxy = GRefCountWeakSupportImpl_CreateWeakProxy((char*)self);
         Struct_140dd7ef0_v6* environment = (Struct_140dd7ef0_v6*)((void* (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetASEnvironment_1C)((char*)self);
         GFxValueStorage* unkA8 = (GFxValueStorage*)self->prototype;
-        char* unkF0 = (char*)&environment->unkF0;
+        char* unkF0 = (char*)&environment->stringContext;
         if (!object->prototype) {
             char* unk20 = (char*)object->unk20;
             long long constructorName = *(long long*)unkF0 + 0x280;
@@ -76,9 +76,9 @@ extern "C" void* sub_140dd7ef0(GFxButtonCharacter* self) {
     }
     Struct_140dd7ef0_v13* unk148 = (Struct_140dd7ef0_v13*)self->scriptObject;
     if (unk148) {
-        unsigned unk10 = unk148->unk10;
+        unsigned unk10 = unk148->refCount;
         if (unk10 & 0x3ffffff) {
-            unk148->unk10 = unk10 - 1;
+            unk148->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)unk148);
         }
     }

@@ -13,9 +13,9 @@ namespace {
 // Struct_140644ca0_self: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be BSTEventSource (confidence: medium), field names from there)
 struct Struct_140644ca0_self {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char pendingRegisters[0x18];          // 18  src: SHAPE (embedded object: address only)
     unsigned char pendingUnregisters[0x18];          // 30  src: SHAPE (embedded object: address only)
     unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only)
@@ -100,7 +100,7 @@ extern "C" void sub_140644ca0(Struct_140644ca0_self* self /* src: GUESS (high) *
                 do {
                     if (live->size == 0 || FindIdx(live, *it) == 0xFFFFFFFF) {
                         AllocFunctor f(((char*)self));  // src: GUESS (medium) allocator functor for array growth
-                        unsigned slot = BSTArrayBase_AddUninitialized(&self->unk10, &f, self->unk08, 8);  // src: GUESS (medium) insertion slot
+                        unsigned slot = BSTArrayBase_AddUninitialized(&self->count, &f, self->capacity, 8);  // src: GUESS (medium) insertion slot
                         if (slot != 0xFFFFFFFF)
                             live->data[slot] = *it;
                     }
@@ -142,7 +142,7 @@ extern "C" void sub_140644ca0(Struct_140644ca0_self* self /* src: GUESS (high) *
                         unsigned c = 1;  // src: GUESS (medium) number of elements to shift
                         if (sz - idx == 1)
                             c = sz - idx - 1;
-                        BSTArrayBase_MoveItems(&self->unk10, live->data, idx, sz - c, c, 8);
+                        BSTArrayBase_MoveItems(&self->count, live->data, idx, sz - c, c, 8);
                         --live->size;
                     }
                 }

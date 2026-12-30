@@ -7,8 +7,8 @@
 namespace {
 // Struct_140f0a580_search: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f0a580_search {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* worldTransform;                        // 00  src: GUESS (medium)
+    void* excludedNode;                        // 08  src: GUESS (medium)
     void* outBoneRef;                   // 10  // src: FO4_PDB (confidence: medium) (`anonymous-namespace'::FindFlattenedBoneReferenceFromWorldPointer::rOutBoneRef)
 };
 static_assert(sizeof(Struct_140f0a580_search) == 0x18, "Struct_140f0a580_search layout");
@@ -54,15 +54,15 @@ extern "C" int sub_140f0a580(NiObject* self /* src: GUESS (medium) */, Struct_14
     if (!self)
         return 0;
     matched = 0;
-    if (((void*)self) == search->unk08)
+    if (((void*)self) == search->excludedNode)
         return 0;
-    if (search->unk00 == (char*)self + 0x7c) {
+    if (search->worldTransform == (char*)self + 0x7c) {
         outSlot = (Slot16*)search->outBoneRef;
         hit.i = -1;
         goto LABEL_8;
     }
     if ((void*)self->GetRTTI() == (void*)BSFlattenedBoneTree_ms_RTTI) {
-        idx = BSFlattenedBoneTree_GetIndexOfWorldTransform(self, search->unk00);
+        idx = BSFlattenedBoneTree_GetIndexOfWorldTransform(self, search->worldTransform);
         if (idx >= 0) {
             hit.i = idx;
             outSlot = (Slot16*)search->outBoneRef;

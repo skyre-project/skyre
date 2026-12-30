@@ -20,7 +20,7 @@ namespace {
 // Struct_140162d80_extraEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140162d80_extraEntry {
     unsigned char _pad_0[0x10];
-    Struct_140162d80_unk10_el* unk10;  // 10
+    Struct_140162d80_unk10_el* followers;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     unsigned int count;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
@@ -105,7 +105,7 @@ void ExtraDataList::RemoveFollower(int* key /* src: GUESS (medium) */) {
         if (count != 0) {
             do {
                 if (foundIdx != 0xffffffff) goto rem;
-                foundIdx = (extraEntry->unk10[(unsigned long long)i].unk00 == *key) ? i : 0xffffffff;
+                foundIdx = (extraEntry->followers[(unsigned long long)i].unk00 == *key) ? i : 0xffffffff;
                 i++;
             } while (i < count);
             if (foundIdx != 0xffffffff) {
@@ -114,7 +114,7 @@ void ExtraDataList::RemoveFollower(int* key /* src: GUESS (medium) */) {
                 unsigned shift = 1;  // src: GUESS (low)
                 if (tail < shift) shift = tail;
                 int* countPtr = (int*)&extraEntry->count;  // src: GUESS (medium)
-                BSTArrayBase_MoveItems(countPtr, extraEntry->unk10, foundIdx, count - shift, shift, 8);
+                BSTArrayBase_MoveItems(countPtr, extraEntry->followers, foundIdx, count - shift, shift, 8);
                 *countPtr += -1;
             }
         }

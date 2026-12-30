@@ -15,8 +15,8 @@ namespace {
 // Struct_141308dc0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141308dc0_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    char* unk20;                        // 20
+    unsigned char lock[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* session;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141308dc0_self) == 0x28, "Struct_141308dc0_self layout");
 }
@@ -39,9 +39,9 @@ struct SharedGuard {
 }
 
 extern "C" bool sub_141308dc0(Struct_141308dc0_self* self) {
-    SharedGuard g((char*)&self->unk18);
+    SharedGuard g((char*)&self->lock);
     bool r;
-    Struct_141308dc0_p* p = (Struct_141308dc0_p*)self->unk20;
+    Struct_141308dc0_p* p = (Struct_141308dc0_p*)self->session;
     if (!p)
         r = false;
     else

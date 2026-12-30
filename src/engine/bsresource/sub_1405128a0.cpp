@@ -5,7 +5,7 @@
 namespace {
 // Struct_1405128a0_entry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405128a0_entry {
-    char* unk00;  // 00
+    char* heldList;  // 00  src: GUESS (medium)
 };
 }
 
@@ -13,7 +13,7 @@ namespace {
 // Struct_1405128a0_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405128a0_entries {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405128a0_entries) == 0x18, "Struct_1405128a0_entries layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_1405128a0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405128a0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entryList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405128a0_self) == 0x10, "Struct_1405128a0_self layout");
 }
@@ -40,11 +40,11 @@ extern "C" long long sub_1405128a0(clib::BSTScatterTable* self /* src: GUESS (me
         if (entries) {
             count = self->capacity;
             if (count) {
-                char* entry = (char*)&entries->unk10;  // src: GUESS (medium)
+                char* entry = (char*)&entries->next;  // src: GUESS (medium)
                 do {
                     --count;
                     if (*(long long*)entry) {
-                        Opaque_1405128a0_payload* payload = (Opaque_1405128a0_payload*)((Struct_1405128a0_entry*)entry)[-1].unk00;  // src: GUESS (medium)
+                        Opaque_1405128a0_payload* payload = (Opaque_1405128a0_payload*)((Struct_1405128a0_entry*)entry)[-1].heldList;  // src: GUESS (medium)
                         if (payload) {
                             sub_140512950(payload);
                             operator_delete_sized(payload, 0x38);
@@ -64,5 +64,5 @@ extern "C" long long sub_1405128a0(clib::BSTScatterTable* self /* src: GUESS (me
     } catch (...) {
         throw;
     }
-    return BSResourceEntryList_Clear(((Struct_1405128a0_self*)self)->unk08);
+    return BSResourceEntryList_Clear(((Struct_1405128a0_self*)self)->entryList);
 }

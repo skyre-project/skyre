@@ -24,7 +24,7 @@ namespace {
 // Struct_14133aa70_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14133aa70_q {
     unsigned char _pad_0[0xB];
-    unsigned char unk0B;  // 0B
+    unsigned char tag;  // 0B  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14133aa70_q) == 0xC, "Struct_14133aa70_q layout");
 }
@@ -38,7 +38,7 @@ extern "C" void* sub_14133aa70(Struct_14133aa70_a1* self /* src: GUESS (medium) 
         void** v3 = (void**)bnet_CallbackParams_ctor_81040(buf, other);
         Struct_14133aa70_p* p = (Struct_14133aa70_p*)self->unk08;
         Struct_14133aa70_q* q = (Struct_14133aa70_q*)p->unk08;
-        unsigned char tag = q->unk0B;
+        unsigned char tag = q->tag;
         BSPlatform_OnUserContentListed_Filtered(tag, 0, v3[0], v3[1], v3[3], v3 + 4, str_GetVerifiedCreatorContentAsync);
         void* result = v3[2];
         if (result)

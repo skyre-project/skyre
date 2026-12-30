@@ -426,7 +426,7 @@ namespace {
 // Struct_140493670_state: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140493670_state {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* travelExecState;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140493670_state) == 0x20, "Struct_140493670_state layout");
 }
@@ -1339,7 +1339,7 @@ void* BGSProcedureUseWeapon::ProcessLow(Struct_1404696e0* ctx /* src: GUESS (low
             result = (uint64_t)(*(void* (**)(void*, void*))(*(char**)state->location + 0x18))(state->location, form);
             if (!(unsigned char)result) {
                 // Reuse the cached helper if one exists; otherwise build and cache it.
-                BGSProcedureTravelExecState* cached = (BGSProcedureTravelExecState*)((Struct_140493670_state*)state)->unk18;  // src: GUESS (medium) cached slot
+                BGSProcedureTravelExecState* cached = (BGSProcedureTravelExecState*)((Struct_140493670_state*)state)->travelExecState;  // src: GUESS (medium) cached slot
                 if (cached)
                     return ((void* (*)(void* obj, void* a2, int zero))BGSProcedureTravelExecState_Process)(cached, ctx, 0);
                 BGSProcedureTravelExecState* newCache = 0;  // src: GUESS (low) freshly created cache object [retyped newCache -> BGSProcedureTravelExecState: GUESS (confidence: medium), read off the code]
@@ -1348,9 +1348,9 @@ void* BGSProcedureUseWeapon::ProcessLow(Struct_1404696e0* ctx /* src: GUESS (low
                 if (found)
                     newCache = (BGSProcedureTravelExecState*)(*(void* (**)(void*))(*(char**)found + 8))((void*)found);
                 BGSAIWorldLocationRefRadius* inner = (BGSAIWorldLocationRefRadius*)state->location;  // src: GUESS (medium)
-                ((Struct_140493670_state*)state)->unk18 = (char*)newCache;
+                ((Struct_140493670_state*)state)->travelExecState = (char*)newCache;
                 result = newCache->Init(inner);
-                cached = (BGSProcedureTravelExecState*)((Struct_140493670_state*)state)->unk18;
+                cached = (BGSProcedureTravelExecState*)((Struct_140493670_state*)state)->travelExecState;
                 if (cached)
                     return ((void* (*)(void* obj, void* a2, int zero))BGSProcedureTravelExecState_Process)(cached, ctx, 0);
             }

@@ -5,7 +5,7 @@ namespace {
 // Struct_1409c1920_array: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c1920_array {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int size;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -21,7 +21,7 @@ extern "C" __int64 sub_1409c1920(Struct_1409c1920_array* array /* src: GUESS (me
     unsigned int size = array->size;  // src: GUESS (medium)
     if (count == size) {
         // Removing everything: release all elements and reset size.
-        int** data = (int**)array->unk08;  // src: GUESS (medium)
+        int** data = (int**)array->entries;  // src: GUESS (medium)
         if (data) {
             if (size) {
                 ptrdiff_t remaining = size;  // src: GUESS (medium)
@@ -33,7 +33,7 @@ extern "C" __int64 sub_1409c1920(Struct_1409c1920_array* array /* src: GUESS (me
             array->size = 0;
         }
     } else {
-        char* base = (char*)array->unk08;  // src: GUESS (medium)
+        char* base = (char*)array->entries;  // src: GUESS (medium)
         int** elem = (int**)(base + 8 * (__int64)index);  // src: GUESS (medium)
         if (count) {
             s64 remaining = count;  // src: GUESS (medium)
@@ -42,7 +42,7 @@ extern "C" __int64 sub_1409c1920(Struct_1409c1920_array* array /* src: GUESS (me
                 --remaining;
             } while (remaining);
             size = array->size;
-            base = (char*)array->unk08;
+            base = (char*)array->entries;
         }
         // Shift the tail down over the removed range.
         BSTArrayBase_MoveItems(&array->size, base, index, index + count, size - index - count, 8);

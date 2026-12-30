@@ -13,7 +13,7 @@ namespace {
 // Struct_1403226f0_unk10_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1403226f0_unk10_el {
     unsigned char unk00[0x10];          // 00
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 }
 
@@ -64,9 +64,9 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 namespace {
 // Struct_1403226f0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403226f0_entry {
-    int unk00;  // 00
+    int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* materialType;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403226f0_entry) == 0x18, "Struct_1403226f0_entry layout");
@@ -177,13 +177,13 @@ BGSMaterialType* BGSMaterialType::GetMaterialType(int key /* src: GUESS (high) *
     if (g_BGSMaterialType_ptr_2 != 0) {
         u64 bucketIndex = (g_BGSMaterialType_int - 1U) & hash[0];  // src: GUESS (high) [retyped bucketIndex -> u64: GUESS (confidence: low), read off the code]
         Struct_1403226f0_entry* entry = (Struct_1403226f0_entry*)&((Struct_1403226f0_unk10_el*)g_BGSMaterialType_ptr_2)[bucketIndex];  // src: GUESS (high)
-        if ((&((Struct_1403226f0_unk10_el*)g_BGSMaterialType_ptr_2)[bucketIndex])->unk10 != 0) {
+        if ((&((Struct_1403226f0_unk10_el*)g_BGSMaterialType_ptr_2)[bucketIndex])->next != 0) {
             // walk the chain via the next pointer at +0x10; DAT_14207e2a8 is the end sentinel
-            while (entry->unk00 != key) {
+            while (entry->key != key) {
                 entry = (Struct_1403226f0_entry*)entry->next;
                 if ((char*)entry == g_BGSMaterialType_ptr) return nullptr;
             }
-            value = (BGSMaterialType*)entry->unk08;
+            value = (BGSMaterialType*)entry->materialType;
         }
     }
     return value;

@@ -26,14 +26,14 @@ namespace {
 // Struct_140440330_particles_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140440330_particles_el {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x4];  // 30
+    unsigned char matrixIndex[0x4];  // 30  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140440330_matrixTable_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140440330_matrixTable_el {
-    unsigned char unk00[0x24];  // 00
+    unsigned char rotation[0x24];  // 00  src: GUESS (medium)
 };
 }
 
@@ -50,9 +50,9 @@ namespace {
 // Struct_140440330_DAT_1420b0a80: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140440330_DAT_1420b0a80 {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float directionX;                        // 10  src: GUESS (medium)
+    float directionY;                        // 14  src: GUESS (medium)
+    float directionZ;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140440330_DAT_1420b0a80) == 0x1C, "Struct_140440330_DAT_1420b0a80 layout");
 }
@@ -125,14 +125,14 @@ namespace {
 // Struct_1414e9450_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414e9450_target {
     unsigned char _pad_0[0x124];
-    unsigned short unk124;  // 124
+    unsigned short childCount;  // 124  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e9450_target) == 0x126, "Struct_1414e9450_target layout");
 }
 namespace {
 // Struct_1414e9450_nodeArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414e9450_nodeArray {
-    void* unk00;  // 00
+    void* firstChild;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e9450_nodeArray) == 0x8, "Struct_1414e9450_nodeArray layout");
 }
@@ -142,7 +142,7 @@ struct Struct_1414e9450_resolved {
     unsigned char _pad_0[0x118];
     void* nodeArray;  // 118  src: GUESS (low)
     unsigned char _pad_120[0x4];
-    unsigned short unk124;  // 124
+    unsigned short childCount;  // 124  src: GUESS (medium)
     unsigned char _pad_126[0x2];
 };
 static_assert(sizeof(Struct_1414e9450_resolved) == 0x128, "Struct_1414e9450_resolved layout");
@@ -185,11 +185,11 @@ long long BSTreeNode::UpdateParticleOrientations(float* params /* src: GUESS (me
     float negRotatedDirX = -rotatedDirX;
     if (start < end) {
         u64 matrixOffset = 8ull * start;
-        float* particleSlot = (float*)&((Struct_140440330_particles_el*)particles)[start].unk30[0];
+        float* particleSlot = (float*)&((Struct_140440330_particles_el*)particles)[start].matrixIndex[0];
         unsigned remaining = end - start;
-        const float K0 = ((Struct_140440330_DAT_1420b0a80*)bTreesReceiveShadows_Display)->unk10;
-        const float K1 = ((Struct_140440330_DAT_1420b0a80*)bTreesReceiveShadows_Display)->unk14;
-        const float K2 = ((Struct_140440330_DAT_1420b0a80*)bTreesReceiveShadows_Display)->unk18;
+        const float K0 = ((Struct_140440330_DAT_1420b0a80*)bTreesReceiveShadows_Display)->directionX;
+        const float K1 = ((Struct_140440330_DAT_1420b0a80*)bTreesReceiveShadows_Display)->directionY;
+        const float K2 = ((Struct_140440330_DAT_1420b0a80*)bTreesReceiveShadows_Display)->directionZ;
         do {
             unsigned idx = *(unsigned*)particleSlot;
             float* M = (float*)&((Struct_140440330_matrixTable_el*)matrixTable)[idx];
@@ -614,12 +614,12 @@ void BSTreeNode::KillSkinnedTreeData() {
             char* firstChild = (char*)childSlot->firstChild;  // src: GUESS (medium) child read from array slot
             Struct_1414e9450_resolved* resolved = (Struct_1414e9450_resolved*)(*(char* (**)(char*))(*(char**)firstChild + 0x18))(firstChild);  // src: GUESS (medium) vfunc 0x18 result
             if (resolved) {
-                if (resolved->unk124 != 0) {
+                if (resolved->childCount != 0) {
                     Struct_1414e9450_nodeArray* nodeArray = (Struct_1414e9450_nodeArray*)resolved->nodeArray;  // src: GUESS (medium) array of nodes
-                    Struct_1414e9450_target* target = (Struct_1414e9450_target*)nodeArray->unk00;  // src: GUESS (medium) first node in array
+                    Struct_1414e9450_target* target = (Struct_1414e9450_target*)nodeArray->firstChild;  // src: GUESS (medium) first node in array
                     *(char**)&this->switchNode = (char*)target;
                     if (target) {
-                        if (target->unk124 > 1) {
+                        if (target->childCount > 1) {
                             NiRefObject* firstHolder = 0;  // src: GUESS (medium) refcounted out-value
                             (*(void (**)(char*, unsigned, char**))(*(char**)target + 0x1c8))((char*)target, 0, (char**)&firstHolder);
                             unsigned count = this->switchNode->children.freeIdx;  // src: GUESS (medium) child count

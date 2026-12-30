@@ -5,18 +5,18 @@
 namespace {
 // Struct_140e33300_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e33300_a1 {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int flags;                 // 00  src: GUESS (medium)
+    unsigned int count;                 // 04  src: GUESS (medium)
     unsigned char _pad_8[0x14];
-    unsigned char unk1C;  // 1C
+    unsigned char inlineCount;  // 1C  src: GUESS (medium)
     unsigned char _pad_1D[0x3];
 };
 static_assert(sizeof(Struct_140e33300_a1) == 0x20, "Struct_140e33300_a1 layout");
 }
 
 extern "C" bool sub_140e33300(const Struct_140e33300_a1* table /* src: GUESS (low) */) {
-    bool isSmall = ((const uint32_t)table->unk00 >> 31) != 0;
-    uint32_t count = isSmall ? (const uint8_t)table->unk1C : (const uint32_t)table->unk04;
+    bool isSmall = ((const uint32_t)table->flags >> 31) != 0;
+    uint32_t count = isSmall ? (const uint8_t)table->inlineCount : (const uint32_t)table->count;
     if (!count)
         return false;
 

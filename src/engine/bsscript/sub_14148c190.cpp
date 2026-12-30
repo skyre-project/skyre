@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_14148c190_array_holder) == 0x20, "Struct_14148c190_a
 namespace {
 // Struct_14148c190_dst_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14148c190_dst_record {
-    void* unk00;                        // 00
+    void* scriptPair;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_14148c190_dst_record) == 0x10, "Struct_14148c190_dst_record layout");
@@ -126,7 +126,7 @@ extern "C" long long sub_14148c190(Struct_14148c190_table* table /* src: GUESS (
             functor[0] = (long long)vtbl_1417e1408;
             if (slot_index != 0xFFFFFFFFu) {
                 dst_record = &array_holder->entries[slot_index];
-                dst_record->unk00 = cursor_end->scriptPair;
+                dst_record->scriptPair = cursor_end->scriptPair;
                 ref_first = (volatile long*)cursor_end->scriptPair;
                 if (ref_first)
                     _InterlockedIncrement(ref_first);

@@ -8,7 +8,7 @@ namespace {
 struct Struct_14019ebc0_self {
     unsigned char _pad_0[0x108];
     char* buffer;                       // 108  src: GUESS (low)
-    unsigned short unk110;              // 110
+    unsigned short length;              // 110  src: GUESS (medium)
     unsigned short capacity;              // 112  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14019ebc0_self) == 0x118, "Struct_14019ebc0_self layout");
@@ -48,19 +48,19 @@ extern "C" bool sub_14019ebc0(Struct_14019ebc0_self* self, const char* src /* sr
                 else if (buf != src)
                     crt_memcpy_s_0c240(buf, cap, src, n);
                 (self->buffer)[n] = 0;
-                self->unk110 = n < 0x10000 ? (u16)n : (u16)0xffff;
+                self->length = n < 0x10000 ? (u16)n : (u16)0xffff;
                 return n != 0;
             }
-            self->unk110 = 0;
+            self->length = 0;
             return n != 0;
         }
         if (sz != 0) {
             *buf = 0;
-            self->unk110 = 0;
+            self->length = 0;
             return n != 0;
         }
         self->buffer = nullptr;
-        *(u32*)&self->unk110 = 0;
+        *(u32*)&self->length = 0;
     }
     return n != 0;
 }

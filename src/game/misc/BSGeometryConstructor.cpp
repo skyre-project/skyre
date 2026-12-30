@@ -334,9 +334,9 @@ namespace {
 // Struct_141573640_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141573640_self {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
+    void* parentNode;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x20];
-    void* unk48;                        // 48
+    void* currentNode;                        // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141573640_self) == 0x50, "Struct_141573640_self layout");
 }
@@ -808,12 +808,12 @@ __int64 BSGeometryConstructor::SetParentNode(volatile long* newRef /* src: GUESS
     SKD_FN(141573640);
     Struct_141573640_self* self /* src: GUESS (medium) */ = (Struct_141573640_self*)this;
     // First slot at +0x20: swap in newRef, release the old one.
-    volatile long* oldRef1 = (volatile long*)self->unk20;  // src: GUESS (medium)
+    volatile long* oldRef1 = (volatile long*)self->parentNode;  // src: GUESS (medium)
     __int64 lastRelease = 0;  // src: GUESS (medium) (holds the value returned from the first release path)
     if (oldRef1 != newRef) {
         if (newRef)
             _InterlockedIncrement(newRef + 2);
-        *(volatile long**)&self->unk20 = newRef;
+        *(volatile long**)&self->parentNode = newRef;
         if (oldRef1) {
             lastRelease = (unsigned int)_InterlockedExchangeAdd(oldRef1 + 2, 0xFFFFFFFF);
             if ((int)lastRelease == 1)
@@ -821,11 +821,11 @@ __int64 BSGeometryConstructor::SetParentNode(volatile long* newRef /* src: GUESS
         }
     }
     // Second slot at +0x48: same swap, returns directly when the last ref is dropped.
-    volatile long* oldRef2 = (volatile long*)self->unk48;  // src: GUESS (medium)
+    volatile long* oldRef2 = (volatile long*)self->currentNode;  // src: GUESS (medium)
     if (oldRef2 != newRef) {
         if (newRef)
             _InterlockedIncrement(newRef + 2);
-        *(volatile long**)&self->unk48 = newRef;
+        *(volatile long**)&self->currentNode = newRef;
         if (oldRef2) {
             if (_InterlockedExchangeAdd(oldRef2 + 2, 0xFFFFFFFF) == 1)
                 return ((long long (*)(void *))(*(const NiRefObject_vtbl**)oldRef2)->DeleteThis)((void*)oldRef2);

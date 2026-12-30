@@ -129,8 +129,8 @@ namespace {
 // Struct_1402b79e0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402b79e0_ref {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    unsigned long long unk28;           // 28
+    void* handleRefObject;                        // 20  src: GUESS (medium)
+    unsigned long long handleRefCount;           // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402b79e0_ref) == 0x30, "Struct_1402b79e0_ref layout");
 }
@@ -152,8 +152,8 @@ namespace {
 // Struct_1402b79e0_heldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402b79e0_heldRef {
     unsigned char _pad_0[0x20];
-    Struct_1402b79e0_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1402b79e0_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    unsigned char handleRefCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402b79e0_heldRef) == 0x30, "Struct_1402b79e0_heldRef layout");
 }
@@ -666,7 +666,7 @@ void TESObjectCELL::UpdateReferences() {
                     Struct_1402b79e0_heldRef* heldRef = (Struct_1402b79e0_heldRef*)ref;  // src: GUESS (medium)
                     if (ref) {
                         Struct_1402b79e0_heldRef* refArg = (Struct_1402b79e0_heldRef*)ref;  // src: GUESS (medium)
-                        _InterlockedIncrement((volatile long*)&ref->unk28);
+                        _InterlockedIncrement((volatile long*)&ref->handleRefCount);
                         heldRef = (Struct_1402b79e0_heldRef*)ref;
                         refArg = (Struct_1402b79e0_heldRef*)ref;
                         this->UpdateHandleListRef(appTime, (void**)&refArg);
@@ -681,8 +681,8 @@ void TESObjectCELL::UpdateReferences() {
                         --count;
                     }
                     if (heldRef) {
-                        if (((_InterlockedExchangeAdd((volatile long*)&heldRef->unk28, -1) - 1) & 0x3FF) == 0)
-                            ((NiRefObject*)&heldRef->unk20)->DeleteThis();
+                        if (((_InterlockedExchangeAdd((volatile long*)&heldRef->handleRefCount, -1) - 1) & 0x3FF) == 0)
+                            ((NiRefObject*)&heldRef->handleRefObject)->DeleteThis();
                     }
                 } while (index < count);
             }

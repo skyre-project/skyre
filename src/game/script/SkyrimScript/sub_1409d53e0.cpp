@@ -24,13 +24,13 @@ namespace {
 // Struct_1409d53e0_array: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409d53e0_array {
     unsigned char _pad_0[0x8];
-    Struct_1409d53e0_unk08_el* unk08;  // 08
+    Struct_1409d53e0_unk08_el* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409d53e0_array) == 0x10, "Struct_1409d53e0_array layout");
 }
 extern "C" unsigned long long* sub_1409d53e0(Struct_1409d53e0_array* array /* src: GUESS (medium) */, unsigned first_index /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
     // array holds its data pointer at +8; each element is 16 bytes
-    unsigned long long* cursor = (unsigned long long*)(array->unk08)[first_index].unk00;  // src: GUESS (medium)
+    unsigned long long* cursor = (unsigned long long*)(array->entries)[first_index].unk00;  // src: GUESS (medium)
     for (u64 remaining = count; remaining; --remaining) {  // src: GUESS (high)
         cursor[0] = 0;
         ((Struct_1409d53e0_cursor*)cursor)->unk08 = 0;

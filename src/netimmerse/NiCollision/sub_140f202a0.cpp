@@ -17,7 +17,7 @@ namespace {
 struct Struct_140f202a0_self {
     Struct_140f202a0_unk00* unk00;  // 00
     unsigned char _pad_8[0x38];
-    void* unk40;  // 40
+    void* collisionObject;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0xD0];
     void* childArray;  // 118  src: GUESS (low)
     unsigned char _pad_120[0x2];
@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_140f202a0_self) == 0x128, "Struct_140f202a0_self lay
 extern "C" long long sub_140f202a0(Struct_140f202a0_self* self /* src: GUESS (medium) */, unsigned int* transform /* src: GUESS (medium) */);
 
 extern "C" long long sub_140f202a0(Struct_140f202a0_self* self /* src: GUESS (medium) */, unsigned int* transform /* src: GUESS (medium) */) {
-    unsigned int* block = (unsigned int*)self->unk40;  // src: GUESS (medium)
+    unsigned int* block = (unsigned int*)self->collisionObject;  // src: GUESS (medium)
     if (block) {
         // Transform is written twice into the block, at slots 6-8 and 9-11.
         block[6] = transform[0];

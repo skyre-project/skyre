@@ -25,7 +25,7 @@ namespace {
 // Struct_141000450_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141000450_node {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* child;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141000450_node) == 0x38, "Struct_141000450_node layout");
 }
@@ -34,9 +34,9 @@ namespace {
 // Struct_141000450_counter: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141000450_counter {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* writeFunc;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141000450_counter) == 0x20, "Struct_141000450_counter layout");
 }
@@ -157,8 +157,8 @@ void BSNodeReferences::ProcessNodeReferences(NiStream* ctx /* src: FO4_PDB */ /*
     Struct_141000450_counter* counter = (Struct_141000450_counter*)owner->oStr;  // src: GUESS (medium)
     int elemSize = 4;  // src: GUESS (medium)
     int totalCount = count + count;  // src: GUESS (medium)
-    int added = (((int (*)(void*, int*, int, int*, int))counter->unk18))(counter, &totalCount, 4, &elemSize, 1);  // src: GUESS (medium)
-    counter->unk08 += added;
+    int added = (((int (*)(void*, int*, int, int*, int))counter->writeFunc))(counter, &totalCount, 4, &elemSize, 1);  // src: GUESS (medium)
+    counter->position += added;
     if (count) {
         unsigned long long byteOffset = 0;  // src: GUESS (medium)
         unsigned int remaining = count;  // src: GUESS (medium)
@@ -166,7 +166,7 @@ void BSNodeReferences::ProcessNodeReferences(NiStream* ctx /* src: FO4_PDB */ /*
         do {
             Struct_141000450_node* node = (Struct_141000450_node*)*(char**)((char*)(this->refNodeA.data) + byteOffset);  // src: GUESS (medium)
             if (node) {
-                owner->SaveLinkID((NiObject*)node->unk30);
+                owner->SaveLinkID((NiObject*)node->child);
                 owner->SaveLinkID((NiObject*)node);
             }
             byteOffset += 8;

@@ -100,10 +100,10 @@ extern "C" char DAT_141a58a80[];
 namespace {
 // Struct_140f7b7b0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f7b7b0_src {
-    int unk00;                          // 00
-    int unk04;                          // 04
-    int unk08;                          // 08
-    unsigned char unk0C[0x10];          // 0C  src: SHAPE (embedded object: address only)
+    int translateX;                          // 00  src: GUESS (low)
+    int translateY;                          // 04  src: GUESS (low)
+    int translateZ;                          // 08  src: GUESS (low)
+    unsigned char rotation[0x10];          // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int transformValueScale;                          // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f7b7b0_src) == 0x20, "Struct_140f7b7b0_src layout");
@@ -274,10 +274,10 @@ NiBSplineTransformInterpolator* NiBSplineTransformInterpolator::Construct_140f7b
     NiBSplineInterpolator_ctor((NiBSplineInterpolator*)this, 0, 0);
     (*(void**)this) = NiBSplineTransformInterpolator_vftable;
     // copy the transform block from src into the fields at 0x30..0x4C
-    *(int*)&this->transformValueTranslate.x = src->unk00;
-    *(int*)&this->transformValueTranslate.y = src->unk04;
-    *(int*)&this->transformValueTranslate.z = src->unk08;
-    _mm_storeu_si128((__m128i*)&this->transformValueRotateW, _mm_loadu_si128((__m128i*)&src->unk0C));
+    *(int*)&this->transformValueTranslate.x = src->translateX;
+    *(int*)&this->transformValueTranslate.y = src->translateY;
+    *(int*)&this->transformValueTranslate.z = src->translateZ;
+    _mm_storeu_si128((__m128i*)&this->transformValueRotateW, _mm_loadu_si128((__m128i*)&src->rotation));
     *(int*)&this->transformValueScale = src->transformValueScale;
     // 0xFFFF sentinels mark the three trailing fields as unset
     this->transCPHandle = 0xFFFF;

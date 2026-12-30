@@ -8,9 +8,9 @@ struct Opaque_1405ea7e0_base;
 namespace {
 // Struct_1405ea7e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ea7e0_self {
-    int unk00;  // 00
+    int allocFlags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -30,7 +30,7 @@ extern "C" bool sub_1405ea7e0(Struct_1405ea7e0_self* obj /* src: GUESS (medium) 
         do {
             if (hitIndex != 0xFFFFFFFFu) break;
             // Inline storage when the flag at +0 is negative, otherwise a heap pointer at +8.
-            Opaque_1405ea7e0_base* base = (Opaque_1405ea7e0_base*)((self->unk00 >= 0) ? (char*)self->unk08 : (char*)&self->unk08);  // src: GUESS (medium)
+            Opaque_1405ea7e0_base* base = (Opaque_1405ea7e0_base*)((self->allocFlags >= 0) ? (char*)self->entries : (char*)&self->entries);  // src: GUESS (medium)
             unsigned cur = scan;  // src: GUESS (high) current slot
             hitIndex = scan;
             scan++;

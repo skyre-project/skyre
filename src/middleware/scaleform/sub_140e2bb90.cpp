@@ -6,7 +6,7 @@ namespace {
 // Struct_140e2bb90_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e2bb90_v7 {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char paths[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e2bb90_v7) == 0x10, "Struct_140e2bb90_v7 layout");
 }
@@ -14,8 +14,8 @@ static_assert(sizeof(Struct_140e2bb90_v7) == 0x10, "Struct_140e2bb90_v7 layout")
 namespace {
 // Struct_140e2bb90_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e2bb90_v6 {
-    char* unk00;                        // 00
-    int unk08;                          // 08
+    char* next;                        // 00  src: GUESS (medium)
+    int size;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140e2bb90_v6) == 0x10, "Struct_140e2bb90_v6 layout");
@@ -55,10 +55,10 @@ extern "C" short sub_140e2bb90(Struct_140e2bb90_p* p) {
         char* unk10 = (char*)p->Paths;
         p->CurIndex = (unsigned)unk28 + 1;
         Struct_140e2bb90_v6* pathPage = (Struct_140e2bb90_v6*)(unk10 - p->Paths_PathsPageOffset);
-        unk28 = pathPage->unk08;
+        unk28 = pathPage->size;
         if ((long long)(unk08 - (char*)pathPage - 0xc) >= unk28) {
-            Struct_140e2bb90_v7* unk00 = (Struct_140e2bb90_v7*)pathPage->unk00;
-            char* r = (char*)&unk00->unk0C;
+            Struct_140e2bb90_v7* unk00 = (Struct_140e2bb90_v7*)pathPage->next;
+            char* r = (char*)&unk00->paths;
             if (!unk00)
                 r = 0;
             unk28 = (long long)r;

@@ -15,7 +15,7 @@ namespace {
 // Struct_1408ce340_ptr_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ce340_ptr_tls6a0 {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char currentNodeRef[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408ce340_ptr_tls6a0) == 0x130, "Struct_1408ce340_ptr_tls6a0 layout");
 }
@@ -41,7 +41,7 @@ struct TlsPair {
 
 // Stores value through the TLS slot pointer; a null base writes to the fixed address 8.
 extern "C" uint64_t* sub_1408ce340(Struct_1408ce340_out* out /* src: GUESS (medium) */, int value /* src: GUESS (medium) */) {
-    TlsPair slot = *(TlsPair*)((Struct_1408ce340_ptr_tls6a0*)ptr_tls6a0)->unk128;  // src: GUESS (medium)
+    TlsPair slot = *(TlsPair*)((Struct_1408ce340_ptr_tls6a0*)ptr_tls6a0)->currentNodeRef;  // src: GUESS (medium)
     if (slot.base) {
         ((Struct_1408ce340_base*)((char*)(*slot.base) + slot.offset))->unk08 = value;
     } else {

@@ -12,7 +12,7 @@ namespace {
 // Struct_140bb2370_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bb2370_unk00 {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* eventQueue;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb2370_unk00) == 0x88, "Struct_140bb2370_unk00 layout");
 }
@@ -47,9 +47,9 @@ namespace {
 // Struct_140bb2370_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb2370_src {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* eventIdArray;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char eventIdMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb2370_src) == 0x28, "Struct_140bb2370_src layout");
 }
@@ -144,16 +144,16 @@ void BSRagdollContactListenerModifier::Update(Struct_140bb2370* ctx /* src: GUES
     }
     RingBuf* ring = (RingBuf*)ctx->unk18;  // src: GUESS (medium)
     if (!ring)
-        ring = (RingBuf*)((Struct_140bb2370_unk00*)ctx->unk00)->unk80;
+        ring = (RingBuf*)((Struct_140bb2370_unk00*)ctx->unk00)->eventQueue;
     Struct_140bb2370_src* src = ring->src;
     int entIdx = this->contactEventId;  // src: GUESS (low)
     unsigned long long value = this->contactEventPayload;  // src: GUESS (low)
     if (src) {
         if (ring->flag) {
             if (entIdx >= 0)
-                entIdx = ((int*)(src->unk10))[entIdx];
+                entIdx = ((int*)(src->eventIdArray))[entIdx];
         } else if (entIdx >= 0) {
-            entIdx = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&src->unk20, entIdx + 1, 0xFFFFFFFFFFFFFFFFULL);
+            entIdx = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&src->eventIdMap, entIdx + 1, 0xFFFFFFFFFFFFFFFFULL);
         }
     }
     RingEnt ent;  // src: GUESS (medium)

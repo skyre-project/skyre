@@ -34,7 +34,7 @@
 namespace {
 // Struct_141051b70_target: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141051b70_target {
-    char* unk00;                        // 00
+    char* userData;                        // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -328,7 +328,7 @@ namespace {
 // Struct_141051b70_childNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141051b70_childNode {
     unsigned char _pad_0[0x20];
-    Struct_141051b70_unk20* unk20;  // 20
+    Struct_141051b70_unk20* shapeContainer;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141051b70_childNode) == 0x28, "Struct_141051b70_childNode layout");
 }
@@ -601,7 +601,7 @@ hkpTriangleShape* bhkUtilFunctions::GetChildShape(hkpShape* node /* src: GUESS (
             break;
         Struct_141051b70_childNode* childNode = (Struct_141051b70_childNode*)*(char**)&((bhkRefObject*)curNode)->referencedObject;  // src: GUESS (medium)
         if (childNode)
-            found = (hkpShape*)((long long (*)(void*, unsigned int, void*))(*(const hkpShapeContainer_vtbl**)&childNode->unk20)->getChildShape)(&childNode->unk20, indices[depth], ctx);
+            found = (hkpShape*)((long long (*)(void*, unsigned int, void*))(*(const hkpShapeContainer_vtbl**)&childNode->shapeContainer)->getChildShape)(&childNode->shapeContainer, indices[depth], ctx);
         else
             found = 0;
         curNode = 0;
@@ -615,7 +615,7 @@ hkpTriangleShape* bhkUtilFunctions::GetChildShape(hkpShape* node /* src: GUESS (
                 if (!target || target == 0x20)
                     curNode = 0;
                 else
-                    curNode = ((Struct_141051b70_target*)target)[-1].unk00;
+                    curNode = ((Struct_141051b70_target*)target)[-1].userData;
             }
         }
     }

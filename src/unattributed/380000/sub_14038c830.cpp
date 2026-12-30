@@ -5,10 +5,10 @@ namespace {
 // Struct_14038c830_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14038c830_self {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int bucketCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     long long bucketHead;                    // 10  src: GUESS (low)
-    unsigned int unk18;                 // 18
+    unsigned int count;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14038c830_self) == 0x20, "Struct_14038c830_self layout");
@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_14038c830_self) == 0x20, "Struct_14038c830_self layo
 extern "C" long long sub_14038c830(Struct_14038c830_self* self /* src: GUESS (high) */) {
     unsigned bucketIndex = 0;  // src: GUESS (medium)
     long long result;  // src: GUESS (medium)
-    if (self->unk08) {
+    if (self->bucketCount) {
         do {
             for (result = self->bucketHead;
                  *(long long*)(result + (size_t)bucketIndex * 8);
@@ -30,10 +30,10 @@ extern "C" long long sub_14038c830(Struct_14038c830_self* self /* src: GUESS (hi
                 (*(void (**)(char*, long long*))(*(char**)self + 0x30))((char*)self, node);
             }
             bucketIndex++;
-        } while (bucketIndex < self->unk08);
-        self->unk18 = 0;
+        } while (bucketIndex < self->bucketCount);
+        self->count = 0;
     } else {
-        self->unk18 = 0;
+        self->count = 0;
     }
     return result;
 }

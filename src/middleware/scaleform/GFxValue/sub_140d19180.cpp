@@ -12,7 +12,7 @@ namespace {
 // Struct_140d19180_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d19180_v11 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d19180_v11) == 0x14, "Struct_140d19180_v11 layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_140d19180_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d19180_v13 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d19180_v13) == 0x14, "Struct_140d19180_v13 layout");
 }
@@ -76,9 +76,9 @@ extern "C" char sub_140d19180(GASFnCall* fnCall) {
             if ((f.flag & 2) == 0) {
                 Struct_140d19180_v11* object = (Struct_140d19180_v11*)f.p;
                 if (object) {
-                    unsigned unk10 = object->unk10;
+                    unsigned unk10 = object->refCount;
                     if (unk10 & 0x3ffffff) {
-                        object->unk10 = unk10 - 1;
+                        object->refCount = unk10 - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)object);
                         flag = f.flag;
                     }
@@ -88,9 +88,9 @@ extern "C" char sub_140d19180(GASFnCall* fnCall) {
             if ((flag & 1) == 0) {
                 Struct_140d19180_v13* object = f.q;
                 if (object) {
-                    unsigned r = object->unk10;
+                    unsigned r = object->refCount;
                     if (r & 0x3ffffff) {
-                        object->unk10 = r - 1;
+                        object->refCount = r - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)object);
                     }
                 }

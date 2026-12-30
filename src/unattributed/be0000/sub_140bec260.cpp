@@ -9,7 +9,7 @@
 namespace {
 // Struct_140bec260_table_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140bec260_table_el {
-    long long unk00;                    // 00
+    long long variableName;                    // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -18,7 +18,7 @@ struct BShkbAnimationGraph;
 namespace {
 // Struct_140bec260_selfRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bec260_selfRef {
-    void* unk00;  // 00
+    void* animationGraph;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bec260_selfRef) == 0x8, "Struct_140bec260_selfRef layout");
 }
@@ -65,12 +65,12 @@ struct Guard {
 
 extern "C" unsigned char sub_140bec260(Struct_140bca010* key /* src: GUESS (medium) */, int* out /* src: GUESS (medium) */, clib::BSTArray<void>* table /* src: GUESS (medium) */, Struct_140bec260_selfRef* selfRef /* src: GUESS (medium) */, volatile unsigned long* lock /* src: GUESS (medium) */) {
     unsigned char found = 0;  // src: GUESS (medium)
-    if (!selfRef->unk00)
+    if (!selfRef->animationGraph)
         return found;  // src: GUESS (low)
     bool useFallback = bUseVariableCache_Animation == 0;  // src: GUESS (medium)
     if (table->capacity) {
         if (!bUseVariableCache_Animation)
-            return BShkbAnimationGraph_GetGraphVariableInt_d34e0((BShkbAnimationGraph*)selfRef->unk00, key, out);
+            return BShkbAnimationGraph_GetGraphVariableInt_d34e0((BShkbAnimationGraph*)selfRef->animationGraph, key, out);
         // Guard releases the recursive lock on every return path.
         Guard guard;  // src: GUESS (medium)
         BSAutoLock_BSSpinLock_ctor(&guard.rec, (void*)lock);
@@ -82,7 +82,7 @@ extern "C" unsigned char sub_140bec260(Struct_140bca010* key /* src: GUESS (medi
             // Linear probe over existing entries, matching on the 8-byte key at each 0x10-byte slot.
             while (slot == 0xFFFFFFFF) {
                 slot = idx;
-                if ((long long)key->variableName != ((Struct_140bec260_table_el*)(*(char**)table))[(unsigned int)idx].unk00)
+                if ((long long)key->variableName != ((Struct_140bec260_table_el*)(*(char**)table))[(unsigned int)idx].variableName)
                     slot = 0xFFFFFFFF;
                 idx = (unsigned int)(idx + 1);
                 if ((unsigned int)idx >= count) {
@@ -100,7 +100,7 @@ extern "C" unsigned char sub_140bec260(Struct_140bca010* key /* src: GUESS (medi
         }
         // No match: insert a new slot if the table still has room.
         if (count < table->capacity) {
-            long long hash = BShkbAnimationGraph_TryFindLazyVariableValue((long long*)key, (char*)selfRef->unk00, idx);  // src: GUESS (low)
+            long long hash = BShkbAnimationGraph_TryFindLazyVariableValue((long long*)key, (char*)selfRef->animationGraph, idx);  // src: GUESS (low)
             entry = (Struct_140bec260_entry*)&((Struct_140bec260_table_el*)(*(char**)table))[(unsigned int)BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_Add((char*)table, (long long*)key, hash)];
         }
     LABEL_15:
@@ -115,6 +115,6 @@ extern "C" unsigned char sub_140bec260(Struct_140bca010* key /* src: GUESS (medi
         }
     }
     if (useFallback)
-        return BShkbAnimationGraph_GetGraphVariableInt_d34e0((BShkbAnimationGraph*)selfRef->unk00, key, out);
+        return BShkbAnimationGraph_GetGraphVariableInt_d34e0((BShkbAnimationGraph*)selfRef->animationGraph, key, out);
     return found;  // src: GUESS (low)
 }

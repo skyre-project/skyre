@@ -7,7 +7,7 @@ namespace {
 // Struct_1401447d0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401447d0_arr {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int capacity;                          // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401447d0_arr) == 0xC, "Struct_1401447d0_arr layout");
 }
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1401447d0_arr) == 0xC, "Struct_1401447d0_arr layout"
 namespace {
 // Struct_1401447d0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401447d0_e {
-    long long unk00;                    // 00
+    long long text;                    // 00  src: GUESS (medium)
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
 };
@@ -37,11 +37,11 @@ extern "C" unsigned sub_1401447d0(Struct_1401447d0_arr* arr, void* src) {
     unsigned idx;
     {
         Functor f(((long long*)arr));
-        idx = BSTArrayBase_AddUninitialized((long long*)arr + 2, &f, arr->unk08, 0x10);
+        idx = BSTArrayBase_AddUninitialized((long long*)arr + 2, &f, arr->capacity, 0x10);
     }
     if (idx != 0xffffffffu) {
         Struct_1401447d0_e* e = &((Struct_1401447d0_e*)(*(long long*)arr))[(unsigned long long)idx];
-        e->unk00 = 0;
+        e->text = 0;
         e->unk08 = 0;
         BSString_Set_0d710(e, src, 0);
     }

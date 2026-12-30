@@ -9,8 +9,8 @@ namespace {
 // Struct_140ab8b20_blocksOut: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ab8b20_blocksOut {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int count;                          // 08  src: GUESS (medium)
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ab8b20_blocksOut) == 0x10, "Struct_140ab8b20_blocksOut layout");
 }
@@ -24,7 +24,7 @@ struct Opaque_140ab8b20_a2;  // src: SHAPE (opaque placeholder: the pointer is o
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140ab8b20(hkTrackerScanSnapshot* self, Opaque_140ab8b20_a2* name /* name src: FO4_PDB */, ArrData* blocksOut /* name src: FO4_PDB */) {
     int index = 0;
-    ((Struct_140ab8b20_blocksOut*)blocksOut)->unk08 = 0;
+    ((Struct_140ab8b20_blocksOut*)blocksOut)->count = 0;
     if (self->blocks.size > 0) {
         long long offset = 0;
         do {
@@ -32,9 +32,9 @@ extern "C" void sub_140ab8b20(hkTrackerScanSnapshot* self, Opaque_140ab8b20_a2* 
             char isNamed;
             char isEqual;
             if (*blockType && *hkTrackerTypeTreeNode_isNamedType_bb5c0(*blockType, &isNamed) && *hkSubString_equals_bb490(*blockType + 8, &isEqual, name)) {
-                if (((Struct_140ab8b20_blocksOut*)blocksOut)->unk08 == (((Struct_140ab8b20_blocksOut*)blocksOut)->unk0C & 0x3FFFFFFF))
+                if (((Struct_140ab8b20_blocksOut*)blocksOut)->count == (((Struct_140ab8b20_blocksOut*)blocksOut)->capacityAndFlags & 0x3FFFFFFF))
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, blocksOut, 8);
-                ((char**)*(void**)blocksOut)[(((Struct_140ab8b20_blocksOut*)blocksOut)->unk08)++] = (char*)blockType;
+                ((char**)*(void**)blocksOut)[(((Struct_140ab8b20_blocksOut*)blocksOut)->count)++] = (char*)blockType;
             }
             ++index;
             offset += 8;

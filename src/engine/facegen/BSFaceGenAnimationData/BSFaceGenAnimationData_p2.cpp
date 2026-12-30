@@ -73,11 +73,11 @@ namespace {
 // Struct_140425fe0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140425fe0_node {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
-    Struct_140425fe0_node* unk30;  // 30
+    Struct_140425fe0_node* parent;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x44];
-    float unk7C;  // 7C
+    float rotation;  // 7C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140425fe0_node) == 0x80, "Struct_140425fe0_node layout");
 }
@@ -352,7 +352,7 @@ struct Struct_1404231a0_self {
     unsigned char _pad_0[0x12C];
     float elapsed;  // 12C  src: GUESS (low)
     unsigned char _pad_130[0xF8];
-    void* unk228;  // 228
+    void* dialogueData;  // 228  src: GUESS (low) (field of BSFaceGenAnimationData)
 };
 static_assert(sizeof(Struct_1404231a0_self) == 0x230, "Struct_1404231a0_self layout");
 }
@@ -881,15 +881,15 @@ void BSFaceGenAnimationData::UpdateHeadTracking(void* out__p, float deltaTime /*
                     crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
                 }
             }
-            if (!_stricmp((const char*)node->unk10, g_strakDependent))
+            if (!_stricmp((const char*)node->name, g_strakDependent))
                 break;
-            node = node->unk30;
+            node = node->parent;
         } while (node);
     }
 
     M3 matT;  // src: GUESS (medium)
     M3 matOut;  // src: GUESS (medium)
-    const float* nr = &node->unk7C;  // src: GUESS (medium)
+    const float* nr = &node->rotation;  // src: GUESS (medium)
     matT.m[0] = nr[0];
     matT.m[3] = nr[1];
     matT.m[6] = nr[2];
@@ -1036,13 +1036,13 @@ unsigned BSFaceGenAnimationData::Update_140424ae0(float seconds, unsigned char i
 void BSFaceGenAnimationData::ReleaseLipHandleIfFinished() {
     SKD_FN(1404231a0);
     Struct_1404231a0_self* self /* src: GUESS (medium) */ = (Struct_1404231a0_self*)this;
-    Struct_1404231a0* obj = (Struct_1404231a0*)self->unk228;  // src: GUESS (medium) object held at +0x228
+    Struct_1404231a0* obj = (Struct_1404231a0*)self->dialogueData;  // src: GUESS (medium) object held at +0x228
     if (!obj)
         return;
     if (((obj->unk0C & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu)
         return;
 
-    Struct_1404231a0* heldObj = (Struct_1404231a0*)self->unk228;  // src: GUESS (low) same pointer re-read before use
+    Struct_1404231a0* heldObj = (Struct_1404231a0*)self->dialogueData;  // src: GUESS (low) same pointer re-read before use
     float elapsed = self->elapsed;  // src: GUESS (medium) timer value at +0x12C
     float scale = kFloat_0p03333334;  // src: GUESS (low) per-unit multiplier from global
     int32_t* bounds = (int32_t*)heldObj->unk28;  // src: GUESS (low) pair of ints at +0x28
@@ -1051,7 +1051,7 @@ void BSFaceGenAnimationData::ReleaseLipHandleIfFinished() {
 
     if (elapsed > ((float)(int64_t)bounds[0] * scale + extentTerm + kFloat_0p2_copy3)) {
         if (heldObj) {
-            self->unk228 = nullptr;
+            self->dialogueData = nullptr;
             ((void (*)(void* p))BSResource_EntryRelease)(heldObj);
         }
         ((void (*)(void* p))BSResource_EntryRelease)(nullptr);

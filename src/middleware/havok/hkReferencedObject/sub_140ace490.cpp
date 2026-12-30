@@ -20,9 +20,9 @@ static_assert(sizeof(Struct_140ace490_a1) == 0xF8, "Struct_140ace490_a1 layout")
 namespace {
 // Struct_140ace490_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ace490_v8 {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned long long entries;           // 00  src: GUESS (medium)
+    unsigned int entryCount;                 // 08  src: GUESS (low)
+    unsigned int hashMask;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ace490_v8) == 0x10, "Struct_140ace490_v8 layout");
 }
@@ -47,9 +47,9 @@ extern "C" void* sub_140ace490(Struct_140ace490_a1* self, BSiStateTaggingUtils__
             hkMemoryAllocator* mm = tls->heap;
             Struct_140ace490_v8* object = (Struct_140ace490_v8*)mm->blockAlloc(0x10);
             if (object) {
-                object->unk00 = 0;
-                object->unk08 = 0;
-                object->unk0C = 0xFFFFFFFF;
+                object->entries = 0;
+                object->entryCount = 0;
+                object->hashMask = 0xFFFFFFFF;
             }
             self->stateListenerTemplateToCloneMap = object;
         }

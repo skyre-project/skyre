@@ -63,9 +63,9 @@ namespace {
 // Struct_1402eee20_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402eee20_out {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int positionX;                 // 24  src: GUESS (low)
+    unsigned int positionY;                 // 28  src: GUESS (low)
+    unsigned int positionZ;                 // 2C  src: GUESS (low)
     float radius;                        // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
@@ -183,9 +183,9 @@ void TESObjectREFR::GetTransform(void* out__p) {
         y = this->data.angle.y;
     }
     NiMatrix3_FromEulerAnglesXYZ(out, x, y, this->data.angle.z);
-    out->unk24 = *(unsigned*)&this->data.location.x;
-    out->unk28 = *(unsigned*)&this->data.location.y;
-    out->unk2C = *(unsigned*)&this->data.location.z;
+    out->positionX = *(unsigned*)&this->data.location.x;
+    out->positionY = *(unsigned*)&this->data.location.y;
+    out->positionZ = *(unsigned*)&this->data.location.z;
     float radius = (float)this->refScale * 0.01f;  // src: GUESS (high) -- scale from +0x98
     TESBoundObject* owner = this->data.objectReference;  // src: GUESS (high) -- object reference at +0x40
     if (owner && (owner->formType) == FormType::kNPC) radius = radius * TESNPC_GetScaledHeight(owner);

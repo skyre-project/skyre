@@ -51,8 +51,8 @@ namespace {
 // Struct_140428340_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140428340_mgr {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x40];          // D0  src: SHAPE (embedded object: address only)
-    unsigned char unk110[0x8];          // 110  src: SHAPE (embedded object: address only)
+    unsigned char entryDatabase[0x40];          // D0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char entryTable[0x8];          // 110  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140428340_mgr) == 0x118, "Struct_140428340_mgr layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_140428340_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140428340_owner {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
+    unsigned char releaseQueue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk228;                // 228
 };
 static_assert(sizeof(Struct_140428340_owner) == 0x22C, "Struct_140428340_owner layout");
@@ -215,9 +215,9 @@ long long BSFaceGenDB__TRI__QueuedHandles::AddRequest(TESModel* model /* src: GU
     flagBits = (long long)(out->unk10) >> 0x10;
     mgr = (Struct_140428340_mgr*)g_BSResource_EntryDB_BSFaceGenDB_pInstance;
     key = (Struct_140ec9c20*)BSResource_ID_ctor(keyBuf, pathBuf);
-    res = (long long)BSResource_EntryDB_GetOrCreateEntry_2bbb0(&mgr->unk110, key);  // src: GUESS (low)
+    res = (long long)BSResource_EntryDB_GetOrCreateEntry_2bbb0(&mgr->entryTable, key);  // src: GUESS (low)
     if (res) {
-        res = BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_RequestEntry((char*)&mgr->unkD0, pathBuf, (void*)res, (long long*)&cachedRef, (unsigned int)(unsigned char)flagBits, arg);  // src: GUESS (low)
+        res = BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_RequestEntry((char*)&mgr->entryDatabase, pathBuf, (void*)res, (long long*)&cachedRef, (unsigned int)(unsigned char)flagBits, arg);  // src: GUESS (low)
         if ((int)res == 6) {
             ((void (*)(void))BSResource_IEntryDB_QRequestQueuedCB_instance)();
             BSFixedString_ctor_b0f90(tmpStr1, pathBuf);
@@ -246,7 +246,7 @@ long long BSFaceGenDB__TRI__QueuedHandles::AddRequest(TESModel* model /* src: GU
             }
             refCount = _InterlockedCompareExchange((volatile long*)&cachedRef->refCount, 0x40000000, 0x30000001);
         } while (refCount != 0x30000001u);
-        BSResource_EntryQueue_Push_2ee60(&owner->unk1F8, cachedRef, owner->unk228 + 1);
+        BSResource_EntryQueue_Push_2ee60(&owner->releaseQueue, cachedRef, owner->unk228 + 1);
     }
     return res;  // src: GUESS (low)
 }

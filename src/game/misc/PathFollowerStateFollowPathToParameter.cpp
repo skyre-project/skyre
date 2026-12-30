@@ -66,7 +66,7 @@ namespace {
 // Struct_141246500_dir: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141246500_dir {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int z;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141246500_dir) == 0xC, "Struct_141246500_dir layout");
 }
@@ -323,12 +323,12 @@ char PathFollowerStateFollowPathToParameter::ComputeCurrentMovementDirection(Pat
         if (dist2 > 0.010000001f) {
             ((float*)dir)[0] = dxTarget;
             ((float*)dir)[1] = dyTarget;
-            dir->unk08 = 0x80000000u;
+            dir->z = 0x80000000u;
             return 1;
         }
         ((float*)dir)[0] = *(float*)NiPoint3_ZERO;
         ((float*)dir)[1] = *(float*)g_HighProcessData_ctor_float;
-        *(float*)&dir->unk08 = *(float*)g_HighProcessData_ctor_float_2;
+        *(float*)&dir->z = *(float*)g_HighProcessData_ctor_float_2;
         return found;  // src: GUESS (low)
     }
     float offX = -(self->position.x - probe[0]);  // src: GUESS (medium) offset to probed point x
@@ -336,7 +336,7 @@ char PathFollowerStateFollowPathToParameter::ComputeCurrentMovementDirection(Pat
     float probeDist = sqrtf((float)(offY * offY) + (float)(offX * offX));  // src: GUESS (medium) distance to probed point
     if (!(probeDist > 0.1f)) {
         ((float*)dir)[0] = probe[4];
-        *(float*)&dir->unk08 = probe[6];
+        *(float*)&dir->z = probe[6];
         ((float*)dir)[1] = probe[5];
         return found;  // src: GUESS (low)
     }
@@ -349,7 +349,7 @@ char PathFollowerStateFollowPathToParameter::ComputeCurrentMovementDirection(Pat
     float keepWeight = 1.0f - blend;  // src: GUESS (medium) weight of default direction
     float outX = (float)((float)(invDist * offX) * blend) + (float)(probe[4] * keepWeight);  // src: GUESS (medium) blended x
     float outY = (float)((float)(invDist * offY) * blend) + (float)(probe[5] * keepWeight);  // src: GUESS (medium) blended y
-    *(float*)&dir->unk08 = probe[6] * keepWeight;
+    *(float*)&dir->z = probe[6] * keepWeight;
     ((float*)dir)[0] = outX;
     ((float*)dir)[1] = outY;
     return found;  // src: GUESS (low)

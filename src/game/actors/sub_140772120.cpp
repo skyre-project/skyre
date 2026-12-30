@@ -7,7 +7,7 @@ namespace {
 // Struct_140772120_listHead: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140772120_listHead {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140772120_listHead) == 0x10, "Struct_140772120_listHead layout");
 }
@@ -24,22 +24,22 @@ struct ClearOnExit {
 extern "C" unsigned long long* sub_140772120(Struct_140772120_listHead* listHead /* src: GUESS (medium) */, long long (*perNodeCallback /* src: GUESS (medium) */)(unsigned long long, long long), s64 callbackArg /* src: GUESS (medium) */) {
     unsigned long long* lastLink = 0;  // src: GUESS (medium)
     ClearOnExit clearOnExit = {(unsigned long long*)listHead};  // src: GUESS (low)
-    unsigned long long node = listHead->unk08;  // src: GUESS (medium)
+    unsigned long long node = listHead->next;  // src: GUESS (medium)
     if (node) {
         do {
             lastLink = (unsigned long long*)(node + 8);
             node = *lastLink;
             *lastLink = 0;
             if (perNodeCallback) {
-                lastLink = (unsigned long long*)perNodeCallback(listHead->unk08, callbackArg);
+                lastLink = (unsigned long long*)perNodeCallback(listHead->next, callbackArg);
             } else {
-                unsigned long long head = listHead->unk08;  // src: GUESS (medium)
+                unsigned long long head = listHead->next;  // src: GUESS (medium)
                 if (head) {
                     sub_140772120((Struct_140772120_listHead*)head, 0, 0);
                     operator_delete_sized((void*)head, 0x10);
                 }
             }
-            listHead->unk08 = node;
+            listHead->next = node;
         } while (node);
     }
     return lastLink;  // src: GUESS (low)

@@ -98,7 +98,7 @@ static_assert(sizeof(Struct_1401cba10_entry) == 0x440, "Struct_1401cba10_entry l
 namespace {
 // Struct_1401cc730_list_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401cc730_list_head {
-    long long unk00;                    // 00
+    long long file;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401cc730_list_head) == 0x10, "Struct_1401cc730_list_head layout");
@@ -532,9 +532,9 @@ static_assert(sizeof(Struct_1401d01c0_node) == 0x18, "Struct_1401d01c0_node layo
 namespace {
 // Struct_1401ceb70_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401ceb70_state {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long begin;           // 00  src: GUESS (medium)
+    unsigned long long current;           // 08  src: GUESS (medium)
+    unsigned long long end;           // 10  src: GUESS (medium)
     unsigned short unk18;               // 18
     unsigned char _pad_1A[0x6];
 };
@@ -713,7 +713,7 @@ void TESFile::AddToDataHandler() {
     Struct_1401cc730_list_head* list_head = (Struct_1401cc730_list_head*)((char*)(*(void**)&g_pTESDataHandler) + 0xd60);  // src: GUESS (medium)
     Struct_1401cc730_list_head* node = list_head;  // src: GUESS (medium)
     if (list_head == 0) goto L4;
-    while (node->unk00 != (long long)this) {
+    while (node->file != (long long)this) {
         node = (Struct_1401cc730_list_head*)node->next;
         if (!node) goto L4;
     }
@@ -724,7 +724,7 @@ L4:
         // walk to the last node in the list
         for (cursor = (Struct_1401cc730_list_head*)list_head->next; cursor; cursor = (Struct_1401cc730_list_head*)cursor->next)
             list_head = cursor;
-        if (list_head->unk00) {
+        if (list_head->file) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             long long* new_node = (long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
@@ -736,7 +736,7 @@ L4:
                 list_head->next = 0;
             }
         } else {
-            list_head->unk00 = (long long)this;
+            list_head->file = (long long)this;
         }
     }
 tail:
@@ -1426,9 +1426,9 @@ unsigned long long TESFile::GetFileForTempID(unsigned int key /* src: GUESS (med
 void* TESFile::InitRangeIterator(u64 begin /* src: GUESS (low) */, u64 end /* src: GUESS (low) */) {
     SKD_FN(1401ceb70);
     Struct_1401ceb70_state* state /* src: GUESS (medium) */ = (Struct_1401ceb70_state*)this;
-    state->unk00 = begin;
-    state->unk08 = begin;
-    state->unk10 = end;
+    state->begin = begin;
+    state->current = begin;
+    state->end = end;
     state->unk18 = 0;
     return state;  // src: GUESS (low)
 }

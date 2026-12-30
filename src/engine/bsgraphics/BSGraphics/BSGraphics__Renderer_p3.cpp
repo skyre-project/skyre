@@ -95,7 +95,7 @@ namespace {
 // Struct_14100ad40_slot_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14100ad40_slot_2 {
     unsigned char _pad_0[0x2770];
-    unsigned char unk2770[0x8];  // 2770  src: SHAPE (embedded object: address only)
+    unsigned char shaderView[0x8];  // 2770  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100ad40_slot_2) == 0x2778, "Struct_14100ad40_slot_2 layout");
 }
@@ -112,7 +112,7 @@ namespace {
 // Struct_14100ad40_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100ad40_slot {
     unsigned char _pad_0[0x2738];
-    long long unk2738;  // 2738
+    long long cubeTexture;  // 2738  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100ad40_slot) == 0x2740, "Struct_14100ad40_slot layout");
 }
@@ -329,7 +329,7 @@ long long BSGraphics__Renderer::CreateCubeMapRenderTargetSlot(unsigned int index
     texDesc.x7 = 0x28;
     texDesc.x8 = 4;
     u64 idx = index;  // src: GUESS (low)
-    ((void (*)(void*, void*, long long, void*))(*(ID3D11Device_vtbl**)manager)->CreateTexture2D)(manager, &texDesc, 0, &slot->unk2738);
+    ((void (*)(void*, void*, long long, void*))(*(ID3D11Device_vtbl**)manager)->CreateTexture2D)(manager, &texDesc, 0, &slot->cubeTexture);
     long long tableOff = 8 * (long long)idx + 0x4e8;  // src: GUESS (low)
     RecB viewDesc;
     viewDesc.a = texDesc.x4;
@@ -337,18 +337,18 @@ long long BSGraphics__Renderer::CreateCubeMapRenderTargetSlot(unsigned int index
     viewDesc.b = 5;
     viewDesc.d = 1;
     do {
-        long long handle = slot->unk2738;  // src: GUESS (medium)
+        long long handle = slot->cubeTexture;  // src: GUESS (medium)
         viewDesc.c = i;
         ((void (*)(void*, long long, RecB*, char*))(*(ID3D11Device_vtbl**)BSGraphics_pDevice)->CreateRenderTargetView)(BSGraphics_pDevice, handle, &viewDesc, (char*)&((unsigned long long*)self)[tableOff + i]);
         i++;
     } while (i < 6);
     RecC srvDesc;
     srvDesc.a = texDesc.x4;
-    long long handle2 = slot->unk2738;  // src: GUESS (medium)
+    long long handle2 = slot->cubeTexture;  // src: GUESS (medium)
     srvDesc.d = 0;
     srvDesc.b = 9;
     srvDesc.c = 1;
-    return ((long long (*)(void*, long long, RecC*, char*))(*(ID3D11Device_vtbl**)BSGraphics_pDevice)->CreateShaderResourceView)(BSGraphics_pDevice, handle2, &srvDesc, (char*)((Struct_14100ad40_slot_2*)slot)->unk2770);
+    return ((long long (*)(void*, long long, RecC*, char*))(*(ID3D11Device_vtbl**)BSGraphics_pDevice)->CreateShaderResourceView)(BSGraphics_pDevice, handle2, &srvDesc, (char*)((Struct_14100ad40_slot_2*)slot)->shaderView);
 }
 
 // sub_14100d990  name: BSGraphics::Renderer::CreateRenderTexture  // src: COMMONLIB (CommonLibSSE-po3)

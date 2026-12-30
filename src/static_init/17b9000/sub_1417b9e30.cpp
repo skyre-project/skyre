@@ -7,8 +7,8 @@ namespace {
 // Struct_1417b9e30_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1417b9e30_p {
     void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int useCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1417b9e30_p) == 0x10, "Struct_1417b9e30_p layout");
 }
@@ -19,11 +19,11 @@ extern "C" __int64 sub_1417b9e30() {
   Struct_1417b9e30_p* p = (Struct_1417b9e30_p*)DAT_1433592c0;
   __int64 result = 0;
   if (p) {
-    result = (unsigned)_InterlockedExchangeAdd((volatile long*)&p->unk08, -1);
+    result = (unsigned)_InterlockedExchangeAdd((volatile long*)&p->useCount, -1);
     if ((unsigned)result == 1) {
       void** vt = (void**)p->unk00;
       result = ((__int64 (*)(void*))((const StdRefCountBase_vtbl*)vt)->Destroy)((void*)p);  // class: GUESS (confidence: medium) (read, not recorded)
-      if (_InterlockedExchangeAdd((volatile long*)&p->unk0C, -1) == 1) {
+      if (_InterlockedExchangeAdd((volatile long*)&p->weakCount, -1) == 1) {
         vt = (void**)p->unk00;
         return ((__int64 (*)(void*))((const StdRefCountBase_vtbl*)vt)->DeleteThis)((void*)p);  // class: GUESS (confidence: medium) (read, not recorded)
       }

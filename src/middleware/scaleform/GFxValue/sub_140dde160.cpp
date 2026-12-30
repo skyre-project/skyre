@@ -17,10 +17,10 @@ namespace {
 // Struct_140dde160_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dde160_e {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    unsigned int unk10;                 // 10
+    long long next;                    // 08  src: GUESS (medium)
+    unsigned int refCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    long long unk18;  // 18
+    long long prev;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dde160_e) == 0x20, "Struct_140dde160_e layout");
 }
@@ -40,14 +40,14 @@ extern "C" long long sub_140dde160(Struct_140ddd240* self, GRefCountCollector_32
                 result = ((long long*)(*(char**)(self->unk140)))[i];
                 if (result) {
                     Struct_140dde160_e* e = (Struct_140dde160_e*)result;
-                    unsigned int rc = --e->unk10;
+                    unsigned int rc = --e->refCount;
                     if ((rc & 0x8000000u) == 0) {
-                        e->unk18 = (long long)((GRefCountBaseGC_323*)((char*)collector->pLastPtr->pNext))->pPrev;
-                        e->unk08 = (long long)(char*)collector->pLastPtr->pNext;
+                        e->prev = (long long)((GRefCountBaseGC_323*)((char*)collector->pLastPtr->pNext))->pPrev;
+                        e->next = (long long)(char*)collector->pLastPtr->pNext;
                         *(long long*)&((GRefCountBaseGC_323*)((char*)collector->pLastPtr->pNext))->pPrev = result;
                         *(long long*)(char**)&collector->pLastPtr->pNext = result;
                         collector->pLastPtr = (GRefCountBaseGC_323*)result;
-                        e->unk10 |= 0x8000000u;
+                        e->refCount |= 0x8000000u;
                     }
                 }
             }

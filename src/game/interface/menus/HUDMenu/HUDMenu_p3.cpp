@@ -57,7 +57,7 @@ namespace {
 // Struct_1409361f0_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409361f0_threadData {
     unsigned char _pad_0[0x768];
-    int unk768;  // 768
+    int memoryTag;  // 768  src: GUESS (medium)
     unsigned char _pad_76C[0x4];
 };
 static_assert(sizeof(Struct_1409361f0_threadData) == 0x770, "Struct_1409361f0_threadData layout");
@@ -180,21 +180,21 @@ long long HUDMenu::ReinitializeHUD() {
         // Per-thread block from the TLS slot; its +0x768 field holds the active tag.
         Struct_1409361f0_threadData* threadData = (Struct_1409361f0_threadData*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
         // Save the previous tag so it can be restored after both messages are posted.
-        int savedTag = threadData->unk768;  // src: GUESS (medium)
-        threadData->unk768 = 0x46;
+        int savedTag = threadData->memoryTag;  // src: GUESS (medium)
+        threadData->memoryTag = 0x46;
         HUDData* entry = g_pUIMessageQueue->CreateUIMessageData((void**)(&g_pInterfaceStrings->hudData));  // src: GUESS (medium)
         if (entry) {
             entry->type = 0x20;
             g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->hudMenu, 0, entry);
         }
-        threadData->unk768 = 0x46;
+        threadData->memoryTag = 0x46;
         entry = g_pUIMessageQueue->CreateUIMessageData((void**)(&g_pInterfaceStrings->hudData));
         returnValue = (long long)entry;
         if (entry) {
             entry->type = 0x22;
             g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->hudMenu, 0, entry);
         }
-        threadData->unk768 = savedTag;
+        threadData->memoryTag = savedTag;
     }
     return returnValue;  // src: GUESS (low)
 }

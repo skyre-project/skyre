@@ -25,7 +25,7 @@ struct Struct_1405452a0_group;
 namespace {
 // Struct_1405452a0_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405452a0_head {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     Struct_1405452a0_group* group;      // 08  src: GUESS (low)
     Struct_1405452a0_head* next;       // 10  src: GUESS (medium)
 };
@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_1405452a0_head) == 0x18, "Struct_1405452a0_head layo
 namespace {
 // Struct_1405452a0_group: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405452a0_group {
-    Struct_1405452a0_unk00_el* unk00;  // 00
+    Struct_1405452a0_unk00_el* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int groupField;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -59,7 +59,7 @@ extern "C" void* sub_1405452a0(unsigned long long* keyPtr /* src: GUESS (medium)
     if (head->next == nullptr)
         return 0;
     Struct_1405452a0_head* node = head;  // src: GUESS (medium)
-    while (node->unk00 != *keyPtr) {
+    while (node->key != *keyPtr) {
         node = node->next;
         if ((char*)node == (char*)table->sentinel)
             return 0;
@@ -76,5 +76,5 @@ extern "C" void* sub_1405452a0(unsigned long long* keyPtr /* src: GUESS (medium)
     unsigned index = find_record_match((long long*)group, (long long*)ref, 0, (long long*)args);  // src: GUESS (medium)
     if (index == 0xFFFFFFFF)
         return 0;
-    return (group->unk00)[(unsigned long long)index].unk00;
+    return (group->entries)[(unsigned long long)index].unk00;
 }

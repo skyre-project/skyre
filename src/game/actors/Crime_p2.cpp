@@ -157,9 +157,9 @@ static_assert(__builtin_offsetof(Tracker, lock) == 0x6c, "layout");
 namespace {
 // Struct_1407b72f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407b72f0_self {
-    int unk00;  // 00
+    int liveEntryCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x24];
-    void* unk28;  // +28
+    void* witnessHandles;  // +28  src: GUESS (low) (field of Crime)
     unsigned char _pad_30[0x8];
     int count;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x30];
@@ -198,19 +198,19 @@ void Crime::RemoveActorKnowList(int* key /* src: GUESS (medium) */) {
         do {
             if (found != 0xffffffffu) goto remove;
             unsigned candidate = i;  // src: GUESS (medium)
-            if (((int*)self->unk28)[i] != *key) candidate = 0xffffffffu;
+            if (((int*)self->witnessHandles)[i] != *key) candidate = 0xffffffffu;
             ++i;
             found = candidate;
         } while (i < count);
         if (found != 0xffffffffu) {
         remove:
             if (count == 1) {
-                if (self->unk28 != 0) self->count = 0;
+                if (self->witnessHandles != 0) self->count = 0;
             } else {
-                BSTArrayBase_MoveItems(&self->count, self->unk28, found, found + 1, count - found - 1, 4);
+                BSTArrayBase_MoveItems(&self->count, self->witnessHandles, found, found + 1, count - found - 1, 4);
                 self->count += -1;
             }
-            self->unk00 += -1;
+            self->liveEntryCount += -1;
         }
     }
 }

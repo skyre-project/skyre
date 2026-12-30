@@ -7,8 +7,8 @@ namespace {
 // Struct_1408de050_entry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1408de050_entry {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float y;                        // 04  src: GUESS (low)
+    float z;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;  // 10
     unsigned char _pad_18[0x8];
@@ -47,8 +47,8 @@ extern "C" bool sub_1408de050(clib::BSTArray<void>* arr /* src: GUESS (medium) *
                 if (remaining) {
                     do {
                         *(float*)entry = NiPoint3_ZERO;
-                        entry->unk04 = g_HighProcessData_ctor_float;
-                        entry->unk08 = g_HighProcessData_ctor_float_2;
+                        entry->y = g_HighProcessData_ctor_float;
+                        entry->z = g_HighProcessData_ctor_float_2;
                         entry->unk10 = 0;
                         ++entry;
                         --remaining;

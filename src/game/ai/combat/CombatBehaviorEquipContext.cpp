@@ -92,7 +92,7 @@ namespace {
 // Struct_14088ce20_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14088ce20_owner {
     unsigned char _pad_0[0x20];
-    Struct_14088ce20_owner_unk20* unk20;  // 20
+    Struct_14088ce20_owner_unk20* combatController;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14088ce20_owner) == 0x28, "Struct_14088ce20_owner layout");
 }
@@ -100,7 +100,7 @@ namespace {
 // Struct_14088ce20_subsys: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14088ce20_subsys {
     unsigned char _pad_0[0x158];
-    Struct_14088ce20_owner* unk158;  // 158
+    Struct_14088ce20_owner* controller;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14088ce20_subsys) == 0x160, "Struct_14088ce20_subsys layout");
 }
@@ -128,7 +128,7 @@ namespace {
 // Struct_14088ce80_unk_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14088ce80_unk_tls6a0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* controller;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14088ce80_unk_tls6a0) == 0x160, "Struct_14088ce80_unk_tls6a0 layout");
 }
@@ -137,9 +137,9 @@ struct Opaque_14088ce80_entry;
 namespace {
 // Struct_14088ce80_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14088ce80_entries {
-    void* unk00;  // 00
+    void* items;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int itemCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14088ce80_entries) == 0x18, "Struct_14088ce80_entries layout");
@@ -201,8 +201,8 @@ char CombatBehaviorEquipContext::EquipItem() {
     // per-thread slot table indexed by the TLS index global
     Struct_14088ce20_tlsBlock* tlsBlock /* src: GUESS (medium) */ = (Struct_14088ce20_tlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
     Struct_14088ce20_subsys* subsys /* src: GUESS (low) */ = tlsBlock->subsys;
-    Struct_14088ce20_owner* owner /* src: GUESS (low) */ = subsys->unk158;
-    Opaque_14088ce20_ctx* ctx /* src: GUESS (low) */ = (Opaque_14088ce20_ctx*)owner->unk20->unk10;
+    Struct_14088ce20_owner* owner /* src: GUESS (low) */ = subsys->controller;
+    Opaque_14088ce20_ctx* ctx /* src: GUESS (low) */ = (Opaque_14088ce20_ctx*)owner->combatController->unk10;
     CombatInventory_Equip(ctx, request->slot, (CombatInventoryItem*)request->item);
     request->equipped = 1;
     return 1;
@@ -248,9 +248,9 @@ int CombatBehaviorEquipContext::GetEquipmentType() {
     char* obj = (char*)node->item;  // src: GUESS (medium) (node object, vfunc 0x50 target)
     if (!obj) return 0;
     unsigned idx = node->slot;  // src: GUESS (medium) (entry index at +0x0)
-    Struct_14088ce80_entries* entries = (Struct_14088ce80_entries*)*(char**)(*(char**)(*(char**)(((Struct_14088ce80_unk_tls6a0*)unk_tls6a0)->unk158 + 0x20) + 0x10) + 0xe0);  // src: GUESS (low) (entry array of combat context)
-    if (idx >= entries->unk10) return 0;
-    Opaque_14088ce80_entry* entry = (Opaque_14088ce80_entry*)((void**)entries->unk00)[idx];  // src: GUESS (medium) (entry looked up by index)
+    Struct_14088ce80_entries* entries = (Struct_14088ce80_entries*)*(char**)(*(char**)(*(char**)(((Struct_14088ce80_unk_tls6a0*)unk_tls6a0)->controller + 0x20) + 0x10) + 0xe0);  // src: GUESS (low) (entry array of combat context)
+    if (idx >= entries->itemCount) return 0;
+    Opaque_14088ce80_entry* entry = (Opaque_14088ce80_entry*)((void**)entries->items)[idx];  // src: GUESS (medium) (entry looked up by index)
     if (!entry) return 0;
     return (*(int (**)(char*, void*))(*(char**)obj + 0x50))(obj, entry);
 }

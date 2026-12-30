@@ -28,7 +28,7 @@ namespace {
 // Struct_1409bcf60_packed: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_1409bcf60_packed {
     unsigned char _pad_0[0x4];
-    unsigned short unk04;  // 04
+    unsigned short entryCount;  // 04  src: GUESS (medium)
 };
 }
 
@@ -1033,11 +1033,11 @@ long long SkyrimScript__ObjectBindPolicy::LoadBindingRecord(void* ctx /* src: GU
                 if (countByte >= 2u) {
                     unsigned long long swapCount = 0;  // src: GUESS (low)
                     if (!cursor->Read(2, &value16)) {
-                        ((Struct_1409bcf60_packed*)(&packed))->unk04 = value16;
+                        ((Struct_1409bcf60_packed*)(&packed))->entryCount = value16;
                         swapCount = value16;
                         if (cursor->swapBytes != 0) {
-                            ((Struct_1409bcf60_packed*)(&packed))->unk04 = _rotr16(((Struct_1409bcf60_packed*)(&packed))->unk04, 8);
-                            swapCount = ((Struct_1409bcf60_packed*)(&packed))->unk04;
+                            ((Struct_1409bcf60_packed*)(&packed))->entryCount = _rotr16(((Struct_1409bcf60_packed*)(&packed))->entryCount, 8);
+                            swapCount = ((Struct_1409bcf60_packed*)(&packed))->entryCount;
                         }
                     }
                     BSScript__IObjectHandlePolicy* vmHandleObj = (BSScript__IObjectHandlePolicy*)this->vm->GetObjectHandlePolicy1();  // src: GUESS (low)

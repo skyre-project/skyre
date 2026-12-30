@@ -8,7 +8,7 @@ namespace {
 // Struct_14037d910_lightingComposite: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14037d910_lightingComposite {
     unsigned char _pad_0[0x18];
-    char unk18;  // 18
+    char isEnabled;  // 18  src: GUESS (medium)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_14037d910_lightingComposite) == 0x20, "Struct_14037d910_lightingComposite layout");
@@ -23,10 +23,10 @@ extern "C" char DAT_141840898[];
 
 extern "C" char sub_14037d910() {
     Struct_14037d910_lightingComposite* lightingComposite = (Struct_14037d910_lightingComposite*)(*(char**)&ImageSpaceManager_pInstance->BSImagespaceShaderISLightingComposite);  // src: GUESS (medium)
-    lightingComposite->unk18 = (lightingComposite->unk18 == 0);
+    lightingComposite->isEnabled = (lightingComposite->isEnabled == 0);
     const char* stateText = str_OFF;  // src: GUESS (medium)
     lightingComposite = (Struct_14037d910_lightingComposite*)(*(char**)&ImageSpaceManager_pInstance->BSImagespaceShaderISLightingComposite);
-    if (lightingComposite->unk18)
+    if (lightingComposite->isEnabled)
         stateText = str_ON;
     ConsoleLog_PrintLine(g_pConsoleLog, str_LightingCompositeIsNowS, stateText);
     return 1;

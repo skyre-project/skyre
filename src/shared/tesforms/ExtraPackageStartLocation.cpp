@@ -13,7 +13,7 @@ namespace {
 // Struct_140181930_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140181930_a1 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long worldLoc;           // 10  src: GUESS (low) (field of ExtraPackageStartLocation)
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
 };
@@ -55,7 +55,7 @@ ExtraPackageStartLocation* ExtraPackageStartLocation::Construct_1401818e0(TESWor
 unsigned int ExtraPackageStartLocation::IsNotEqual_140181930(BSExtraData* rhs) {
     SKD_FN(140181930);
     const Struct_140181930_a1* lhs = (const Struct_140181930_a1*)this;
-    size_t diff = (const uint64_t)lhs->unk10 - ((const uint64_t*)rhs)[2];
+    size_t diff = (const uint64_t)lhs->worldLoc - ((const uint64_t*)rhs)[2];
     if (!diff) {
         diff = (const uint64_t)lhs->unk18 - ((const uint64_t*)rhs)[3];
         if (!diff) {

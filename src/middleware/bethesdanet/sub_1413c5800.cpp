@@ -5,7 +5,7 @@ namespace {
 // Struct_1413c5800_owner: the part of the argument this function reads; src: SHAPE (unk<offset>, size is the known prefix)
 struct Struct_1413c5800_owner {
     unsigned char _pad_0[0x23028];
-    unsigned char* sub;  // 23028  the sub-object; null when absent
+    unsigned char* callback;  // 23028  the sub-object; null when absent  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413c5800_owner) == 0x23030, "Struct_1413c5800_owner layout");
 }
@@ -14,7 +14,7 @@ extern "C" const char* bnet_Request_GetDefaultErrorMessage(void* owner /* src: G
 
 extern "C" const char* sub_1413c5800(void* owner /* src: GUESS (high) */) {
     Struct_1413c5800_owner* self = (Struct_1413c5800_owner*)owner;
-    if (self->sub)
-        return (const char*)(self->sub + 0x2C0);
+    if (self->callback)
+        return (const char*)(self->callback + 0x2C0);
     return bnet_Request_GetDefaultErrorMessage(owner);
 }

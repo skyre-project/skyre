@@ -5,10 +5,10 @@
 namespace {
 // Struct_140124e50_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140124e50_p {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    unsigned short unk18;               // 18
+    void* left;                        // 00  src: GUESS (medium)
+    void* parent;                        // 08  src: GUESS (medium)
+    void* right;                        // 10  src: GUESS (medium)
+    unsigned short nodeFlags;               // 18  src: GUESS (low)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_140124e50_p) == 0x20, "Struct_140124e50_p layout");
@@ -40,9 +40,9 @@ static inline void msvc_free_block(char* p, size_t n) {
 
 extern "C" void* sub_140124e50(void) {
     Struct_140124e50_p* p = (Struct_140124e50_p*)MemoryManager_AllocAligned_0ec50(0x48);
-    p->unk00 = p;
-    p->unk08 = p;
-    p->unk10 = p;
-    p->unk18 = 0x101;
+    p->left = p;
+    p->parent = p;
+    p->right = p;
+    p->nodeFlags = 0x101;
     return p;
 }

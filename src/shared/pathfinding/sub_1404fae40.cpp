@@ -6,7 +6,7 @@
 namespace {
 // Struct_1404fae40_a0_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404fae40_a0_el {
-    unsigned char unk00[0x38];  // 00
+    unsigned char virtualNode[0x38];  // 00  src: GUESS (medium)
 };
 }
 struct HandleRefRecord;
@@ -18,11 +18,11 @@ struct Opaque_1404fae40_ctx;
 namespace {
 // Struct_1404fae40_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404fae40_list {
-    unsigned int unk00;  // 00
+    unsigned int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* elems;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x68];
-    unsigned char unk78[0x1];  // 78 only its address is used: extent unknown
+    unsigned char count[0x1];  // 78 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404fae40_list) == 0x80, "Struct_1404fae40_list layout");
 }
@@ -48,7 +48,7 @@ extern "C" unsigned sub_1404fae40(Struct_141204a20* rec /* src: GUESS (low) */, 
     unsigned index;  // src: GUESS (medium)
     {
         Functor f(((char*)list));  // src: GUESS (low) scoped guard around the reserve call
-        index = BSTArrayBase_AddUninitialized(&list->unk78, &f, list->unk00 & 0x7FFFFFFFu, 0x38);  // src: GUESS (low)
+        index = BSTArrayBase_AddUninitialized(&list->count, &f, list->capacity & 0x7FFFFFFFu, 0x38);  // src: GUESS (low)
     }
     if (index != 0xFFFFFFFFu) {
         float vec[3];  // src: GUESS (medium)
@@ -56,7 +56,7 @@ extern "C" unsigned sub_1404fae40(Struct_141204a20* rec /* src: GUESS (low) */, 
         vec[1] = y;
         vec[2] = z;
         char* elems;  // src: GUESS (medium) element buffer, inline or heap
-        if ((int)list->unk00 >= 0)
+        if ((int)list->capacity >= 0)
             elems = (char*)list->elems;
         else
             elems = (char*)&list->elems;  // src: GUESS (low)

@@ -30,7 +30,7 @@ namespace {
 // Struct_14020dd20_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14020dd20_entry {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020dd20_entry) == 0x18, "Struct_14020dd20_entry layout");
 }
@@ -64,15 +64,15 @@ namespace {
 // Struct_1402102a0_map: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402102a0_map {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char hashTable[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402102a0_map) == 0x10, "Struct_1402102a0_map layout");
 }
 namespace {
 // Struct_1402102a0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402102a0_entry {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* key;                        // 00  src: GUESS (medium)
+    void* stringTable;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402102a0_entry) == 0x18, "Struct_1402102a0_entry layout");
@@ -104,9 +104,9 @@ void BGSLocalizedStrings::KillSDM() {
         if (count) {
             do {
                 --count;
-                if (entry->unk10) {
+                if (entry->next) {
                     EmptyFunction_10e80(entry, ((Struct_14020dd20_entry_2*)entry)->unk08);
-                    entry->unk10 = 0;
+                    entry->next = 0;
                     BSFixedString_Release(entry);  // BSFixedString::Release (known name, comment only)
                 }
                 ++entry;
@@ -172,7 +172,7 @@ LocalizedStringTable* BGSLocalizedStrings::GetOrCreateStringTable(clib::BSTScatt
         Struct_1402102a0_entry* entry = &((Struct_1402102a0_entry*)buckets)[(nameHash & (unsigned)(map->capacity - 1))];  // src: GUESS (medium)
         if (entry->next) {
             do {
-                if ((char*)entry->unk00 == *(char**)name) return (LocalizedStringTable*)entry->unk08;
+                if ((char*)entry->key == *(char**)name) return (LocalizedStringTable*)entry->stringTable;
                 entry = (Struct_1402102a0_entry*)entry->next;
             } while ((char*)entry != (char*)map->sentinel);
         }
@@ -184,6 +184,6 @@ LocalizedStringTable* BGSLocalizedStrings::GetOrCreateStringTable(clib::BSTScatt
     Struct_14020e730* result = (Struct_14020e730*)(tableObj ? LocalizedStringTable_ctor((LocalizedStringTable*)tableObj, *(char**)name, ext, cache, tableIndex) : 0);  // src: GUESS (medium)
     // record the result even when null, so a failed load is remembered
     unsigned long long recorded = (unsigned long long)result;  // src: GUESS (medium)
-    NiTPointerMap_SetAt(((Struct_1402102a0_map*)map)->unk08, name, &recorded);
+    NiTPointerMap_SetAt(((Struct_1402102a0_map*)map)->hashTable, name, &recorded);
     return (LocalizedStringTable*)result;
 }

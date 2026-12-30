@@ -11,7 +11,7 @@ namespace {
 // Struct_14063cf00_oldCache: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14063cf00_oldCache {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14063cf00_oldCache) == 0x10, "Struct_14063cf00_oldCache layout");
 }
@@ -70,7 +70,7 @@ extern "C" long long sub_14063cf00(Struct_14063cf00_self* self /* src: GUESS (hi
             // swap in the new cache with refcount handling on both sides
             if (cache) _InterlockedIncrement((volatile long*)&cache->_refCount);
             self->cache = cache;
-            if (oldCache && _InterlockedExchangeAdd((volatile long*)((Struct_14063cf00_oldCache*)oldCache)->unk08, -1) == 1)
+            if (oldCache && _InterlockedExchangeAdd((volatile long*)((Struct_14063cf00_oldCache*)oldCache)->refCount, -1) == 1)
                 ((PolymorphicObject*)oldCache)->DeletingDtor(1);
         }
     }
@@ -104,10 +104,10 @@ extern "C" long long sub_14063cf00(Struct_14063cf00_self* self /* src: GUESS (hi
         resolved = 0;
     }
     Struct_14063cf00_oldCache* handle = (Struct_14063cf00_oldCache*)resolved;  // src: GUESS (low) extra reference held across the lookup
-    if (handle) _InterlockedIncrement((volatile long*)handle->unk08);
+    if (handle) _InterlockedIncrement((volatile long*)handle->refCount);
     long long result = BSResource_CacheDrive_Task_AddOp(self->cache, (void**)&handle, mode);
     Struct_14063cf00_oldCache* release = handle;  // src: GUESS (low) reference dropped after the lookup
-    if (release && _InterlockedExchangeAdd((volatile long*)release->unk08, -1) == 1)
+    if (release && _InterlockedExchangeAdd((volatile long*)release->refCount, -1) == 1)
         result = (*(long long (**)(void*, int))(*(char**)release))(release, 1);
     return result;
 }

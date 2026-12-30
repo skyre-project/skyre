@@ -5,7 +5,7 @@ namespace {
 // Struct_141354c60_owner: the part of the object this function reads; src: SHAPE (a view, class not known)
 struct Struct_141354c60_owner {
     unsigned char _pad_0[0x23028];
-    void* unk23028;  // 23028  // src: GUESS (confidence: low) (sub-record that holds the name)
+    void* callback;  // 23028  // src: GUESS (confidence: low) (sub-record that holds the name); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141354c60_owner) == 0x23030, "Struct_141354c60_owner layout");
 }
@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_141354c60_owner) == 0x23030, "Struct_141354c60_owner
 extern "C" const char* bnet_Request_GetDefaultErrorMessage(Struct_141354c60_owner* self /* src: GUESS (high) */);  // 1413d67b0
 
 extern "C" const char* sub_141354c60(Struct_141354c60_owner* self /* src: GUESS (high) */) {
-    char* record = (char*)self->unk23028;
+    char* record = (char*)self->callback;
     if (record)
         return record + 0x2C0;
     return bnet_Request_GetDefaultErrorMessage(self);

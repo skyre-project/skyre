@@ -17,11 +17,11 @@ static_assert(sizeof(Struct_140a690f0_self) == 0x40, "Struct_140a690f0_self layo
 // an entry as sub_140a76d00 returns it; src: SHAPE (unk<offset>)
 struct Struct_140a690f0_entry {
     unsigned char _pad_0[0xA9];
-    unsigned char unkA9;                // A9  // src: GUESS (confidence: medium) (the flag value after sub_140a77390 set it)
-    unsigned char unkAA;                // AA  // src: GUESS (confidence: low) (locked: the flag may not change)
+    unsigned char isEnabled;                // A9  // src: GUESS (confidence: medium) (the flag value after sub_140a77390 set it); name src: GUESS (medium)
+    unsigned char isLocked;                // AA  // src: GUESS (confidence: low) (locked: the flag may not change); name src: GUESS (low)
 };
-static_assert(offsetof(Struct_140a690f0_entry, unkA9) == 0xA9, "Struct_140a690f0_entry layout");
-static_assert(offsetof(Struct_140a690f0_entry, unkAA) == 0xAA, "Struct_140a690f0_entry layout");
+static_assert(offsetof(Struct_140a690f0_entry, isEnabled) == 0xA9, "Struct_140a690f0_entry layout");
+static_assert(offsetof(Struct_140a690f0_entry, isLocked) == 0xAA, "Struct_140a690f0_entry layout");
 static_assert(sizeof(Struct_140a690f0_entry) == 0xAB, "Struct_140a690f0_entry layout");
 
 // the by-value Rec copy the lookup consumes; src: SHAPE (opaque storage)
@@ -42,9 +42,9 @@ extern "C" int sub_140a690f0(Struct_140a690f0_self* self /* src: GUESS (medium) 
     Struct_140a690f0_rec copy;
     Struct_140a690f0_entry* entry = FindEntryByNameAndId(BSPlatform_ContentId_ContentId_Copy(&copy, rec), self->unk10);
     if (entry) {
-        if (!entry->unkAA) {
+        if (!entry->isLocked) {
             SetContentEntryEnabled(entry, flag);
-            if (entry->unkA9 == flag) {
+            if (entry->isEnabled == flag) {
                 RefreshActivePlugins(self);
                 BSPlatform_ContentId_dtor(rec);
                 return 0;

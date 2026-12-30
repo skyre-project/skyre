@@ -31,7 +31,7 @@ namespace {
 // Struct_14095f4b0_array_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14095f4b0_array_2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14095f4b0_array_2) == 0x14, "Struct_14095f4b0_array_2 layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_14095f4b0_array: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14095f4b0_array {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14095f4b0_array) == 0xC, "Struct_14095f4b0_array layout");
 }
@@ -181,16 +181,16 @@ void MenuControls::RegisterHandler(MenuEventHandler* entry /* src: GUESS (high) 
         pair.f = 1;
         Struct_14095f4b0_array* array = (Struct_14095f4b0_array*)&this->regBuffer;  // src: GUESS (medium)
         allocator.arr = array;
-        unsigned index = BSTArrayBase_AddUninitialized(&((Struct_14095f4b0_array_2*)array)->unk10, (IAllocatorFunctor*)&allocator,  // src: GUESS (low)
-                                                       array->unk08, 0x10);  // src: GUESS (medium)
+        unsigned index = BSTArrayBase_AddUninitialized(&((Struct_14095f4b0_array_2*)array)->count, (IAllocatorFunctor*)&allocator,  // src: GUESS (low)
+                                                       array->capacity, 0x10);  // src: GUESS (medium)
         if (index != 0xFFFFFFFFu)
             ((Pair16*)(*(char**)array))[(uint64_t)index] = pair;
     } else {
         entry->registered = 1;
         Struct_14095f4b0_array* array = (Struct_14095f4b0_array*)&this->handlers;  // src: GUESS (medium)
         allocator.arr = array;
-        unsigned index = BSTArrayBase_AddUninitialized(&((Struct_14095f4b0_array_2*)array)->unk10, (IAllocatorFunctor*)&allocator,  // src: GUESS (low)
-                                                       array->unk08, 8);  // src: GUESS (medium)
+        unsigned index = BSTArrayBase_AddUninitialized(&((Struct_14095f4b0_array_2*)array)->count, (IAllocatorFunctor*)&allocator,  // src: GUESS (low)
+                                                       array->capacity, 8);  // src: GUESS (medium)
         if (index != 0xFFFFFFFFu)
             ((void**)(*(char**)array))[(uint64_t)index] = entry;
     }

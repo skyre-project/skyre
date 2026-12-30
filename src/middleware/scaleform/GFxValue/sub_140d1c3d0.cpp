@@ -18,7 +18,7 @@ namespace {
 // Struct_140d1c3d0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1c3d0_a2 {
     unsigned char _pad_0[0x518];
-    Struct_140d1c3d0_v2* unk518;  // 518
+    Struct_140d1c3d0_v2* prototypes;  // 518  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d1c3d0_a2) == 0x520, "Struct_140d1c3d0_a2 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140d1c3d0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1c3d0_v2 {
     unsigned char _pad_0[0x28];
-    Struct_140d1c3d0_unk28* unk28;  // 28
+    Struct_140d1c3d0_unk28* objectPrototype;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d1c3d0_v2) == 0x30, "Struct_140d1c3d0_v2 layout");
 }
@@ -36,10 +36,10 @@ extern "C" char DAT_141a290c0[];
 extern "C" char DAT_141a29108[];
 
 extern "C" GVClass_141a290c0* sub_140d1c3d0(GVClass_141a290c0* self, Struct_140d1c3d0_a2* environment /* src: GUESS (high) */) {
-    Struct_140d1c3d0_v2* unk518 = environment->unk518;
+    Struct_140d1c3d0_v2* unk518 = environment->prototypes;
     void* unk18;
     if (unk518) {
-        unk18 = unk518->unk28->unk18;
+        unk18 = unk518->objectPrototype->unk18;
     } else {
         unk18 = 0;
     }

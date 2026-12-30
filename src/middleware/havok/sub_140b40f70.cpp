@@ -5,9 +5,9 @@ namespace {
 // Struct_140b40f70_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b40f70_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    int unk10;                          // 10
-    int unk14;                          // 14
+    unsigned char entries[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int count;                          // 10  src: GUESS (medium)
+    int capacityAndFlags;                          // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b40f70_self) == 0x18, "Struct_140b40f70_self layout");
 }
@@ -27,8 +27,8 @@ extern "C" char DAT_1420bce08[];
 // Grow-if-full then append a dword slot holding (tagBits << 8) in its upper bits; returns new count.
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140b40f70(Struct_140b40f70_self* self, int tagBits /* src: GUESS (medium) */) {
-    Struct_140b40f70_v2* arr = (Struct_140b40f70_v2*)&self->unk08;
-    if (self->unk10 == (self->unk14 & 0x3fffffff))
+    Struct_140b40f70_v2* arr = (Struct_140b40f70_v2*)&self->entries;
+    if (self->count == (self->capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)arr, 4);
     int idx = arr->index;
     unsigned int* p = &((unsigned int*)(*(char**)arr))[(long long)idx];

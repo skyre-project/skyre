@@ -6,7 +6,7 @@
 namespace {
 // Struct_140d36ca0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d36ca0_a1 {
-    long long unk00;  // 00
+    long long entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     long long allocSize;  // 10  src: GUESS (low)
 };
@@ -16,25 +16,25 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140d36ca0(Struct_140d36ca0_a1* self, long long pheapAddr /* src: GUESS (medium) */, unsigned long long newCapacity /* src: GUESS (medium) */) {
-    long long unk00 = self->unk00;
+    long long unk00 = self->entries;
     unsigned long long allocSize;
     if (newCapacity == 0) {
         allocSize = 0;
         if (unk00) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(unk00));
-            self->unk00 = 0;
+            self->entries = 0;
             self->allocSize = 0;
             return;
         }
     } else {
         allocSize = (newCapacity + 3) & ~3ULL;
         if (unk00) {
-            self->unk00 = (long long)GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, (void*)unk00, allocSize);
+            self->entries = (long long)GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, (void*)unk00, allocSize);
             self->allocSize = allocSize;
             return;
         }
         int statId = 2;
-        self->unk00 = (long long)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, allocSize, &statId);
+        self->entries = (long long)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, allocSize, &statId);
     }
     self->allocSize = allocSize;
 }

@@ -10,7 +10,7 @@ namespace {
 // Struct_140e6ff00_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e6ff00_base {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long hashMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e6ff00_base) == 0x10, "Struct_140e6ff00_base layout");
 }
@@ -20,7 +20,7 @@ namespace {
 struct Struct_140e6ff00_v1 {
     unsigned char _pad_0[0x8];
     char* next;                        // 08  src: GUESS (medium)
-    void* unk10;                        // 10
+    void* batchPackage;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e6ff00_v1) == 0x18, "Struct_140e6ff00_v1 layout");
 }
@@ -40,7 +40,7 @@ extern "C" __int64 sub_140e6ff00(GFxFontCacheManagerImpl* cache /* src: GUESS (m
     Struct_140e6ff00_v1* listNode = (Struct_140e6ff00_v1*)cache->batchPackageQueueFirst;
     char* i = (char*)&cache->BatchPackageQueue;
     while ((char*)listNode != i) {
-        unsigned long long* entry = (unsigned long long*)listNode->unk10;
+        unsigned long long* entry = (unsigned long long*)listNode->batchPackage;
         if (entry) {
             void* renderObj = (void*)entry[7];
             if (renderObj)
@@ -51,7 +51,7 @@ extern "C" __int64 sub_140e6ff00(GFxFontCacheManagerImpl* cache /* src: GUESS (m
             mm_free((void*)entry[1]);
             if (*entry) {
                 Struct_140e6ff00_base* base = (Struct_140e6ff00_base*)*entry;
-                unsigned long long cnt = base->unk08 + 1;
+                unsigned long long cnt = base->hashMask + 1;
                 unsigned long long off = 0;
                 do {
                     unsigned long long* e = (unsigned long long*)((char*)base + off + 0x10);
@@ -65,7 +65,7 @@ extern "C" __int64 sub_140e6ff00(GFxFontCacheManagerImpl* cache /* src: GUESS (m
             }
             mm_free(entry);
         }
-        listNode->unk10 = 0;
+        listNode->batchPackage = 0;
         listNode = (Struct_140e6ff00_v1*)listNode->next;
     }
     __int64 result = GFxGlyphRasterCache_releaseAllTextures(&cache->glyphRasterCache);

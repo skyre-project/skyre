@@ -7,10 +7,10 @@ namespace {
 // Struct_1402fbbf0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402fbbf0_self {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int bucketCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* buckets;                        // 10  src: GUESS (low)
-    int unk18;                          // 18
+    int itemCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1402fbbf0_self) == 0x20, "Struct_1402fbbf0_self layout");
@@ -19,26 +19,26 @@ static_assert(sizeof(Struct_1402fbbf0_self) == 0x20, "Struct_1402fbbf0_self layo
 namespace {
 // Struct_1402fbbf0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402fbbf0_node {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402fbbf0_node) == 0x8, "Struct_1402fbbf0_node layout");
 }
 
 extern "C" void sub_1402fbbf0(Struct_1402fbbf0_self* self) {
-    if (self->unk08 != 0) {
+    if (self->bucketCount != 0) {
         unsigned int bucketIndex = 0;  // src: GUESS (medium) loop counter over bucket array
         do {
             while (((void**)self->buckets)[bucketIndex] != nullptr) {
                 void** buckets = (void**)self->buckets;  // src: GUESS (medium) bucket head array at +0x10
                 Struct_1402fbbf0_node* node = (Struct_1402fbbf0_node*)buckets[bucketIndex];  // src: GUESS (medium) popped list node
-                buckets[bucketIndex] = node->unk00;
+                buckets[bucketIndex] = node->next;
                 void** vtbl = *(void***)self;  // src: GUESS (high) vtable pointer of self
                 ((void (*)(void*, void*))((const NiTMapBase_vtbl*)vtbl)->ClearValue)(self, node);  // class: GUESS (confidence: medium) (read, not recorded)
                 vtbl = *(void***)self;
                 ((void (*)(void*, void*))((const NiTMapBase_vtbl*)vtbl)->DeleteItem)(self, node);  // class: GUESS (confidence: medium) (read, not recorded)
             }
             bucketIndex++;
-        } while (bucketIndex < self->unk08);
+        } while (bucketIndex < self->bucketCount);
     }
-    self->unk18 = 0;
+    self->itemCount = 0;
 }

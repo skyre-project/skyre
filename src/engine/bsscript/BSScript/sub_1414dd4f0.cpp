@@ -29,9 +29,9 @@ struct Opaque_1414dd4f0_newDefault;
 namespace {
 // Struct_1414dd4f0_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414dd4f0_entries {
-    Struct_1414dd4f0_unk00_el* unk00;  // 00
+    Struct_1414dd4f0_unk00_el* elements;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x2];
-    unsigned short unk0A;  // 0A
+    unsigned short count;  // 0A  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1414dd4f0_entries) == 0x10, "Struct_1414dd4f0_entries layout");
@@ -65,7 +65,7 @@ extern "C" bool sub_1414dd4f0(clib::BSTArray<void>* table /* src: GUESS (medium)
         bool found;  // src: GUESS (high)
         do {
             void** entryPtr;  // src: GUESS (medium)
-            if (id >= entries->unk0A) {
+            if (id >= entries->count) {
                 if (BSScript_Internal_StackIndexMap_GetIndex_guard > *epoch) {
                     crt_Init_thread_header(&BSScript_Internal_StackIndexMap_GetIndex_guard);
                     if (BSScript_Internal_StackIndexMap_GetIndex_guard == -1) {
@@ -78,7 +78,7 @@ extern "C" bool sub_1414dd4f0(clib::BSTArray<void>* table /* src: GUESS (medium)
                 }
                 entryPtr = &BSScript_Internal_StackIndexMap_GetIndex_static_BSFixedString;
             } else {
-                entryPtr = (void**)(entries->unk00)[id].unk00;
+                entryPtr = (void**)(entries->elements)[id].unk00;
             }
             char* entryKey = (char*)*entryPtr;  // src: GUESS (medium)
             char* keyPtr = (char*)key->keyPtr;  // src: GUESS (medium)

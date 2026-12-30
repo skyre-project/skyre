@@ -33,7 +33,7 @@ namespace {
 struct Struct_140526820_node {
     unsigned char _pad_0[0x22];
     unsigned short unk22;               // 22
-    unsigned int unk24;                 // 24
+    unsigned int updateIndex;                 // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140526820_node) == 0x28, "Struct_140526820_node layout");
 }
@@ -74,7 +74,7 @@ bool hkpWorldObject::UpdateWaterActivation(float threshold /* src: GUESS (medium
     if (!this)
         return false;
     Struct_140526820_node* node = (Struct_140526820_node*)*(char**)&this->userData;  // src: GUESS (medium)
-    if (!node || node->unk24 >= g_BGSWaterCollisionManager_Update_count)
+    if (!node || node->updateIndex >= g_BGSWaterCollisionManager_Update_count)
         return false;
     __m128 pos = _mm_loadu_ps((float*)&static_cast<hkpEntity*>(this)->motion.motionState.transform.translation);  // src: GUESS (medium)
     __m128 d = _mm_sub_ps(pos, _mm_load_ps((float*)g_BGSWaterCollisionManager_Update_float_2));  // src: GUESS (low)

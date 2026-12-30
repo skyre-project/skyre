@@ -15,7 +15,7 @@ namespace {
 // Struct_140f76330_keyData: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140f76330_keyData {
     unsigned char _pad_0[0x4];
-    unsigned char unk04;  // 04
+    unsigned char boolValue;  // 04  src: GUESS (medium)
 };
 }
 
@@ -23,7 +23,7 @@ namespace {
 // Struct_140f76330_keyData_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140f76330_keyData_b {
     unsigned char _pad_0[0x4];
-    unsigned char unk04;  // 04
+    unsigned char boolValue;  // 04  src: GUESS (medium)
 };
 }
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
@@ -146,7 +146,7 @@ bool NiBoolTimelineInterpolator::Update6(float fTime /* name src: FO4_PDB */, Ni
             unsigned int nextIdx = oldIdx + 1;  // src: GUESS (medium)
             if (oldIdx != newIdx && nextIdx > newIdx) {
                 while (nextIdx < keyCount) {
-                    if (((Struct_140f76330_keyData*)((char*)keyData + (unsigned int)keyStride * nextIdx))->unk04 == inv) {
+                    if (((Struct_140f76330_keyData*)((char*)keyData + (unsigned int)keyStride * nextIdx))->boolValue == inv) {
                         resultValue = inv;
                         goto UPDATE_STATE;
                     }
@@ -155,7 +155,7 @@ bool NiBoolTimelineInterpolator::Update6(float fTime /* name src: FO4_PDB */, Ni
                 if (newValue != inv && newIdx != 0) {
                     unsigned int i = 0;  // src: GUESS (low)
                     do {
-                        if (((Struct_140f76330_keyData_b*)((char*)keyData + (unsigned int)keyStride * i))->unk04 == inv) {
+                        if (((Struct_140f76330_keyData_b*)((char*)keyData + (unsigned int)keyStride * i))->boolValue == inv) {
                             resultValue = inv;
                             goto UPDATE_STATE;
                         }
@@ -167,7 +167,7 @@ bool NiBoolTimelineInterpolator::Update6(float fTime /* name src: FO4_PDB */, Ni
                 }
             } else if (nextIdx < newIdx) {
                 while (nextIdx < keyCount) {
-                    if (((Struct_140f76330_keyData*)((char*)keyData + (unsigned int)keyStride * nextIdx))->unk04 == inv) {
+                    if (((Struct_140f76330_keyData*)((char*)keyData + (unsigned int)keyStride * nextIdx))->boolValue == inv) {
                         resultValue = inv;
                         goto UPDATE_STATE;
                     }

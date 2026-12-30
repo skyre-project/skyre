@@ -83,8 +83,8 @@ struct TESRegionGrassObjectList_140254f10 {
 namespace {
 // Struct_1402547c0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402547c0_cur {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* grassObject;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402547c0_cur) == 0x10, "Struct_1402547c0_cur layout");
 }
@@ -121,23 +121,23 @@ namespace {
 // Struct_140254c30_objType: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140254c30_objType {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int formID;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140254c30_objType) == 0x18, "Struct_140254c30_objType layout");
 }
 namespace {
 // Struct_140254c30_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140254c30_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* grassObject;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140254c30_node) == 0x10, "Struct_140254c30_node layout");
 }
 namespace {
 // Struct_140254ce0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140254ce0_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* grassObject;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140254ce0_node) == 0x10, "Struct_140254ce0_node layout");
 }
@@ -222,9 +222,9 @@ void TESRegionGrassObjectList::AddTailSimple(TESRegionGrassObject* payload /* sr
     // walk to the last link (or the head slot if the chain is empty)
     while ((cur = (Struct_1402547c0_cur*)node) != nullptr) {
         tail = cur;
-        node = (void**)cur->unk08;
+        node = (void**)cur->next;
     }
-    if (tail->unk00 != nullptr) {
+    if (tail->grassObject != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         }
@@ -234,11 +234,11 @@ void TESRegionGrassObjectList::AddTailSimple(TESRegionGrassObject* payload /* sr
             node[0] = payload;
             node[1] = nullptr;
         }
-        tail->unk08 = node;
+        tail->next = node;
         (list->count)++;
         return;
     }
-    tail->unk00 = payload;
+    tail->grassObject = payload;
     (list->count)++;
 }
 
@@ -341,11 +341,11 @@ void* TESRegionGrassObjectList::Find(int typeId /* src: GUESS (medium) */, int s
     if (!node)
         return 0;
     for (;;) {
-        void* obj = node->unk00;  // src: GUESS (medium)
+        void* obj = node->grassObject;  // src: GUESS (medium)
         if (!obj)
             return 0;
         Struct_140254c30_objType* objType = (Struct_140254c30_objType*)(*(void* (**)(void*))(*(char**)obj + 0x10))(obj);  // src: GUESS (medium)
-        if (objType->unk14 == typeId) {
+        if (objType->formID == typeId) {
             Opaque_140254c30_subObj* subObj = (Opaque_140254c30_subObj*)(*(void* (**)(void*))(*(char**)obj + 0x18))(obj);  // src: GUESS (medium)
             bool matched;  // src: GUESS (medium)
             if (subTypeId < 0) {
@@ -354,13 +354,13 @@ void* TESRegionGrassObjectList::Find(int typeId /* src: GUESS (medium) */, int s
                 if (!subObj)
                     goto next;
                 Struct_140254c30_objType* subType = (Struct_140254c30_objType*)(*(void* (**)(void*))(*(char**)obj + 0x18))(obj);  // src: GUESS (medium)
-                matched = (subType->unk14 == subTypeId);
+                matched = (subType->formID == subTypeId);
             }
             if (matched)
                 return obj;  // src: GUESS (low)
         }
     next:
-        node = (Struct_140254c30_node*)node->unk08;
+        node = (Struct_140254c30_node*)node->next;
         if (!node)
             return 0;
     }
@@ -388,17 +388,17 @@ TESRegionGrassObjectList* TESRegionGrassObjectList::Copy(TESRegionGrassObjectLis
             list = 0;
         }
     }
-    for (; node; node = (Struct_140254ce0_node*)node->unk08) {
-        if (!node->unk00)
+    for (; node; node = (Struct_140254ce0_node*)node->next) {
+        if (!node->grassObject)
             break;
         if (list->ownsTESRegionGrassObjectMemory) {
             // flag set: resolve each node through its virtual getter and release the result if not kept
-            char* entry = (char*)node->unk00;  // src: GUESS (medium)
+            char* entry = (char*)node->grassObject;  // src: GUESS (medium)
             char* obj = (char*)(*(void* (**)(char*, unsigned long long))(*(char**)entry + 0x28))(entry, 0);  // src: GUESS (low)
             if (!BSSimpleList_PushBackUnique(list, obj) && obj)  // src: GUESS (low)
                 ((PolymorphicObject*)obj)->DeletingDtor(1);
         } else {
-            BSSimpleList_PushBackUnique(list, node->unk00);  // src: GUESS (low)
+            BSSimpleList_PushBackUnique(list, node->grassObject);  // src: GUESS (low)
         }
     }
     return list;  // src: GUESS (low)

@@ -5,10 +5,10 @@ namespace {
 // Struct_140129e00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140129e00_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x38];          // 08  src: SHAPE (embedded object: address only)
-    char* unk40;                        // 40
+    unsigned char functorStorage[0x38];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* functorImpl;                        // 40  src: GUESS (medium)
     unsigned char _pad_48[0x10];
-    char* unk58;                        // 58
+    char* next;                        // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140129e00_self) == 0x60, "Struct_140129e00_self layout");
 }
@@ -17,14 +17,14 @@ extern "C" void sub_140129e00(void* a1);
 
 extern "C" void sub_140129e00(void* a1) {
   Struct_140129e00_self* self = (Struct_140129e00_self*)a1;
-  char* unk58 = self->unk58;
+  char* unk58 = self->next;
   if (unk58) {
     sub_140129e00(unk58);
     operator_delete_sized(unk58, 0x60);
   }
-  char* unk40 = self->unk40;
+  char* unk40 = self->functorImpl;
   if (unk40) {
-    (*(void (**)(void*, bool))(*(char**)unk40 + 0x20))(unk40, unk40 != (char*)&self->unk08);
-    self->unk40 = 0;
+    (*(void (**)(void*, bool))(*(char**)unk40 + 0x20))(unk40, unk40 != (char*)&self->functorStorage);
+    self->functorImpl = 0;
   }
 }

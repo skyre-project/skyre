@@ -15,10 +15,10 @@ namespace {
 // Struct_14091f6c0_params: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14091f6c0_params {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* menu;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    Struct_14091f6c0_params_unk28* unk28;  // 28
-    unsigned int unk30;                    // 30
+    Struct_14091f6c0_params_unk28* args;  // 28  src: GUESS (medium)
+    unsigned int argCount;                    // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_14091f6c0_params) == 0x38, "Struct_14091f6c0_params layout");
@@ -26,6 +26,6 @@ static_assert(sizeof(Struct_14091f6c0_params) == 0x38, "Struct_14091f6c0_params 
 extern "C" void CraftingSubMenus_EnchantConstructMenu_ChooseItem(char* self, long long index);  // 14091f1b0
 
 extern "C" void sub_14091f6c0(Struct_14091f6c0_params* params /* src: GUESS (high) FxDelegateArgs */) {
-    if (params->unk30 != 0)
-        CraftingSubMenus_EnchantConstructMenu_ChooseItem((char*)params->unk18, params->unk28->unk10);
+    if (params->argCount != 0)
+        CraftingSubMenus_EnchantConstructMenu_ChooseItem((char*)params->menu, params->args->unk10);
 }

@@ -11,7 +11,7 @@ namespace {
 // Struct_140cfd550_newBuf_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cfd550_newBuf_b {
     unsigned char _pad_0[0xC];
-    signed char unk0C;  // 0C
+    signed char chars;  // 0C  src: GUESS (medium)
 };
 }
 
@@ -19,8 +19,8 @@ namespace {
 // Struct_140cfd550_newBuf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cfd550_newBuf {
     unsigned long long length;           // 00  src: GUESS (low)
-    int unk08;                          // 08
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    int refCount;                          // 08  src: GUESS (medium)
+    unsigned char chars[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cfd550_newBuf) == 0x10, "Struct_140cfd550_newBuf layout");
 }
@@ -59,15 +59,15 @@ extern "C" __int64 sub_140cfd550(GStringDH* slot /* src: GUESS (medium) */, cons
     Struct_140cfd550_newBuf* newBuf;  // src: GUESS (medium)
     if (srcLen) {
         newBuf = (Struct_140cfd550_newBuf*)(*(void* (**)(void*, unsigned __int64, int))(*(char**)pool + 0x50))(pool, srcLen + 0x10, 0);
-        *(char*)&((Struct_140cfd550_newBuf_b*)((char*)newBuf + srcLen))->unk0C = 0;
-        newBuf->unk08 = 1;
+        *(char*)&((Struct_140cfd550_newBuf_b*)((char*)newBuf + srcLen))->chars = 0;
+        newBuf->refCount = 1;
         newBuf->length = srcLen;
     } else {
         // empty string: share the static empty buffer, bumping its refcount
         _InterlockedExchangeAdd(&g_GString_data, 1);
         newBuf = (Struct_140cfd550_newBuf*)Scaleform_String_NullData;
     }
-    Scaleform_UTF8Util_EncodeString(&newBuf->unk0C, src, ~0ULL);
+    Scaleform_UTF8Util_EncodeString(&newBuf->chars, src, ~0ULL);
     slot->HeapTypeBits = (__int64)((unsigned __int64)newBuf | (unsigned)(*(unsigned*)slot & 3));
     // drop the reference on the old buffer; free it when the count reaches zero
     long refs = _InterlockedExchangeAdd(&((GString__DataDesc*)oldPtr)->RefCount, -1);  // src: GUESS (medium)

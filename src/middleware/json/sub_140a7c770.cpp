@@ -6,10 +6,10 @@ namespace {
 // Struct_140a7c770_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a7c770_p {
     void* unk00;                        // 00
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char exceptionData[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* bufPtr;                        // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
+    unsigned long long length;           // 28  src: GUESS (medium)
     unsigned long long capacity;           // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a7c770_p) == 0x38, "Struct_140a7c770_p layout");
@@ -34,9 +34,9 @@ extern "C" void sub_140a7c770(Struct_140a7c770_p* p) {
         }
         ((void (*)(void*))operator_delete_sized)(bufPtr);
     }
-    p->unk28 = 0;
+    p->length = 0;
     p->capacity = 0xF;
     ((char*)p)[0x18] = 0;
     p->unk00 = std_exception_vftable;
-    crt_std_exception_destroy(&p->unk08);
+    crt_std_exception_destroy(&p->exceptionData);
 }

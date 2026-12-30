@@ -5,9 +5,9 @@ namespace {
 // Struct_1401c62b0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401c62b0_obj {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long buffer;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int entryCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1401c62b0_obj) == 0x20, "Struct_1401c62b0_obj layout");
@@ -18,11 +18,11 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void sub_1401c62b0(Struct_1401c62b0_obj* obj /* src: GUESS (low) */) {
     try {
         // Only release the buffer if one is allocated at +8.
-        if (obj->unk08) {
+        if (obj->buffer) {
             BSScrapArrayAllocator_Deallocate(obj);
-            obj->unk18 = 0;
+            obj->entryCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&obj->unk18);
+        BSTArrayBase_dtor_e0ca0(&obj->entryCount);
     } catch (...) {
         throw;
     }

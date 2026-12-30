@@ -24,7 +24,7 @@ namespace {
 // Struct_140fa61f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa61f0_entry {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa61f0_entry) == 0x18, "Struct_140fa61f0_entry layout");
 }
@@ -38,7 +38,7 @@ namespace {
 struct Struct_140fa61f0_node {
     Struct_140fa61f0_node* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* modifier;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa61f0_node) == 0x18, "Struct_140fa61f0_node layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_140fa61f0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa61f0_owner {
     unsigned char _pad_0[0x168];
-    Struct_140fa61f0_node* unk168;  // 168
+    Struct_140fa61f0_node* modifierListHead;  // 168  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa61f0_owner) == 0x170, "Struct_140fa61f0_owner layout");
 }
@@ -144,14 +144,14 @@ bool NiPSysAirFieldSpreadCtlr::InterpTargetIsCorrectType(NiObjectNET* owner__p /
     Struct_140fa61f0_chain* chain;  // src: GUESS (medium) walks the entry's chain
     if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)owner))
         goto L6;
-    node = owner->unk168;
+    node = owner->modifierListHead;
     if (!node)
         goto L6;
     for (;;) {
-        entry = (Struct_140fa61f0_entry*)node->unk10;
+        entry = (Struct_140fa61f0_entry*)node->modifier;
         node = node->next;
         if (entry) {
-            if (entry->unk10 == (char*)(*(void**)&this->modifierName))
+            if (entry->name == (char*)(*(void**)&this->modifierName))
                 break;
         }
         if (!node)

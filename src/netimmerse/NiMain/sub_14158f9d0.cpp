@@ -9,10 +9,10 @@ namespace {
 // Struct_14158f9d0_desc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14158f9d0_desc {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    char* unk18;                        // 18
-    char* unk20;                        // 20
+    void* positions;                        // 08  src: GUESS (medium)
+    void* colors;                        // 10  src: GUESS (low)
+    char* segmentFlags;                        // 18  src: GUESS (medium)
+    char* targetGeometry;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14158f9d0_desc) == 0x28, "Struct_14158f9d0_desc layout");
 }
@@ -39,7 +39,7 @@ extern "C" u64 sub_14158f9d0(Struct_14158f9d0_desc* desc /* src: GUESS (low) */)
     unsigned outCount = 0;  // src: GUESS (medium) number of indices written
     unsigned short* idxPtr = (unsigned short*)idxBuf;  // src: GUESS (medium) writable view of idxBuf
     for (; flagIdx < *(unsigned int*)desc; flagIdx = flagIdx + 1) {
-        if (*(char*)(desc->unk18 + flagIdx)) {
+        if (*(char*)(desc->segmentFlags + flagIdx)) {
             unsigned pairIdx = outCount + 1;  // src: GUESS (low) second slot of the pair
             idxPtr[outCount] = flagIdx;
             outCount = outCount + 2;
@@ -47,12 +47,12 @@ extern "C" u64 sub_14158f9d0(Struct_14158f9d0_desc* desc /* src: GUESS (low) */)
         }
         count = *(unsigned int*)desc;
     }
-    crt_memcpy(posBuf, desc->unk08, 12ULL * count);
-    crt_memcpy(normBuf, desc->unk10, 16ULL * *(unsigned int*)desc);
+    crt_memcpy(posBuf, desc->positions, 12ULL * count);
+    crt_memcpy(normBuf, desc->colors, 16ULL * *(unsigned int*)desc);
     u64 jobId = (*(u64(**)(void*, unsigned, unsigned, void*, u64, void*, u64))  // src: GUESS (low)
                  (*(char**)IRendererResourceManager_pInstance + 0x98))(
         IRendererResourceManager_pInstance, outCount >> 1, *(unsigned int*)desc, posBuf, 0ULL, normBuf, idxBuf);  // src: GUESS (medium) job handle returned by dispatch
-    char* target = desc->unk20;  // src: GUESS (low) object the job is submitted to
+    char* target = desc->targetGeometry;  // src: GUESS (low) object the job is submitted to
     (*(void (**)(void*, u64, bool))(*(char**)target + 0x1a8))(target, jobId, true);
     *(unsigned int*)desc = 0;
     heap->Deallocate((u64)normBuf);

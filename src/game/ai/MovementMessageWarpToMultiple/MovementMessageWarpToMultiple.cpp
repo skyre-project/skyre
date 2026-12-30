@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1412181d0_unk00_el) == 0x50, "Struct_1412181d0_unk00
 namespace {
 // Struct_1412181d0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412181d0_arr {
-    Struct_1412181d0_unk00_el* unk00;   // 00
+    Struct_1412181d0_unk00_el* entries;   // 00  src: GUESS (medium)
     unsigned int capacity;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned int size;  // 10  src: GUESS (medium)
@@ -123,7 +123,7 @@ char MovementMessageWarpToMultiple::Read(void* reader /* src: GUESS (medium) */)
     unsigned int i = 0;
 
     if (!count) {
-        char* p = (char*)arr->unk00;
+        char* p = (char*)arr->entries;
         if (p) {
             unsigned int curSize = arr->size;
             if (curSize) {
@@ -166,7 +166,7 @@ loop_start:
     // each element is 0x50 bytes; call its vtable slot 3 with the reader
     if (count > 0) {
         do {
-            char* elem = (char*)(arr->unk00)[(uintptr_t)i].unk00;
+            char* elem = (char*)(arr->entries)[(uintptr_t)i].unk00;
             res = (*(char (**)(void*, void*))(*(char**)elem + 0x18))(elem, reader);
             ++i;
         } while (i < count);

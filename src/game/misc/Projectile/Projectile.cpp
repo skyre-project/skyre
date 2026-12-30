@@ -187,7 +187,7 @@ namespace {
 // Struct_1407fbb70_refObj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407fbb70_refObj_2 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* handleRefObject;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407fbb70_refObj_2) == 0x28, "Struct_1407fbb70_refObj_2 layout");
 }
@@ -670,7 +670,7 @@ static_assert(sizeof(Struct_1407fa910_impactNode) == 0x10, "Struct_1407fa910_imp
 namespace {
 // Struct_1407fb000_listNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407fb000_listNode {
-    unsigned long long unk00;           // 00
+    unsigned long long impact;           // 00  src: GUESS (medium)
     Struct_1407fb000_listNode* next;   // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407fb000_listNode) == 0x10, "Struct_1407fb000_listNode layout");
@@ -692,7 +692,7 @@ namespace {
 // Struct_1407fbb70_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407fbb70_entry {
     unsigned char _pad_0[0x18];
-    unsigned unk18;  // 18
+    unsigned refHandle;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     void* foundObj;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x1C];
@@ -2335,8 +2335,8 @@ void Projectile::SaveGame(BGSSaveFormBuffer* buf /* src: GUESS (medium) */) {
     unsigned listMark = buf->StartVariableSizedValue();  // src: GUESS (low)
     if (listNode) {
         do {
-            if (listNode->unk00) {
-                Projectile_ImpactData_SaveGame((char*)listNode->unk00, (char*)buf);
+            if (listNode->impact) {
+                Projectile_ImpactData_SaveGame((char*)listNode->impact, (char*)buf);
                 ++activeCount;
             }
             listNode = listNode->next;
@@ -2385,7 +2385,7 @@ void Projectile::FinishLoadGame(BGSLoadFormBuffer* buf__p /* src: GUESS (medium)
             Struct_1407fbb70_entry* entry = (Struct_1407fbb70_entry*)listNode->unk00;  // src: GUESS (medium) list payload
             if (entry && entry->entryType && entry->entryIndex != -1) {
                 TESObjectREFR* resolved = 0;  // src: GUESS (low)
-                BSPointerHandleManagerInterface_GetSmartPointer(&entry->unk18, (Struct_14017be10*)(&resolved));
+                BSPointerHandleManagerInterface_GetSmartPointer(&entry->refHandle, (Struct_14017be10*)(&resolved));
                 TESObjectREFR* refObj = resolved;  // src: GUESS (low) resolved reference object
                 if (refObj) {
                     NiNode* refBase = (NiNode*)refObj->Get3D2();  // src: GUESS (low)
@@ -2410,7 +2410,7 @@ void Projectile::FinishLoadGame(BGSLoadFormBuffer* buf__p /* src: GUESS (medium)
                     }
                 }
                 if (refObj && ((_InterlockedExchangeAdd(&*(long*)&refObj->_refCount, -1) - 1) & 0x3ff) == 0)
-                    ((BSHandleRefObject*)&(((Struct_1407fbb70_refObj_2*)refObj)->unk20))->DeleteThis();
+                    ((BSHandleRefObject*)&(((Struct_1407fbb70_refObj_2*)refObj)->handleRefObject))->DeleteThis();
             }
             listNode = (Struct_1407fa910_impactNode*)listNode->next;
         } while (listNode);

@@ -26,9 +26,9 @@ namespace {
 // Struct_14061e9e0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14061e9e0_a1_2 {
     unsigned char _pad_0[0xBB0];
-    void* unkBB0;  // BB0
+    void* fileName;  // BB0  src: GUESS (medium)
     unsigned char _pad_BB8[0x10];
-    unsigned short unkBC8;  // BC8
+    unsigned short version;  // BC8  src: GUESS (medium)
     unsigned char _pad_BCA[0x6];
 };
 static_assert(sizeof(Struct_14061e9e0_a1_2) == 0xBD0, "Struct_14061e9e0_a1_2 layout");
@@ -230,8 +230,8 @@ unsigned int BGSSaveLoadHeader::SaveHeader(BSSaveDataSystemUtilityFile* saveFile
     if (bOutputSaveGameScreenshot_SaveGame != 0) {
         strcpy_s(bmpPath, 0x104, sLocalSavePath_General);
         const char* subPath = "";
-        if (((Struct_14061e9e0_a1_2*)saveFile)->unkBB0 != nullptr)
-            subPath = (const char*)(((Struct_14061e9e0_a1_2*)saveFile)->unkBB0);
+        if (((Struct_14061e9e0_a1_2*)saveFile)->fileName != nullptr)
+            subPath = (const char*)(((Struct_14061e9e0_a1_2*)saveFile)->fileName);
         strcat_s(bmpPath, 0x104, subPath);
         strcat_s(bmpPath, 0x104, ".bmp");
     }
@@ -250,7 +250,7 @@ unsigned int BGSSaveLoadHeader::SaveHeader(BSSaveDataSystemUtilityFile* saveFile
     WriteData(&saveBuf.buf, &shotDims[0], 4);
     WriteData(&saveBuf.buf, &shotDims[1], 4);
 
-    uint16_t ver = (((Struct_14061e9e0_a1_2*)saveFile)->unkBC8);
+    uint16_t ver = (((Struct_14061e9e0_a1_2*)saveFile)->version);
     WriteData(&saveBuf.buf, &ver, 2);
 
     BGSSaveGameBuffer_Save_39990(&saveBuf.buf, saveFile);

@@ -6,8 +6,8 @@ namespace {
 // Struct_140c6f700_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c6f700_a1 {
     unsigned char _pad_0[0x100];
-    void* unk100;                       // 100
-    int unk108;                         // 108
+    void* blockNames;                       // 100  src: GUESS (medium)
+    int blockDepth;                         // 108  src: GUESS (medium)
     unsigned char _pad_10C[0x4];
 };
 static_assert(sizeof(Struct_140c6f700_a1) == 0x110, "Struct_140c6f700_a1 layout");
@@ -23,11 +23,11 @@ extern "C" long long sub_140c6f700(Struct_140c6f700_a1* self /* src: GUESS (medi
     Reader_skipWhiteSpace(self);
     void* text = hkXmlStreamParser_getBlockName(self, nameStorage);
     void* blockName = Reader_getString(self, text);
-    if (self->unk108 <= 0 ||
-        blockName != ((void**)self->unk100)[self->unk108 - 1]) {
+    if (self->blockDepth <= 0 ||
+        blockName != ((void**)self->blockNames)[self->blockDepth - 1]) {
         return 1;
     }
     hkXmlStreamParser_advance_c0c70(self);
-    --self->unk108;
+    --self->blockDepth;
     return 0;
 }

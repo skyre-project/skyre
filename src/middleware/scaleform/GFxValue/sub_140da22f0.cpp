@@ -17,10 +17,10 @@ namespace {
 // Struct_140da22f0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140da22f0_node {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* next;                        // 08  src: GUESS (medium)
+    unsigned int refCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* prev;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da22f0_node) == 0x20, "Struct_140da22f0_node layout");
 }
@@ -41,13 +41,13 @@ extern "C" long long sub_140da22f0(void* objectBase /* src: GUESS (medium) */, G
             result = (char*)(((long long*)(*(char**)(self->childObjects)))[i]);
             if (result) {
                 Struct_140da22f0_node* node = (Struct_140da22f0_node*)result;
-                if ((--node->unk10 & 0x8000000u) == 0) {
-                    node->unk18 = (void*)((GRefCountBaseGC_323*)((char*)collector->pLastPtr->pNext))->pPrev;
-                    node->unk08 = (char*)collector->pLastPtr->pNext;
+                if ((--node->refCount & 0x8000000u) == 0) {
+                    node->prev = (void*)((GRefCountBaseGC_323*)((char*)collector->pLastPtr->pNext))->pPrev;
+                    node->next = (char*)collector->pLastPtr->pNext;
                     *(void**)&((GRefCountBaseGC_323*)((char*)collector->pLastPtr->pNext))->pPrev = node;
                     *(void**)(char**)&collector->pLastPtr->pNext = node;
                     collector->pLastPtr = (GRefCountBaseGC_323*)node;
-                    node->unk10 |= 0x8000000u;
+                    node->refCount |= 0x8000000u;
                 }
             }
         }

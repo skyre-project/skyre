@@ -10,8 +10,8 @@ namespace {
 // Struct_140b6e800_group: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b6e800_group {
     unsigned char _pad_0[0x48];
-    char* unk48;                        // 48
-    int unk50;                          // 50
+    char* actions;                        // 48  src: GUESS (medium)
+    int actionCount;                          // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140b6e800_group) == 0x58, "Struct_140b6e800_group layout");
@@ -26,15 +26,15 @@ extern "C" void sub_140b6e800(hkpSimulation* simulation /* src: GUESS (high) */)
         do {
             int j = 0;
             Struct_140b6e800_group* group = (Struct_140b6e800_group*)*(char**)((char*)p->activeSimulationIslands.data + offOuter);
-            if (group->unk50 > 0) {
+            if (group->actionCount > 0) {
                 int64_t offInner = 0;
                 do {
-                    hkpAction* item = *(hkpAction**)(group->unk48 + offInner);
+                    hkpAction* item = *(hkpAction**)(group->actions + offInner);
                     hkpWorldDynamicsStepInfo* stepInfo = &simulation->world->dynamicsStepInfo;
                     item->applyAction(stepInfo);
                     ++j;
                     offInner += 8;
-                } while (j < group->unk50);
+                } while (j < group->actionCount);
             }
             ++i;
             offOuter += 8;

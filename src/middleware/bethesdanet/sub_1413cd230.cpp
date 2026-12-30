@@ -8,16 +8,16 @@ namespace {
 // Struct_1413cd230_owner: the one field this function reads of its argument (unk<offset>), size is the known prefix; src: SHAPE (a view, class not known)
 struct Struct_1413cd230_owner {
     unsigned char _pad_0[0x23028];
-    void* unk23028;  // 23028
+    void* callback;  // 23028  src: GUESS (medium)
 };
-static_assert(offsetof(Struct_1413cd230_owner, unk23028) == 0x23028, "Struct_1413cd230_owner layout");
+static_assert(offsetof(Struct_1413cd230_owner, callback) == 0x23028, "Struct_1413cd230_owner layout");
 }
 
 extern "C" const char* bnet_Request_GetDefaultErrorMessage(void* self /* src: GUESS (high) (the same argument, passed on by a tail jump) */);  // 1413d67b0
 
 extern "C" const char* sub_1413cd230(void* self /* src: GUESS (high) */) {
     Struct_1413cd230_owner* owner = (Struct_1413cd230_owner*)self;
-    if (owner->unk23028)
-        return reinterpret_cast<char*>(owner->unk23028) + 0x2C0;
+    if (owner->callback)
+        return reinterpret_cast<char*>(owner->callback) + 0x2C0;
     return bnet_Request_GetDefaultErrorMessage(self);
 }

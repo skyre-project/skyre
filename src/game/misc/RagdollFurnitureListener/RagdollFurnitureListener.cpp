@@ -12,7 +12,7 @@ namespace {
 // Struct_140403a50_unk30: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140403a50_unk30 {
     unsigned char _pad_0[0x13];
-    signed char unk13;  // 13
+    signed char flags;  // 13  src: GUESS (medium)
 };
 }
 
@@ -20,9 +20,9 @@ namespace {
 // Struct_140403a50_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140403a50_candidate {
     unsigned char _pad_0[0x230];
-    float unk230;  // 230
+    float linearVelocity;  // 230  src: GUESS (medium)
     unsigned char _pad_234[0xC];
-    float unk240;  // 240
+    float angularVelocity;  // 240  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140403a50_candidate) == 0x244, "Struct_140403a50_candidate layout");
 }
@@ -83,9 +83,9 @@ void RagdollFurnitureListener::contactPointCallback(Struct_140403a50* ctx /* src
 
     char temp;  // src: GUESS (low)
     if (!*hkpEntity_isActive((hkpEntity*)candidate, &temp) ||
-        ((_mm_movemask_ps(_mm_cmple_ps(_mm_and_ps(_mm_sub_ps(_mm_loadu_ps(&candidate->unk230), kVec4_Zero_copy2), kMask_AllA_copy2), kVec4_0p1)) & 7) == 7 &&
-         (_mm_movemask_ps(_mm_cmple_ps(_mm_and_ps(_mm_sub_ps(_mm_loadu_ps(&candidate->unk240), kVec4_Zero_copy2), kMask_AllA_copy2), kVec4_2)) & 7) == 7)) {
-        ((Struct_140403a50_unk30*)ctx->unk30)->unk13 |= 8u;
+        ((_mm_movemask_ps(_mm_cmple_ps(_mm_and_ps(_mm_sub_ps(_mm_loadu_ps(&candidate->linearVelocity), kVec4_Zero_copy2), kMask_AllA_copy2), kVec4_0p1)) & 7) == 7 &&
+         (_mm_movemask_ps(_mm_cmple_ps(_mm_and_ps(_mm_sub_ps(_mm_loadu_ps(&candidate->angularVelocity), kVec4_Zero_copy2), kMask_AllA_copy2), kVec4_2)) & 7) == 7)) {
+        ((Struct_140403a50_unk30*)ctx->unk30)->flags |= 8u;
     }
 }
 

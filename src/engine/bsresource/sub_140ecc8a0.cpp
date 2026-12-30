@@ -8,9 +8,9 @@ namespace {
 // Struct_140ecc8a0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ecc8a0_self_2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char pendingAdds[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pendingRemoves[0x18];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ecc8a0_self_2) == 0x50, "Struct_140ecc8a0_self_2 layout");
 }
@@ -75,15 +75,15 @@ __forceinline void EraseOne(Arr* c /* src: GUESS (medium) */, unsigned idx /* sr
 extern "C" void sub_140ecc8a0(Struct_140ecc8a0_self* self, BSTEventSink* sink /* src: GUESS (high) (listener pointer added to the set) */) {
     if (!sink) return;
     BSTEventSink* sinkValue = sink;  // src: GUESS (medium) (stack copy passed by address to Push)
-    LockGuard guard((char*)((Struct_140ecc8a0_self_2*)self)->unk48);  // src: GUESS (medium) (RAII lock over the listener set)
+    LockGuard guard((char*)((Struct_140ecc8a0_self_2*)self)->lock);  // src: GUESS (medium) (RAII lock over the listener set)
     if (self->notifying) {
-        Arr* pendingAdd = (Arr*)((Struct_140ecc8a0_self_2*)self)->unk18;  // src: GUESS (medium) (pending-add list used while iterating)
+        Arr* pendingAdd = (Arr*)((Struct_140ecc8a0_self_2*)self)->pendingAdds;  // src: GUESS (medium) (pending-add list used while iterating)
         if (Find(pendingAdd, sink) == 0xFFFFFFFFu) BSTArray_Push_ca890(pendingAdd, &sinkValue);
     } else {
         Arr* active = (Arr*)self;  // src: GUESS (medium) (active listener list)
         if (Find(active, sink) == 0xFFFFFFFFu) BSTArray_Push_ca890(active, &sinkValue);
     }
-    Arr* pendingRemove = (Arr*)((Struct_140ecc8a0_self_2*)self)->unk30;  // src: GUESS (medium) (pending-remove list)
+    Arr* pendingRemove = (Arr*)((Struct_140ecc8a0_self_2*)self)->pendingRemoves;  // src: GUESS (medium) (pending-remove list)
     unsigned removeIdx = Find(pendingRemove, sink);  // src: GUESS (medium) (index of sink in pending-remove)
     if (removeIdx != 0xFFFFFFFFu) EraseOne(pendingRemove, removeIdx);
 }

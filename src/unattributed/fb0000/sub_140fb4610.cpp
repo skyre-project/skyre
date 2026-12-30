@@ -5,7 +5,7 @@ namespace {
 // Struct_140fb4610_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fb4610_self {
     unsigned char _pad_0[0x298];
-    void* unk298;  // 298
+    void* stream;  // 298  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb4610_self) == 0x2A0, "Struct_140fb4610_self layout");
 }
@@ -14,17 +14,17 @@ namespace {
 // Struct_140fb4610_subObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fb4610_subObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int totalBytes;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* transferFunc;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb4610_subObj) == 0x18, "Struct_140fb4610_subObj layout");
 }
 extern "C" unsigned sub_140fb4610(Struct_140fb4610_self* self /* src: GUESS (medium) */, unsigned* outValue /* src: GUESS (medium) */) {
-    Struct_140fb4610_subObj* subObj = (Struct_140fb4610_subObj*)self->unk298;  // src: GUESS (low) sub-object at +0x298
+    Struct_140fb4610_subObj* subObj = (Struct_140fb4610_subObj*)self->stream;  // src: GUESS (low) sub-object at +0x298
     int count = 4;  // src: GUESS (medium) element count passed by pointer
     unsigned vfuncOut;  // src: GUESS (medium) out value written by the vfunc
-    subObj->unk08 += (((int (*)(void*, unsigned int*, unsigned int, int*, int))subObj->unk10))(subObj, &vfuncOut, 4, &count, 1);
+    subObj->totalBytes += (((int (*)(void*, unsigned int*, unsigned int, int*, int))subObj->transferFunc))(subObj, &vfuncOut, 4, &count, 1);
     unsigned value = vfuncOut;  // src: GUESS (medium)
     *outValue = vfuncOut;
     return value;  // src: GUESS (low)

@@ -14,9 +14,9 @@ namespace {
 // Struct_140ebb630_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ebb630_slot {
     unsigned char _pad_0[0xA50];
-    void* unkA50;  // A50
+    void* semaphore;  // A50  src: GUESS (medium)
     unsigned char _pad_A58[0x1C];
-    char unkA74;  // A74
+    char isSignaled;  // A74  src: GUESS (medium)
     unsigned char _pad_A75[0x3];
 };
 static_assert(sizeof(Struct_140ebb630_slot) == 0xA78, "Struct_140ebb630_slot layout");
@@ -34,9 +34,9 @@ extern "C" void sub_140ebb630() {
     for (slotIndex = 0; slotIndex < g_InitJobThreads_int; ++slotIndex) {
         Struct_140ebb630_slot* slot = (Struct_140ebb630_slot*)&((Struct_140195980_unkB0_el*)g_BSJobs_JobThread)[(unsigned long long)slotIndex];  // src: GUESS (medium)
         // Wake each slot's waiter once; the flag at +0xa74 prevents a second release.
-        if (!slot->unkA74) {
-            slot->unkA74 = 1;
-            ReleaseSemaphore(*(HANDLE*)slot->unkA50, 1, nullptr);
+        if (!slot->isSignaled) {
+            slot->isSignaled = 1;
+            ReleaseSemaphore(*(HANDLE*)slot->semaphore, 1, nullptr);
         }
     }
     ReleaseSemaphore(g_InitGlobalSemaphore_data, 6, nullptr);

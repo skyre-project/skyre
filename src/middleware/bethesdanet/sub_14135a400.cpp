@@ -113,9 +113,9 @@ static_assert(sizeof(Struct_14135a400_result) == 0x10, "Struct_14135a400_result 
 struct Struct_14135a400_request {
     void** vtbl;  // 00
     unsigned char _pad_8[0x23020];
-    Struct_14135a400_task* pending;  // 23028  // src: GUESS (confidence: medium)
+    Struct_14135a400_task* callback;  // 23028  // src: GUESS (confidence: medium)
 };
-static_assert(offsetof(Struct_14135a400_request, pending) == 0x23028, "pending");
+static_assert(offsetof(Struct_14135a400_request, callback) == 0x23028, "pending");
 
 // the HTTP answer; src: SHAPE
 // field names: those of HttpResponse at the same offsets
@@ -273,7 +273,7 @@ extern "C" Struct_14135a400_result* sub_14135a400(Struct_14135a400_request* self
     std_Sort_unchecked_bnet_CuratedItem(list->index.begin, list->index.end, list->index.end - list->index.begin, less);
 
     // Swap the list into the pending task's owned result, free what was there, and hand the task out.
-    Struct_14135a400_task* task = self->pending;
+    Struct_14135a400_task* task = self->callback;
     Struct_14135a400_deleter oldDeleter = task->deleter;
     task->deleter = &bnet_Mods_DeleteGetCuratedListResponse_58cc0;
     void* oldData = task->data;
@@ -281,9 +281,9 @@ extern "C" Struct_14135a400_result* sub_14135a400(Struct_14135a400_request* self
     if (oldDeleter)
         oldDeleter(oldData);
     task->hasResponse = 1;
-    self->pending->error = 0;
-    Struct_14135a400_task* finished = self->pending;
-    self->pending = nullptr;
+    self->callback->error = 0;
+    Struct_14135a400_task* finished = self->callback;
+    self->callback = nullptr;
     out->task = finished;
     out->callback = (void*)&bnet_DeleteObject_09e30;
     if (oldDeleter)

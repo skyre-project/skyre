@@ -22,7 +22,7 @@ struct Struct_14077eeb0_owner {
     unsigned char _pad_0[0x30];
     void* handleArray;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
+    unsigned int handleCount;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_14077eeb0_owner) == 0x48, "Struct_14077eeb0_owner layout");
@@ -32,8 +32,8 @@ namespace {
 // Struct_14077eeb0_refr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14077eeb0_refr {
     unsigned char _pad_0[0x20];
-    Struct_14077eeb0_unk20* unk20;      // 20
-    long unk28;                         // 28
+    Struct_14077eeb0_unk20* refBase;      // 20  src: GUESS (medium)
+    long refCount;                         // 28  src: GUESS (medium)
     unsigned char _pad_2C[0xCC];
     void* proc;  // F8  src: GUESS (low)
 };
@@ -47,7 +47,7 @@ extern "C" void AIProcess_SetSoundHandle(AIProcess* self, int idx, void* val);  
 extern "C" char DAT_1420cc2f0[];
 
 extern "C" void sub_14077eeb0(Struct_14077eeb0_owner* owner /* src: GUESS (low) */, int* value /* src: GUESS (low) */) {
-    for (unsigned i = 0; i < owner->unk40; ++i) {
+    for (unsigned i = 0; i < owner->handleCount; ++i) {
         char* handleArray = (char*)owner->handleArray;  // src: GUESS (medium) handle array
         AIProcess* resolved = 0;  // src: GUESS (medium) out-param of BSPointerHandle::get
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(handleArray + 4 * i, &resolved);
@@ -63,8 +63,8 @@ extern "C" void sub_14077eeb0(Struct_14077eeb0_owner* owner /* src: GUESS (low) 
         }
         if (refr) {
             // release the refcount; the last release destroys the object through its vtable
-            if (((_InterlockedExchangeAdd(&refr->unk28, -1) - 1) & 0x3ff) == 0)
-                ((NiRefObject*)&refr->unk20)->DeleteThis();
+            if (((_InterlockedExchangeAdd(&refr->refCount, -1) - 1) & 0x3ff) == 0)
+                ((NiRefObject*)&refr->refBase)->DeleteThis();
         }
     }
 }

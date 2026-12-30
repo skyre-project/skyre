@@ -9,7 +9,7 @@ namespace {
 // Struct_1410729a0_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410729a0_value {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410729a0_value) == 0xC, "Struct_1410729a0_value layout");
 }
@@ -20,8 +20,8 @@ struct Opaque_1410729a0_foundValue;
 namespace {
 // Struct_1410729a0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410729a0_entry {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* key;                        // 00  src: GUESS (medium)
+    void* sharedResource;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410729a0_entry) == 0x18, "Struct_1410729a0_entry layout");
@@ -54,16 +54,16 @@ extern "C" unsigned char sub_1410729a0(const char* key /* src: GUESS (high) pass
     if (g_bhkRagdollController_dtor_6c670_ptr_2) {
         Struct_1410729a0_entry* entry = (Struct_1410729a0_entry*)(g_bhkRagdollController_dtor_6c670_ptr_2 + 0x18 * (size_t)(hash & (g_bhkRagdollController_dtor_6c670_int - 1)));  // src: GUESS (medium) bucket node
         if (entry->next) {
-            while ((char*)entry->unk00 != key) {
+            while ((char*)entry->key != key) {
                 entry = (Struct_1410729a0_entry*)entry->next;
                 if ((char*)entry == g_bhkRagdollController_dtor_6c670_ptr)
                     goto done;
             }
             {
-                Struct_1410729a0_value* value = (Struct_1410729a0_value*)entry->unk08;  // src: GUESS (medium) value stored in the node
+                Struct_1410729a0_value* value = (Struct_1410729a0_value*)entry->sharedResource;  // src: GUESS (medium) value stored in the node
                 if (value) {
                     foundValue = (Opaque_1410729a0_foundValue*)value;
-                    _InterlockedIncrement((volatile long*)&value->unk08);
+                    _InterlockedIncrement((volatile long*)&value->refCount);
                     g.p = (char*)value;
                 }
             }

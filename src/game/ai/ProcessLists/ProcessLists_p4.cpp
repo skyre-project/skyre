@@ -606,11 +606,11 @@ namespace {
 // Struct_14077fb90_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14077fb90_obj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of Actor)
     unsigned char _pad_14[0x2C];
-    long long unk40;  // 40
+    long long baseForm;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x28];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_14077fb90_obj) == 0x78, "Struct_14077fb90_obj layout");
 }
@@ -662,7 +662,7 @@ namespace {
 // Struct_140782350_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140782350_p {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140782350_p) == 0x1B, "Struct_140782350_p layout");
 }
@@ -671,9 +671,9 @@ namespace {
 struct Struct_140782350_e {
     unsigned char _pad_0[0x8];
     unsigned int linkedHandle;                 // 08  src: GUESS (low)
-    unsigned int unk0C;                 // 0C
+    unsigned int offenderHandle;                 // 0C  src: GUESS (low)
     unsigned char _pad_10[0x50];
-    void* unk60;  // 60
+    void* faction;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140782350_e) == 0x68, "Struct_140782350_e layout");
 }
@@ -1732,8 +1732,8 @@ unsigned* ProcessLists::GetActorRefInHigh(unsigned* out /* src: GUESS (medium) r
             Holder handle;  // src: GUESS (medium) holds the resolved BSPointerHandle target
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&((unsigned int*)this->highActorHandles.data)[(unsigned long long)index], &handle.p);
             Struct_14077fb90_obj* obj = (Struct_14077fb90_obj*)handle.p;  // src: GUESS (medium) resolved object pointer
-            if (obj && !((obj->unk10 >> 0x15) & 1) &&
-                (target == obj->unk40 || ExtraDataList_GetLevCreaOriginalBase(&obj->unk70) == target))
+            if (obj && !((obj->formFlags >> 0x15) & 1) &&
+                (target == obj->baseForm || ExtraDataList_GetLevCreaOriginalBase(&obj->extraList) == target))
                 *out = F_(unsigned, this->highActorHandles.data, (unsigned long long)index * 4);
             index++;
         } while (index < this->highActorHandles.size);
@@ -1776,18 +1776,18 @@ void ProcessLists::RemoveAllCrimesforAnActor(char* owner /* src: GUESS (medium) 
             Struct_140782350_e* e = (Struct_140782350_e*)it->item;  // src: GUESS (medium) current entry
             if (!e)
                 break;
-            unsigned h = e->unk0C;  // src: GUESS (medium) handle at +0xC (owner handle)
+            unsigned h = e->offenderHandle;  // src: GUESS (medium) handle at +0xC (owner handle)
             HandleRef_140782350 own;  // src: GUESS (medium) resolved owner pointer
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h, &own.p);
             if (own.p == owner) {
-                TESFaction* obj = (TESFaction*)e->unk60;  // src: GUESS (medium) object at +0x60
+                TESFaction* obj = (TESFaction*)e->faction;  // src: GUESS (medium) object at +0x60
                 if (obj && !ProcessLists_IsEnemyFactionofOtherCrime(ProcessLists_pInstance, (char*)obj, (char*)e))
                     TESFaction_SetPCAnEnemy(obj, 0);
                 unsigned linkedHandle = e->linkedHandle;  // src: GUESS (medium) handle at +0x8 (form handle)
                 HandleRef_140782350 ref;  // src: GUESS (medium) resolved form reference
                 ((void (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(&linkedHandle, &ref.p);
                 if (ref.p) {
-                    Actor* actor = (Actor*)(((Struct_140782350_p*)ref.p)->unk1A == 0x3E ? ref.p : 0);  // src: GUESS (medium) actor-type form
+                    Actor* actor = (Actor*)(((Struct_140782350_p*)ref.p)->formType == 0x3E ? ref.p : 0);  // src: GUESS (medium) actor-type form
                     if (actor)
                         Actor_SetAngryAtPlayer(actor, 0);
                 }

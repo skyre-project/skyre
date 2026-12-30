@@ -4,7 +4,7 @@
 namespace {
 // Struct_1415cf220_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415cf220_p {
-    void* unk00;  // 00
+    void* entry;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415cf220_p) == 0x8, "Struct_1415cf220_p layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_1415cf220_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415cf220_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* items;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415cf220_entry) == 0x10, "Struct_1415cf220_entry layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_1415cf220_match: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415cf220_match {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int category;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1415cf220_match) == 0x58, "Struct_1415cf220_match layout");
@@ -44,7 +44,7 @@ extern "C" void sub_1415cf220(void* unused /* src: GUESS (low) */, Struct_1415cf
         do {
             match = (Struct_1415cf220_match*)((void**)g_Marketplace_GetSideBarNodeForCommand_BSTArrayHeapAllocator)[index];
             // type 6 at +0x50 selects the entry to use
-            if (match->unk50 == 6) goto found;
+            if (match->category == 6) goto found;
             index++;
         } while (index < count);
     }
@@ -52,8 +52,8 @@ extern "C" void sub_1415cf220(void* unused /* src: GUESS (low) */, Struct_1415cf
 found:
     MarketplaceCategory_Clear(match);
     if (match) {
-        Struct_1415cf220_entry* entry = (Struct_1415cf220_entry*)p->unk00;  // src: GUESS (medium)
-        Opaque_1415cf220_data* data = (Opaque_1415cf220_data*)entry->unk08;  // src: GUESS (medium)
+        Struct_1415cf220_entry* entry = (Struct_1415cf220_entry*)p->entry;  // src: GUESS (medium)
+        Opaque_1415cf220_data* data = (Opaque_1415cf220_data*)entry->items;  // src: GUESS (medium)
         if (data) MarketplaceCategory_AddItems(match, data, 0u, true);
     }
 }

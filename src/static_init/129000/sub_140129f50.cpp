@@ -7,10 +7,10 @@ namespace {
 // Struct_140129f50_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140129f50_o {
     void* unk00;                        // 00
-    unsigned char unk08[0x38];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char functorStorage[0x38];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* pendingFn;                        // 40  src: GUESS (low)
     unsigned char _pad_48[0x10];
-    void* unk58;                        // 58
+    void* functorHolder;                        // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140129f50_o) == 0x60, "Struct_140129f50_o layout");
 }
@@ -51,9 +51,9 @@ extern "C" void sub_140129f50(void) {
         do {
             Struct_140129f50_o* o = (Struct_140129f50_o*)((char**)g_pEntry_3)[i];
             if (o) {
-                if (o->unk58) FunctorHolder_dtor(o->unk58);  // retail passes it (Hex-Rays dropped the argument, 2026-11-11)
+                if (o->functorHolder) FunctorHolder_dtor(o->functorHolder);  // retail passes it (Hex-Rays dropped the argument, 2026-11-11)
                 char* pendingFn = o->pendingFn;
-                if (pendingFn) { vdel(pendingFn, pendingFn != (char*)&o->unk08); o->pendingFn = 0; }
+                if (pendingFn) { vdel(pendingFn, pendingFn != (char*)&o->functorStorage); o->pendingFn = 0; }
                 operator_delete_sized(o, 0x60);
                 cnt = g_TESFileContainer_KillAll_BSTArrayBase;
             }

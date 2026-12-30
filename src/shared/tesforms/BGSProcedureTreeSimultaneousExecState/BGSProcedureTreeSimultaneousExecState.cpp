@@ -86,9 +86,9 @@ namespace {
 // Struct_140456fd0_manager: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140456fd0_manager {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x1800];
     unsigned long long bucketArray;  // 1820  src: GUESS (low)
 };
@@ -111,8 +111,8 @@ static_assert(sizeof(Struct_140459160_v11) == 0x1828, "Struct_140459160_v11 layo
 namespace {
 // Struct_140456fd0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140456fd0_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long creator;           // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140456fd0_node) == 0x18, "Struct_140456fd0_node layout");
@@ -192,14 +192,14 @@ void** BGSProcedureTreeSimultaneousExecState::Destruct() {
                 BSCRC32_CRC_8Bytes(&hash, *keyHolder);
                 unsigned long long bucketArray = manager->bucketArray;  // src: GUESS (low)
                 if (bucketArray) {
-                    Struct_140456fd0_node* node = (Struct_140456fd0_node*)(bucketArray + 0x18ULL * (hash & (unsigned)(manager->unk0C - 1)));  // src: GUESS (low)
+                    Struct_140456fd0_node* node = (Struct_140456fd0_node*)(bucketArray + 0x18ULL * (hash & (unsigned)(manager->capacity - 1)));  // src: GUESS (low)
                     if (node->next) {
-                        while (node->unk00 != *keyHolder) {
+                        while (node->key != *keyHolder) {
                             node = (Struct_140456fd0_node*)node->next;
-                            if ((unsigned long long*)node == (unsigned long long*)manager->unk18)
+                            if ((unsigned long long*)node == (unsigned long long*)manager->sentinel)
                                 goto LABEL_14;
                         }
-                        void* target = (void*)node->unk08;  // src: GUESS (low)
+                        void* target = (void*)node->creator;  // src: GUESS (low)
                         if (target)
                             (*(void (**)(void*, void*))(*(char**)target + 0x10))(target, handler);
                     }

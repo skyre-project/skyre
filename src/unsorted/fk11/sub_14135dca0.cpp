@@ -8,7 +8,7 @@ namespace {
 // Struct_14135dca0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14135dca0_a1 {
     unsigned char _pad_0[0x23028];
-    char* unk23028;  // 23028
+    char* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135dca0_a1) == 0x23030, "Struct_14135dca0_a1 layout");
 }
@@ -139,7 +139,7 @@ extern "C" __int64 sub_14135dca0(Struct_14135dca0_a1* client /* src: GUESS (medi
 
     TokenData td(reply->status, reply->code, parsed);
 
-    Struct_14135dca0_dst* dst = (Struct_14135dca0_dst*)client->unk23028;
+    Struct_14135dca0_dst* dst = (Struct_14135dca0_dst*)client->callback;
     dst->status = td.f0;
     dst->code = td.f4;
 

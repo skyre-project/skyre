@@ -42,6 +42,7 @@ static_assert(sizeof(Struct_1410d9f90_a1_unk18) == 0x90, "Struct_1410d9f90_a1_un
 
 namespace {
 // Struct_1410d9f90_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkpMultiThreadedSimulation at the same offsets
 struct Struct_1410d9f90_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
@@ -64,7 +65,7 @@ struct Struct_1410d9f90_a1 {
     unsigned int unkEC;                 // EC
     unsigned char secondLock[0x28];          // F0  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk118[0x10];         // 118  src: SHAPE (embedded object: address only)
-    void* unk128;                       // 128
+    void* jobQueue;                       // 128  src: GUESS (medium)
     unsigned char _pad_130[0x10];
     unsigned char thirdLock[0x40];         // 140  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char listenerLock[0x8];          // 180  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -106,7 +107,7 @@ extern "C" void* sub_1410d9f90(Struct_1410d9f90_a1* self, hkpWorld* world /* src
     hkCriticalSection_ctor(&mtSim->thirdLock, 0xfa0);
     char* rbx = (char*)&mtSim->listenerLock;
     hkCriticalSection_ctor(rbx, 0xfa0);
-    mtSim->unk128 = 0;
+    mtSim->jobQueue = 0;
     mtSim->unkA0 = 0;
     hkpBroadPhase_enableMultiThreading(mtSim->world->unk88, 0x2710);
     mtSim->phantomListenerLock = rbx;

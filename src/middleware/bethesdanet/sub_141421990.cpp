@@ -9,7 +9,7 @@ namespace {
 // Struct_141421990_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141421990_a1 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x188];         // 18  src: SHAPE (embedded object: address only)
+    unsigned char jobQueue[0x188];         // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk1A0[0x10];         // 1A0  src: SHAPE (embedded object: address only)
     unsigned long long unk1B0;          // 1B0
 };
@@ -40,6 +40,6 @@ extern "C" void sub_141421990(Struct_141421990_a1* self /* src: GUESS (medium) *
     guard.d = bnet_DeleteObject_211d0;
     tmp = _mm_setzero_ps();
     _mm_store_ps((float*)&tmp, tmp);
-    void* sub = &self->unk18;
+    void* sub = &self->jobQueue;
     (*(void (**)(void*, PairGuard*))(*(uint64_t*)sub))(sub, &guard);
 }

@@ -5,7 +5,7 @@ namespace {
 // Struct_1404385b0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404385b0_self_2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char morphCodes[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404385b0_self_2) == 0x20, "Struct_1404385b0_self_2 layout");
 }
@@ -14,7 +14,7 @@ namespace {
 // Struct_1404385b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404385b0_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* triData;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404385b0_self) == 0x18, "Struct_1404385b0_self layout");
 }
@@ -25,11 +25,11 @@ extern "C" long long sub_1404385b0(Struct_1404385b0_self* self /* src: GUESS (lo
     long long result = 0;  // src: GUESS (medium)
     if (offset <= 0x10) {
         // byte table at self+0x18, indexed by offset; range split at 0xB0
-        unsigned int code = *(unsigned char*)((int)offset + (char*)((Struct_1404385b0_self_2*)self)->unk18);  // src: GUESS (medium)
+        unsigned int code = *(unsigned char*)((int)offset + (char*)((Struct_1404385b0_self_2*)self)->morphCodes);  // src: GUESS (medium)
         if (code < 0xB0)
-            return FffTriFileDataS_GetDiffMorph(self->unk10, arg, code, 0);
+            return FffTriFileDataS_GetDiffMorph(self->triData, arg, code, 0);
         if (code < 0xFF)
-            return FffTriFileDataS_GetStatMorph(self->unk10, arg, code - 0xB0, 0);
+            return FffTriFileDataS_GetStatMorph(self->triData, arg, code - 0xB0, 0);
     }
     return result;
 }

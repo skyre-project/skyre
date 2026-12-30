@@ -15,9 +15,9 @@ namespace {
 // Struct_1410c0430_refData_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410c0430_refData_2 {
     unsigned char _pad_0[0x40];
-    float unk40;  // 40
+    float hingeAxis;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0xC];
-    float unk50;  // 50
+    float hingePoint;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410c0430_refData_2) == 0x54, "Struct_1410c0430_refData_2 layout");
 }
@@ -88,8 +88,8 @@ bhkSerializable* bhkOrientHingedBodyAction::GetOrCreateSerializable(bool* wasCre
             // Copy the 0x40-byte payload from the referenced object into the new block.
             bhkUnaryAction_CopyCinfo(this, block);
             Struct_1410c0430_refData* refData = (Struct_1410c0430_refData*)this->referencedObject;  // src: GUESS (low)
-            _mm_storeu_ps((float*)&block->f10, _mm_loadu_ps(&((Struct_1410c0430_refData_2*)refData)->unk40));
-            _mm_storeu_ps((float*)&block->f20, _mm_loadu_ps(&((Struct_1410c0430_refData_2*)refData)->unk50));
+            _mm_storeu_ps((float*)&block->f10, _mm_loadu_ps(&((Struct_1410c0430_refData_2*)refData)->hingeAxis));
+            _mm_storeu_ps((float*)&block->f20, _mm_loadu_ps(&((Struct_1410c0430_refData_2*)refData)->hingePoint));
             block->f30 = refData->unk70;
             block->f34 = refData->unk74;
         }

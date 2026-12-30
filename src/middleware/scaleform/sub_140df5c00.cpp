@@ -9,7 +9,7 @@ namespace {
 // Struct_140df5c00_ret: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140df5c00_ret {
     unsigned char _pad_0[0x18];
-    unsigned short unk18;  // 18
+    unsigned short version;  // 18  src: GUESS (medium)
 };
 }
 
@@ -19,8 +19,8 @@ namespace {
 // Struct_140df5c00_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140df5c00_a1 {
     unsigned char _pad_0[0x288];
-    unsigned char unk288[0x20];         // 288  src: SHAPE (embedded object: address only)
-    unsigned char unk2A8[0x8];          // 2A8  src: SHAPE (embedded object: address only)
+    unsigned char frameRect[0x20];         // 288  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char exporterInfo[0x8];          // 2A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df5c00_a1) == 0x2B0, "Struct_140df5c00_a1 layout");
 }
@@ -119,7 +119,7 @@ extern "C" bool sub_140df5c00(Struct_140d271d0* processInfo /* src: GUESS (low) 
     }
 
     GFxStream_Initialize((char*)processInfo, stream, (unsigned long long)log, (char*)pparseControl);
-    GFxStream_ReadRect(processInfo, (float*)((Struct_140df5c00_a1*)processInfo)->unk288);
+    GFxStream_ReadRect(processInfo, (float*)((Struct_140df5c00_a1*)processInfo)->frameRect);
     processInfo->unk298 = (float)(int)ReadU16((char*)processInfo) * 0.00390625f;
     processInfo->unk29C = ReadU16((char*)processInfo);
 
@@ -127,10 +127,10 @@ extern "C" bool sub_140df5c00(Struct_140d271d0* processInfo /* src: GUESS (low) 
     if ((processInfo->fileFlags & 0x10) &&
         (unsigned)(processInfo->filePosition - processInfo->bufferedSize + (int)processInfo->bufferPosition) < processInfo->fileEndPosition) {
         if (GFxStream_OpenTag_78420(processInfo) == 0x3E8) {
-            char* exp = (char*)((Struct_140df5c00_a1*)processInfo)->unk2A8;
+            char* exp = (char*)((Struct_140df5c00_a1*)processInfo)->exporterInfo;
             GFxExporterInfoImpl_ReadExporterInfoTag(exp, processInfo, 0x3E8);
-            if ((((Struct_140df5c00_ret*)(GetExporterInfo(exp)))->unk18 & 0xFF00u) < 0x300 ||
-                (((Struct_140df5c00_ret*)(GetExporterInfo(exp)))->unk18 & 0xFF00u) > 0x400) {
+            if ((((Struct_140df5c00_ret*)(GetExporterInfo(exp)))->version & 0xFF00u) < 0x300 ||
+                (((Struct_140df5c00_ret*)(GetExporterInfo(exp)))->version & 0xFF00u) > 0x400) {
                 if (log)
                     GFxLogBase_LogError_FromSubobject((char*)&log->__vftable_GFxLogBase, str_ErrorGFxLoaderReadFailedNoExporterInfo);
                 ok = false;

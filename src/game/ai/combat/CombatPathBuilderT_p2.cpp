@@ -46,7 +46,7 @@ namespace {
 // Struct_14088f2b0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14088f2b0_self {
     unsigned char _pad_0[0x1E8];
-    unsigned long long unk1E8;          // 1E8
+    unsigned long long goalPolicy;          // 1E8  src: GUESS (low) (field of CombatNavmeshSearchT)
     unsigned long long unk1F0;          // 1F0
     unsigned int unk1F8;                // 1F8
     unsigned char _pad_1FC[0x10];
@@ -139,8 +139,8 @@ struct Struct_140888e30_search {
     unsigned char _pad_170[0x70];
     int state;  // 1E0  src: GUESS (low) (field of CombatNavmeshSearchT)
     unsigned char _pad_1E4[0x4];
-    float unk1E8;                       // 1E8
-    float unk1EC;                       // 1EC
+    float goalPolicy;                       // 1E8  src: GUESS (low) (field of CombatNavmeshSearchT)
+    float targetY;                       // 1EC  src: GUESS (low) (field of CombatNavmeshSearchT)
     float unk1F0;                       // 1F0
     int unk1F4;                         // 1F4
     unsigned long long searchPolicy;          // 1F8  src: GUESS (medium)
@@ -183,8 +183,8 @@ struct Struct_14089e970_search {
     unsigned char _pad_170[0x70];
     unsigned int state;  // 1E0  src: GUESS (low) (field of CombatNavmeshSearchT)
     unsigned char _pad_1E4[0x4];
-    float unk1E8;                       // 1E8
-    float unk1EC;                       // 1EC
+    float goalPolicy;                       // 1E8  src: GUESS (low) (field of CombatNavmeshSearchT)
+    float targetY;                       // 1EC  src: GUESS (low) (field of CombatNavmeshSearchT)
     float unk1F0;                       // 1F0
     unsigned int unk1F4;                // 1F4
     unsigned long long search;          // 1F8  src: GUESS (low)
@@ -477,8 +477,8 @@ void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPo
     if (!search)
         return 0;
     ((CombatNavmeshSearch*)search)->Construct(this, (long long*)&this->request);  // src: GUESS (low)
-    search->unk1E8 = NiPoint3_ZERO;
-    search->unk1EC = g_HighProcessData_ctor_float;
+    search->goalPolicy = NiPoint3_ZERO;
+    search->targetY = g_HighProcessData_ctor_float;
     search->unk1F0 = g_HighProcessData_ctor_float_2;
     search->unk1F4 = 0;
     search->searchPolicy = 0;
@@ -531,7 +531,7 @@ void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPo
     CombatNavmeshSearch* self = policy;  // src: GUESS (medium)
     if (policy) {
         policy->Construct(this, (long long*)(&this->request));  // src: GUESS (low)
-        ((Struct_14088f2b0_self*)self)->unk1E8 = 0;
+        ((Struct_14088f2b0_self*)self)->goalPolicy = 0;
         ((Struct_14088f2b0_self*)self)->unk1F0 = 0;
         ((Struct_14088f2b0_self*)self)->unk1F8 = 0;
         *(unsigned long long*)((Struct_14088f2b0_self*)self)->unk20C = 0;
@@ -619,8 +619,8 @@ void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPo
     Struct_14089e970_search* search = (Struct_14089e970_search*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x210, 0, 0);  // src: GUESS (medium)
     if (search) {
         ((CombatNavmeshSearch*)search)->Construct(this, (long long*)&this->request);  // src: GUESS (low)
-        search->unk1E8 = NiPoint3_ZERO;
-        search->unk1EC = g_HighProcessData_ctor_float;
+        search->goalPolicy = NiPoint3_ZERO;
+        search->targetY = g_HighProcessData_ctor_float;
         search->unk1F0 = g_HighProcessData_ctor_float_2;
         search->unk1F4 = 0;
         search->search = 0;

@@ -128,7 +128,7 @@ namespace {
 // Struct_14034b6d0_apCompileData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14034b6d0_apCompileData {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+    unsigned char lineList[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14034b6d0_apCompileData) == 0x80, "Struct_14034b6d0_apCompileData layout");
 }
@@ -137,7 +137,7 @@ namespace {
 struct Struct_14034b6d0_rec {
     unsigned int flags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x40C];
-    unsigned int unk410;  // 410
+    unsigned int command;  // 410  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14034b6d0_rec) == 0x414, "Struct_14034b6d0_rec layout");
 }
@@ -146,7 +146,7 @@ struct Opaque_14034b6d0_ctx;
 namespace {
 // Struct_14034b6d0_cmd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14034b6d0_cmd {
-    void* unk00;                        // 00
+    void* line;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14034b6d0_cmd) == 0x10, "Struct_14034b6d0_cmd layout");
@@ -175,7 +175,7 @@ static_assert(sizeof(Struct_14034b7f0_node_unk00) == 0x414, "Struct_14034b7f0_no
 namespace {
 // Struct_14034b7f0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14034b7f0_node {
-    Struct_14034b7f0_node_unk00* unk00;  // 00
+    Struct_14034b7f0_node_unk00* line;  // 00  src: GUESS (medium)
     void* nextNode;                         // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14034b7f0_node) == 0x10, "Struct_14034b7f0_node layout");
@@ -500,13 +500,13 @@ char ScriptCompiler::Compile_14034b6d0(ScriptCompileContext* apCompileData /* na
     SKD_FN(14034b6d0);
     Opaque_14034b6d0_ctx* ctx /* src: GUESS (low) */ = (Opaque_14034b6d0_ctx*)this;
     char inBlock = 0;  // src: GUESS (medium) (Begin/End nesting flag)
-    Struct_14034b6d0_cmd* cmd = (Struct_14034b6d0_cmd*)((Struct_14034b6d0_apCompileData*)apCompileData)->unk78;  // src: GUESS (medium) (list head at +0x78)
+    Struct_14034b6d0_cmd* cmd = (Struct_14034b6d0_cmd*)((Struct_14034b6d0_apCompileData*)apCompileData)->lineList;  // src: GUESS (medium) (list head at +0x78)
     if (!cmd) return 1;
     for (;;) {
         Struct_14034b6d0_cmd* next = (Struct_14034b6d0_cmd*)cmd->next;  // src: GUESS (high) (cmd[1] is the link)
-        if (!next && !cmd->unk00) return 1;
-        Struct_14034b6d0_rec* rec = (Struct_14034b6d0_rec*)cmd->unk00;  // src: GUESS (medium) (record at cmd[0])
-        switch (rec->unk410) {
+        if (!next && !cmd->line) return 1;
+        Struct_14034b6d0_rec* rec = (Struct_14034b6d0_rec*)cmd->line;  // src: GUESS (medium) (record at cmd[0])
+        switch (rec->command) {
         case 0x10:
             if (!inBlock) {
                 inBlock = 1;
@@ -553,13 +553,13 @@ int ScriptCompiler::CountBlockLines(void* apCompileData__p, int* apStartingLine 
     if (node != 0) {
         for (;;) {
             char** nextNode = (char**)node->nextNode;  // src: GUESS (medium)
-            if (!nextNode && !node->unk00)
+            if (!nextNode && !node->line)
                 break;
             if (foundEnd)
                 return nestDepth;
             // Only markers on or after the current line count.
-            if (*(int*)node->unk00 > *apStartingLine) {
-                int markerType = node->unk00->unk410;  // src: GUESS (medium)
+            if (*(int*)node->line > *apStartingLine) {
+                int markerType = node->line->unk410;  // src: GUESS (medium)
                 if (markerType == 0x10) {
                     // Begin blocks cannot nest.
                     ((void (*)(void* self, const char* msg, ...))ScriptCompiler_ScriptError)(apCompileData, "Nested begin/end blocks are not allowed.");

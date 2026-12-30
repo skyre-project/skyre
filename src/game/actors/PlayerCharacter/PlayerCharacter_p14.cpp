@@ -17,7 +17,7 @@ namespace {
 // Struct_140772a90_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140772a90_obj {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140772a90_obj) == 0x30, "Struct_140772a90_obj layout");
 }
@@ -26,8 +26,8 @@ namespace {
 // Struct_140772a90_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140772a90_p {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140772a90_p) == 0x30, "Struct_140772a90_p layout");
 }
@@ -135,13 +135,13 @@ int PlayerCharacter::SetGrabbedObjectRef(void** refSlot /* src: GUESS (medium) *
     Opaque_140772a90_obj* obj = (Opaque_140772a90_obj*)*refSlot;  // src: GUESS (medium)
     tmp.p = obj;
     if (obj)
-        _InterlockedIncrement((volatile long*)((Struct_140772a90_obj*)obj)->unk28);
+        _InterlockedIncrement((volatile long*)((Struct_140772a90_obj*)obj)->refCount);
     tmp.p = obj;
     tmp.b = flag;
     int ret = BSTEventSource_Event_SendEvent_6dd70(&this->questLog, &tmp);  // src: GUESS (medium)
     if (tmp.p) {
-        NiRefObject* refBase = (NiRefObject*)((Struct_140772a90_p*)tmp.p)->unk20;  // src: GUESS (medium)
-        ret = _InterlockedExchangeAdd((volatile long*)((Struct_140772a90_p*)tmp.p)->unk28, -1) - 1;
+        NiRefObject* refBase = (NiRefObject*)((Struct_140772a90_p*)tmp.p)->handleRefObject;  // src: GUESS (medium)
+        ret = _InterlockedExchangeAdd((volatile long*)((Struct_140772a90_p*)tmp.p)->refCount, -1) - 1;
         if ((ret & 0x3FF) == 0)
             return ((int (*)(void*))(*(const NiRefObject_vtbl**)refBase)->DeleteThis)(refBase);
     }

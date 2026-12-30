@@ -176,7 +176,7 @@ namespace {
 // Struct_140821830_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140821830_a0 {
     unsigned char _pad_0[0xA0];
-    signed char unkA0;  // A0
+    signed char isFleeing;  // A0  src: GUESS (low)
 };
 }
 
@@ -1166,7 +1166,7 @@ namespace {
 struct Struct_14081aa10_entry {
     unsigned int targetHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    unsigned int unk10;                 // 10
+    unsigned int lastNoticedX;                 // 10  src: GUESS (low)
     unsigned int lastNoticedY;                 // 14  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
@@ -1526,7 +1526,7 @@ namespace {
 // Struct_14081e070_best: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14081e070_best {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
+    unsigned int searchCenterX;                 // 08  src: GUESS (medium)
     float positionY;                        // 0C  src: GUESS (medium)
     float positionZ;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
@@ -1962,7 +1962,7 @@ namespace {
 // Struct_140820ab0_ref3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140820ab0_ref3 {
     unsigned char _pad_0[0x160];
-    void* unk160;  // 160
+    void* combatController;  // 160  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140820ab0_ref3) == 0x168, "Struct_140820ab0_ref3 layout");
 }
@@ -1971,7 +1971,7 @@ struct Opaque_140820ab0_p380;
 namespace {
 // Struct_140820ab0_refHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140820ab0_refHolder {
-    void* unk00;  // 00
+    void* combatGroup;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140820ab0_refHolder) == 0x8, "Struct_140820ab0_refHolder layout");
 }
@@ -1979,7 +1979,7 @@ namespace {
 // Struct_140820ab0_slotEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140820ab0_slotEntry {
     unsigned char _pad_0[0xA0];
-    unsigned int unkA0;  // A0
+    unsigned int attackedMember;  // A0  src: GUESS (low)
     unsigned char _pad_A4[0x4];
 };
 static_assert(sizeof(Struct_140820ab0_slotEntry) == 0xA8, "Struct_140820ab0_slotEntry layout");
@@ -2047,7 +2047,7 @@ namespace {
 // Struct_140821830_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140821830_obj {
     unsigned char _pad_0[0x160];
-    char* unk160;  // 160
+    char* combatController;  // 160  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140821830_obj) == 0x168, "Struct_140821830_obj layout");
 }
@@ -2055,7 +2055,7 @@ namespace {
 // Struct_140821830_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140821830_target {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* combatState;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140821830_target) == 0x10, "Struct_140821830_target layout");
 }
@@ -2923,7 +2923,7 @@ char CombatGroup::GetTargetLastNoticedLocation(Actor* key /* src: GUESS (medium)
     }
     // entry must have a non-null pointer at +0x20 to be usable
     if (!entry || !entry->lastNoticedSpace) return 0;
-    out->x = entry->unk10;
+    out->x = entry->lastNoticedX;
     out->y = entry->lastNoticedY;
     out->z = entry->unk18;
     out->locationSpace = entry->lastNoticedSpace;
@@ -3643,7 +3643,7 @@ void CombatGroup::ComputeSearchArea() {
         char* data = guard.arr.data;  // src: GUESS (medium) entry array
         Struct_14081e070_best* best = (Struct_14081e070_best*)&((Struct_14081e070_data_el*)data)[(count - 1)];  // src: GUESS (medium) top-ranked entry
         float* outPos = &self->searchCenterX;  // src: GUESS (medium) output position
-        *(unsigned int*)&self->searchCenterX = best->unk08;
+        *(unsigned int*)&self->searchCenterX = best->searchCenterX;
         self->searchCenterY = best->positionY;
         self->searchCenterZ = best->positionZ;
         uint64_t bestHandle = best->bestHandle;  // src: GUESS (medium) handle of best entry
@@ -4663,8 +4663,8 @@ void CombatGroup::FinishLoadGame() {
             TESObjectREFR* ref3 = refOut3;  // src: GUESS (medium) [retyped ref3 -> TESObjectREFR: GUESS (confidence: medium), read off the code]
             thirdGuard.p = (char*)ref3;
             if (ref3 && (char*)ref3 != (*(char**)&g_pPlayer)) {
-                Struct_140820ab0_refHolder* refHolder = (Struct_140820ab0_refHolder*)*(char***)&((Struct_140820ab0_ref3*)ref3)->unk160;  // src: GUESS (medium)
-                if (!refHolder || (char*)refHolder->unk00 != (char*)self) {
+                Struct_140820ab0_refHolder* refHolder = (Struct_140820ab0_refHolder*)*(char***)&((Struct_140820ab0_ref3*)ref3)->combatController;  // src: GUESS (medium)
+                if (!refHolder || (char*)refHolder->combatGroup != (char*)self) {
                     uint32_t formId;  // src: GUESS (medium)
                     uint32_t formIdVal;  // src: GUESS (medium)
                     if ((ref3->_refCount & 0x3FF) == 0) {
@@ -4695,8 +4695,8 @@ void CombatGroup::FinishLoadGame() {
                         if (newCount) {
                             for (uint32_t slot = 0; slot < self->targetCount; ++slot) {  // src: GUESS (medium)
                                 Struct_140820ab0_slotEntry* slotEntry = (Struct_140820ab0_slotEntry*)((char*)self->targets + 0xA8ULL * slot);  // src: GUESS (medium)
-                                if (slotEntry->unkA0 == formIdVal) {
-                                    slotEntry->unkA0 = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
+                                if (slotEntry->attackedMember == formIdVal) {
+                                    slotEntry->attackedMember = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
                                 }
                             }
                         }
@@ -4818,12 +4818,12 @@ int CombatGroup::UpdateCounts() {
             ret = (ret & 0xFFFFFF00u) | result;
             if (obj) {
                 RelGuard g{(char*)obj};  // src: GUESS (medium) releases obj's refcount on scope exit
-                Struct_140821830_target* target = (Struct_140821830_target*)obj->unk160;  // src: GUESS (medium) linked target
+                Struct_140821830_target* target = (Struct_140821830_target*)obj->combatController;  // src: GUESS (medium) linked target
                 if (target) {
-                    char* inner = (char*)target->unk08;  // src: GUESS (medium) target's inner object
-                    if (!((Struct_140821830_a0*)inner)->unkA0)
+                    char* inner = (char*)target->combatState;  // src: GUESS (medium) target's inner object
+                    if (!((Struct_140821830_a0*)inner)->isFleeing)
                         ++self->initializedMemberCount;
-                    if (((unsigned int (*)(void* target /* src: GUESS (medium) */))CombatController_IsFleeing)(target) && CombatState_CheckShouldFlee((char*)target->unk08))
+                    if (((unsigned int (*)(void* target /* src: GUESS (medium) */))CombatController_IsFleeing)(target) && CombatState_CheckShouldFlee((char*)target->combatState))
                         ++self->fleeingMemberCount;
                     else
                         ++self->nonFleeingMemberCount;

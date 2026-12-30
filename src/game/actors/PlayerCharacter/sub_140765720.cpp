@@ -21,9 +21,9 @@ namespace {
 // Struct_140765720_questTarget: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140765720_questTarget {
     void* questRef;                        // 00  src: GUESS (low)
-    unsigned int unk08;                 // 08
+    unsigned int iterationStatus;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    char* unk10;  // 10
+    char* conditionContext;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140765720_questTarget) == 0x18, "Struct_140765720_questTarget layout");
 }
@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_140765720_questTarget) == 0x18, "Struct_140765720_qu
 namespace {
 // Struct_140765720_refList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140765720_refList {
-    void* unk00;  // 00
+    void* targets;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int refCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -107,13 +107,13 @@ extern "C" unsigned int sub_140765720(clib::BSTScatterTableBody* self /* src: GU
             break;
         Struct_140765720_refList* refList = (Struct_140765720_refList*)entry->val;  // src: GUESS (medium) array of ref pointers with count at +0x10
         TESPackage* key = (TESPackage*)(entry->key);
-        ConditionEvalContext* targetRefSlot = (ConditionEvalContext*)(&questTarget->unk10);  // src: GUESS (medium) quest target ref slot
+        ConditionEvalContext* targetRefSlot = (ConditionEvalContext*)(&questTarget->conditionContext);  // src: GUESS (medium) quest target ref slot
         ConditionCheckParams_InitFromForm(targetRefSlot, (const TESForm*)key);
 
         unsigned int refCount = refList->refCount;  // src: GUESS (medium)
-        char** refIt = refCount ? (char**)refList->unk00 : nullptr;  // src: GUESS (low)
+        char** refIt = refCount ? (char**)refList->targets : nullptr;  // src: GUESS (low)
         while (true) {
-            char** refEnd = refCount ? ((char**)refList->unk00 + refCount) : nullptr;  // src: GUESS (low)
+            char** refEnd = refCount ? ((char**)refList->targets + refCount) : nullptr;  // src: GUESS (low)
             if (refIt == refEnd)
                 break;
             TESQuestTarget* item = (TESQuestTarget*)(*refIt);
@@ -145,7 +145,7 @@ extern "C" unsigned int sub_140765720(clib::BSTScatterTableBody* self /* src: GU
             }
             ++refIt;
         }
-        status = questTarget->unk08;
+        status = questTarget->iterationStatus;
         do {
             ++entry;
         } while (entry < entryEnd && entry->next == nullptr);

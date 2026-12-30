@@ -12,7 +12,7 @@ namespace {
 // Struct_140b82e60_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b82e60_obj {
     unsigned char _pad_0[0x100];
-    char* unk100;                       // 100
+    char* linkedEntries;                       // 100  src: GUESS (low)
     unsigned short count;              // 108  src: GUESS (low)
     unsigned char _pad_10A[0x6];
 };
@@ -29,14 +29,14 @@ extern "C" long long sub_140b82e60(long long keyA /* src: GUESS (high) */, long 
         long long j = 0;
         unsigned short cnt = obj->count;
         if (cnt) {
-            long long* p = (long long*)(obj->unk100 + 8);
+            long long* p = (long long*)(obj->linkedEntries + 8);
             while (((long long)obj ^ p[0] ^ p[1]) != *k) {
                 ++idx;
                 ++j;
                 p += 8;
                 if (j >= cnt) goto next;
             }
-            return ((Struct_140b82e60_unk100_el*)obj->unk100)[(long long)idx].unk00;
+            return ((Struct_140b82e60_unk100_el*)obj->linkedEntries)[(long long)idx].unk00;
         }
     next:;
     }

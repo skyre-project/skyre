@@ -289,8 +289,8 @@ namespace {
 // Struct_140407f10_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140407f10_node {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    char* unk18;                        // 18
+    char* next;                        // 10  src: GUESS (medium)
+    char* collidable;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140407f10_node) == 0x20, "Struct_140407f10_node layout");
 }
@@ -663,12 +663,12 @@ void TESTrapListener::phantomRemovedCallback(hkpPhantom* rec) {
     if (!((mask >> (idx & 63)) & 1)) return;
 
     Struct_140407f10_node* node = (Struct_140407f10_node*)head;  // src: GUESS (medium) walking node
-    while (node->unk18 != (char*)key) {
-        node = (Struct_140407f10_node*)node->unk10;
+    while (node->collidable != (char*)key) {
+        node = (Struct_140407f10_node*)node->next;
         if (!node) return;
     }
     if ((char*)node == head) {
-        self->zones = (ZoneTargetListEntry*)node->unk10;
+        self->zones = (ZoneTargetListEntry*)node->next;
     } else {
         Struct_140407f10_prev* prev = (Struct_140407f10_prev*)head;  // src: GUESS (medium) previous node
         for (;;) {

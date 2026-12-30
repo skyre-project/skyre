@@ -48,9 +48,9 @@ namespace {
 // Struct_140343d00_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140343d00_tlsBlock {
     unsigned char _pad_0[0x600];
-    char unk600;  // 600
+    char isConsoleMode;  // 600  src: GUESS (medium)
     unsigned char _pad_601[0x167];
-    unsigned int unk768;  // 768
+    unsigned int allocTag;  // 768  src: GUESS (medium)
     unsigned char _pad_76C[0x4];
 };
 static_assert(sizeof(Struct_140343d00_tlsBlock) == 0x770, "Struct_140343d00_tlsBlock layout");
@@ -209,14 +209,14 @@ int Script::CompileAndRun(ScriptCompiler* ctx /* src: GUESS (low) */, unsigned m
     {
         TlsWordGuard g;
         g.tls = (char*)tlsBlock;
-        g.old = tlsBlock->unk768;
-        tlsBlock->unk768 = 0x14;
+        g.old = tlsBlock->allocTag;
+        tlsBlock->allocTag = 0x14;
         ok = ScriptCompiler_CompilePartialScript(ctx, this, targetRef, mode, 0);  // src: GUESS (low)
         if (ok && this->header.dataSize) {
             if (mode == 1)
-                tlsBlock->unk600 = 1;
+                tlsBlock->isConsoleMode = 1;
             ok = Script_Run(this, targetRef, 0, 0, 1);  // src: GUESS (low)
-            tlsBlock->unk600 = 0;
+            tlsBlock->isConsoleMode = 0;
         }
     }
     return ok;  // src: GUESS (low)

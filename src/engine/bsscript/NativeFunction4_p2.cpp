@@ -10,9 +10,9 @@ struct Struct_14149c7d0;
 namespace {
 // Struct_140a2d790_variant2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a2d790_variant2 {
-    unsigned int unk00;  // 00
+    unsigned int typeTag;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    float unk08;  // 08
+    float floatPayload;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140a2d790_variant2) == 0x10, "Struct_140a2d790_variant2 layout");
@@ -86,11 +86,11 @@ char NativeFunction4::MarshallAndDispatch_StaticFunctionTag(void* unusedArg2 /* 
     float firstFloat = 0, secondFloat = 0;  // src: GUESS (medium)
     if (frame->size > 2) {
         Struct_140a2d790_variant2* variant2 = (Struct_140a2d790_variant2*)BSScript_Stack_GetStackFrameVariable((char*)frame->parent, frame, 2, argCount);  // src: GUESS (medium)
-        if (VType(variant2->unk00) == 4) firstFloat = variant2->unk08;
+        if (VType(variant2->typeTag) == 4) firstFloat = variant2->floatPayload;
     }
     if (frame->size > 3) {
         Struct_140a2d790_variant2* variant3 = (Struct_140a2d790_variant2*)BSScript_Stack_GetStackFrameVariable((char*)frame->parent, frame, 3, argCount);  // src: GUESS (medium)
-        if (VType(variant3->unk00) == 4) secondFloat = variant3->unk08;
+        if (VType(variant3->typeTag) == 4) secondFloat = variant3->floatPayload;
     }
     // Forward the decoded args to the native function stored at this+0x50.
     (*(void (**)(void*, unsigned, long long, bool, bool, float, float))(&this->stub))(context, flags, 0, isFirst, isSecond, firstFloat, secondFloat);

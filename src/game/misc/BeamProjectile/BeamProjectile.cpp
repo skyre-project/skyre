@@ -32,7 +32,7 @@ namespace {
 // Struct_1407dffe0_refPtr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407dffe0_refPtr_2 {
     unsigned char _pad_0[0x54];
-    float unk54;  // 54
+    float positionX;  // 54  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407dffe0_refPtr_2) == 0x58, "Struct_1407dffe0_refPtr_2 layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_1407dffe0_refPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407dffe0_refPtr {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1407dffe0_refPtr) == 0x1B, "Struct_1407dffe0_refPtr layout");
 }
@@ -93,7 +93,7 @@ namespace {
 // Struct_1407dffe0_targetData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407dffe0_targetData {
     unsigned char _pad_0[0x10A];
-    unsigned char unk10A;  // 10A
+    unsigned char stateFlags;  // 10A  src: GUESS (low)
     unsigned char _pad_10B[0x5];
 };
 static_assert(sizeof(Struct_1407dffe0_targetData) == 0x110, "Struct_1407dffe0_targetData layout");
@@ -302,7 +302,7 @@ void BeamProjectile::UpdateImpl() {
         } else if (fireNode) {
             posSrc = (float*)&fireNode->world.translate;
         } else if (refPtr) {
-            posSrc = &((Struct_1407dffe0_refPtr_2*)refPtr)->unk54;
+            posSrc = &((Struct_1407dffe0_refPtr_2*)refPtr)->positionX;
         } else {
             posSrc = NiPoint3_ZERO;
         }
@@ -316,12 +316,12 @@ void BeamProjectile::UpdateImpl() {
         this->GetRotation((char*)&mat, (char*)fireNode);
 
         if (refPtr) {
-            if (refPtr->unk1A == 0x3E) {
+            if (refPtr->formType == 0x3E) {
                 actorTarget = (Struct_1407dffe0_actorTarget*)refPtr;
             }
             if (actorTarget && !test_bit29(this->flags)) {
                 Struct_1407dffe0_targetData* targetData = (Struct_1407dffe0_targetData*)actorTarget->targetData;  // src: GUESS (low) (sub-object of actor)
-                if ((targetData && (targetData->unk10A & 1) != 0 && fireNode) ||
+                if ((targetData && (targetData->stateFlags & 1) != 0 && fireNode) ||
                     this->ShouldUseDesiredTarget()) {
                     this->SetProjectileOrientation((float*)&mat);
                 } else {

@@ -5,8 +5,8 @@ namespace {
 // Struct_14058ee60_vec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14058ee60_vec {
     long long beginPtr;                    // 00  src: GUESS (low)
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long last;                    // 08  src: GUESS (medium)
+    long long capacityEnd;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14058ee60_vec) == 0x18, "Struct_14058ee60_vec layout");
 }
@@ -19,7 +19,7 @@ extern "C" __int64 sub_14058ee60(Struct_14058ee60_vec* vec /* src: GUESS (high) 
     s64 result;  // src: GUESS (low)
     if (beginPtr) {
         // Large blocks store the original allocation pointer just before the buffer.
-        if (((vec->unk10 - beginPtr) & 0xFFFFFFFFFFFFFFF8ULL) >= 0x1000) {
+        if (((vec->capacityEnd - beginPtr) & 0xFFFFFFFFFFFFFFF8ULL) >= 0x1000) {
             // Validate the stored header offset before trusting it; failure is noreturn.
             if ((unsigned __int64)(beginPtr - *(__int64*)(beginPtr - 8) - 8) > 0x1F)
                 _invalid_parameter_noinfo_noreturn();
@@ -28,8 +28,8 @@ extern "C" __int64 sub_14058ee60(Struct_14058ee60_vec* vec /* src: GUESS (high) 
         ((void (*)(__int64))operator_delete_sized)(beginPtr);
         result = 0;
         vec->beginPtr = 0;
-        vec->unk08 = 0;
-        vec->unk10 = 0;
+        vec->last = 0;
+        vec->capacityEnd = 0;
     }
     return result;
 }

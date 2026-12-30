@@ -8,8 +8,8 @@ struct FutBinaryFileC;
 namespace {
 // Struct_1415a15c0_tailVec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415a15c0_tailVec {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* begin;                        // 00  src: GUESS (medium)
+    void* end;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415a15c0_tailVec) == 0x10, "Struct_1415a15c0_tailVec layout");
 }
@@ -143,7 +143,7 @@ extern "C" bool sub_1415a15c0(void** reader /* src: GUESS (medium) */, char* sel
     }
 
     Struct_1415a15c0_tailVec* tailVec = (Struct_1415a15c0_tailVec*)(self + 0xA0);
-    tailVec->unk08 = tailVec->unk00;
+    tailVec->end = tailVec->begin;
     if (flag == 1) {
         ReadFn readFn = *(ReadFn*)((char*)*reader + 0x40);
         if (!readFn(reader, &self, 4, 1)) {
@@ -152,7 +152,7 @@ extern "C" bool sub_1415a15c0(void** reader /* src: GUESS (medium) */, char* sel
         unsigned int byteCount = (unsigned int)(uintptr_t)self;
         std_vector_unsigned_char_std_allocator_unsigned_char_resize(tailVec, byteCount);
         readFn = *(ReadFn*)((char*)*reader + 0x40);
-        if (!readFn(reader, tailVec->unk00, 1, byteCount)) {
+        if (!readFn(reader, tailVec->begin, 1, byteCount)) {
             return false;
         }
     }

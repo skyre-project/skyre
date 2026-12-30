@@ -98,7 +98,7 @@ namespace {
 // Struct_140525e50_hit: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140525e50_hit {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int shapeType;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     void* collision;  // 20  src: GUESS (low)
 };
@@ -110,7 +110,7 @@ namespace {
 struct Struct_140525e50_hitList {
     void* hit;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* collidable;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140525e50_hitList) == 0x18, "Struct_140525e50_hitList layout");
 }
@@ -247,7 +247,7 @@ void BGSWaterCollisionManager__bhkPlaceableWater::CastRayAndVisitHit(Opaque_1405
     Struct_140525e50_hitList* hitList = (Struct_140525e50_hitList*)ctx->unk18;  // src: GUESS (low)
     if (hitList) {
         Struct_140525e50_hit* hit = (Struct_140525e50_hit*)hitList->hit;  // src: GUESS (low)
-        if (hitList->unk10 && hit && hit->unk18 == 0x1C) {
+        if (hitList->collidable && hit && hit->shapeType == 0x1C) {
             void* collision = hit->collision;  // src: GUESS (low)
             if (collision) {
                 QueryParams params;

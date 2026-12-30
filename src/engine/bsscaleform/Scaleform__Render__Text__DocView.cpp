@@ -126,7 +126,7 @@ namespace {
 // Struct_140e48c80_allocated: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e48c80_allocated {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0xC0];          // 38  src: SHAPE (embedded object: address only)
+    unsigned char drawingContext[0xC0];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unkF8;                 // F8
     unsigned int unkFC;                 // FC
     unsigned short unk100;              // 100
@@ -1179,7 +1179,7 @@ char* Scaleform__Render__Text__DocView::CreateHighlighterManager() {
         loaded = (char*)allocated;
         if (allocated) {
             sub_140e75ec0(allocated);  // src: GUESS (low)
-            GFxDrawingContext_ctor((GFxDrawingContext*)&allocated->unk38);  // src: GUESS (low)
+            GFxDrawingContext_ctor((GFxDrawingContext*)&allocated->drawingContext);  // src: GUESS (low)
             allocated->unkF8 = 0xbf800000;
             allocated->unk100 = 0;
             allocated->unkFC = 0xbf800000;

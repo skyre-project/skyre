@@ -5,9 +5,9 @@ namespace {
 // Struct_141068d10_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141068d10_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* buffer;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     unsigned char _pad_20[0x10];
     unsigned char unk30[0x1];  // 30 only its address is used: extent unknown
@@ -23,10 +23,10 @@ extern "C" void sub_141068d10(Struct_141068d10_self* obj /* src: GUESS (low) raw
     try {
         // Non-null pointer at +8 means the first path owns and resets the sub-array at +0x18.
         // sub_140ce11f0 is BSScrapArray::Clear (known name, comment only).
-        if (self->unk08) {
+        if (self->buffer) {
             BSScrapArrayAllocator_Deallocate(self);
-            self->unk18 = 0;
-            BSTArrayBase_dtor_e0ca0(&self->unk18);
+            self->count = 0;
+            BSTArrayBase_dtor_e0ca0(&self->count);
         } else {
             BSTArrayBase_dtor_e0ca0(&self->unk30);
         }

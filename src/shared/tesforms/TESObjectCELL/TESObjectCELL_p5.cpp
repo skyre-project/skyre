@@ -261,7 +261,7 @@ namespace {
 // Struct_1402bb630_probe: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402bb630_probe {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* owner;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402bb630_probe) == 0x28, "Struct_1402bb630_probe layout");
 }
@@ -270,9 +270,9 @@ namespace {
 // Struct_1402bb630_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402bb630_resolved {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int formID;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x18];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char actorData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402bb630_resolved) == 0x38, "Struct_1402bb630_resolved layout");
 }
@@ -304,8 +304,8 @@ static_assert(sizeof(Struct_1402ba5d0_tmpl) == 0x8, "Struct_1402ba5d0_tmpl layou
 namespace {
 // Struct_1402b9b90_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402b9b90_slot {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* cell;                        // 00  src: GUESS (medium)
+    void* reference;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402b9b90_slot) == 0x10, "Struct_1402b9b90_slot layout");
 }
@@ -627,7 +627,7 @@ namespace {
 struct Struct_1401acc70_base {
     void* unk00;  // 00
     unsigned char _pad_8[0x68];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401acc70_base) == 0x78, "Struct_1401acc70_base layout");
 }
@@ -772,8 +772,8 @@ static_assert(sizeof(Struct_1402cfda0_form) == 0x1B, "Struct_1402cfda0_form layo
 namespace {
 // Struct_1402cfda0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402cfda0_ctx {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* doorFilter;                        // 00  src: GUESS (low)
+    void* matches;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402cfda0_ctx) == 0x10, "Struct_1402cfda0_ctx layout");
 }
@@ -781,7 +781,7 @@ namespace {
 // Struct_1402cfda0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402cfda0_entry {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0x2C];
     void* form;  // 40  src: GUESS (low)
 };
@@ -812,9 +812,9 @@ struct LockGuard {
 namespace {
 // Struct_1402cff30_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402cff30_ctx {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned char unk10;                // 10
+    void* testCell;                        // 00  src: GUESS (low)
+    void* limits;                        // 08  src: GUESS (medium)
+    unsigned char isPassing;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_1402cff30_ctx) == 0x18, "Struct_1402cff30_ctx layout");
@@ -1009,7 +1009,7 @@ namespace {
 // Struct_1402c0aa0_tlsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402c0aa0_tlsBase {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 }
@@ -1088,11 +1088,11 @@ void TESObjectCELL::QueueValidRefHandles(Opaque_1402b9b90_queue* queue /* src: G
                 }
                 if (slotIdx != 0xFFFFFFFF) {
                     Struct_1402b9b90_slot* slot = &((Struct_1402b9b90_slot*)g_DestroyReferenceArray_data)[slotIdx];  // src: GUESS (low)
-                    slot->unk00 = this;
-                    slot->unk08 = pair.second;
+                    slot->cell = this;
+                    slot->reference = pair.second;
                     _InterlockedIncrement((volatile long*)&handle->_refCount);
                     pair.second = guard.p;
-                    slot->unk08 = pair.second;
+                    slot->reference = pair.second;
                 }
                 BSJobs_JobList_AddJob((char**)queue, (void*)&UpdateAnimatedRefsJob, (void*)(uintptr_t)i);
                 ++i;
@@ -1458,7 +1458,7 @@ unsigned char TESObjectCELL::IsActorCellOwner(TESObjectREFR* apActor /* name src
             probe = (Struct_1402bb630_probe*)((Struct_TESObjectCELL_loadedData*)(*(BGSLightingTemplate**)&this->loadedData))->unk160;
         }
         if (probe == 0) return 0;
-        if ((char*)probe != BGSEncounterZone_pNoZone) other = (TESForm*)probe->unk20;
+        if ((char*)probe != BGSEncounterZone_pNoZone) other = (TESForm*)probe->owner;
     }
     if (other == 0) return 0;
     if (resolved == 0) return 0;
@@ -1472,7 +1472,7 @@ unsigned char TESObjectCELL::IsActorCellOwner(TESObjectREFR* apActor /* name src
     } else {
         if (other->formType != 0x0b) other = 0;
         if (other == 0) return 0;
-        signed char rank = TESActorBaseData_GetFactionRank((TESActorBaseData*)&resolved->unk30, (TESFaction*)other, (unsigned char)(resolved->unk14 == 7));  // src: GUESS (low)
+        signed char rank = TESActorBaseData_GetFactionRank((TESActorBaseData*)&resolved->actorData, (TESFaction*)other, (unsigned char)(resolved->formID == 7));  // src: GUESS (low)
         if (rank < score) {
             if ((void*)resolved != (void*)g_pPlayer->data.objectReference) return 0;
             score = PlayerCharacter_GetOwnerFactionFriendshipValue(g_pPlayer, (TESFaction*)other);
@@ -1804,7 +1804,7 @@ u64 TESObjectCELL::SetReferencesFlag(char* flag /* src: GUESS (medium) */) {
         if (obj != 0 && ((i64(*)(void*))(((void**)obj->unk00))[0x380 / 8])(obj) != 0) {
             Struct_1401acc70_base* base = (Struct_1401acc70_base*)*(char**)((char*)obj + 0x40);  // src: GUESS (medium)
             if ((base == 0 || ((char (*)(void*))(((void**)base->unk00))[0x210 / 8])(base) == 0) &&
-                (ExtraDataList_GetPrimitive(&obj->unk70) == 0 || *(u64*)((char*)obj + 0x40) == 0 ||
+                (ExtraDataList_GetPrimitive(&obj->extraList) == 0 || *(u64*)((char*)obj + 0x40) == 0 ||
                  *(char*)((char*)(*(char**)((char*)obj + 0x40)) + 0x1a) != 0x18)) {
                 if (TESObjectREFR_IsFurniture_ffa40(obj) != 0) sub_14026eca0(obj, *flag);
             } else {
@@ -2116,13 +2116,13 @@ int TESObjectCELL::VisitMatchingReferences(void* ctx__p) {
             Struct_1402cfda0_entry* entry = (Struct_1402cfda0_entry*)*it;  // src: GUESS (medium)
             if (entry) {
                 char* form = (char*)entry->form;  // src: GUESS (medium)
-                if (((TESObjectDOOR*)form)->formType == 0x1D && (entry->unk10 & 0x800820) == 0 && form && TESObjectDOOR_IsRandomDoor(form) && sub_140284a90(form, (char*)ctx->unk00) && !((char* (*)(char*))TESObjectREFR_GetTeleport)(*it)) {
+                if (((TESObjectDOOR*)form)->formType == 0x1D && (entry->formFlags & 0x800820) == 0 && form && TESObjectDOOR_IsRandomDoor(form) && sub_140284a90(form, (char*)ctx->doorFilter) && !((char* (*)(char*))TESObjectREFR_GetTeleport)(*it)) {
                     TESObjectREFR* ref = (TESObjectREFR*)*it;  // src: GUESS (low)
                     TESObjectREFR* held = ref;  // src: GUESS (low)
                     if (ref)
                         _InterlockedIncrement((volatile long*)&ref->_refCount);  // addref before handing the entry out
                     held = ref;
-                    BSTArray_Add((char*)ctx->unk08, (char**)&held);
+                    BSTArray_Add((char*)ctx->matches, (char**)&held);
                 }
             }
             do
@@ -2172,8 +2172,8 @@ unsigned int TESObjectCELL::RenderTestPos(void* ctx__p) {
                 pos[1] = subObj->worldBound.center.y;
                 pos[2] = subObj->worldBound.center.z;
             }
-            if (!TESObjectCELL_TestRenderCostAt(ctx->unk00, pos, ctx->unk08))
-                ctx->unk10 = 0;
+            if (!TESObjectCELL_TestRenderCostAt(ctx->testCell, pos, ctx->limits))
+                ctx->isPassing = 0;
         }
         bool found = false;  // src: GUESS (high)
         Entry* p = cur;  // src: GUESS (medium)
@@ -2428,7 +2428,7 @@ long long TESObjectCELL::PickRandomTeleportDoorInSpace(TESForm* self, void* filt
     if (count) {
         unsigned tlsIndex = (*(unsigned*)&g_tls_index);  // src: GUESS (medium) TLS slot index
         Struct_1402c0aa0_tlsBase* tlsBase = (Struct_1402c0aa0_tlsBase*)*(char**)(__readgsqword(0x58) + tlsIndex * 8);  // src: GUESS (medium) per-thread table base
-        if (ImageSpaceEffectTemporalAA_Render_guard > tlsBase->unk2A08) {
+        if (ImageSpaceEffectTemporalAA_Render_guard > tlsBase->initThreadEpoch) {
             crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
             if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
                 MersenneTwister_ctor(g_MersenneTwister);

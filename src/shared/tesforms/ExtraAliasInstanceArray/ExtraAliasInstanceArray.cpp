@@ -35,7 +35,7 @@ namespace {
 // Struct_140187ab0_entry: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140187ab0_entry {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long alias;  // 08  src: GUESS (medium)
 };
 }
 
@@ -43,7 +43,7 @@ namespace {
 // Struct_140187ab0_value: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140187ab0_value {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* packageList;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
     void* unk20;  // 20
 };
@@ -169,7 +169,7 @@ namespace {
 // Struct_1401885a0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401885a0_owner {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int aliasID;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1401885a0_owner) == 0x20, "Struct_1401885a0_owner layout");
@@ -187,9 +187,9 @@ static_assert(sizeof(Struct_1401888b0_entry) == 0x20, "Struct_1401888b0_entry la
 namespace {
 // Struct_1401879d0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401879d0_list {
-    void* unk00;  // 00
+    void* packages;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int packageCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     unsigned char _pad_18[0xC4];
     signed char unkDC;  // DC
@@ -200,8 +200,8 @@ static_assert(sizeof(Struct_1401879d0_list) == 0xE0, "Struct_1401879d0_list layo
 namespace {
 // Struct_1401885a0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401885a0_entry {
-    unsigned long long unk00;           // 00
-    Struct_1401885a0_owner* unk08;      // 08
+    unsigned long long quest;           // 00  src: GUESS (medium)
+    Struct_1401885a0_owner* alias;      // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401885a0_entry) == 0x10, "Struct_1401885a0_entry layout");
 }
@@ -559,9 +559,9 @@ long long ExtraAliasInstanceArray::FindCurrentPackage(Actor* actor /* src: GUESS
                 list = alias->list;
                 if (list) {
                     slot = 0;
-                    if (list->unk10) {
+                    if (list->packageCount) {
                         while (1) {
-                            pkg = (TESPackage*)((char**)list->unk00)[(long long)slot];
+                            pkg = (TESPackage*)((char**)list->packages)[(long long)slot];
                             if (pkg) {
                                 if (pkg->QualifyAsCurrentPackage(actor)) {
                                     match = pkg;
@@ -570,7 +570,7 @@ long long ExtraAliasInstanceArray::FindCurrentPackage(Actor* actor /* src: GUESS
                             }
                             ++slot;
                             list = alias->list;
-                            if (slot >= (unsigned int)list->unk10)
+                            if (slot >= (unsigned int)list->packageCount)
                                 goto LABEL_8;
                         }
                     }
@@ -602,7 +602,7 @@ long long ExtraAliasInstanceArray::FindSpectatorOverrideInteruptPackage(Actor* t
     do {
         Opaque_140187ab0_entry* entry = (Opaque_140187ab0_entry*)(*(char***)&this->aliases.data)[idx];  // src: GUESS (medium) (current form list entry)
         if (entry != 0) {
-            long long key = ((Struct_140187ab0_entry*)entry)->unk08;  // src: GUESS (medium) (form id of the entry)
+            long long key = ((Struct_140187ab0_entry*)entry)->alias;  // src: GUESS (medium) (form id of the entry)
             unsigned bucketHash;  // src: GUESS (medium) (hash of the form id, used as bucket index)
             BSCRC32_CRC_8Bytes(&bucketHash, key);
             FNode* node;  // src: GUESS (medium) (current node in the bucket chain)
@@ -611,7 +611,7 @@ long long ExtraAliasInstanceArray::FindSpectatorOverrideInteruptPackage(Actor* t
                 do {
                     if (node->key == key) {
                         if (node->value != 0) {
-                            result = ((Struct_140187ab0_entry*)entry)->unk08;
+                            result = ((Struct_140187ab0_entry*)entry)->alias;
                             Opaque_140187ab0_record* record = 0;  // src: GUESS (medium) (record found for the resolved id)
                             BSCRC32_CRC_8Bytes(&bucketHash, result);
                             FNode* probe;  // src: GUESS (medium) (node walked during the second lookup)
@@ -625,7 +625,7 @@ long long ExtraAliasInstanceArray::FindSpectatorOverrideInteruptPackage(Actor* t
                                     probe = probe->next;
                                 } while (probe != (FNode*)PTR_DAT_14209a4e0);
                             }
-                            result = (long long)ctx->ComputePackage(target, (BGSListForm*)(((Struct_140187ab0_value*)record)->unk08));
+                            result = (long long)ctx->ComputePackage(target, (BGSListForm*)(((Struct_140187ab0_value*)record)->packageList));
                             if (result != 0)
                                 return result;
                         }
@@ -800,11 +800,11 @@ void ExtraAliasInstanceArray::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (med
         unsigned remaining = count;  // src: GUESS (high)
         do {
             Struct_1401885a0_entry* entry = (Struct_1401885a0_entry*)*(char**)(*entries + offset);  // src: GUESS (low)
-            buf->WriteTag3(entry->unk00);
-            Struct_1401885a0_owner* owner = entry->unk08;  // src: GUESS (low)
+            buf->WriteTag3(entry->quest);
+            Struct_1401885a0_owner* owner = entry->alias;  // src: GUESS (low)
             unsigned value;  // src: GUESS (low)
             if (owner)
-                value = owner->unk18;
+                value = owner->aliasID;
             else
                 value = 0xFFFFFFFFu;
             unsigned id = value;  // src: GUESS (low)

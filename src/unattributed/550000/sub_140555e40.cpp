@@ -7,8 +7,8 @@ namespace {
 // Struct_140555e40_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140555e40_entry {
     unsigned char _pad_0[0x108];
-    void* unk108;                       // 108
-    unsigned int unk110;                // 110
+    void* buffer;                       // 108  src: GUESS (medium)
+    unsigned int length;                // 110  src: GUESS (medium)
     unsigned char _pad_114[0x4];
 };
 static_assert(sizeof(Struct_140555e40_entry) == 0x118, "Struct_140555e40_entry layout");
@@ -18,7 +18,7 @@ namespace {
 // Struct_140555e40_nameSource: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140555e40_nameSource {
     unsigned char _pad_0[0x108];
-    void* unk108;  // 108
+    void* name;  // 108  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140555e40_nameSource) == 0x110, "Struct_140555e40_nameSource layout");
 }
@@ -42,11 +42,11 @@ extern "C" unsigned sub_140555e40(clib::BSScrapArray<void>* self /* src: GUESS (
         if (allocIndex != 0xFFFFFFFFu) {
             // Slot is 0x118 bytes; zero the two header fields before initialising the name.
             Struct_140555e40_entry* entry = &((Struct_140555e40_entry*)self->data)[(unsigned long long)allocIndex];  // src: GUESS (medium)
-            entry->unk108 = 0;
-            entry->unk110 = 0;
+            entry->buffer = 0;
+            entry->length = 0;
             const char* src = str_Empty_19;  // src: GUESS (medium)
-            if (nameSource->unk108)
-                src = (char*)nameSource->unk108;
+            if (nameSource->name)
+                src = (char*)nameSource->name;
             BSString_Assign_9ebc0(entry, src, 0);
         }
     } catch (...) {

@@ -20,7 +20,7 @@ namespace {
 // Struct_14134bcf0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14134bcf0_a1 {
     unsigned char _pad_0[0x23028];
-    char* unk23028;  // 23028
+    char* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14134bcf0_a1) == 0x23030, "Struct_14134bcf0_a1 layout");
 }
@@ -132,13 +132,13 @@ extern "C" void** sub_14134bcf0(Struct_14134bcf0_a1* self /* src: GUESS (medium)
                 (*(void (**)(char*, char*))(*(long long*)self + 0x30))((char*)self, err.str);
                 (*(void (**)(char*, void**, long long))(*(long long*)self + 0x20))((char*)self, out, mediaError);
             } else {
-                Struct_14134bcf0_v8* unk23028 = (Struct_14134bcf0_v8*)self->unk23028;
+                Struct_14134bcf0_v8* unk23028 = (Struct_14134bcf0_v8*)self->callback;
                 sub_14134b7b0(&unk23028->uploadStatus, &fullObj);
                 bnet_FixedString_assign_4b6e0((char*)&unk23028->detailText, (char*)&fullObj.sub);
                 unk23028->hasUploadStatus = 1;
-                ((Struct_14134bcf0_unk23028*)self->unk23028)->unk670 = 0;
-                void* operation = self->unk23028;
-                self->unk23028 = nullptr;
+                ((Struct_14134bcf0_unk23028*)self->callback)->unk670 = 0;
+                void* operation = self->callback;
+                self->callback = nullptr;
                 out[0] = operation;
                 out[1] = (void*)bnet_DeleteObject_09e30;
             }

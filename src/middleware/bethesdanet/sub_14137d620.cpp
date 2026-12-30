@@ -11,10 +11,10 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void* sub_14137d620(Struct_14134b620* self, char flags) {
     try {
         self->unk00 = bnet_Messages_ListRequest_Base_vftable;
-        void (*fn)(void*) = *(void (**)(void*))(&self->releaseFunction);
+        void (*fn)(void*) = *(void (**)(void*))(&self->callbackDeleter);
         if (fn)
-            fn(self->ownedResource);
-        self->ownedResource = 0;
+            fn(self->callback);
+        self->callback = 0;
         bnet_TextBuffers_Clear((void**)&self->textBuffers);
         bnet_Request_dtor_283c0((char*)self);
         if (flags & 1)

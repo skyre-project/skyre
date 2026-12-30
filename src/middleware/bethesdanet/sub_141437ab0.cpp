@@ -8,7 +8,7 @@ namespace {
 struct Struct_141437ab0_self {
     char* unk00;  // 00
     unsigned char _pad_8[0x21FB0];
-    unsigned char unk21FB8[0x8];  // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned char jsonWriter[0x8];  // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141437ab0_self) == 0x21FC0, "Struct_141437ab0_self layout");
 }
@@ -53,18 +53,18 @@ extern "C" unsigned long long* sub_141437ab0(unsigned long long* object /* src: 
     sub_1413d70e0((char*)self, user);
     if (token)
         bnet_Request_AddHeader_d4890((long long)object, token);
-    JsonWriter_BeginObject((char*)&self->unk21FB8);
+    JsonWriter_BeginObject((char*)&self->jsonWriter);
     void* platformName = GetPlatformName_18980(account->platform);
-    JsonWriter_WriteTextMember(&self->unk21FB8, str_scheme, platformName);
+    JsonWriter_WriteTextMember(&self->jsonWriter, str_scheme, platformName);
     void* unk10 = account->token;
     if (account->tokenOwner == unk10)
         unk10 = &account->inlineToken;
-    JsonWriter_WriteTextMember(&self->unk21FB8, str_token, unk10);
+    JsonWriter_WriteTextMember(&self->jsonWriter, str_token, unk10);
     if (provider[4]) {
         void* providerName = ((void* (*)(unsigned int)) & bnet_GetLanguageTag_Thunk)(*providerPtr);
-        JsonWriter_WriteTextMember(&self->unk21FB8, str_language, providerName);
+        JsonWriter_WriteTextMember(&self->jsonWriter, str_language, providerName);
     }
-    JsonWriter_EndObject((Q*)&self->unk21FB8);
+    JsonWriter_EndObject((Q*)&self->jsonWriter);
     if (provider[4])
         provider[4] = 0;
     return object;

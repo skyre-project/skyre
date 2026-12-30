@@ -5,18 +5,18 @@
 namespace {
 // Struct_14124aa60_records_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14124aa60_records_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char point[0xC];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14124aa60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14124aa60_self {
-    unsigned int unk00;  // 00
+    unsigned int capacityFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* records;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x70];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14124aa60_self) == 0x88, "Struct_14124aa60_self layout");
 }
@@ -35,12 +35,12 @@ extern "C" unsigned sub_14124aa60(Struct_14124aa60_self* self /* src: GUESS (hig
     allocator.self = self;
     unsigned slotIndex;  // src: GUESS (medium)
     try {
-        slotIndex = BSTArrayBase_AddUninitialized(&self->unk80, &allocator, self->unk00 & 0x7FFFFFFFu, 0xCu);
+        slotIndex = BSTArrayBase_AddUninitialized(&self->count, &allocator, self->capacityFlags & 0x7FFFFFFFu, 0xCu);
     } catch (...) { throw; }
     if (slotIndex != 0xFFFFFFFFu) {
         char* records;  // src: GUESS (medium)
         // high bit of the count word selects inline storage vs. heap pointer
-        if ((int)self->unk00 >= 0)
+        if ((int)self->capacityFlags >= 0)
             records = (char*)self->records;
         else
             records = (char*)&self->records;

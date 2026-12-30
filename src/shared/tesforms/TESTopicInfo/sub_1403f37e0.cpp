@@ -10,7 +10,7 @@ namespace {
 // Struct_1403f37e0_entry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1403f37e0_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
 };
 static_assert(sizeof(Struct_1403f37e0_entry) == 0x18, "Struct_1403f37e0_entry layout");
@@ -20,7 +20,7 @@ namespace {
 // Struct_1403f37e0_container: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403f37e0_container {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char capacity[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f37e0_container) == 0x8, "Struct_1403f37e0_container layout");
 }
@@ -41,9 +41,9 @@ extern "C" __int64 sub_1403f37e0(clib::BSTScatterTableBody* container /* src: GU
             Struct_1403f37e0_entry* entry = (Struct_1403f37e0_entry*)(entries + 8);  // src: GUESS (medium) first entry's payload slot
             do {
                 --count;
-                if (entry->unk08) {
+                if (entry->next) {
                     destroyEntry(entries, (char*)entry);
-                    entry->unk08 = 0;
+                    entry->next = 0;
                     BSFixedString_Release(entry);
                 }
                 entries += 0x18;
@@ -63,7 +63,7 @@ extern "C" __int64 sub_1403f37e0(clib::BSTScatterTableBody* container /* src: GU
         container->free = count;
         container->good = count;
     } else {
-        *(long long*)((Struct_1403f37e0_container*)container)->unk04 = 0;
+        *(long long*)((Struct_1403f37e0_container*)container)->capacity = 0;
         container->good = 0;
     }
     return result;

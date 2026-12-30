@@ -9,7 +9,7 @@ namespace {
 // Struct_141372c80_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141372c80_a1 {
     unsigned char _pad_0[0x21FB8];
-    unsigned char unk21FB8[0x8];  // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned char jsonWriter[0x8];  // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141372c80_a1) == 0x21FC0, "Struct_141372c80_a1 layout");
 }
@@ -77,7 +77,7 @@ uint64_t* UGCModsPurchaseRequest::Construct_141372c80(void* a2__p, uint64_t* ent
     bnet_Request_ctor_d39a0(owner, 10, "/ugcmods/v2/purchase", 1, 0, 0);
     *owner = (uint64_t)vtbl_141afa730;
 
-    char* body = (char*)((Struct_141372c80_a1*)owner)->unk21FB8;
+    char* body = (char*)((Struct_141372c80_a1*)owner)->jsonWriter;
     JsonWriter_ctor_ffec0(body);
 
     owner[0x4605] = handler[0];

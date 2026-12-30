@@ -345,9 +345,9 @@ namespace {
 // Struct_140165ad0_found: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140165ad0_found {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refHandles;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    long long unk18;  // 18
+    long long nextNode;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140165ad0_found) == 0x20, "Struct_140165ad0_found layout");
 }
@@ -403,7 +403,7 @@ namespace {
 // Struct_14016af70_found: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14016af70_found {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* data;  // 10  src: GUESS (low) (field of ExtraOcclusionPlaneRefData)
 };
 static_assert(sizeof(Struct_14016af70_found) == 0x18, "Struct_14016af70_found layout");
 }
@@ -1635,8 +1635,8 @@ void ExtraDataList::RemoveEnableStateChild(unsigned* requestFlags /* src: GUESS 
     if (*requestFlags) {
         Struct_140165ad0_found* found = (Struct_140165ad0_found*)((BSExtraData * (*)(void* param_1, unsigned long long param_2)) BaseExtraList_GetExtraByType)(self, 0x37);  // src: GUESS (medium)
         if (found) {
-            BSSimpleList_BSPointerHandle_TESObjectREFR_Remove((char*)&found->unk10, requestFlags, 0, 0);
-            if (!found->unk18 && !found->unk10) {
+            BSSimpleList_BSPointerHandle_TESObjectREFR_Remove((char*)&found->refHandles, requestFlags, 0, 0);
+            if (!found->nextNode && !found->refHandles) {
                 ExtraDataList_RemoveExtra(self, found, true);
             }
         }
@@ -1710,7 +1710,7 @@ unsigned long long ExtraDataList::SetLinkedPlaneRef(int* value /* src: GUESS (me
     }
     unsigned long long found = (unsigned long long)((BSExtraData * (*)(void* param_1, unsigned long long param_2)) BaseExtraList_GetExtraByType)((void*)refr, 0x72);  // src: GUESS (medium)
     if (found) {
-        int* slotBlock = (int*)((Struct_14016af70_found*)found)->unk10;  // src: GUESS (medium) [retyped slotBlock -> int*: GUESS (confidence: low), read off the code]
+        int* slotBlock = (int*)((Struct_14016af70_found*)found)->data;  // src: GUESS (medium) [retyped slotBlock -> int*: GUESS (confidence: low), read off the code]
         if (slotBlock) {
             found = (unsigned int)*value;
             ((int*)slotBlock)[index] = found;

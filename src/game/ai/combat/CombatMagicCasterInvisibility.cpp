@@ -47,7 +47,7 @@ extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 namespace {
 // Struct_14084b0c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14084b0c0_self {
-    void* unk00;                        // 00
+    void* registrationCaster;                        // 00  src: GUESS (medium) (holds the method table that registers this class)
     void* unk08;                        // 08
     void* unk10;                        // 10
     void* unk18;                        // 18
@@ -219,10 +219,10 @@ void* CombatMagicCasterInvisibility::Construct_14084b0c0() {
     int key;  // src: GUESS (medium)
     u64 value;  // src: GUESS (medium)
     key = CombatMagicCasterInvisibility_GetObjectType_509f0(self);
-    self->unk00 = AutoRegisterFactory_int_CombatObject_256_vftable_70;
+    self->registrationCaster = AutoRegisterFactory_int_CombatObject_256_vftable_70;
     value = (u64)self;
     BSScatterTable_Insert_0d6f0((Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), &key, &value);
-    self->unk00 = AutoRegisterCombatObject_CombatMagicCasterInvisibility_vftable;
+    self->registrationCaster = AutoRegisterCombatObject_CombatMagicCasterInvisibility_vftable;
 
     void** slot1 = &self->unk08;  // src: GUESS (medium)
     key = CombatInventoryItemMagicT_GetObjectType_4dd80();
@@ -258,7 +258,7 @@ void* CombatMagicCasterInvisibility::Construct_14084b0c0() {
     value = (u64)slot5;
     BSScatterTable_Insert_0d6f0((Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), &key, &value);
 
-    self->unk00 = AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable;
+    self->registrationCaster = AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable;
     self->unk08 = AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable_AutoRegisterCombatObject;
     self->unk10 = AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable_AutoRegisterCombatObject_2;
     self->unk18 = AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable_AutoRegisterCombatObject_3;

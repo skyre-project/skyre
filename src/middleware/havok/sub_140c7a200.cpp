@@ -7,8 +7,8 @@ namespace {
 // Struct_140c7a200_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c7a200_self_2 {
     unsigned char _pad_0[0x22];
-    unsigned char unk22[0x1F];          // 22  src: SHAPE (embedded object: address only)
-    char unk41;                         // 41
+    unsigned char contactPointIds[0x1F];          // 22  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char numContactPoints;                         // 41  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c7a200_self_2) == 0x42, "Struct_140c7a200_self_2 layout");
 }
@@ -29,14 +29,14 @@ static_assert(sizeof(Struct_140c7a200_self) == 0x48, "Struct_140c7a200_self layo
 extern "C" __int64 sub_140c7a200(hkpBoxBoxAgent* agent /* src: GUESS (medium) */, __int64 collisionCtx /* src: GUESS (medium) */) {
     hkpBoxBoxAgent* self = agent;
     int i = 0;
-    if ((((Struct_140c7a200_self_2*)self)->unk41)) {
-        char* p = (char*)&(*(unsigned char(*)[31])((Struct_140c7a200_self_2*)self)->unk22);
+    if ((((Struct_140c7a200_self_2*)self)->numContactPoints)) {
+        char* p = (char*)&(*(unsigned char(*)[31])((Struct_140c7a200_self_2*)self)->contactPointIds);
         do {
             hkpContactMgr* o = (hkpContactMgr*)self->contactMgr;
             o->removeContactPointImpl(*(unsigned short*)p, (void*)collisionCtx);
             p += 4;
             i++;
-        } while (i < (int)(unsigned char)(((Struct_140c7a200_self_2*)self)->unk41));
+        } while (i < (int)(unsigned char)(((Struct_140c7a200_self_2*)self)->numContactPoints));
     }
     return ((__int64 (*)(hkpBoxBoxAgent*, int))(*(const hkpBoxBoxAgent_vtbl**)self)->__vecDelDtor)(self, 1);
 }

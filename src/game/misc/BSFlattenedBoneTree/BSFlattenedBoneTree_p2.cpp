@@ -22,7 +22,7 @@ namespace {
 // Struct_140ef4a40_unk10_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ef4a40_unk10_el {
     unsigned char unk00[0x10];          // 00
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 }
 
@@ -188,7 +188,7 @@ struct ScatterTable {
 namespace {
 // Struct_140ef4a40_chainNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ef4a40_chainNode {
-    long long unk00;                    // 00
+    long long key;                    // 00  src: GUESS (medium)
     long long index;                    // 08  src: GUESS (low)
     long long next;                    // 10  src: GUESS (medium)
 };
@@ -476,8 +476,8 @@ int BSFlattenedBoneTree::GetBoneIndex(Struct_14069e080* key /* src: GUESS (mediu
     if (bucketArray != 0) {
         unsigned long long bucketIndex = (unsigned long long)(this->boneMap.capacity - 1u & hash[0]);  // src: GUESS (medium) (masked hash index)
         Struct_140ef4a40_chainNode* chainNode = (Struct_140ef4a40_chainNode*)&((Struct_140ef4a40_unk10_el*)bucketArray)[bucketIndex];  // src: GUESS (medium) (current chain node)
-        if (((Struct_140ef4a40_unk10_el*)bucketArray)[bucketIndex].unk10 != 0) {
-            while (chainNode->unk00 != (long long)key->unk00) {
+        if (((Struct_140ef4a40_unk10_el*)bucketArray)[bucketIndex].next != 0) {
+            while (chainNode->key != (long long)key->unk00) {
                 chainNode = (Struct_140ef4a40_chainNode*)chainNode->next;
                 if ((long long*)chainNode == (long long*)this->boneMap.sentinel) return -1;
             }

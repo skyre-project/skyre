@@ -342,7 +342,7 @@ namespace {
 // Struct_1407be8d0_cell: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407be8d0_cell {
     unsigned char _pad_0[0x2A];
-    unsigned char unk2A;  // 2A
+    unsigned char preferredSpeedFlags;  // 2A  src: GUESS (low)
     unsigned char _pad_2B[0x5];
 };
 static_assert(sizeof(Struct_1407be8d0_cell) == 0x30, "Struct_1407be8d0_cell layout");
@@ -1053,15 +1053,15 @@ bool SandBoxActorPackageData::ShouldPickNewProcedure(TESObjectREFR* ref /* src: 
     Struct_1407be8d0_cell* cell = (Struct_1407be8d0_cell*)((GetCellFn)&Actor_GetCurrentPackage_a15c0)((char*)ref);  // src: GUESS (medium)
     if (cell) {
         bool changed = false;  // src: GUESS (medium)
-        if (((unsigned char*)&this->activityFlags)[3] != 0 && !bit_not_set(cell->unk2A, 1)) {
+        if (((unsigned char*)&this->activityFlags)[3] != 0 && !bit_not_set(cell->preferredSpeedFlags, 1)) {
             ((unsigned char*)&this->activityFlags)[3] = 0;
             changed = true;
         }
-        if (((unsigned char*)&this->activityFlags)[1] != 0 && !bit_not_set(cell->unk2A, 0)) {
+        if (((unsigned char*)&this->activityFlags)[1] != 0 && !bit_not_set(cell->preferredSpeedFlags, 0)) {
             ((unsigned char*)&this->activityFlags)[1] = 0;
             changed = true;
         }
-        if (((unsigned char*)&this->activityFlags)[2] != 0 && !bit_not_set(cell->unk2A, 4)) {
+        if (((unsigned char*)&this->activityFlags)[2] != 0 && !bit_not_set(cell->preferredSpeedFlags, 4)) {
             ((unsigned char*)&this->activityFlags)[2] = 0;
             this->nextScanTime = (*(unsigned int*)&appTimer);
             return true;

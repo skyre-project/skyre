@@ -15,9 +15,9 @@ namespace {
 struct Struct_140f20200_self {
     Struct_140f20200_unk00* unk00;  // 00
     unsigned char _pad_8[0x38];
-    void* unk40;  // 40
+    void* collisionObject;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0xD0];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140f20200_self) == 0x128, "Struct_140f20200_self lay
 
 extern "C" char sub_140f20200(void* node /* src: GUESS (low) */, unsigned char recurse /* src: GUESS (low) */) {
     Struct_140f20200_self* self = (Struct_140f20200_self*)node;  // src: GUESS (high)
-    if (self->unk40)
+    if (self->collisionObject)
         return 1;
     if (!recurse)
         return 0;
@@ -39,7 +39,7 @@ extern "C" char sub_140f20200(void* node /* src: GUESS (low) */, unsigned char r
         return 0;
     long long childOffset = 0;  // src: GUESS (low)
     for (;;) {
-        void* child = *(void**)((char*)self->unk118 + childOffset);  // src: GUESS (medium)
+        void* child = *(void**)((char*)self->children + childOffset);  // src: GUESS (medium)
         if (child) {
             if (sub_140f20200(child, recurse))
                 return 1;

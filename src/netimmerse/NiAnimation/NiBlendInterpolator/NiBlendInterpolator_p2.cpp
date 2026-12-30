@@ -19,7 +19,7 @@
 namespace {
 // Struct_140f5b9c0_interpArray_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f5b9c0_interpArray_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char interpolator[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x18];
 };
 static_assert(sizeof(Struct_140f5b9c0_interpArray_el) == 0x20, "Struct_140f5b9c0_interpArray_el layout");
@@ -104,7 +104,7 @@ void* NiBlendInterpolator::LoadBinary(BSStream* stream /* src: GUESS (medium) */
         rd((char*)stream, &this->nextHighSumOfWeights, 4);
         rd((char*)stream, &this->highEaseSpinner, 4);
         for (unsigned char i = 0; i < this->arraySize; ++i) {  // src: GUESS (medium)
-            volatile long** entry = (volatile long**)((Struct_140f5b9c0_interpArray_el*)this->interpArray)[i].unk00;  // src: GUESS (medium)
+            volatile long** entry = (volatile long**)((Struct_140f5b9c0_interpArray_el*)this->interpArray)[i].interpolator;  // src: GUESS (medium)
             volatile NiObject* newObj = NiStream_ResolveLinkID(stream);  // src: GUESS (medium)
             NiRefObject* oldObj = (NiRefObject*)*entry;  // src: GUESS (medium)
             if ((volatile long*)oldObj != (volatile long*)newObj) {

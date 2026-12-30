@@ -44,7 +44,7 @@ namespace {
 // Struct_140f82aa0_xformDst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f82aa0_xformDst {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f82aa0_xformDst) == 0x50, "Struct_140f82aa0_xformDst layout");
 }
@@ -53,9 +53,9 @@ namespace {
 // Struct_140f82aa0_posDst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f82aa0_posDst {
     unsigned char _pad_0[0x6C];
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
+    float translateX;                        // 6C  src: GUESS (medium)
+    float translateY;                        // 70  src: GUESS (medium)
+    float translateZ;                        // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f82aa0_posDst) == 0x78, "Struct_140f82aa0_posDst layout");
 }
@@ -647,7 +647,7 @@ void NiPathController::Update(float* time /* src: GUESS (medium) */) {
         TransformBlock xform;  // src: GUESS (medium)
         NiPathController_CalcRefFrame(this, keyIndex, keyNext, frac, &xform);
         Struct_140f82aa0_xformDst* xformDst = (Struct_140f82aa0_xformDst*)this->target;  // src: GUESS (medium)
-        *(TransformBlock*)xformDst->unk48 = xform;
+        *(TransformBlock*)xformDst->rotation = xform;
     }
 
     NiPosData* block2 = (NiPosData*)this->pathData;  // src: GUESS (low)
@@ -668,9 +668,9 @@ void NiPathController::Update(float* time /* src: GUESS (medium) */) {
     g_NiPathInterpolator_Update_data[arrIdx](frac, keyData + stride2 * keyIndex, keyData + stride2 * keyNext, &outPos);
 
     Struct_140f82aa0_posDst* posDst = (Struct_140f82aa0_posDst*)this->target;  // src: GUESS (medium)
-    posDst->unk6C = outPos.x;
-    posDst->unk70 = outPos.y;
-    posDst->unk74 = outPos.z;
+    posDst->translateX = outPos.x;
+    posDst->translateY = outPos.y;
+    posDst->translateZ = outPos.z;
 }
 
 // sub_140f83160  name: NiPathController::ProcessClone  // src: FO4_PDB (NiPathController::ProcessClone, obj order: same position between paired neighbours, sim 1.00)

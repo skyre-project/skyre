@@ -5,7 +5,7 @@
 namespace {
 // Struct_140cd3230_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd3230_node {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     unsigned long long next;           // 10  src: GUESS (medium)
 };
@@ -18,7 +18,7 @@ struct Struct_140cd3230_self {
     unsigned char _pad_0[0xC];
     unsigned int good;  // 0C
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0xC0];
     unsigned long long buckets;  // E0  src: GUESS (low)
 };
@@ -38,13 +38,13 @@ extern "C" unsigned long long sub_140cd3230(Struct_140cd3230_self* self /* src: 
             // walk the chain; a match ends the loop with its value, reaching the sentinel ends it with 0
             bool found = false;
             do {
-                if (node->unk00 == *key) {
+                if (node->key == *key) {
                     result = node->unk08;  // src: GUESS (low)
                     found = true;
                 } else {
                     node = (Struct_140cd3230_node*)node->next;
                 }
-            } while (!found && node != (Struct_140cd3230_node*)self->unk18);
+            } while (!found && node != (Struct_140cd3230_node*)self->sentinel);
         }
     }
     return result;

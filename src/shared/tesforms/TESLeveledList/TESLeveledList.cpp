@@ -17,9 +17,9 @@
 namespace {
 // Struct_1401ea3a0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401ea3a0_rec {
-    unsigned long long unk00;           // 00
-    unsigned char unk08[0x2];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk0A[0x6];           // 0A  src: SHAPE (embedded object: address only)
+    unsigned long long form;           // 00  src: GUESS (medium)
+    unsigned char count[0x2];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char level[0x6];           // 0A  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401ea3a0_rec) == 0x10, "Struct_1401ea3a0_rec layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1401ea3a0_stream: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401ea3a0_stream {
     unsigned char _pad_0[0x1B];
-    unsigned char unk1B[0x5];  // 1B  src: SHAPE (embedded object: address only)
+    unsigned char saveFlags[0x5];  // 1B  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401ea3a0_stream) == 0x20, "Struct_1401ea3a0_stream layout");
 }
@@ -347,15 +347,15 @@ void TESLeveledList::AddScriptAddedLeveledObject(TESForm* form /* src: GUESS (hi
 void TESLeveledList::SaveGame(char* stream /* src: GUESS (medium) */) {
     SKD_FN(1401ea3a0);
     // Only save entries when the stream's flag at +0x1b has its sign bit set.
-    if (*(int*)((Struct_1401ea3a0_stream*)stream)->unk1B < 0) {
+    if (*(int*)((Struct_1401ea3a0_stream*)stream)->saveFlags < 0) {
         BGSSaveGameBuffer_SaveDataEndian(stream, &this->scriptAddedCount, 1, 1, 0);
         unsigned int i = 0;  // src: GUESS (high)
         if ((char)this->scriptAddedCount != 0) {
             do {
                 Struct_1401ea3a0_rec* rec = (Struct_1401ea3a0_rec*)((char**)this->scriptAddedEntries)[i];  // src: GUESS (medium)
-                BGSSaveGameBuffer_SaveFormID_39b00(stream, rec->unk00, 0);
-                BGSSaveGameBuffer_SaveDataEndian(stream, &rec->unk0A, 2, 2, 0);
-                BGSSaveGameBuffer_SaveDataEndian(stream, &rec->unk08, 2, 2, 0);
+                BGSSaveGameBuffer_SaveFormID_39b00(stream, rec->form, 0);
+                BGSSaveGameBuffer_SaveDataEndian(stream, &rec->level, 2, 2, 0);
+                BGSSaveGameBuffer_SaveDataEndian(stream, &rec->count, 2, 2, 0);
                 i = i + 1;
             } while (i < (unsigned int)this->scriptAddedCount);
         }

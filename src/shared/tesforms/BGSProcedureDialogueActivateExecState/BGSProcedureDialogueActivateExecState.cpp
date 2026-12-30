@@ -58,9 +58,9 @@ namespace {
 // Struct_1404634d0_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404634d0_mgr {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x180];
     char* table;  // 1A0  src: GUESS (low)
 };
@@ -524,11 +524,11 @@ void BGSProcedureDialogueActivateExecState::LoadGame(BGSLoadGameBuffer* stream /
         BSCRC32_CRC_8Bytes(&hash1, waitKey.data);
         char* table = mgr->table;  // src: GUESS (medium)
         if (table) {
-            u64* entry = (u64*)(table + 0x18ULL * (hash1 & (mgr->unk0C - 1)));  // src: GUESS (medium)
+            u64* entry = (u64*)(table + 0x18ULL * (hash1 & (mgr->capacity - 1)));  // src: GUESS (medium)
             if (entry[2]) {
                 while (entry[0] != waitKey.data) {
                     entry = (u64*)entry[2];
-                    if (entry == (u64*)mgr->unk18)
+                    if (entry == (u64*)mgr->sentinel)
                         goto done1;
                 }
                 void* fac = (void*)entry[1];  // src: GUESS (medium)
@@ -551,11 +551,11 @@ void BGSProcedureDialogueActivateExecState::LoadGame(BGSLoadGameBuffer* stream /
         BSCRC32_CRC_8Bytes(&hash2, targetKey.data);
         char* table = mgr->table;  // src: GUESS (medium)
         if (table) {
-            u64* entry = (u64*)(table + 0x18ULL * (hash2 & (mgr->unk0C - 1)));  // src: GUESS (medium)
+            u64* entry = (u64*)(table + 0x18ULL * (hash2 & (mgr->capacity - 1)));  // src: GUESS (medium)
             if (entry[2]) {
                 while (entry[0] != targetKey.data) {
                     entry = (u64*)entry[2];
-                    if (entry == (u64*)mgr->unk18)
+                    if (entry == (u64*)mgr->sentinel)
                         goto done2;
                 }
                 void* fac = (void*)entry[1];  // src: GUESS (medium)

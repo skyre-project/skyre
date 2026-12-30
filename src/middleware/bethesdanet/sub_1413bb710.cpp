@@ -15,8 +15,8 @@ namespace {
 // Struct_1413bb710_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413bb710_a1 {
     unsigned char _pad_0[0x23028];
-    long long unk23028;                 // 23028
-    long long unk23030;                 // 23030
+    long long callback;                 // 23028  src: GUESS (medium)
+    long long callbackDeleter;                 // 23030  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413bb710_a1) == 0x23038, "Struct_1413bb710_a1 layout");
 }
@@ -31,11 +31,11 @@ extern "C" void* sub_1413bb710(Struct_1413bb710_a1* self /* src: GUESS (medium) 
     if (bnet_HttpResponse_HasError((char*)object)) {
         (*(void (**)(char*, long long*, long long))(*(char**)self + 0x20))((char*)self, out, unk1E30);
     } else {
-        ((Struct_1413bb710_unk23028*)self->unk23028)->errorKey = unk1E30;
-        out[0] = self->unk23028;
-        out[1] = self->unk23030;
-        self->unk23028 = 0;
-        self->unk23030 = 0;
+        ((Struct_1413bb710_unk23028*)self->callback)->errorKey = unk1E30;
+        out[0] = self->callback;
+        out[1] = self->callbackDeleter;
+        self->callback = 0;
+        self->callbackDeleter = 0;
     }
     return out;
 }

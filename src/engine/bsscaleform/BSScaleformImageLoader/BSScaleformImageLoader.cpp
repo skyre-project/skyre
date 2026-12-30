@@ -66,8 +66,8 @@ namespace {
 // Struct_141173430_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141173430_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char textureMap[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char refCountMap[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141173430_self) == 0x28, "Struct_141173430_self layout");
 }
@@ -477,11 +477,11 @@ long long BSScaleformImageLoader::RemoveTexture(char* name /* src: GUESS (low) *
         BSCRC32_GenerateCRC_e2240(&key, (const char*)resolved, 0);  // src: GUESS (low)
         RefSlot slot = {0, 0, 0};  // src: GUESS (medium) — refcounted entry out-param
         char flag;  // src: GUESS (low) — out flag for sub_1411736b0
-        if (BSScaleformImageLoader_FindTexture((clib::BSTScatterTable*)&self->unk18, &key, &slot)) {
+        if (BSScaleformImageLoader_FindTexture((clib::BSTScatterTable*)&self->textureMap, &key, &slot)) {
             if (--slot.n == 0)
-                BSTHashMap_Erase_73ef0((char*)&self->unk20, &key);
+                BSTHashMap_Erase_73ef0((char*)&self->refCountMap, &key);
             else
-                resolved = ((long long (*)(char* self, unsigned* key, void* out, char* flag))BSTScatterTable_InsertOrAssign_736b0)((char*)&self->unk20, &key, &slot, &flag);  // src: GUESS (low)
+                resolved = ((long long (*)(char* self, unsigned* key, void* out, char* flag))BSTScatterTable_InsertOrAssign_736b0)((char*)&self->refCountMap, &key, &slot, &flag);  // src: GUESS (low)
         }
         if (slot.p) {
             resolved = (unsigned int)_InterlockedExchangeAdd((volatile long*)(slot.p + 8), -1);

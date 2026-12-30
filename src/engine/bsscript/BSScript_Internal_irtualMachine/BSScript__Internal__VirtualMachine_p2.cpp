@@ -61,7 +61,7 @@ namespace {
 // Struct_1414b40e0_v26_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1414b40e0_v26_p {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414b40e0_v26_p) == 0x10, "Struct_1414b40e0_v26_p layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_1414b1a80_vm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414b1a80_vm {
     unsigned char _pad_0[0xC0];
-    unsigned int unkC0;  // C0
+    unsigned int lock;  // C0  src: GUESS (medium)
     unsigned char _pad_C4[0x9C];
     unsigned char unk160[0x8];  // 160  src: SHAPE (embedded object: address only)
 };
@@ -91,7 +91,7 @@ namespace {
 // Struct_1414b1a80_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414b1a80_it {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414b1a80_it) == 0x10, "Struct_1414b1a80_it layout");
 }
@@ -138,7 +138,7 @@ namespace {
 // Struct_1414b40e0_boundObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414b40e0_boundObj {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* typeInfo;                        // 08  src: GUESS (medium)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1414b40e0_boundObj) == 0x18, "Struct_1414b40e0_boundObj layout");
@@ -668,7 +668,7 @@ void BSScript__Internal__VirtualMachine::CalculateFullReloadList_1414b1a80(char*
         } arg;
         arg.set = (char*)&loc.pad0;
         Struct_1414b1a80_vm* vm = (Struct_1414b1a80_vm*)loc.vm;
-        arg.lock = &vm->unkC0;
+        arg.lock = &vm->lock;
         BSRecursiveLock_Lock(arg.lock, 0);
         BSScript_Internal_VirtualMachine_RegisterReloadEntries((char*)&vm->unk160, &arg.set);
         UnlockSpinLock(arg.lock);
@@ -684,7 +684,7 @@ void BSScript__Internal__VirtualMachine::CalculateFullReloadList_1414b1a80(char*
         do {
             if ((char*)it >= end)
                 break;
-            if (it->unk08 != 0)
+            if (it->next != 0)
                 found = true;
             else
                 ++it;
@@ -697,7 +697,7 @@ void BSScript__Internal__VirtualMachine::CalculateFullReloadList_1414b1a80(char*
         BSScript_Internal_VirtualMachine_CollectReloadDependencies((void**)&loc, (unsigned long long*)it);
         do {
             ++it;
-        } while ((char*)it < end && it->unk08 == 0);
+        } while ((char*)it < end && it->next == 0);
     }
 }
 
@@ -897,7 +897,7 @@ unsigned int BSScript__Internal__VirtualMachine::DispatchMethodCall(long long* s
     Struct_1414b40e0_boundObj* boundObj = (Struct_1414b40e0_boundObj*)*src;  // src: GUESS (medium)
     if (boundObj) {
         TypeInfoPtr receiver;
-        volatile long* refCount = (volatile long*)boundObj->unk08;
+        volatile long* refCount = (volatile long*)boundObj->typeInfo;
         if (refCount) {
             _InterlockedIncrement(refCount);
             receiver.p = refCount;
@@ -943,7 +943,7 @@ unsigned int BSScript__Internal__VirtualMachine::DispatchMethodCall(long long* s
                                 0x400,
                                 "error: Unable to call member function %s on object %s due to stack creation failure or queue full, call ignored.",
                                 *funcName,
-                                ((Struct_1414b40e0_v26_p*)receiver.p)->unk08);
+                                ((Struct_1414b40e0_v26_p*)receiver.p)->name);
                             BSScript_ErrorLogger_PostError_99d90((char*)this->errorLogger, buffer, 2);
                             this->CleanupStackRequest((char*)stk);
                         }

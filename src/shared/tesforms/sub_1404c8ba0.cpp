@@ -5,9 +5,9 @@ namespace {
 // Struct_1404c8ba0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404c8ba0_self {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long buffer;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1404c8ba0_self) == 0x20, "Struct_1404c8ba0_self layout");
@@ -18,11 +18,11 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 
 extern "C" void sub_1404c8ba0(Struct_1404c8ba0_self* self /* src: GUESS (low) */) {
     try {
-        char* slot = (char*)&self->unk18;  // src: GUESS (medium) field at +0x18 passed to callee
-        if (self->unk08) {
+        char* slot = (char*)&self->count;  // src: GUESS (medium) field at +0x18 passed to callee
+        if (self->buffer) {
             // Non-null count at +8: release the array and reset the field at +0x18.
             BSScrapArrayAllocator_Deallocate(self);
-            self->unk18 = 0;
+            self->count = 0;
         }
         BSTArrayBase_dtor_e0ca0(slot);
     } catch (...) {

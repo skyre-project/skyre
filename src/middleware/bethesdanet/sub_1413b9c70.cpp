@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_1413b9c70_state) == 0x2C8, "Struct_1413b9c70_state l
 // Struct_1413b9c70_holder: the object passed in, only its pointer at +0x23028 is used; src: SHAPE (class not known)
 struct Struct_1413b9c70_holder {
     unsigned char _pad_0[0x23028];
-    Struct_1413b9c70_state* state;  // 23028
+    Struct_1413b9c70_state* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413b9c70_holder) == 0x23030, "Struct_1413b9c70_holder layout");
 
@@ -35,7 +35,7 @@ static __forceinline void ClearText(Struct_1413b9c70_text* text) {
 extern "C" void FixedString_Append_28a50(char* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */);  // 141328a50
 
 extern "C" void sub_1413b9c70(Struct_1413b9c70_holder* self /* src: GUESS (high) */, const char* message /* src: GUESS (high) */) {
-    Struct_1413b9c70_state* state = self->state;
+    Struct_1413b9c70_state* state = self->callback;
     if (state->text.length != 0)
         return;
     ClearText(&state->text);

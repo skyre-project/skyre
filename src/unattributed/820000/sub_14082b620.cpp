@@ -7,7 +7,7 @@ namespace {
 // Struct_14082b620_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14082b620_entries {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14082b620_entries) == 0x10, "Struct_14082b620_entries layout");
 }
@@ -32,9 +32,9 @@ extern "C" void sub_14082b620(clib::BSTScatterTableBody* self) {
         if (count) {
             do {
                 --count;
-                if (entries->unk08) {
+                if (entries->next) {
                     ((void (*)(void*, void*))EmptyFunction_2bff0)(entries, entries);
-                    entries->unk08 = 0;
+                    entries->next = 0;
                 }
                 ++entries;
             } while (count);

@@ -31,8 +31,8 @@ namespace {
 struct Struct_140f3d580_bvArray {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int capacity;                 // 10  src: GUESS (low)
+    unsigned int growBy;                 // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f3d580_bvArray) == 0x18, "Struct_140f3d580_bvArray layout");
 }
@@ -172,9 +172,9 @@ namespace {
 // Struct_140f3dcc0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f3dcc0_list {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* volumes;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x2];
-    unsigned short unk1A;  // 1A
+    unsigned short volumeCount;  // 1A  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     unsigned int index;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
@@ -215,9 +215,9 @@ namespace {
 // Struct_140f3de30_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f3de30_base {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* volumes;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x2];
-    unsigned short unk1A;  // 1A
+    unsigned short volumeCount;  // 1A  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     unsigned int index;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
@@ -247,9 +247,9 @@ namespace {
 // Struct_140f3e0f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f3e0f0_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* volumes;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x2];
-    unsigned short unk1A;  // 1A
+    unsigned short volumeCount;  // 1A  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     unsigned int index;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
@@ -290,8 +290,8 @@ NiUnionBV* NiUnionBV::Construct() {
     // embedded array lives at this+8; its vtable is written before and after the fields
     Struct_140f3d580_bvArray* bvArray = (Struct_140f3d580_bvArray*)&this->boundingVolume;  // src: GUESS (medium)
     bvArray->unk00 = vtbl_141a512c0;
-    bvArray->unk10 = 2;
-    bvArray->unk14 = 0x10000;
+    bvArray->capacity = 2;
+    bvArray->growBy = 0x10000;
     this->boundingVolume.data = (void*)crt_NiMalloc(0x10);
     bvArray->unk00 = vtbl_141a512d0;
     this->whichObjectIntersect = 0;
@@ -483,16 +483,16 @@ char NiUnionBV::UnionOtherTestIntersect(float x /* src: GUESS (low) */, void* li
     Opaque_140f3dcc0_filter* filter /* src: GUESS (low) */ = (Opaque_140f3dcc0_filter*)filter__p;
     Opaque_140f3dcc0_extra* extra /* src: GUESS (low) */ = (Opaque_140f3dcc0_extra*)extra__p;  // src: GUESS (confidence: low) (read off the code: ctx -> NiBoundingVolume)
     unsigned int index = 0;  // src: GUESS (medium)
-    if (index >= list->unk1A)
+    if (index >= list->volumeCount)
         return 0;
     do {
         // Callee tests each array entry against the search key; first match wins.
-        if (NiBoundingVolume_TestIntersect(x, *(void**)((char*)list->unk10 + index * 8), filter, ctx, extra)) {
+        if (NiBoundingVolume_TestIntersect(x, *(void**)((char*)list->volumes + index * 8), filter, ctx, extra)) {
             list->index = index;
             return 1;
         }
         index = index + 1;
-    } while (index < list->unk1A);
+    } while (index < list->volumeCount);
     return 0;
 }
 
@@ -534,15 +534,15 @@ char NiUnionBV::UnionTriTestIntersect(float query /* src: GUESS (low) */, void* 
     Opaque_140f3de30_arg7* queryFar /* src: GUESS (low) */ = (Opaque_140f3de30_arg7*)arg7__p;
     Struct_140f3de30_base* base = self;  // src: GUESS (medium) byte view of the object for field offsets
     unsigned index = 0;  // src: GUESS (medium) loop index over the pointer array
-    if (!base->unk1A)
+    if (!base->volumeCount)
         return 0;
     do {
-        if (NiBoundingVolume_TestTriIntersect(query, ((void**)base->unk10)[index], queryPoint, queryRadius, queryNormal, queryNear, queryFar)) {
+        if (NiBoundingVolume_TestTriIntersect(query, ((void**)base->volumes)[index], queryPoint, queryRadius, queryNormal, queryNear, queryFar)) {
             base->index = index;
             return 1;
         }
         index++;
-    } while (index < base->unk1A);
+    } while (index < base->volumeCount);
     return 0;
 }
 
@@ -585,15 +585,15 @@ char NiUnionBV::UnionTriFindIntersect(float f /* src: GUESS (low) */, void* self
     SKD_FN(140f3e0f0);
     Struct_140f3e0f0_self* self /* src: GUESS (medium) */ = (Struct_140f3e0f0_self*)self__p;
     unsigned index = 0;  // src: GUESS (high) loop counter, stored as result on hit
-    if (self->unk1A == 0)
+    if (self->volumeCount == 0)
         return 0;
     do {
-        if (NiBoundingVolume_FindTriIntersect(f, (const NiBoundingVolume*)*(void**)((char*)self->unk10 + 8 * index), (const NiPoint3*)queryPoint, (const NiPoint3*)queryRadius, (const NiPoint3*)queryNormal, (const NiPoint3*)queryNear, (const NiPoint3*)queryFar, (void*)querySpeed, (NiPoint3*)queryOrigin, queryFlag, (NiPoint3*)resultPoint, (NiPoint3*)resultNormal)) {
+        if (NiBoundingVolume_FindTriIntersect(f, (const NiBoundingVolume*)*(void**)((char*)self->volumes + 8 * index), (const NiPoint3*)queryPoint, (const NiPoint3*)queryRadius, (const NiPoint3*)queryNormal, (const NiPoint3*)queryNear, (const NiPoint3*)queryFar, (void*)querySpeed, (NiPoint3*)queryOrigin, queryFlag, (NiPoint3*)resultPoint, (NiPoint3*)resultNormal)) {
             self->index = index;
             return 1;
         }
         index = index + 1;
-    } while (index < self->unk1A);
+    } while (index < self->volumeCount);
     return 0;
 }
 

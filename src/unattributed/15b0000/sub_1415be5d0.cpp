@@ -9,7 +9,7 @@
 namespace {
 // Struct_1415be5d0_arg_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415be5d0_arg_slot {
-    void* unk00;  // 00
+    void* collectionName;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415be5d0_arg_slot) == 0x8, "Struct_1415be5d0_arg_slot layout");
 }
@@ -93,8 +93,8 @@ extern "C" void sub_1415be5d0(Struct_1415be5d0_arg_slot* slot /* src: GUESS (med
     Struct_1415be5d0_arg_slot* arg_slot = slot;  // src: GUESS (medium) (address of slot as 64-bit cell)
     {
         const char* s = str_Empty_19;  // src: GUESS (medium) (lookup key C string, default empty)
-        if (slot->unk00)
-            s = (char*)slot->unk00;
+        if (slot->collectionName)
+            s = (char*)slot->collectionName;
         StdString key(s);  // src: GUESS (medium) (owned copy of the key)
 
         TreeNode* head = (TreeNode*)g_pNode_2;  // src: GUESS (medium) (tree sentinel)
@@ -164,12 +164,12 @@ extern "C" void sub_1415be5d0(Struct_1415be5d0_arg_slot* slot /* src: GUESS (med
         }
     }
 
-    Opaque_1415be5d0_p* p = (Opaque_1415be5d0_p*)slot->unk00;  // src: GUESS (medium) (pointer to release)
+    Opaque_1415be5d0_p* p = (Opaque_1415be5d0_p*)slot->collectionName;  // src: GUESS (medium) (pointer to release)
     if (p) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager::Deallocate
         MemoryManager_Instance_cbuffer.Deallocate(p, false);
-        slot->unk00 = nullptr;
+        slot->collectionName = nullptr;
     }
 }

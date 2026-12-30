@@ -9,7 +9,7 @@ namespace {
 // Struct_1412120f0_lk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412120f0_lk {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int lockCount;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412120f0_lk) == 0x8, "Struct_1412120f0_lk layout");
 }
@@ -48,19 +48,19 @@ extern "C" void sub_1412120f0(BSTEventSource* self, Opaque_1412120f0_event* even
     unsigned tid = GetCurrentThreadId();  // src: GUESS (medium)
     _mm_lfence();
     if (F_(unsigned, lk, 0) == tid) {
-        _InterlockedIncrement((volatile long*)&lk->unk04);
+        _InterlockedIncrement((volatile long*)&lk->lockCount);
     } else {
         unsigned spins = 0;  // src: GUESS (medium)
-        if (_InterlockedCompareExchange((volatile long*)&lk->unk04, 1, 0) != 0) {
+        if (_InterlockedCompareExchange((volatile long*)&lk->lockCount, 1, 0) != 0) {
             _mm_pause();
-            if (_InterlockedCompareExchange((volatile long*)&lk->unk04, 1, 0) != 0) {
+            if (_InterlockedCompareExchange((volatile long*)&lk->lockCount, 1, 0) != 0) {
                 for (;;) {
                     ++spins;
                     unsigned long ms = 0;  // src: GUESS (low)
                     bool got = false;  // src: GUESS (medium)
                     for (;;) {
                         Sleep(ms);
-                        if (_InterlockedCompareExchange((volatile long*)&lk->unk04, 1, 0) == 0) {
+                        if (_InterlockedCompareExchange((volatile long*)&lk->lockCount, 1, 0) == 0) {
                             got = true;
                             break;
                         }

@@ -8,11 +8,11 @@ namespace {
 // Struct_1405ea590_scrap: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ea590_scrap {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* keys;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    void* unk20;                        // 20
+    unsigned char count[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* keepList;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405ea590_scrap) == 0x28, "Struct_1405ea590_scrap layout");
 }
@@ -93,7 +93,7 @@ extern "C" int sub_1405ea590(clib::BSTScatterTableBody* table /* src: GUESS (hig
     do {
         int* val = cur->val;  // src: GUESS (medium) value stored for this key
         int key = cur->key;  // src: GUESS (medium) hash key of the entry
-        Arr* arr = (Arr*)scrap->unk20;  // src: GUESS (medium) scrap item array
+        Arr* arr = (Arr*)scrap->keepList;  // src: GUESS (medium) scrap item array
         if (arr) {
             uint32_t idx = 0xFFFFFFFF;  // src: GUESS (medium) index of match, -1 if none
             uint32_t n = arr->size;  // src: GUESS (medium) number of scrap items
@@ -115,10 +115,10 @@ extern "C" int sub_1405ea590(clib::BSTScatterTableBody* table /* src: GUESS (hig
                 unsigned slot;  // src: GUESS (medium) allocated slot index
                 {
                     ScrapAllocFunctor allocFn(((char*)scrap));  // src: GUESS (low)
-                    slot = BSTArrayBase_AddUninitialized(&scrap->unk18, &allocFn, scrap->unk10, 4);  // src: GUESS (low)
+                    slot = BSTArrayBase_AddUninitialized(&scrap->count, &allocFn, scrap->capacity, 4);  // src: GUESS (low)
                 }
                 if (slot != 0xFFFFFFFF) {
-                    (((int*)scrap->unk08))[slot] = key;
+                    (((int*)scrap->keys))[slot] = key;
                 }
             }
         }

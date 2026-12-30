@@ -58,8 +58,8 @@ struct Struct_140ed6180_self {
     unsigned char _pad_0[0x8];
     unsigned int fileSize;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x14];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    long long unk28;                    // 28
+    unsigned char position[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long buffer;                    // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ed6180_self) == 0x30, "Struct_140ed6180_self layout");
 }
@@ -392,10 +392,10 @@ unsigned BSResource___A0x5f811faa__LooseFileStream::Seek(ptrdiff_t off, int when
     long long* posPtr;  // src: GUESS (medium) pointer to the position field at this+0x20
     long long pos;  // src: GUESS (medium) working file position
     unsigned* baseWord = (unsigned*)((char*)self - 0x10);  // src: GUESS (medium) flags/status word of the base object
-    if (self->unk28 != 0 || (unsigned char)(*baseWord >> 31) != 0) {
+    if (self->buffer != 0 || (unsigned char)(*baseWord >> 31) != 0) {
         // Buffered or async path: position is tracked in memory only.
         unsigned long long fileSize = self->fileSize;  // src: GUESS (medium) high-water size
-        posPtr = (long long*)&self->unk20;
+        posPtr = (long long*)&self->position;
         pos = *posPtr;
         if (whence) {
             int whenceIdx = whence - 1;  // src: GUESS (low) whence index after subtracting SEEK_CUR
@@ -423,7 +423,7 @@ unsigned BSResource___A0x5f811faa__LooseFileStream::Seek(ptrdiff_t off, int when
         } else {
             seekMode = 0;
         }
-        posPtr = (long long*)&self->unk20;
+        posPtr = (long long*)&self->position;
         unsigned merged = BSSystemFile_DoSeek(baseWord, off, seekMode, posPtr) | (*baseWord & 0xA0000000u);  // src: GUESS (medium) seek status merged with flag bits
         *baseWord = merged;
         // Mask off the flag bits so only the status code remains.

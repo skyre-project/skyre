@@ -21,7 +21,7 @@ namespace {
 // Struct_140b05bb0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b05bb0_result {
     unsigned char _pad_0[0x58];
-    Struct_140b05bb0_v7* unk58;  // 58
+    Struct_140b05bb0_v7* attacheeContext;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b05bb0_result) == 0x60, "Struct_140b05bb0_result layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_140b05bb0_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b05bb0_v13 {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* attacherContext;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x28];
     void* attacheeContext;  // 58  src: GUESS (low)
 };
@@ -77,7 +77,7 @@ extern "C" long long sub_140b05bb0(hkbAttachmentModifier* self, Struct_140b05bb0
     if (result) {
         hkpEntity* entity = (hkpEntity*)self->attacheeRB;
         if (entity) {
-            Struct_140b05bb0_v7* unk58 = result->unk58;
+            Struct_140b05bb0_v7* unk58 = result->attacheeContext;
             if (unk58) {
                 char* unk30 = unk58->unk30;
                 if (unk30)
@@ -115,7 +115,7 @@ extern "C" long long sub_140b05bb0(hkbAttachmentModifier* self, Struct_140b05bb0
             k.q = 0;
             hkbSharedEventQueue_Enqueue((char*)hostCtx, &k, attacheeContext, unkB8);
         }
-        char* unk28 = (char*)attachment->unk28;
+        char* unk28 = (char*)attachment->attacherContext;
         if (self->sendToAttacherOnDetach.id != -1) {
             if (unk28) {
                 NotifyKey k;

@@ -5,8 +5,8 @@ namespace {
 // Struct_1405f6bc0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f6bc0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char requestList[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f6bc0_self) == 0x20, "Struct_1405f6bc0_self layout");
 }
@@ -38,11 +38,11 @@ struct CSGuard {
 
 // sub_1405f6bc0: lock CS at this+0x18, call sub_1405fd240(a2, this+8, a3, this+0x10), unlock, clear dword at this+0x38
 extern "C" unsigned char sub_1405f6bc0(Struct_1405f6bc0_self* self /* src: GUESS (high) */, unsigned int flags /* src: GUESS (low) */, Opaque_1405f6bc0_arg* arg /* src: GUESS (low) */) {
-    Struct_1405f6bc0_inner* inner = (Struct_1405f6bc0_inner*)&self->unk08;  // src: GUESS (medium) sub-object at this+8
+    Struct_1405f6bc0_inner* inner = (Struct_1405f6bc0_inner*)&self->requestList;  // src: GUESS (medium) sub-object at this+8
     unsigned char result;  // src: GUESS (medium) return value of sub_1405fd240
     {
         // Serialize the call with the lock at this+0x18
-        CSGuard g((CRITICAL_SECTION*)&self->unk18);  // src: GUESS (low) RAII lock guard
+        CSGuard g((CRITICAL_SECTION*)&self->lock);  // src: GUESS (low) RAII lock guard
         result = BNETRequester_CompleteAndRemoveById(flags, inner, arg, &inner->unk08);
     }
     inner->unk38 = 0;

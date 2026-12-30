@@ -5,9 +5,9 @@
 namespace {
 // Struct_1411d28e0_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d28e0_oldObj {
-    long unk00;                         // 00
+    long refCount;                         // 00  src: GUESS (medium)
     unsigned char unk04[0xE4];          // 04  src: SHAPE (embedded object: address only)
-    unsigned char unkE8[0x8];           // E8  src: SHAPE (embedded object: address only)
+    unsigned char eventName[0x8];           // E8  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411d28e0_oldObj) == 0xF0, "Struct_1411d28e0_oldObj layout");
 }
@@ -16,11 +16,11 @@ extern "C" void EmptyDtor(void* self);  // 141218890
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" volatile long** sub_1411d28e0(volatile long** slot /* src: GUESS (medium) */, volatile long* newObj /* src: GUESS (medium) */) {
     volatile Struct_1411d28e0_oldObj* oldObj = (Struct_1411d28e0_oldObj*)*slot;  // src: GUESS (medium)
-    if (newObj != &oldObj->unk00) {
+    if (newObj != &oldObj->refCount) {
         if (newObj) _InterlockedIncrement(newObj);  // take a reference on the new target
         *slot = newObj;
-        if (oldObj && _InterlockedExchangeAdd(&oldObj->unk00, -1) == 1) {  // last reference dropped
-            BSFixedString_Release((clib::BSFixedString*)&oldObj->unkE8);
+        if (oldObj && _InterlockedExchangeAdd(&oldObj->refCount, -1) == 1) {  // last reference dropped
+            BSFixedString_Release((clib::BSFixedString*)&oldObj->eventName);
             EmptyDtor((char*)&oldObj->unk04);
             operator_delete_sized((void*)oldObj, 0xF8);
         }

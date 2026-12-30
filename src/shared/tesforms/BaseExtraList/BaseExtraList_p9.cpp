@@ -436,7 +436,7 @@ struct Struct_1401738f0_slot {
     unsigned char _pad_0[0x20];
     int unk20;  // 20
     unsigned char _pad_24[0x4];
-    long long unk28;  // 28
+    long long grassTask;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401738f0_slot) == 0x30, "Struct_1401738f0_slot layout");
 }
@@ -899,9 +899,9 @@ void BaseExtraList::ReleaseAndRemoveExtraA7() {
     ((void (*)(volatile unsigned long* lock))BSReadWriteLock_LockForWrite)((volatile unsigned long*)lock);
     Struct_1401738f0_slot* slot = (Struct_1401738f0_slot*)this->GetExtraByType(0xA7ull);  // src: GUESS (medium) entry for slot 0xA7
     if (slot) {
-        long long child = slot->unk28;  // src: GUESS (medium) refcounted child at +0x28
+        long long child = slot->grassTask;  // src: GUESS (medium) refcounted child at +0x28
         if (child) {
-            slot->unk28 = 0;
+            slot->grassTask = 0;
             // refcount release; the last reference runs the child's virtual destructor
             if (_InterlockedExchangeAdd((volatile long*)(child + 8), -1) == 1)
                 ((PolymorphicObject*)child)->DeletingDtor(1);

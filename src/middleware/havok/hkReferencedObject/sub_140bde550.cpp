@@ -24,9 +24,9 @@ namespace {
 // Struct_140bde550_a6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bde550_a6 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int entryCapacity;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char entryCount[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bde550_a6) == 0x20, "Struct_140bde550_a6 layout");
 }
@@ -142,9 +142,9 @@ extern "C" long long sub_140bde550(void* resourceSource /* src: GUESS (medium) *
                 hkbCharacterStringData* stringTable = charData->stringData;
                 if (stringTable) {
                     ScrapGuard sg;
-                    unsigned int* pSize = (unsigned int*)&referencedBehaviors->unk18;
+                    unsigned int* pSize = (unsigned int*)&referencedBehaviors->entryCount;
                     unsigned int req = *pSize + 0x14;
-                    unsigned int cur = referencedBehaviors->unk10;
+                    unsigned int cur = referencedBehaviors->entryCapacity;
                     if (req > cur) {
                         void* functor[2];
                         functor[0] = vtbl_1417efb40;

@@ -7,10 +7,10 @@ namespace {
 // Struct_1416091b0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1416091b0_dst {
     unsigned char _pad_0[0x9C];
-    float unk9C;                        // 9C
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    float alpha;                        // 9C  src: GUESS (medium)
+    float red;                        // A0  src: GUESS (medium)
+    float green;                        // A4  src: GUESS (medium)
+    float blue;                        // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x4];
 };
 static_assert(sizeof(Struct_1416091b0_dst) == 0xB0, "Struct_1416091b0_dst layout");
@@ -25,8 +25,8 @@ __forceinline float ClampUnit(float v) {
 
 extern "C" void sub_1416091b0(Struct_141609050* holder /* src: GUESS (low) */, unsigned int argb /* src: GUESS (medium) */) {
     Struct_1416091b0_dst* dst = (Struct_1416091b0_dst*)holder->background;
-    dst->unk9C = ClampUnit((float)(unsigned char)(argb >> 24) * (1.0f / 255.0f));
-    dst->unkA0 = ClampUnit((float)(unsigned char)(argb >> 16) * (1.0f / 255.0f));
-    dst->unkA4 = ClampUnit((float)(unsigned char)(argb >> 8) * (1.0f / 255.0f));
-    dst->unkA8 = ClampUnit((float)(unsigned char)argb * (1.0f / 255.0f));
+    dst->alpha = ClampUnit((float)(unsigned char)(argb >> 24) * (1.0f / 255.0f));
+    dst->red = ClampUnit((float)(unsigned char)(argb >> 16) * (1.0f / 255.0f));
+    dst->green = ClampUnit((float)(unsigned char)(argb >> 8) * (1.0f / 255.0f));
+    dst->blue = ClampUnit((float)(unsigned char)argb * (1.0f / 255.0f));
 }

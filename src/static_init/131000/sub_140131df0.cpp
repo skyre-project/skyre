@@ -8,7 +8,7 @@ namespace {
 // Struct_140131df0_first: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140131df0_first {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
+    void* impl;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140131df0_first) == 0x40, "Struct_140131df0_first layout");
 }
@@ -46,11 +46,11 @@ extern "C" char* sub_140131df0(void* al, Struct_140131df0_first* first, char* la
   for (; (char*)first != last; ++first) {
     Struct_140131df0_d* d = (Struct_140131df0_d*)g.last;
     d->impl = 0;
-    void** impl = *(void***)&first->unk38;
+    void** impl = *(void***)&first->impl;
     if (impl != 0) {
       if (impl == (void**)first) {
         d->impl = ((void* (*)(void*, void*))(*(void***)impl)[1])(impl, d);
-        impl = *(void***)&first->unk38;
+        impl = *(void***)&first->impl;
         if (impl == 0) {
           g.last += 0x40;
           continue;
@@ -59,7 +59,7 @@ extern "C" char* sub_140131df0(void* al, Struct_140131df0_first* first, char* la
       } else {
         d->impl = impl;
       }
-      first->unk38 = 0;
+      first->impl = 0;
     }
     g.last += 0x40;
   }

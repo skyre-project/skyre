@@ -27,9 +27,9 @@ namespace {
 // Struct_1408f6630_cached: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f6630_cached {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0xA0];          // 28  src: SHAPE (embedded object: address only)
-    unsigned int unkC8;                 // C8
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char refCount[0xA0];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int stateFlags;                 // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f6630_cached) == 0xCC, "Struct_1408f6630_cached layout");
 }
@@ -109,7 +109,7 @@ namespace {
 // Struct_1408f6a70_h: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f6a70_h {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408f6a70_h) == 0x10, "Struct_1408f6a70_h layout");
@@ -118,9 +118,9 @@ namespace {
 // Struct_1408f6a70_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408f6a70_node {
     unsigned char _pad_0[0xA0];
-    unsigned int unkA0;                 // A0
-    unsigned int unkA4;                 // A4
-    unsigned int unkA8;                 // A8
+    unsigned int worldX;                 // A0  src: GUESS (low)
+    unsigned int worldY;                 // A4  src: GUESS (low)
+    unsigned int worldZ;                 // A8  src: GUESS (low)
     unsigned char _pad_AC[0x4];
 };
 static_assert(sizeof(Struct_1408f6a70_node) == 0xB0, "Struct_1408f6a70_node layout");
@@ -149,7 +149,7 @@ extern "C" float DAT_14331c460;
 long long FurnitureCameraState::Begin_1408f6630() {
     SKD_FN(1408f6630);
     Struct_1408f6630_cached* cached = 0;  // src: GUESS (medium) out-param of sub_1408fb240 (ref-counted object)
-    if (((FnFB)PlayerCamera_GetCameraTarget)((char*)this->camera, (char**)&cached) && (cached->unkC8 & 0x3c000) == 0) {
+    if (((FnFB)PlayerCamera_GetCameraTarget)((char*)this->camera, (char**)&cached) && (cached->stateFlags & 0x3c000) == 0) {
         this->origSittingHeading = ((Actor*)cached)->GetHeading(0);
     }
     Struct_1408f6630_cameraObj* cameraObj = (Struct_1408f6630_cameraObj*)this->camera;  // src: GUESS (medium) camera pointer from this+0x10
@@ -159,8 +159,8 @@ long long FurnitureCameraState::Begin_1408f6630() {
         ((FnA)Actor_SetLooking)(cached, kFloat_0p2617994);
     }
     if (!cached) return 0;
-    BSHandleRefObject* refSlot = (BSHandleRefObject*)&cached->unk20;  // src: GUESS (low) embedded ref-count holder
-    unsigned newRefCount = (unsigned)_InterlockedExchangeAdd((volatile long*)&cached->unk28, -1) - 1;  // src: GUESS (medium) decremented ref count
+    BSHandleRefObject* refSlot = (BSHandleRefObject*)&cached->handleRefObject;  // src: GUESS (low) embedded ref-count holder
+    unsigned newRefCount = (unsigned)_InterlockedExchangeAdd((volatile long*)&cached->refCount, -1) - 1;  // src: GUESS (medium) decremented ref count
     if ((newRefCount & 0x3ff) == 0) {
         return ((long long (*)(char*))(*(const BSHandleRefObject_vtbl**)refSlot)->DeleteThis)((char*)refSlot);
     }
@@ -275,9 +275,9 @@ void FurnitureCameraState::GetTranslation_1408f6a70(float* out /* src: GUESS (me
     Actor* actor = nullptr;  // src: GUESS (medium) (followed actor, filled by sub_1408fb240)
     if (((bool (*)(void* self, void* out))PlayerCamera_GetCameraTarget)(this->camera, &actor)) {
         Struct_1408f6a70_node* node = (Struct_1408f6a70_node*)(char*)actor->Get3D1(false);  // src: GUESS (low) (actor world node)
-        ((unsigned*)out)[0] = node->unkA0;
-        *(unsigned*)&((NiPoint3*)out)->y = node->unkA4;
-        *(unsigned*)&((NiPoint3*)out)->z = node->unkA8;
+        ((unsigned*)out)[0] = node->worldX;
+        *(unsigned*)&((NiPoint3*)out)->y = node->worldY;
+        *(unsigned*)&((NiPoint3*)out)->z = node->worldZ;
         out[2] = Actor_GetEyeLevel(actor) + out[2];
         float ang = actor->GetHeading(false);  // src: GUESS (low) (actor heading)
         __m128 sc = sincosf_a8050(ang);  // src: GUESS (low) (sin/cos pair)
@@ -300,7 +300,7 @@ void FurnitureCameraState::GetTranslation_1408f6a70(float* out /* src: GUESS (me
     }
     if (actor) {
         Struct_1408f6a70_h* h = (Struct_1408f6a70_h*)&static_cast<BSHandleRefObject&>(*actor);  // src: GUESS (low) (refcount holder inside actor)
-        long old = _InterlockedExchangeAdd((volatile long*)&h->unk08, -1);  // src: GUESS (medium) (previous refcount)
+        long old = _InterlockedExchangeAdd((volatile long*)&h->refCount, -1);  // src: GUESS (medium) (previous refcount)
         if (((old - 1) & 0x3ff) == 0) ((NiRefObject*)h)->DeleteThis();  // class: GUESS (confidence: medium) (read, not recorded)
     }
 }

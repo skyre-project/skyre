@@ -16,10 +16,10 @@ static_assert(sizeof(Struct_140a7fd90_a1) == 0x30, "Struct_140a7fd90_a1 layout")
 namespace {
 // Struct_140a7fd90_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a7fd90_a2 {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* length;                        // 10  src: GUESS (medium)
+    void* capacity;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a7fd90_a2) == 0x20, "Struct_140a7fd90_a2 layout");
 }
@@ -54,9 +54,9 @@ extern "C" char sub_140a7fd90(Struct_140a7fd90_a1* parser /* src: GUESS (low) */
     r.b = tok[2];
     if ((void*)&r.s != (void*)msg) {
         void* src = msg;
-        if ((size_t)msg->unk18 >= 0x10)
-            src = msg->unk00;
-        std_string_assign_0d1b0(&r.s, src, (size_t)msg->unk10);
+        if ((size_t)msg->capacity >= 0x10)
+            src = msg->chars;
+        std_string_assign_0d1b0(&r.s, src, (size_t)msg->length);
     }
     r.c = extraLocation;
     std_deque_Json_Reader_ErrorInfo_push_back((char*)&parser->errors, &r);

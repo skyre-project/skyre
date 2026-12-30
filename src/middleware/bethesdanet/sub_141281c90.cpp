@@ -6,8 +6,8 @@ namespace {
 // Struct_141281c90_e: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_141281c90_e {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* entriesEnd;                        // 08  src: GUESS (low)
+    void* capacityEnd;                        // 10  src: GUESS (low)
     unsigned char _pad_18[0x48];
 };
 static_assert(sizeof(Struct_141281c90_e) == 0x60, "Struct_141281c90_e layout");
@@ -17,7 +17,7 @@ namespace {
 // Struct_141281c90_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141281c90_p {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineEntries[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141281c90_p) == 0x28, "Struct_141281c90_p layout");
 }
@@ -30,7 +30,7 @@ extern "C" void sub_141281c90(Struct_141281c90_p* p) {
     if (q[0] == q[1]) {
         unsigned long long i = 0;
         if (q[3]) {
-            Struct_141281c90_e* e = (Struct_141281c90_e*)&p->unk20;
+            Struct_141281c90_e* e = (Struct_141281c90_e*)&p->inlineEntries;
             do {
                 if (*(void**)e) {
                     if (g_bnet_ModDetails_dtor_pItem) {
@@ -39,8 +39,8 @@ extern "C" void sub_141281c90(Struct_141281c90_p* p) {
                     }
                 }
                 *(void**)e = 0;
-                e->unk08 = 0;
-                e->unk10 = 0;
+                e->entriesEnd = 0;
+                e->capacityEnd = 0;
                 ++i;
                 ++e;
             } while (i < q[3]);

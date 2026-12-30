@@ -8,7 +8,7 @@
 namespace {
 // Struct_1409bb160_val: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409bb160_val {
-    unsigned char unk00;  // 00
+    unsigned char mappedByte;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_1409bb160_val) == 0x8, "Struct_1409bb160_val layout");
@@ -80,7 +80,7 @@ bool ScatterTable::Insert(const u64* key, void* val__p) {
                 // empty bucket: chain ends at the sentinel node
                 Node64* sentinelNode = self->sentinel;  // src: GUESS (medium)
                 bucket->key = (const uint64_t)(const unsigned long long)(*key);
-                bucket->val = (const uint8_t)val->unk00;
+                bucket->val = (const uint8_t)val->mappedByte;
                 bucket->next = sentinelNode;
                 --self->freeCount;
                 return true;
@@ -89,7 +89,7 @@ bool ScatterTable::Insert(const u64* key, void* val__p) {
             do {
                 // existing key: overwrite the value in place
                 if (probe->key == (const uint64_t)(const unsigned long long)(*key)) {
-                    probe->val = (const uint8_t)val->unk00;
+                    probe->val = (const uint8_t)val->mappedByte;
                     return true;
                 }
                 probe = probe->next;
@@ -117,7 +117,7 @@ bool ScatterTable::Insert(const u64* key, void* val__p) {
                         // occupant belongs in its home bucket: new node goes into the free slot
                         Node64* nextNode = bucket->next;  // src: GUESS (medium)
                         freeNode->key = (const uint64_t)(const unsigned long long)(*key);
-                        freeNode->val = (const uint8_t)val->unk00;
+                        freeNode->val = (const uint8_t)val->mappedByte;
                         freeNode->next = nextNode;
                         bucket->next = freeNode;
                     } else {
@@ -128,7 +128,7 @@ bool ScatterTable::Insert(const u64* key, void* val__p) {
                         other->next = freeNode;
                         Node64* sentinelNode = self->sentinel;  // src: GUESS (medium)
                         bucket->key = (const uint64_t)(const unsigned long long)(*key);
-                        bucket->val = (const uint8_t)val->unk00;
+                        bucket->val = (const uint8_t)val->mappedByte;
                         bucket->next = sentinelNode;
                     }
                     return true;

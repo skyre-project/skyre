@@ -16,11 +16,11 @@ static_assert(sizeof(Struct_140e4d950_a) == 0xC, "Struct_140e4d950_a layout");
 namespace {
 // Struct_140e4d950_entry2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e4d950_entry2 {
-    int unk00;  // 00
+    int memSizeAndFlags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x7];
-    unsigned char unk0B;  // 0B
+    unsigned char shortTextLength;  // 0B  src: GUESS (low)
     unsigned char _pad_C[0x14];
-    unsigned int unk20;  // 20
+    unsigned int textLength;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e4d950_entry2) == 0x24, "Struct_140e4d950_entry2 layout");
 }
@@ -77,10 +77,10 @@ extern "C" long long sub_140e4d950(GFxTextDocView* self /* src: GUESS (low) */, 
         return 0;
     Struct_140e4d950_entry2* entry2 = (Struct_140e4d950_entry2*)((int**)(*table))[index64];  // src: GUESS (medium)
     unsigned long long typeValue;  // src: GUESS (medium)
-    if (entry2->unk00 >= 0)
-        typeValue = entry2->unk20;
+    if (entry2->memSizeAndFlags >= 0)
+        typeValue = entry2->textLength;
     else
-        typeValue = entry2->unk0B;
+        typeValue = entry2->shortTextLength;
     *outType = typeValue;
     return *((long long**)(*resolved))[resolvedIndex] + 2 * extra;
 }

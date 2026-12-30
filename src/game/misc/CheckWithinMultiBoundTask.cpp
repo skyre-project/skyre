@@ -24,7 +24,7 @@ namespace {
 // Struct_1402f6d40_ret: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1402f6d40_ret {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* parent;  // 30  src: GUESS (low) (field of NiAVObject)
 };
 }
 
@@ -431,7 +431,7 @@ void CheckWithinMultiBoundTask::DoAttachments() {
                     if (!Get3D((char*)boundRef)) {
                         needAttach = true;
                     } else {
-                        char* parent3D = ((Struct_1402f6d40_ret*)(Get3D((char*)boundRef)))->unk30;
+                        char* parent3D = ((Struct_1402f6d40_ret*)(Get3D((char*)boundRef)))->parent;
                         NiNode* cellNode = TESObjectCELL_Get3D(boundRef->parentCell);  // src: GUESS (medium) cell node of the ref's parent cell
                         char* targetNode = nullptr;
                         if (cellNode && 4u < cellNode->children.size) {
@@ -446,8 +446,8 @@ void CheckWithinMultiBoundTask::DoAttachments() {
                         u32 vTmp = itemValue;
                         NiAVObject* node = (NiAVObject*)boundRef->parentCell->GetMultiBoundNode(&vTmp);
                         if (node) {
-                            if (((Struct_1402f6d40_ret*)(Get3D((char*)boundRef)))->unk30) {
-                                Struct_1402f6d40_curParent* curParent = (Struct_1402f6d40_curParent*)((Struct_1402f6d40_ret*)(Get3D((char*)boundRef)))->unk30;
+                            if (((Struct_1402f6d40_ret*)(Get3D((char*)boundRef)))->parent) {
+                                Struct_1402f6d40_curParent* curParent = (Struct_1402f6d40_curParent*)((Struct_1402f6d40_ret*)(Get3D((char*)boundRef)))->parent;
                                 char* vtblParent = (char*)curParent->unk00;
                                 char* child3D = Get3D((char*)boundRef);
                                 ((void (*)(void*, char*))((const NiNode_vtbl*)vtblParent)->DetachChild2)(curParent, child3D);

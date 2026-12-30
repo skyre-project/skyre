@@ -21,7 +21,7 @@ namespace {
 // Struct_140152b50_pool: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140152b50_pool {
     unsigned char _pad_0[0x6000];
-    unsigned char unk6000[0x8];  // 6000  src: SHAPE (embedded object: address only)
+    unsigned char freeSlots[0x8];  // 6000  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140152b50_pool) == 0x6008, "Struct_140152b50_pool layout");
 }
@@ -30,9 +30,9 @@ namespace {
 // Struct_140152b50_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140152b50_owner {
     unsigned char _pad_0[0x160];
-    void* unk160;                       // 160
-    unsigned char unk168[0x8000];       // 168  src: SHAPE (embedded object: address only)
-    unsigned char unk8168[0x8];         // 8168  src: SHAPE (embedded object: address only)
+    void* streamLocation;                       // 160  src: GUESS (low)
+    unsigned char requestPool[0x8000];       // 168  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char freeTail[0x8];         // 8168  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140152b50_owner) == 0x8170, "Struct_140152b50_owner layout");
 }
@@ -110,7 +110,7 @@ extern "C" void sub_140152b50(Struct_140152b50_owner* owner, Struct_140152b50* r
                 int result = 1;
                 QRef res;
                 if (stage == 0x10000000) {
-                    result = BSResource_ResolveQueuedRequest(owner, req, data, owner->unk160, &res.p);
+                    result = BSResource_ResolveQueuedRequest(owner, req, data, owner->streamLocation, &res.p);
                 } else {
                     QObj* p = (QObj*)req->stream;
                     if (p) QAddRef(p);
@@ -143,10 +143,10 @@ extern "C" void sub_140152b50(Struct_140152b50_owner* owner, Struct_140152b50* r
                     res.p = 0;
                 }
 
-                Struct_140152b50_pool* pool = (Struct_140152b50_pool*)&owner->unk168;
-                if ((char*)node >= (char*)pool && (char*)node < (char*)&pool->unk6000) {
+                Struct_140152b50_pool* pool = (Struct_140152b50_pool*)&owner->requestPool;
+                if ((char*)node >= (char*)pool && (char*)node < (char*)&pool->freeSlots) {
                     BSFixedString_Release(&node->blockData);
-                    unsigned idx = _InterlockedExchangeAdd((volatile long*)&owner->unk8168, 1);
+                    unsigned idx = _InterlockedExchangeAdd((volatile long*)&owner->freeTail, 1);
                     volatile long long* cell = (volatile long long*)((char*)pool + (unsigned long long)idx * 8 + 0x6000);
                     unsigned spins = 0;
                     while (_InterlockedCompareExchange64(cell, (long long)node, 0) != 0) {

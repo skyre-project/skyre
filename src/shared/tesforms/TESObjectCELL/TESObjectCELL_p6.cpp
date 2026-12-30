@@ -40,8 +40,8 @@ namespace {
 // Struct_1402d8900_map: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_1402d8900_map {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    void* buckets;                        // 10  src: GUESS (medium)
+    unsigned int count;                 // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d8900_map) == 0x20, "Struct_1402d8900_map layout");
 }
@@ -905,7 +905,7 @@ void TESObjectCELL::QueueAttachChild(TESObjectREFR* self, NiNode* target) {
     ReqCopy val(req);
     Struct_1402d8900_map* map = (Struct_1402d8900_map*)GetQueuedAttachMap();
     u32 h = ((u32(*)(char*, char*))(*(const NiTMapBase_vtbl**)map)->KeyToHashIndex)((char*)map, (char*)rec);  // class: RECORDED (receiver seen in the original game)
-    for (Node* n = ((Node**)map->unk10)[h]; n; n = n->next) {
+    for (Node* n = ((Node**)map->buckets)[h]; n; n = n->next) {
         if (((bool (*)(char*, char*, char*))(*(const NiTMapBase_vtbl**)map)->IsKeysEqual)((char*)map, (char*)rec, n->key)) {  // class: RECORDED (receiver seen in the original game)
             QueuedAttachRecord_assign(n->value, &val);
             return;
@@ -914,9 +914,9 @@ void TESObjectCELL::QueueAttachChild(TESObjectREFR* self, NiNode* target) {
     Node* n = ((Node * (*)(char*))(*(const NiTMapBase_vtbl**)map)->NewItem)((char*)map);  // class: RECORDED (receiver seen in the original game)
     ReqArg arg(val);
     ((void (*)(char*, Node*, char*, Req*))(*(const NiTMapBase_vtbl**)map)->SetValue)((char*)map, n, (char*)rec, &arg);  // class: RECORDED (receiver seen in the original game)
-    n->next = ((Node**)map->unk10)[h];
-    ((Node**)map->unk10)[h] = n;
-    ++map->unk18;
+    n->next = ((Node**)map->buckets)[h];
+    ((Node**)map->buckets)[h] = n;
+    ++map->count;
 }
 
 // sub_1402d00d0  name: TESObjectCELL::PurgeMatchingNiPointers  // src: GUESS (confidence: low) (visitor collects matching NiPointers, then erases them from the set under a spin lock; called from S)

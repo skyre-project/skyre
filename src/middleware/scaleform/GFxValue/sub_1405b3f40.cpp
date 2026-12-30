@@ -6,10 +6,10 @@
 namespace {
 // Struct_1405b3f40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405b3f40_a1 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* objectInterface;                        // 00  src: GUESS (medium)
+    unsigned int valueType;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* objectData;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405b3f40_a1) == 0x18, "Struct_1405b3f40_a1 layout");
 }
@@ -35,8 +35,8 @@ extern "C" unsigned int sub_1405b3f40(Struct_1405b3f40_a1* movieObject /* src: G
     Ex e;
     e.a = 0;
     e.flags = 0;
-    GFxValue_ObjectInterface_GetMember((void**)movieObject->unk00, (VObj*)movieObject->unk10, str_filename,
-                                       (char*)&e, ((unsigned char)movieObject->unk08 & 0x8f) == 8);
+    GFxValue_ObjectInterface_GetMember((void**)movieObject->objectInterface, (VObj*)movieObject->objectData, str_filename,
+                                       (char*)&e, ((unsigned char)movieObject->valueType & 0x8f) == 8);
     char* fileName;
     if ((e.flags >> 6) & 1)
         fileName = *(char**)e.p;

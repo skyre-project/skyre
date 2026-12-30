@@ -49,10 +49,10 @@ struct Struct_14152be10_dst {
     unsigned char _pad_120[0x1];
     unsigned char isShadowPass;  // 121  src: GUESS (low) (field of BSParabolicCullingProcess)
     unsigned char _pad_122[0x3006E];
-    void* unk30190;                     // 30190
-    unsigned int unk30198;              // 30198
+    void* portalGraphEntry;                     // 30190  src: GUESS (low) (field of BSParabolicCullingProcess)
+    unsigned int cullMode;              // 30198  src: GUESS (low) (field of BSParabolicCullingProcess)
     unsigned char _pad_3019C[0x4];
-    void* unk301A0;  // 301A0
+    void* compoundFrustum;  // 301A0  src: GUESS (low) (field of BSParabolicCullingProcess)
 };
 static_assert(sizeof(Struct_14152be10_dst) == 0x301A8, "Struct_14152be10_dst layout");
 }
@@ -76,7 +76,7 @@ struct Struct_14152be10_src {
     float radius;                        // 54  src: GUESS (medium)
     unsigned char _pad_58[0x4];
     char isParabolic;                         // 5C  src: GUESS (medium)
-    char unk5D;                         // 5D
+    char isShadowPass;                         // 5D  src: GUESS (medium)
     char ignorePreprocess;                         // 5E  src: GUESS (medium)
     char doCustomCullPlanes;                         // 5F  src: GUESS (medium)
     char cameraRelatedUpdates;                         // 60  src: GUESS (medium)
@@ -102,10 +102,10 @@ extern "C" NiCullingProcess* sub_14152be10(int mode /* src: GUESS (medium) */, S
         }
         *(char**)&((NiAccumulator*)src->accumulator)->camera = (char*)src->camera;
         dst->ignorePreprocess = src->ignorePreprocess;
-        dst->unk30198 = src->unk50;
-        dst->unk301A0 = src->unk18;
+        dst->cullMode = src->unk50;
+        dst->compoundFrustum = src->unk18;
         dst->cameraRelatedUpdates = src->cameraRelatedUpdates;
-        dst->unk30190 = src->unk28;
+        dst->portalGraphEntry = src->unk28;
         dst->doCustomCullPlanes = src->doCustomCullPlanes;
         dst->updateAccumulateFlag = src->updateAccumulateFlag;
         if (src->doCustomCullPlanes) {
@@ -143,7 +143,7 @@ extern "C" NiCullingProcess* sub_14152be10(int mode /* src: GUESS (medium) */, S
         Opaque_14152be10_frustum* frustum = (Opaque_14152be10_frustum*)src->frustum;  // src: GUESS (high)
         if (frustum)
             NiCullingProcess_SetFrustum((NiCullingProcess*)dst, frustum);
-        dst->isShadowPass = src->unk5D;
+        dst->isShadowPass = src->isShadowPass;
         return (NiCullingProcess*)dst;
     }
     if (mode != 1)

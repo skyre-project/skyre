@@ -184,8 +184,8 @@ struct TagScope_1411d7930 {
 namespace {
 // Struct_1411d7c10_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d7c10_cur {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411d7c10_cur) == 0x8, "Struct_1411d7c10_cur layout");
 }
@@ -747,8 +747,8 @@ float BSPathingSolution::ComputeVirtualPathLength(int startIndex /* src: GUESS (
             if (!BSVirtualPathingNode_IsVirtualTeleportDoorNode(prev)) {
                 char* base2 = (self->pointCapacity >= 0) ? (char*)self->pointData : (char*)&self->pointData;  // src: GUESS (low)
                 Struct_1411d7c10_cur* cur = (Struct_1411d7c10_cur*)&((Struct_1411d7c10_base2_el*)base2)[(size_t)index];  // src: GUESS (medium)
-                float dy = cur->unk04 - prev->unk04;  // src: GUESS (medium)
-                float dx = cur->unk00 - prev->unk00;  // src: GUESS (medium)
+                float dy = cur->y - prev->y;  // src: GUESS (medium)
+                float dx = cur->x - prev->x;  // src: GUESS (medium)
                 float distSq = dy * dy + dx * dx;  // src: GUESS (medium)
                 sum = sum + _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
             }

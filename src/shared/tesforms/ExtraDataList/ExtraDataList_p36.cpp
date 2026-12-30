@@ -51,9 +51,9 @@ namespace {
 // Struct_1401744c0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401744c0_record {
     unsigned char _pad_0[0x5C];
-    unsigned int unk5C;                 // 5C
-    unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
+    unsigned int offsetX;                 // 5C  src: GUESS (medium)
+    unsigned int offsetY;                 // 60  src: GUESS (medium)
+    unsigned int offsetZ;                 // 64  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401744c0_record) == 0x68, "Struct_1401744c0_record layout");
 }
@@ -122,9 +122,9 @@ long long ExtraDataList::SetOrCreateVector3Extra(float* vec /* src: GUESS (mediu
             goto done;
         }
     }
-    record->unk5C = *(unsigned int*)vec;
-    record->unk60 = *((unsigned int*)vec + 1);
-    record->unk64 = *((unsigned int*)vec + 2);
+    record->offsetX = *(unsigned int*)vec;
+    record->offsetY = *((unsigned int*)vec + 1);
+    record->offsetZ = *((unsigned int*)vec + 2);
     ret = (long long)record;
 done:
     return ret;  // src: GUESS (low)

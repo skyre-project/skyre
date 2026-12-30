@@ -55,9 +55,9 @@ namespace {
 // Struct_14155c990_data: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14155c990_data {
     unsigned char _pad_0[0x54];
-    unsigned int unk54;  // 54
+    unsigned int shadowmapIndex;  // 54  src: GUESS (medium)
     unsigned char _pad_58[0x74];
-    unsigned int unkCC;  // CC
+    unsigned int fadeScale;  // CC  src: GUESS (low)
 };
 }
 
@@ -357,8 +357,8 @@ namespace {
 // Struct_14155c990_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14155c990_slot {
     unsigned char _pad_0[0x54];
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
+    unsigned int shadowmapIndex;                 // 54  src: GUESS (medium)
+    unsigned int maskIndex;                 // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_14155c990_slot) == 0x60, "Struct_14155c990_slot layout");
@@ -746,10 +746,10 @@ void BSShadowLight::ReturnShadowmaps() {
     for (unsigned int i = 0; i < this->shadowMapCount; ++i) {  // src: GUESS (high) (loop index over shadowMapCount)
         u64 off = 0xF0ULL * i;  // src: GUESS (medium) (byte offset of slot i)
         Struct_14155c990_slot* slot = (Struct_14155c990_slot*)((char*)this->shadowMapDataList.data + off);  // src: GUESS (medium) (pointer to slot i)
-        if (slot->unk54 != 0xFFFFFFFFu) {
-            (*(unsigned int*)&g_BSShadowLight_int) |= 1u << slot->unk58;
-            ((Struct_14155c990_data*)((char*)this->shadowMapDataList.data + off))->unk54 = 0xFFFFFFFFu;
-            ((Struct_14155c990_data*)((char*)this->shadowMapDataList.data + off))->unkCC = 0x3F800000u;  // 1.0f
+        if (slot->shadowmapIndex != 0xFFFFFFFFu) {
+            (*(unsigned int*)&g_BSShadowLight_int) |= 1u << slot->maskIndex;
+            ((Struct_14155c990_data*)((char*)this->shadowMapDataList.data + off))->shadowmapIndex = 0xFFFFFFFFu;
+            ((Struct_14155c990_data*)((char*)this->shadowMapDataList.data + off))->fadeScale = 0x3F800000u;  // 1.0f
         }
     }
 }

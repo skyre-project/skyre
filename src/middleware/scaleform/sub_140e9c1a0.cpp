@@ -12,7 +12,7 @@ namespace {
 // Struct_140e9c1a0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e9c1a0_v14 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140e9c1a0_v14) == 0x10, "Struct_140e9c1a0_v14 layout");
@@ -60,7 +60,7 @@ extern "C" char sub_140e9c1a0(GSysFile* self, GString* path, unsigned flags, uns
         if (fileMemory) {
             fileMemory->unk00 = GRefCountImplCore_vftable;
             fileMemory->unk00 = GUnopenedFile_vftable;
-            fileMemory->unk08 = 1;
+            fileMemory->refCount = 1;
         } else {
             fileMemory = 0;
         }

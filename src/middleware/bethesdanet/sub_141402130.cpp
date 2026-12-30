@@ -5,8 +5,8 @@ namespace {
 // Struct_141402130_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141402130_self {
     char* buffer;                        // 00  src: GUESS (low)
-    char* unk08;                        // 08
-    long long unk10;                    // 10
+    char* entriesEnd;                        // 08  src: GUESS (medium)
+    long long capacityEnd;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141402130_self) == 0x18, "Struct_141402130_self layout");
 }
@@ -17,7 +17,7 @@ extern "C" void* DAT_143356370;
 extern "C" long long sub_141402130(Struct_141402130_self* self, char* buf, long long n1, long long n2) {
     char* p = self->buffer;
     if (p) {
-        char* end = self->unk08;
+        char* end = self->entriesEnd;
         if (p != end) {
             do {
                 if (p)
@@ -30,8 +30,8 @@ extern "C" long long sub_141402130(Struct_141402130_self* self, char* buf, long 
             ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(p);
     }
     self->buffer = buf;
-    self->unk08 = buf + 0x108 * n1;
+    self->entriesEnd = buf + 0x108 * n1;
     long long result = (long long)buf + 0x108 * n2;
-    self->unk10 = result;
+    self->capacityEnd = result;
     return result;
 }

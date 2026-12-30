@@ -295,8 +295,8 @@ namespace {
 // Struct_14046b650_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14046b650_target {
     unsigned char _pad_0[0x54];
-    unsigned char unk54[0xC];           // 54  src: SHAPE (embedded object: address only)
-    long long unk60;                    // 60
+    unsigned char location[0xC];           // 54  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long parentCell;                    // 60  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_14046b650_target) == 0x68, "Struct_14046b650_target layout");
 }
@@ -1051,7 +1051,7 @@ bool BGSProcedureFleeExecState::FindTeleportDoor(void* target__p, void* pendingO
     if (self->useDynamicGoalLocation == 0 || pendingObj == 0) return false;
     (*(void**)&pcombatActor) = pendingObj;
     if (((bool (*)(TESObjectREFR* target /* src: GUESS (low) */))TESObjectREFR_GetRefPersists)((TESObjectREFR*)target)) {
-        ((unsigned char (*)(TESDataHandler*, TESObjectCELL*, void*, float, void*, float, void*, void*))TESDataHandler_EnumReferencesCloseToPoint)(g_pTESDataHandler, (TESObjectCELL*)target->unk60, &target->unk54, kFloat_4000, &target->unk54,
+        ((unsigned char (*)(TESDataHandler*, TESObjectCELL*, void*, float, void*, float, void*, void*))TESDataHandler_EnumReferencesCloseToPoint)(g_pTESDataHandler, (TESObjectCELL*)target->parentCell, &target->location, kFloat_4000, &target->location,
                                                                                                                                                   kFloat_4000, (void*)BGSProcedureFleeExecState_EvaluateReferenceforTeleportDoor, target);
     }
     TESObjectREFR* cached = (TESObjectREFR*)spstaticTeleportDoor;  // src: GUESS (medium) (global read once, reused below)

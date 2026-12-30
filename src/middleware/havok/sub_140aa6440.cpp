@@ -4,9 +4,9 @@
 namespace {
 // Struct_140aa6440_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aa6440_a1 {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned long long entries;           // 00  src: GUESS (medium)
+    unsigned int count;                 // 08  src: GUESS (medium)
+    unsigned int hashMask;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aa6440_a1) == 0x10, "Struct_140aa6440_a1 layout");
 }
@@ -14,9 +14,9 @@ extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_reserve(void*, v
 extern "C" char DAT_1420bce08[];
 
 extern "C" void* sub_140aa6440(Struct_140aa6440_a1* map /* src: GUESS (high) */, unsigned int capacity /* src: GUESS (high) */) {
-    map->unk0C = 0xFFFFFFFFu;
-    map->unk00 = 0;
-    map->unk08 = 0;
+    map->hashMask = 0xFFFFFFFFu;
+    map->entries = 0;
+    map->count = 0;
     if (capacity)
         hkMapBase_unsigned_long_long_unsigned_long_long_reserve(map, hkContainerHeapAllocator_s_alloc, capacity);
     return map;

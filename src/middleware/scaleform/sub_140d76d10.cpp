@@ -7,7 +7,7 @@ namespace {
 // Struct_140d76d10_a3: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d76d10_a3 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long stringNode;  // 10  src: GUESS (low)
 };
 }
 
@@ -15,7 +15,7 @@ namespace {
 // Struct_140d76d10_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d76d10_v6 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d76d10_v6) == 0x14, "Struct_140d76d10_v6 layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_140d76d10_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d76d10_v4 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d76d10_v4) == 0x14, "Struct_140d76d10_v4 layout");
 }
@@ -35,7 +35,7 @@ extern "C" GASIntervalTimer* sub_140d76d10(GASIntervalTimer* self, GASFunctionRe
     Struct_140d76d10_v4* function = (Struct_140d76d10_v4*)functionRef->Function;
     self->Function_Function = (long long)function;
     if (function) {
-        function->unk10 = (function->unk10 + 1) & 0x8FFFFFFF;
+        function->refCount = (function->refCount + 1) & 0x8FFFFFFF;
     }
     self->Function_LocalFrame = 0;
     if (functionRef->LocalFrame) {
@@ -43,9 +43,9 @@ extern "C" GASIntervalTimer* sub_140d76d10(GASIntervalTimer* self, GASFunctionRe
     }
     self->Object = 0;
     self->Character = 0;
-    Struct_140d76d10_v6* methodName = (Struct_140d76d10_v6*)((Struct_140d76d10_a3*)(*(char**)methodNameRef))->unk10;
+    Struct_140d76d10_v6* methodName = (Struct_140d76d10_v6*)((Struct_140d76d10_a3*)(*(char**)methodNameRef))->stringNode;
     self->MethodName = (long long)methodName;
-    ++methodName->unk10;
+    ++methodName->refCount;
     self->Params = 0;
     self->unk38 = 0;
     self->unk40 = 0;

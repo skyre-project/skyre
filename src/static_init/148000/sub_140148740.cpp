@@ -7,7 +7,7 @@ struct Struct_140148740_a1 {
     unsigned char _pad_0[0x4];
     unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned long long unk10;           // 10
+    unsigned long long effectSetting;           // 10  src: GUESS (low)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140148740_a1) == 0x20, "Struct_140148740_a1 layout");
@@ -18,7 +18,7 @@ extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, uns
 extern "C" void sub_140148740(Struct_140148740_a1* object /* src: GUESS (low) */, char* saveBuf /* src: GUESS (low) */) {
     unsigned zero = 0;
     ((void (*)(char*, unsigned long long, unsigned))BGSSaveGameBuffer_SaveFormID_39b00)(
-        saveBuf, object->unk10, zero);
+        saveBuf, object->effectSetting, zero);
     ((void (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)(
         saveBuf, object, 4, 4, zero);
     ((void (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)(

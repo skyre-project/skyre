@@ -13,7 +13,7 @@ namespace {
 // Struct_140ba1c90_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ba1c90_tls {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* heap;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba1c90_tls) == 0x60, "Struct_140ba1c90_tls layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140ba1c90_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba1c90_v7 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSizeAndFlags;  // 08  src: GUESS (low) (field of hkpWorldCinfo)
 };
 static_assert(sizeof(Struct_140ba1c90_v7) == 0xA, "Struct_140ba1c90_v7 layout");
 }
@@ -44,8 +44,8 @@ extern "C" __int64 sub_140ba1c90(hkpPhysicsData* physData /* src: GUESS (medium)
     __int64 result;
     if (!(void*)self->worldCinfo) {
         Struct_140ba1c90_tls* tls = (Struct_140ba1c90_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        Struct_140ba1c90_v7* cinfoRec = (Struct_140ba1c90_v7*)((hkMemoryAllocator*)tls->unk58)->blockAlloc(0x100);
-        cinfoRec->unk08 = 0x100;
+        Struct_140ba1c90_v7* cinfoRec = (Struct_140ba1c90_v7*)((hkMemoryAllocator*)tls->heap)->blockAlloc(0x100);
+        cinfoRec->memSizeAndFlags = 0x100;
         *(void**)&self->worldCinfo = hkpWorldCinfo_ctor_4dfa0((char*)cinfoRec);
     }
     _ReadWriteBarrier();
@@ -63,7 +63,7 @@ extern "C" __int64 sub_140ba1c90(hkpPhysicsData* physData /* src: GUESS (medium)
         scratchCh[0] = 0;
         scratchWord = 0;
         Struct_140ba1c90_tls* tls = (Struct_140ba1c90_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        hkpPhysicsSystemWithContacts* contSys = (hkpPhysicsSystemWithContacts*)((hkMemoryAllocator*)tls->unk58)->blockAlloc(0x78);
+        hkpPhysicsSystemWithContacts* contSys = (hkpPhysicsSystemWithContacts*)((hkMemoryAllocator*)tls->heap)->blockAlloc(0x78);
         contSys->memSizeAndFlags = 0x78;
         hkpPhysicsSystem_ctor(contSys);
         *(void**)contSys = hkpPhysicsSystemWithContacts_vftable;

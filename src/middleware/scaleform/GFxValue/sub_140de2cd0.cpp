@@ -12,7 +12,7 @@ namespace {
 // Struct_140de2cd0_v4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140de2cd0_v4 {
     unsigned char _pad_0[0x68];
-    void* unk68;  // 68
+    void* filterParams;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de2cd0_v4) == 0x70, "Struct_140de2cd0_v4 layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_140de2cd0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de2cd0_v3 {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char filterParams[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de2cd0_v3) == 0x70, "Struct_140de2cd0_v3 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140de2cd0_q: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140de2cd0_q {
     unsigned char _pad_0[0x158];
-    unsigned char unk158[0x8];  // 158  src: SHAPE (embedded object: address only)
+    unsigned char filterClassName[0x8];  // 158  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de2cd0_q) == 0x160, "Struct_140de2cd0_q layout");
 }
@@ -54,8 +54,8 @@ extern "C" void sub_140de2cd0(GASFnCall* fnCall) {
     if (filterObject) {
         GASEnvironment* p = (GASEnvironment*)(*(void**)&fnCall->Env);
         GASGlobalContext* q = p->StringContext_pContext;
-        GASObject* object = GASEnvironment_OperatorNew_2c5e0(p, (char*)(void*)q->FlashFiltersPackage, ((Struct_140de2cd0_q*)q)->unk158, 0, 0xFFFFFFFFu);
-        GASFilterParams_Copy((char*)&(((Struct_140de2cd0_v4*)object)->unk68), (char*)&filterObject->unk68);
+        GASObject* object = GASEnvironment_OperatorNew_2c5e0(p, (char*)(void*)q->FlashFiltersPackage, ((Struct_140de2cd0_q*)q)->filterClassName, 0, 0xFFFFFFFFu);
+        GASFilterParams_Copy((char*)&(((Struct_140de2cd0_v4*)object)->filterParams), (char*)&filterObject->filterParams);
         GASValue_SetAsObject((char*)(*(int64_t*)&fnCall->Result), (char*)object);
         if (object) {
             int refCount = object->RefCount;

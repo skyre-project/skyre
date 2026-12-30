@@ -65,7 +65,7 @@ struct Struct_140a0bf60_self {
     void* unk00;                        // 00
     unsigned char _pad_8[0x20];
     void* _retType;                        // 28
-    char* unk30;                        // 30
+    char* paramTypes;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a0bf60_self) == 0x38, "Struct_140a0bf60_self layout");
 }
@@ -252,12 +252,12 @@ NativeFunction2* NativeFunction2::Construct_140a0bf60(const char* name /* src: G
   this->stub = ownerData;
   TagScope tag(0x14); // src: GUESS (low) TLS alloc-tag scope
   self->_retType = 0;
-  Struct_1409fdbf0_slotA* dst = (Struct_1409fdbf0_slotA*)self->unk30; // src: GUESS (medium) default-slot table
+  Struct_1409fdbf0_slotA* dst = (Struct_1409fdbf0_slotA*)self->paramTypes; // src: GUESS (medium) default-slot table
   dst->tagLo = *BSScript_TypeTraits_SpellItem_QTypeInfo((void**)&slotArg, *(void**)slotArg);
   Slot s; // src: GUESS (medium) default-slot value
   s.q = 0;
   *(volatile unsigned*)&s = 3;
-  ((Struct_140a0beb0_unk30*)self->unk30)->unk18 = s.q;
+  ((Struct_140a0beb0_unk30*)self->paramTypes)->unk18 = s.q;
   return (NativeFunction2*)self;
 }
 

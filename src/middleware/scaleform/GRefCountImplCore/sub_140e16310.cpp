@@ -6,9 +6,9 @@ namespace {
 // Struct_140e16310_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e16310_a2 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned int unk20;                 // 20
+    unsigned long long owner;           // 10  src: GUESS (low)
+    unsigned long long name;           // 18  src: GUESS (medium)
+    unsigned int flags;                 // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140e16310_a2) == 0x28, "Struct_140e16310_a2 layout");
@@ -16,9 +16,9 @@ static_assert(sizeof(Struct_140e16310_a2) == 0x28, "Struct_140e16310_a2 layout")
 extern "C" unsigned long long GString_BernsteinHashFunctionCIS(void* data, unsigned long long len, unsigned int seed);  // 140cfe240
 
 extern "C" unsigned long long sub_140e16310(void* a1, Struct_140e16310_a2* keyEntry /* src: GUESS (medium) */) {
-    GString__DataDesc* p = (GString__DataDesc*)(keyEntry->unk18 & ~3ULL);
+    GString__DataDesc* p = (GString__DataDesc*)(keyEntry->name & ~3ULL);
     unsigned long long h = GString_BernsteinHashFunctionCIS(&p->Data[0],
                                                             p->Size & 0x7FFFFFFFFFFFFFFFULL,
                                                             0x1505u);
-    return h ^ keyEntry->unk10 ^ (keyEntry->unk10 >> 7) ^ (unsigned long long)keyEntry->unk20;
+    return h ^ keyEntry->owner ^ (keyEntry->owner >> 7) ^ (unsigned long long)keyEntry->flags;
 }

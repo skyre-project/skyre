@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1407215e0_unk00) == 0x10, "Struct_1407215e0_unk00 la
 namespace {
 // Struct_1407215e0_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407215e0_handle {
-    Struct_1407215e0_unk00* unk00;  // 00
+    Struct_1407215e0_unk00* skeleton;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407215e0_handle) == 0x8, "Struct_1407215e0_handle layout");
 }
@@ -36,7 +36,7 @@ extern "C" NiNode* BSUtilities_GetObjectByName(void* obj /* src: GUESS (low) */,
 
 extern "C" NiNode* sub_1407215e0(Struct_1407215e0_self* self /* src: GUESS (low) */, Struct_1407215e0_handle* handle /* src: GUESS (low) */) {
     FixedStrings* fixedStrings = FixedStrings_GetSingleton();  // src: GUESS (medium) singleton returned by FixedStrings::GetSingleton
-    if (!self->unk08 || !handle->unk00)
+    if (!self->unk08 || !handle->skeleton)
         return nullptr;
-    return BSUtilities_GetObjectByName((handle->unk00)->unk08, &fixedStrings->shield, true);
+    return BSUtilities_GetObjectByName((handle->skeleton)->unk08, &fixedStrings->shield, true);
 }

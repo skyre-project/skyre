@@ -10,9 +10,9 @@ struct Opaque_140bc5e20_block;
 namespace {
 // Struct_140bc5e20_dataRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bc5e20_dataRec {
-    void* unk00;                        // 00
+    void* buffer;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
-    int unk10;                          // 10
+    int count;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140bc5e20_dataRec) == 0x18, "Struct_140bc5e20_dataRec layout");
@@ -25,8 +25,8 @@ extern "C" void sub_140bc5e20(Struct_140bc5e20_dataRec* self) {
     Struct_140bc5e20_dataRec* dataRec = self;  // src: GUESS (low)
     try {
         // Only blocks whose count at +0x10 exceeds 1 own a heap buffer to release.
-        if (dataRec->unk10 > 1) {
-            Opaque_140bc5e20_block* block = (Opaque_140bc5e20_block*)dataRec->unk00;  // src: GUESS (medium)
+        if (dataRec->count > 1) {
+            Opaque_140bc5e20_block* block = (Opaque_140bc5e20_block*)dataRec->buffer;  // src: GUESS (medium)
             // Lazily initialise the MemoryManager singleton before first use.
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

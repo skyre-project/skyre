@@ -52,7 +52,7 @@ struct Struct_140eaf760_block {
     unsigned char unk01;                // 01
     unsigned char unk02;                // 02
     unsigned char unk03;                // 03
-    unsigned char unk04[0x4];           // 04
+    unsigned char payload[0x4];           // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eaf760_block) == 0x8, "Struct_140eaf760_block layout");
 }
@@ -113,7 +113,7 @@ LABEL_11:
             block->unk01 = sizePrefix >> 8;
             block->unk02 = sizePrefix >> 16;
             block->unk03 = sizePrefix >> 24;
-            block = (Struct_140eaf760_block*)&block->unk04;
+            block = (Struct_140eaf760_block*)&block->payload;
         }
     }
     return block;  // src: GUESS (low)

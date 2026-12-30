@@ -12,10 +12,10 @@ namespace {
 // Struct_140b65e30_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b65e30_a1 {
     unsigned char _pad_0[0xF0];
-    unsigned char unkF0[0x10];          // F0  src: SHAPE (embedded object: address only)
-    unsigned char unk100[0x10];         // 100  src: SHAPE (embedded object: address only)
-    unsigned char unk110[0x10];         // 110  src: SHAPE (embedded object: address only)
-    unsigned char unk120[0x8];          // 120  src: SHAPE (embedded object: address only)
+    unsigned char basisX[0x10];          // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char basisY[0x10];         // 100  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char basisZ[0x10];         // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char translation[0x8];          // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b65e30_a1) == 0x128, "Struct_140b65e30_a1 layout");
 }
@@ -26,10 +26,10 @@ extern "C" float DAT_141b5be14;
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b65e30(hkpWorldObject* phantom /* src: GUESS (medium) */, float* transform /* src: GUESS (low) */) {
     hkpWorldObject* const self_ = phantom;
-    _mm_store_ps((float*)((Struct_140b65e30_a1*)phantom)->unkF0, _mm_load_ps(transform));
-    _mm_store_ps((float*)((Struct_140b65e30_a1*)phantom)->unk100, _mm_load_ps(transform + 4));
-    _mm_store_ps((float*)((Struct_140b65e30_a1*)phantom)->unk110, _mm_load_ps(transform + 8));
-    _mm_store_ps((float*)((Struct_140b65e30_a1*)phantom)->unk120, _mm_load_ps(transform + 12));
+    _mm_store_ps((float*)((Struct_140b65e30_a1*)phantom)->basisX, _mm_load_ps(transform));
+    _mm_store_ps((float*)((Struct_140b65e30_a1*)phantom)->basisY, _mm_load_ps(transform + 4));
+    _mm_store_ps((float*)((Struct_140b65e30_a1*)phantom)->basisZ, _mm_load_ps(transform + 8));
+    _mm_store_ps((float*)((Struct_140b65e30_a1*)phantom)->translation, _mm_load_ps(transform + 12));
     if (self_->world) {
         char aabbBuf[0x20];
         hkpProcessCollisionInput* t = (hkpProcessCollisionInput*)*(char**)&self_->world->collisionInput;

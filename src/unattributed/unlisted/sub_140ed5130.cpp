@@ -10,7 +10,7 @@ namespace {
 // Struct_140ed5130_unk60: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ed5130_unk60 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30
+    unsigned char asyncStream[0x8];  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ed5130_unk60) == 0x38, "Struct_140ed5130_unk60 layout");
 }
@@ -19,15 +19,15 @@ namespace {
 // Struct_140ed5130_functor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ed5130_functor {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char flags[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ed5130_functor) == 0x18, "Struct_140ed5130_functor layout");
 }
 
 extern "C" long long sub_140ed5130(BSResource___A0x5f811faa__LooseFileAsyncChild* self) {
-    Struct_140ed5130_functor* functor = (Struct_140ed5130_functor*)((Struct_140ed5130_unk60*)self->parentStream)->unk30;  // src: GUESS (medium) (embedded functor at parent+0x30)
-    _m_prefetchw(&functor->unk10);
-    volatile long* flags = (volatile long*)&functor->unk10;
+    Struct_140ed5130_functor* functor = (Struct_140ed5130_functor*)((Struct_140ed5130_unk60*)self->parentStream)->asyncStream;  // src: GUESS (medium) (embedded functor at parent+0x30)
+    _m_prefetchw(&functor->flags);
+    volatile long* flags = (volatile long*)&functor->flags;
     long expected;  // src: GUESS (high) (last value read before the CAS)
     do {
         expected = *flags;

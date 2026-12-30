@@ -8,7 +8,7 @@ struct Struct_141608680_self {
     unsigned char _pad_0[0xA4];
     int unkA4;  // A4
     unsigned char _pad_A8[0x30];
-    void* unkD8;  // D8
+    void* cachedRef;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141608680_self) == 0xE0, "Struct_141608680_self layout");
 }
@@ -16,10 +16,10 @@ extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 
 extern "C" void sub_141608680(Struct_141608680_self* self /* src: GUESS (high) */, int newValue /* src: GUESS (medium) */) {
     if (self->unkA4 != newValue) {
-        Opaque_141608680_oldHandle* oldHandle = (Opaque_141608680_oldHandle*)(self->unkD8);  // src: GUESS (medium) previous pointer at +0xD8
+        Opaque_141608680_oldHandle* oldHandle = (Opaque_141608680_oldHandle*)(self->cachedRef);  // src: GUESS (medium) previous pointer at +0xD8
         if (oldHandle)
             GRefCountNTSImpl_Release(oldHandle);
-        self->unkD8 = 0;
+        self->cachedRef = 0;
         self->unkA4 = newValue;
     }
 }

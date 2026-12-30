@@ -42,10 +42,10 @@ namespace {
 // Struct_1415509a0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415509a0_data {
     unsigned char _pad_0[0x1];
-    unsigned char unk01[0x1];           // 01  src: SHAPE (embedded object: address only)
-    unsigned char unk02[0x1];           // 02  src: SHAPE (embedded object: address only)
-    unsigned char unk03[0x1];           // 03  src: SHAPE (embedded object: address only)
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
+    unsigned char hasSecondStage[0x1];           // 01  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char hasThirdStage[0x1];           // 02  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char hasFourthStage[0x1];           // 03  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char hasFifthStage[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415509a0_data) == 0x8, "Struct_1415509a0_data layout");
 }
@@ -430,7 +430,7 @@ void ImageSpaceEffectDepthOfField::Render(BSTriShape* shape /* src: GUESS (high)
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, -1, 3, 1);
 
     ImageSpaceEffect* lastEffect = nullptr;  // src: GUESS (medium) (effect used for the final post step)
-    if ((*((char*)((Struct_1415509a0_data*)this->options.data)->unk01)) != 0) {
+    if ((*((char*)((Struct_1415509a0_data*)this->options.data)->hasSecondStage)) != 0) {
         ImageSpaceManager* mgr = ImageSpaceManager_pInstance;  // src: GUESS (medium) (manager singleton used for the gated check)
         unsigned char flag;  // src: GUESS (medium) (cached byte from manager, selects slot)
         int slot;  // src: GUESS (medium) (slot id chosen from flag)
@@ -445,7 +445,7 @@ void ImageSpaceEffectDepthOfField::Render(BSTriShape* shape /* src: GUESS (high)
         }
     }
 
-    if ((*((char*)((Struct_1415509a0_data*)this->options.data)->unk02)) != 0) {
+    if ((*((char*)((Struct_1415509a0_data*)this->options.data)->hasThirdStage)) != 0) {
         this->ApplyEffectTextures(2);
         this->UpdateParams(param);
         void* effectParam2 = this->effectParams.data[2];  // src: GUESS (medium) (effect param, stage 2)
@@ -456,7 +456,7 @@ void ImageSpaceEffectDepthOfField::Render(BSTriShape* shape /* src: GUESS (high)
         this->RestoreRenderStates(effectParam2);
     }
 
-    if ((*((char*)((Struct_1415509a0_data*)this->options.data)->unk03)) != 0) {
+    if ((*((char*)((Struct_1415509a0_data*)this->options.data)->hasFourthStage)) != 0) {
         this->ApplyEffectTextures(3);
         this->UpdateParams(param);
         Opaque_1415509a0_effectParam3* effectParam3 = ((Opaque_1415509a0_effectParam3*)this->effectParams.data[3]);  // src: GUESS (medium) (effect param, stage 3)
@@ -467,7 +467,7 @@ void ImageSpaceEffectDepthOfField::Render(BSTriShape* shape /* src: GUESS (high)
         this->RestoreRenderStates(effectParam3);
     }
 
-    if ((*((char*)((Struct_1415509a0_data*)this->options.data)->unk04)) != 0) {
+    if ((*((char*)((Struct_1415509a0_data*)this->options.data)->hasFifthStage)) != 0) {
         this->ApplyEffectTextures(4);
         this->UpdateParams(param);
         Opaque_1415509a0_effectParam4* effectParam4 = ((Opaque_1415509a0_effectParam4*)this->effectParams.data[4]);  // src: GUESS (medium) (effect param, stage 4)

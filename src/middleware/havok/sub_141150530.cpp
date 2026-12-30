@@ -6,7 +6,7 @@ namespace {
 // Struct_141150530_i64: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141150530_i64 {
     unsigned char _pad_0[0x38];
-    int unk38;  // 38
+    int planeIndex;  // 38  src: GUESS (low)
 };
 }
 
@@ -14,7 +14,7 @@ namespace {
 // Struct_141150530_j64: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141150530_j64 {
     unsigned char _pad_0[0x38];
-    int unk38;  // 38
+    int planeIndex;  // 38  src: GUESS (low)
 };
 }
 
@@ -38,17 +38,17 @@ extern "C" void sub_141150530(char** arr, int low, int high, bool flag) {
         Struct_141150530_pivotObj* pivotObj = (Struct_141150530_pivotObj*)arr[(int64_t)(l + (int)h64) >> 1];
         do {
             int pivot = pivotObj->pivot;
-            if (((Struct_141150530_i64*)arr[i64])->unk38 < pivot) {
+            if (((Struct_141150530_i64*)arr[i64])->planeIndex < pivot) {
                 do {
                     ++i64;
                     ++i;
-                } while (((Struct_141150530_i64*)arr[i64])->unk38 < pivot);
+                } while (((Struct_141150530_i64*)arr[i64])->planeIndex < pivot);
             }
-            if (pivot < ((Struct_141150530_j64*)arr[j64])->unk38) {
+            if (pivot < ((Struct_141150530_j64*)arr[j64])->planeIndex) {
                 do {
                     --j64;
                     --j;
-                } while (pivot < ((Struct_141150530_j64*)arr[j64])->unk38);
+                } while (pivot < ((Struct_141150530_j64*)arr[j64])->planeIndex);
             }
             if (j64 < i64)
                 break;

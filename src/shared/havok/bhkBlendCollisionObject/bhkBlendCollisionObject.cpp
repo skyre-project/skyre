@@ -41,9 +41,9 @@ namespace {
 // Struct_1410809a0_source: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410809a0_source {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* sceneObject;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    char* unk20;  // 20
+    char* body;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410809a0_source) == 0x28, "Struct_1410809a0_source layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_1410809a0_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410809a0_refObj {
     unsigned char _pad_0[0x160];
-    unsigned char unk160;  // 160
+    unsigned char motionType;  // 160  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410809a0_refObj) == 0x161, "Struct_1410809a0_refObj layout");
 }
@@ -61,10 +61,10 @@ namespace {
 // Struct_14108c8e0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14108c8e0_obj {
     unsigned char _pad_0[0x28];
-    float unk28;                        // 28
-    float unk2C;                        // 2C
+    float heirGain;                        // 28  src: GUESS (low) (field of bhkBlendCollisionObject)
+    float velGain;                        // 2C  src: GUESS (low) (field of bhkBlendCollisionObject)
     unsigned char _pad_30[0x8];
-    unsigned long long unk38;  // 38
+    unsigned long long storedWorld;  // 38  src: GUESS (low) (field of bhkBlendCollisionObject)
 };
 static_assert(sizeof(Struct_14108c8e0_obj) == 0x40, "Struct_14108c8e0_obj layout");
 }
@@ -317,11 +317,11 @@ unsigned int bhkBlendCollisionObject::InitWithBody(unsigned int flags /* src: GU
             *(unsigned int*)&self->velGain = 0x3F800000u;
             this->prevType = 4;
         }
-        bhkSimpleShapePhantom* prevRef = (bhkSimpleShapePhantom*)((Struct_1410809a0_source*)source)->unk20;  // src: GUESS (low)
+        bhkSimpleShapePhantom* prevRef = (bhkSimpleShapePhantom*)((Struct_1410809a0_source*)source)->body;  // src: GUESS (low)
         if (prevRef)
             _InterlockedIncrement((long*)&prevRef->_refCount);
         bhkNiCollisionObject_SetWorldObject(source, 0);
-        NiAVObject* owner = (NiAVObject*)((Struct_1410809a0_source*)source)->unk10;  // src: GUESS (low)
+        NiAVObject* owner = (NiAVObject*)((Struct_1410809a0_source*)source)->sceneObject;  // src: GUESS (low)
         NiCollisionObject* oldHolder = owner->collisionObject;  // src: GUESS (low)
         if ((char*)oldHolder != (char*)self) {
             _InterlockedIncrement((long*)&(*(unsigned char(*)[16])(&self->_refCount)));
@@ -339,7 +339,7 @@ unsigned int bhkBlendCollisionObject::InitWithBody(unsigned int flags /* src: GU
         bhkRefObject* collObj = (bhkRefObject*)bhkCollisionObject_func(self);  // src: GUESS (medium) (bhkCollisionObject::func)
         if (collObj) {
             Struct_1410809a0_refObj* refObj = (Struct_1410809a0_refObj*)*(char**)&collObj->referencedObject;  // src: GUESS (low)
-            int layerIndex = refObj ? (int)refObj->unk160 : 5;  // src: GUESS (low)
+            int layerIndex = refObj ? (int)refObj->motionType : 5;  // src: GUESS (low)
             if (IsDynamicMotionType(&layerIndex)) {
                 this->prevType = 1;
                 *(unsigned long long*)&(*(unsigned int*)&self->heirGain) = 0;
@@ -358,9 +358,9 @@ void* bhkBlendCollisionObject::CreateClone(NiCloningProcess* cloning /* src: GUE
     TagScope_14108c8e0 scope(0x45);  // this: GUESS (low)
     BlendCollisionObj* obj = new BlendCollisionObj();  // this: GUESS (medium)
     bhkNiCollisionObject_CloneBodyReference_Thunk_5cd50((__int64)this, (__int64)obj, (__int64)cloning);
-    ((Struct_14108c8e0_obj*)obj)->unk2C = this->velGain;
-    ((Struct_14108c8e0_obj*)obj)->unk28 = this->heirGain;
-    ((Struct_14108c8e0_obj*)obj)->unk38 = (uint64_t)this->storedWorld;
+    ((Struct_14108c8e0_obj*)obj)->velGain = this->velGain;
+    ((Struct_14108c8e0_obj*)obj)->heirGain = this->heirGain;
+    ((Struct_14108c8e0_obj*)obj)->storedWorld = (uint64_t)this->storedWorld;
     return obj;
 }
 

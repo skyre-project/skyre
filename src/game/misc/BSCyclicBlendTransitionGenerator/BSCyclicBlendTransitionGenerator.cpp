@@ -55,7 +55,7 @@ namespace {
 // Struct_140bb3b60_ret: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bb3b60_ret {
     unsigned char _pad_0[0x4C];
-    unsigned int unk4C;  // 4C
+    unsigned int blendParameter;  // 4C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb3b60_ret) == 0x50, "Struct_140bb3b60_ret layout");
 }
@@ -82,7 +82,7 @@ namespace {
 // Struct_140bb3b60_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb3b60_handle {
     unsigned char _pad_0[0x58];
-    unsigned short unk58;  // 58
+    unsigned short flags;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb3b60_handle) == 0x5A, "Struct_140bb3b60_handle layout");
 }
@@ -163,7 +163,7 @@ namespace {
 // Struct_140bb3b60_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb3b60_newNode {
     unsigned char _pad_0[0x42];
-    unsigned char unk42;  // 42
+    unsigned char isActive;  // 42  src: GUESS (low)
     unsigned char _pad_43[0x5];
 };
 static_assert(sizeof(Struct_140bb3b60_newNode) == 0x48, "Struct_140bb3b60_newNode layout");
@@ -173,7 +173,7 @@ namespace {
 // Struct_140bb3b60_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb3b60_tls {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* heap;  // 58  src: GUESS (low) (field of hkMemoryRouter)
 };
 static_assert(sizeof(Struct_140bb3b60_tls) == 0x60, "Struct_140bb3b60_tls layout");
 }
@@ -348,15 +348,15 @@ void* BSCyclicBlendTransitionGenerator::activate(void** ctx /* src: GUESS (mediu
             // child creates a new node bound to ctxObj
             newNode = (Struct_140bb3b60_newNode*)((void* (*)(void*, void*))(*(const hkbGenerator_vtbl**)this->blenderGenerator)->cloneNode)(this->blenderGenerator, ctxObj);  // class: GUESS (confidence: medium) (read, not recorded)
             this->transitionBlenderGenerator = newNode;
-            newNode->unk42 = 1;
+            newNode->isActive = 1;
             tls = (Struct_140bb3b60_tls*)TlsGetValue(*(unsigned long*)hkMemoryRouter_s_memoryRouter);
-            mem = (hkbBlendingTransitionEffect*)((hkMemoryAllocator*)tls->unk58)->blockAlloc(0x90);  // class: GUESS (confidence: medium) (read, not recorded)
+            mem = (hkbBlendingTransitionEffect*)((hkMemoryAllocator*)tls->heap)->blockAlloc(0x90);  // class: GUESS (confidence: medium) (read, not recorded)
             mem->memSizeAndFlags = 0x90;
             handle = (Struct_140bb3b60_handle*)mem->ctor();
             this->transitionEffect = handle;
-            handle->unk58 |= 2;
+            handle->flags |= 2;
             ret = hkbBehaviorGraph_getOrCreateNodeClone((char*)ctxObj, (char*)this->blenderGenerator);  // src: GUESS (low)
-            ((Struct_140bb3b60_ret*)ret)->unk4C = *(uint32_t*)&this->blendParameter;
+            ((Struct_140bb3b60_ret*)ret)->blendParameter = *(uint32_t*)&this->blendParameter;
         }
     }
     return ret;  // src: GUESS (low)
@@ -426,7 +426,7 @@ void BSCyclicBlendTransitionGenerator::Update(char* arContext /* name src: FO4_P
             this->currentMode = 0;
         }
         parent = (Struct_140bb3b60_tls*)*(char**)arContext;
-        target = (Struct_140bb3c80_target*)(char*)parent->unk58;
+        target = (Struct_140bb3c80_target*)(char*)parent->heap;
         if (target)
             target->unk12E = 1;
     }

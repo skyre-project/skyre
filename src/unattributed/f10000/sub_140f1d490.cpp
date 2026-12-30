@@ -8,9 +8,9 @@ namespace {
 // Struct_140f1d490_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f1d490_obj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int totalBytes;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* transferFunc;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f1d490_obj) == 0x18, "Struct_140f1d490_obj layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140f1d490_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f1d490_self {
     unsigned char _pad_0[0x298];
-    void* unk298;  // 298
+    void* stream;  // 298  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f1d490_self) == 0x2A0, "Struct_140f1d490_self layout");
 }
@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_140f1d490_self) == 0x2A0, "Struct_140f1d490_self lay
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140f1d490(Struct_140f1d490_self* self /* src: GUESS (medium) */, Opaque_140f1d490_ctx* ctx /* src: GUESS (low) */, int scale /* src: GUESS (medium) */, int* values /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     int evenSum = 0;  // src: GUESS (low)
-    Struct_140f1d490_obj* obj = (Struct_140f1d490_obj*)self->unk298;  // src: GUESS (low)
+    Struct_140f1d490_obj* obj = (Struct_140f1d490_obj*)self->stream;  // src: GUESS (low)
     int vecSum = 0;  // src: GUESS (medium)
     unsigned int idx = 0;  // src: GUESS (medium)
     if (count >= 8) {
@@ -71,7 +71,7 @@ extern "C" int sub_140f1d490(Struct_140f1d490_self* self /* src: GUESS (medium) 
         vecSum += oddSum + evenSum;
     }
     // Forward the scaled sum to the object's virtual slot at +0x10
-    int result = (((int (*)(char*, void*, unsigned int))obj->unk10))((char*)obj, ctx, scale * vecSum);
-    obj->unk08 += result;
+    int result = (((int (*)(char*, void*, unsigned int))obj->transferFunc))((char*)obj, ctx, scale * vecSum);
+    obj->totalBytes += result;
     return result;
 }

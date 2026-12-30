@@ -46,7 +46,7 @@ extern "C" InterfaceStrings* DAT_1421a05c8;
 namespace {
 // Struct_140913480_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140913480_handle {
-    void* unk00;  // 00
+    void* refr;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140913480_handle) == 0x8, "Struct_140913480_handle layout");
 }
@@ -120,7 +120,7 @@ void ContainerMenu::ItemTransfer(FxDelegateArgs* self /* src: GUESS (medium) */)
 char ContainerMenu::AddDroppedItem(void* handle__p) {
     SKD_FN(140913480);
     Struct_140913480_handle* handle /* src: GUESS (medium) */ = (Struct_140913480_handle*)handle__p;
-    TESObjectREFR* obj = (TESObjectREFR*)handle->unk00;  // src: GUESS (medium)
+    TESObjectREFR* obj = (TESObjectREFR*)handle->refr;  // src: GUESS (medium)
     char ok = obj && (obj->formFlags & 0x820) == 0;  // src: GUESS (low)
     TESBoundObject* owner = obj->data.objectReference;  // src: GUESS (medium)
     if (ok) {
@@ -163,9 +163,9 @@ char ContainerMenu::AddDroppedItem(void* handle__p) {
                     (*(void**)list) = refObj;
                 }
             }
-            ExtraDataList_SetItemDropper(*(void**)entry->data, (TESObjectREFR*)handle->unk00);
+            ExtraDataList_SetItemDropper(*(void**)entry->data, (TESObjectREFR*)handle->refr);
             void** head = (void**)entry->data;  // src: GUESS (medium)
-            float health = TESObjectREFR_GetHealth((TESObjectREFR*)handle->unk00);  // src: GUESS (medium)
+            float health = TESObjectREFR_GetHealth((TESObjectREFR*)handle->refr);  // src: GUESS (medium)
             ExtraDataList_SetHealth((ExtraDataList*)*head, health);
             ok = Menu_AddListEntry(this->itemList, entry, ContainerMenu_hContainerRef);  // src: GUESS (low)
         }

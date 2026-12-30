@@ -6,8 +6,8 @@ namespace {
 // Struct_141339920_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141339920_a1 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    void* unk10;                        // 10
+    long long target;                    // 08  src: GUESS (medium)
+    void* controlBlock;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141339920_a1) == 0x18, "Struct_141339920_a1 layout");
 }
@@ -15,10 +15,10 @@ static_assert(sizeof(Struct_141339920_a1) == 0x18, "Struct_141339920_a1 layout")
 extern "C" void* bnet_std_Functional_ctor_329f0(void*, void*, void*, unsigned __int64);  // 1413329f0
 
 extern "C" void* sub_141339920(Struct_141339920_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, void* callbackArg /* src: GUESS (medium) */, unsigned __int64 room /* src: GUESS (medium) */) {
-    volatile long* unk10 = (volatile long*)self->unk10;
+    volatile long* unk10 = (volatile long*)self->controlBlock;
     if (unk10) {
         _InterlockedIncrement(unk10 + 2);
-        unk10 = (volatile long*)self->unk10;
+        unk10 = (volatile long*)self->controlBlock;
     }
     struct {
         long long v9;
@@ -28,7 +28,7 @@ extern "C" void* sub_141339920(Struct_141339920_a1* self /* src: GUESS (medium) 
         long long v11;
         void (*v12)(long long);
     } o;
-    p.v9 = self->unk08;
+    p.v9 = self->target;
     p.v10 = unk10;
     long long* functional = (long long*)bnet_std_Functional_ctor_329f0(&o.v11, &p.v9, callbackArg, room);
     long long* d = (long long*)out;

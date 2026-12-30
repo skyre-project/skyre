@@ -6,8 +6,8 @@ namespace {
 struct Struct_14013c7e0_a1 {
     unsigned char _pad_0[0x28];
     unsigned long long buffer;           // 28  src: GUESS (low)
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
+    unsigned long long last;           // 30  src: GUESS (medium)
+    unsigned long long capacityEnd;           // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14013c7e0_a1) == 0x40, "Struct_14013c7e0_a1 layout");
 }
@@ -18,15 +18,15 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void* sub_14013c7e0(Struct_14013c7e0_a1* vecFields /* src: GUESS (medium) */) {
     unsigned long long buffer = vecFields->buffer;
     if (buffer) {
-        if (((vecFields->unk38 - buffer) & ~7ULL) >= 0x1000) {
+        if (((vecFields->capacityEnd - buffer) & ~7ULL) >= 0x1000) {
             if (buffer - *(unsigned long long*)(buffer - 8) - 8 > 0x1F)
                 _invalid_parameter_noinfo_noreturn();
             buffer = *(unsigned long long*)(buffer - 8);
         }
         ((void (*)(void*))operator_delete_sized)((void*)buffer);
         vecFields->buffer = 0;
-        vecFields->unk30 = 0;
-        vecFields->unk38 = 0;
+        vecFields->last = 0;
+        vecFields->capacityEnd = 0;
     }
     return vecFields;
 }

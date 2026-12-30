@@ -30,19 +30,19 @@ struct Struct_140df1160_s {
     void* LimHandler;                        // 20  src: GUESS (low) (field of GFxMeshCache)
     void* LimHandler_CachePtr;                        // 28  src: GUESS (low) (field of GFxMeshCache)
     long long NumMeshes;                    // 30  src: GUESS (low) (field of GFxMeshCache)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-    long long unk40;                    // 40
-    long long unk48;                    // 48
-    long long unk50;                    // 50
+    unsigned char firstMeshSetPage[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxMeshCache)
+    long long lastMeshSetPage;                    // 40  src: GUESS (low) (field of GFxMeshCache)
+    long long meshSetPageUsed;                    // 48  src: GUESS (low) (field of GFxMeshCache)
+    long long freeMeshSets;                    // 50  src: GUESS (low) (field of GFxMeshCache)
     long long unk58;                    // 58
     unsigned char FrameQueue[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxMeshCache)
     unsigned char CacheQueue[0x10];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxMeshCache)
-    unsigned char unk80[0x8];           // 80  src: SHAPE (embedded object: address only)
-    long long unk88;                    // 88
-    long long unk90;                    // 90
-    long long unk98;                    // 98
+    unsigned char firstBagPage[0x8];           // 80  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxMeshCache)
+    long long lastBagPage;                    // 88  src: GUESS (low) (field of GFxMeshCache)
+    long long bagPageUsed;                    // 90  src: GUESS (low) (field of GFxMeshCache)
+    long long freeBags;                    // 98  src: GUESS (low) (field of GFxMeshCache)
     long long unkA0;                    // A0
-    unsigned char unkA8[0x10];          // A8  src: SHAPE (embedded object: address only)
+    unsigned char killList[0x10];          // A8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxMeshCache)
     unsigned char cacheLock[0x28];          // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int NumLockedFrames;                          // E0  src: GUESS (low) (field of GFxMeshCache)
     int LockedFrame;                          // E4  src: GUESS (low) (field of GFxMeshCache)
@@ -113,12 +113,12 @@ extern "C" void* sub_140df1160(GFxMeshCacheManager* cacheManager /* src: GUESS (
         s->LimHandler = DAT_141a3bc88;
         s->LimHandler_CachePtr = 0;
         s->NumMeshes = 0;
-        s->unk40 = 0;
-        s->unk48 = 0;
-        s->unk50 = 0;
+        s->lastMeshSetPage = 0;
+        s->meshSetPageUsed = 0;
+        s->freeMeshSets = 0;
         s->unk58 = 0;
 
-        Struct_140df1160_q* q = (Struct_140df1160_q*)&s->unk38;
+        Struct_140df1160_q* q = (Struct_140df1160_q*)&s->firstMeshSetPage;
         q->prev = 0;
         q->next = 0;
         q->pageUsed = 0x7F;
@@ -133,10 +133,10 @@ extern "C" void* sub_140df1160(GFxMeshCacheManager* cacheManager /* src: GUESS (
         q->prev = q;
         q->next = q;
 
-        q = (Struct_140df1160_q*)&s->unk80;
-        s->unk88 = 0;
-        s->unk90 = 0;
-        s->unk98 = 0;
+        q = (Struct_140df1160_q*)&s->firstBagPage;
+        s->lastBagPage = 0;
+        s->bagPageUsed = 0;
+        s->freeBags = 0;
         s->unkA0 = 0;
         q->prev = 0;
         q->next = 0;
@@ -144,7 +144,7 @@ extern "C" void* sub_140df1160(GFxMeshCacheManager* cacheManager /* src: GUESS (
         q->unk18 = 0;
         q->owner = q;
 
-        q = (Struct_140df1160_q*)&s->unkA8;
+        q = (Struct_140df1160_q*)&s->killList;
         q->prev = q;
         q->next = q;
 

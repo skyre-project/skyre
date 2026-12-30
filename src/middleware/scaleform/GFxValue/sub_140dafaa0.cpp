@@ -22,7 +22,7 @@ namespace {
 // Struct_140dafaa0_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dafaa0_unkF0 {
     unsigned char _pad_0[0x528];
-    char* unk528;  // 528
+    char* pointClassName;  // 528  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dafaa0_unkF0) == 0x530, "Struct_140dafaa0_unkF0 layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140dafaa0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dafaa0_v4 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dafaa0_v4) == 0x28, "Struct_140dafaa0_v4 layout");
 }
@@ -74,7 +74,7 @@ extern "C" void sub_140dafaa0(GASFnCall* object /* src: GUESS (low) */) {
         GASValue_ctor_0b700(buffer, (char*)argValue);
         Struct_140dafaa0_v4* sourcePoint = (Struct_140dafaa0_v4*)GASValue_ToObject(buffer, (long long*)unk30);
         if (sourcePoint) {
-            char* unk20 = (char*)&sourcePoint->unk20;
+            char* unk20 = (char*)&sourcePoint->objectInterface;
             (*(void (**)(void*, void*, long long, void*))(*(char**)unk20 + 0x20))(
                 unk20, unk30, (long long)unk30->stringContext + 0x418, xValue);
             (*(void (**)(void*, void*, long long, void*))(*(char**)unk20 + 0x20))(
@@ -91,7 +91,7 @@ extern "C" void sub_140dafaa0(GASFnCall* object /* src: GUESS (low) */) {
                 movieRoot, &fl[2], &fl[0], destination);
             GASObject* pointObjectNode = GASEnvironment_OperatorNew_2c5e0(
                 (Struct_140d192f0*)object->Env,
-                ((Struct_140dafaa0_unkF0*)unk30->stringContext)->unk528,
+                ((Struct_140dafaa0_unkF0*)unk30->stringContext)->pointClassName,
                 (char*)((Struct_140d192f0*)object->Env)->stringContext + 0x80,
                 0, 0xFFFFFFFF);
             *(double*)screenCoordinates = fl[2];

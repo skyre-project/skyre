@@ -5,9 +5,9 @@ namespace {
 // Struct_14142ef70_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14142ef70_a2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x60];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk68[0x58];          // 68  src: SHAPE (embedded object: address only)
-    unsigned char unkC0[0x8];           // C0  src: SHAPE (embedded object: address only)
+    unsigned char externalUsername[0x60];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char externalAccountId[0x58];          // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char externalSecondaryId[0x8];           // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14142ef70_a2) == 0xC8, "Struct_14142ef70_a2 layout");
 }
@@ -38,13 +38,13 @@ extern "C" void sub_14142ef70(void* object /* src: GUESS (low) */, Struct_14142e
     ctx.name = nullptr;
     ctx.a1 = nullptr;
     if (!bnet_JsonNode_ReadStringView(object, "external_username", (unsigned long long*)&ctx))
-        ((void (*)(void*, void*))UnescapeJsonText_f07a0)(&ctx, &account->unk08);
+        ((void (*)(void*, void*))UnescapeJsonText_f07a0)(&ctx, &account->externalUsername);
     ctx.name = nullptr;
     ctx.a1 = nullptr;
     if (!bnet_JsonNode_ReadStringView(object, "external_account_id", (unsigned long long*)&ctx))
-        ((void (*)(void*, void*))UnescapeJsonText_2d3c0)(&ctx, &account->unk68);
+        ((void (*)(void*, void*))UnescapeJsonText_2d3c0)(&ctx, &account->externalAccountId);
     ctx.name = nullptr;
     ctx.a1 = nullptr;
     if (!bnet_JsonNode_ReadStringView(object, "external_secondary_id", (unsigned long long*)&ctx))
-        ((void (*)(void*, void*))UnescapeJsonText_bf730)(&ctx, &account->unkC0);
+        ((void (*)(void*, void*))UnescapeJsonText_bf730)(&ctx, &account->externalSecondaryId);
 }

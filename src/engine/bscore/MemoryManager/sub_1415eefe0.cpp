@@ -11,7 +11,7 @@ namespace {
 // Struct_1415eefe0_DAT_14369acb8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415eefe0_DAT_14369acb8 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* widgetList;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415eefe0_DAT_14369acb8) == 0x20, "Struct_1415eefe0_DAT_14369acb8 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_1415eefe0_w: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415eefe0_w {
     unsigned char _pad_0[0xC0];
-    char* unkC0;  // C0
+    char* selectedEntry;  // C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415eefe0_w) == 0xC8, "Struct_1415eefe0_w layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_1415eefe0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415eefe0_e {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int entryId;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1415eefe0_e) == 0x58, "Struct_1415eefe0_e layout");
@@ -83,7 +83,7 @@ struct Vec {
 }
 
 extern "C" void sub_1415eefe0(Opaque_1415eefe0_self* self /* src: GUESS (high) */, void* msg /* src: GUESS (medium) */, UIScrollingListEntry* target /* src: GUESS (medium) */) {
-    Struct_1415ee690* list = (Struct_1415ee690*)((Struct_1415eefe0_DAT_14369acb8*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr)->unk18;  // src: GUESS (medium)
+    Struct_1415ee690* list = (Struct_1415ee690*)((Struct_1415eefe0_DAT_14369acb8*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr)->widgetList;  // src: GUESS (medium)
     Vec v;  // src: GUESS (medium)
     Widget** end = v.end;  // src: GUESS (medium)
     Widget** last = v.last;  // src: GUESS (medium)
@@ -104,9 +104,9 @@ extern "C" void sub_1415eefe0(Opaque_1415eefe0_self* self /* src: GUESS (high) *
         ClaimFn fn = (ClaimFn)w->vtbl[14];  // src: GUESS (medium)
         bool claims;  // src: GUESS (medium)
         if (w->vtbl == (void**)UI_ScrollingList_vftable) {
-            Struct_1415eefe0_e* e = (Struct_1415eefe0_e*)((Struct_1415eefe0_w*)w)->unkC0;  // src: GUESS (low)
+            Struct_1415eefe0_e* e = (Struct_1415eefe0_e*)((Struct_1415eefe0_w*)w)->selectedEntry;  // src: GUESS (low)
             if (!e) continue;
-            claims = e->unk50 == target->unk50;
+            claims = e->entryId == target->unk50;
         } else {
             claims = fn(w, (char*)target);
         }

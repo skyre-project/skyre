@@ -18,10 +18,10 @@ namespace {
 // Struct_140556360_newTask: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140556360_newTask {
     void* unk00;                        // 00
-    unsigned char unk08[0x30];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SimpleAnimationGraphManagerLoadingTask)
     void* unk38;                        // 38
     unsigned char _pad_40[0x290];
-    void* unk2D0;  // 2D0
+    void* holder;  // 2D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140556360_newTask) == 0x2D8, "Struct_140556360_newTask layout");
 }
@@ -82,14 +82,14 @@ bool SimpleAnimationGraphManagerHolder::CreateBackgroundSimpleManager(void* unus
             IAnimationGraphManagerLoadingTask_ctor_54b90(newTask, g.p[0], priority);
             newTask->unk00 = SimpleAnimationGraphManagerLoadingTask_vftable;
             newTask->unk38 = SimpleAnimationGraphManagerLoadingTask_vftable_BSResource_IEntryDB_PostFlushNotify;
-            newTask->unk2D0 = this;
+            newTask->holder = this;
         } else {
             newTask = nullptr;
         }
         SimpleAnimationGraphManagerLoadingTask* oldTask = this->loadingTask;  // src: GUESS (medium) (previous loading task ref)
         if (((char*)oldTask) != (char*)newTask) {
             if (newTask)
-                _InterlockedIncrement((volatile long*)&newTask->unk08);
+                _InterlockedIncrement((volatile long*)&newTask->refCount);
             this->loadingTask = (SimpleAnimationGraphManagerLoadingTask*)newTask;
             if (oldTask && _InterlockedExchangeAdd((volatile long*)&oldTask->refCount, -1) == 1)
                 ((void (*)(void*, int))(*(SimpleAnimationGraphManagerLoadingTask_vtbl**)(oldTask))->__vecDelDtor)(oldTask, 1);

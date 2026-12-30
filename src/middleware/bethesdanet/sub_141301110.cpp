@@ -4,11 +4,11 @@
 namespace {
 // Struct_141301110_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141301110_a2 {
-    long long unk00;  // 00
+    long long bufferStart;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    long long unk10;  // 10
+    long long bufferEnd;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141301110_a2) == 0x28, "Struct_141301110_a2 layout");
 }
@@ -17,8 +17,8 @@ extern "C" char bnet_FixedString_Append_00740(char* self, long long v);  // 1413
 
 extern "C" char sub_141301110(char* object /* src: GUESS (low) */, Struct_141301110_a2* json /* src: GUESS (low) */) {
     JsonWriter_BeginMember(object);
-    long long v = json->unk00;
-    if (json->unk10 == json->unk00)
-        v = (long long)&json->unk20;
+    long long v = json->bufferStart;
+    if (json->bufferEnd == json->bufferStart)
+        v = (long long)&json->inlineBuffer;
     return bnet_FixedString_Append_00740(object, v);
 }

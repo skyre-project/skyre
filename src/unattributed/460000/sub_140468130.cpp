@@ -4,7 +4,7 @@
 namespace {
 // Struct_140468130_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140468130_out {
-    void* unk00;  // 00
+    void* position;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140468130_out) == 0x8, "Struct_140468130_out layout");
 }
@@ -23,7 +23,7 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 extern "C" void** sub_140468130(Arr* arr /* src: GUESS (medium) */, Struct_140468130_out* out /* src: GUESS (medium) */, Struct_140468130_out* ptr /* src: GUESS (medium) */) {
     Opaque_140468130_base* base = (Opaque_140468130_base*)arr->base;  // src: GUESS (medium)
     int count = arr->count;  // src: GUESS (medium)
-    int index = ((long long)ptr->unk00 - (long long)base) >> 2;  // src: GUESS (medium)
+    int index = ((long long)ptr->position - (long long)base) >> 2;  // src: GUESS (medium)
     if (count == 1) {
         if (base) {
             arr->count = 0;
@@ -34,8 +34,8 @@ extern "C" void** sub_140468130(Arr* arr /* src: GUESS (medium) */, Struct_14046
         count = --arr->count;
     }
     if (count)
-        out->unk00 = arr->base + 4LL * (unsigned)index;
+        out->position = arr->base + 4LL * (unsigned)index;
     else
-        out->unk00 = 0;
+        out->position = 0;
     return (void**)out;  // src: GUESS (low)
 }

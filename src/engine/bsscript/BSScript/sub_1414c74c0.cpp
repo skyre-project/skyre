@@ -7,7 +7,7 @@ namespace {
 // Struct_1414c74c0_a0: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1414c74c0_a0 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ struct Struct_1414c74c0_self {
     unsigned char _pad_0[0x4];
     int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int lastFree;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
     void* entries;  // 20  src: GUESS (low)
 };
@@ -37,9 +37,9 @@ extern "C" void sub_1414c74c0(Struct_1414c74c0_self* self /* src: GUESS (high) *
             if (count) {
                 do {
                     --count;
-                    if (((Struct_1414c74c0_a0*)entries)->unk10) {
+                    if (((Struct_1414c74c0_a0*)entries)->next) {
                         BSTScatterTableKernel_NoOpFunctor_ca910(entries, entries + 1);
-                        ((Struct_1414c74c0_a0*)entries)->unk10 = 0;
+                        ((Struct_1414c74c0_a0*)entries)->next = 0;
                         BSFixedString_Release(entries);
                     }
                     entries += 3;
@@ -52,10 +52,10 @@ extern "C" void sub_1414c74c0(Struct_1414c74c0_self* self /* src: GUESS (high) *
             MemoryManager_Instance_cbuffer.Deallocate(entries, false);
             *(unsigned long long*)&self->count = 0;  // src: GUESS (confidence: medium) (read off the code: member none)
             self->entries = 0;
-            self->unk0C = 0;
+            self->lastFree = 0;
         } else {
             *(unsigned long long*)&self->count = 0;
-            self->unk0C = 0;
+            self->lastFree = 0;
         }
     } catch (...) {
         throw;

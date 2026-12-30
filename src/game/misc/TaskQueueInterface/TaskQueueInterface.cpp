@@ -34,10 +34,10 @@ struct Arg1406694 {
 namespace {
 // Struct_1406686c0_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406686c0_b {
-    unsigned int unk00;  // 00
+    unsigned int messageType;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    long long unk10;                    // 10
+    void* reference;                        // 08  src: GUESS (medium)
+    long long node;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406686c0_b) == 0x18, "Struct_1406686c0_b layout");
 }
@@ -173,9 +173,9 @@ void TaskQueueInterface::QueueHavokDetach(long long* obj) {
         owner = 0;
     else
         owner = (long long)((TESObjectREFR*)obj)->Get3D2();
-    ((Struct_1406686c0_b*)evt.b)->unk00 = 0x32;
-    ((Struct_1406686c0_b*)evt.b)->unk08 = obj;
-    ((Struct_1406686c0_b*)evt.b)->unk10 = owner;
+    ((Struct_1406686c0_b*)evt.b)->messageType = 0x32;
+    ((Struct_1406686c0_b*)evt.b)->reference = obj;
+    ((Struct_1406686c0_b*)evt.b)->node = owner;
     // event holds strong refs to obj and owner
     if (obj != 0) _InterlockedIncrement((long*)&((TESObjectREFR*)obj)->_refCount);
     if (owner != 0) _InterlockedIncrement((long*)&((NiAVObject*)owner)->_refCount);

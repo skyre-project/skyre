@@ -26,8 +26,8 @@ namespace {
 // Struct_14044f3e0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14044f3e0_self {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long name;           // 08  src: GUESS (medium)
+    unsigned long long location;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044f3e0_self) == 0x18, "Struct_14044f3e0_self layout");
 }
@@ -37,13 +37,13 @@ namespace {
 // Struct_14044f3e0_castA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044f3e0_castA {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044f3e0_castA) == 0x18, "Struct_14044f3e0_castA layout");
 // Struct_14044f3e0_castB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044f3e0_castB {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long location;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044f3e0_castB) == 0x20, "Struct_14044f3e0_castB layout");
 }
@@ -102,13 +102,13 @@ char BGSPackageDataLocation::IsNotEqual(IPackageData* other) {
     Struct_14044f3e0_castA* castA = (Struct_14044f3e0_castA*)RTDynamicCast_a97da(other, 0, desc_1420ee670, desc_1420ed4d0, 0);  // src: GUESS (low)
     if (!castA)
         return 1;
-    if (((((Struct_14044f3e0_self*)self)->unk08) ^ castA->unk10) & 0xFFFFFFFFFFFFFFFCull)
+    if (((((Struct_14044f3e0_self*)self)->name) ^ castA->name) & 0xFFFFFFFFFFFFFFFCull)
         return 1;
     // second cast of other, used for the value comparison
     Struct_14044f3e0_castB* castB = (Struct_14044f3e0_castB*)RTDynamicCast_a97da(other, 0, desc_1420ee670, desc_1420ed530, 0);  // src: GUESS (low)
     if (!castB)
         return 1;
-    char diff = PackageLocation_Compare(((Struct_14044f3e0_self*)self)->unk10, castB->unk18);  // src: GUESS (medium)
+    char diff = PackageLocation_Compare(((Struct_14044f3e0_self*)self)->location, castB->location);  // src: GUESS (medium)
     if (diff)
         return 1;
     return diff;  // src: GUESS (low)

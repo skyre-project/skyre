@@ -83,9 +83,9 @@ static_assert(sizeof(Struct_140453f60_recordData) == 0x18, "Struct_140453f60_rec
 namespace {
 // Struct_140453cc0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140453cc0_entry {
-    unsigned int unk00;  // 00
+    unsigned int handleFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* reference;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140453cc0_entry) == 0x10, "Struct_140453cc0_entry layout");
 }
@@ -313,7 +313,7 @@ unsigned int BGSPackageDataRef::Validate(void** keyIn /* src: GUESS (medium) */)
     key[1] = (unsigned long long)((Struct_140453cc0_a1*)keyIn)->unk08;
     PackageTarget_GetRef(*(char**)&this->unk10, &href, (void**)key);
     Struct_140453cc0_entry* entry = &((Struct_140453cc0_entry*)BSPointerHandleManager_5_HandleEntries)[(size_t)(href & 0xFFFFF)];  // src: GUESS (medium) table entry
-    return (unsigned int)(bool)((entry->unk00 & 0x4000000) != 0 && ((href ^ entry->unk00) & 0x3F00000) == 0 && (((NiRefObject*)entry->unk08)->_refCount >> 11) == (href & 0xFFFFF));
+    return (unsigned int)(bool)((entry->handleFlags & 0x4000000) != 0 && ((href ^ entry->handleFlags) & 0x3F00000) == 0 && (((NiRefObject*)entry->reference)->_refCount >> 11) == (href & 0xFFFFF));
 }
 
 // sub_140453d40  name: BGSPackageDataRef::RemapInterruptData  // src: LE_MAP (?RemapInterruptData@BGSPackageDataRef@@UAEXW4PACK_INTERRUPT_TARGET@@W4PACK_INTERRUPT_LOCATION@@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BA@$09@@@@@Z, matched by vtable slot 0x6 of BGSPackageDataRef (+0x8))

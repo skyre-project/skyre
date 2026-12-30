@@ -19,8 +19,8 @@ namespace {
 // Struct_1408db850_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408db850_obj {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x2B];          // 58
-    unsigned char unk83;                // 83
+    unsigned char goalLocation[0x2B];          // 58  src: GUESS (medium)
+    unsigned char clientData;                // 83  src: GUESS (medium)
     unsigned char _pad_84[0x8];
     float clamped;  // 8C  src: GUESS (medium)
 };
@@ -60,9 +60,9 @@ long long CombatPathDestinationLocation::SetupRequest(CombatPathT* owner /* src:
         Struct_1408db850_obj* obj = (Struct_1408db850_obj*)owner->GetRequest();  // src: GUESS (medium)
         char record[0x40];  // src: GUESS (medium) scratch buffer for the copied record
         void* rec = Pathing_MakePathingLocation_d7630(Pathing_pInstance, record, src);  // src: GUESS (medium)
-        unsigned char saved_flag = obj->unk83;  // src: GUESS (medium)
-        BSPathingLocation_assign(&obj->unk58, rec);
-        obj->unk83 = saved_flag;
+        unsigned char saved_flag = obj->clientData;  // src: GUESS (medium)
+        BSPathingLocation_assign(&obj->goalLocation, rec);
+        obj->clientData = saved_flag;
         long long result = BSPathingLocation_dtor_b6ab0(record);  // src: GUESS (medium) return value of the record release
         float clamped = src[6];  // src: GUESS (medium)
         if (!(clamped >= 0.0f))

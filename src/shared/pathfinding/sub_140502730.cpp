@@ -5,9 +5,9 @@ namespace {
 // Struct_140502730_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140502730_obj {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* buffer;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140502730_obj) == 0x20, "Struct_140502730_obj layout");
 }
@@ -18,12 +18,12 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void sub_140502730(Struct_140502730_obj* obj /* src: GUESS (medium) */) {
     try {
         char* slot;  // src: GUESS (medium)
-        if (obj->unk08) {
+        if (obj->buffer) {
             BSScrapArrayAllocator_Deallocate(obj);
-            slot = (char*)&obj->unk18;
+            slot = (char*)&obj->count;
             *(unsigned*)slot = 0;
         } else {
-            slot = (char*)&obj->unk18;
+            slot = (char*)&obj->count;
         }
         BSTArrayBase_dtor_e0ca0(slot);
     } catch (...) {

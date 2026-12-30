@@ -9,10 +9,10 @@ namespace {
 // Struct_140e12ea0_request: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e12ea0_request {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    long long unk18;                    // 18
-    unsigned int unk20;                 // 20
+    long long doneCallback;                    // 08  src: GUESS (medium)
+    long long cancelCallback;                    // 10  src: GUESS (medium)
+    long long userParam;                    // 18  src: GUESS (medium)
+    unsigned int maxLength;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140e12ea0_request) == 0x28, "Struct_140e12ea0_request layout");
@@ -32,12 +32,12 @@ long long BSWin32VirtualKeyboardDevice::Start(char* request /* src: GUESS (mediu
     BSWin32SystemUtility* sys = BSWin32SystemUtility_func();  // src: GUESS (medium) singleton input utility
     long long result = (long long)sys;  // src: GUESS (medium) default return is the singleton
     if (sys->isRunningOnSteamDeck) {
-        *(long long*)&sys->virtualKeyboardDone = ((Struct_140e12ea0_request*)request)->unk08;
-        *(long long*)&sys->virtualKeyboardCancel = ((Struct_140e12ea0_request*)request)->unk10;
-        *(long long*)&sys->virtualKeyboardUserParam = ((Struct_140e12ea0_request*)request)->unk18;
+        *(long long*)&sys->virtualKeyboardDone = ((Struct_140e12ea0_request*)request)->doneCallback;
+        *(long long*)&sys->virtualKeyboardCancel = ((Struct_140e12ea0_request*)request)->cancelCallback;
+        *(long long*)&sys->virtualKeyboardUserParam = ((Struct_140e12ea0_request*)request)->userParam;
         void* steamUtils = sys->steamUtils;
         bool ok = (*(bool (**)(void*, void*, void*, const char*, unsigned, unsigned long long))(*(char**)steamUtils + 0xa0))(  // src: GUESS (medium) dispatch success flag
-            steamUtils, nullptr, nullptr, str_Empty_19, ((Struct_140e12ea0_request*)request)->unk20, *(unsigned long long*)request);
+            steamUtils, nullptr, nullptr, str_Empty_19, ((Struct_140e12ea0_request*)request)->maxLength, *(unsigned long long*)request);
         if (!ok)
             return DebugPrintf(str_ShowGamepadTextInputFailed);
         result = ok;

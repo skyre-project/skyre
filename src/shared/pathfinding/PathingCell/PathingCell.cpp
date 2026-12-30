@@ -37,10 +37,10 @@ static_assert(sizeof(Struct_1404e03c0_localRef) == 0xC, "Struct_1404e03c0_localR
 namespace {
 // Struct_1404e0520_cell: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404e0520_cell {
-    void* unk00;  // 00
+    void* _refCount;  // 00  src: GUESS (low) (field of BSPathingCell)
     unsigned char _pad_8[0x8];
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int worldSpaceID;                          // 10  src: GUESS (low)
+    int cellID;                          // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404e0520_cell) == 0x18, "Struct_1404e0520_cell layout");
 }
@@ -263,8 +263,8 @@ unsigned int PathingCell::IsInSameSpace(void** aspOtherCell /* name src: FO4_PDB
         return 0;
     int key = this->pathingCellInfo.unk00;  // src: GUESS (low)
     if (key)
-        return (unsigned int)(bool)(key == cell->unk10);
-    return (unsigned int)(bool)((int)this->pathingCellInfo.unk04 == cell->unk14);
+        return (unsigned int)(bool)(key == cell->worldSpaceID);
+    return (unsigned int)(bool)((int)this->pathingCellInfo.unk04 == cell->cellID);
 }
 
 // sub_1404e0890  name: PathingCell::~PathingCell  // src: COMMONLIB (vtable slot 0x0: ~PathingCell() override)

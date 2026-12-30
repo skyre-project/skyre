@@ -4,10 +4,10 @@
 namespace {
 // Struct_140a7c160_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a7c160_a1 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* keyString;                        // 00  src: GUESS (medium)
+    unsigned int keyFlags;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char jsonValue[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a7c160_a1) == 0x18, "Struct_140a7c160_a1 layout");
 }
@@ -15,9 +15,9 @@ extern "C" void Json_Value_dtor(char* v) noexcept;  // 140a7cbd0
 extern "C" __declspec(dllimport) void free(void* p);
 
 extern "C" void sub_140a7c160(Struct_140a7c160_a1* dataSlot /* src: GUESS (medium) */) {
-    Json_Value_dtor((char*)&dataSlot->unk10);
-    if (dataSlot->unk00) {
-        if ((dataSlot->unk08 & 3) == 1)
-            free(dataSlot->unk00);
+    Json_Value_dtor((char*)&dataSlot->jsonValue);
+    if (dataSlot->keyString) {
+        if ((dataSlot->keyFlags & 3) == 1)
+            free(dataSlot->keyString);
     }
 }

@@ -129,7 +129,7 @@ namespace {
 // Struct_140850970_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140850970_threadBlock {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_140850970_threadBlock) == 0x2A10, "Struct_140850970_threadBlock layout");
@@ -340,7 +340,7 @@ unsigned CombatMagicCasterDisarm::GetObjectType_140850970() {
     try {
         char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium) (TEB thread-local storage pointer)
         Struct_140850970_threadBlock* threadBlock = (Struct_140850970_threadBlock*)*(char**)(tlsBase + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (per-thread slot block for this TLS index)
-        if (CombatMagicCasterDisarm_GetObjectType_50970_guard <= threadBlock->unk2A08)  // already initialised for this thread
+        if (CombatMagicCasterDisarm_GetObjectType_50970_guard <= threadBlock->initThreadEpoch)  // already initialised for this thread
             return CombatMagicCasterDisarm_GetObjectType_50970_static_int;
         crt_Init_thread_header(&CombatMagicCasterDisarm_GetObjectType_50970_guard);
         if (CombatMagicCasterDisarm_GetObjectType_50970_guard != -1)

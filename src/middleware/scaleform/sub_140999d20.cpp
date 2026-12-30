@@ -11,7 +11,7 @@ namespace {
 // Struct_140999d20_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140999d20_d {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char fullName[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140999d20_d) == 0x10, "Struct_140999d20_d layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140999d20_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140999d20_obj {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char keywordForm[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140999d20_obj) == 0x38, "Struct_140999d20_obj layout");
 }
@@ -28,10 +28,10 @@ static_assert(sizeof(Struct_140999d20_obj) == 0x38, "Struct_140999d20_obj layout
 namespace {
 // Struct_140999d20_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140999d20_a1 {
-    void* unk00;                        // 00
+    void* objectInterface;                        // 00  src: GUESS (medium)
     unsigned int flags;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    char* unk10;  // 10
+    char* objectData;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140999d20_a1) == 0x18, "Struct_140999d20_a1 layout");
 }
@@ -177,7 +177,7 @@ extern "C" void sub_140999d20(Struct_140999d20_a1* descriptionHost /* src: GUESS
 
         if (entry->nextIdx20 == 0xFFFFFFFF) {
             Struct_140999d20_d* d = (Struct_140999d20_d*)entry->ptr0;
-            char** p = (char**)&d->unk08;
+            char** p = (char**)&d->fullName;
             char** alt = &entry->fallback10;
             if ((vals[0].type & 0x8F) == 0) {
                 if (!d)
@@ -229,7 +229,7 @@ extern "C" void sub_140999d20(Struct_140999d20_a1* descriptionHost /* src: GUESS
                     }
                 }
                 if (DAT_14219de15 && DAT_14219d848) {
-                    char* subObj = (char*)((Struct_140999d20_obj*)obj)->unk30;
+                    char* subObj = (char*)((Struct_140999d20_obj*)obj)->keywordForm;
                     if ((*(unsigned char (**)(char*, void*))(*(uint64_t*)subObj + 0x20))(subObj, DAT_14219d848)) {
                         if ((unsigned char)obj->everCleared != 0) {
                             GFxTempVal tmp(sCleared);
@@ -242,5 +242,5 @@ extern "C" void sub_140999d20(Struct_140999d20_a1* descriptionHost /* src: GUESS
     }
 
     char resolve = ((descriptionHost->flags & 0x8F) == 8);
-    GFxValue_ObjectInterface_Invoke((void**)descriptionHost->unk00, descriptionHost->unk10, 0, "SetDescription", (char*)vals, 2, resolve);
+    GFxValue_ObjectInterface_Invoke((void**)descriptionHost->objectInterface, descriptionHost->objectData, 0, "SetDescription", (char*)vals, 2, resolve);
 }

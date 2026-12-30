@@ -88,9 +88,9 @@ namespace {
 // Struct_1407f2150_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f2150_node {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1407f2150_node) == 0x128, "Struct_1407f2150_node layout");
@@ -109,7 +109,7 @@ namespace {
 // Struct_1407f4f90_collidable: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f4f90_collidable {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f4f90_collidable) == 0x30, "Struct_1407f4f90_collidable layout");
 }
@@ -118,9 +118,9 @@ namespace {
 // Struct_1407f5090_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f5090_obj {
     unsigned char _pad_0[0x80];
-    unsigned char unk80;  // 80
+    unsigned char flags;  // 80  src: GUESS (medium)
     unsigned char _pad_81[0x3];
-    float unk84;  // 84
+    float gravity;  // 84  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407f5090_obj) == 0x88, "Struct_1407f5090_obj layout");
 }
@@ -454,8 +454,8 @@ void MissileProjectile::Process3D() {
 
     TESBoundObject* objRef = self->data.objectReference;  // src: GUESS (low)
     if (((Struct_1407f2150_objRef*)objRef)->unkA0 > 0.0f) {
-        if (((Struct_1407f2150_node*)node)->unk122 > 0) {
-            NiAVObject* firstChild = (NiAVObject*)*(char**)((Struct_1407f2150_node*)node)->unk118;  // src: GUESS (low)
+        if (((Struct_1407f2150_node*)node)->childCount > 0) {
+            NiAVObject* firstChild = (NiAVObject*)*(char**)((Struct_1407f2150_node*)node)->children;  // src: GUESS (low)
             if (firstChild) {
                 uint32_t flags = firstChild->flags;  // src: GUESS (medium)
                 if (((self->flags >> 4) & 1) != 0)
@@ -465,7 +465,7 @@ void MissileProjectile::Process3D() {
                 firstChild->flags = flags;
             }
         }
-        if (((Struct_1407f2150_node*)node)->unk122 > 1) {
+        if (((Struct_1407f2150_node*)node)->childCount > 1) {
             NiAVObject* secondChild = (NiAVObject*)((NiNode*)node)->children.data[1];  // src: GUESS (low)
             if (secondChild) {
                 uint32_t flags = secondChild->flags;  // src: GUESS (medium)
@@ -789,7 +789,7 @@ char* MissileProjectile::AddImpact(TESObjectREFR* ref /* src: COMMONLIB (high) *
         gateOpen = ((Struct_1407f4f90_item*)this->impacts.item)->unk48 != 0;
     }
     if (collidable)
-        shapeKind = ((Struct_1407f4f90_collidable*)collidable)->unk2C & 0x7F;
+        shapeKind = ((Struct_1407f4f90_collidable*)collidable)->collisionFilterInfo & 0x7F;
     else
         shapeKind = 0;
     if (!gateOpen)
@@ -822,13 +822,13 @@ void MissileProjectile::Handle3DLoaded() {
     int mode = ((VATS*)VATS_pInstance)->mode;  // src: GUESS (low) global setting read from DAT_1431a5720
     bool isLoaded = BGSProjectile_DecideIsTracer((char*)self->data.objectReference);  // src: GUESS (low) result of sub_140266500 on the object
     TESBoundObject* obj = self->data.objectReference;  // src: GUESS (medium) object whose flags/value are read below
-    bool isEnabled = (mode == 4) ? false : ((((Struct_1407f5090_obj*)obj)->unk80 & 1) != 0);  // src: GUESS (low) low bit of obj+0x80, forced off in mode 4
+    bool isEnabled = (mode == 4) ? false : ((((Struct_1407f5090_obj*)obj)->flags & 1) != 0);  // src: GUESS (low) low bit of obj+0x80, forced off in mode 4
 
     float value;  // src: GUESS (low) float from obj+0x84, or a constant when bit 17 is set
-    if (((*(unsigned int*)&((Struct_1407f5090_obj*)obj)->unk80 >> 17) & 1) != 0) {
+    if (((*(unsigned int*)&((Struct_1407f5090_obj*)obj)->flags >> 17) & 1) != 0) {
         value = kFloat_1_copy10;
     } else {
-        value = ((Struct_1407f5090_obj*)obj)->unk84;
+        value = ((Struct_1407f5090_obj*)obj)->gravity;
     }
 
     unsigned int flags = self->flags;  // src: GUESS (medium) working copy of the state word at +0x1D4

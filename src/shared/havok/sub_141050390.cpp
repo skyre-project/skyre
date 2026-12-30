@@ -7,8 +7,8 @@ struct Struct_141050390_self {
     unsigned char _pad_0[0x10];
     long long unk10;  // 10
     unsigned char _pad_18[0xC548];
-    long long unkC560;                  // C560
-    int unkC568;                        // C568
+    long long listeners;                  // C560  src: GUESS (low)
+    int listenerCount;                        // C568  src: GUESS (low)
     unsigned char _pad_C56C[0x4];
 };
 static_assert(sizeof(Struct_141050390_self) == 0xC570, "Struct_141050390_self layout");
@@ -20,10 +20,10 @@ extern "C" __int64 sub_141050390(Struct_141050390_self* self /* src: GUESS (medi
     void* child;  // src: GUESS (medium) element pointed to by array slot
     if (self->unk10) {
         index = 0;
-        if (self->unkC568 > 0) {
+        if (self->listenerCount > 0) {
             offset = 0;
             do {
-                result = self->unkC560;
+                result = self->listeners;
                 child = *(void**)(offset + result);
                 // skip null entries; only dispatch when |dt| exceeds epsilon
                 if (child) {
@@ -32,7 +32,7 @@ extern "C" __int64 sub_141050390(Struct_141050390_self* self /* src: GUESS (medi
                 }
                 ++index;
                 offset += 8;
-            } while (index < self->unkC568);
+            } while (index < self->listenerCount);
         }
     }
     return result;

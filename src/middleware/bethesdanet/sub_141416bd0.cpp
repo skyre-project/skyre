@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_141416bd0_session) == 0x2C8, "Struct_141416bd0_sessi
 // Struct_141416bd0_owner: the object the function is given, only the field it reads; src: SHAPE (unk<offset>)
 struct Struct_141416bd0_owner {
     unsigned char _pad_0[0x23028];
-    Struct_141416bd0_session* session;  // 23028  // src: GUESS (confidence: medium) (per-session state)
+    Struct_141416bd0_session* callback;  // 23028  // src: GUESS (confidence: medium) (per-session state)
 };
 static_assert(sizeof(Struct_141416bd0_owner) == 0x23030, "Struct_141416bd0_owner layout");
 }
@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_141416bd0_owner) == 0x23030, "Struct_141416bd0_owner
 extern "C" void FixedString_Append_28a50(char* self, const char* text);  // 141328a50
 
 extern "C" void sub_141416bd0(Struct_141416bd0_owner* owner /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_141416bd0_session* session = owner->session;
+    Struct_141416bd0_session* session = owner->callback;
     if (session->textLength != 0)
         return;
     // Empty the text, then append the message.

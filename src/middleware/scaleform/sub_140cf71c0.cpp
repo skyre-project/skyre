@@ -9,8 +9,8 @@ namespace {
 // Struct_140cf71c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cf71c0_a1 {
     unsigned long long size;           // 00  src: GUESS (low)
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long pageCount;           // 08  src: GUESS (medium)
+    unsigned long long pageCapacity;           // 10  src: GUESS (medium)
     unsigned long long page;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cf71c0_a1) == 0x20, "Struct_140cf71c0_a1 layout");
@@ -23,9 +23,9 @@ extern "C" void sub_140cf71c0(Struct_140cf71c0_a1* self, uint64_t newSize /* src
     if (newSize <= self->size) {
         if (newSize >= self->size) return;
     } else {
-        uint64_t unk08 = self->unk08;
-        for (uint64_t i = (newSize + 0x3FF) >> 10; unk08 < i; ++self->unk08) {
-            uint64_t unk10 = self->unk10;
+        uint64_t unk08 = self->pageCount;
+        for (uint64_t i = (newSize + 0x3FF) >> 10; unk08 < i; ++self->pageCount) {
+            uint64_t unk10 = self->pageCapacity;
             if (unk08 >= unk10) {
                 uint64_t unk18 = self->page;
                 void* newPage;
@@ -36,7 +36,7 @@ extern "C" void sub_140cf71c0(Struct_140cf71c0_a1* self, uint64_t newSize /* src
                     newPage = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (uint64_t*)self, 0x28, &allocInfo);
                 }
                 self->page = (uint64_t)newPage;
-                self->unk10 += 5;
+                self->pageCapacity += 5;
             }
             int statId = 2;
             void* r = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (uint64_t*)self, 0x2000, &statId);

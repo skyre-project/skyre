@@ -16,8 +16,8 @@ namespace {
 // Struct_141118e00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141118e00_a1 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    int unk10;                          // 10
+    long long entries;                    // 08  src: GUESS (medium)
+    int count;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141118e00_a1) == 0x18, "Struct_141118e00_a1 layout");
@@ -33,12 +33,12 @@ extern "C" void* sub_141118e00(Struct_141118e00_a1* table /* src: GUESS (medium)
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int entryIdx = 0;
     char* buf = (char*)hkMemoryRouter_easyAlloc((void**)tls->heap, 0x80);
-    if (table->unk10 > 0) {
+    if (table->count > 0) {
         long long off = 0;
         do {
-            hkString_sprintf_a5880(buf, "%d(%d)", entryIdx++, ((Struct_141118e00_off*)((char*)off + table->unk08))->unk04);
+            hkString_sprintf_a5880(buf, "%d(%d)", entryIdx++, ((Struct_141118e00_off*)((char*)off + table->entries))->unk04);
             off += 8;
-        } while (entryIdx < table->unk10);
+        } while (entryIdx < table->count);
     }
     tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     return hkMemoryAllocator_SizedHeaderFree((void**)tls->heap, buf);

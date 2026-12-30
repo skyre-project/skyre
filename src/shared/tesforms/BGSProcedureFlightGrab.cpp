@@ -79,8 +79,8 @@ namespace {
 struct Struct_14046d710_DAT_1431eae18 {
     unsigned char _pad_0[0x4];
     unsigned char unk04[0x8];           // 04  src: SHAPE (embedded object: address only)
-    unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
+    unsigned int freeCount;                 // 0C  src: GUESS (low)
+    void* sentinel;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14046d710_DAT_1431eae18) == 0x18, "Struct_14046d710_DAT_1431eae18 layout");
 }
@@ -242,14 +242,14 @@ namespace {
 // Struct_14046de80_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14046de80_owner {
     unsigned char _pad_0[0x83];
-    unsigned char unk83[0x5];  // 83  src: SHAPE (embedded object: address only)
+    unsigned char pathingFlags[0x5];  // 83  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14046de80_owner) == 0x88, "Struct_14046de80_owner layout");
 }
 namespace {
 // Struct_14046de80_bytePtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14046de80_bytePtr {
-    unsigned char unk00;  // 00
+    unsigned char pathingFlags;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_14046de80_bytePtr) == 0x8, "Struct_14046de80_bytePtr layout");
@@ -433,8 +433,8 @@ void BGSProcedureFlightGrab::InitSDM() {
                     // one-time table build: zero 0x1820 bytes, then set header fields
                     crt_memset(BGSProcedurePatrol_InitSDM_static_data_2, 0, 0x1820);
                     *(unsigned long long*)((Struct_14046d710_DAT_1431eae18*)BGSProcedurePatrol_InitSDM_static_data_2)->unk04 = 0;
-                    ((Struct_14046d710_DAT_1431eae18*)BGSProcedurePatrol_InitSDM_static_data_2)->unk0C = 0;
-                    ((Struct_14046d710_DAT_1431eae18*)BGSProcedurePatrol_InitSDM_static_data_2)->unk10 = BGSProcedurePatrol_InitSDM_static_data;
+                    ((Struct_14046d710_DAT_1431eae18*)BGSProcedurePatrol_InitSDM_static_data_2)->freeCount = 0;
+                    ((Struct_14046d710_DAT_1431eae18*)BGSProcedurePatrol_InitSDM_static_data_2)->sentinel = BGSProcedurePatrol_InitSDM_static_data;
                     *(unsigned long long*)BGSProcedurePatrol_InitSDM_static_qword_2 = 0;
                     crt_atexit(dtor_14178b3f0);
                     crt_Init_thread_footer(&BGSProcedurePatrol_InitSDM_guard);
@@ -758,8 +758,8 @@ void BGSProcedureFlightGrab::ProcessLow(Struct_14045c070* args /* src: GUESS (lo
                 actor->BuildRequest(&spArg1.p, &handleBase->data.location, cell, worldSpace, kFloat_Max, nullptr);
             }
 
-            Struct_14046de80_bytePtr* bytePtr = (Struct_14046de80_bytePtr*)((Struct_14046de80_owner*)pkgData->owner)->unk83;  // src: GUESS (low)
-            bytePtr->unk00 = (bytePtr->unk00 & 0xFE) | 2;
+            Struct_14046de80_bytePtr* bytePtr = (Struct_14046de80_bytePtr*)((Struct_14046de80_owner*)pkgData->owner)->pathingFlags;  // src: GUESS (low)
+            bytePtr->pathingFlags = (bytePtr->pathingFlags & 0xFE) | 2;
 
             {
                 SmartPtr spArg2((RefObj_14046de80*)pkgData->owner);

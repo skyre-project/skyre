@@ -11,7 +11,7 @@ namespace {
 // Struct_1408b2d00_unk158: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1408b2d00_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* threadContext;  // 20  src: GUESS (medium)
 };
 }
 struct Actor;
@@ -21,7 +21,7 @@ namespace {
 // Struct_1408b2d00_ptr_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b2d00_ptr_tls6a0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* controller;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b2d00_ptr_tls6a0) == 0x160, "Struct_1408b2d00_ptr_tls6a0 layout");
 }
@@ -66,7 +66,7 @@ __forceinline void ReleaseRef(char* ref) {
 void CombatBehaviorAttackLow::Update() {
     SKD_FN(1408b2d00);
     (void)((void*)this);
-    CombatThreadContext* combat_ctx = (CombatThreadContext*)((Struct_1408b2d00_unk158*)(((Struct_1408b2d00_ptr_tls6a0*)ptr_tls6a0)->unk158))->unk20;  // src: GUESS (medium)
+    CombatThreadContext* combat_ctx = (CombatThreadContext*)((Struct_1408b2d00_unk158*)(((Struct_1408b2d00_ptr_tls6a0*)ptr_tls6a0)->controller))->threadContext;  // src: GUESS (medium)
     unsigned attacker_handle;  // src: GUESS (medium)
     Actor* attacker;  // src: GUESS (medium)
     if (combat_ctx->useActorPointers) {
@@ -81,7 +81,7 @@ void CombatBehaviorAttackLow::Update() {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&attacker_handle, &attacker_ref);
         attacker = attacker_ref;
     }
-    combat_ctx = (CombatThreadContext*)((Struct_1408b2d00_unk158*)(((Struct_1408b2d00_ptr_tls6a0*)ptr_tls6a0)->unk158))->unk20;
+    combat_ctx = (CombatThreadContext*)((Struct_1408b2d00_unk158*)(((Struct_1408b2d00_ptr_tls6a0*)ptr_tls6a0)->controller))->threadContext;
     unsigned target_handle;  // src: GUESS (medium)
     Actor* target;  // src: GUESS (medium)
     if (combat_ctx->useActorPointers) {

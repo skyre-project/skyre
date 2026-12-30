@@ -69,8 +69,8 @@ namespace {
 // Struct_140f0f210_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f0f210_dst {
     unsigned char _pad_0[0x50];
-    unsigned char unk50;                // 50
-    unsigned char unk51;                // 51
+    unsigned char observeNoSortHint;                // 50  src: GUESS (low) (field of NiAlphaAccumulator)
+    unsigned char sortByClosestPoint;                // 51  src: GUESS (low) (field of NiAlphaAccumulator)
     unsigned char _pad_52[0x6];
 };
 static_assert(sizeof(Struct_140f0f210_dst) == 0x58, "Struct_140f0f210_dst layout");
@@ -144,9 +144,9 @@ __int64 NiAlphaAccumulator::CopyMembers(void* pkDest__p, void* kCloning__p) {
     (void)kCloning;
     // Base-class copy first; the two trailing bytes below are copied by this function.
     NiBackToFrontAccumulator_CopyMembers(src, pkDest, kCloning);
-    pkDest->unk50 = src->unk50;
-    unsigned char byte51 = src->unk51;  // src: GUESS (low)
-    pkDest->unk51 = byte51;
+    pkDest->observeNoSortHint = src->observeNoSortHint;
+    unsigned char byte51 = src->sortByClosestPoint;  // src: GUESS (low)
+    pkDest->sortByClosestPoint = byte51;
     return byte51;
 }
 

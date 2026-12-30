@@ -21,21 +21,21 @@
 namespace {
 // Struct_140f096e0_bones: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140f096e0_bones {
-    void* unk00;  // 00
+    void* bone;  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140f096e0_bones_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140f096e0_bones_b {
-    void* unk00;  // 00
+    void* bone;  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140f096e0_worldTransformArray: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140f096e0_worldTransformArray {
-    char* unk00;  // 00
+    char* worldTransform;  // 00  src: GUESS (medium)
 };
 }
 
@@ -57,7 +57,7 @@ namespace {
 // Struct_140f096e0_bone: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f096e0_bone {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x4];  // 7C  src: SHAPE (embedded object: address only)
+    unsigned char worldTransform[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f096e0_bone) == 0x80, "Struct_140f096e0_bone layout");
 }
@@ -65,9 +65,9 @@ static_assert(sizeof(Struct_140f096e0_bone) == 0x80, "Struct_140f096e0_bone layo
 namespace {
 // Struct_141015800_res: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141015800_res {
-    unsigned char unk00[0x10];          // 00  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x14];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk24[0x4];           // 24  src: SHAPE (embedded object: address only)
+    unsigned char rotationStart[0x10];          // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char rotationRest[0x14];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char translation[0x4];           // 24  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141015800_res) == 0x28, "Struct_141015800_res layout");
 }
@@ -324,7 +324,7 @@ void* NiSkinInstance::LinkObject_140f096e0(NiStream* kStream /* name src: FO4_PD
         long long offset = 0;  // src: GUESS (low) byte offset into bones array
         do {
             offset += 8;
-            ((Struct_140f096e0_bones*)((char*)this->bones + offset))[-1].unk00 = NiStream_GetObjectFromLinkID(kStream);
+            ((Struct_140f096e0_bones*)((char*)this->bones + offset))[-1].bone = NiStream_GetObjectFromLinkID(kStream);
             --remaining;
         } while (remaining);
     }
@@ -335,12 +335,12 @@ void* NiSkinInstance::LinkObject_140f096e0(NiStream* kStream /* name src: FO4_PD
         long long offset2 = 0;  // src: GUESS (low) byte offset into transform array
         do {
             offset2 += 8;
-            Opaque_140f096e0_bone* bone = (Opaque_140f096e0_bone*)((Struct_140f096e0_bones_b*)((char*)this->bones + offset2))[-1].unk00;  // src: GUESS (medium) bone pointer
+            Opaque_140f096e0_bone* bone = (Opaque_140f096e0_bone*)((Struct_140f096e0_bones_b*)((char*)this->bones + offset2))[-1].bone;  // src: GUESS (medium) bone pointer
             worldTransformArray = this->boneWorldTransforms;
-            char* transformPtr = (char*)((Struct_140f096e0_bone*)bone)->unk7C;  // src: GUESS (low) transform inside bone object
+            char* transformPtr = (char*)((Struct_140f096e0_bone*)bone)->worldTransform;  // src: GUESS (low) transform inside bone object
             if (!bone)
                 transformPtr = 0;
-            ((Struct_140f096e0_worldTransformArray*)((char*)worldTransformArray + offset2))[-1].unk00 = transformPtr;
+            ((Struct_140f096e0_worldTransformArray*)((char*)worldTransformArray + offset2))[-1].worldTransform = transformPtr;
             --numBones;
         } while (numBones);
     }
@@ -551,10 +551,10 @@ void NiSkinInstance::UpdateBoneMatrices(float* outTransform /* src: GUESS (low) 
         invRoot.t[2] = itz;
 
         float* res = NiTransform_times((float*)&this->skinData->rootParentToSkin, (float*)&tmp, (float*)&invRoot);  // src: GUESS (low) combined transform result
-        *(__m128*)&invRoot.m[0] = *(__m128*)((Struct_141015800_res*)res)->unk00;
-        *(__m128*)&invRoot.m[4] = *(__m128*)((Struct_141015800_res*)res)->unk10;
+        *(__m128*)&invRoot.m[0] = *(__m128*)((Struct_141015800_res*)res)->rotationStart;
+        *(__m128*)&invRoot.m[4] = *(__m128*)((Struct_141015800_res*)res)->rotationRest;
         invRoot.m[8] = res[8];
-        *(__m128*)&invRoot.t[0] = *(__m128*)((Struct_141015800_res*)res)->unk24;
+        *(__m128*)&invRoot.t[0] = *(__m128*)((Struct_141015800_res*)res)->translation;
 
         NiTransform_times(outTransform, (float*)&tmp, (float*)&invRoot);
 

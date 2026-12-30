@@ -6,7 +6,7 @@
 namespace {
 // Struct_1407b62b0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b62b0_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char record[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1407b62b0_data_el) == 0x10, "Struct_1407b62b0_data_el layout");
@@ -90,7 +90,7 @@ extern "C" char sub_1407b62b0(SrcArray* srcArr /* src: GUESS (medium) */, ScrapA
                     if (reqCount <= cap) {
                         if (reqCount >= curSize) {
                             size_t count = reqCount - curSize;
-                            Struct_1407b62b0_ptr* ptr = (Struct_1407b62b0_ptr*)((Struct_1407b62b0_data_el*)dstArr->data)[curSize].unk00;
+                            Struct_1407b62b0_ptr* ptr = (Struct_1407b62b0_ptr*)((Struct_1407b62b0_data_el*)dstArr->data)[curSize].record;
                             if ((uint32_t)count != 0) {
                                 do {
                                     *(uint64_t*)ptr = 0;
@@ -114,7 +114,7 @@ extern "C" char sub_1407b62b0(SrcArray* srcArr /* src: GUESS (medium) */, ScrapA
                         }
                         uint32_t newBase = dstArr->size;
                         u64 count = reqCount - newBase;
-                        Struct_1407b62b0_ptr* ptr = (Struct_1407b62b0_ptr*)((Struct_1407b62b0_data_el*)dstArr->data)[newBase].unk00;
+                        Struct_1407b62b0_ptr* ptr = (Struct_1407b62b0_ptr*)((Struct_1407b62b0_data_el*)dstArr->data)[newBase].record;
                         if ((uint32_t)count != 0) {
                             do {
                                 *(uint64_t*)ptr = 0;

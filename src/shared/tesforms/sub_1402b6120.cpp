@@ -12,7 +12,7 @@ struct Struct_1402b6120_self {
     unsigned char _pad_0[0x4880];
     void* unk4880;  // 4880
     unsigned char _pad_4888[0xE8];
-    unsigned char unk4970[0x40];  // +4970
+    unsigned char moppCode[0x40];  // +4970  src: GUESS (medium)
     void* unk49B0;  // 49B0
 };
 static_assert(sizeof(Struct_1402b6120_self) == 0x49B8, "Struct_1402b6120_self layout");
@@ -60,7 +60,7 @@ extern "C" Struct_1402b4ad0* sub_1402b6120(void** self /* src: GUESS (high) */, 
     } while (count);
     releaseRef(&((Struct_1402b6120_self*)self)->unk49B0);
     *tagSlot = 0x39;
-    hkReferencedObject_RemoveReference((RefObj*)&((Struct_1402b6120_self*)self)->unk4970[0]);  // src: GUESS (low)
+    hkReferencedObject_RemoveReference((RefObj*)&((Struct_1402b6120_self*)self)->moppCode[0]);  // src: GUESS (low)
     *tagSlot = guard.old;
     releaseRef(&((Struct_1402b6120_self*)self)->unk49B0);
     hkpMoppCode_dtor_b6050(self + 0x92E);  // src: GUESS (low)

@@ -11,9 +11,9 @@ namespace {
 // Struct_140d67eb0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d67eb0_v3 {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x1C];          // 58  src: SHAPE (embedded object: address only)
-    unsigned char unk74[0x4];           // 74  src: SHAPE (embedded object: address only)
+    unsigned char elements[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char elementCount[0x1C];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char hasCustomLength[0x4];           // 74  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d67eb0_v3) == 0x78, "Struct_140d67eb0_v3 layout");
 }
@@ -34,15 +34,15 @@ extern "C" int sub_140d67eb0(GASFnCall* fnCall) {
         return 0;
     }
     Struct_140d67eb0_v3* thisPtr = (Struct_140d67eb0_v3*)fnCall->ThisPtr;
-    char* sizePtr = thisPtr ? (char*)&thisPtr->unk58 : (char*)0x78;
+    char* sizePtr = thisPtr ? (char*)&thisPtr->elementCount : (char*)0x78;
     if (*(int*)sizePtr == 0) {
         GASValue* result = fnCall->Result;
         GASValue_DropRefs((unsigned char*)result);
         result->T = 0;
         return 0;
     }
-    char* lengthFlagPtr = thisPtr ? (char*)&thisPtr->unk74 : (char*)0x94;
-    void** elementSlot = (void**)(thisPtr ? (char*)&thisPtr->unk50 : (char*)0x70);
+    char* lengthFlagPtr = thisPtr ? (char*)&thisPtr->hasCustomLength : (char*)0x94;
+    void** elementSlot = (void**)(thisPtr ? (char*)&thisPtr->elements : (char*)0x70);
     *lengthFlagPtr = 0;
     GASValue* resultSlot = fnCall->Result;
     long long firstElement = *(long long*)*elementSlot;

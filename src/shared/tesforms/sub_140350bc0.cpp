@@ -22,11 +22,11 @@ namespace {
 // Struct_140350bc0_manager: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140350bc0_manager {
     unsigned char _pad_0[0x10];
-    unsigned short unk10;  // 10
+    unsigned short flags;  // 10  src: GUESS (low) (field of NiControllerManager)
     unsigned char _pad_12[0x3E];
-    char* unk50;  // 50
+    char* sequences;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x2];
-    unsigned short unk5A;  // 5A
+    unsigned short sequenceCount;  // 5A  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_140350bc0_manager) == 0x60, "Struct_140350bc0_manager layout");
@@ -36,7 +36,7 @@ namespace {
 // Struct_140350bc0_sequence: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140350bc0_sequence {
     unsigned char _pad_0[0x6C];
-    unsigned int unk6C;  // 6C
+    unsigned int offset;  // 6C  src: GUESS (low) (field of NiControllerSequence)
 };
 static_assert(sizeof(Struct_140350bc0_sequence) == 0x70, "Struct_140350bc0_sequence layout");
 }
@@ -85,8 +85,8 @@ extern "C" char sub_140350bc0(SCRIPT_PARAMETER* params /* src: GUESS (medium) */
                             sequence = NiControllerManager_GetSequenceByName((char*)manager, t.key);
                         }
                         if (sequence) {
-                            for (seqIdx = 0; seqIdx < ((Struct_140350bc0_manager*)manager)->unk5A; ++seqIdx) {
-                                sibling = *(const char***)(((Struct_140350bc0_manager*)manager)->unk50 + 8 * seqIdx);
+                            for (seqIdx = 0; seqIdx < ((Struct_140350bc0_manager*)manager)->sequenceCount; ++seqIdx) {
+                                sibling = *(const char***)(((Struct_140350bc0_manager*)manager)->sequences + 8 * seqIdx);
                                 if (_stricmp(sibling[2], animGroupInfo)) {
                                     (*(void (**)(const char**, float, unsigned))(*(char**)sibling + 0x128))(sibling, 0.0f, 0u);
                                 }
@@ -96,8 +96,8 @@ extern "C" char sub_140350bc0(SCRIPT_PARAMETER* params /* src: GUESS (medium) */
                             } else {
                                 NiControllerSequence_Activate((NiControllerSequence*)sequence, 0, 0, kFloat_1_copy10, 0.0f, 0, 0);
                             }
-                            ((Struct_140350bc0_sequence*)sequence)->unk6C = 0xFF7FFFFFu;
-                            ((Struct_140350bc0_manager*)manager)->unk10 |= 8;
+                            ((Struct_140350bc0_sequence*)sequence)->offset = 0xFF7FFFFFu;
+                            ((Struct_140350bc0_manager*)manager)->flags |= 8;
                         }
                     }
                 }

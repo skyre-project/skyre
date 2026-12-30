@@ -9,7 +9,7 @@ namespace {
 // Struct_1409268e0_args: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409268e0_args {
     unsigned char _pad_0[0x10];
-    double unk10;  // 10
+    double selectedIndex;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409268e0_args) == 0x18, "Struct_1409268e0_args layout");
 }
@@ -18,10 +18,10 @@ namespace {
 // Struct_1409268e0_params: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409268e0_params {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* menu;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
-    unsigned int unk30;                 // 30
+    void* args;                        // 28  src: GUESS (medium)
+    unsigned int argCount;                 // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1409268e0_params) == 0x38, "Struct_1409268e0_params layout");
@@ -30,8 +30,8 @@ extern "C" long long CraftingSubMenus_AlchemyMenu_SetSelectedIndex(CraftingSubMe
 
 extern "C" void sub_1409268e0(Struct_1409268e0_params* params /* src: GUESS (medium) */) {
     // Nothing to forward when the argument count is zero (unsigned compare, as in the retail jbe).
-    if (params->unk30 == 0)
+    if (params->argCount == 0)
         return;
-    Struct_1409268e0_args* args = (Struct_1409268e0_args*)params->unk28;  // src: GUESS (medium)
-    CraftingSubMenus_AlchemyMenu_SetSelectedIndex((CraftingSubMenus__AlchemyMenu*)params->unk18, args->unk10);  // truncating double -> int
+    Struct_1409268e0_args* args = (Struct_1409268e0_args*)params->args;  // src: GUESS (medium)
+    CraftingSubMenus_AlchemyMenu_SetSelectedIndex((CraftingSubMenus__AlchemyMenu*)params->menu, args->selectedIndex);  // truncating double -> int
 }

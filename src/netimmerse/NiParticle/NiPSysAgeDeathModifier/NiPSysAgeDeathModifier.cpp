@@ -19,7 +19,7 @@ namespace {
 // Struct_140fa6950_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa6950_resolved {
     unsigned char _pad_0[0x38];
-    long long unk38;  // 38
+    long long spawnModifier;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa6950_resolved) == 0x40, "Struct_140fa6950_resolved layout");
 }
@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140fa6950_resolved) == 0x40, "Struct_140fa6950_resol
 namespace {
 // Struct_140fa6950_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fa6950_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long resolved;           // 08  src: GUESS (low)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
@@ -246,7 +246,7 @@ long long NiPSysAgeDeathModifier::ProcessClone(NiCloningProcess* kCloning /* nam
         unsigned idx = hash & (kCloning->cloneMap.capacity - 1);  // src: GUESS (medium)
         Struct_140fa6950_entry* entry = &((Struct_140fa6950_entry*)buckets)[idx];  // src: GUESS (medium)
         if (entry->next) {
-            while (entry->unk00 != (unsigned long long)this) {
+            while (entry->key != (unsigned long long)this) {
                 entry = (Struct_140fa6950_entry*)entry->next;
                 if ((unsigned long long*)entry == (unsigned long long*)kCloning->cloneMap.sentinel)
                     goto LABEL_7;
@@ -262,7 +262,7 @@ LABEL_7: {
         char* buckets2 = (char*)kCloning->cloneMap.entries;  // src: GUESS (medium)
         Struct_140fa6950_entry* node;  // src: GUESS (medium)
         if (buckets2 && (node = &((Struct_140fa6950_entry*)buckets2)[(hash & (kCloning->cloneMap.capacity - 1))], node->next)) {
-            while (node->unk00 != spawnKey) {
+            while (node->key != spawnKey) {
                 node = (Struct_140fa6950_entry*)node->next;
                 if ((unsigned long long*)node == (unsigned long long*)kCloning->cloneMap.sentinel)
                     goto LABEL_12;
@@ -272,7 +272,7 @@ LABEL_7: {
         LABEL_12:
             result = (long long)this->pkSpawnModifier;
         }
-        resolved->unk38 = result;
+        resolved->spawnModifier = result;
     }
     return result;
 }

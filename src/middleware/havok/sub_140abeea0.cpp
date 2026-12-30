@@ -8,9 +8,9 @@
 namespace {
 // Struct_140abeea0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140abeea0_a1 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int count;                 // 08  src: GUESS (medium)
+    unsigned int hashMask;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140abeea0_a1) == 0x10, "Struct_140abeea0_a1 layout");
 }
@@ -20,9 +20,9 @@ extern "C" void* DAT_14325bb10;
 
 extern "C" char* sub_140abeea0(Struct_140abeea0_a1* self) {
     void* unk00 = (*(void* (**)(void*, unsigned int))(*(char**)hkDefaultMemoryTrackerAllocator_s_allocator + 8))(hkDefaultMemoryTrackerAllocator_s_allocator, 0x180u);
-    self->unk00 = unk00;
+    self->entries = unk00;
     hkString_memSet((char*)unk00, (char*)(uintptr_t)0xFF, (char*)(uintptr_t)0x180u);
-    self->unk08 = 0;
-    self->unk0C = 0xF;
+    self->count = 0;
+    self->hashMask = 0xF;
     return (char*)self;
 }

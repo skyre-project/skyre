@@ -6,7 +6,7 @@
 namespace {
 // Struct_14046d470_elemPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14046d470_elemPtr {
-    void* unk00;  // 00
+    void* position;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14046d470_elemPtr) == 0x8, "Struct_14046d470_elemPtr layout");
 }
@@ -16,7 +16,7 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 extern "C" void** sub_14046d470(clib::BSTArray<void>* list /* src: GUESS (medium) */, Struct_14046d470_elemPtr* outElem /* src: GUESS (medium) */, Struct_14046d470_elemPtr* elemPtr /* src: GUESS (medium) */) {
     char* base = (char*)list->data;  // src: GUESS (medium)
     int count = list->size;  // src: GUESS (medium)
-    long long index = ((char*)elemPtr->unk00 - base) >> 2;  // src: GUESS (medium)
+    long long index = ((char*)elemPtr->position - base) >> 2;  // src: GUESS (medium)
     if (count == 1) {
         if (base) {
             list->size = 0;
@@ -27,8 +27,8 @@ extern "C" void** sub_14046d470(clib::BSTArray<void>* list /* src: GUESS (medium
         count = --*(int*)&list->size;
     }
     if (count)
-        outElem->unk00 = (char*)list->data + 4 * (unsigned int)index;
+        outElem->position = (char*)list->data + 4 * (unsigned int)index;
     else
-        outElem->unk00 = 0;
+        outElem->position = 0;
     return (void**)outElem;  // src: GUESS (low)
 }

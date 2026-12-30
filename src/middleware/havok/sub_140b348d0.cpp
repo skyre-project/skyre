@@ -5,7 +5,7 @@
 namespace {
 // Struct_140b348d0_agent2Func_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b348d0_agent2Func_el {
-    unsigned char unk00[0x28];  // 00
+    unsigned char agentFuncs[0x28];  // 00  src: GUESS (medium)
 };
 }
 extern "C" void hkpCollisionDispatcher_internalRegisterCollisionAgent(hkpCollisionDispatcher*, void*, int, int, int, int, int, void*, int);  // 140b35ed0
@@ -13,7 +13,7 @@ struct Rec {
     long long q[5];
 };
 extern "C" void sub_140b348d0(hkpCollisionDispatcher* self, char* rec, int typeA /* src: GUESS (medium) */, int typeB /* src: GUESS (medium) */) {
-    *(Rec*)&((Struct_140b348d0_agent2Func_el*)(&self->agent2Func[0]))[(long long)self->numAgent2Types].unk00[0] = *(Rec*)rec;
+    *(Rec*)&((Struct_140b348d0_agent2Func_el*)(&self->agent2Func[0]))[(long long)self->numAgent2Types].agentFuncs[0] = *(Rec*)rec;
     hkpCollisionDispatcher_internalRegisterCollisionAgent(self, &self->agent2Types[0], self->numAgent2Types, typeA, typeB, typeA, typeB, self->debugAgent2Table.unk00, 0);
     if (rec[0x21] != 0)
         hkpCollisionDispatcher_internalRegisterCollisionAgent(self, &self->agent2TypesPred[0], self->numAgent2Types, typeA, typeB, typeA, typeB, self->debugAgent2TablePred.unk00, 0);

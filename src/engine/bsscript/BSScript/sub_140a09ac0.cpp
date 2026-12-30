@@ -23,7 +23,7 @@ namespace {
 // Struct_140a09ac0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a09ac0_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a09ac0_p) == 0x10, "Struct_140a09ac0_p layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_140a09ac0_slotId: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a09ac0_slotId {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a09ac0_slotId) == 0x10, "Struct_140a09ac0_slotId layout");
 }
@@ -164,8 +164,8 @@ extern "C" uint64_t* sub_140a09ac0(uint64_t* out /* src: GUESS (medium) */,
     BSScript__IObjectHandlePolicy* mgr = (BSScript__IObjectHandlePolicy*)gasObj->GetObjectHandlePolicy1();  // src: GUESS (medium)
     void* memberKey = (void*)mgr->GetHandleForObject(0xB, name);  // src: GUESS (medium)
 
-    if (!gasObj->FindBoundObject((uint64_t)memberKey, (const char*)(slotId->unk08), &guardRec.p)) {
-        if (!gasObj->CreateObject2(&slotId->unk08, &guardRec.p))
+    if (!gasObj->FindBoundObject((uint64_t)memberKey, (const char*)(slotId->name), &guardRec.p)) {
+        if (!gasObj->CreateObject2(&slotId->name, &guardRec.p))
             goto LABEL_26;
         if (!guardRec.p)
             return out;  // src: GUESS (low)
@@ -179,7 +179,7 @@ extern "C" uint64_t* sub_140a09ac0(uint64_t* out /* src: GUESS (medium) */,
                 _InterlockedIncrement(&objRef->refCount);
                 objRefHolder.p = objRef;
             }
-            if (gasObj->GetTypeIDForScriptObject(((Struct_140a09ac0_p*)objRefHolder.p)->unk08, &flags)) {
+            if (gasObj->GetTypeIDForScriptObject(((Struct_140a09ac0_p*)objRefHolder.p)->name, &flags)) {
                 void* valueRef = (void*)binder->GetHandleForObject(0xB, name);  // src: GUESS (medium)
                 if (binder->HandleIsType(flags, (uint64_t)valueRef) ||
                     valueRef == (void*)binder->EmptyHandle()) {

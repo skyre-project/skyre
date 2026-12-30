@@ -9,7 +9,7 @@ struct Struct_14089c980_self {
     void* unk10;                        // 10
     void* unk18;                        // 18
     unsigned char _pad_20[0x8];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char handleArray[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14089c980_self) == 0x30, "Struct_14089c980_self layout");
 }
@@ -18,7 +18,7 @@ extern "C" void ClearOwnedHandleArray(void* p);  // 14089c6b0
 
 extern "C" void sub_14089c980(Struct_14089c980_self* self) {
     try {
-        ClearOwnedHandleArray(&self->unk28);
+        ClearOwnedHandleArray(&self->handleArray);
         NiRefObject* refAt18 = (NiRefObject*)self->unk18;  // src: GUESS (low)
         if (refAt18) {
             // refcount at +8 of the object; last reference frees it via vtable slot 1

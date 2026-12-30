@@ -7,7 +7,7 @@
 namespace {
 // Struct_140a70650_raw_ptr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140a70650_raw_ptr {
-    char* unk00;  // 00
+    char* rawBlock;  // 00  src: GUESS (medium)
 };
 }
 
@@ -15,9 +15,9 @@ namespace {
 // Struct_140a70650_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a70650_b {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    unsigned char version[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char title[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char files[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a70650_b) == 0x58, "Struct_140a70650_b layout");
 }
@@ -109,9 +109,9 @@ extern "C" Rec* sub_140a70650(Rec** vec /* src: GUESS (medium) */, Rec* where_pt
             Rec* cur = old_first;  // src: GUESS (medium)
             do {
                 Struct_140a70650_b* b = (Struct_140a70650_b*)cur;  // src: GUESS (medium)
-                BSTArray_BSFixedString_dtor(&b->unk50);
-                FreeBlockAndNull(&b->unk40);
-                FreeBlockAndNull_Member08(&b->unk28);
+                BSTArray_BSFixedString_dtor(&b->files);
+                FreeBlockAndNull(&b->title);
+                FreeBlockAndNull_Member08(&b->version);
                 BSPlatform_ContentId_dtor(b);
                 ++cur;
             } while (cur != end);
@@ -120,7 +120,7 @@ extern "C" Rec* sub_140a70650(Rec** vec /* src: GUESS (medium) */, Rec* where_pt
         char* raw_ptr = reinterpret_cast<char*>(old_first);  // src: GUESS (medium) (old buffer to free)
         size_t cap_bytes = (reinterpret_cast<char*>(vec[2]) - raw_ptr) & ~size_t(0x7F);  // src: GUESS (medium)
         if (cap_bytes >= 0x1000) {
-            char* actual = ((Struct_140a70650_raw_ptr*)raw_ptr)[-1].unk00;  // src: GUESS (medium) (stored allocation base)
+            char* actual = ((Struct_140a70650_raw_ptr*)raw_ptr)[-1].rawBlock;  // src: GUESS (medium) (stored allocation base)
             if (static_cast<size_t>(raw_ptr - actual - 8) > 0x1F) {
                 _invalid_parameter_noinfo_noreturn();
             }

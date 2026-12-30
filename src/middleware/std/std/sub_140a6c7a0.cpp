@@ -5,7 +5,7 @@ namespace {
 // Struct_140a6c7a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a6c7a0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* contentManager;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a6c7a0_a1) == 0x10, "Struct_140a6c7a0_a1 layout");
 }
@@ -14,7 +14,7 @@ namespace {
 // Struct_140a6c7a0_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a6c7a0_a4 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a6c7a0_a4) == 0x14, "Struct_140a6c7a0_a4 layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140a6c7a0_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a6c7a0_v {
     unsigned char _pad_0[0xAC];
-    unsigned char unkAC[0x4];  // AC  src: SHAPE (embedded object: address only)
+    unsigned char isActive[0x4];  // AC  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a6c7a0_v) == 0xB0, "Struct_140a6c7a0_v layout");
 }
@@ -39,14 +39,14 @@ extern "C" long long RefreshActivePlugins(void* a);  // 140a6a940
 
 extern "C" void sub_140a6c7a0(Struct_140a6c7a0_a1* owner /* src: GUESS (low) */, int* keyId /* src: GUESS (low) */, void* a3, Struct_140a6c7a0_a4* recordSet /* src: GUESS (low) */) {
     if (!*keyId) {
-        for (unsigned i = 0; i < recordSet->unk10; ++i) {
+        for (unsigned i = 0; i < recordSet->count; ++i) {
             unsigned long long off = 0x2A8ULL * i;
             Rec tmp;
             BSPlatform_ContentId_ContentId_Copy(&tmp, (const Rec*)(*(char**)recordSet + off + 0xD0));
-            Struct_140a6c7a0_v* v = (Struct_140a6c7a0_v*)FindInstalledContent(owner->unk08, &tmp);
+            Struct_140a6c7a0_v* v = (Struct_140a6c7a0_v*)FindInstalledContent(owner->contentManager, &tmp);
             if (v)
-                *(char*)&v->unkAC = *(char*)(*(char**)recordSet + off + 0x112);
+                *(char*)&v->isActive = *(char*)(*(char**)recordSet + off + 0x112);
         }
     }
-    RefreshActivePlugins(owner->unk08);
+    RefreshActivePlugins(owner->contentManager);
 }

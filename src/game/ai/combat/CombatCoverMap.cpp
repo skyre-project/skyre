@@ -22,7 +22,7 @@ namespace {
 // Struct_140812240_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140812240_self {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140812240_self) == 0x38, "Struct_140812240_self layout");
 }
@@ -36,9 +36,9 @@ struct Opaque_140812240_argB;
 namespace {
 // Struct_140812240_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140812240_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* reservation;                        // 08  src: GUESS (medium)
     Struct_140812240_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140812240_node) == 0x18, "Struct_140812240_node layout");
@@ -219,7 +219,7 @@ bool CombatCoverMap::FindCoverReservations(Struct_140811630* keySource /* src: G
     clib::BSTScatterTable* self /* src: GUESS (medium) */ = (clib::BSTScatterTable*)this;
     Opaque_140812240_argA* argA /* src: GUESS (low) */ = (Opaque_140812240_argA*)argA__p;
     Opaque_140812240_argB* argB /* src: GUESS (low) */ = (Opaque_140812240_argB*)argB__p;
-    LockGuard g((char*)((Struct_140812240_self*)self)->unk30);  // src: GUESS (low)
+    LockGuard g((char*)((Struct_140812240_self*)self)->lock);  // src: GUESS (low)
     unsigned key = keySource->locationKey;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, key);
@@ -228,8 +228,8 @@ bool CombatCoverMap::FindCoverReservations(Struct_140811630* keySource /* src: G
         Struct_140812240_node* node = &((Struct_140812240_node*)buckets)[(hash & (unsigned)(self->capacity - 1))];  // src: GUESS (medium)
         bool atEnd = node->next == nullptr;  // src: GUESS (medium)
         for (; !atEnd; atEnd = ((char*)node == (char*)self->sentinel)) {
-            if (node->unk00 == key) {
-                return sub_1408116f0(node->unk08, argA, argB);
+            if (node->key == key) {
+                return sub_1408116f0(node->reservation, argA, argB);
             }
             node = node->next;
         }

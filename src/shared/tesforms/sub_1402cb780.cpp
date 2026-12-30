@@ -16,7 +16,7 @@ namespace {
 // Struct_1402cb780_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402cb780_slot {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402cb780_slot) == 0x10, "Struct_1402cb780_slot layout");
 }
@@ -57,10 +57,10 @@ extern "C" void sub_1402cb780(void) {
         if (count) {
             do {
                 --count;
-                if (slot->unk08) {
+                if (slot->next) {
                     unsigned key = *(unsigned*)slot;  // src: GUESS (low) record key
                     EmptyFunction_d49c0(&key, ((Struct_1402cb780_slot_2*)slot)->unk04);
-                    slot->unk08 = 0;
+                    slot->next = 0;
                 }
                 ++slot;
             } while (count);

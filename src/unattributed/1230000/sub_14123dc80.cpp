@@ -5,9 +5,9 @@ namespace {
 // Struct_14123dc80_scrap: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14123dc80_scrap {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x14];
     unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
 };
@@ -20,10 +20,10 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 
 extern "C" void sub_14123dc80(ScrapArray* scrap /* src: GUESS (medium) */) {
     try {
-        if (((Struct_14123dc80_scrap*)scrap)->unk08) {
+        if (((Struct_14123dc80_scrap*)scrap)->entries) {
             BSScrapArrayAllocator_Deallocate(scrap);
-            ((Struct_14123dc80_scrap*)scrap)->unk18 = 0;
-            BSTArrayBase_dtor_e0ca0(&((Struct_14123dc80_scrap*)scrap)->unk18);
+            ((Struct_14123dc80_scrap*)scrap)->count = 0;
+            BSTArrayBase_dtor_e0ca0(&((Struct_14123dc80_scrap*)scrap)->count);
         } else {
             BSTArrayBase_dtor_e0ca0(((Struct_14123dc80_scrap*)scrap)->unk30);
         }

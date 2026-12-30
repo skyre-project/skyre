@@ -5,16 +5,16 @@
 namespace {
 // Struct_1405f70f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f70f0_self {
-    unsigned long long unk00;  // 00
+    unsigned long long head;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    CRITICAL_SECTION unk10;             // 10  (InitializeCriticalSection)
-    unsigned int unk38;                 // 38
+    CRITICAL_SECTION lock;             // 10  (InitializeCriticalSection)  src: GUESS (medium)
+    unsigned int count;                 // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405f70f0_self) == 0x40, "Struct_1405f70f0_self layout");
 }
 extern "C" char* sub_1405f70f0(Struct_1405f70f0_self* self /* src: GUESS (high) */) {
-    self->unk00 = 0;
-    InitializeCriticalSection(&self->unk10);
-    self->unk38 = 0;
+    self->head = 0;
+    InitializeCriticalSection(&self->lock);
+    self->count = 0;
     return (char*)self;  // src: GUESS (low)
 }

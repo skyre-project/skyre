@@ -25,7 +25,7 @@ namespace {
 // Struct_1402cf9d0_table: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1402cf9d0_table {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 }
 struct Actor;
@@ -35,7 +35,7 @@ namespace {
 // Struct_1402cf9d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402cf9d0_self {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     void* table;  // 20  src: GUESS (low)
 };
@@ -54,12 +54,12 @@ extern "C" int sub_1402cf9d0(Struct_1402cf9d0_self* self, unsigned*** pctx /* sr
     long long* last;  // src: GUESS (medium)
     long long* table = (long long*)self->table;  // src: GUESS (medium)
     if (table) {
-        tableEnd = (unsigned long long)&((Struct_1402cf9d0_table_el*)table)[(unsigned long long)self->unk04];
+        tableEnd = (unsigned long long)&((Struct_1402cf9d0_table_el*)table)[(unsigned long long)self->capacity];
         entry = table;
         unsigned char foundEntry = 0;  // src: GUESS (low)
         do {
             if ((unsigned long long)entry >= tableEnd) break;
-            if (((Struct_1402cf9d0_table*)entry)->unk08)
+            if (((Struct_1402cf9d0_table*)entry)->next)
                 foundEntry = 1;
             else
                 entry += 2;
@@ -105,7 +105,7 @@ extern "C" int sub_1402cf9d0(Struct_1402cf9d0_self* self, unsigned*** pctx /* sr
                     refHolder->DeleteThis();
             }
             do entry += 2;
-            while ((unsigned long long)entry < tableEnd && !((Struct_1402cf9d0_table*)entry)->unk08);
+            while ((unsigned long long)entry < tableEnd && !((Struct_1402cf9d0_table*)entry)->next);
         } while (entry != last);
     }
     return 1;

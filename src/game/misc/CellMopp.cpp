@@ -325,7 +325,7 @@ extern "C" char DAT_1418662a0[];
 namespace {
 // Struct_1403fadb0_slotPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403fadb0_slotPtr {
-    void* unk00;  // 00
+    void* rigidBody;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403fadb0_slotPtr) == 0x8, "Struct_1403fadb0_slotPtr layout");
 }
@@ -335,7 +335,7 @@ namespace {
 // Struct_1403fadb0_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403fadb0_manager {
     unsigned char _pad_0[0x430];
-    void* unk430;  // 430
+    void* havokWorld;  // 430  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403fadb0_manager) == 0x438, "Struct_1403fadb0_manager layout");
 }
@@ -524,7 +524,7 @@ unsigned int CellMopp::ClearRefArrays() {
         if (holder) {
             // Virtual slot 0x138 yields a manager; its +0x430 field is the list to notify.
             Struct_1403fadb0_manager* manager = (Struct_1403fadb0_manager*)((void* (*)(void*))(*(bhkSerializable_vtbl**)holder)->GetWorld1)(holder);  // src: GUESS (low)
-            Opaque_1403fadb0_notifyList* notifyList = (Opaque_1403fadb0_notifyList*)(manager ? manager->unk430 : (void*)0);  // src: GUESS (low)
+            Opaque_1403fadb0_notifyList* notifyList = (Opaque_1403fadb0_notifyList*)(manager ? manager->havokWorld : (void*)0);  // src: GUESS (low)
             if (notifyList) {
                 for (unsigned int i = 0; i < this->rigidBodyCount; ++i) {  // src: GUESS (medium)
                     char* item = *ARRAY_ELEMENT(char*, this->rigidBodyEntries, i);  // src: GUESS (medium)
@@ -541,9 +541,9 @@ unsigned int CellMopp::ClearRefArrays() {
     if (this->rigidBodySlotCount) {
         do {
             Struct_1403fadb0_slotPtr* slotPtr = &((Struct_1403fadb0_slotPtr*)this->rigidBodyEntries)[idx];  // src: GUESS (medium)
-            NiRefObject* refObj = (NiRefObject*)slotPtr->unk00;  // src: GUESS (medium)
+            NiRefObject* refObj = (NiRefObject*)slotPtr->rigidBody;  // src: GUESS (medium)
             if (refObj) {
-                slotPtr->unk00 = nullptr;
+                slotPtr->rigidBody = nullptr;
                 // Drop the reference; destroy when this was the last one.
                 if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
                     refObj->DeleteThis();

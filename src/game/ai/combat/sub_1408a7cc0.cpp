@@ -8,7 +8,7 @@ namespace {
 // Struct_1408a7cc0_threadLocalBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a7cc0_threadLocalBase {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_1408a7cc0_threadLocalBase) == 0x2A10, "Struct_1408a7cc0_threadLocalBase layout");

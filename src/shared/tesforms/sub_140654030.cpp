@@ -29,7 +29,7 @@ namespace {
 // Struct_140654030_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140654030_target {
     unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
+    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
     unsigned char _pad_41[0xE7];
     unsigned long long refOwner;  // 128  src: GUESS (medium)
 };
@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_140654030_target) == 0x130, "Struct_140654030_target
 namespace {
 // Struct_140654030_stack: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140654030_stack {
-    long long unk00;  // 00
+    long long entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     int stackCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -144,7 +144,7 @@ extern "C" int sub_140654030(char popStack /* src: GUESS (medium) */) {
         if (traceHit) {
             if ((char*)target != (char*)BGSDefaultObjectManager_GetDefaultObject(0xAC)) {
                 PlaceRequest req;
-                char ownedByPlayer = target->unk40 & 1;  // src: GUESS (low) ownership flag bit
+                char ownedByPlayer = target->cellFlags & 1;  // src: GUESS (low) ownership flag bit
                 req.pos[0] = cursorPos[0];
                 req.pos[1] = cursorPos[1];
                 req.pos[2] = cursorPos[2];
@@ -171,7 +171,7 @@ extern "C" int sub_140654030(char popStack /* src: GUESS (medium) */) {
             if (!target)
                 goto LABEL_19;
         }
-        if (target->unk40 & 1) {
+        if (target->cellFlags & 1) {
             g_tes->LoadInterior((TESObjectCELL*)target, cursorPos);
             TESObjectCELL_AddReference_d6f80((char*)target, g_pPlayer, 0);
             pIOManager->LoadQueuedPriority(5);
@@ -188,7 +188,7 @@ extern "C" int sub_140654030(char popStack /* src: GUESS (medium) */) {
         Struct_140654030_stack* stack = (Struct_140654030_stack*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);  // src: GUESS (medium) stack object
         int stackCount = stack->stackCount;  // src: GUESS (medium) entry count
         if (stackCount) {
-            BGSSaveLoadFileEntry* savedRef = (BGSSaveLoadFileEntry*)((char**)stack->unk00)[(unsigned)(stackCount - 1)];  // src: GUESS (medium) top entry
+            BGSSaveLoadFileEntry* savedRef = (BGSSaveLoadFileEntry*)((char**)stack->entries)[(unsigned)(stackCount - 1)];  // src: GUESS (medium) top entry
             if (savedRef) {
                 if (!BGSSaveLoadFileEntry_IsCorrupt((char*)savedRef)) {
                     AppResourceCaching_Pause();

@@ -145,8 +145,8 @@ namespace {
 // Struct_1406e7dd0_state: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406e7dd0_state {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* package;                        // 08  src: GUESS (medium)
+    char* packageData;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406e7dd0_state) == 0x18, "Struct_1406e7dd0_state layout");
 }
@@ -770,8 +770,8 @@ namespace {
 struct Struct_140701e60_boxShape {
     unsigned char _pad_0[0x10];
     void* shape;                        // 10  src: GUESS (medium)
-    long long unk18;                    // 18
-    unsigned int unk20;                 // 20
+    long long serializable;                    // 18  src: GUESS (low) (field of bhkBoxShape)
+    unsigned int materialID;                 // 20  src: GUESS (low) (field of bhkBoxShape)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140701e60_boxShape) == 0x28, "Struct_140701e60_boxShape layout");
@@ -816,12 +816,12 @@ bool AIProcess::VisitProcedureTree(Actor* arg /* src: GUESS (medium) */, char* s
     Guard g(state);  // src: GUESS (medium)
     Eval e;  // src: GUESS (medium)
     Ctx c;  // src: GUESS (medium)
-    TESPackage* pkg = (TESPackage*)((Struct_1406e7dd0_state*)state)->unk08;  // src: GUESS (medium)
+    TESPackage* pkg = (TESPackage*)((Struct_1406e7dd0_state*)state)->package;  // src: GUESS (medium)
     TESCustomPackageData* procRoot;  // src: GUESS (low)
     IProcedureTreeItem* proc;  // src: GUESS (medium)
     Struct_1406e7dd0_tgt* tgt;  // src: GUESS (medium)
     if (pkg && (procRoot = pkg->GetCustomPackageData()) != 0 && (proc = (IProcedureTreeItem*)TESCustomPackageData_GetProcedureTree(procRoot)) != 0 &&
-        (tgt = (Struct_1406e7dd0_tgt*)((Struct_1406e7dd0_state*)state)->unk10) != 0) {
+        (tgt = (Struct_1406e7dd0_tgt*)((Struct_1406e7dd0_state*)state)->packageData) != 0) {
         void* data = ActorPackage_GetProcedureExecState(state);  // src: GUESS (medium)
         if (!data) {
             data = (void*)proc->CreateExecState();
@@ -2404,9 +2404,9 @@ void AIProcess::SetupPhantom(Actor* actor) {
     float posScale = *(float*)kFloat_0p0142875;  // src: GUESS (low)
     if (boxShape) {
       bhkRefObject_ctor((void**)boxShape);
-      boxShape->unk18 = 0;
+      boxShape->serializable = 0;
       ((void**)boxShape)[0] = vtbl_141826ec8;
-      boxShape->unk20 = 0;
+      boxShape->materialID = 0;
       ++*(int*)bhkShape_iCount;
       ((void**)boxShape)[0] = vtbl_141827e28;
       ++*(int*)bhkSphereRepShape_iCount;

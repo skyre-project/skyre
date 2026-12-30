@@ -12,7 +12,7 @@ namespace {
 // Struct_140eb9c40_parentStream_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eb9c40_parentStream_2 {
     unsigned char _pad_0[0x1E0];
-    unsigned char unk1E0[0x8];  // 1E0  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 1E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb9c40_parentStream_2) == 0x1E8, "Struct_140eb9c40_parentStream_2 layout");
 }
@@ -21,9 +21,9 @@ namespace {
 // Struct_140eb9c40_parentStream: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eb9c40_parentStream {
     unsigned char _pad_0[0x58];
-    unsigned int unk58;  // 58
+    unsigned int auxFilePos;  // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x114];
-    unsigned int unk170;  // 170
+    unsigned int filePos;  // 170  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb9c40_parentStream) == 0x174, "Struct_140eb9c40_parentStream layout");
 }
@@ -236,14 +236,14 @@ unsigned ArchiveFile::Read(Opaque_140eb9c40_dst* dst /* src: GUESS (high) */) {
     SKD_FN(140eb9c40);
     Struct_140eb9c40_parentStream* parentStream = (Struct_140eb9c40_parentStream*)this->archive;  // src: GUESS (medium) wrapped parent stream
     if (parentStream) {
-        EnterCriticalSection(((Struct_140eb9c40_parentStream_2*)parentStream)->unk1E0);
+        EnterCriticalSection(((Struct_140eb9c40_parentStream_2*)parentStream)->lock);
         parentStream = (Struct_140eb9c40_parentStream*)this->archive;
     }
     unsigned truePos = this->auxTrueFilePos;  // src: GUESS (medium) our logical position
     if (truePos == 0xFFFFFFFFu) truePos = this->trueFilePos;
     unsigned targetPos = truePos + this->archiveOffset;  // src: GUESS (medium) position in parent
-    unsigned curPos = parentStream->unk58;  // src: GUESS (medium) parent's current position
-    if (curPos == 0xFFFFFFFFu) curPos = parentStream->unk170;
+    unsigned curPos = parentStream->auxFilePos;  // src: GUESS (medium) parent's current position
+    if (curPos == 0xFFFFFFFFu) curPos = parentStream->filePos;
     if (curPos != targetPos) {
         // vtable slot 0x30 = seek_6 (006)
         (*(const ArchiveFile_vtbl**)parentStream)->seek_6((ArchiveFile*)parentStream, targetPos, 0);
@@ -254,7 +254,7 @@ unsigned ArchiveFile::Read(Opaque_140eb9c40_dst* dst /* src: GUESS (high) */) {
     this->trueFilePos += bytesRead;
     parentStream = (Struct_140eb9c40_parentStream*)this->archive;
     if (parentStream) {
-        LeaveCriticalSection(((Struct_140eb9c40_parentStream_2*)parentStream)->unk1E0);
+        LeaveCriticalSection(((Struct_140eb9c40_parentStream_2*)parentStream)->lock);
         return bytesRead;  // src: GUESS (low)
     }
     return bytesRead;  // src: GUESS (low)

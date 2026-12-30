@@ -9,9 +9,9 @@ namespace {
 // Struct_1415de2c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415de2c0_self {
     unsigned char _pad_0[0xB8];
-    int unkB8;  // B8
+    int cursor;  // B8  src: GUESS (medium)
     unsigned char _pad_BC[0x4];
-    int unkC0;  // C0
+    int bufferEnd;  // C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415de2c0_self) == 0xC4, "Struct_1415de2c0_self layout");
 }
@@ -20,7 +20,7 @@ extern "C" void* crt_memcpy(void*, const void*, unsigned long long);  // 1415a97
 extern "C" int sub_1415de2c0(MemoryManager* self /* src: GUESS (low) */, char* dst /* src: GUESS (medium) */, int size /* src: GUESS (medium) */) {
     s64 size64 = size;  // src: GUESS (medium)
     if (self->allowOtherContextAllocs != nullptr) {
-        int avail = ((Struct_1415de2c0_self*)self)->unkC0 - ((Struct_1415de2c0_self*)self)->unkB8;  // src: GUESS (medium)
+        int avail = ((Struct_1415de2c0_self*)self)->bufferEnd - ((Struct_1415de2c0_self*)self)->cursor;  // src: GUESS (medium)
         if (avail < size) {
             crt_memcpy(dst, self->heapsByContext[20], (unsigned long long)(long long)avail);
             int rest = size - avail;  // src: GUESS (medium)
@@ -33,6 +33,6 @@ extern "C" int sub_1415de2c0(MemoryManager* self /* src: GUESS (low) */, char* d
     if (cursor + (unsigned long long)size64 > ((unsigned long long)self->heapsByContext[21]))
         return false;
     crt_memcpy(dst, (const void*)cursor, size64);
-    *(long long*)&((Struct_1415de2c0_self*)self)->unkB8 += size64;
+    *(long long*)&((Struct_1415de2c0_self*)self)->cursor += size64;
     return true;
 }

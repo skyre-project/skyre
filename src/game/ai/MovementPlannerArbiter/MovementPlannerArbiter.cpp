@@ -58,10 +58,10 @@ static_assert(sizeof(Struct_1412250c0_unk08_el) == 0x1C, "Struct_1412250c0_unk08
 namespace {
 // Struct_141224ac0_DAT_143350a00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141224ac0_DAT_143350a00 {
-    void* unk00;  // 00
+    void* vectorAdd;  // 00  src: GUESS (low) (field of MovementManager)
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* vectorMaxWeight;                        // 10  src: GUESS (low) (field of MovementManager)
+    void* parametersMaxWeight;                        // 18  src: GUESS (low) (field of MovementManager)
 };
 static_assert(sizeof(Struct_141224ac0_DAT_143350a00) == 0x20, "Struct_141224ac0_DAT_143350a00 layout");
 }
@@ -284,9 +284,9 @@ namespace {
 // Struct_1412250c0_records: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412250c0_records {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* spheres;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int sphereCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1412250c0_records) == 0x20, "Struct_1412250c0_records layout");
@@ -313,9 +313,9 @@ void MovementPlannerArbiter::InitArbitration() {
 
     // Subobject at +0x18 (IMovementPlannerSetArbitration), used as the vtable receiver.
     IMovementPlannerSetArbitration* setArbitration = &static_cast<IMovementPlannerSetArbitration&>(*this);  // src: GUESS (low) [retyped setArbitration -> IMovementPlannerSetArbitration: GUESS (confidence: medium), read off the code]
-    ((void (*)(void*, const Ptr&))(*(const IMovementPlannerSetArbitration_vtbl**)setArbitration)->SetTranslationArbitration)(setArbitration, Ptr(*(RcObj**)&((Struct_141224ac0_DAT_143350a00*)MovementManager_pInstance)->unk00));
-    ((void (*)(void*, const Ptr&))(*(const IMovementPlannerSetArbitration_vtbl**)setArbitration)->SetAngleArbitration)(setArbitration, Ptr(*(RcObj**)&((Struct_141224ac0_DAT_143350a00*)MovementManager_pInstance)->unk10));
-    ((void (*)(void*, const Ptr&))(*(const IMovementPlannerSetArbitration_vtbl**)setArbitration)->SetMovementParametersArbitration)(setArbitration, Ptr(*(RcObj**)&((Struct_141224ac0_DAT_143350a00*)MovementManager_pInstance)->unk18));
+    ((void (*)(void*, const Ptr&))(*(const IMovementPlannerSetArbitration_vtbl**)setArbitration)->SetTranslationArbitration)(setArbitration, Ptr(*(RcObj**)&((Struct_141224ac0_DAT_143350a00*)MovementManager_pInstance)->vectorAdd));
+    ((void (*)(void*, const Ptr&))(*(const IMovementPlannerSetArbitration_vtbl**)setArbitration)->SetAngleArbitration)(setArbitration, Ptr(*(RcObj**)&((Struct_141224ac0_DAT_143350a00*)MovementManager_pInstance)->vectorMaxWeight));
+    ((void (*)(void*, const Ptr&))(*(const IMovementPlannerSetArbitration_vtbl**)setArbitration)->SetMovementParametersArbitration)(setArbitration, Ptr(*(RcObj**)&((Struct_141224ac0_DAT_143350a00*)MovementManager_pInstance)->parametersMaxWeight));
 }
 
 // sub_141224bf0  name: MovementPlannerArbiter::RegisterWithController  // src: FO4_PDB (MovementPlannerArbiter::RegisterWithController, Diaphora partial match (Local affinity, ratio 0.858), agrees with candidate rank 1)
@@ -715,13 +715,13 @@ long long MovementPlannerArbiter::CheckVelocityAgainstMovingSpheres(void* record
     unsigned int flt_max_bits = 0x7F7FFFFF;  // FLT_MAX bit pattern (src: GUESS (low))
     float best_dist = *(float*)&flt_max_bits;  // src: GUESS (medium)
     unsigned char all_clear = 1;  // src: GUESS (medium)
-    if (!records->unk18)
+    if (!records->sphereCount)
         return 1;
     do {
         if (best_dist <= 0.0f)
             break;
         float hit_dist = *(float*)&flt_max_bits;  // src: GUESS (medium)
-        float* rec = (float*)ARRAY_ELEMENT(Struct_1412250c0_unk08_el, records->unk08, i);  // src: GUESS (medium)
+        float* rec = (float*)ARRAY_ELEMENT(Struct_1412250c0_unk08_el, records->spheres, i);  // src: GUESS (medium)
         int hit_info[4];  // src: GUESS (low)
         hit_info[0] = 0x7F7FFFFF;
         if ((!require_min_dist || (rec[4] * rec[4] + rec[5] * rec[5] + rec[6] * rec[6]) > 25.0f) && !((bool (*)(void* rcx, void* rdx, void* r8, void* r9, void* stk))VelocityObstacle_ObstacleMovingSphere_CheckVelocity)(rec, ray_origin, ray_dir, &hit_dist, hit_info)) {
@@ -744,7 +744,7 @@ long long MovementPlannerArbiter::CheckVelocityAgainstMovingSpheres(void* record
             }
         }
         ++i;
-    } while (i < records->unk18);
+    } while (i < records->sphereCount);
     s64 ret = all_clear;  // src: GUESS (medium)
     if (!all_clear)
         *out_dist = best_dist;

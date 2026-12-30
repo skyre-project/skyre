@@ -12,7 +12,7 @@ namespace {
 // Struct_1408d73d0_tls_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d73d0_tls_block {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_1408d73d0_tls_block) == 0x2A10, "Struct_1408d73d0_tls_block layout");
@@ -35,7 +35,7 @@ void* CombatBehaviorTreeNodeEvaluateFunction::GetClassName() {
     Opaque_1408d73d0_tls_array* tls_array = (Opaque_1408d73d0_tls_array*)__readgsqword(0x58);  // src: GUESS (medium) TEB thread-local storage array
     Struct_1408d73d0_tls_block* tls_block = (Struct_1408d73d0_tls_block*)((char**)tls_array)[tls_index];  // src: GUESS (medium) this thread's TLS block
     // Per-thread init-generation value at TLS block +0x2a08, compared against the global guard.
-    if (CombatBehaviorTreeNodeEvaluateFunction_CombatBehaviorExpression_GetType_d73d0_guard <= tls_block->unk2A08)
+    if (CombatBehaviorTreeNodeEvaluateFunction_CombatBehaviorExpression_GetType_d73d0_guard <= tls_block->initThreadEpoch)
         return CombatBehaviorTreeNodeEvaluateFunction_CombatBehaviorExpression_GetType_d73d0_static_data;
     crt_Init_thread_header(&CombatBehaviorTreeNodeEvaluateFunction_CombatBehaviorExpression_GetType_d73d0_guard);
     if (CombatBehaviorTreeNodeEvaluateFunction_CombatBehaviorExpression_GetType_d73d0_guard != -1)

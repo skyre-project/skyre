@@ -65,10 +65,10 @@ static_assert(sizeof(Struct_1413c45f0_out) == 0x10, "Struct_1413c45f0_out layout
 struct Struct_1413c45f0_self {
     void** vtbl;  // 00
     unsigned char _pad_8[0x23028 - 0x8];
-    Struct_1413c45f0_request* request;  // 23028  // src: GUESS (confidence: medium) (moved out to the caller)
+    Struct_1413c45f0_request* callback;  // 23028  // src: GUESS (confidence: medium) (moved out to the caller)
 };
 static_assert(sizeof(Struct_1413c45f0_self) == 0x23030, "Struct_1413c45f0_self layout");
-static_assert(offsetof(Struct_1413c45f0_self, request) == 0x23028, "request");
+static_assert(offsetof(Struct_1413c45f0_self, callback) == 0x23028, "request");
 }
 
 extern "C" void sub_1413c4a60(Struct_1413c45f0_self* self, Struct_1413c45f0_response* response);
@@ -175,8 +175,8 @@ extern "C" Struct_1413c45f0_out* sub_1413c45f0(Struct_1413c45f0_self* self /* sr
     if (unescaped.begin)
         FreeMemory(unescaped.begin);
 
-    self->request->result = result;
-    Struct_1413c45f0_request* request = self->request;
+    self->callback->result = result;
+    Struct_1413c45f0_request* request = self->callback;
     Deleter_1413c45f0 oldDeleter = request->responseDeleter;
     request->responseDeleter = Delete_VectorHolder_c3bf0;
     void* oldText = request->responseText;
@@ -185,8 +185,8 @@ extern "C" Struct_1413c45f0_out* sub_1413c45f0(Struct_1413c45f0_self* self /* sr
         oldDeleter(oldText);
     request->done = 1;
 
-    Struct_1413c45f0_request* moved = self->request;
-    self->request = nullptr;
+    Struct_1413c45f0_request* moved = self->callback;
+    self->callback = nullptr;
     out->request = moved;
     out->deleter = bnet_DeleteObject_09e30;
     if (oldDeleter)

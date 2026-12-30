@@ -13,8 +13,8 @@
 namespace {
 // Struct_140cd1570_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd1570_key {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    void* targetRef;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd1570_key) == 0x10, "Struct_140cd1570_key layout");
 }
@@ -123,7 +123,7 @@ namespace {
 // Struct_140cd1570_mgr_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_140cd1570_mgr_a {
     unsigned char _pad_0[0x8];
-    void* unk08[1];  // 08
+    void* messageQueues[1];  // 08  src: GUESS (low) (field of BSAudioManager)
 };
 }
 
@@ -152,8 +152,8 @@ extern "C" int sub_140cd1570(clib::BSTScatterTableBody* table /* src: GUESS (med
 
     do {
         int id = cur->id;  // src: GUESS (medium)
-        if (key->unk00 == cur->key) {
-            RefTarget* target = *(RefTarget**)key->unk08;  // src: GUESS (medium)
+        if (key->key == cur->key) {
+            RefTarget* target = *(RefTarget**)key->targetRef;  // src: GUESS (medium)
             BSAudioManager* mgr = (BSAudioManager*)tManagerInstanceS;  // src: GUESS (medium)
             NiAVObject* outNode = nullptr;  // src: GUESS (low)
             mgr->ComposeMessage(0x13, id, 0, nullptr, &outNode, &target->unkA0);
@@ -181,7 +181,7 @@ extern "C" int sub_140cd1570(clib::BSTScatterTableBody* table /* src: GUESS (med
                 node->f20 = NiPoint3_ZERO;
                 node->f24 = g_HighProcessData_ctor_float;
                 node->f28 = g_HighProcessData_ctor_float_2;
-                AppendNodeToList_d4e30(*(char***)ARRAY_ELEMENT(void*, ((Struct_140cd1570_mgr_a*)mgr)->unk08, ((int)mgr->frontQueue)), node);
+                AppendNodeToList_d4e30(*(char***)ARRAY_ELEMENT(void*, ((Struct_140cd1570_mgr_a*)mgr)->messageQueues, ((int)mgr->frontQueue)), node);
             }
         }
         do {

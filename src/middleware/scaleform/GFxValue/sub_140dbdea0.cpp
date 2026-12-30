@@ -9,7 +9,7 @@ namespace {
 // Struct_140dbdea0_unkF0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dbdea0_unkF0 {
     unsigned char _pad_0[0x558];
-    unsigned char unk558;  // 558
+    unsigned char gfxExtensions;  // 558  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_140dbdea0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dbdea0_v8 {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C;  // 7C
+    unsigned char keyCode;  // 7C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dbdea0_v8) == 0x7D, "Struct_140dbdea0_v8 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 struct Struct_140dbdea0_v6 {
     unsigned char T;  // 00
     unsigned char _pad_1[0x7];
-    int unk08;  // 08
+    int payload;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140dbdea0_v6) == 0x10, "Struct_140dbdea0_v6 layout");
@@ -43,7 +43,7 @@ extern "C" char sub_140dbdea0(GASFnCall* object /* src: GUESS (low) */) {
     char* unk10 = (char*)(void*)object->ThisPtr;
     unsigned int keyboardIndex = 0;
     Struct_140d192f0* unk30 = (Struct_140d192f0*)object->Env;
-    if (((Struct_140dbdea0_unkF0*)unk30->stringContext)->unk558 == 1 && (*(int*)(uint32_t*)&object->NArgs) >= 1) {
+    if (((Struct_140dbdea0_unkF0*)unk30->stringContext)->gfxExtensions == 1 && (*(int*)(uint32_t*)&object->NArgs) >= 1) {
         char* argumentSlot = (char*)GASFnCall_Arg(object, 0);
         keyboardIndex = GASValue_ToUInt32(argumentSlot, (char*)unk30);
     }
@@ -52,10 +52,10 @@ extern "C" char sub_140dbdea0(GASFnCall* object /* src: GUESS (low) */) {
     Struct_140dbdea0_v8* result = (Struct_140dbdea0_v8*)(keyboardOffset + (unsigned long long)unk10 - 0x20);
     if (!unk10)
         result = (Struct_140dbdea0_v8*)keyboardOffset;
-    int unk7C = result->unk7C;
+    int unk7C = result->keyCode;
     if (resultValue->T >= 5u)
         GASValue_DropRefs(resultValue);
-    resultValue->unk08 = unk7C;
+    resultValue->payload = unk7C;
     resultValue->T = 4;
     return (char)(unsigned long long)result;
 }

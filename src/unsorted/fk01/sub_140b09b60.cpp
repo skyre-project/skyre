@@ -20,7 +20,7 @@ namespace {
 // Struct_140b09b60_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b09b60_p {
     unsigned char _pad_0[0x12E];
-    bool unk12E;  // 12E
+    bool needsUpdate;  // 12E  src: GUESS (low)
     unsigned char _pad_12F[0x1];
 };
 static_assert(sizeof(Struct_140b09b60_p) == 0x130, "Struct_140b09b60_p layout");
@@ -31,7 +31,7 @@ namespace {
 struct Struct_140b09b60_a2 {
     Struct_140b09b60_unk00* unk00;  // 00
     unsigned char _pad_8[0x28];
-    unsigned char unk30;  // 30
+    unsigned char dirtyFlags;  // 30  src: GUESS (medium)
     unsigned char _pad_31[0x7];
 };
 static_assert(sizeof(Struct_140b09b60_a2) == 0x38, "Struct_140b09b60_a2 layout");
@@ -57,6 +57,6 @@ extern "C" void sub_140b09b60(hkbEventDrivenModifier* self, Struct_140b09b60_a2*
     }
 
     Struct_140b09b60_p* p = (context->unk00)->unk58;
-    p->unk12E |= true;
-    context->unk30 |= kInt8_2;
+    p->needsUpdate |= true;
+    context->dirtyFlags |= kInt8_2;
 }

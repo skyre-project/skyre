@@ -91,10 +91,10 @@ static_assert(sizeof(Struct_14064e290_dedupArr) == 0x18, "Struct_14064e290_dedup
 namespace {
 // Struct_14064e400_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14064e400_table {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entryCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14064e400_table) == 0x18, "Struct_14064e400_table layout");
 }
@@ -378,10 +378,10 @@ unsigned GarbageCollector::DeferredRelease(volatile long** lockRef /* src: GUESS
         void* allocFunctor[2];  // src: GUESS (low)
         allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFunctor[1] = table;
-        unsigned slot = BSTArrayBase_AddUninitialized((unsigned*)&table->unk10, allocFunctor,  // src: GUESS (low)
-                                                      table->unk08, 8);  // src: GUESS (low)
+        unsigned slot = BSTArrayBase_AddUninitialized((unsigned*)&table->entryCount, allocFunctor,  // src: GUESS (low)
+                                                      table->capacity, 8);  // src: GUESS (low)
         if (slot != 0xFFFFFFFFu) {
-            ((void**)table->unk00)[slot] = (void*)*lockRef;
+            ((void**)table->entries)[slot] = (void*)*lockRef;
             if (*lockRef)
                 _InterlockedIncrement(*lockRef);
         }
@@ -428,9 +428,9 @@ void GarbageCollector::RegisterHandle(long long* item /* src: GUESS (medium) */)
         void* allocCtx[2];  // src: GUESS (low)
         allocCtx[0] = vtbl_1417e16e8;
         allocCtx[1] = handleArray;
-        unsigned slot = BSTArrayBase_AddUninitialized((unsigned*)&handleArray->unk10, allocCtx, handleArray->unk08, 8);  // src: GUESS (medium)
+        unsigned slot = BSTArrayBase_AddUninitialized((unsigned*)&handleArray->entryCount, allocCtx, handleArray->capacity, 8);  // src: GUESS (medium)
         if (slot != 0xffffffffu) {
-            ((long long*)handleArray->unk00)[(unsigned long long)slot] = entry;
+            ((long long*)handleArray->entries)[(unsigned long long)slot] = entry;
             if (entry != 0) _InterlockedIncrement((long*)&((Struct_14064e550_item*)entry)->unk30[0]);  // take a reference
         }
     }

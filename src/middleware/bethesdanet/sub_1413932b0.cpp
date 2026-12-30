@@ -7,7 +7,7 @@ namespace {
 // Struct_1413932b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413932b0_a1 {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
+    char* notificationUser;                        // 20  src: GUESS (medium)
     void* rep;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413932b0_a1) == 0x30, "Struct_1413932b0_a1 layout");
@@ -17,9 +17,9 @@ namespace {
 // Struct_1413932b0_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413932b0_ptr {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* connection;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x11];
-    unsigned char unk49;  // 49
+    unsigned char isClosed;  // 49  src: GUESS (low)
     unsigned char _pad_4A[0x6];
 };
 static_assert(sizeof(Struct_1413932b0_ptr) == 0x50, "Struct_1413932b0_ptr layout");
@@ -70,13 +70,13 @@ extern "C" void sub_1413932b0(Struct_1413932b0_a1* self /* src: GUESS (medium) *
         _InterlockedIncrement(&rep->uses);
         rep = (RefBlock*)self->rep;
     }
-    Struct_1413932b0_ptr* ptr = (Struct_1413932b0_ptr*)self->unk20;
+    Struct_1413932b0_ptr* ptr = (Struct_1413932b0_ptr*)self->notificationUser;
     SharedGuard guard{(char*)ptr, rep};
     crt_Unlock_shared_ptr_spin_lock();
 
     if (ptr) {
-        char* sub = ptr->unk30;
-        if (sub && !sub_141418960(sub) && !ptr->unk49) {
+        char* sub = ptr->connection;
+        if (sub && !sub_141418960(sub) && !ptr->isClosed) {
             Packet pkt;
             Packet* pPkt = &pkt;
             (void)pPkt;

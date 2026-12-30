@@ -17,7 +17,7 @@ namespace {
 // Struct_140eb5ad0_addr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb5ad0_addr {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int sizeFlags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb5ad0_addr) == 0x10, "Struct_140eb5ad0_addr layout");
 }
@@ -27,7 +27,7 @@ namespace {
 struct Struct_140eb5ad0_entry {
     unsigned char _pad_0[0x180];
     Struct_140eb5ad0_unk180* __vftable_NiRefObject_;    // 180
-    unsigned char unk188[0x18];         // 188  src: SHAPE (embedded object: address only)
+    unsigned char _refCount[0x18];         // 188  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Archive)
     unsigned int directories;                // 1A0
     unsigned char _pad_1A4[0x14];
     void* directoryEntries;  // 1B8
@@ -54,11 +54,11 @@ struct CSGuard {
 
 extern "C" bool sub_140eb5ad0(int tableIndex /* src: GUESS (low) */, Struct_140eb5ad0_addr* addr /* src: GUESS (medium) */, char* outStr /* src: GUESS (medium) */) {
     bool found = false;  // src: GUESS (medium)
-    unsigned long long heapSel = addr->unk0C >> 31;  // src: GUESS (low)
+    unsigned long long heapSel = addr->sizeFlags >> 31;  // src: GUESS (low)
     long long tableSlot = (long long)tableIndex + heapSel * 9;  // src: GUESS (low)
     Struct_140eb5ad0_entry* entry = (Struct_140eb5ad0_entry*)*(char**)(g_ArchiveManager_OpenMasterArchives_b4740_pBSArchiveFile + tableSlot * 8);  // src: GUESS (medium)
     if (entry) {
-        _InterlockedIncrement((volatile long*)&entry->unk188);
+        _InterlockedIncrement((volatile long*)&entry->_refCount);
         CSGuard g((char*)&entry->archiveCriticalSection);
         unsigned long long recIndex = 0;  // src: GUESS (medium)
         unsigned int recCount = entry->directories;  // src: GUESS (medium)
@@ -84,7 +84,7 @@ extern "C" bool sub_140eb5ad0(int tableIndex /* src: GUESS (low) */, Struct_140e
             }
         }
     }
-    if (entry && _InterlockedExchangeAdd((volatile long*)&entry->unk188, -1) == 1)
+    if (entry && _InterlockedExchangeAdd((volatile long*)&entry->_refCount, -1) == 1)
         ((NiRefObject*)&entry->__vftable_NiRefObject_)->DeleteThis();
     return found;  // src: GUESS (low)
 }

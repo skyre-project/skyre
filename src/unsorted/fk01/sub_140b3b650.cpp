@@ -7,7 +7,7 @@ namespace {
 // Struct_140b3b650_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b3b650_a0 {
     unsigned char _pad_0[0x2C];
-    float unk2C;  // 2C
+    float distance;  // 2C  src: GUESS (medium)
 };
 }
 
@@ -15,7 +15,7 @@ namespace {
 // Struct_140b3b650_a1: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b3b650_a1 {
     unsigned char _pad_0[0x1C];
-    float unk1C;  // 1C
+    float distance;  // 1C  src: GUESS (medium)
 };
 }
 
@@ -54,7 +54,7 @@ struct HitResult {
 }  // namespace
 
 extern "C" void sub_140b3b650(HitResult* hitOut /* src: GUESS (medium) */, const HitCandidate* candidateInfo /* src: GUESS (medium) */) {
-    if (!hitOut->rootA || ((Struct_140b3b650_a0*)hitOut)->unk2C > ((Struct_140b3b650_a1*)candidateInfo)->unk1C) {
+    if (!hitOut->rootA || ((Struct_140b3b650_a0*)hitOut)->distance > ((Struct_140b3b650_a1*)candidateInfo)->distance) {
         hitOut->v10 = candidateInfo->v00;
         hitOut->v20 = candidateInfo->v10;
 
@@ -72,7 +72,7 @@ extern "C" void sub_140b3b650(HitResult* hitOut /* src: GUESS (medium) */, const
         hitOut->rootB = curB;
         hitOut->idB = candidateInfo->nodeB->field08;
 
-        hitOut->dist08 = *(const uint32_t*)&((Struct_140b3b650_a1*)candidateInfo)->unk1C;
+        hitOut->dist08 = *(const uint32_t*)&((Struct_140b3b650_a1*)candidateInfo)->distance;
         hitOut->v50 = candidateInfo->v20;
     }
 }

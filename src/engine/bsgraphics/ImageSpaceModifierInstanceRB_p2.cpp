@@ -13,7 +13,7 @@ namespace {
 // Struct_1402a4e20_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a4e20_tls {
     unsigned char _pad_0[0x768];
-    int unk768;  // 768
+    int allocTag;  // 768  src: GUESS (medium)
     unsigned char _pad_76C[0x4];
 };
 static_assert(sizeof(Struct_1402a4e20_tls) == 0x770, "Struct_1402a4e20_tls layout");
@@ -33,8 +33,8 @@ volatile long* ImageSpaceModifierInstanceRB::Trigger_1402a4e20(float posX /* src
     SKD_FN(1402a4e20);
     long long outRec = 0;  // src: GUESS (medium)
     Struct_1402a4e20_tls* tls = (Struct_1402a4e20_tls*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    int prevTag = tls->unk768;  // src: GUESS (medium)
-    tls->unk768 = 0x21;
+    int prevTag = tls->allocTag;  // src: GUESS (medium)
+    tls->allocTag = 0x21;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     ImageSpaceModifierInstanceRB* obj = (ImageSpaceModifierInstanceRB*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);  // src: GUESS (medium)
@@ -74,6 +74,6 @@ volatile long* ImageSpaceModifierInstanceRB::Trigger_1402a4e20(float posX /* src
     }
     if (result && _InterlockedExchangeAdd((volatile long*)&result->_refCount, -1) == 1)
         ((NiRefObject*)result)->DeleteThis();
-    tls->unk768 = prevTag;
+    tls->allocTag = prevTag;
     return (volatile long*)result;
 }

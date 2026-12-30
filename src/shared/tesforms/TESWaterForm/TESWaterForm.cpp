@@ -34,11 +34,11 @@ namespace {
 // Struct_140306c10_mgef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140306c10_mgef {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int effectFlags;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x50];
     float unkBC;                        // BC
     unsigned int arch;                 // C0  src: GUESS (low)
-    unsigned int unkC4;                 // C4
+    unsigned int actorValue;                 // C4  src: GUESS (low)
     unsigned char _pad_C8[0x18];
     unsigned int unkE0;  // E0
     unsigned char _pad_E4[0x4];
@@ -471,10 +471,10 @@ void TESWaterForm::InitItemImpl() {
                 Struct_140306c10_mgef* mgef = (Struct_140306c10_mgef*)item->mgef;  // src: GUESS (medium)
                 unsigned int arch = mgef->arch;  // src: GUESS (low)
                 if (((table[arch * 6] >> 1) & 1) != 0 &&
-                    (mgef->unkC4 == 0x18 || arch == 5) &&
+                    (mgef->actorValue == 0x18 || arch == 5) &&
                     mgef->unkE0 == 0x18 &&
                     fabsf(mgef->unkBC) > 0.0001f &&
-                    ((mgef->unk68 >> 2) & 1) == 0) {
+                    ((mgef->effectFlags >> 2) & 1) == 0) {
                     foundItem = item;
                     float val = EffectItem_GetMagnitude(item);  // src: GUESS (medium)
                     float truncVal = (float)(int)val;  // src: GUESS (medium)

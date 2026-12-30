@@ -10,8 +10,8 @@ namespace {
 // Struct_141398790_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141398790_a3 {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];           // 78  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x8];           // 80  src: SHAPE (embedded object: address only)
+    unsigned char task[0x8];           // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141398790_a3) == 0x88, "Struct_141398790_a3 layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_141398790_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141398790_a2 {
     unsigned long long ptrValue;           // 00  src: GUESS (low)
-    unsigned long long unk08;           // 08
+    unsigned long long refControl;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141398790_a2) == 0x10, "Struct_141398790_a2 layout");
 }
@@ -94,10 +94,10 @@ struct LockGuard {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" uint64_t sub_141398790(Struct_141398790_a1* owner /* src: GUESS (low) */, Struct_141398790_a2* source /* src: GUESS (low) */, Struct_141398790_a3* holder /* src: GUESS (low) */) {
-    volatile long* refCtrl = reinterpret_cast<volatile long*>(source->unk08);
+    volatile long* refCtrl = reinterpret_cast<volatile long*>(source->refControl);
     if (refCtrl) {
         _InterlockedIncrement(refCtrl + 3);
-        refCtrl = reinterpret_cast<volatile long*>(source->unk08);
+        refCtrl = reinterpret_cast<volatile long*>(source->refControl);
     }
     uint64_t ptrValue = source->ptrValue;
     if (refCtrl) {
@@ -130,8 +130,8 @@ extern "C" uint64_t sub_141398790(Struct_141398790_a1* owner /* src: GUESS (low)
     }
 
     {
-        LockGuard guard((char*)&holder->unk80);
-        *(void**)&holder->unk78 = task;
+        LockGuard guard((char*)&holder->lock);
+        *(void**)&holder->task = task;
     }
 
     void* callbackPair[2];

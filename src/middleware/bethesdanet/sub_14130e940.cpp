@@ -8,8 +8,8 @@ namespace {
 // Struct_14130e940_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130e940_mgr {
     unsigned char _pad_0[0xB958];
-    unsigned char unkB958;              // B958
-    unsigned char unkB959;              // B959
+    unsigned char isEnabled;              // B958  src: GUESS (low)
+    unsigned char isDisabled;              // B959  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14130e940_mgr) == 0xB95A, "Struct_14130e940_mgr layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_14130e940_mgr2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130e940_mgr2 {
     unsigned char _pad_0[0xDA18];
-    long long unkDA18;  // DA18
+    long long startTicks;  // DA18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14130e940_mgr2) == 0xDA20, "Struct_14130e940_mgr2 layout");
 }
@@ -108,7 +108,7 @@ struct TelemetryCallback {
 
 extern "C" unsigned int sub_14130e940(long long target /* src: GUESS (low) */, long long operation /* src: GUESS (low) */) {
     Struct_14130e940_mgr* mgr = (Struct_14130e940_mgr*)*(unsigned long long*)(bnet_GetGlobalContext() + 0x1A70);
-    if (!mgr->unkB958 || mgr->unkB959) {
+    if (!mgr->isEnabled || mgr->isDisabled) {
         return 0;
     }
 
@@ -117,7 +117,7 @@ extern "C" unsigned int sub_14130e940(long long target /* src: GUESS (low) */, l
 
     RespHandle resp1;
     Struct_14130e940_mgr2* mgr2 = (Struct_14130e940_mgr2*)*(unsigned long long*)(bnet_GetGlobalContext() + 0x1A70);
-    sub_1412f6ff0((long long)resp1.data, operation, mgr2->unkDA18, (long long)&cb);
+    sub_1412f6ff0((long long)resp1.data, operation, mgr2->startTicks, (long long)&cb);
     cb.destroy();
 
     unsigned int count = bnet_AsyncResult_IsSet(resp1.data) ? 1u : 0u;

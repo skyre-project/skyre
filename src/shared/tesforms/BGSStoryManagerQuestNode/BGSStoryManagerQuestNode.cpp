@@ -64,7 +64,7 @@ static_assert(sizeof(Struct_1405382a0_Erase_prev) == 0x18, "Struct_1405382a0_Era
 namespace {
 // Struct_140538710_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140538710_data_el {
-    unsigned long long unk00;  // 00
+    unsigned long long quest;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140538710_data_el) == 0x8, "Struct_140538710_data_el layout");
 }
@@ -72,10 +72,10 @@ static_assert(sizeof(Struct_140538710_data_el) == 0x8, "Struct_140538710_data_el
 namespace {
 // Struct_140538710_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140538710_e {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned int aval;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140538710_e) == 0x18, "Struct_140538710_e layout");
 }
@@ -258,10 +258,10 @@ namespace {
 // Struct_140538150_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140538150_self {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x4];           // 68
-    unsigned int unk6C;                 // 6C
+    unsigned char flagMap[0x4];           // 68  src: GUESS (medium)
+    unsigned int capacity;                 // 6C  src: GUESS (medium)
     unsigned char _pad_70[0x8];
-    void* unk78;  // 78
+    void* sentinel;  // 78  src: GUESS (medium)
     unsigned char _pad_80[0x8];
     void* bucket;  // 88  src: GUESS (low)
 };
@@ -270,7 +270,7 @@ static_assert(sizeof(Struct_140538150_self) == 0x90, "Struct_140538150_self layo
 namespace {
 // Struct_140538150_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140538150_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned int flags;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
@@ -379,11 +379,11 @@ unsigned BGSStoryManagerQuestNode::InitItemImpl_140538710() {
     clib::BSTScatterTableBody* tblB = (clib::BSTScatterTableBody*)SCATTER_BODY(&this->perQuestHoursUntilReset);  // src: GUESS (medium) scatter table of weights [retyped tblB -> clib::BSTScatterTableBody: GUESS (confidence: medium), read off the code]
     unsigned n = *cnt;  // src: GUESS (medium) loop bound
     for (unsigned i = 0; i < n; ++i) {  // src: GUESS (medium) loop index
-        unsigned long long id = *(unsigned*)&((Struct_140538710_data_el*)this->quests.data)[i].unk00;  // src: GUESS (medium) form id
+        unsigned long long id = *(unsigned*)&((Struct_140538710_data_el*)this->quests.data)[i].quest;  // src: GUESS (medium) form id
         TESForm* form = TESForm_GetFormByNumericID(id);  // src: GUESS (medium) looked-up form
         void* quest = RTDynamicCast_a97da(form, 0, desc_1420db9f8, desc_1420de418, 0);  // src: GUESS (medium) quest pointer
         unsigned long long q = (unsigned long long)quest;  // src: GUESS (medium) quest as key
-        ((Struct_140538710_data_el*)this->quests.data)[i].unk00 = q;
+        ((Struct_140538710_data_el*)this->quests.data)[i].quest = q;
 
         unsigned dummyOut[4];  // src: GUESS (low) scratch output
         unsigned aval;  // src: GUESS (low) value from table A
@@ -459,10 +459,10 @@ unsigned BGSStoryManagerQuestNode::InitItemImpl_140538710() {
         unsigned i = 0;  // src: GUESS (medium) registration index
         if (*cnt) {
             do {
-                TESQuest* qk = (TESQuest*)((Struct_140538710_data_el*)this->quests.data)[i].unk00;  // src: GUESS (medium) quest key
+                TESQuest* qk = (TESQuest*)((Struct_140538710_data_el*)this->quests.data)[i].quest;  // src: GUESS (medium) quest key
                 float w = this->GetPerQuestHoursUntilReset(qk);  // src: GUESS (medium) quest weight
                 if (w > 0.0f) {
-                    unsigned long long key = ((Struct_140538710_data_el*)this->quests.data)[i].unk00;  // src: GUESS (medium) registration key
+                    unsigned long long key = ((Struct_140538710_data_el*)this->quests.data)[i].quest;  // src: GUESS (medium) registration key
                     float val = w * kFloat_0p04166667;  // src: GUESS (medium) scaled weight
                     unsigned dummyOut[4];  // src: GUESS (low) scratch output
                     BSTScatterTable_Insert_39420((char*)tblB, &key, &val, (char*)dummyOut);
@@ -728,12 +728,12 @@ __int64 BGSStoryManagerQuestNode::SetHashedFlagBit(unsigned long long key /* src
     bucket = (char*)self->bucket;
     if (bucket) {
         // bucket count is a power of two, so (count - 1) masks the hash into range
-        entry = (Struct_140538150_entry*)(bucket + 0x18ULL * ((unsigned long long)hash & (unsigned)(self->unk6C - 1)));
+        entry = (Struct_140538150_entry*)(bucket + 0x18ULL * ((unsigned long long)hash & (unsigned)(self->capacity - 1)));
         if (entry->next) {
             // walk the chain until the key matches or the chain end sentinel is reached
-            while (entry->unk00 != key) {
+            while (entry->key != key) {
                 entry = (Struct_140538150_entry*)entry->next;
-                if ((char*)entry == (char*)self->unk78)
+                if ((char*)entry == (char*)self->sentinel)
                     goto done;
             }
             flags = entry->flags;
@@ -746,5 +746,5 @@ done:
     else
         newFlags = flags & ~bitMask;
     value = newFlags;
-    return ((__int64 (*)(void* tbl, unsigned long long* key, unsigned* val, unsigned* hash))BSTHashMap_Insert_39290)(&self->unk68, &keyCopy, &value, &hash);
+    return ((__int64 (*)(void* tbl, unsigned long long* key, unsigned* val, unsigned* hash))BSTHashMap_Insert_39290)(&self->flagMap, &keyCopy, &value, &hash);
 }

@@ -50,7 +50,7 @@ namespace {
 // Struct_1404ceea0_itemSlot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404ceea0_itemSlot {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long collisionObject;  // 18  src: GUESS (medium)
 };
 }
 
@@ -89,7 +89,7 @@ namespace {
 // Struct_1404cb000_listEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404cb000_listEntry {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404cb000_listEntry) == 0xC, "Struct_1404cb000_listEntry layout");
 }
@@ -185,9 +185,9 @@ namespace {
 // Struct_1404cb000_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404cb000_entry {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* obstacleArray;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int obstacleCount;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1404cb000_entry) == 0x30, "Struct_1404cb000_entry layout");
@@ -195,7 +195,7 @@ static_assert(sizeof(Struct_1404cb000_entry) == 0x30, "Struct_1404cb000_entry la
 namespace {
 // Struct_1404cb000_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404cb000_bucket {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* listEntry;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
@@ -267,7 +267,7 @@ namespace {
 // Struct_1404ceea0_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404ceea0_item {
     unsigned char _pad_0[0xA0];
-    unsigned long long unkA0;  // A0
+    unsigned long long navMeshArray;  // A0  src: GUESS (medium)
     unsigned char _pad_A8[0x8];
     unsigned int subCount;  // B0  src: GUESS (low)
     unsigned char _pad_B4[0x4];
@@ -1396,15 +1396,15 @@ long long NavMeshObstacleManager::ProcessRemovedReferences() {
             bool atEnd;  // src: GUESS (medium) chain walk reached end
             // chain links are stored at bucket+0x10; the walk stops at the sentinel kept at this+0x28
             for (atEnd = bucket->next == nullptr; !atEnd; atEnd = ((char*)bucket == (char*)this->formIDMap.sentinel)) {
-                if (bucket->unk00 == key) {
+                if (bucket->key == key) {
                     Struct_1404cb000_listEntry* listEntry = (Struct_1404cb000_listEntry*)bucket->listEntry;  // src: GUESS (medium) refcounted entry list
                     if (listEntry) {
                         entry = (Struct_1404cb000_entry*)listEntry;
-                        _InterlockedIncrement((volatile long*)&listEntry->unk08);
+                        _InterlockedIncrement((volatile long*)&listEntry->refCount);
                         entryGuard.p = (char*)listEntry;
                     }
-                    for (unsigned idx = 0; idx < entry->unk28; idx++)  // src: GUESS (medium) iterates entry elements
-                        RemoveFirstEqual(&this->obstaclesUpdates, ARRAY_ELEMENT(void*, entry->unk18, idx));
+                    for (unsigned idx = 0; idx < entry->obstacleCount; idx++)  // src: GUESS (medium) iterates entry elements
+                        RemoveFirstEqual(&this->obstaclesUpdates, ARRAY_ELEMENT(void*, entry->obstacleArray, idx));
                     break;
                 }
                 bucket = (Struct_1404cb000_bucket*)bucket->next;
@@ -1667,7 +1667,7 @@ void NavMeshObstacleManager::ReallyRemoveObstaclesForReference(unsigned key /* s
 
     for (unsigned idx = 0; idx < refObj->count; ++idx) {  // src: GUESS (medium)
         s64* itemSlot = &refObj->items[idx];  // src: GUESS (medium)
-        unsigned long long itemKey = ((Struct_1404ceea0_itemSlot*)(*itemSlot))->unk18;  // src: GUESS (medium)
+        unsigned long long itemKey = ((Struct_1404ceea0_itemSlot*)(*itemSlot))->collisionObject;  // src: GUESS (medium)
 
         unsigned itemHash;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&itemHash, itemKey);
@@ -1721,12 +1721,12 @@ void NavMeshObstacleManager::ReallyRemoveObstaclesForReference(unsigned key /* s
         unsigned subCount = item->subCount;  // src: GUESS (medium)
         if (subCount) {
             for (unsigned subIdx = 0; subIdx < subCount; ++subIdx) {  // src: GUESS (medium)
-                unsigned* arg = ((unsigned**)item->unkA0)[subIdx];  // src: GUESS (medium)
+                unsigned* arg = ((unsigned**)item->navMeshArray)[subIdx];  // src: GUESS (medium)
                 ObstacleTaskData* res = ::NavMeshObstacleManager_GetTaskForNavMesh(this, arg);  // src: GUESS (medium)
                 res->AddOperation((Struct_1404cdfb0*)itemSlot, 0x20);
                 item = (Struct_1404ceea0_item*)(*itemSlot);
             }
-            void** arrHolder = (void**)&item->unkA0;  // src: GUESS (medium)
+            void** arrHolder = (void**)&item->navMeshArray;  // src: GUESS (medium)
             if (*arrHolder) {
                 BSTArrayHeapAllocator_Deallocate(arrHolder);
                 item->subCount = 0;

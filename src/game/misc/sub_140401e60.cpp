@@ -31,7 +31,7 @@ namespace {
 // Struct_140401e60_hkObjRaw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140401e60_hkObjRaw {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140401e60_hkObjRaw) == 0x28, "Struct_140401e60_hkObjRaw layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_140401e60_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140401e60_item {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* rigidBody;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140401e60_item) == 0x20, "Struct_140401e60_item layout");
 }
@@ -189,7 +189,7 @@ extern "C" void sub_140401e60(LoadedAreaBound* self /* src: GUESS (low) */, bhkR
         return;
 
     Struct_140401e60_hkObjRaw* hkObjRaw = (Struct_140401e60_hkObjRaw*)*(char**)&refObj->referencedObject;  // src: GUESS (low)
-    char* hkObjBody = hkObjRaw ? (char*)&hkObjRaw->unk20 : nullptr;  // src: GUESS (low)
+    char* hkObjBody = hkObjRaw ? (char*)&hkObjRaw->collidable : nullptr;  // src: GUESS (low)
     TESObjectREFR* obj66 = (TESObjectREFR*)TESHavokUtilities_FindCollidableRef(hkObjBody);
 
     float posOut[3];
@@ -275,7 +275,7 @@ extern "C" void sub_140401e60(LoadedAreaBound* self /* src: GUESS (low) */, bhkR
         float scaleToHavok = kFloat_0p0142875;
         for (int i = 0; i < localArr.arr.size; ++i) {
             Struct_140401e60_item* item = (Struct_140401e60_item*)localArr.arr.data[i];
-            bhkRigidBody* rb = (bhkRigidBody*)(item ? item->unk18 : nullptr);
+            bhkRigidBody* rb = (bhkRigidBody*)(item ? item->rigidBody : nullptr);
             if (((char*)refObj) != (char*)rb) {
                 int32_t sz = outList->size;
                 if (sz == (outList->capAndFlags & 0x3fffffff)) {

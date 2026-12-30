@@ -9,18 +9,18 @@ struct Struct_140df1020_p_2 {
     unsigned char _pad_0[0x8];
     int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x2C];
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-    void* unk40;                        // 40
-    void* unk48;                        // 48
+    unsigned char firstMeshSetPage[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxMeshCache)
+    void* lastMeshSetPage;                        // 40  src: GUESS (low) (field of GFxMeshCache)
+    void* meshSetPageUsed;                        // 48  src: GUESS (low) (field of GFxMeshCache)
     unsigned char _pad_50[0x8];
     void* unk58;  // 58
     unsigned char _pad_60[0x20];
-    unsigned char unk80[0x8];           // 80  src: SHAPE (embedded object: address only)
-    void* unk88;                        // 88
-    void* unk90;                        // 90
+    unsigned char firstBagPage[0x8];           // 80  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxMeshCache)
+    void* lastBagPage;                        // 88  src: GUESS (low) (field of GFxMeshCache)
+    void* bagPageUsed;                        // 90  src: GUESS (low) (field of GFxMeshCache)
     unsigned char _pad_98[0x8];
     void* unkA0;                        // A0
-    unsigned char unkA8[0x10];          // A8  src: SHAPE (embedded object: address only)
+    unsigned char killList[0x10];          // A8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxMeshCache)
     unsigned char cacheLock[0x8];           // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df1020_p_2) == 0xC0, "Struct_140df1020_p_2 layout");

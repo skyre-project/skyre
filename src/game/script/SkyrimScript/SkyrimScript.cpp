@@ -636,9 +636,9 @@ namespace {
 struct Struct_140a135b0_nativeFunc {
     void* unk00;                        // 00
     unsigned char _pad_8[0x20];
-    unsigned long long unk28;           // 28
+    unsigned long long returnType;           // 28  src: GUESS (medium)
     unsigned char _pad_30[0x20];
-    void* unk50;                        // 50
+    void* callback;                        // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a135b0_nativeFunc) == 0x58, "Struct_140a135b0_nativeFunc layout");
 }
@@ -789,9 +789,9 @@ struct Struct_140a22a80_skillFunc {
     unsigned char _pad_8[0x20];
     unsigned long long flags;           // 28  src: GUESS (low)
     unsigned char _pad_30[0x12];
-    unsigned char unk42;                // 42
+    unsigned char isLatent;                // 42  src: GUESS (low)
     unsigned char _pad_43[0xD];
-    void* unk50;                        // 50
+    void* callback;                        // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a22a80_skillFunc) == 0x58, "Struct_140a22a80_skillFunc layout");
 }
@@ -813,9 +813,9 @@ namespace {
 struct Struct_140a22dc0_factoryObj {
     void* unk00;                        // 00
     unsigned char _pad_8[0x20];
-    long long unk28;                    // 28
+    long long returnType;                    // 28  src: GUESS (medium)
     unsigned char _pad_30[0x20];
-    void* unk50;                        // 50
+    void* callback;                        // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a22dc0_factoryObj) == 0x58, "Struct_140a22dc0_factoryObj layout");
 }
@@ -1151,9 +1151,9 @@ namespace {
 struct Struct_140a3ea50_nativeFunc {
     void* unk00;                        // 00
     unsigned char _pad_8[0x20];
-    void* unk28;                        // 28
+    void* returnType;                        // 28  src: GUESS (medium)
     unsigned char _pad_30[0x20];
-    void* unk50;                        // 50
+    void* callback;                        // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a3ea50_nativeFunc) == 0x58, "Struct_140a3ea50_nativeFunc layout");
 }
@@ -1248,9 +1248,9 @@ namespace {
 struct Struct_140a633f0_nativeFn {
     void* unk00;                        // 00
     unsigned char _pad_8[0x20];
-    void* unk28;                        // 28
+    void* returnType;                        // 28  src: GUESS (medium)
     unsigned char _pad_30[0x20];
-    void* unk50;                        // 50
+    void* callback;                        // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a633f0_nativeFn) == 0x58, "Struct_140a633f0_nativeFn layout");
 }
@@ -2081,9 +2081,9 @@ long long SkyrimScript::BindAlchemyItemToScript(void** selfRef /* src: GUESS (lo
     if (nativeFunc) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(nativeFunc, str_IsHostile, str_Potion, 0, 0);
         nativeFunc->unk00 = BSScript_NativeFunction0_AlchemyItem_bool_vftable;
-        nativeFunc->unk50 = reinterpret_cast<void*>(sub_140a13870);
+        nativeFunc->callback = reinterpret_cast<void*>(sub_140a13870);
         int savedTag = *tagSlot;  // src: GUESS (low) tag kept across the init writes
-        nativeFunc->unk28 = 5;
+        nativeFunc->returnType = 5;
         *tagSlot = savedTag;
     } else {
         nativeFunc = nullptr;
@@ -2353,7 +2353,7 @@ long long SkyrimScript::BindEffectSettingToScript(void** vmArgs /* src: GUESS (m
     if (skillFunc) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(skillFunc, str_GetAssociatedSkill, str_MagicEffect, 0, 0);
         skillFunc->unk00 = vtbl_14199e4d8;
-        skillFunc->unk50 = (void*)Papyrus_MagicEffect_GetAssociatedSkill;
+        skillFunc->callback = (void*)Papyrus_MagicEffect_GetAssociatedSkill;
         int savedSlot = *tlsSlot; // src: GUESS (low)
         u64 flags = 0; // src: GUESS (low)
         *(unsigned*)&flags = 5;
@@ -2362,7 +2362,7 @@ long long SkyrimScript::BindEffectSettingToScript(void** vmArgs /* src: GUESS (m
         flags = 0;
         *(unsigned*)&flags = 2;
         skillFunc->flags = flags;
-        skillFunc->unk42 = 1;
+        skillFunc->isLatent = 1;
     } else {
         skillFunc = nullptr;
     }
@@ -2383,9 +2383,9 @@ long long SkyrimScript::BindEnchantmentItemToScript(BSScript__IVirtualMachine** 
     if (factoryObj) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(factoryObj, str_141999858, str_Enchantment, 0, 0);
         factoryObj->unk00 = vtbl_14199e738;
-        factoryObj->unk50 = (void*)sub_140a22f00;
+        factoryObj->callback = (void*)sub_140a22f00;
         int savedTag = *tagSlot; // src: GUESS (medium) (value to restore after init)
-        factoryObj->unk28 = 5;
+        factoryObj->returnType = 5;
         *tagSlot = savedTag;
     } else {
         factoryObj = nullptr;
@@ -2836,9 +2836,9 @@ long long SkyrimScript::BindTESObjectACTIToScript(void** objPtr /* src: GUESS (m
     if (rawMem) {
         rawMem->NativeFunctionBase_1414aa0f0("GetWarmthRating", "Armor", 0, 0);
         nativeFunc->unk00 = BSScript_NativeFunction0_TESObjectARMO_float_vftable;
-        nativeFunc->unk50 = (void*)sub_140a3ea20;
+        nativeFunc->callback = (void*)sub_140a3ea20;
         int savedTag = *tagSlot;  // src: GUESS (low) tag value saved around the field writes
-        nativeFunc->unk28 = (void*)4;
+        nativeFunc->returnType = (void*)4;
         *tagSlot = savedTag;
     } else {
         nativeFunc = nullptr;
@@ -2982,9 +2982,9 @@ unsigned long long SkyrimScript::BindTESTopicToScript(void** args /* src: GUESS 
     if (nativeFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(nativeFn, str_Add, str_Topic, 0, 0);
         nativeFn->unk00 = BSScript_NativeFunction0_TESTopic_void_vftable;  // vtable pointer
-        nativeFn->unk50 = (void*)sub_140a633c0;  // native callback slot
+        nativeFn->callback = (void*)sub_140a633c0;  // native callback slot
         unsigned prevTag = *threadTag;  // src: GUESS (low)
-        nativeFn->unk28 = 0;
+        nativeFn->returnType = 0;
         *threadTag = prevTag;
         result = nativeFn;
     }

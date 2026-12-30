@@ -65,7 +65,7 @@ namespace {
 // Struct_140312f10_listNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140312f10_listNode {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* region;                        // 08  src: GUESS (medium)
     long long nextRaw;                    // 10  src: GUESS (low)
 };
 }
@@ -76,13 +76,13 @@ struct Struct_140312f10_entry {
     unsigned int flags;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x14];
     void* subEntry;                        // 28  src: GUESS (low)
-    void* unk30;                        // 30
+    void* worldSpace;                        // 30  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140312f10_subEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140312f10_subEntry {
-    long long unk00;                    // 00
+    long long pointList;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (medium)
 };
 }
@@ -178,15 +178,15 @@ unsigned char TESWorldSpace::IsPointInBorderRegion(float* point /* src: GUESS (m
     Struct_140312f10_listNode* listNode = (Struct_140312f10_listNode*)*(char**)(((char*)(*(void**)&g_pTESDataHandler)) + 0xd00);  // src: GUESS (medium) list head
     if (listNode) {
         do {
-            Struct_140312f10_entry* entry = (Struct_140312f10_entry*)listNode->unk08;  // src: GUESS (medium) list payload
+            Struct_140312f10_entry* entry = (Struct_140312f10_entry*)listNode->region;  // src: GUESS (medium) list payload
             if (!entry) return result;
             unsigned flags = entry->flags;  // src: GUESS (medium) entry flag word
             // bit6 set, bit5 clear, and owned by self
-            if (((flags >> 6) & 1) && !((flags >> 5) & 1) && (char*)entry->unk30 == (char*)self) {
+            if (((flags >> 6) & 1) && !((flags >> 5) & 1) && (char*)entry->worldSpace == (char*)self) {
                 Struct_140312f10_subEntry* subEntry = (Struct_140312f10_subEntry*)entry->subEntry;  // src: GUESS (medium) sub-entry list
-                while (subEntry && subEntry->unk00) {
+                while (subEntry && subEntry->pointList) {
                     // sub_14025ad80 is BSPolygon2D::ContainsPoint
-                    char hit = TESRegionPointList_IsInsideRegion(subEntry->unk00, localPt);  // src: GUESS (low) per-sub-entry test
+                    char hit = TESRegionPointList_IsInsideRegion(subEntry->pointList, localPt);  // src: GUESS (low) per-sub-entry test
                     subEntry = (Struct_140312f10_subEntry*)subEntry->next;
                     if (hit) result = 1;
                 }

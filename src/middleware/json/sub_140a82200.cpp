@@ -46,9 +46,9 @@ struct Struct_140a82200_value {
     double real;                        // 00
     unsigned int typeBits;              // 08  low byte = value type 3 (real); bit 8 cleared
     unsigned char _pad_c[0x4];          // 0C
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long comments;           // 10  src: GUESS (low)
+    unsigned long long offsetStart;           // 18  src: GUESS (low)
+    unsigned long long offsetLimit;           // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a82200_value) == 0x28, "Struct_140a82200_value layout");
 
@@ -152,9 +152,9 @@ extern "C" unsigned char sub_140a82200(char* parser /* src: GUESS (high) (the re
     alignas(16) Struct_140a82200_value number;
     *reinterpret_cast<unsigned char*>(&number.typeBits) = 3;
     number.typeBits &= 0xFFFFFEFFu;
-    number.unk10 = 0;
-    number.unk18 = 0;
-    number.unk20 = 0;
+    number.comments = 0;
+    number.offsetStart = 0;
+    number.offsetLimit = 0;
     number.real = value;
     Json_Value_assign(outValue, &number);
     return 1;

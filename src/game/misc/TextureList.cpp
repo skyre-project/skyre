@@ -32,8 +32,8 @@ static_assert(sizeof(Struct_141595e10_slot) == 0x148, "Struct_141595e10_slot lay
 
 // Struct_141595e10_list: the list as this constructor builds it; src: SHAPE (class not known)
 struct Struct_141595e10_list {
-    unsigned int unk00;                  // 00  (set to 1)
-    unsigned int unk04;                  // 04  (set to 0x5210, the object size)
+    unsigned int version;                  // 00  (set to 1)  src: GUESS (low)
+    unsigned int size;                  // 04  (set to 0x5210, the object size)  src: GUESS (medium)
     unsigned long long unk08;            // 08  (set to 0x23)
     Struct_141595e10_slot slots[4][16];  // 10
 };
@@ -60,9 +60,9 @@ __forceinline void ClearSlot(Struct_141595e10_slot* slot) {
 void* TextureList::Construct_141595e10() {
     SKD_FN(141595e10);
     Struct_141595e10_list* list /* src: GUESS (high) */ = (Struct_141595e10_list*)this;
-    list->unk04 = 0x5210;
+    list->size = 0x5210;
     list->unk08 = 0x23;
-    list->unk00 = 1;
+    list->version = 1;
     for (int block = 0; block < 4; ++block) {
         for (int slot = 0; slot < 16; ++slot)
             ClearSlot(&list->slots[block][slot]);

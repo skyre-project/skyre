@@ -6,9 +6,9 @@
 namespace {
 // Struct_1409ca680_oldVal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ca680_oldVal {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x20];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x20];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1409ca680_oldVal) == 0x30, "Struct_1409ca680_oldVal layout");
@@ -65,14 +65,14 @@ extern "C" bool sub_1409ca680(Table* self, unsigned int* keyPtr /* src: GUESS (m
             if (cur->key == *keyPtr) {
                 volatile long* newVal = *valPtr;  // src: GUESS (high)
                 volatile Struct_1409ca680_oldVal* oldVal = (Struct_1409ca680_oldVal*)cur->val;  // src: GUESS (high)
-                if (newVal != &oldVal->unk00) {
+                if (newVal != &oldVal->refCount) {
                     if (newVal)
                         _InterlockedIncrement(newVal);
                     cur->val = newVal;
                     // release the displaced object; destroy it when the last ref drops
-                    if (oldVal && _InterlockedExchangeAdd(&oldVal->unk00, -1) == 1) {
+                    if (oldVal && _InterlockedExchangeAdd(&oldVal->refCount, -1) == 1) {
                         ClearEntriesAndFree((char*)&oldVal->unk28);
-                        ReleaseAllEntries((void**)&oldVal->unk08);
+                        ReleaseAllEntries((void**)&oldVal->entries);
                         reinterpret_cast<void (*)(__int64, unsigned int)>(&operator_delete_sized)((__int64)oldVal, 0x58);
                     }
                 }

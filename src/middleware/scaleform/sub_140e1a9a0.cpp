@@ -6,9 +6,9 @@ namespace {
 // Struct_140e1a9a0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e1a9a0_p {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* glyphBytes;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x4];
-    int unk1C;  // 1C
+    int glyphTableOffset;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e1a9a0_p) == 0x20, "Struct_140e1a9a0_p layout");
 }
@@ -18,8 +18,8 @@ extern "C" void GFxGlyphPathIterator_GArrayUnsafeLH_POD_ReadBounds(void* self, u
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140e1a9a0(Struct_140e1a9a0_p* pathData /* src: GUESS (medium) */, int glyphIndex /* src: GUESS (medium) */, void* reader /* src: GUESS (medium) */) {
     Struct_140e1a9a0_p* p = pathData;
-    unsigned int entryOffset = p->unk1C + 8 * glyphIndex + 4;
-    unsigned char* base = *(unsigned char**)(p->unk10);
+    unsigned int entryOffset = p->glyphTableOffset + 8 * glyphIndex + 4;
+    unsigned char* base = *(unsigned char**)(p->glyphBytes);
     unsigned int v = base[entryOffset + 3];
     v = (v << 8) | base[entryOffset + 2];
     v = (v << 8) | base[entryOffset + 1];

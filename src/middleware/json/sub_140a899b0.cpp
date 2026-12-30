@@ -10,7 +10,7 @@ namespace {
 // Struct_140a899b0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a899b0_a2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long start;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a899b0_a2) == 0x10, "Struct_140a899b0_a2 layout");
 }
@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_140a899b0_a2) == 0x10, "Struct_140a899b0_a2 layout")
 namespace {
 // Struct_140a899b0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a899b0_cur {
-    void* unk00;                        // 00
+    void* payload;                        // 00  src: GUESS (medium)
     unsigned int slotBits;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -132,14 +132,14 @@ extern "C" char sub_140a899b0(Struct_140a848d0* self /* src: GUESS (medium) */, 
     Struct_140a899b0_cur* cur = (Struct_140a899b0_cur*)Deque_Back(self);
     int oldType = (signed char)*(char*)&cur->slotBits;
     *(char*)&cur->slotBits = initVal.bits;
-    void* previousPayload = cur->unk00;
-    cur->unk00 = payload;
+    void* previousPayload = cur->payload;
+    cur->payload = payload;
     initVal.value = previousPayload;
     unsigned int slotBits = cur->slotBits;
     cur->slotBits = slotBits & 0xFFFFFEFFu;
     initVal.bits = ((slotBits & 0x100u) | initBits) ^ (unsigned char)(oldType ^ initBits);
 
-    uint64_t offset = token->unk08 - (uint64_t)self->unk70;
+    uint64_t offset = token->start - (uint64_t)self->unk70;
     *(uint64_t*)(Deque_Back(self) + 0x18) = offset;
 
     const unsigned char* p = (const unsigned char*)self->cursor;

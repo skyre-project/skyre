@@ -284,10 +284,10 @@ namespace {
 struct Struct_141228840_a1 {
     unsigned char _pad_0[0x10];
     int state;                          // 10  src: GUESS (low)
-    float unk14;                        // 14
+    float travelledDistance;                        // 14  src: GUESS (low)
     unsigned char _pad_18[0x10];
-    float unk28;                        // 28
-    float unk2C;                        // 2C
+    float goalDistance;                        // 28  src: GUESS (low)
+    float startDistance;                        // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141228840_a1) == 0x30, "Struct_141228840_a1 layout");
 }
@@ -789,7 +789,7 @@ bool MovementAgentPathFollowerFlight::GetDistanceToCurrentGoal(float* remaining 
     *remaining = 0.0f;
     if (state == 1)
     {
-        float val = follower->unk28 - (follower->unk2C + follower->unk14);
+        float val = follower->goalDistance - (follower->startDistance + follower->travelledDistance);
         *remaining = val;
         if (val < 0.0f)
             *remaining = 0.0f;

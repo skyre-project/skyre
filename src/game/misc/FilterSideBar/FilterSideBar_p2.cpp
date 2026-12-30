@@ -453,10 +453,10 @@ static_assert(sizeof(Struct_14161d150_unk60) == 0x78, "Struct_14161d150_unk60 la
 }
 // UI_Text3 in sub_14161d150: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
-// Struct_14161d150_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14161d150_record: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of SearchResultsPage, field names from there)
 struct Struct_14161d150_record {
     unsigned char _pad_0[0x78];
-    char* unk78;  // 78
+    char* category;  // 78  src: GUESS (medium)
     unsigned char _pad_80[0x28];
     char* titleText;  // A8  src: GUESS (low)
     unsigned char _pad_B0[0x18];
@@ -973,11 +973,11 @@ void* FilterSideBar::ApplySelectedSort() {
     record->idLow = idLow;
     record->idHigh = idHigh;
     if (((char*)record)[0x71]) {
-        SortContentList(idLow, idHigh, record->unk78 + 0x20);
+        SortContentList(idLow, idHigh, record->category + 0x20);
         char* nameData = record->titleText + 0x58;  // src: GUESS (low)
         if (((UI_Text3*)record->titleText)->textCapacity >= 0x10)
             nameData = *(char**)nameData;
-        SearchResultsPage_SetItems((SearchResultsPage*)record, nameData, record->unk78 + 0x20);
+        SearchResultsPage_SetItems((SearchResultsPage*)record, nameData, record->category + 0x20);
     } else {
         Tmp tmp;  // src: GUESS (low)
         tmp.a = 0;

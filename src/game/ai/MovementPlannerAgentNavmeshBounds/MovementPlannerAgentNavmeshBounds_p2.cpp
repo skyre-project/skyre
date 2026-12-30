@@ -25,9 +25,9 @@ namespace {
 // Struct_14122df60_p1: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14122df60_p1 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int capacity;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    char* unk20;  // 20
+    char* vertices;  // 20  src: GUESS (medium)
 };
 }
 
@@ -42,9 +42,9 @@ namespace {
 // Struct_14122df60_p2: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14122df60_p2 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int capacity;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    char* unk20;  // 20
+    char* vertices;  // 20  src: GUESS (medium)
 };
 }
 
@@ -68,9 +68,9 @@ namespace {
 // Struct_14122eb80_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14122eb80_this {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int vertexCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x18];
-    unsigned char unk34;  // 34
+    unsigned char isIntersecting;  // 34  src: GUESS (medium)
     unsigned char _pad_35[0x3];
 };
 static_assert(sizeof(Struct_14122eb80_this) == 0x38, "Struct_14122eb80_this layout");
@@ -241,13 +241,13 @@ bool MovementPlannerAgentNavmeshBounds::CheckVelocity(float* start /* src: GUESS
                 char* polygonBase = (char*)&this->boundPolygons;
                 if (cap >= 0)
                     polygonBase = (char*)this->boundPolygons;
-                char* vertexList = *(int32_t*)&((Struct_14122df60_p1*)((char*)polygonBase + offset))->unk18 >= 0 ? ((Struct_14122df60_p1*)((char*)polygonBase + offset))->unk20 : (polygonBase + offset + 0x20);
+                char* vertexList = *(int32_t*)&((Struct_14122df60_p1*)((char*)polygonBase + offset))->capacity >= 0 ? ((Struct_14122df60_p1*)((char*)polygonBase + offset))->vertices : (polygonBase + offset + 0x20);
                 float* vtx0 = (float*)&((Struct_14122df60_a1_el*)vertexList)[(size_t)cr.edgeIdx];
 
                 char* polygonList = (char*)&this->boundPolygons;
                 if (cap >= 0)
                     polygonList = (char*)this->boundPolygons;
-                char* otherVertexList = *(int32_t*)&((Struct_14122df60_p2*)((char*)polygonList + offset))->unk18 >= 0 ? ((Struct_14122df60_p2*)((char*)polygonList + offset))->unk20 : (polygonList + offset + 0x20);
+                char* otherVertexList = *(int32_t*)&((Struct_14122df60_p2*)((char*)polygonList + offset))->capacity >= 0 ? ((Struct_14122df60_p2*)((char*)polygonList + offset))->vertices : (polygonList + offset + 0x20);
                 float* vtx1 = (float*)&((Struct_14122df60_a2_el*)otherVertexList)[(size_t)(cr.edgeIdx + 1)];
 
                 float closest[4];
@@ -335,7 +335,7 @@ int MovementPlannerAgentNavmeshBounds::TestSegmentAgainstBoundsEdges(float* inA 
     unsigned int idx = 0;  // src: GUESS (medium)
     unsigned int next = 0;  // src: GUESS (medium)
     // 0x18 is read as an int here, although the header types it as a pointer; keep the raw access.
-    if (((Struct_14122eb80_this*)this)->unk18 == 1)
+    if (((Struct_14122eb80_this*)this)->vertexCount == 1)
         return 1;
     do {
         if (!keepGoing)
@@ -357,9 +357,9 @@ int MovementPlannerAgentNavmeshBounds::TestSegmentAgainstBoundsEdges(float* inA 
         // segment-vs-segment 2D test (BSNavmesh::SegmentsIntersect2D)
         bool hit = BSNavmeshMath_Find2DIntersection_facd0(curRec, nextRec, copyA, copyB);  // src: GUESS (low)
         // per-edge result cached at +0x34 for the caller
-        ((Struct_14122eb80_this*)this)->unk34 = hit;
+        ((Struct_14122eb80_this*)this)->isIntersecting = hit;
         idx = next;
         keepGoing = (hit == 0);
-    } while (next < (unsigned int)(((Struct_14122eb80_this*)this)->unk18 - 1));
+    } while (next < (unsigned int)(((Struct_14122eb80_this*)this)->vertexCount - 1));
     return keepGoing;  // src: GUESS (low)
 }

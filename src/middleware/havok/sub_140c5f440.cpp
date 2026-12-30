@@ -6,7 +6,7 @@
 namespace {
 // Struct_140c5f440_a1_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c5f440_a1_el {
-    unsigned char unk00[0x28];  // 00
+    unsigned char memberInfo[0x28];  // 00  src: GUESS (medium)
 };
 }
 
@@ -14,7 +14,7 @@ namespace {
 // Struct_140c5f440_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c5f440_v3 {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* declaredMembers;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5f440_v3) == 0x48, "Struct_140c5f440_v3 layout");
 }
@@ -23,10 +23,10 @@ namespace {
 // Struct_140c5f440_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c5f440_v5 {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* parent;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x10];
-    char* unk40;                        // 40
-    int unk48;                          // 48
+    char* declaredMembers;                        // 40  src: GUESS (medium)
+    int memberCount;                          // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_140c5f440_v5) == 0x50, "Struct_140c5f440_v5 layout");
@@ -40,14 +40,14 @@ extern "C" int sub_140c5f440(StructArrayImplementation* self) {
     Struct_140c5f440_v5* unk28 = (Struct_140c5f440_v5*)unk20;
     char* memberInfo;
     for (;;) {
-        sum += unk28->unk48;
+        sum += unk28->memberCount;
         if (sum >= 0) {
-            memberInfo = (char*)&((Struct_140c5f440_a1_el*)unk28->unk40)[(long long)sum];
+            memberInfo = (char*)&((Struct_140c5f440_a1_el*)unk28->declaredMembers)[(long long)sum];
             break;
         }
-        unk28 = (Struct_140c5f440_v5*)unk28->unk28;
+        unk28 = (Struct_140c5f440_v5*)unk28->parent;
         if (!unk28) {
-            memberInfo = unk20->unk40 - 0x28;
+            memberInfo = unk20->declaredMembers - 0x28;
             break;
         }
     }

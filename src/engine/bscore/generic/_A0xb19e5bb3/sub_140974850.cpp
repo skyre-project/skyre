@@ -10,10 +10,10 @@
 namespace {
 // Struct_140974850_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140974850_list {
-    long long unk00;                    // 00
-    unsigned int unk08;                 // 08
+    long long elements;                    // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140974850_list) == 0x18, "Struct_140974850_list layout");
 }
@@ -50,9 +50,9 @@ extern "C" long long sub_140974850(_A0xb19e5bb3__ApparelUnequipper* filter /* sr
         Struct_140974850_list* list = (Struct_140974850_list*)*(char**)&filter->unequippedForms;  // src: GUESS (medium)
         {
             Fn f((void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)list);  // src: GUESS (medium)
-            unsigned index = BSTArrayBase_AddUninitialized(&list->unk10, &f, list->unk08, 8);  // src: GUESS (medium)
+            unsigned index = BSTArrayBase_AddUninitialized(&list->count, &f, list->capacity, 8);  // src: GUESS (medium)
             if (index != 0xFFFFFFFFu)
-                *(long long*)(list->unk00 + 8LL * index) = (long long)form;
+                *(long long*)(list->elements + 8LL * index) = (long long)form;
         }
         ActorEquipManager_UnequipObject(ActorEquipManager_pInstance, g_pPlayer, (long long)form, 0, 1, 0, 0, 0, 1, 0, 0);
     }

@@ -127,9 +127,9 @@ namespace {
 // Struct_1405b8770_eventData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405b8770_eventData {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int eventType;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* command;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405b8770_eventData) == 0x20, "Struct_1405b8770_eventData layout");
 }
@@ -313,7 +313,7 @@ void KinectMenu::ProcessVoiceRecognitionEvent(void* eventData__p) {
     if (!self->uiMovie)
         return;
 
-    switch (eventData->unk10) {
+    switch (eventData->eventType) {
     case 0:
         Invoke((char*)self, "SetNormal", nullptr, 0);
         break;
@@ -340,13 +340,13 @@ void KinectMenu::ProcessVoiceRecognitionEvent(void* eventData__p) {
         Invoke((char*)self, "SetNotUnderstood", nullptr, 0);
         break;
     case 9: {
-        GFxVal val((int*)eventData->unk18);  // src: GUESS (medium)
+        GFxVal val((int*)eventData->command);  // src: GUESS (medium)
         Invoke((char*)self, "OnCommandSuccess", &val, 1);
         UIUtils_PlayMenuSound_920a0(g_pInterfaceStrings->uiMenuOK.data);
         break;
     }
     case 10: {
-        GFxVal val((int*)eventData->unk18);  // src: GUESS (medium)
+        GFxVal val((int*)eventData->command);  // src: GUESS (medium)
         Invoke((char*)self, "OnCommandFail", &val, 1);
         UIUtils_PlayMenuSound_920a0(g_pInterfaceStrings->uiMenuCancel.data);
         break;

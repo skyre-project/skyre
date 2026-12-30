@@ -8,7 +8,7 @@ namespace {
 // Struct_1403df5c0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403df5c0_entry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refObject[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403df5c0_entry) == 0x10, "Struct_1403df5c0_entry layout");
 }
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1403df5c0_entry) == 0x10, "Struct_1403df5c0_entry la
 namespace {
 // Struct_1403df5c0_prevEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403df5c0_prevEntry {
-    unsigned int unk00;  // 00
+    unsigned int handleBits;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_1403df5c0_prevEntry) == 0x8, "Struct_1403df5c0_prevEntry layout");
@@ -46,7 +46,7 @@ extern "C" void sub_1403df5c0(unsigned int* handle /* src: GUESS (medium) */) {
         Struct_1403df5c0_entry* entry = (Struct_1403df5c0_entry*)&((Struct_BSPointerHandleManager_5_HandleEntries_el*)BSPointerHandleManager_5_HandleEntries)[(unsigned long long)slotIndex];  // src: GUESS (medium) 16-byte table entry
         unsigned int* entryFlags = (unsigned int*)entry;  // src: GUESS (medium) flags word of entry
         if ((*entryFlags & 0x4000000) != 0 && (*entryFlags & 0x3F00000) == (*handle & 0x3F00000)) {
-            void** objRef = (void**)&entry->unk08;  // src: GUESS (medium) refcounted object pointer
+            void** objRef = (void**)&entry->refObject;  // src: GUESS (medium) refcounted object pointer
             ((NiRefObject*)(*objRef))->_refCount &= 0x3FFu;
             NiRefObject* refObj = (NiRefObject*)*objRef;  // src: GUESS (medium) object referenced by entry
             if (refObj) {
@@ -63,8 +63,8 @@ extern "C" void sub_1403df5c0(unsigned int* handle /* src: GUESS (medium) */) {
             } else {
                 Struct_1403df5c0_prevEntry* prevEntry = (Struct_1403df5c0_prevEntry*)&((Struct_BSPointerHandleManager_5_HandleEntries_el*)BSPointerHandleManager_5_HandleEntries)[(unsigned long long)g_BSPointerHandleManager_GetHandle_int_2];  // src: GUESS (medium) previous free-list tail
                 linkIndex = slotIndex & 0xFFFFF;
-                prevEntry->unk00 &= 0xFFF00000;
-                prevEntry->unk00 |= slotIndex & 0xFFFFF;
+                prevEntry->handleBits &= 0xFFF00000;
+                prevEntry->handleBits |= slotIndex & 0xFFFFF;
             }
             *entryFlags &= 0xFFF00000;
             *entryFlags |= linkIndex;

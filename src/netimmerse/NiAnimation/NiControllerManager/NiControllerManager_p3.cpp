@@ -32,7 +32,7 @@ namespace {
 // Struct_140f507a0_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f507a0_entry_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char sequence[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f507a0_entry_2) == 0x10, "Struct_140f507a0_entry_2 layout");
 }
@@ -59,7 +59,7 @@ namespace {
 // Struct_140f507a0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f507a0_entry {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f507a0_entry) == 0x18, "Struct_140f507a0_entry layout");
 }
@@ -68,7 +68,7 @@ namespace {
 // Struct_140f50860_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f50860_this {
     unsigned char _pad_0[0x6C];
-    unsigned int unk6C;  // 6C
+    unsigned int activeCount;  // 6C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f50860_this) == 0x70, "Struct_140f50860_this layout");
 }
@@ -400,8 +400,8 @@ static_assert(sizeof(Struct_140f50b00_manager) == 0x6C, "Struct_140f50b00_manage
 namespace {
 // Struct_140f511b0_bucketA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f511b0_bucketA {
-    void* unk00;                        // 00
-    unsigned long long unk08;           // 08
+    void* name;                        // 00  src: GUESS (medium)
+    unsigned long long sequence;           // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f511b0_bucketA) == 0x18, "Struct_140f511b0_bucketA layout");
@@ -790,9 +790,9 @@ void NiControllerManager::RemoveAllSequences() {
         if (count) {
             do {
                 --count;
-                if (entry->unk10) {
-                    ((void (*)(void*, void*))EmptyFunction_53990)(entry, ((Struct_140f507a0_entry_2*)entry)->unk08);
-                    entry->unk10 = 0;
+                if (entry->next) {
+                    ((void (*)(void*, void*))EmptyFunction_53990)(entry, ((Struct_140f507a0_entry_2*)entry)->sequence);
+                    entry->next = 0;
                     BSFixedString_Release((clib::BSFixedString*)entry);
                 }
                 ++entry;
@@ -812,15 +812,15 @@ unsigned char NiControllerManager::DeactivateSequenceAndRemoveFromActive(NiContr
     SKD_FN(140f50860);
     unsigned char found = 0;  // src: GUESS (medium)
     if (((unsigned char (*)(void*, void*, int, float))(*(const NiControllerSequence_vtbl**)(obj))->Deactivate)(obj, obj, 0, 0.0f)) {
-        for (unsigned i = 0; i < ((Struct_140f50860_this*)this)->unk6C; i++) {  // src: GUESS (high)
+        for (unsigned i = 0; i < ((Struct_140f50860_this*)this)->activeCount; i++) {  // src: GUESS (high)
             if (found)
                 break;
             if (((void**)this->activeSequences.unk00)[i] == obj) {
-                --((Struct_140f50860_this*)this)->unk6C;
+                --((Struct_140f50860_this*)this)->activeCount;
                 found = 1;
                 // Swap-remove: move the last active entry into the freed slot.
                 ((void**)this->activeSequences.unk00)[i] =
-                    ((void**)this->activeSequences.unk00)[((Struct_140f50860_this*)this)->unk6C];
+                    ((void**)this->activeSequences.unk00)[((Struct_140f50860_this*)this)->activeCount];
             }
         }
     }
@@ -1400,23 +1400,23 @@ char NiControllerManager::Morph(void* const* nameA /* src: GUESS (low) */, void*
     bucketA = &((Struct_140f511b0_bucketA*)entriesA)[hashA & (this->stringMap.capacity - 1)];
     if (!bucketA->next)
         goto L5;
-    while (bucketA->unk00 != nameHandleA) {
+    while (bucketA->name != nameHandleA) {
         bucketA = (Struct_140f511b0_bucketA*)bucketA->next;
         if ((char*)bucketA == (char*)this->stringMap.sentinel)
             goto L5;
     }
-    seqA = (NiControllerSequence*)bucketA->unk08;
+    seqA = (NiControllerSequence*)bucketA->sequence;
     ((void* (*)(void* dst, void* src))BSFixedString_ctor_b1040)(&nameHandleB, (void*)nameB);  // src: GUESS (low)
     state = 3;
     ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hashB, (unsigned long long)nameHandleB);  // src: GUESS (low)
     entriesB = (Struct_140f507a0*)*(unsigned long long*)&this->stringMap.entries;
     if (entriesB && (bucketB = &((Struct_140f511b0_bucketA*)entriesB)[hashB & (this->stringMap.capacity - 1)], *(unsigned long long*)&bucketB->next)) {
-        while (bucketB->unk00 != nameHandleB) {
+        while (bucketB->name != nameHandleB) {
             bucketB = (Struct_140f511b0_bucketA*)bucketB->next;
             if ((char*)bucketB == (char*)this->stringMap.sentinel)
                 goto L5;
         }
-        seqB = (NiControllerSequence*)bucketB->unk08;
+        seqB = (NiControllerSequence*)bucketB->sequence;
         found = 1;
     } else {
     L5:

@@ -6,7 +6,7 @@
 namespace {
 // Struct_14103a7d0_out0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14103a7d0_out0 {
-    unsigned char unk00;  // 00
+    unsigned char endpoint;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_14103a7d0_out0) == 0x8, "Struct_14103a7d0_out0 layout");
@@ -31,11 +31,11 @@ extern "C" void sub_14103a7d0(const float* values, Struct_14103a7d0_out0* out0, 
     float maxVal;
     if (vMin == 0.0f || vMax == 1.0f) {
         RefineBC4AlphaEndpoints(&minVal, &maxVal, values, 6);
-        out1->unk00 = static_cast<uint8_t>(static_cast<int>(maxVal * 255.0f));
-        out0->unk00 = static_cast<uint8_t>(static_cast<int>(minVal * 255.0f));
+        out1->endpoint = static_cast<uint8_t>(static_cast<int>(maxVal * 255.0f));
+        out0->endpoint = static_cast<uint8_t>(static_cast<int>(minVal * 255.0f));
     } else {
         RefineBC4AlphaEndpoints(&minVal, &maxVal, values, 8);
-        out0->unk00 = static_cast<uint8_t>(static_cast<int>(maxVal * 255.0f));
-        out1->unk00 = static_cast<uint8_t>(static_cast<int>(minVal * 255.0f));
+        out0->endpoint = static_cast<uint8_t>(static_cast<int>(maxVal * 255.0f));
+        out1->endpoint = static_cast<uint8_t>(static_cast<int>(minVal * 255.0f));
     }
 }

@@ -768,7 +768,7 @@ namespace {
 // Struct_1409de760_vmBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409de760_vmBase {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* virtualMachine;  // 118  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409de760_vmBase) == 0x120, "Struct_1409de760_vmBase layout");
 }
@@ -1512,12 +1512,12 @@ BSEventNotifyControl SkyrimVM::ProcessEvent(TESResetEvent* obj /* src: GUESS (me
             }
         }
         TagScope_1409de760 ts((unsigned*)&tlsData->allocTag, 0x14);  // src: GUESS (medium)
-        BSScript__IObjectHandlePolicy* scriptObj = (BSScript__IObjectHandlePolicy*)((BSScript__IVirtualMachine*)(vmBase->unk118))->GetObjectHandlePolicy1();  // src: GUESS (low)
+        BSScript__IObjectHandlePolicy* scriptObj = (BSScript__IObjectHandlePolicy*)((BSScript__IVirtualMachine*)(vmBase->virtualMachine))->GetObjectHandlePolicy1();  // src: GUESS (low)
         // retail: r8 = *obj (mov r8,[rdi]) stays live into the call -- the third argument (route crash in sub_1409b9610)
         void* result = (void*)scriptObj->GetHandleForObject(*(unsigned char*)(*(char**)obj + 0x1a), *(void**)obj);  // src: GUESS (low)
-        ((BSScript__IVirtualMachine*)(vmBase->unk118))->ResetAllBoundObjects((uint64_t)result);
+        ((BSScript__IVirtualMachine*)(vmBase->virtualMachine))->ResetAllBoundObjects((uint64_t)result);
         void** eventName = (void**)BSScript_ZeroFunctionArguments_vftable;  // src: GUESS (low)
-        ((BSScript__IVirtualMachine*)(vmBase->unk118))->SendEvent((uint64_t)result, g_strOnReset, &eventName);
+        ((BSScript__IVirtualMachine*)(vmBase->virtualMachine))->SendEvent((uint64_t)result, g_strOnReset, &eventName);
         ((void (*)(long long p1, void* p2, void* p3, void* p4, void* p5))SkyrimVM_RelayEvent)((long long)vmBase - 0xF8, result, g_strOnReset, &eventName, nullptr);  // RelayEvent
         BSScript_ZeroFunctionArguments_dtor((void**)&eventName);
     }

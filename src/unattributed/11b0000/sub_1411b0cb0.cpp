@@ -7,7 +7,7 @@ namespace {
 // Struct_1411b0cb0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411b0cb0_node {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;  // 38
+    unsigned long long rightChild;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b0cb0_node) == 0x40, "Struct_1411b0cb0_node layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_1411b0cb0_fallback: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411b0cb0_fallback {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;  // 30
+    unsigned long long leftChild;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b0cb0_fallback) == 0x38, "Struct_1411b0cb0_fallback layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_1411b0cb0_node_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_1411b0cb0_node_a {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30[1];  // 30
+    unsigned long long children[1];  // 30  src: GUESS (medium)
 };
 }
 
@@ -44,8 +44,8 @@ extern "C" Struct_1411b1340* sub_1411b0cb0(BSFreeBlockTreeNode* rootPtr /* src: 
                 if (!diff)
                     return (Struct_1411b1340*)node;  // src: GUESS (low)
             }
-            candidate = ((Struct_1411b0cb0_node*)node)->unk38;
-            node = ((Struct_1411b0cb0_node_a*)node)->unk30[(bits >> 0x3F)];
+            candidate = ((Struct_1411b0cb0_node*)node)->rightChild;
+            node = ((Struct_1411b0cb0_node_a*)node)->children[(bits >> 0x3F)];
             if (candidate && candidate != node)
                 fallback = candidate;
             if (!node)
@@ -58,7 +58,7 @@ extern "C" Struct_1411b1340* sub_1411b0cb0(BSFreeBlockTreeNode* rootPtr /* src: 
                 best = fallback;
             }
             childOff = 0x30;
-            if (!((Struct_1411b0cb0_fallback*)fallback)->unk30)
+            if (!((Struct_1411b0cb0_fallback*)fallback)->leftChild)
                 childOff = 0x38;
         }
     }

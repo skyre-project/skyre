@@ -6,7 +6,7 @@ namespace {
 // Struct_140acaea0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140acaea0_child {
     unsigned char _pad_0[0x120];
-    unsigned char unk120[0x8];  // 120  src: SHAPE (embedded object: address only)
+    unsigned char worldUp[0x8];  // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140acaea0_child) == 0x128, "Struct_140acaea0_child layout");
 }
@@ -22,9 +22,9 @@ namespace {
 // Struct_140acaea0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140acaea0_obj {
     unsigned char _pad_0[0x60];
-    Struct_140acaea0_obj_unk60* unk60;  // 60
+    Struct_140acaea0_obj_unk60* setup;  // 60  src: GUESS (low)
     unsigned char _pad_68[0x10];
-    void* unk78;  // 78
+    void* world;  // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140acaea0_obj) == 0x80, "Struct_140acaea0_obj layout");
 }
@@ -38,7 +38,7 @@ char* hkbContext::getWorldUpWS() {
     SKD_FN(140acaea0);
     RagdollContactModifierHolder* objRef /* src: GUESS (medium) */ = (RagdollContactModifierHolder*)this;
     Struct_140acaea0_obj* obj = (Struct_140acaea0_obj*)objRef->character;  // src: GUESS (medium)
-    Struct_140acaea0_child* child = (Struct_140acaea0_child*)obj->unk78;  // src: GUESS (medium)
-    if (child) return (char*)&child->unk120;
-    return (char*)&obj->unk60->unk10;
+    Struct_140acaea0_child* child = (Struct_140acaea0_child*)obj->world;  // src: GUESS (medium)
+    if (child) return (char*)&child->worldUp;
+    return (char*)&obj->setup->unk10;
 }

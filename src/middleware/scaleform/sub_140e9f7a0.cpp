@@ -6,8 +6,8 @@ namespace {
 // Struct_140e9f7a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e9f7a0_self {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    char* unk50;                        // 50
+    unsigned char sentinel[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* head;                        // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e9f7a0_self) == 0x58, "Struct_140e9f7a0_self layout");
 }
@@ -16,17 +16,17 @@ namespace {
 // Struct_140e9f7a0_n: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e9f7a0_n {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x30];
-    unsigned short unk40;  // 40
+    unsigned short flags;  // 40  src: GUESS (medium)
     unsigned char _pad_42[0x6];
 };
 static_assert(sizeof(Struct_140e9f7a0_n) == 0x48, "Struct_140e9f7a0_n layout");
 }
 extern "C" char* sub_140e9f7a0(Struct_140e9f7a0_self* self) {
-    char* root = (char*)&self->unk48;
-    Struct_140e9f7a0_n* n = (Struct_140e9f7a0_n*)self->unk50;
-    for (; (char*)n != root; n = (Struct_140e9f7a0_n*)n->unk08)
-        n->unk40 &= 0x7FFF;
+    char* root = (char*)&self->sentinel;
+    Struct_140e9f7a0_n* n = (Struct_140e9f7a0_n*)self->head;
+    for (; (char*)n != root; n = (Struct_140e9f7a0_n*)n->next)
+        n->flags &= 0x7FFF;
     return (char*)n;
 }

@@ -9,7 +9,7 @@ namespace {
 struct Struct_141434a00_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x21FB0];
-    unsigned char unk21FB8[0x8];  // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned char jsonWriter[0x8];  // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141434a00_a1) == 0x21FC0, "Struct_141434a00_a1 layout");
 }
@@ -46,11 +46,11 @@ extern "C" unsigned long long* sub_141434a00(Struct_141434a00_a1* self, void** s
     self->unk00 = DAT_141b15ea8;
     void* key = bnet_UserRegistry_FindKey(*session);
     sub_1413d70e0((char*)self, (unsigned long long)key);
-    JsonWriter_BeginObject((char*)&self->unk21FB8);
+    JsonWriter_BeginObject((char*)&self->jsonWriter);
     unsigned int baseLanguage = bnet_User_GetBaseLanguage_Locked(*session);
     unsigned long long languageTag = ((unsigned long long (*)(unsigned int))bnet_GetLanguageTag_Thunk)(baseLanguage);
-    JsonWriter_WriteTextMember(&self->unk21FB8, "language", (void*)languageTag);
-    JsonWriter_EndObject((Q*)&self->unk21FB8);
+    JsonWriter_WriteTextMember(&self->jsonWriter, "language", (void*)languageTag);
+    JsonWriter_EndObject((Q*)&self->jsonWriter);
     {
         RelGuard g = {(volatile long*)session[1]};
     }

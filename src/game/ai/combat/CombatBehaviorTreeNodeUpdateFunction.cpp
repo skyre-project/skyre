@@ -11,7 +11,7 @@ namespace {
 // Struct_1408d0a00_tlsRecord: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408d0a00_tlsRecord {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128
+    unsigned char currentNodeRef[0x8];  // 128  src: GUESS (low)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_1408d0a00_range: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d0a00_range {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int offset;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d0a00_range) == 0xC, "Struct_1408d0a00_range layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1408d0a00_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d0a00_this {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* callback;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d0a00_this) == 0x30, "Struct_1408d0a00_this layout");
 }
@@ -54,12 +54,12 @@ __int64 CombatBehaviorTreeNodeUpdateFunction::ExecuteBehaviorCallback(CombatBeha
     __int64 callbackResult;  // src: GUESS (high)
     char* savedTarget = (char*)actor->currentNode;  // src: GUESS (medium)
     char* tlsRecord = *(char**)((char*)((char**)__readgsqword(0x58))[g_tls_index] + 0x6A0);  // src: GUESS (medium)
-    memcpy(range, (char*)&((Struct_1408d0a00_tlsRecord*)tlsRecord)->unk128[0], 16);
+    memcpy(range, (char*)&((Struct_1408d0a00_tlsRecord*)tlsRecord)->currentNodeRef[0], 16);
     if (range[0])
-        arg = *(unsigned long long*)range[0] + (unsigned int)((Struct_1408d0a00_range*)range)->unk08;
+        arg = *(unsigned long long*)range[0] + (unsigned int)((Struct_1408d0a00_range*)range)->offset;
     else
         arg = 0;
-    callbackResult = ((__int64 (*)(__int64))(((Struct_1408d0a00_this*)this)->unk28))(arg);
+    callbackResult = ((__int64 (*)(__int64))(((Struct_1408d0a00_this*)this)->callback))(arg);
     if (!(char)callbackResult && savedTarget == (char*)actor->currentNode) {
         CombatBehaviorThread_Ascend(actor);
         return callbackResult;  // src: GUESS (low)

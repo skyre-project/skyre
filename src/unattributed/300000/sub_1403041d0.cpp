@@ -4,9 +4,9 @@
 namespace {
 // Struct_1403041d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403041d0_self {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1403041d0_self) == 0x18, "Struct_1403041d0_self layout");
@@ -19,13 +19,13 @@ extern "C" void sub_1403041d0(Struct_1403041d0_self* obj /* src: GUESS (medium) 
     Struct_1403041d0_self* self = obj;
     try {
         // offset 0 holds a pointer that must be released first
-        if (self->unk00) {
+        if (self->entries) {
             BSTArrayHeapAllocator_Deallocate(self);
             // clear the dword at +0x10 before the base cleanup runs
-            self->unk10 = 0;
-            BSTArrayBase_dtor_e0ca0(&self->unk10);
+            self->count = 0;
+            BSTArrayBase_dtor_e0ca0(&self->count);
         } else {
-            BSTArrayBase_dtor_e0ca0(&self->unk10);
+            BSTArrayBase_dtor_e0ca0(&self->count);
         }
     } catch (...) {
         // rethrow only; keeps the EH region that the original code has

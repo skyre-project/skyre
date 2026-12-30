@@ -9,7 +9,7 @@ struct Struct_1416092d0_parent {
     unsigned char _pad_0[0x98];
     unsigned int state;  // 98  src: GUESS (low)
     unsigned char _pad_9C[0x3C];
-    void* unkD8;  // D8
+    void* stateResource;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1416092d0_parent) == 0xE0, "Struct_1416092d0_parent layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1416092d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1416092d0_self {
     unsigned char _pad_0[0x70];
-    void* unk70;  // 70
+    void* parent;  // 70  src: GUESS (medium)
     unsigned char _pad_78[0x1C];
     unsigned int state;  // 94  src: GUESS (low)
 };
@@ -29,13 +29,13 @@ extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 // Conditional state update: sets this+0x94, then (if parent+0x98 differs) releases parent+0xd8 and sets parent+0x98.
 extern "C" void sub_1416092d0(Struct_1416092d0_self* self /* src: GUESS (medium) */, unsigned int newState /* src: GUESS (medium) */) {
     if (self->state != newState) {
-        Struct_1416092d0_parent* parent = (Struct_1416092d0_parent*)self->unk70;  // src: GUESS (medium)
+        Struct_1416092d0_parent* parent = (Struct_1416092d0_parent*)self->parent;  // src: GUESS (medium)
         self->state = newState;
         if (parent->state != newState) {
-            Opaque_1416092d0_held* held = (Opaque_1416092d0_held*)parent->unkD8;  // src: GUESS (low)
+            Opaque_1416092d0_held* held = (Opaque_1416092d0_held*)parent->stateResource;  // src: GUESS (low)
             if (held)
                 GRefCountNTSImpl_Release(held);
-            parent->unkD8 = 0;
+            parent->stateResource = 0;
             parent->state = newState;
         }
     }

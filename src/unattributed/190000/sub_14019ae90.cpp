@@ -7,7 +7,7 @@ namespace {
 struct Struct_14019ae90_refObj {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019ae90_refObj) == 0xC, "Struct_14019ae90_refObj layout");
 }
@@ -18,7 +18,7 @@ extern "C" __int64 sub_14019ae90(volatile signed __int32** objSlot /* src: GUESS
     try {
         if (refObj) {
             // Interlocked decrement of the refcount at +8; old value 1 means last reference.
-            oldCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1);
+            oldCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);
             if ((int)oldCount == 1)
                 return ((long long (*)(volatile int*))(*(const NiRefObject_vtbl**)&refObj->unk00)->DeleteThis)(&refObj->unk00);
         }

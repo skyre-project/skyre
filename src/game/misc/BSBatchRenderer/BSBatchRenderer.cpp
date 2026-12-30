@@ -88,7 +88,7 @@ namespace {
 // Struct_14155ec70_block: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_14155ec70_block {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14155ec70_block) == 0x10, "Struct_14155ec70_block layout");
 }
@@ -97,8 +97,8 @@ namespace {
 // Struct_14155fc90_node: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_14155fc90_node {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    unsigned int passIndex;                 // 04  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14155fc90_node) == 0x10, "Struct_14155fc90_node layout");
 }
@@ -906,14 +906,14 @@ void BSBatchRenderer::ClearCache() {
         }
     }
     for (char* blockCur = (char*)this->activePassIndexList.unk00; blockCur;) {  // src: GUESS (medium) chain walk head
-        char* next = *(char**)&((Struct_14155ec70_block*)blockCur)->unk08;  // src: GUESS (medium) next block in chain
-        ((Struct_14155ec70_block*)blockCur)->unk08 = 0;
+        char* next = *(char**)&((Struct_14155ec70_block*)blockCur)->next;  // src: GUESS (medium) next block in chain
+        ((Struct_14155ec70_block*)blockCur)->next = 0;
         char* block = (char*)this->activePassIndexList.unk00;  // src: GUESS (medium) block being freed
         unsigned innerSavedTag = *allocTag;  // src: GUESS (medium) nested tag save
         *allocTag = 0x20;
         {
             SpinGuard g(g_BSBatchRenderer_RegisterPassCommon_data);  // src: GUESS (low) RAII lock over global free list
-            *(char**)&((Struct_14155ec70_block*)block)->unk08 = g_BSBatchRenderer_GeometryGroup_Render_data;
+            *(char**)&((Struct_14155ec70_block*)block)->next = g_BSBatchRenderer_GeometryGroup_Render_data;
             g_BSBatchRenderer_GeometryGroup_Render_data = block;
         }
         *allocTag = innerSavedTag;
@@ -1153,13 +1153,13 @@ char BSBatchRenderer::TryLookupRenderPass(uint32_t* keyPtr /* src: GUESS (medium
     if (bucket) {
         // Bucket index = key & (bucket count - 1); count lives inside renderPassMap.
         char* node = (char*)ARRAY_ELEMENT(Struct_14155fc90_unk08_el, bucket, (key & (this->renderPassMap.unk0C - 1)));  // src: GUESS (medium) [retyped member uint32_t (member `renderPassMap.unk0C`) and void* (member `renderPassMap.: GUESS (confidence: medium), read off the code]
-        if (*(void**)&((Struct_14155fc90_node*)node)->unk08) {
+        if (*(void**)&((Struct_14155fc90_node*)node)->next) {
             while (*(unsigned*)node != key) {
-                node = (char*)((Struct_14155fc90_node*)node)->unk08;
+                node = (char*)((Struct_14155fc90_node*)node)->next;
                 if (node == (char*)this->renderPassMap.unk18)
                     goto L8;
             }
-            entryValue = (unsigned)((Struct_14155fc90_node*)node)->unk04;
+            entryValue = (unsigned)((Struct_14155fc90_node*)node)->passIndex;
         }
     }
 L8:
@@ -1234,13 +1234,13 @@ char BSBatchRenderer::GetNextActivePassIndex(unsigned int* outKey /* src: GUESS 
     bucket = (char*)self->renderPassMapEntries;
     if (bucket) {
         entry = (char*)ARRAY_ELEMENT(Struct_14155fc90_unk08_el, bucket, (*outKey & (unsigned int)(self->renderPassMap.unk0C - 1)));
-        for (done = *(void**)&((Struct_14155fc90_node*)entry)->unk08 == (void*)0; !done;
+        for (done = *(void**)&((Struct_14155fc90_node*)entry)->next == (void*)0; !done;
              done = (void*)entry == self->renderPassMap.unk18) {
             if (*(unsigned int*)entry == *outKey) {
-                result = *(unsigned int*)&((Struct_14155fc90_node*)entry)->unk04;
+                result = *(unsigned int*)&((Struct_14155fc90_node*)entry)->passIndex;
                 return FindNextNonNullSlot((char*)self, result, (int*)context);
             }
-            entry = (char*)((Struct_14155fc90_node*)entry)->unk08;
+            entry = (char*)((Struct_14155fc90_node*)entry)->next;
         }
     }
     return FindNextNonNullSlot((char*)self, result, (int*)context);

@@ -69,11 +69,11 @@ extern "C" void CombatGroup_RemoveTarget_21480(CombatGroup*, unsigned);  // 1408
 namespace {
 // Struct_14081a600_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081a600_record {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
-    float unk08;                        // 08
+    unsigned int targetHandle;                 // 00  src: GUESS (medium)
+    int detectionLevel;                          // 04  src: GUESS (medium)
+    float stealthPoints;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x9A];
-    unsigned char unkA6;  // A6
+    unsigned char flags;  // A6  src: GUESS (medium)
     unsigned char _pad_A7[0x1];
 };
 }
@@ -89,7 +89,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* 
 namespace {
 // Struct_14081ce60_array_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14081ce60_array_el {
-    unsigned int unk00;  // 00
+    unsigned int actorHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xA4];
 };
 }
@@ -104,8 +104,8 @@ namespace {
 // Struct_14081ce60_smartPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081ce60_smartPtr {
     unsigned char _pad_0[0x20];
-    Struct_14081ce60_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_14081ce60_unk20* handleRefObject;      // 20  src: GUESS (low)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 extern "C" char Actor_GetIgnoreCrime(long long* param_1, int param_2, long long param_3, long long* param_4);  // 140676930
@@ -306,7 +306,7 @@ struct Struct_140818ea0_self {
     unsigned char _pad_0[0x8];
     Struct_140818ea0_unk08_el* targetArray;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int targetCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140818ea0_self) == 0x20, "Struct_140818ea0_self layout");
@@ -349,7 +349,7 @@ struct Struct_140819560_self {
     unsigned char _pad_0[0x20];
     Struct_140819560_unk20_el* memberArray;  // 20
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int memberCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140819560_self) == 0x38, "Struct_140819560_self layout");
@@ -575,9 +575,9 @@ namespace {
 // Struct_14081c850_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081c850_obj {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float x;                        // 54  src: GUESS (medium)
+    float y;                        // 58  src: GUESS (medium)
+    float z;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14081c850_obj) == 0x60, "Struct_14081c850_obj layout");
 }
@@ -613,9 +613,9 @@ namespace {
 // Struct_14081ca00_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081ca00_obj {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float x;                        // 54  src: GUESS (medium)
+    float y;                        // 58  src: GUESS (medium)
+    float z;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14081ca00_obj) == 0x60, "Struct_14081ca00_obj layout");
 }
@@ -657,8 +657,8 @@ namespace {
 // Struct_14081f950_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081f950_entry {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float weight;                        // 04  src: GUESS (medium)
+    float joinTime;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14081f950_entry) == 0x10, "Struct_14081f950_entry layout");
@@ -674,7 +674,7 @@ struct Struct_14081f950_self {
     unsigned char _pad_28[0x8];
     unsigned int entryCount;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x98];
-    float unkCC;  // CC
+    float memberPlayerStrength;  // CC  src: GUESS (low) (field of CombatGroup)
 };
 static_assert(sizeof(Struct_14081f950_self) == 0xD0, "Struct_14081f950_self layout");
 }
@@ -802,16 +802,16 @@ int CombatGroup::GetTargetDetectionLevel(Actor* obj /* src: GUESS (low) */) {
         return -1000;
     for (;;) {
         record = &((Struct_14081a600_record*)self->items)[(size_t)index];
-        if (record->unk00 == *keyPtr)
+        if (record->targetHandle == *keyPtr)
             break;
         if (++index >= count)
             return -1000;
     }
     if (!record)
         return -1000;
-    int value = record->unk04;  // src: GUESS (medium)
+    int value = record->detectionLevel;  // src: GUESS (medium)
     // flagged records (bit 1 of byte +0xa6) or positive float at +8 are treated as 0
-    if (value > 0 && (0.0f < record->unk08 || ((record->unkA6 >> 1) & 1)))
+    if (value > 0 && (0.0f < record->stealthPoints || ((record->flags >> 1) & 1)))
         return 0;
     return value;  // src: GUESS (low)
 }
@@ -862,7 +862,7 @@ int CombatGroup::ChangeGuardCombatToAlarm() {
     if (((PlayerCharacter*)g_pPlayer)->resistArrestCrime) {
         entryCount = *(unsigned int*)&((TESForm*)((Actor*)this))->inGameFormFlags;
         for (entryIndex = 0; entryIndex < entryCount; ++entryIndex) {
-            handle = ((Struct_14081ce60_array_el*)((TESForm*)((Actor*)this))->sourceFiles.array)[(size_t)entryIndex].unk00;
+            handle = ((Struct_14081ce60_array_el*)((TESForm*)((Actor*)this))->sourceFiles.array)[(size_t)entryIndex].actorHandle;
             refPtr = 0;
             result = BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, (char**)&refPtr);
             obj = refPtr;
@@ -881,9 +881,9 @@ int CombatGroup::ChangeGuardCombatToAlarm() {
                     if (!result)
                         obj->InitiateAlarm((long long)(*(char**)&((PlayerCharacter*)g_pPlayer)->resistArrestCrime), 0u, 1, nullptr);
                     if (smartRef) {
-                        unsigned remaining = (unsigned)_InterlockedExchangeAdd((volatile long*)&smartRef->unk28, -1) - 1;  // src: GUESS (medium) refcount after release
+                        unsigned remaining = (unsigned)_InterlockedExchangeAdd((volatile long*)&smartRef->refCount, -1) - 1;  // src: GUESS (medium) refcount after release
                         if ((remaining & 0x3FF) == 0)
-                            ((NiRefObject*)&smartRef->unk20)->DeleteThis();
+                            ((NiRefObject*)&smartRef->handleRefObject)->DeleteThis();
                         obj = refPtr;
                     }
                 }
@@ -1093,16 +1093,16 @@ unsigned long long CombatGroup::FillTargetArray(clib::BSTArray<void>* outBuffer 
     Struct_140818ea0_self* self /* src: GUESS (high) */ = (Struct_140818ea0_self*)this;
     u64 lastValue;  // src: GUESS (low)
     // Reserve space for the output buffer using the count stored at +0x18.
-    lastValue = BSTArray_Resize_681d0(outBuffer, self->unk18);  // src: GUESS (low)
+    lastValue = BSTArray_Resize_681d0(outBuffer, self->targetCount);  // src: GUESS (low)
     unsigned int index = 0;  // src: GUESS (medium)
-    if (self->unk18 != 0) {
+    if (self->targetCount != 0) {
         do {
             // Entries are 0xa8 bytes each; copy the first dword of each one.
             unsigned int entryIndex = index;  // src: GUESS (low)
             lastValue = self->targetArray[(unsigned long long)entryIndex].unk00;
             ((unsigned int*)outBuffer->data)[(unsigned long long)index] = lastValue;
             index++;
-        } while (index < self->unk18);
+        } while (index < self->targetCount);
     }
     return lastValue;  // src: GUESS (low)
 }
@@ -1134,8 +1134,8 @@ __int64 CombatGroup::FillMemberArray(clib::BSTArray<void>* dest /* src: GUESS (l
     __int64 status;  // src: GUESS (medium)
     u64 index;  // src: GUESS (high)
     // Resize the destination array to the entry count first.
-    status = ((__int64 (*)(void* p, unsigned int n))BSTArray_Resize_681d0)(dest, self->unk30);  // src: GUESS (low)
-    for (index = 0; (unsigned int)index < self->unk30; index = (unsigned int)(index + 1)) {
+    status = ((__int64 (*)(void* p, unsigned int n))BSTArray_Resize_681d0)(dest, self->memberCount);  // src: GUESS (low)
+    for (index = 0; (unsigned int)index < self->memberCount; index = (unsigned int)(index + 1)) {
         // Each source entry is 12 bytes; its first dword is the id to copy.
         status = self->memberArray[index].unk00;
         *(unsigned int*)((long long)dest->data + 4 * index) = status;
@@ -1303,9 +1303,9 @@ void CombatGroup::AccumulateBoundsFromHandles(float* corners /* src: GUESS (high
             Struct_14081c850_obj* obj = (Struct_14081c850_obj*)ref.refPtr;  // src: GUESS (medium) resolved reference object
             if (obj) {
                 // volatile so the position is read once, as in the original
-                volatile float px = obj->unk54;  // src: GUESS (low) reference position x
-                volatile float py = obj->unk58;  // src: GUESS (low) reference position y
-                volatile float pz = obj->unk5C;  // src: GUESS (low) reference position z
+                volatile float px = obj->x;  // src: GUESS (low) reference position x
+                volatile float py = obj->y;  // src: GUESS (low) reference position y
+                volatile float pz = obj->z;  // src: GUESS (low) reference position z
                 float x = px;  // src: GUESS (low) position x copy
                 float y = py;  // src: GUESS (low) position y copy
                 float z = pz;  // src: GUESS (low) position z copy
@@ -1381,9 +1381,9 @@ void CombatGroup::ComputeTargetBoundingBox(float* corners /* src: GUESS (high) *
             Struct_14081ca00_obj* obj = (Struct_14081ca00_obj*)ref.p;  // src: GUESS (medium) referenced object
             if (obj) {
                 // Volatile reads keep the position loads in the original order.
-                volatile float px = obj->unk54;  // src: GUESS (medium) position x
-                volatile float py = obj->unk58;  // src: GUESS (medium) position y
-                volatile float pz = obj->unk5C;  // src: GUESS (medium) position z
+                volatile float px = obj->x;  // src: GUESS (medium) position x
+                volatile float py = obj->y;  // src: GUESS (medium) position y
+                volatile float pz = obj->z;  // src: GUESS (medium) position z
                 float x = px;  // src: GUESS (low) position x copy
                 float y = py;  // src: GUESS (low) position y copy
                 float z = pz;  // src: GUESS (low) position z copy
@@ -1454,7 +1454,7 @@ float CombatGroup::GetAverageEntryWeight(char* target /* src: GUESS (medium) */)
     Struct_14081f950_self* self /* src: GUESS (high) */ = (Struct_14081f950_self*)this;
     CombatGroup_UpdateCombatStrength(self);  // refresh metrics before reading the cached default
     if (!target)
-        return self->unkCC;
+        return self->memberPlayerStrength;
     float total = 0.0f;  // src: GUESS (medium)
     unsigned count = 0;  // src: GUESS (medium)
     unsigned entryCount = self->entryCount;  // src: GUESS (medium)
@@ -1483,8 +1483,8 @@ float CombatGroup::GetAverageEntryWeight(char* target /* src: GUESS (medium) */)
             } else if (!linked || !CombatController_IsFleeing(linked)) {
                 useFallback = true;
             }
-            if (useFallback && entry->unk08 >= 0.0f) {  // entry's own weight counts only when non-negative
-                total += entry->unk04;
+            if (useFallback && entry->joinTime >= 0.0f) {  // entry's own weight counts only when non-negative
+                total += entry->weight;
                 ++count;
             }
         }

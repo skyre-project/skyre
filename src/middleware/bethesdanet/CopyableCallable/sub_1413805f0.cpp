@@ -28,14 +28,14 @@ namespace {
 // Struct_1413805f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413805f0_self {
     unsigned char _pad_0[0x23028];
-    char* unk23028;  // 23028
+    char* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413805f0_self) == 0x23030, "Struct_1413805f0_self layout");
 }
 extern "C" void FixedString_Append_28a50(char* self, const char* text);  // 141328a50
 
 extern "C" void sub_1413805f0(Struct_1413805f0_self* self, const char* text /* src: GUESS (medium) */) {
-    Struct_1413805f0_o* o = (Struct_1413805f0_o*)self->unk23028;
+    Struct_1413805f0_o* o = (Struct_1413805f0_o*)self->callback;
     if (o->textBuffer) return;
     Struct_1413805f0_s* s = (Struct_1413805f0_s*)&o->text;
     s->heapBuffer = nullptr;

@@ -8,7 +8,7 @@ namespace {
 // Struct_1408a7d40_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a7d40_tlsBlock {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_1408a7d40_tlsBlock) == 0x2A10, "Struct_1408a7d40_tlsBlock layout");
@@ -26,7 +26,7 @@ extern "C" int sub_1408a7d40() {
     try {
         unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index for this module
         Struct_1408a7d40_tlsBlock* tlsBlock = (Struct_1408a7d40_tlsBlock*)*((char**)__readgsqword(0x58) + tlsIndex);  // src: GUESS (medium) per-thread block
-        if (CombatPathingGoalPolicyFindHideCover_StaticInit_guard <= tlsBlock->unk2A08)
+        if (CombatPathingGoalPolicyFindHideCover_StaticInit_guard <= tlsBlock->initThreadEpoch)
             return CombatPathingGoalPolicyFindHideCover_StaticInit_static_int;
         crt_Init_thread_header(&CombatPathingGoalPolicyFindHideCover_StaticInit_guard);
         if (CombatPathingGoalPolicyFindHideCover_StaticInit_guard != -1)

@@ -7,9 +7,9 @@ namespace {
 // Struct_140bd6aa0_keyMap: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd6aa0_keyMap {
     unsigned char _pad_0[0x7C];
-    int unk7C;  // 7C
+    int bucketCount;  // 7C  src: GUESS (medium)
     unsigned char _pad_80[0x8];
-    void* unk88;  // 88
+    void* sentinel;  // 88  src: GUESS (medium)
     unsigned char _pad_90[0x8];
     void* buckets;  // 98  src: GUESS (low)
 };
@@ -30,8 +30,8 @@ static_assert(sizeof(Struct_140bd6aa0_self) == 0x210, "Struct_140bd6aa0_self lay
 namespace {
 // Struct_140bd6aa0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd6aa0_node {
-    unsigned long long unk00;           // 00
-    int unk08;                          // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    int variableIndex;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -51,17 +51,17 @@ extern "C" char sub_140bd6aa0(Struct_140bd6aa0_self* self /* src: GUESS (medium)
     if (!buckets)
         return 0;
     // bucket index is the CRC masked by (count - 1)
-    unsigned long long bucketIdx = (unsigned long long)(unsigned)(keyMap->unk7C - 1) & (unsigned long long)hash;  // src: GUESS (medium)
+    unsigned long long bucketIdx = (unsigned long long)(unsigned)(keyMap->bucketCount - 1) & (unsigned long long)hash;  // src: GUESS (medium)
     Struct_140bd6aa0_node* node = (Struct_140bd6aa0_node*)(buckets + (bucketIdx * 3) * 8);  // src: GUESS (medium)
     if (!node->next)
         return 0;
     // walk the collision chain until the key matches or the chain sentinel is reached
-    while (node->unk00 != *key) {
+    while (node->key != *key) {
         node = (Struct_140bd6aa0_node*)node->next;
-        if ((char*)node == (char*)keyMap->unk88)
+        if ((char*)node == (char*)keyMap->sentinel)
             return 0;
     }
-    int slot = node->unk08;  // src: GUESS (medium)
+    int slot = node->variableIndex;  // src: GUESS (medium)
     if (slot < 0 || slot >= valueSet->count)
         return 0;
     ((int*)valueSet->data)[slot] = value;

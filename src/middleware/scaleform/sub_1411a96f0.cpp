@@ -10,10 +10,10 @@
 namespace {
 // Struct_1411a96f0_q: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411a96f0_q {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
-    unsigned char unk03;                // 03
+    unsigned char highByte;                // 00  src: GUESS (medium)
+    unsigned char upperMiddleByte;                // 01  src: GUESS (medium)
+    unsigned char lowerMiddleByte;                // 02  src: GUESS (medium)
+    unsigned char lowByte;                // 03  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_1411a96f0_q) == 0x8, "Struct_1411a96f0_q layout");
@@ -73,7 +73,7 @@ extern "C" void sub_1411a96f0(Struct_141196a30* png, Struct_1411a2fc0* info, uns
             msg = "Profile size field missing from iCCP chunk";
         } else {
             Struct_1411a96f0_q* q = (Struct_1411a96f0_q*)(prof + prefix);
-            unsigned plen = ((unsigned)q->unk00 << 24) | ((unsigned)q->unk01 << 16) | ((unsigned)q->unk02 << 8) | (unsigned)q->unk03;
+            unsigned plen = ((unsigned)q->highByte << 24) | ((unsigned)q->upperMiddleByte << 16) | ((unsigned)q->lowerMiddleByte << 8) | (unsigned)q->lowByte;
             if (plen <= usable) {
                 png_set_iCCP(png, info, prof, 0, q, plen);
                 png_free(png, prof);

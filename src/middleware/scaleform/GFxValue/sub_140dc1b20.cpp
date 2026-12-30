@@ -30,11 +30,11 @@ namespace {
 // Struct_140dc1b20_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dc1b20_v5 {
     unsigned char _pad_0[0x298];
-    long long unk298;  // 298
+    long long listenersName;  // 298  src: GUESS (medium)
     unsigned char _pad_2A0[0x1B0];
-    long long unk450;  // 450
+    long long setCursorTypeName;  // 450  src: GUESS (medium)
     unsigned char _pad_458[0x100];
-    unsigned char unk558;  // 558
+    unsigned char gfxExtensions;  // 558  src: GUESS (medium)
     unsigned char _pad_559[0x7];
 };
 static_assert(sizeof(Struct_140dc1b20_v5) == 0x560, "Struct_140dc1b20_v5 layout");
@@ -70,8 +70,8 @@ __forceinline void relRef(char* p) {
 
 extern "C" char sub_140dc1b20(GASMouseCtorFunction__GASObjectInterface* self, GASEnvironment* environment, GASString* name, GASValue* value, GASPropFlags* flags) {
     Struct_140dc1b20_v5* globalContext = (Struct_140dc1b20_v5*)(*(int64_t*)&environment->StringContext_pContext);
-    if ((long long)name->pNode == globalContext->unk450) {
-        if (globalContext->unk558 == 1) {
+    if ((long long)name->pNode == globalContext->setCursorTypeName) {
+        if (globalContext->gfxExtensions == 1) {
             Hold h;
             long long* orig = GASValue_ToFunction((char*)value, (long long*)&h, environment);
             GASFunctionRefBase_Assign((long long*)&self->unk70, orig);
@@ -108,7 +108,7 @@ extern "C" char sub_140dc1b20(GASMouseCtorFunction__GASObjectInterface* self, GA
         }
         return GASObject_SetMember((char*)self, environment, (long long*)name, (char*)value, (char*)flags);
     }
-    if ((long long)name->pNode != globalContext->unk298)
+    if ((long long)name->pNode != globalContext->listenersName)
         return GASObject_SetMember((char*)self, environment, (long long*)name, (char*)value, (char*)flags);
     char result = GASObject_SetMember((char*)self, environment, (long long*)name, (char*)value, (char*)flags);
     GASMouseCtorFunction_UpdateListenersArray((char*)self - 0x20, (char*)&environment->StringContext_pContext, (char*)environment);

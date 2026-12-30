@@ -16,7 +16,7 @@ namespace {
 // Struct_1415e5cf0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e5cf0_self {
     unsigned char _pad_0[0x78];
-    Struct_1415e5cf0_self_unk78* unk78;  // 78
+    Struct_1415e5cf0_self_unk78* sizerHolder;  // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e5cf0_self) == 0x80, "Struct_1415e5cf0_self layout");
 }
@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_1415e5cf0_target) == 0x8, "Struct_1415e5cf0_target l
 extern "C" char DAT_141b5a398[];
 
 extern "C" long long sub_1415e5cf0(Struct_1415e5cf0_self* self /* src: GUESS (high) */, long long param2 /* src: GUESS (low) */, long long param3 /* src: GUESS (low) */) {
-    Struct_1415e5cf0_target* target = (Struct_1415e5cf0_target*)self->unk78->unk10;  // src: GUESS (medium)
+    Struct_1415e5cf0_target* target = (Struct_1415e5cf0_target*)self->sizerHolder->unk10;  // src: GUESS (medium)
     void** vftable = (void**)target->unk00;  // src: GUESS (medium)
     // Same vftable as the reference object selects slot 0x0E; any other type uses slot 0x13.
     if (vftable == (void**)Sizing_mpBoxSizer_vftable)

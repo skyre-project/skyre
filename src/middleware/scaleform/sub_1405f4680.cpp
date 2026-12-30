@@ -7,7 +7,7 @@ namespace {
 // Struct_1405f4680_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f4680_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char requestList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f4680_a1) == 0x10, "Struct_1405f4680_a1 layout");
 }
@@ -15,8 +15,8 @@ static_assert(sizeof(Struct_1405f4680_a1) == 0x10, "Struct_1405f4680_a1 layout")
 namespace {
 // Struct_1405f4680_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f4680_a3 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* method;                        // 00  src: GUESS (medium)
+    int thisAdjust;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1405f4680_a3) == 0x10, "Struct_1405f4680_a3 layout");
@@ -32,15 +32,15 @@ extern "C" long long sub_1405f4680(Struct_1405f4680_a1* self /* src: GUESS (medi
     char* r = (char*)((void* (*)(char*))BSWin32SystemUtility_func)((char*)self);
     if (r[0x11f]) {
         void* callbackStorage[9];
-        long long platformObject = g_pBSPlatform_BSBethesdaPlatform + object->unk08;
+        long long platformObject = g_pBSPlatform_BSBethesdaPlatform + object->thisAdjust;
         callbackStorage[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_int_void_BSPlatform_BNetResult_unsigned;
         callbackStorage[1] = (void*)sub_1405f9f20;
         callbackStorage[7] = callbackStorage;
-        long long result = ((long long (*)(long long, void*))(object->unk00))(platformObject, callbackStorage);
+        long long result = ((long long (*)(long long, void*))(object->method))(platformObject, callbackStorage);
         if (result == -1) {
             BNETRequester_QueueRequestResponse((long long)self, requestCode, srcName, 2);
         } else {
-            BNETRequestList_Add((char*)&self->unk08, requestCode, srcName, (void*)result);
+            BNETRequestList_Add((char*)&self->requestList, requestCode, srcName, (void*)result);
         }
         return result;
     } else {

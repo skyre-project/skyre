@@ -18,7 +18,7 @@ namespace {
 // Struct_140e747a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e747a0_self {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* stringMap;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e747a0_self) == 0x20, "Struct_140e747a0_self layout");
 }
@@ -60,10 +60,10 @@ extern "C" char sub_140e747a0(Struct_140e747a0_self* self /* src: GUESS (high) *
     unsigned long long tmpRef /* src: GUESS (low) */, keyRef /* src: GUESS (medium) */;
     char result /* src: GUESS (medium) */;
     long minusOne /* src: GUESS (high) */ = -1;
-    if (!self->unk18 || !key)
+    if (!self->stringMap || !key)
         return 0;
     GString_ctor_fc990(&keyRef, key);
-    if (BSTCaseInsensitiveStringMap_GetValuePtr(self->unk18, &keyRef)) {
+    if (BSTCaseInsensitiveStringMap_GetValuePtr(self->stringMap, &keyRef)) {
         result = 0;
     } else {
         Opaque_140e747a0_srcRef* srcRef /* src: GUESS (low) */ = (Opaque_140e747a0_srcRef*)GString_ctor_fc990(&tmpRef, source);
@@ -73,7 +73,7 @@ extern "C" char sub_140e747a0(Struct_140e747a0_self* self /* src: GUESS (high) *
         secondFloat = valB;
         extraCode = extra;
         release_ref(tmpRef, minusOne);
-        HashMap_FindOrInsert_748f0(self->unk18, &keyRef, &sourceString);
+        HashMap_FindOrInsert_748f0(self->stringMap, &keyRef, &sourceString);
         result = 1;
         release_ref(sourceString, minusOne);
     }

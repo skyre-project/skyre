@@ -27,16 +27,16 @@ namespace {
 // Struct_1401f6390_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f6390_p {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int nameCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    void* unk20;  // 20
+    void* names;  // 20  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1401f6390_actorRace: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f6390_actorRace {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char keywordForm[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 // Opaque_1401f6390_child: an object the code only passes on; src: SHAPE (class not known)
@@ -124,8 +124,8 @@ bool BGSAttachTechniquesUtil::ProcessAttachTechniques(void** visitor /* src: GUE
     if (!ext.p) {
         handled = ((bool (*)(void*, void*, void*))(*(const BGSAttachTechniquesUtil__ProcessTechniquesFunctor_vtbl**)visitor)->operator__)(visitor, self, 0);
     } else {
-        unsigned count = ((Struct_1401f6390_p*)ext.p)->unk18;  // src: GUESS (medium)
-        const char** names = (const char**)((Struct_1401f6390_p*)ext.p)->unk20;  // src: GUESS (medium)
+        unsigned count = ((Struct_1401f6390_p*)ext.p)->nameCount;  // src: GUESS (medium)
+        const char** names = (const char**)((Struct_1401f6390_p*)ext.p)->names;  // src: GUESS (medium)
         NameBuf nameBuf;  // src: GUESS (medium)
         nameBuf.setPrefix();
         char empty[0x108];  // src: GUESS (low)
@@ -167,7 +167,7 @@ bool BGSAttachTechniquesUtil::ProcessAttachTechniques(void** visitor /* src: GUE
                 }
                 esc[j] = 0;
                 nameBuf.append(esc);
-                BGSKeywordForm* childList = (BGSKeywordForm*)((Struct_1401f6390_actorRace*)self->actorRace)->unk70;  // src: GUESS (low)
+                BGSKeywordForm* childList = (BGSKeywordForm*)((Struct_1401f6390_actorRace*)self->actorRace)->keywordForm;  // src: GUESS (low)
                 for (unsigned ki = 0; ki < childList->numKeywords; ++ki) {
                     Opaque_1401f6390_child* child = (Opaque_1401f6390_child*)((void**)childList->keywords)[ki];  // src: GUESS (low)
                     const char* childName = CallSlot<const char*>(&TESForm_vtbl::GetFormEditorID, child);  // src: GUESS (low)

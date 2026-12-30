@@ -13,8 +13,8 @@ namespace {
 // Struct_1415819c0_outVec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415819c0_outVec {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int y;                 // 04  src: GUESS (medium)
+    unsigned int z;                 // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415819c0_outVec) == 0xC, "Struct_1415819c0_outVec layout");
 }
@@ -144,8 +144,8 @@ unsigned int BSShadowDirectionalLight::UpdateSunDirection(char* outVec /* src: G
     if (timer > (*(float*)&kFloat_1_copy10) || this->sunUpdateMode == 1) {
         NiPoint3_Unitize((NiPoint3*)outVec);
         *(unsigned int*)&this->sunVector.x = *(unsigned int*)outVec;
-        *(unsigned int*)&this->sunVector.y = ((Struct_1415819c0_outVec*)outVec)->unk04;
-        unsigned int packed = ((Struct_1415819c0_outVec*)outVec)->unk08;  // src: GUESS (medium)
+        *(unsigned int*)&this->sunVector.y = ((Struct_1415819c0_outVec*)outVec)->y;
+        unsigned int packed = ((Struct_1415819c0_outVec*)outVec)->z;  // src: GUESS (medium)
         *(unsigned int*)&this->sunVector.z = packed;
         *(unsigned int*)&this->sunUpdate = 0;
         return packed;  // src: GUESS (low)
@@ -155,9 +155,9 @@ unsigned int BSShadowDirectionalLight::UpdateSunDirection(char* outVec /* src: G
         float threshold = lhs > rhs ? lhs : rhs;  // src: GUESS (low)
         this->sunUpdate = (*(float*)&g_BSShadowDirectionalLight_float) / threshold + timer;
         *(unsigned int*)outVec = *(unsigned int*)&this->sunVector.x;
-        ((Struct_1415819c0_outVec*)outVec)->unk04 = *(unsigned int*)&this->sunVector.y;
+        ((Struct_1415819c0_outVec*)outVec)->y = *(unsigned int*)&this->sunVector.y;
         unsigned int packed = *(unsigned int*)&this->sunVector.z;  // src: GUESS (medium)
-        ((Struct_1415819c0_outVec*)outVec)->unk08 = packed;
+        ((Struct_1415819c0_outVec*)outVec)->z = packed;
         return packed;  // src: GUESS (low)
     }
 }

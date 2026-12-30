@@ -7,10 +7,10 @@
 namespace {
 // Struct_140428670_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140428670_refObj {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char fileData[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140428670_refObj) == 0x18, "Struct_140428670_refObj layout");
 }
@@ -28,11 +28,11 @@ __int64 BSFaceGenDB__FG__DBTraits::Destroy(volatile long** objSlot /* src: GUESS
         // Clear the caller's pointer before dropping the reference.
         *objSlot = nullptr;
         // Atomic decrement; yields the count before the decrement.
-        prevRefCount = (unsigned int)_InterlockedExchangeAdd(&refObj->unk00, -1);
+        prevRefCount = (unsigned int)_InterlockedExchangeAdd(&refObj->refCount, -1);
         if ((int)prevRefCount == 1) {
-            FanFgFileDataS_dtor((char*)&refObj->unk10);
-            BSFixedString_Release((clib::BSFixedString*)&refObj->unk08);
-            return (__int64)((void* (*)(volatile long*, unsigned int))operator_delete_sized)(&refObj->unk00, 0xc8);
+            FanFgFileDataS_dtor((char*)&refObj->fileData);
+            BSFixedString_Release((clib::BSFixedString*)&refObj->name);
+            return (__int64)((void* (*)(volatile long*, unsigned int))operator_delete_sized)(&refObj->refCount, 0xc8);
         }
     }
     return prevRefCount;  // src: GUESS (low)

@@ -4,7 +4,7 @@
 namespace {
 // Struct_140ebe3c0_outSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ebe3c0_outSlot {
-    void* unk00;  // 00
+    void* position;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ebe3c0_outSlot) == 0x8, "Struct_140ebe3c0_outSlot layout");
 }
@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_140ebe3c0_outSlot) == 0x8, "Struct_140ebe3c0_outSlot
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" void* sub_140ebe3c0(clib::BSTArray<void>* self, Struct_140ebe3c0_outSlot* outSlot /* src: GUESS (high) */, Struct_140ebe3c0_outSlot* valSlot /* src: GUESS (high) */) {
-    char* cur = (char*)valSlot->unk00;  // src: GUESS (medium)
+    char* cur = (char*)valSlot->position;  // src: GUESS (medium)
     char* base = (char*)self->data;  // src: GUESS (medium)
     long long index = ((long long)(cur - base)) >> 3;  // src: GUESS (medium)
     int count = self->size;  // src: GUESS (medium)
@@ -27,8 +27,8 @@ extern "C" void* sub_140ebe3c0(clib::BSTArray<void>* self, Struct_140ebe3c0_outS
         count = --*(int*)&self->size;
     }
     if (count)
-        outSlot->unk00 = &((unsigned long long*)self->data)[(unsigned int)index];
+        outSlot->position = &((unsigned long long*)self->data)[(unsigned int)index];
     else
-        outSlot->unk00 = 0;
+        outSlot->position = 0;
     return outSlot;  // src: GUESS (low)
 }

@@ -35,7 +35,7 @@ namespace {
 // Struct_140ff3a80_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ff3a80_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ff3a80_entry) == 0x18, "Struct_140ff3a80_entry layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_140ff3a80_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ff3a80_this {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char scatterTable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ff3a80_this) == 0x28, "Struct_140ff3a80_this layout");
 }
@@ -313,10 +313,10 @@ void** BSBoneMap::Destruct() {
         if (remaining) {
             do {
                 --remaining;
-                if (entry->unk10) {
+                if (entry->next) {
                     // sub_140f00b30 releases the entry's contents (name not known)
                     ((void (*)(void*, void*))EmptyFunction_00b30)(entry, ((Struct_140ff3a80_entry_2*)entry)->unk08);
-                    entry->unk10 = 0;
+                    entry->next = 0;
                     // BSFixedString::Release on the entry's name
                     BSFixedString_Release((clib::BSFixedString*)entry);
                 }
@@ -331,7 +331,7 @@ void** BSBoneMap::Destruct() {
     this->boneNames.free = remaining;
     this->boneNames.good = remaining;
     // ReleaseSlotArray on the sub-object at +0x20
-    BSTScatterTableBase_dtor_00830(((Struct_140ff3a80_this*)this)->unk20);
+    BSTScatterTableBase_dtor_00830(((Struct_140ff3a80_this*)this)->scatterTable);
     // tail-call NiExtraData::~NiExtraData (base dtor)
     return ((void** (*)(void*))NiExtraData_dtor_f9b00)(this);
 }
@@ -349,9 +349,9 @@ BSBoneMap* BSBoneMap::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
         if (count) {
             do {
                 --count;
-                if (entry->unk10) {
+                if (entry->next) {
                     ((void (*)(void*, void*))EmptyFunction_00b30)(entry, ((Struct_140ff3a80_entry_2*)entry)->unk08);
-                    entry->unk10 = 0;
+                    entry->next = 0;
                     BSFixedString_Release((clib::BSFixedString*)entry);
                 }
                 ++entry;
@@ -364,7 +364,7 @@ BSBoneMap* BSBoneMap::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     }
     this->boneNames.free = count;
     this->boneNames.good = count;
-    BSTScatterTableBase_dtor_00830(((Struct_140ff3a80_this*)this)->unk20);
+    BSTScatterTableBase_dtor_00830(((Struct_140ff3a80_this*)this)->scatterTable);
     this->Destruct_140ef9b00();
     // flag bit 0 set: this is the deleting variant, so free the object (size 0x48)
     if ((flags & 1) != 0)

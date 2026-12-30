@@ -27,9 +27,9 @@ namespace {
 // Struct_140fbbf00_clone: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fbbf00_clone {
     unsigned char _pad_0[0x50];
-    unsigned int unk50;                 // 50
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
+    unsigned int directionX;                 // 50  src: GUESS (low)
+    unsigned int directionY;                 // 54  src: GUESS (low)
+    unsigned int directionZ;                 // 58  src: GUESS (low)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_140fbbf00_clone) == 0x60, "Struct_140fbbf00_clone layout");
@@ -132,9 +132,9 @@ NiObject* NiPSysVortexFieldModifier::CreateClone(void* kCloning /* name src: FO4
     Struct_140fbbf00_clone* clone = (Struct_140fbbf00_clone*)new NiPSysVortexFieldModifier_140fbbf00();  // src: GUESS (medium)
     this->NiPSysFieldModifier::CopyFields((char*)clone, cloning);
     // copy the three trailing float fields (unk50..unk58) from the source
-    clone->unk50 = *(uint32_t*)&this->direction.x;
-    clone->unk54 = *(uint32_t*)&this->direction.y;
-    clone->unk58 = *(uint32_t*)&this->direction.z;
+    clone->directionX = *(uint32_t*)&this->direction.x;
+    clone->directionY = *(uint32_t*)&this->direction.y;
+    clone->directionZ = *(uint32_t*)&this->direction.z;
     return (NiObject*)(clone);
 }
 

@@ -12,11 +12,11 @@ namespace {
 struct Struct_141442f70_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x21FB0];
-    unsigned char unk21FB8[0x1070];     // 21FB8  src: SHAPE (embedded object: address only)
-    unsigned long long unk23028;        // 23028
-    unsigned long long unk23030;        // 23030
-    unsigned long long unk23038;        // 23038
-    unsigned int unk23040;              // 23040
+    unsigned char jsonWriter[0x1070];     // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long callback;        // 23028  src: GUESS (medium)
+    unsigned long long callbackDeleter;        // 23030  src: GUESS (medium)
+    unsigned long long error;        // 23038  src: GUESS (low)
+    unsigned int language;              // 23040  src: GUESS (medium)
     unsigned char _pad_23044[0x4];
 };
 static_assert(sizeof(Struct_141442f70_a1) == 0x23048, "Struct_141442f70_a1 layout");
@@ -150,13 +150,13 @@ extern "C" void* sub_141442f70(Struct_141442f70_a1* self, void** pair /* src: GU
     bnet_Request_ctor_d39a0(self, 0x13, v10, 0, 0, 0);
 
     self->unk00 = vtbl_141b18a40;
-    JsonWriter_ctor_ffec0(&self->unk21FB8);
+    JsonWriter_ctor_ffec0(&self->jsonWriter);
 
-    self->unk23028 = body[0];
-    self->unk23030 = body[1];
+    self->callback = body[0];
+    self->callbackDeleter = body[1];
     body[0] = 0;
     body[1] = 0;
-    self->unk23038 = 0;
+    self->error = 0;
 
     bnet_Request_AddAgentHeader_43930(self);
 
@@ -173,7 +173,7 @@ extern "C" void* sub_141442f70(Struct_141442f70_a1* self, void** pair /* src: GU
     }
 
     self->unk00 = vtbl_141b18ac8;
-    self->unk23040 = bnet_User_GetLanguage_Locked((char*)pair[0]);
+    self->language = bnet_User_GetLanguage_Locked((char*)pair[0]);
 
     if (includeDetails) {
         SP sp1 = {nullptr, nullptr};

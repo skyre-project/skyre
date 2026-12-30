@@ -8,9 +8,9 @@
 namespace {
 // Struct_140cfdad0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfdad0_rec {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    unsigned long long sizeAndFlags;           // 00  src: GUESS (medium)
+    unsigned int refCount;                 // 08  src: GUESS (medium)
+    unsigned char chars[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cfdad0_rec) == 0x10, "Struct_140cfdad0_rec layout");
 }
@@ -28,10 +28,10 @@ extern "C" char* sub_140cfdad0(GString* unused, void** alloc /* src: GUESS (medi
     } else {
         rec = (Struct_140cfdad0_rec*)((char* (*)(void*, unsigned long long, int))(*(void***)alloc)[0x50 / 8])(alloc, len + 0x10, 0);
         ((char*)rec)[len + 0xC] = 0;
-        rec->unk08 = 1;
-        rec->unk00 = len | flags;
+        rec->refCount = 1;
+        rec->sizeAndFlags = len | flags;
     }
-    crt_memcpy(&rec->unk0C, str1, len1);
-    crt_memcpy((char*)&rec->unk0C + len1, str2, len2);
+    crt_memcpy(&rec->chars, str1, len1);
+    crt_memcpy((char*)&rec->chars + len1, str2, len2);
     return (char*)rec;
 }

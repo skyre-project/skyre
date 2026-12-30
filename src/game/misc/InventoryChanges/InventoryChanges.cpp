@@ -483,8 +483,8 @@ namespace {
 // Struct_140236360_armo: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140236360_armo {
     unsigned char _pad_0[0x1B0];
-    unsigned char unk1B0[0x50];         // 1B0  src: SHAPE (embedded object: address only)
-    unsigned short unk200;              // 200
+    unsigned char bipedObjectForm[0x50];         // 1B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned short armorRating;              // 200  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140236360_armo) == 0x202, "Struct_140236360_armo layout");
 }
@@ -1352,8 +1352,8 @@ void* InventoryChanges::GetBestArmor(TESForm* candidate /* src: GUESS (medium) *
                     }
                 }
             not_found:
-                if (armo && slot != 0xFFFFFFFF && BGSBipedObjectForm_FillsBipedSlot(armo->unk1B0, slot)) {
-                    float rating = (float)(armo->unk200) * mult;
+                if (armo && slot != 0xFFFFFFFF && BGSBipedObjectForm_FillsBipedSlot(armo->bipedObjectForm, slot)) {
+                    float rating = (float)(armo->armorRating) * mult;
                     if (actor) {
                         if (!foundEntry)
                             goto check_no_extra;
@@ -1401,8 +1401,8 @@ void* InventoryChanges::GetBestArmor(TESForm* candidate /* src: GUESS (medium) *
                 if (armo && entry->countDelta != 0) {
                     TESObjectREFR* oRef = (TESObjectREFR*)(invChanges->owner);
                     InventoryChanges* oCont = (InventoryChanges*)(oRef ? oRef->GetContainer() : nullptr);
-                    if (!((unsigned char (*)(InventoryChanges* self, long long key))TESContainer_HasItem)(oCont, (long long)armo) && slot != 0xFFFFFFFF && BGSBipedObjectForm_FillsBipedSlot(armo->unk1B0, slot)) {
-                        float rating = (float)(armo->unk200) * mult;
+                    if (!((unsigned char (*)(InventoryChanges* self, long long key))TESContainer_HasItem)(oCont, (long long)armo) && slot != 0xFFFFFFFF && BGSBipedObjectForm_FillsBipedSlot(armo->bipedObjectForm, slot)) {
+                        float rating = (float)(armo->armorRating) * mult;
                         if (actor)
                             rating = actor->GetArmorValue((InventoryEntryData*)entry);
                         if ((entry->countDelta >= 0 && rating > bestRating) ||

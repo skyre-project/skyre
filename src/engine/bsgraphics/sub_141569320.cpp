@@ -17,9 +17,9 @@ namespace {
 // Struct_141569320_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141569320_entry {
     unsigned char _pad_0[0x48];
-    Struct_141569320_entry_unk48* unk48;  // 48
+    Struct_141569320_entry_unk48* light;  // 48  src: GUESS (medium)
     unsigned char _pad_50[0xC];
-    unsigned int unk5C;  // 5C
+    unsigned int lightIndex;  // 5C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141569320_entry) == 0x60, "Struct_141569320_entry layout");
 }
@@ -35,8 +35,8 @@ extern "C" int sub_141569320(BSShaderLightData* self /* src: GUESS (medium) */) 
         do {
             Struct_141569320_entry* entry = (Struct_141569320_entry*)*entries;  // src: GUESS (medium) current entry
             // Skip null entries and entries whose id at +0x5c is 0xFF; count only if the flag byte at +0xF4 of the +0x48 target is clear.
-            if (entry && entry->unk5C != 0xFF &&
-                (entry->unk48->unkF4 & 1) == 0)
+            if (entry && entry->lightIndex != 0xFF &&
+                (entry->light->unkF4 & 1) == 0)
                 result = result + 1;
             ++entries;
             --remaining;

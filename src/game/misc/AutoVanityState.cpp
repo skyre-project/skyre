@@ -62,9 +62,9 @@ namespace {
 // Struct_1408f3a10_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408f3a10_node {
     unsigned char _pad_0[0xA0];
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    float x;                        // A0  src: GUESS (medium)
+    float y;                        // A4  src: GUESS (medium)
+    float z;                        // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x4];
 };
 static_assert(sizeof(Struct_1408f3a10_node) == 0xB0, "Struct_1408f3a10_node layout");
@@ -187,9 +187,9 @@ void AutoVanityState::GetTranslation_1408f3a10(float* outPos /* src: GUESS (high
         Struct_1408f3a10_node* node = (Struct_1408f3a10_node*)(*(char* (**)(void*, int))(*(char**)ref.p + 0x378))(ref.p, 0);  // src: GUESS (medium)
         NiPtr np(((char*)node));  // src: GUESS (medium) keeps node alive
         if (node) {
-            outPos[0] = node->unkA0;
-            outPos[1] = node->unkA4;
-            outPos[2] = node->unkA8;
+            outPos[0] = node->x;
+            outPos[1] = node->y;
+            outPos[2] = node->z;
             float h = Actor_GetEyeLevel((Actor*)ref.p) + outPos[2];  // src: GUESS (low)
             outPos[2] = h;
             float scale = -fDefaultAutoVanityZoom_Camera;  // src: GUESS (low)

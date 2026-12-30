@@ -10,7 +10,7 @@ namespace {
 // Struct_140bc5630_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc5630_mgr {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x8];  // D0  src: SHAPE (embedded object: address only)
+    unsigned char entryCache[0x8];  // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc5630_mgr) == 0xD8, "Struct_140bc5630_mgr layout");
 }
@@ -18,8 +18,8 @@ namespace {
 // Struct_140bc5630_resMgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc5630_resMgr {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
-    int unk228;                         // 228
+    unsigned char releaseQueue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int queueSelector;                         // 228  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bc5630_resMgr) == 0x22C, "Struct_140bc5630_resMgr layout");
 }
@@ -66,8 +66,8 @@ void BShkbHkxDB__QueuedHandles::LoadAnimEventResource(unsigned* resId /* src: GU
         Struct_140bc5630_mgr* mgr = (Struct_140bc5630_mgr*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (medium) -- resource manager
         unsigned status = 1;  // src: GUESS (low) -- load result code
         Opaque_140bc5630_req* req = 0;  // src: GUESS (low) -- request record
-        if (BSResource_EntryCache_FindOrCreateEntry(&mgr->unkD0, resId, &req, create)) {
-            status = BSResource_EntryDB_BShkbHkxDB_DBTraits_RequestEntry(&mgr->unkD0, 0, req, &outHandle, 0, &opts);
+        if (BSResource_EntryCache_FindOrCreateEntry(&mgr->entryCache, resId, &req, create)) {
+            status = BSResource_EntryDB_BShkbHkxDB_DBTraits_RequestEntry(&mgr->entryCache, 0, req, &outHandle, 0, &opts);
             if (status == 6)
                 BSResource_IEntryDB_QRequestQueuedCB_instance();
             held = outHandle;
@@ -108,6 +108,6 @@ label15:
             }
             stateWord = _InterlockedCompareExchange((volatile long*)&held->stateAndRefCount, 0x40000000, 0x30000001);
         } while (stateWord != 0x30000001);
-        BSResource_EntryQueue_Push_c8620(&resMgr->unk1F8, outHandle, resMgr->unk228 + 1);
+        BSResource_EntryQueue_Push_c8620(&resMgr->releaseQueue, outHandle, resMgr->queueSelector + 1);
     }
 }

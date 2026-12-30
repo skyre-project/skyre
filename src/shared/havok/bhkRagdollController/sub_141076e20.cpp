@@ -14,7 +14,7 @@ namespace {
 // Struct_141076e20_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141076e20_obj {
     unsigned char _pad_0[0xD0];
-    void* unkD0;  // D0
+    void* motor;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141076e20_obj) == 0xD8, "Struct_141076e20_obj layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_141076e20_handlerCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141076e20_handlerCtx {
     unsigned char _pad_0[0x10];
-    Struct_141076e20_handlerCtx_unk10* unk10;  // 10
+    Struct_141076e20_handlerCtx_unk10* constraint;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141076e20_handlerCtx) == 0x18, "Struct_141076e20_handlerCtx layout");
 }
@@ -73,14 +73,14 @@ extern "C" char sub_141076e20(char* unusedArg /* src: GUESS (high) */, Struct_14
     char* tlsBase = (char*)tlsSlots[g_tls_index];  // src: GUESS (medium) thread-local base for this module
     TagScope tag((unsigned int*)(tlsBase + 0x768), 0x36);  // src: GUESS (medium) RAII marker set for the call's duration
 
-    char* obj = handlerCtx->unk10->unk18;  // src: GUESS (low) object reached from ctx
+    char* obj = handlerCtx->constraint->unk18;  // src: GUESS (low) object reached from ctx
     int kind = (*(int (**)(char*))(*(char**)obj + 0x58))(obj);  // src: GUESS (medium) vtable kind query
     if (kind == 0xD)
         obj = (char*)hkpMalleableConstraintData_getWrappedConstraintData(obj);
     int kindResolved = (*(int (**)(char*))(*(char**)obj + 0x58))(obj);  // src: GUESS (medium) kind after resolve
 
     char ok;  // src: GUESS (medium) handler success flag
-    if (kindResolved == 2 && ((Struct_141076e20_obj*)obj)->unkD0 != 0) {
+    if (kindResolved == 2 && ((Struct_141076e20_obj*)obj)->motor != 0) {
         ok = 1;
     } else if (kindResolved == 7 && hkpRagdollConstraintData_getTwistMotor(obj) != 0) {
         ok = 1;

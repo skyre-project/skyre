@@ -26,7 +26,7 @@ namespace {
 // Struct_14045e340_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14045e340_v17 {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char factions[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14045e340_v17) == 0x78, "Struct_14045e340_v17 layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_14045e340_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14045e340_v18 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char factionChanges[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14045e340_v18) == 0x18, "Struct_14045e340_v18 layout");
 }
@@ -176,9 +176,9 @@ unsigned char BGSProcedureAcquireExecState::SetTargetIfValid(BGSPackageDataObjec
                         BSTArrayBase_InitialReserve(&arr.size, &fn, 0x80, 8);
                         fn.vtbl = vtbl_1417e1408;
                         if (factionChanges)
-                            FactionUtil_IntegrateFactionArrays(&arr.cap, &actorBase->unk70, &factionChanges->unk10);
+                            FactionUtil_IntegrateFactionArrays(&arr.cap, &actorBase->factions, &factionChanges->factionChanges);
                         else
-                            FactionUtil_CopyFactionArray(&arr.cap, &actorBase->unk70);
+                            FactionUtil_CopyFactionArray(&arr.cap, &actorBase->factions);
                         unsigned char t = owner->formType;
                         if (t == 0x2b) {
                             void** it = arrBegin(arr);

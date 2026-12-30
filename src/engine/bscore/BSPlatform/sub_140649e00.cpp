@@ -9,7 +9,7 @@ struct InstalledContent;
 namespace {
 // Struct_140649e00_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140649e00_entry {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x18];
     unsigned char unk20[0x59];          // 20
     bool unk79;                         // 79
@@ -154,8 +154,8 @@ extern "C" long long sub_140649e00(Struct_140648d70* self /* src: GUESS (medium)
                 Struct_140649e00_entry* entry = (Struct_140649e00_entry*)(recOff + (char*)self->entries);  // src: GUESS (medium)
                 const char* defStr = str_Empty_19;  // src: GUESS (low)
                 const char* str1 = defStr;  // src: GUESS (low)
-                if (entry->unk00)
-                    str1 = (const char*)entry->unk00;
+                if (entry->name)
+                    str1 = (const char*)entry->name;
                 bool flag = entry->unk79;  // src: GUESS (low)
                 switch (InstalledContent_AddEntry((InstalledContent*)g_pInstalledContent, &arr.data, &entry->unk20, &rec, str1, flag)) {
                 case 0:

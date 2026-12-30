@@ -7,7 +7,7 @@ namespace {
 // Struct_140b18e50_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b18e50_base {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short worldFromModelOffset;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b18e50_base) == 0x16, "Struct_140b18e50_base layout");
 }
@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140b18e50_a1) == 0x68, "Struct_140b18e50_a1 layout")
 namespace {
 // Struct_140b18e50_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b18e50_a3 {
-    void* unk00;  // 00
+    void* poseData;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b18e50_a3) == 0x8, "Struct_140b18e50_a3 layout");
 }
@@ -36,11 +36,11 @@ void hkbSetWorldFromModelModifier::modify_140b18e50(void* context, void* output_
     Struct_140b18e50_a3* output = (Struct_140b18e50_a3*)output__p;
     (void)context;
     if (((const char*)self)[0x70]) {
-        Struct_140b18e50_base* base = (Struct_140b18e50_base*)output->unk00;
-        *(__m128*)((char*)base + base->unk14) = *(__m128*)self->translation;
+        Struct_140b18e50_base* base = (Struct_140b18e50_base*)output->poseData;
+        *(__m128*)((char*)base + base->worldFromModelOffset) = *(__m128*)self->translation;
     }
     if (((const char*)self)[0x71]) {
-        Struct_140b18e50_base* base = (Struct_140b18e50_base*)output->unk00;
-        *(__m128*)((char*)base + base->unk14 + 0x10) = *(__m128*)self->rotation;
+        Struct_140b18e50_base* base = (Struct_140b18e50_base*)output->poseData;
+        *(__m128*)((char*)base + base->worldFromModelOffset + 0x10) = *(__m128*)self->rotation;
     }
 }

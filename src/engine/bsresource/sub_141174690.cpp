@@ -7,7 +7,7 @@
 namespace {
 // Struct_141174690_buckets_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141174690_buckets_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char queue[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_141174690_buckets_el) == 0x18, "Struct_141174690_buckets_el layout");
@@ -88,7 +88,7 @@ extern "C" void sub_141174690(Struct_141174690_buckets* buckets /* src: GUESS (m
 
     QueueNode* list = nullptr;  // src: GUESS (medium) merged list being sorted
     QueueNode** tail = nullptr;  // src: GUESS (medium) tail of the first popped batch
-    BucketQueue* bucket = (BucketQueue*)((Struct_141174690_buckets_el*)buckets)[(uintptr_t)bucketIdx].unk00;  // src: GUESS (medium)
+    BucketQueue* bucket = (BucketQueue*)((Struct_141174690_buckets_el*)buckets)[(uintptr_t)bucketIdx].queue;  // src: GUESS (medium)
 
     if (PopAllFromBucket(bucket, list, tail)) {
         QueueNode* moreHead = nullptr;  // src: GUESS (medium) head of a follow-up batch

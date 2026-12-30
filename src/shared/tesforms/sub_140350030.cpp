@@ -15,9 +15,9 @@ namespace {
 // Struct_140350030_xform: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140350030_xform {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
-    int unk68;                          // 68
+    unsigned char local[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
+    unsigned char rotationMiddle[0x10];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int rotationZz;                          // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140350030_xform) == 0x6C, "Struct_140350030_xform layout");
 }
@@ -71,9 +71,9 @@ extern "C" char sub_140350030(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
                     break;
                 }
                 Struct_1402da3d0* xformOut = obj->GetOrientation((Struct_1402da3d0*)outBuf);  // src: GUESS (medium) rotated transform block
-                _mm_storeu_ps((float*)&xform->unk48, _mm_loadu_ps((float*)xformOut));
-                _mm_storeu_ps((float*)&xform->unk58, _mm_loadu_ps((float*)&xformOut->rotationYy));
-                xform->unk68 = xformOut->rotationZz;
+                _mm_storeu_ps((float*)&xform->local, _mm_loadu_ps((float*)xformOut));
+                _mm_storeu_ps((float*)&xform->rotationMiddle, _mm_loadu_ps((float*)&xformOut->rotationYy));
+                xform->rotationZz = xformOut->rotationZz;
             }
         }
         return 1;

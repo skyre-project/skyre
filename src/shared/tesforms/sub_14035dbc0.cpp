@@ -18,9 +18,9 @@ namespace {
 // Struct_14035dbc0_effectObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14035dbc0_effectObj {
     unsigned char _pad_0[0x98];
-    void* unk98;  // 98
+    void* effectShader;  // 98  src: GUESS (medium)
     unsigned char _pad_A0[0x50];
-    void* unkF0;  // F0
+    void* artObject;  // F0  src: GUESS (medium)
     unsigned char _pad_F8[0x28];
     void* effectData;  // 120  src: GUESS (low)
 };
@@ -31,8 +31,8 @@ namespace {
 // Struct_14035dbc0_effectData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14035dbc0_effectData {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* artObject;                        // 20  src: GUESS (medium)
+    void* effectShader;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14035dbc0_effectData) == 0x30, "Struct_14035dbc0_effectData layout");
 }
@@ -77,8 +77,8 @@ extern "C" bool sub_14035dbc0(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SC
 
             Struct_14035dbc0_effectObj* effect = effectObj;  // src: GUESS (medium) effect setting being applied
             Struct_14035dbc0_effectData* effectData = (Struct_14035dbc0_effectData*)effect->effectData;  // src: GUESS (medium) optional override data on the setting
-            BGSArtObject* target1 = (BGSArtObject*)(effectData ? effectData->unk20 : effect->unkF0);
-            TESEffectShader* target2 = (TESEffectShader*)(effectData ? effectData->unk28 : effect->unk98);
+            BGSArtObject* target1 = (BGSArtObject*)(effectData ? effectData->artObject : effect->artObject);
+            TESEffectShader* target2 = (TESEffectShader*)(effectData ? effectData->effectShader : effect->effectShader);
 
             if (target1) {
                 ref->ApplyArtObject(target1, duration, nullptr, false, false, nullptr, false);

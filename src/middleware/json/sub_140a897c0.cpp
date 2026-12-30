@@ -6,7 +6,7 @@ namespace {
 // Struct_140a897c0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a897c0_v3 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long last;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a897c0_v3) == 0x10, "Struct_140a897c0_v3 layout");
 }
@@ -14,10 +14,10 @@ static_assert(sizeof(Struct_140a897c0_v3) == 0x10, "Struct_140a897c0_v3 layout")
 namespace {
 // Struct_140a897c0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a897c0_a2 {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* length;                        // 10  src: GUESS (medium)
+    void* capacity;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a897c0_a2) == 0x20, "Struct_140a897c0_a2 layout");
 }
@@ -35,11 +35,11 @@ extern "C" void** sub_140a897c0(Json__StyledWriter* self /* src: GUESS (medium) 
         if (*(u64**)&self->childValues_[16] == endSlot)
             return (void**)std_vector_std_string_Emplace_reallocate_0e7e0((Vec*)unk08, (char*)endSlot, object);
         void** result = (void**)std_string_ctor_0cbc0(endSlot, (u64*)object);
-        unk08->unk08 += 0x20;
+        unk08->last += 0x20;
         return result;
     }
     void* unk00 = object;
-    if ((u64)object->unk18 >= 0x10)
-        unk00 = object->unk00;
-    return (void**)std_string_append_14530(&self->outputText, (const char*)unk00, (u64)object->unk10);
+    if ((u64)object->capacity >= 0x10)
+        unk00 = object->chars;
+    return (void**)std_string_append_14530(&self->outputText, (const char*)unk00, (u64)object->length);
 }

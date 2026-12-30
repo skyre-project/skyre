@@ -7,7 +7,7 @@
 namespace {
 // Struct_140117520_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140117520_v3 {
-    unsigned long long unk00;           // 00
+    unsigned long long text;           // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
 };
@@ -24,7 +24,7 @@ extern "C" char sub_140117520(char* object /* src: GUESS (low) */, char** val /*
   Struct_140117520_v3* v3 = (Struct_140117520_v3*)*(char**)&self_->unk08;
   if (*(char**)&self_->unk10 == (char*)v3)
     return (char)(unsigned long long)std_vector_BSString_Emplace_reallocate((Vec*)object, (char*)v3, (const BSStr*)val);
-  v3->unk00 = 0;
+  v3->text = 0;
   v3->unk08 = 0;
   char* string = *val;
   char* chars = str_Empty_19;

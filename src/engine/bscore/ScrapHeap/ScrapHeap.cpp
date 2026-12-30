@@ -10,7 +10,7 @@
 namespace {
 // Struct_140cdfc60_block: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cdfc60_block {
-    unsigned long long unk00;           // 00
+    unsigned long long sizeAndFlags;           // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140cdfc60_header: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140cdfc60_header {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long prevBlock;  // 08  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 // Struct_140cdfc60_prev: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140cdfc60_prev {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long prevBlock;  // 08  src: GUESS (medium)
 };
 }
 
@@ -35,7 +35,7 @@ namespace {
 // Struct_140cdfc60_nextBlock: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140cdfc60_nextBlock {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long prevBlock;  // 08  src: GUESS (medium)
 };
 }
 struct IMemoryStore;
@@ -200,10 +200,10 @@ void ScrapHeap::Deallocate(unsigned long long block /* src: GUESS (medium) */) {
 
     *(int*)&this->totalAllocatedBlocks += -1;  // live count drops by one
     u64* header = (u64*)(block - 0x10);  // src: GUESS (medium)
-    *(i64*)&this->totalAllocated -= (i64)(*(u64*)&((Struct_140cdfc60_block*)block)[-1].unk00 & SZMASK);
+    *(i64*)&this->totalAllocated -= (i64)(*(u64*)&((Struct_140cdfc60_block*)block)[-1].sizeAndFlags & SZMASK);
 
     // absorb free predecessors
-    for (u64* prev = (u64*)((Struct_140cdfc60_header*)header)->unk08; prev != 0 && (i64)*prev >= 0; prev = (u64*)((Struct_140cdfc60_prev*)prev)->unk08) {  // src: GUESS (medium)
+    for (u64* prev = (u64*)((Struct_140cdfc60_header*)header)->prevBlock; prev != 0 && (i64)*prev >= 0; prev = (u64*)((Struct_140cdfc60_prev*)prev)->prevBlock) {  // src: GUESS (medium)
         ScrapHeap_RemoveFreeBlock(this, prev);
         *prev = *prev + (*header & SZMASK) + 0x10;
         if (header == (u64*)this->lastBlock) this->lastBlock = prev;
@@ -231,7 +231,7 @@ void ScrapHeap::Deallocate(unsigned long long block /* src: GUESS (medium) */) {
     if (nextBlock == 0)
         this->lastBlock = header;
     else
-        ((Struct_140cdfc60_nextBlock*)nextBlock)->unk08 = (u64)header;  // src: GUESS (low)
+        ((Struct_140cdfc60_nextBlock*)nextBlock)->prevBlock = (u64)header;  // src: GUESS (low)
     this->Clean();
 }
 

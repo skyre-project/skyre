@@ -17,7 +17,7 @@ namespace {
 // Struct_1414ac250_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414ac250_unk00 {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ac250_unk00) == 0x2A0C, "Struct_1414ac250_unk00 layout");
 }
@@ -198,7 +198,7 @@ unsigned char BSScript__Internal__ReadableTypeTable::GetTypeIndexArray(void* ctx
         unsigned count = 0;  // src: GUESS (medium) accumulated refcount
         Struct_1414ac250_tlsSlot* tlsSlot = (Struct_1414ac250_tlsSlot*)((char*)__readgsqword(0x58) + 8 * (unsigned long long)g_tls_index);  // src: GUESS (medium)
         while (!done) {
-            if (BSFixedString_QEmptyString_guard > tlsSlot->tlsBlock->unk2A08) {
+            if (BSFixedString_QEmptyString_guard > tlsSlot->tlsBlock->initThreadEpoch) {
                 crt_Init_thread_header(&BSFixedString_QEmptyString_guard);
                 if (BSFixedString_QEmptyString_guard == -1) {
                     Opaque_1414ac250_src* src = (Opaque_1414ac250_src*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)

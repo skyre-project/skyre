@@ -43,7 +43,7 @@ namespace {
 // Struct_140b08c20_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b08c20_a3 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* expressionStates;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b08c20_a3) == 0x18, "Struct_140b08c20_a3 layout");
 }
@@ -585,7 +585,7 @@ __int64 hkbEvaluateExpressionModifier::setInternalStateUser_08c20(__int64 unused
         do {
             offset += 0x18;
             char* expressionsData = *(char**)&this->expressions->expressionsData.data;
-            Struct_140b08c20_v9* savedExpression = (Struct_140b08c20_v9*)&((Struct_140b08c20_unk10_el*)(((Struct_140b08c20_a3*)context)->unk10))[index++];
+            Struct_140b08c20_v9* savedExpression = (Struct_140b08c20_v9*)&((Struct_140b08c20_unk10_el*)(((Struct_140b08c20_a3*)context)->expressionStates))[index++];
             expressionsData[offset - 7] = (char)savedExpression->unk00;
             result = savedExpression->unk01;
             expressionsData[offset - 6] = (char)result;

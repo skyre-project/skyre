@@ -36,7 +36,7 @@ namespace {
 // Struct_1405596c0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405596c0_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405596c0_entry) == 0x18, "Struct_1405596c0_entry layout");
 }
@@ -123,9 +123,9 @@ void BGSAudio::KillSDM() {
             do {
                 --count;
                 // Only entries with a non-null owner at +0x10 need cleanup.
-                if (entry->unk10) {
+                if (entry->next) {
                     ((void (*)(void*, void*))&BSTScatterTableKernel_NoOpFunctor_c8150)(entry, ((Struct_1405596c0_entry_2*)entry)->unk08);
-                    entry->unk10 = 0;
+                    entry->next = 0;
                 }
                 ++entry;
             } while (count);

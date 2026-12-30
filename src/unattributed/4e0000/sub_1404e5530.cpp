@@ -9,7 +9,7 @@ namespace {
 // Struct_1404e5530_nextNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e5530_nextNode {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* prevSlot;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e5530_nextNode) == 0x50, "Struct_1404e5530_nextNode layout");
 }
@@ -18,8 +18,8 @@ namespace {
 // Struct_1404e5530_unlinked: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e5530_unlinked {
     unsigned char _pad_0[0x48];
-    char* unk48;                        // 48
-    char* unk50;                        // 50
+    char* prevSlot;                        // 48  src: GUESS (medium)
+    char* next;                        // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e5530_unlinked) == 0x58, "Struct_1404e5530_unlinked layout");
 }
@@ -54,14 +54,14 @@ extern "C" bool sub_1404e5530(AStarSearch* self /* src: GUESS (high) */, Opaque_
         unlinked = (Struct_1404e5530_unlinked*)*slot;
         char* newHead;  // src: GUESS (medium)
         if (nextNode) {
-            nextNode->unk48 = slot;
+            nextNode->prevSlot = slot;
             newHead = *(char**)(*slot + 0x50);
         } else {
             newHead = 0;
         }
         *slot = newHead;
-        unlinked->unk48 = 0;
-        unlinked->unk50 = 0;
+        unlinked->prevSlot = 0;
+        unlinked->next = 0;
     }
 LABEL_9:
     *(char**)&self->lastSearchedNode = (char*)unlinked;

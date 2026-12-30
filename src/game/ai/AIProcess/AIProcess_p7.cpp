@@ -85,7 +85,7 @@ namespace {
 // Struct_140721850_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140721850_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -438,10 +438,10 @@ namespace {
 // Struct_140720f80_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140720f80_node {
     void* next;                        // 00  src: GUESS (medium)
-    void* unk08;                        // 08
-    long long unk10;                    // 10
+    void* boundObject;                        // 08  src: GUESS (medium)
+    long long extraList;                    // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    long long unk20;  // 20
+    long long equipSlot;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x18];
     bool unk40;  // 40
     unsigned char _pad_41[0x7];
@@ -501,7 +501,7 @@ namespace {
 // Struct_140721850_newHeld: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140721850_newHeld {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140721850_newHeld) == 0xC, "Struct_140721850_newHeld layout");
 }
@@ -542,14 +542,14 @@ namespace {
 // Struct_140722210_oldObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140722210_oldObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140722210_oldObj) == 0x10, "Struct_140722210_oldObj layout");
 }
 namespace {
 // Struct_140722210_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140722210_slot {
-    void* unk00;  // 00
+    void* penetrationUtil;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140722210_slot) == 0x8, "Struct_140722210_slot layout");
 }
@@ -690,9 +690,9 @@ namespace {
 struct Struct_140729df0_targets {
     void* actor;  // 00  // src: FO4_PDB (confidence: high) (EvaluateForAcquire_Results::pActor)
     unsigned char _pad_8[0x28];
-    Struct_140729df0_unk30_el* unk30;  // 30
+    Struct_140729df0_unk30_el* entries;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
+    unsigned int entryCount;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140729df0_targets) == 0x48, "Struct_140729df0_targets layout");
@@ -1450,8 +1450,8 @@ void AIProcess::AddQueuedItem(Actor* ctx /* src: GUESS (low) */, bool flag /* sr
     bool found = false;  // src: GUESS (medium)
     if (node) {
         while (!found) {
-            found = node->unk40 == flag && node->unk08 == ((void*)key) &&
-                    (long long)id->extraList == node->unk10 && (long long)id->equipSlot == node->unk20;
+            found = node->unk40 == flag && node->boundObject == ((void*)key) &&
+                    (long long)id->extraList == node->extraList && (long long)id->equipSlot == node->equipSlot;
             link = (char**)node;
             node = (Struct_140720f80_node*)node->next;
             if (!node) {
@@ -1527,12 +1527,12 @@ bool AIProcess::SetAnimationGraphManager(void* target__p) {
     if (!owner) return false;
     RP keep;  // src: GUESS (medium) holds a reference to the previous held pointer
     keep.p = (char*)owner->animationGraphManager;
-    if (keep.p) _InterlockedIncrement((volatile long*)&((Struct_140721850_p*)keep.p)->unk08[0]);
+    if (keep.p) _InterlockedIncrement((volatile long*)&((Struct_140721850_p*)keep.p)->refCount[0]);
     owner = this->middleHigh;
     Struct_140721850_newHeld* newHeld = (Struct_140721850_newHeld*)target->ptr;  // src: GUESS (medium)
     BSAnimationGraphManager* oldHeld = owner->animationGraphManager;  // src: GUESS (medium)
     if ((char*)newHeld != (char*)oldHeld) {
-        if (newHeld) _InterlockedIncrement((volatile long*)&newHeld->unk08);
+        if (newHeld) _InterlockedIncrement((volatile long*)&newHeld->refCount);
         *(char**)&owner->animationGraphManager = (char*)newHeld;
         if (oldHeld && _InterlockedExchangeAdd((volatile long*)&oldHeld->_refCount, -1) == 1) ((PolymorphicObject*)oldHeld)->DeletingDtor(1);
     }
@@ -1610,17 +1610,17 @@ bool AIProcess::GetRagdollPenetrationUtil(void* slot__p) {
     MiddleHighProcessData* holder = this->middleHigh;  // src: GUESS (low)
     if (holder)
         target = holder->penetrationDetectUtil;
-    void* oldObj = slot->unk00;  // src: GUESS (medium)
+    void* oldObj = slot->penetrationUtil;  // src: GUESS (medium)
     if (target != oldObj) {
         if (target)
             _InterlockedIncrement((volatile long*)&target->_refCount);
-        slot->unk00 = target;
+        slot->penetrationUtil = target;
         // Release the old object; destroy it when its refcount drops to zero.
         // Vtable slot 0 is taken to be the deleting destructor (flag 1 frees the object).
-        if (oldObj && _InterlockedExchangeAdd((volatile long*)((Struct_140722210_oldObj*)oldObj)->unk08, -1) == 1)
+        if (oldObj && _InterlockedExchangeAdd((volatile long*)((Struct_140722210_oldObj*)oldObj)->refCount, -1) == 1)
             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
     }
-    return slot->unk00 != 0;
+    return slot->penetrationUtil != 0;
 }
 
 // sub_1407231e0  name: AIProcess::IsRunningRunOnce  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; AIProcess::IsRunningRunOnce: true if the middle-high data has a run-once package)
@@ -1881,9 +1881,9 @@ long long AIProcess::EvaluateOrderAcquireList_MiddleHigh(void* targets__p) {
     }
 
     uint32_t i = 0;
-    if (targets->unk40 > 0) {
+    if (targets->entryCount > 0) {
         do {
-            ItemData* entry = (ItemData*)(targets->unk30)[(uintptr_t)i].unk00;
+            ItemData* entry = (ItemData*)(targets->entries)[(uintptr_t)i].unk00;
             RefGuard_140729df0 ref1;
             BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)entry, &ref1.p);
             TESObjectWEAP* obj = (TESObjectWEAP*)(entry->f8);
@@ -1991,7 +1991,7 @@ long long AIProcess::EvaluateOrderAcquireList_MiddleHigh(void* targets__p) {
                 }
             }
             ++i;
-        } while (i < targets->unk40);
+        } while (i < targets->entryCount);
     }
 
     SortSimpleListByKey(this);

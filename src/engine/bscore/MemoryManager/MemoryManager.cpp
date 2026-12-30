@@ -160,7 +160,7 @@ static_assert(sizeof(Struct_140cdd2f0_unk00) == 0x6B0, "Struct_140cdd2f0_unk00 l
 namespace {
 // Struct_140cdd2f0_tlsSlots: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cdd2f0_tlsSlots {
-    Struct_140cdd2f0_unk00* unk00;  // 00
+    Struct_140cdd2f0_unk00* tlsBlock;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cdd2f0_tlsSlots) == 0x8, "Struct_140cdd2f0_tlsSlots layout");
 }
@@ -168,7 +168,7 @@ namespace {
 // Struct_140cdd2f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cdd2f0_self {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* heap;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x400];
     void* smallBlockAllocator;          // 430  // src: FO4_PDB (confidence: high) (MemoryManager::pSmallBlockAllocator)
     void* compactingStore;              // 438  // src: FO4_PDB (confidence: high) (MemoryManager::pCompactingStore)
@@ -521,10 +521,10 @@ unsigned char MemoryManager::AllocateCompactable(long long arg2 /* src: GUESS (l
             break;
         if (isRetry) {
             // busy flag is held while the retry-side teardown runs
-            char* busyFlag = (char*)(tlsSlots->unk00)->unk6A8;  // src: GUESS (medium)
+            char* busyFlag = (char*)(tlsSlots->tlsBlock)->unk6A8;  // src: GUESS (medium)
             *busyFlag = 0;
             CompactingStore_Store_FlushBatchDeallocates(self->compactingStore);
-            acc = MemoryManager_ProcessMemoryProblem((MemoryManager*)self, (IMemoryHeap*)self->unk28, acc, &outFlag);
+            acc = MemoryManager_ProcessMemoryProblem((MemoryManager*)self, (IMemoryHeap*)self->heap, acc, &outFlag);
             *busyFlag = 1;
         } else {
             BSSmallBlockAllocator* auxObj = (BSSmallBlockAllocator*)self->smallBlockAllocator;  // src: GUESS (medium)

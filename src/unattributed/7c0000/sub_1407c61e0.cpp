@@ -10,7 +10,7 @@ namespace {
 // Struct_1407c61e0_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407c61e0_c {
     unsigned char _pad_0[0x44];
-    float unk44;  // 44
+    float queuedTime;  // 44  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_1407c61e0_c2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407c61e0_c2 {
     unsigned char _pad_0[0x44];
-    float unk44;  // 44
+    float queuedTime;  // 44  src: GUESS (medium)
 };
 }
 
@@ -26,7 +26,7 @@ namespace {
 // Struct_1407c61e0_child: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407c61e0_child {
     unsigned char _pad_0[0x44];
-    float unk44;  // 44
+    float queuedTime;  // 44  src: GUESS (medium)
 };
 }
 
@@ -62,12 +62,12 @@ extern "C" unsigned int sub_1407c61e0(PathingRequestHeap* heap /* src: GUESS (hi
                 unsigned int c = 2 * idx + 1;  // src: GUESS (high) (left child index)
                 if (c < n - 1) {
                     unsigned int rightIndex = c + 1;  // src: GUESS (high) (right child index)
-                    if (((Struct_1407c61e0_c*)d[c])->unk44 > ((Struct_1407c61e0_c2*)d[rightIndex])->unk44)
+                    if (((Struct_1407c61e0_c*)d[c])->queuedTime > ((Struct_1407c61e0_c2*)d[rightIndex])->queuedTime)
                         c = rightIndex;
                 }
                 d = (unsigned long long*)heap->data;
                 u64* child = d + c;  // src: GUESS (medium)
-                if (((Struct_1407c61e0_child*)(*child))->unk44 > ((ActorKnowledge*)v)->detectionQueuedTimeStamp.timeStamp)
+                if (((Struct_1407c61e0_child*)(*child))->queuedTime > ((ActorKnowledge*)v)->detectionQueuedTimeStamp.timeStamp)
                     break;
                 u64* cur = d + idx;  // src: GUESS (medium)
                 if (!cur) {

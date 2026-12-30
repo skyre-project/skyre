@@ -10,7 +10,7 @@ struct Struct_141220410_a1 {
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x308];
-    void* unk318;  // 318
+    void* entries;  // 318  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141220410_a1) == 0x320, "Struct_141220410_a1 layout");
 }
@@ -42,7 +42,7 @@ struct Entry {
 }  // namespace
 
 extern "C" void sub_141220410(Struct_141220410_a1* entryStore /* src: GUESS (medium) */) {
-    Entry* p = (Entry*)entryStore->unk318;
+    Entry* p = (Entry*)entryStore->entries;
     if (p) {
         uint32_t count = entryStore->count;
         if (count) {
@@ -55,7 +55,7 @@ extern "C" void sub_141220410(Struct_141220410_a1* entryStore /* src: GUESS (med
             } while (count);
         }
         *(uint64_t*)&entryStore->count = 0;
-        entryStore->unk318 = nullptr;
+        entryStore->entries = nullptr;
         entryStore->unk0C = 0;
     } else {
         *(uint64_t*)&entryStore->count = 0;

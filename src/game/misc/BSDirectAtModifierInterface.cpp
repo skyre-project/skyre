@@ -26,7 +26,7 @@ namespace {
 // Struct_1407db5e0_actorRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407db5e0_actorRef {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* behaviorGraph;  // 58  src: GUESS (low)
 };
 }
 
@@ -43,9 +43,9 @@ namespace {
 // Struct_1407db5e0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407db5e0_target {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* graphHolder;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x1D8];
-    char* unk210;  // 210
+    char* owner;  // 210  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407db5e0_target) == 0x218, "Struct_1407db5e0_target layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_1407db5e0_smartRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407db5e0_smartRef {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1407db5e0_smartRef) == 0x1B, "Struct_1407db5e0_smartRef layout");
 }
@@ -116,11 +116,11 @@ BSDirectAtModifierInterface* BSDirectAtModifierInterface::Construct() {
 // object's own position (+0x54), adjusted for the player (dialogue target / camera-relative aim).
 void BSDirectAtModifierInterface::GetTargetInfoImpl(void** actorRef /* src: GUESS (medium) */, char* outFound /* src: GUESS (medium) */, float* outPoint /* src: GUESS (medium) */, int mode /* src: GUESS (high) */) {
     SKD_FN(1407db5e0);
-    Actor* target = (Actor*)((Struct_1407db5e0_actorRef*)(*actorRef))->unk58;  // src: GUESS (medium)
+    Actor* target = (Actor*)((Struct_1407db5e0_actorRef*)(*actorRef))->behaviorGraph;  // src: GUESS (medium)
     if (!target) return;
-    target = (Actor*)((Struct_1407db5e0_target*)target)->unk30;
+    target = (Actor*)((Struct_1407db5e0_target*)target)->graphHolder;
     if (!target) return;
-    target = (Actor*)((Struct_1407db5e0_target*)target)->unk210;
+    target = (Actor*)((Struct_1407db5e0_target*)target)->owner;
     if (!target) return;
     if (target->formType != 0x3e) return;
 
@@ -134,7 +134,7 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(void** actorRef /* src: GUES
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, (char**)&smartRef);
         if (!smartRef) return;
         char* cmpTarget = 0;  // src: GUESS (medium)
-        if (smartRef->unk1A == 0x3e) cmpTarget = (char*)smartRef;
+        if (smartRef->formType == 0x3e) cmpTarget = (char*)smartRef;
         if (cmpTarget && cmpTarget != (char*)target) {
             if (StatsMenu_InitSkills_guard > boot_tls2a08) {
                 crt_Init_thread_header(&StatsMenu_InitSkills_guard);

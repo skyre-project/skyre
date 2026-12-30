@@ -39,10 +39,10 @@ static_assert(offsetof(Struct_1414165f0_holder, resultCode) == 0x90, "resultCode
 struct Struct_1414165f0_self {
     void** vtbl;  // 00
     unsigned char _pad_8[0x23028 - 0x8];
-    Struct_1414165f0_holder* holder;  // 23028  // src: GUESS (confidence: medium) (given away to out on success)
+    Struct_1414165f0_holder* callback;  // 23028  // src: GUESS (confidence: medium) (given away to out on success)
 };
 static_assert(sizeof(Struct_1414165f0_self) == 0x23030, "Struct_1414165f0_self layout");
-static_assert(offsetof(Struct_1414165f0_self, holder) == 0x23028, "holder");
+static_assert(offsetof(Struct_1414165f0_self, callback) == 0x23028, "holder");
 
 // The returned owning pointer; src: SHAPE
 struct Struct_1414165f0_out {
@@ -203,8 +203,8 @@ extern "C" Struct_1414165f0_out* sub_1414165f0(Struct_1414165f0_self* self /* sr
         }
     }
 
-    self->holder->resultCode = resultCode;
-    Struct_1414165f0_holder* holder = self->holder;
+    self->callback->resultCode = resultCode;
+    Struct_1414165f0_holder* holder = self->callback;
     DeleterFn oldDeleter = holder->modelDeleter;
     holder->modelDeleter = bnet_Notifications_DeleteListSystemResponse_15940;
     void* oldModel = holder->model;
@@ -212,8 +212,8 @@ extern "C" Struct_1414165f0_out* sub_1414165f0(Struct_1414165f0_self* self /* sr
     if (oldDeleter)
         oldDeleter(oldModel);
     holder->unk4C8 = 1;
-    Struct_1414165f0_holder* finished = self->holder;
-    self->holder = nullptr;
+    Struct_1414165f0_holder* finished = self->callback;
+    self->callback = nullptr;
     out->object = finished;
     out->deleter = bnet_DeleteObject_09e30;
     if (oldDeleter)

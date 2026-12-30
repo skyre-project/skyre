@@ -23,8 +23,8 @@ namespace {
 // Struct_140817fa0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140817fa0_owner {
     unsigned char _pad_0[0x20];
-    Struct_140817fa0_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_140817fa0_unk20* handleRefObject;      // 20  src: GUESS (low)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140817fa0_owner) == 0x30, "Struct_140817fa0_owner layout");
 }
@@ -52,13 +52,13 @@ unsigned CombatGroupDetectionListener::DetectionUpdated(ActorKnowledge* apKnowle
             result = CombatGroup_UpdateDetection(this->combatGroup, ownerObj, (Actor*)targetObj, apKnowledge->detectionState);  // retail r9 = knowledge->+0x20
         if (target) {
             // release target ref; last ref frees the object
-            if ((_InterlockedExchangeAdd((long*)&target->unk28, -1) - 1 & 0x3FF) == 0)
-                ((NiRefObject*)&target->unk20)->DeleteThis();
+            if ((_InterlockedExchangeAdd((long*)&target->refCount, -1) - 1 & 0x3FF) == 0)
+                ((NiRefObject*)&target->handleRefObject)->DeleteThis();
             owner = ownerObj;
         }
         // release owner ref; last ref frees the object
-        if (owner && (_InterlockedExchangeAdd((long*)&owner->unk28, -1) - 1 & 0x3FF) == 0)
-            ((NiRefObject*)&owner->unk20)->DeleteThis();
+        if (owner && (_InterlockedExchangeAdd((long*)&owner->refCount, -1) - 1 & 0x3FF) == 0)
+            ((NiRefObject*)&owner->handleRefObject)->DeleteThis();
     }
     return result;
 }

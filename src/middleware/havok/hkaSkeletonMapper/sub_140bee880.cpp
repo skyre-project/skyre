@@ -11,7 +11,7 @@
 namespace {
 // Struct_140bee880_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bee880_data_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char boneName[0x10];  // 00  src: GUESS (medium)
 };
 }
 
@@ -19,9 +19,9 @@ namespace {
 // Struct_140bee880_v6: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140bee880_v6 {
     unsigned char _pad_0[0x2];
-    short unk02;  // 02
+    short otherBoneIndex;  // 02  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    unsigned char unk10[0x8];  // 10
+    unsigned char translation[0x8];  // 10  src: GUESS (medium)
 };
 }
 
@@ -29,7 +29,7 @@ namespace {
 // Struct_140bee880_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bee880_v8 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char isTranslationLocked[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bee880_v8) == 0x10, "Struct_140bee880_v8 layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_140bee880_v18_unk28: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140bee880_v18::unk28; class not known)
 struct Struct_140bee880_v18_unk28 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char isTranslationLocked[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bee880_v18_unk28) == 0x10, "Struct_140bee880_v18_unk28 layout");
 }
@@ -94,10 +94,10 @@ extern "C" void sub_140bee880(hkaSkeletonMapperData* m_mapping /* name src: FO4_
                 long long idxA = *(short*)(simpleMapping + mappingOffset);
                 unsigned long long* text = (unsigned long long*)&((Struct_140bee880_data_el*)skelA->bones.data)[idxA];
                 hkaSkeleton* skelB = m_mapping->skeletonB;
-                long long idxB = ((Struct_140bee880_v6*)((char*)simpleMapping + mappingOffset))->unk02;
+                long long idxB = ((Struct_140bee880_v6*)((char*)simpleMapping + mappingOffset))->otherBoneIndex;
                 Struct_140bee880_v8* boneB = &((Struct_140bee880_v8*)skelB->bones.data)[idxB];
-                if (*(char*)&boneB->unk08 != 0) {
-                    __m128 v = *(__m128*)&((Struct_140bee880_v6*)((char*)simpleMapping + mappingOffset))->unk10[0];
+                if (*(char*)&boneB->isTranslationLocked != 0) {
+                    __m128 v = *(__m128*)&((Struct_140bee880_v6*)((char*)simpleMapping + mappingOffset))->translation[0];
                     __m128 sq = _mm_mul_ps(v, v);
                     __m128 y = _mm_shuffle_ps(sq, sq, 0x55);
                     __m128 xy = _mm_add_ss(y, sq);
@@ -129,7 +129,7 @@ extern "C" void sub_140bee880(hkaSkeletonMapperData* m_mapping /* name src: FO4_
         hkaSkeleton* boneSkeleton = m_mapping->skeletonB;
         long long boneCount = boneSkeleton->bones.size;
         if (boneCount > 0) {
-            char* p = (char*)&((Struct_140bee880_v18_unk28*)boneSkeleton->bones.data)->unk08;
+            char* p = (char*)&((Struct_140bee880_v18_unk28*)boneSkeleton->bones.data)->isTranslationLocked;
             do {
                 if (*p != 0)
                     return;

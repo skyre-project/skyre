@@ -14,7 +14,7 @@ namespace {
 // Struct_14062c500_DAT_143230530: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14062c500_DAT_143230530 {
     unsigned char _pad_0[0x11];
-    unsigned char unk11[0x7];  // 11  src: SHAPE (embedded object: address only)
+    unsigned char resetGame[0x7];  // 11  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Main)
 };
 static_assert(sizeof(Struct_14062c500_DAT_143230530) == 0x18, "Struct_14062c500_DAT_143230530 layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_14062c500_DAT_143223e60: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14062c500_DAT_143223e60 {
     unsigned char _pad_0[0x2B0];
-    unsigned char unk2B0;  // 2B0
+    unsigned char thread;  // 2B0  src: GUESS (low) (field of BGSSaveLoadManager)
 };
 static_assert(sizeof(Struct_14062c500_DAT_143223e60) == 0x2B1, "Struct_14062c500_DAT_143223e60 layout");
 }
@@ -160,8 +160,8 @@ void LoadGameDifferentLoadOrderCallBack::Run(uint8_t flag /* src: GUESS (low) */
         }
 
         sub_140a69f30(g_Main_Init_ptr, (char*)&mgr->contentNamesToApply);
-        *(uint16_t*)((Struct_14062c500_DAT_143230530*)appMain)->unk11 = 0x101;
-        ((Struct_14062c500_DAT_143223e60*)pSaveLoadManager)->unk2B0 = 1;
+        *(uint16_t*)((Struct_14062c500_DAT_143230530*)appMain)->resetGame = 0x101;
+        ((Struct_14062c500_DAT_143223e60*)pSaveLoadManager)->thread = 1;
 
         TaskObj* raw = new TaskObj((void**)&this->callback, this->unk18, true, true);  // src: GUESS (low)
         TaskPtr sp(raw);
@@ -174,7 +174,7 @@ void LoadGameDifferentLoadOrderCallBack::Run(uint8_t flag /* src: GUESS (low) */
             BGSSaveLoadManager_Thread_RequestTask(q + 0x2f8, &sp);
         }
     } else {
-        ((Struct_14062c500_DAT_143223e60*)pSaveLoadManager)->unk2B0 = 1;
+        ((Struct_14062c500_DAT_143223e60*)pSaveLoadManager)->thread = 1;
 
         TaskObj* raw = new TaskObj((void**)&this->callback, this->unk18, true, true);  // src: GUESS (low)
         TaskPtr sp(raw);

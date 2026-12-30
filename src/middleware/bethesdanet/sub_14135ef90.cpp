@@ -28,7 +28,7 @@ namespace {
 struct Struct_14135ef90_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x23020];
-    char* unk23028;  // 23028
+    char* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135ef90_self) == 0x23030, "Struct_14135ef90_self layout");
 }
@@ -119,7 +119,7 @@ extern "C" long long sub_14135ef90(Struct_14135ef90_self* self, HttpResponse* re
     FixedString_Append_8baf0((char*)&cur.s, u.buf, textLength);
     nxt.len = 0;
     nxt.buf[0] = 0;
-    Struct_14135ef90_rec* rec = (Struct_14135ef90_rec*)self->unk23028;
+    Struct_14135ef90_rec* rec = (Struct_14135ef90_rec*)self->callback;
     rec->status = cur.v25;
     rec->errorCode = cur.v26;
     rec->errorMessageLength = 0;

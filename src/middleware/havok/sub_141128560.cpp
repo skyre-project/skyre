@@ -9,7 +9,7 @@ namespace {
 // Struct_141128560_o: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141128560_o {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char bufFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141128560_o) == 0x28, "Struct_141128560_o layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_141128560_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141128560_a1 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* shapeContainer;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141128560_a1) == 0x28, "Struct_141128560_a1 layout");
 }
@@ -32,7 +32,7 @@ extern "C" void** sub_141128560(hkpSimpleMeshShape* self) {
     self->materialIndices.size = 0;
     if (capacityAndFlags >= 0) {
         Struct_141128560_o* o = (Struct_141128560_o*)hkContainerHeapAllocator_s_alloc;
-        (*(void (**)(void*, void*, unsigned))o->unk20)(&hkContainerHeapAllocator_s_alloc, self->materialIndices.data, (unsigned)capacityAndFlags & 0x3fffffffu);
+        (*(void (**)(void*, void*, unsigned))o->bufFree)(&hkContainerHeapAllocator_s_alloc, self->materialIndices.data, (unsigned)capacityAndFlags & 0x3fffffffu);
     }
     self->materialIndices.data = 0;
     self->materialIndices.capacityAndFlags = 0x80000000u;
@@ -40,7 +40,7 @@ extern "C" void** sub_141128560(hkpSimpleMeshShape* self) {
     self->triangles.size = 0;
     if (storageFlags >= 0) {
         Struct_141128560_o* o = (Struct_141128560_o*)hkContainerHeapAllocator_s_alloc;
-        (*(void (**)(void*, void*, unsigned))o->unk20)(&hkContainerHeapAllocator_s_alloc, self->triangles.data, ((unsigned)storageFlags & 0x3fffffffu) << 4);
+        (*(void (**)(void*, void*, unsigned))o->bufFree)(&hkContainerHeapAllocator_s_alloc, self->triangles.data, ((unsigned)storageFlags & 0x3fffffffu) << 4);
     }
     self->triangles.data = 0;
     self->triangles.capacityAndFlags = 0x80000000u;
@@ -48,11 +48,11 @@ extern "C" void** sub_141128560(hkpSimpleMeshShape* self) {
     self->vertices.size = 0;
     if (vertCap >= 0) {
         Struct_141128560_o* o = (Struct_141128560_o*)hkContainerHeapAllocator_s_alloc;
-        (*(void (**)(void*, void*, unsigned))o->unk20)(&hkContainerHeapAllocator_s_alloc, self->vertices.data, ((unsigned)vertCap & 0x3fffffffu) << 4);
+        (*(void (**)(void*, void*, unsigned))o->bufFree)(&hkContainerHeapAllocator_s_alloc, self->vertices.data, ((unsigned)vertCap & 0x3fffffffu) << 4);
     }
     self->vertices.data = 0;
     self->vertices.capacityAndFlags = 0x80000000u;
-    ((Struct_141128560_a1*)self)->unk20 = hkpShapeContainer_vftable;
+    ((Struct_141128560_a1*)self)->shapeContainer = hkpShapeContainer_vftable;
     *(void**)self = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

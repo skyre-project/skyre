@@ -25,7 +25,7 @@ namespace {
 // Struct_1401ed110_entries: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401ed110_entries {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int index;  // 08  src: GUESS (medium)
 };
 }
 
@@ -41,10 +41,10 @@ static_assert(sizeof(Struct_1401ed800_alternateTextures_el) == 0x18, "Struct_140
 namespace {
 // Struct_1401ed110_lastEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401ed110_lastEntry {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* textureSet;                        // 00  src: GUESS (medium)
+    int index;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401ed110_lastEntry) == 0x18, "Struct_1401ed110_lastEntry layout");
 }
@@ -273,9 +273,9 @@ void TESModelTextureSwap::InitItem(BGSHeadPart* owningFile /* src: GUESS (medium
             } else {
                 // failed to resolve: move last entry into this slot and shrink the list
                 Struct_1401ed110_lastEntry* lastEntry = &((Struct_1401ed110_lastEntry*)entries)[(unsigned long long)(count - 1)];  // src: GUESS (high) last entry pointer
-                *(void**)(entries + byteOff) = lastEntry->unk00;
-                ((Struct_1401ed110_entries*)((char*)entries + byteOff))->unk08 = lastEntry->unk08;
-                BSFixedString_assign_b11e0((char**)(entries + byteOff + 0x10), (char**)&lastEntry->unk10);
+                *(void**)(entries + byteOff) = lastEntry->textureSet;
+                ((Struct_1401ed110_entries*)((char*)entries + byteOff))->index = lastEntry->index;
+                BSFixedString_assign_b11e0((char**)(entries + byteOff + 0x10), (char**)&lastEntry->name);
                 --this->numAlternateTextures;
                 count = this->numAlternateTextures;
             }

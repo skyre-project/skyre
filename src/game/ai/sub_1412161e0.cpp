@@ -8,7 +8,7 @@ namespace {
 // Struct_1412161e0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412161e0_obj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1412161e0_obj) == 0x10, "Struct_1412161e0_obj layout");
@@ -19,7 +19,7 @@ namespace {
 struct Struct_1412161e0_self {
     int heapFlag;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x10];          // 08
+    unsigned char storage[0x10];          // 08  src: GUESS (medium)
     unsigned int count;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
@@ -42,8 +42,8 @@ extern "C" unsigned long long sub_1412161e0(Struct_1412161e0_self* selfp /* src:
     Struct_1412161e0_self* self = selfp;  // src: GUESS (high)
     Struct_1412161e0_src* src = srcp;  // src: GUESS (high)
     int heapFlag = self->heapFlag;  // src: GUESS (low)
-    char* slots = (char*)&self->unk08;  // src: GUESS (medium)
-    char* dataPtr = (char*)&self->unk08;  // src: GUESS (medium)
+    char* slots = (char*)&self->storage;  // src: GUESS (medium)
+    char* dataPtr = (char*)&self->storage;  // src: GUESS (medium)
     if (heapFlag >= 0)
         dataPtr = *(char**)slots;
     if (dataPtr) {
@@ -56,7 +56,7 @@ extern "C" unsigned long long sub_1412161e0(Struct_1412161e0_self* selfp /* src:
                 *(unsigned long long*)slots &= ~1ULL;
                 Struct_1412161e0_obj* obj = (Struct_1412161e0_obj*)*(char**)slots;  // src: GUESS (medium)
                 // Drop the reference; the last owner frees the object.
-                if (!wasNull && _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1)
+                if (!wasNull && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
                     ((PolymorphicObject*)obj)->DeletingDtor(1);
                 slots += 8;
                 --remaining;

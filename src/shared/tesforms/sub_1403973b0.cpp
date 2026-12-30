@@ -6,7 +6,7 @@ namespace {
 // Struct_1403973b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403973b0_self {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* items;  // 60  src: GUESS (medium)
     unsigned char _pad_68[0x8];
     unsigned int count;  // 70  src: GUESS (low)
     unsigned char _pad_74[0x4];
@@ -27,7 +27,7 @@ extern "C" long long sub_1403973b0(Struct_1403973b0_self* self /* src: GUESS (me
             index = cur;
             scanPos = cur + 1;
             // Array is searched for the exact pointer item; mismatch resets index.
-            if (self->unk60 == nullptr || ((long long*)self->unk60)[cur] != (long long)item)
+            if (self->items == nullptr || ((long long*)self->items)[cur] != (long long)item)
                 index = -1;
             if (scanPos >= count) {
                 if (index == -1)
@@ -36,7 +36,7 @@ extern "C" long long sub_1403973b0(Struct_1403973b0_self* self /* src: GUESS (me
             }
         }
         {
-            char* arr = (char*)self->unk60;  // src: GUESS (medium)
+            char* arr = (char*)self->items;  // src: GUESS (medium)
             if (count == 1) {
                 // Single element: just clear the count if the array exists.
                 if (arr)

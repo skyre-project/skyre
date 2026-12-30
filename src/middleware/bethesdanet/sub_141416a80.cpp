@@ -7,9 +7,9 @@ namespace {
 // Struct_141416a80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141416a80_a1 {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long entryCount;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x48];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141416a80_a1) == 0x70, "Struct_141416a80_a1 layout");
 }
@@ -29,8 +29,8 @@ __forceinline void rel_slot(void* p) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141416a80(Struct_141416a80_a1* self /* src: GUESS (medium) */) {
     unsigned long long i = 0;
-    if (self->unk18) {
-        char* p = (char*)&self->unk68;
+    if (self->entryCount) {
+        char* p = (char*)&self->entries;
         do {
             void** s = (void**)p;
             if (s[0]) {
@@ -48,6 +48,6 @@ extern "C" void sub_141416a80(Struct_141416a80_a1* self /* src: GUESS (medium) *
             }
             ++i;
             p += 0xB0;
-        } while (i < self->unk18);
+        } while (i < self->entryCount);
     }
 }

@@ -310,7 +310,7 @@ namespace {
 // Struct_140561b10_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140561b10_self {
     unsigned char _pad_0[0x43];
-    unsigned char unk43[0x5];  // 43  src: SHAPE (embedded object: address only)
+    unsigned char hasPendingUpdate[0x5];  // 43  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140561b10_self) == 0x48, "Struct_140561b10_self layout");
 }
@@ -326,7 +326,7 @@ namespace {
 // Struct_140561b10_curRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140561b10_curRec {
     unsigned char _pad_0[0xF8];
-    char* unkF8;  // F8
+    char* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140561b10_curRec) == 0x100, "Struct_140561b10_curRec layout");
 }
@@ -339,7 +339,7 @@ namespace {
 // Struct_140562bb0_secondObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140562bb0_secondObj {
     unsigned char _pad_0[0x54];
-    unsigned char unk54[0x4];  // 54  src: SHAPE (embedded object: address only)
+    unsigned char position[0x4];  // 54  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140562bb0_secondObj) == 0x58, "Struct_140562bb0_secondObj layout");
 }
@@ -347,9 +347,9 @@ namespace {
 // Struct_140562bb0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140562bb0_self {
     unsigned char _pad_0[0x70];
-    char* unk70;  // 70
+    char* aimController;  // 70  src: GUESS (medium)
     unsigned char _pad_78[0x60];
-    char* unkD8;  // D8
+    char* target;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140562bb0_self) == 0xE0, "Struct_140562bb0_self layout");
 }
@@ -568,7 +568,7 @@ namespace {
 // Struct_140671dc0_actionData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140671dc0_actionData {
     long long unk00;                    // 00
-    char unk08;                         // 08
+    char changesMotion;                         // 08  src: GUESS (low)
     char unk09;                         // 09
     unsigned char _pad_A[0x6];
 };
@@ -580,7 +580,7 @@ struct Struct_140671dc0_defaults {
     unsigned char _pad_0[0x390];
     void* ownerObj;  // 390  src: GUESS (low)
     unsigned char _pad_398[0x896];
-    char unkC2E;  // C2E
+    char hasKeyword;  // C2E  src: GUESS (medium)
     unsigned char _pad_C2F[0x1];
 };
 static_assert(sizeof(Struct_140671dc0_defaults) == 0xC30, "Struct_140671dc0_defaults layout");
@@ -645,7 +645,7 @@ namespace {
 // Struct_140673d40_threadBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140673d40_threadBase {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_140673d40_threadBase) == 0x2A10, "Struct_140673d40_threadBase layout");
@@ -972,7 +972,7 @@ unsigned char Actor::IsValidForAIProcessing() {
 void Actor::RefreshPendingReevaluation() {
     SKD_FN(140561b10);
     CombatController_UpdateCurrentCombatStyle(this);
-    if (*((char*)((Struct_140561b10_self*)this)->unk43) != 0) {
+    if (*((char*)((Struct_140561b10_self*)this)->hasPendingUpdate) != 0) {
         Hold28 hold;  // src: GUESS (low)
         Opaque_140561b10_listData* listData;  // src: GUESS (medium)
         int itemCount;  // src: GUESS (medium)
@@ -992,8 +992,8 @@ void Actor::RefreshPendingReevaluation() {
             curRec = (Struct_140561b10_curRec*)hold.p;
         }
         hold.cur = curRec;
-        Opaque_140561b10_subRec* subRec = (Opaque_140561b10_subRec*)(curRec->unkF8 + 0x18);  // src: GUESS (medium)
-        if (((Struct_140561b10_unkF8*)curRec->unkF8)->unk20 == 0) subRec = 0;
+        Opaque_140561b10_subRec* subRec = (Opaque_140561b10_subRec*)(curRec->currentProcess + 0x18);  // src: GUESS (medium)
+        if (((Struct_140561b10_unkF8*)curRec->currentProcess)->unk20 == 0) subRec = 0;
         if (subRec == 0 || !Bit(&((Struct_Actor_p9_subRec*)subRec)->unk24, 0, 27)) CombatController_SetInactive(this, 0);
     }
 }
@@ -1003,7 +1003,7 @@ void Actor::RefreshPendingReevaluation() {
 // sub_140562bb0: resolve two ref-counted handles from object fields, call sub_1408689e0, release refs, return bool.
 bool Actor::HasLineOfSightToCombatTarget(long long unkArg /* src: GUESS (low) */) {
     SKD_FN(140562bb0);
-    CombatAimController* cachedObj = (CombatAimController*)((Struct_140562bb0_self*)this)->unk70;  // src: GUESS (low) [retyped cachedObj -> CombatMeleeAimController: GUESS (confidence: medium), read off the code]
+    CombatAimController* cachedObj = (CombatAimController*)((Struct_140562bb0_self*)this)->aimController;  // src: GUESS (low) [retyped cachedObj -> CombatMeleeAimController: GUESS (confidence: medium), read off the code]
     if (cachedObj && ((unsigned char)((unsigned)cachedObj->ownerID >> 11) & 1))
         return ((bool (*)(char*))(*(const CombatAimController_vtbl**)cachedObj)->CheckAim_6)((char*)cachedObj);
 
@@ -1030,7 +1030,7 @@ bool Actor::HasLineOfSightToCombatTarget(long long unkArg /* src: GUESS (low) */
     Struct_140562bb0_secondObj* secondObj;  // src: GUESS (medium)
     int secondCount;  // src: GUESS (medium)
     if (isPtrMode) {
-        secondObj = (Struct_140562bb0_secondObj*)((Struct_140562bb0_self*)this)->unkD8;
+        secondObj = (Struct_140562bb0_secondObj*)((Struct_140562bb0_self*)this)->target;
         secondCount = 0;
     } else {
         secondCount = *(uint32_t*)&this->unk0C;
@@ -1044,7 +1044,7 @@ bool Actor::HasLineOfSightToCombatTarget(long long unkArg /* src: GUESS (low) */
         secondObj = (Struct_140562bb0_secondObj*)secondOut;
     }
 
-    bool result = firstObj->HasLineOfSight_1408689e0((Actor*)secondObj, (float*)unkArg, (float*)&secondObj->unk54, -1);  // src: GUESS (medium)
+    bool result = firstObj->HasLineOfSight_1408689e0((Actor*)secondObj, (float*)unkArg, (float*)&secondObj->position, -1);  // src: GUESS (medium)
     if (secondRef)
         RelRef(secondRef);
     return result;
@@ -1462,7 +1462,7 @@ void Actor::RagdollInstant(void* actionData__p) {
         int i;
         char c;
     } flagValue;  // src: GUESS (medium) -- scratch for the flag payload
-    if (actionData->unk08) {
+    if (actionData->changesMotion) {
         flagValue.i = 1;
         flagValue.c = 0;
         IAnimationGraphManagerHolder_ChangeRagdollMotion(inputState, &flagValue);
@@ -1473,7 +1473,7 @@ void Actor::RagdollInstant(void* actionData__p) {
     }
     Struct_140671dc0_defaults* defaults = (Struct_140671dc0_defaults*)BGSDefaultObjectManager_func();  // src: GUESS (medium) -- default object manager table
     BGSKeyword* ownerObj;  // src: GUESS (low) -- optional object taken when the gate byte is set
-    if (defaults->unkC2E)
+    if (defaults->hasKeyword)
         ownerObj = (BGSKeyword*)defaults->ownerObj;
     else
         ownerObj = 0;
@@ -1735,7 +1735,7 @@ bool Actor::CheckActorStuckPathingWhileAnimationDriven() {
     char* tebTls = (char*)__readgsqword(0x58);  // src: GUESS (medium)
     // per-thread slot lookup for the lazily initialised setting key
     Struct_140673d40_threadBase* threadBase = (Struct_140673d40_threadBase*)*ARRAY_ELEMENT(char*, tebTls, tlsSlot);  // src: GUESS (low)
-    if (Actor_CheckActorStuckPathingWhileAnimationDriven_guard > threadBase->unk2A08) {
+    if (Actor_CheckActorStuckPathingWhileAnimationDriven_guard > threadBase->initThreadEpoch) {
         crt_Init_thread_header(&Actor_CheckActorStuckPathingWhileAnimationDriven_guard);
         if (Actor_CheckActorStuckPathingWhileAnimationDriven_guard == -1) {
             char** fixedStr = BSFixedString_ctor_b0f90((char**)&g_strbAnimationDrivenDialogue, "bAnimationDrivenDialogue");  // src: GUESS (low)

@@ -11,7 +11,7 @@ namespace {
 // Struct_141518010_matchObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141518010_matchObj {
     unsigned char _pad_0[0x10C];
-    float unk10C;  // 10C
+    float color;  // 10C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141518010_matchObj) == 0x110, "Struct_141518010_matchObj layout");
 }
@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_141518010_matchObj) == 0x110, "Struct_141518010_matc
 namespace {
 // Struct_141518010_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141518010_data {
-    void* unk00;  // 00
+    void* color;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141518010_data) == 0x8, "Struct_141518010_data layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_141518010_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141518010_owner {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -65,7 +65,7 @@ extern "C" int sub_141518010(void* node /* src: GUESS (medium) */, Struct_141518
             }
         }
         if (matched) {
-            _mm_storeu_ps(&matchObj->unk10C, _mm_loadu_ps((float*)data->unk00));  // copy 16 bytes into node slot
+            _mm_storeu_ps(&matchObj->color, _mm_loadu_ps((float*)data->color));  // copy 16 bytes into node slot
         }
         return 0;
     }
@@ -76,7 +76,7 @@ extern "C" int sub_141518010(void* node /* src: GUESS (medium) */, Struct_141518
     if (!count) return 0;
     size_t offset = 0;  // src: GUESS (medium) (byte offset into child array)
     while (ret != 1) {
-        ret = sub_141518010(*(void**)(offset + (char*)owner->unk118), data);
+        ret = sub_141518010(*(void**)(offset + (char*)owner->children), data);
         ++index;
         offset += 8;
         if (index >= count) return ret;

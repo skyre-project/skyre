@@ -11,7 +11,7 @@ namespace {
 // Struct_140ddfff0_v4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ddfff0_v4 {
     unsigned char _pad_0[0x68];
-    void* unk68;  // 68
+    void* filterParams;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ddfff0_v4) == 0x70, "Struct_140ddfff0_v4 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140ddfff0_v3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ddfff0_v3 {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char filterParams[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ddfff0_v3) == 0x70, "Struct_140ddfff0_v3 layout");
 }
@@ -29,8 +29,8 @@ namespace {
 // Struct_140ddfff0_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ddfff0_d {
     unsigned char _pad_0[0x148];
-    unsigned char unk148[0x400];        // 148  src: SHAPE (embedded object: address only)
-    char* unk548;                       // 548
+    unsigned char filterClassName[0x400];        // 148  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* filtersPackage;                       // 548  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ddfff0_d) == 0x550, "Struct_140ddfff0_d layout");
 }
@@ -53,8 +53,8 @@ extern "C" void sub_140ddfff0(GASFnCall* fnCall /* src: GUESS (medium) */) {
         if (filterBase) {
             GASEnvironment* ctx = fnCall->Env;
             Struct_140ddfff0_d* d = (Struct_140ddfff0_d*)(*(int64_t*)&ctx->StringContext_pContext);
-            GASObject* copyObject = GASEnvironment_OperatorNew_2c5e0(ctx, d->unk548, &d->unk148, 0, 0xFFFFFFFFu);
-            GASFilterParams_Copy((char*)&(((Struct_140ddfff0_v4*)copyObject)->unk68), (char*)((Struct_140ddfff0_v3*)filterBase)->unk68);
+            GASObject* copyObject = GASEnvironment_OperatorNew_2c5e0(ctx, d->filtersPackage, &d->filterClassName, 0, 0xFFFFFFFFu);
+            GASFilterParams_Copy((char*)&(((Struct_140ddfff0_v4*)copyObject)->filterParams), (char*)((Struct_140ddfff0_v3*)filterBase)->filterParams);
             GASValue_SetAsObject((char*)fnCall->Result, (char*)copyObject);
             if (copyObject) {
                 int eax = copyObject->RefCount;

@@ -11,8 +11,8 @@
 namespace {
 // Struct_140e153d0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e153d0_a2 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* resource;                        // 00  src: GUESS (medium)
+    void* binding;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e153d0_a2) == 0x10, "Struct_140e153d0_a2 layout");
 }
@@ -39,13 +39,13 @@ extern "C" void sub_140e153d0(GFxResourceBinding* self, GFxResourceBindData* pda
         emptyData[1] = 0;
     } else {
         Struct_140e153d0_a2* resourceEntry = &((Struct_140e153d0_a2*)self->pResources)[(unsigned long long)savedIndex];
-        unk00 = resourceEntry->unk00;
+        unk00 = resourceEntry->resource;
         if (unk00) {
             GFxResource_AddRef_077d0((void**)unk00);
-            unk00 = resourceEntry->unk00;
+            unk00 = resourceEntry->resource;
         }
         selectedData = boundData;
-        boundData[1] = resourceEntry->unk08;
+        boundData[1] = resourceEntry->binding;
         cleanupFlags = 1;
         boundData[0] = unk00;
         copy = unk00;

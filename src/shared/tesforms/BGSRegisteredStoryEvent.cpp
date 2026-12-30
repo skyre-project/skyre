@@ -10,7 +10,7 @@ struct Struct_140532ee0_self {
     int uniqueID;  // 00
     unsigned char _pad_4[0x4];
     void* members;                        // 08
-    unsigned char unk10[0x10];          // 10
+    unsigned char name[0x10];          // 10  src: GUESS (medium)
     char immediate;                         // 20
     unsigned char _pad_21[0x7];
 };
@@ -19,8 +19,8 @@ static_assert(sizeof(Struct_140532ee0_self) == 0x28, "Struct_140532ee0_self layo
 namespace {
 // Struct_140532ee0_str: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140532ee0_str {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* chars;                        // 00  src: GUESS (medium)
+    unsigned int length;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140532ee0_str) == 0x10, "Struct_140532ee0_str layout");
@@ -38,9 +38,9 @@ void* BGSRegisteredStoryEvent::Construct_140532ee0(const char* src /* src: GUESS
     try {
         self->uniqueID = value;
         self->members = ptr;
-        Struct_140532ee0_str* str = (Struct_140532ee0_str*)&self->unk10;  // src: GUESS (medium) BSStr at +0x10
-        str->unk00 = 0;
-        str->unk08 = 0;
+        Struct_140532ee0_str* str = (Struct_140532ee0_str*)&self->name;  // src: GUESS (medium) BSStr at +0x10
+        str->chars = 0;
+        str->length = 0;
         self->immediate = flag;
         BSString_Set_0d710(str, src, 0);  // BSString::Set(str, src, 0)
     } catch (...) {

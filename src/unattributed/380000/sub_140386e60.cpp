@@ -5,7 +5,7 @@
 namespace {
 // Struct_140386e60_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140386e60_holder {
-    long long unk00;                    // 00
+    long long allocation;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
 };
 static_assert(sizeof(Struct_140386e60_holder) == 0x10, "Struct_140386e60_holder layout");
@@ -13,13 +13,13 @@ static_assert(sizeof(Struct_140386e60_holder) == 0x10, "Struct_140386e60_holder 
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 extern "C" __int64 sub_140386e60(Struct_140386e60_holder* holder /* src: GUESS (low) */) {
-    __int64 ptr = holder->unk00;  // src: GUESS (medium) pointer slot released below
+    __int64 ptr = holder->allocation;  // src: GUESS (medium) pointer slot released below
     s64 ret = 0;  // src: GUESS (high) always returns 0
     if (ptr) {
         // free the 0x60-byte block, then clear the slot
         operator_delete_sized((void*)ptr, 0x60u);
         ret = 0;
-        holder->unk00 = 0;
+        holder->allocation = 0;
     } else {
         ret = 0;
     }

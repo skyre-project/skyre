@@ -31,9 +31,9 @@ namespace {
 // Struct_1409b51f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b51f0_self {
     unsigned char _pad_0[0xE0];
-    unsigned char unkE0[0x8];           // E0  src: SHAPE (embedded object: address only)
-    unsigned char unkE8[0x28];          // E8  src: SHAPE (embedded object: address only)
-    unsigned char unk110[0x8];          // 110  src: SHAPE (embedded object: address only)
+    unsigned char outerMap[0x8];           // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char outerTable[0x28];          // E8  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char lock[0x8];          // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b51f0_self) == 0x118, "Struct_1409b51f0_self layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_1409b51f0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409b51f0_p {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char innerMap[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b51f0_p) == 0x18, "Struct_1409b51f0_p layout");
 }
@@ -185,11 +185,11 @@ extern "C" void sub_1409b51f0(Struct_1409b51f0_self* self, int tableKey /* src: 
     *tlsSlot = 0x18;
 
     {
-        SpinLockGuard lockGuard((unsigned*)&self->unk110);  // src: GUESS (high) RAII lock on self+0x110
+        SpinLockGuard lockGuard((unsigned*)&self->lock);  // src: GUESS (high) RAII lock on self+0x110
         OuterPtr outer;  // src: GUESS (high) owning ref to outer node
         int key = tableKey;  // src: GUESS (medium) lookup key copy
 
-        if (!BSTHashMap_Lookup_b7790((char*)&self->unkE0, &key, (volatile long**)&outer.p) || !outer.p) {
+        if (!BSTHashMap_Lookup_b7790((char*)&self->outerMap, &key, (volatile long**)&outer.p) || !outer.p) {
             unsigned oldTag2 = *tlsSlot;  // src: GUESS (high) saved tag for the inner allocation
             *tlsSlot = 0x18;
 
@@ -215,12 +215,12 @@ extern "C" void sub_1409b51f0(Struct_1409b51f0_self* self, int tableKey /* src: 
             }
 
             char dummy;  // src: GUESS (low) unused out-parameter
-            BSTScatterTable_Insert_b68a0((char*)&self->unkE8, &key, (volatile long**)&outer.p, &dummy);
+            BSTScatterTable_Insert_b68a0((char*)&self->outerTable, &key, (volatile long**)&outer.p, &dummy);
             *tlsSlot = oldTag2;
         }
 
         InnerPtr inner(new InnerNode(valueA, valueB));  // src: GUESS (high) owning ref to new inner node
-        BSScatterTable_Insert_b64f0((char*)((Struct_1409b51f0_p*)outer.p)->unk10, &subKey, (volatile long**)&inner.p);
+        BSScatterTable_Insert_b64f0((char*)((Struct_1409b51f0_p*)outer.p)->innerMap, &subKey, (volatile long**)&inner.p);
     }
 
     *tlsSlot = oldTag1;

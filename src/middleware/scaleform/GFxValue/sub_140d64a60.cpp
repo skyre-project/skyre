@@ -49,9 +49,10 @@ static_assert(sizeof(Struct_140d64a60_a2_unk18) == 0x30, "Struct_140d64a60_a2_un
 
 namespace {
 // Struct_140d64a60_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxLoadProcess at the same offsets
 struct Struct_140d64a60_a2 {
     unsigned char _pad_0[0x18];
-    Struct_140d64a60_a2_unk18* unk18;  // 18
+    Struct_140d64a60_a2_unk18* pLoadStates;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x18];
     GFxMovieDataDef__LoadTaskData* loadData;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x8];
@@ -163,7 +164,7 @@ extern "C" void sub_140d64a60(unsigned* spriteDef /* src: GUESS (medium) */, Str
             unsigned tag = GFxStream_OpenTag_782e0(s, tagFields);
             unsigned long long name;
             GString_ctor_fc860(&name, ((GString__DataDesc*)(loader->loadData->FileURL & ~3ULL))->Data);
-            void* sink = loader->unk18->unk28;
+            void* sink = loader->pLoadStates->unk28;
             if (sink) {
                 unsigned r3 = tagFields[3], r2 = tagFields[2], r1 = tagFields[1], r0 = tagFields[0];
                 TagRec rec;

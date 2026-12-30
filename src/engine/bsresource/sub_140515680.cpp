@@ -12,7 +12,7 @@ struct Struct_140515680_lockObj {
     unsigned char _pad_0[0xC];
     int lockWord;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char stream[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140515680_lockObj) == 0x28, "Struct_140515680_lockObj layout");
 }
@@ -38,7 +38,7 @@ L_retry:  // somebody else changed the word meanwhile: from the start
             lockState = lockWord & 0x70000000;
             if (lockWord != 1)
                 break;
-            BSTSmartPointer_CompareExchange_51e20(&lockObj->unk20, &lockObj->unk20, &refPtr);
+            BSTSmartPointer_CompareExchange_51e20(&lockObj->stream, &lockObj->stream, &refPtr);
             if (refPtr) {
                 prevWord = _InterlockedCompareExchange((volatile long*)&lockObj->lockWord, 0x20000001, 1);
                 lockWord = prevWord;
@@ -69,7 +69,7 @@ L_retry:  // somebody else changed the word meanwhile: from the start
         lockWord = lockObj->lockWord;
     }
     if (lockState == 0x50000000) {
-        BSTSmartPointer_CompareExchange_51e20(&lockObj->unk20, &lockObj->unk20, &refPtr);
+        BSTSmartPointer_CompareExchange_51e20(&lockObj->stream, &lockObj->stream, &refPtr);
         if (!refPtr)
             return 1;
         prevWord = _InterlockedCompareExchange((volatile long*)&lockObj->lockWord, (lockWord & 0x7FFFFFF) | 0x20000000, lockWord);

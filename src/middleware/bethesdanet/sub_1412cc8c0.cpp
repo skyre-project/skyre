@@ -11,8 +11,8 @@ namespace {
 // Struct_1412cc8c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412cc8c0_a1 {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;           // 18
-    unsigned int unk20;                 // 20
+    unsigned long long requestId;           // 18  src: GUESS (medium)
+    unsigned int status;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1412cc8c0_a1) == 0x28, "Struct_1412cc8c0_a1 layout");
@@ -144,12 +144,12 @@ extern "C" bool sub_1412cc8c0(Struct_1412cc8c0_a1* self /* src: GUESS (medium) *
             bool not_inline = (fn_ptr != call_res.func_storage);
             (*(void (**)(char*, bool))(*(uint64_t*)fn_ptr + 0x20))(fn_ptr, not_inline);
         }
-        self->unk20 = 0x2F;
+        self->status = 0x2F;
         BSPlatform_BSAsyncRequestMap_SetRequestName((void*)handle, "bnet::Mods::ListCategories", 0, 0);
     } else {
-        self->unk20 = 2;
+        self->status = 2;
     }
 
-    self->unk18 = handle;
+    self->requestId = handle;
     return handle != 0xFFFFFFFFFFFFFFFFULL;
 }

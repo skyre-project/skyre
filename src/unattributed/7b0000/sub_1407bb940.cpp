@@ -7,7 +7,7 @@ namespace {
 // Struct_1407bb940_elem_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407bb940_elem_2 {
     unsigned char _pad_0[0x24];
-    unsigned char unk24[0x4];  // 24  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x4];  // 24  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407bb940_elem_2) == 0x28, "Struct_1407bb940_elem_2 layout");
 }
@@ -65,7 +65,7 @@ extern "C" bool sub_1407bb940(Opaque_1407bb940_arr* arr, unsigned newCount /* sr
                 *(unsigned long long*)elem->unk04 = 0;
                 *(unsigned long long*)elem->unk0C = 0;
                 elem->unk14 = 0;
-                elem = (Struct_1407bb940_elem*)((Struct_1407bb940_elem_2*)elem)->unk24;
+                elem = (Struct_1407bb940_elem*)((Struct_1407bb940_elem_2*)elem)->nextRecord;
             } while (--k);
         }
     }

@@ -246,8 +246,8 @@ namespace {
 // Struct_140ec89c0_DAT_14331b4c0: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ec89c0_DAT_14331b4c0 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x1C];          // 10
-    int unk2C;                          // 2C
+    unsigned char tree[0x1C];          // 10  src: GUESS (medium)
+    int treeDepth;                          // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec89c0_DAT_14331b4c0) == 0x30, "Struct_140ec89c0_DAT_14331b4c0 layout");
 }
@@ -256,7 +256,7 @@ namespace {
 // Struct_140ec89c0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ec89c0_node {
     unsigned char _pad_0[0x3FC];
-    unsigned int unk3FC;  // 3FC
+    unsigned int entryCount;  // 3FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec89c0_node) == 0x400, "Struct_140ec89c0_node layout");
 }
@@ -620,13 +620,13 @@ void BSResource::InitEntryDB() {
 bool BSResource::FindRecordAndBuildStream(BPlusTreeCursorState* cursor /* src: GUESS (medium) */, Struct_140ec9c20* key /* src: GUESS (low) */, void** stream /* src: GUESS (low) */) {
     SKD_FN(140ec89c0);
     // sub_140ecb020 is BSResource::BPlusTree::FindWithCursor
-    if (!BSResource_BPlusTree_FindWithCursor(((Struct_140ec89c0_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->unk10, cursor, key)) return false;
-    int depth = ((Struct_140ec89c0_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->unk2C;  // src: GUESS (medium) tree depth from global
+    if (!BSResource_BPlusTree_FindWithCursor(((Struct_140ec89c0_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->tree, cursor, key)) return false;
+    int depth = ((Struct_140ec89c0_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->treeDepth;  // src: GUESS (medium) tree depth from global
     if (cursor->entryIndex != depth) return false;
     unsigned lastLevel = depth - 1;  // src: GUESS (medium) index of deepest level
     Struct_140ec89c0_node* node = (Struct_140ec89c0_node*)(F_(char*, cursor, 0x10 * (unsigned long long)lastLevel));  // src: GUESS (medium) node at deepest level
     unsigned slot = F_(unsigned, cursor, 4 * (unsigned long long)lastLevel + 0x80);  // src: GUESS (medium) slot id at that level
-    if (slot >= (node->unk3FC & 0x7fffffffu)) return false;
+    if (slot >= (node->entryCount & 0x7fffffffu)) return false;
     Struct_140ec8d00* record = (Struct_140ec8d00*)(F_(char*, node, 8 * (unsigned long long)slot));  // src: GUESS (medium) validated record
     cursor->currentPage = record;
     int status;  // sub_140ec87d0 stores a dword status through r9 // src: GUESS (low)

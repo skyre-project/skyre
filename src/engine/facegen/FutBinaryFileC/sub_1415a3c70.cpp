@@ -5,8 +5,8 @@ namespace {
 // Struct_1415a3c70_vec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415a3c70_vec {
     long long buffer;                    // 00  src: GUESS (low)
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long end;                    // 08  src: GUESS (medium)
+    long long capacityEnd;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415a3c70_vec) == 0x18, "Struct_1415a3c70_vec layout");
 }
@@ -17,7 +17,7 @@ extern "C" void sub_1415a3c70(Struct_1415a3c70_vec* vec /* src: GUESS (medium) *
     char* buf = (char*)vec->buffer;  // src: GUESS (medium)
     if (buf) {
         // Capacity in bytes: (end - begin) of 2-byte elements, doubled.
-        unsigned long long allocBytes = 2 * ((vec->unk10 - (long long)buf) >> 1);  // src: GUESS (low)
+        unsigned long long allocBytes = 2 * ((vec->capacityEnd - (long long)buf) >> 1);  // src: GUESS (low)
         if (allocBytes >= 0x1000) {
             // Large blocks store the original allocation pointer just before the user buffer.
             char* allocBase = *(char**)(buf - 8);  // src: GUESS (medium)
@@ -29,7 +29,7 @@ extern "C" void sub_1415a3c70(Struct_1415a3c70_vec* vec /* src: GUESS (medium) *
         }
         operator_delete_sized(buf);
         vec->buffer = 0;
-        vec->unk08 = 0;
-        vec->unk10 = 0;
+        vec->end = 0;
+        vec->capacityEnd = 0;
     }
 }

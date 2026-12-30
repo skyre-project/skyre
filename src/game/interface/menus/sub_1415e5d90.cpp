@@ -10,7 +10,7 @@ namespace {
 // Struct_1415e5d90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e5d90_self {
     unsigned char _pad_0[0x78];
-    Struct_1415e5d90_obj* unk78;  // 78
+    Struct_1415e5d90_obj* sizerHolder;  // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e5d90_self) == 0x80, "Struct_1415e5d90_self layout");
 }
@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_1415e5d90_vtbl) == 0xA0, "Struct_1415e5d90_vtbl layo
 extern "C" char DAT_141b5a398[];
 
 extern "C" long long sub_1415e5d90(Struct_1415e5d90_self* self /* src: GUESS (medium) */, long long unusedArg /* src: GUESS (low) */, long long arg /* src: GUESS (low) */) {
-    void*** obj = *(void****)self->unk78;  // src: GUESS (medium) object held at +0x78
+    void*** obj = *(void****)self->sizerHolder;  // src: GUESS (medium) object held at +0x78
     Struct_1415e5d90_vtbl* vtbl = (Struct_1415e5d90_vtbl*)*obj;  // src: GUESS (medium) vtable pointer of obj
     // Compare against the known vftable to pick the matching virtual slot.
     if (*obj == (void**)Sizing_mpBoxSizer_vftable)

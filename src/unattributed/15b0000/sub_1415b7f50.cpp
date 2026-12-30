@@ -7,7 +7,7 @@ namespace {
 // Struct_1415b7f50_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415b7f50_base_2 {
     unsigned char _pad_0[0x20000];
-    unsigned char unk20000[0x8];  // 20000  src: SHAPE (embedded object: address only)
+    unsigned char chainTable[0x8];  // 20000  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415b7f50_base_2) == 0x20008, "Struct_1415b7f50_base_2 layout");
 }
@@ -16,14 +16,14 @@ namespace {
 // Struct_1415b7f50_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415b7f50_base {
     unsigned char _pad_0[0x40000];
-    char* unk40000;                     // 40000
-    unsigned long long unk40008;        // 40008
-    char* unk40010;                     // 40010
+    char* windowEnd;                     // 40000  src: GUESS (medium)
+    unsigned long long windowBase;        // 40008  src: GUESS (medium)
+    char* dictBase;                     // 40010  src: GUESS (medium)
     unsigned char _pad_40018[0x8];
-    unsigned int unk40020;              // 40020
-    unsigned int unk40024;              // 40024
+    unsigned int dictLimit;              // 40020  src: GUESS (medium)
+    unsigned int lowLimit;              // 40024  src: GUESS (low)
     unsigned int unk40028;              // 40028
-    unsigned int unk4002C;              // 4002C
+    unsigned int compressionLevel;              // 4002C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415b7f50_base) == 0x40030, "Struct_1415b7f50_base layout");
 }
@@ -36,40 +36,40 @@ extern "C" char* LZ4HC_compress_generic(void*, char*, char*, int, unsigned int, 
 extern "C" char* sub_1415b7f50(Struct_1415b7f50_base* base /* src: GUESS (medium) */, char* src /* src: GUESS (medium) */, char* dst /* src: GUESS (low) */, int srcLen /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */, int param6 /* src: GUESS (low) */) {
     s64 len = srcLen;  // src: GUESS (medium)
     // First call: zero the 128 KiB window and seed the dictionary pointers.
-    if (base->unk40008 == 0) {
+    if (base->windowBase == 0) {
         crt_memset(base, 0, 0x20000);
-        crt_memset(((Struct_1415b7f50_base_2*)base)->unk20000, 0xff, 0x20000);
+        crt_memset(((Struct_1415b7f50_base_2*)base)->chainTable, 0xff, 0x20000);
         base->unk40028 = 0x10000;
-        *(char**)&base->unk40008 = src - 0x10000;
-        base->unk40010 = src - 0x10000;
-        base->unk40000 = src;
-        base->unk40020 = 0x10000;
-        base->unk40024 = 0x10000;
+        *(char**)&base->windowBase = src - 0x10000;
+        base->dictBase = src - 0x10000;
+        base->windowEnd = src;
+        base->dictLimit = 0x10000;
+        base->lowLimit = 0x10000;
     }
-    unsigned long long windowEnd = (unsigned long long)base->unk40000;  // src: GUESS (medium)
-    unsigned long long windowStart = base->unk40008;  // src: GUESS (medium)
+    unsigned long long windowEnd = (unsigned long long)base->windowEnd;  // src: GUESS (medium)
+    unsigned long long windowStart = base->windowBase;  // src: GUESS (medium)
     // Slide: flush the oldest part of the window once it grows past 2 GiB.
     // sub_1415b8480 is LZ4_loadDictHC (known name, comment only).
     if (windowEnd - windowStart > 0x80000000ULL) {
-        unsigned long long chunk = windowEnd - base->unk40020 - windowStart;  // src: GUESS (medium)
+        unsigned long long chunk = windowEnd - base->dictLimit - windowStart;  // src: GUESS (medium)
         if (chunk > 0x10000)
             chunk = 0x10000;
         LZ4_loadDictHC(base, windowEnd - chunk, chunk);
     }
-    if (src != base->unk40000)
+    if (src != base->windowEnd)
         LZ4HC_setExternalDict(base, src);
-    unsigned long long dictStart = (unsigned long long)base->unk40010;  // src: GUESS (medium)
+    unsigned long long dictStart = (unsigned long long)base->dictBase;  // src: GUESS (medium)
     char* end = src + len;  // src: GUESS (medium)
-    unsigned margin = base->unk40020;  // src: GUESS (low)
+    unsigned margin = base->dictLimit;  // src: GUESS (low)
     unsigned long long limit = dictStart + margin;  // src: GUESS (low)
     // Advance the dictionary start when the new input runs past the current dict region.
-    if ((unsigned long long)end > dictStart + base->unk40024 && (unsigned long long)src < limit) {
+    if ((unsigned long long)end > dictStart + base->lowLimit && (unsigned long long)src < limit) {
         if ((unsigned long long)end > limit)
             end = (char*)limit;
         unsigned newDictSize = (unsigned long long)end - dictStart;  // src: GUESS (low)
         if ((unsigned)(margin - newDictSize) < 4)
-            newDictSize = base->unk40020;
-        base->unk40024 = newDictSize;
+            newDictSize = base->dictLimit;
+        base->lowLimit = newDictSize;
     }
-    return LZ4HC_compress_generic(base, src, dst, srcLen, flags, base->unk4002C, param6);
+    return LZ4HC_compress_generic(base, src, dst, srcLen, flags, base->compressionLevel, param6);
 }

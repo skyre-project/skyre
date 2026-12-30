@@ -4,9 +4,9 @@
 namespace {
 // Struct_1407b1470_selfBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407b1470_selfBytes {
-    void* unk00;  // 00
+    void* buffer;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1407b1470_selfBytes) == 0x18, "Struct_1407b1470_selfBytes layout");
@@ -18,13 +18,13 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" long long sub_1407b1470(Struct_1407b1470_selfBytes* self /* src: GUESS (medium) */) {
     Struct_1407b1470_selfBytes* selfBytes = self;  // src: GUESS (medium) byte view for +0x10 slot offset
     try {
-        if (selfBytes->unk00) {
+        if (selfBytes->buffer) {
             // sub_140ce0ed0 is BSTArrayBase::FreeBuffer; it releases the buffer held in the first pointer field.
             BSTArrayHeapAllocator_Deallocate(self);
-            selfBytes->unk10 = 0;
-            BSTArrayBase_dtor_e0ca0(&selfBytes->unk10);
+            selfBytes->count = 0;
+            BSTArrayBase_dtor_e0ca0(&selfBytes->count);
         } else {
-            BSTArrayBase_dtor_e0ca0(&selfBytes->unk10);
+            BSTArrayBase_dtor_e0ca0(&selfBytes->count);
         }
     } catch (...) {
         throw;

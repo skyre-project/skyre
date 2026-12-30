@@ -18,8 +18,8 @@ namespace {
 struct Struct_140bbb270_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x30];
-    unsigned char unk38[0x38];          // 38  src: SHAPE (embedded object: address only)
-    float unk70;                        // 70
+    unsigned char name[0x38];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSPassByTargetTriggerModifier)
+    float movementDirection;                        // 70  src: GUESS (medium)
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_140bbb270_self) == 0x78, "Struct_140bbb270_self layout");
@@ -29,8 +29,8 @@ namespace {
 // Struct_140bbb3f0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bbb3f0_unk00 {
     unsigned char _pad_0[0x80];
-    void* unk80;                        // 80
-    void* unk88;                        // 88
+    void* eventQueue;                        // 80  src: GUESS (medium)
+    void* position;                        // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bbb3f0_unk00) == 0x90, "Struct_140bbb3f0_unk00 layout");
 }
@@ -39,9 +39,9 @@ namespace {
 // Struct_140bbb3f0_map: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbb3f0_map {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* idArray;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char idLookup[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bbb3f0_map) == 0x28, "Struct_140bbb3f0_map layout");
 }
@@ -126,14 +126,14 @@ BSPassByTargetTriggerModifier* BSPassByTargetTriggerModifier::Construct_140bbb27
     // first vtable is the base class; it is overwritten by the derived one below
     self->unk00 = hkbNode_vftable;
     this->userData = 0;
-    hkStringPtr_ctor_a76c0((char*)&self->unk38);  // src: GUESS (low)
+    hkStringPtr_ctor_a76c0((char*)&self->name);  // src: GUESS (low)
     this->id = 0xffff;
     this->cloneState = 0;
     *(char*)&this->enable = 1;
     self->unk00 = BSPassByTargetTriggerModifier_vftable;
     _mm_store_ps((float*)this->targetPosition, _mm_setzero_ps());
     *(int32_t*)&this->radius = 0;
-    _mm_store_ps(&self->unk70, _mm_setzero_ps());
+    _mm_store_ps(&self->movementDirection, _mm_setzero_ps());
     this->triggerEventId = -1;
     this->triggerEventPayload = nullptr;
     // sets bit 0 of the flags word at +0x30 after the sub-object ctor has run
@@ -183,7 +183,7 @@ void BSPassByTargetTriggerModifier::modify_140bbb3f0(Struct_140bbb3f0* ctx /* sr
             ((void (*)(Provider*, void*))(*(BSIPassByTargetTriggerModifierSingleton_vtbl**)prov)->GetInfoImpl)(prov, &this->targetPosition[0]);
             prov = *(Provider**)BSIPassByTargetTriggerModifierSingleton_pInstanceS;
         }
-        __m128 toTarget = _mm_sub_ps(*(__m128*)&this->targetPosition, *(__m128*)((Struct_140bbb3f0_unk00*)ctx->unk00)->unk88);  // src: GUESS (medium)
+        __m128 toTarget = _mm_sub_ps(*(__m128*)&this->targetPosition, *(__m128*)((Struct_140bbb3f0_unk00*)ctx->unk00)->position);  // src: GUESS (medium)
         __m128 sq = _mm_mul_ps(toTarget, toTarget);  // src: GUESS (medium)
         float lenSq = Dot3(sq);  // src: GUESS (medium)
         __m128 inv = RsqrtNR(_mm_set_ss(lenSq));  // src: GUESS (medium)
@@ -200,7 +200,7 @@ void BSPassByTargetTriggerModifier::modify_140bbb3f0(Struct_140bbb3f0* ctx /* sr
             bool passed = !(dot >= 0.0f);  // src: GUESS (high)
             if (passed && !this->targetPassed && this->triggerEventId != -1) {
                 EventQueue* q = (EventQueue*)ctx->unk18;  // src: GUESS (medium)
-                if (!q) q = (EventQueue*)((Struct_140bbb3f0_unk00*)ctx->unk00)->unk80;
+                if (!q) q = (EventQueue*)((Struct_140bbb3f0_unk00*)ctx->unk00)->eventQueue;
                 Struct_140bbb3f0_map* map = q->idMap;  // src: GUESS (medium)
                 EventRec rec;  // src: GUESS (medium)
                 long long id = this->triggerEventId;  // src: GUESS (low)
@@ -208,9 +208,9 @@ void BSPassByTargetTriggerModifier::modify_140bbb3f0(Struct_140bbb3f0* ctx /* sr
                 rec.sender = this;
                 if (map) {
                     if (q->useArray) {
-                        if ((int)id >= 0) id = ((int*)map->unk10)[id];
+                        if ((int)id >= 0) id = ((int*)map->idArray)[id];
                     } else if ((int)id >= 0) {
-                        id = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&map->unk20, (int)id + 1, -1);
+                        id = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&map->idLookup, (int)id + 1, -1);
                     }
                 }
                 rec.id = id;

@@ -16,14 +16,14 @@ namespace {
 // Struct_140182fb0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140182fb0_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char parents[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ExtraActivateRef)
 };
 static_assert(sizeof(Struct_140182fb0_self) == 0x18, "Struct_140182fb0_self layout");
 }
 namespace {
 // Struct_140182fb0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140182fb0_node {
-    long long unk00;                    // 00
+    long long record;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140182fb0_node) == 0x10, "Struct_140182fb0_node layout");
@@ -64,14 +64,14 @@ namespace {
 // Struct_140183020_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140183020_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char parents[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ExtraActivateRef)
 };
 static_assert(sizeof(Struct_140183020_self) == 0x18, "Struct_140183020_self layout");
 }
 namespace {
 // Struct_140183020_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140183020_node {
-    void* unk00;                        // 00
+    void* record;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140183020_node) == 0x10, "Struct_140183020_node layout");
@@ -113,9 +113,9 @@ int* ExtraActivateRef::GetData(TESObjectREFR* apRef /* name src: FO4_PDB */) {
     if (apRef) {
         int recordId[2];  // src: GUESS (medium) -- id filled in by sub_1402f60c0
         apRef->GetHandle((unsigned*)recordId);
-        Struct_140182fb0_node* node = (Struct_140182fb0_node*)((Struct_140182fb0_self*)self)->unk10;  // src: GUESS (medium) -- list head node
-        while (node && (node->next != 0 || node->unk00 != 0)) {
-            int* record = (int*)node->unk00;  // src: GUESS (medium) -- record pointer from node
+        Struct_140182fb0_node* node = (Struct_140182fb0_node*)((Struct_140182fb0_self*)self)->parents;  // src: GUESS (medium) -- list head node
+        while (node && (node->next != 0 || node->record != 0)) {
+            int* record = (int*)node->record;  // src: GUESS (medium) -- record pointer from node
             node = (Struct_140182fb0_node*)node->next;
             if (*record == recordId[0]) return record;
         }
@@ -230,15 +230,15 @@ unsigned* ExtraActivateRef::GetData_140183020(TESObjectREFR* ref /* src: GUESS (
     if (!ref)
         return 0;
     ref->GetHandle(&handle);
-    node = (Struct_140183020_node*)&self->unk10;
+    node = (Struct_140183020_node*)&self->parents;
     if (!node)
         return 0;
     do {
         next = (Struct_140183020_node*)node->next;
-        if (!next && !node->unk00)
+        if (!next && !node->record)
             break;
-        if (*(unsigned*)node->unk00 == handle)
-            return (unsigned*)node->unk00;
+        if (*(unsigned*)node->record == handle)
+            return (unsigned*)node->record;
         node = next;
     } while (next);
     return 0;

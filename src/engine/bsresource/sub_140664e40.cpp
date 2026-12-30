@@ -7,7 +7,7 @@
 namespace {
 // Struct_140664e40_tail: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140664e40_tail {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140664e40_tail) == 0x8, "Struct_140664e40_tail layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_140664e40_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140664e40_slot {
     unsigned char _pad_0[0x10];
-    void** unk10;  // 10
+    void** tail;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140664e40_slot) == 0x18, "Struct_140664e40_slot layout");
 }
@@ -31,9 +31,9 @@ extern "C" void sub_140664e40(char* table /* src: GUESS (medium) */, char* node 
         Sleep(0);
     }
     _mm_mfence();
-    Struct_140664e40_tail* tail = (Struct_140664e40_tail*)slot->unk10;  // src: GUESS (high)
-    tail->unk00 = node;
-    *(char**)&slot->unk10 = node + 0x18;
+    Struct_140664e40_tail* tail = (Struct_140664e40_tail*)slot->tail;  // src: GUESS (high)
+    tail->next = node;
+    *(char**)&slot->tail = node + 0x18;
     *lock = 0;  // release
     _mm_mfence();
 }

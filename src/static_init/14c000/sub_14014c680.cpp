@@ -6,7 +6,7 @@ namespace {
 // Struct_14014c680_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14014c680_p {
     void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char fullName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14014c680_p) == 0x10, "Struct_14014c680_p layout");
 }
@@ -18,7 +18,7 @@ extern "C" char DAT_1417df548[];
 // BaseFormComponent-derived ctor: set TESFullName vptr, construct base at +8, set BaseFormComponent vptr, return it.
 extern "C" void* sub_14014c680(Struct_14014c680_p* p) {
     p->unk00 = TESFullName_vftable;
-    ((void (*)(void*))&BSFixedString_Release)((char*)&p->unk08);
+    ((void (*)(void*))&BSFixedString_Release)((char*)&p->fullName);
     p->unk00 = BaseFormComponent_vftable;
     return BaseFormComponent_vftable;
 }

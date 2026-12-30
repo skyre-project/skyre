@@ -4,11 +4,11 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140ad97d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140ad97d0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkbWorld, field names from there)
 struct Struct_140ad97d0_a1 {
     unsigned char _pad_0[0x30];
     unsigned char unk30[0xC];           // 30  src: SHAPE (embedded object: address only)
-    unsigned int unk3C;                 // 3C
+    unsigned int listenerCapacity;                 // 3C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad97d0_a1) == 0x40, "Struct_140ad97d0_a1 layout");
 }
@@ -26,7 +26,7 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 }  // namespace
 extern "C" __int64 sub_140ad97d0(Struct_140ad97d0_a1* self, __int64 listener) {
     ArrData* unk30 = (ArrData*)&self->unk30;
-    if (unk30->count == (int)(self->unk3C & 0x3FFFFFFF)) {
+    if (unk30->count == (int)(self->listenerCapacity & 0x3FFFFFFF)) {
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, unk30, 8);
     }
     void** result = unk30->data;

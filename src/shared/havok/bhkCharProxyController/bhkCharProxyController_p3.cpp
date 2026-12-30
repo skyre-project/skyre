@@ -13,7 +13,7 @@ namespace {
 // Struct_141098210_slotArray: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141098210_slotArray {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18
+    unsigned char refCount[0x8];  // 18  src: GUESS (medium)
 };
 }
 
@@ -21,7 +21,7 @@ namespace {
 // Struct_141098210_newEntry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141098210_newEntry {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18
+    unsigned char refCount[0x8];  // 18  src: GUESS (medium)
 };
 }
 
@@ -29,8 +29,8 @@ namespace {
 // Struct_141098210_slotPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141098210_slotPtr {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // +10
-    unsigned char unk18[0x8];  // 18
+    unsigned char refCounted[0x8];  // +10  src: GUESS (low)
+    unsigned char refCount[0x8];  // 18  src: GUESS (medium)
 };
 }
 namespace {
@@ -109,7 +109,7 @@ unsigned long bhkCharProxyController::GetProxies(void* slotOwner__p) {
             do {
                 if (*(char**)slotArray) {
                     heldObj = *(char**)slotArray + 0x10;
-                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_141098210_slotArray*)(*(char**)slotArray))->unk18[0], -1) == 1)
+                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_141098210_slotArray*)(*(char**)slotArray))->refCount[0], -1) == 1)
                         ((NiRefObject*)heldObj)->DeleteThis();
                 }
                 slotArray += 8;
@@ -131,11 +131,11 @@ unsigned long bhkCharProxyController::GetProxies(void* slotOwner__p) {
         oldEntry = *slotPtr;
         if (oldEntry != newEntry) {
             if (newEntry)
-                _InterlockedIncrement((volatile long*)&((Struct_141098210_newEntry*)newEntry)->unk18[0]);
+                _InterlockedIncrement((volatile long*)&((Struct_141098210_newEntry*)newEntry)->refCount[0]);
             *slotPtr = newEntry;
             if (oldEntry) {
-                oldHeldObj = (char*)&((Struct_141098210_slotPtr*)oldEntry)->unk10[0];
-                if (_InterlockedExchangeAdd((volatile long*)&((Struct_141098210_slotPtr*)oldEntry)->unk18[0], -1) == 1)
+                oldHeldObj = (char*)&((Struct_141098210_slotPtr*)oldEntry)->refCounted[0];
+                if (_InterlockedExchangeAdd((volatile long*)&((Struct_141098210_slotPtr*)oldEntry)->refCount[0], -1) == 1)
                     ((NiRefObject*)oldHeldObj)->DeleteThis();
             }
         }

@@ -5,7 +5,7 @@ namespace {
 // Struct_1411d5750_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d5750_entries {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char location[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411d5750_entries) == 0x10, "Struct_1411d5750_entries layout");
 }
@@ -16,7 +16,7 @@ struct Struct_1411d5750_self {
     unsigned char _pad_0[0x8];
     void* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1411d5750_self) == 0x20, "Struct_1411d5750_self layout");
@@ -30,10 +30,10 @@ extern "C" void sub_1411d5750(Struct_1411d5750_self* self /* src: GUESS (low) */
     try {
         // array of 0x40-byte entries at +0x8; header lacks these fields, so kept as raw bytes
         Struct_1411d5750_entries* entries = (Struct_1411d5750_entries*)self->entries;  // src: GUESS (medium)
-        unsigned* entryCount = &self->unk18;  // src: GUESS (medium)
+        unsigned* entryCount = &self->count;  // src: GUESS (medium)
         if (entries) {
             if (*entryCount) {
-                char* entry = (char*)&entries->unk08;  // src: GUESS (medium)
+                char* entry = (char*)&entries->location;  // src: GUESS (medium)
                 unsigned long long remaining = *entryCount;  // src: GUESS (high)
                 do {
                     BSPathingLocation_dtor_b6ab0(entry);
@@ -42,7 +42,7 @@ extern "C" void sub_1411d5750(Struct_1411d5750_self* self /* src: GUESS (low) */
                 } while (remaining);
             }
             BSScrapArrayAllocator_Deallocate(self);
-            self->unk18 = 0;
+            self->count = 0;
         }
     } catch (...) {
         throw;

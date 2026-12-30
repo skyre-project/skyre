@@ -60,7 +60,7 @@ extern "C" char* sub_14135d370(Struct_14134b2f0* self, unsigned long long* sessi
     self->unk00 = bnet_Mods_ListCollectionRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->jsonWriter);
     self->callback = callback[0];
-    self->callbackControl = callback[1];
+    self->callbackDeleter = callback[1];
     callback[0] = 0;
     callback[1] = 0;
     self->unk23038 = 0;

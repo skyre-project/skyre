@@ -30,7 +30,7 @@ namespace {
 // Struct_140fb68d0_node2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fb68d0_node2 {
     unsigned char _pad_0[0x7C];
-    float unk7C;  // 7C
+    float worldTransform;  // 7C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb68d0_node2) == 0x80, "Struct_140fb68d0_node2 layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140fb68d0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fb68d0_this {
     unsigned char _pad_0[0xAC];
-    unsigned int unkAC;  // AC
+    unsigned int rotationZZ;  // AC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fb68d0_this) == 0xB0, "Struct_140fb68d0_this layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_140fb68d0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fb68d0_node {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x4];  // 7C  src: SHAPE (embedded object: address only)
+    unsigned char worldTransform[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb68d0_node) == 0x80, "Struct_140fb68d0_node layout");
 }
@@ -68,8 +68,8 @@ static_assert(sizeof(Struct_140fb6f90_targetNode) == 0x48, "Struct_140fb6f90_tar
 namespace {
 // Struct_140fb6f90_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fb6f90_bucket {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long clone;           // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb6f90_bucket) == 0x18, "Struct_140fb6f90_bucket layout");
@@ -393,7 +393,7 @@ void NiPSysPlanarCollider::UpdatePlane() {
             } else {
                 NiPSysColliderManager* sub30 = this->manager;
                 Struct_140fb68d0_node2* node2 = (Struct_140fb68d0_node2*)(*(char**)&sub30->target);
-                if (NiTransform_IsDifferent((const float*)&this->lastPSysTransform, &node2->unk7C)) {
+                if (NiTransform_IsDifferent((const float*)&this->lastPSysTransform, &node2->worldTransform)) {
                     needUpdate = true;
                 }
             }
@@ -407,7 +407,7 @@ void NiPSysPlanarCollider::UpdatePlane() {
         planePosition->z = g_HighProcessData_ctor_float_2;
         _mm_storeu_ps((float*)&this->rotation, _mm_loadu_ps((const float*)NiMatrix3_IDENTITY));
         _mm_storeu_ps(&this->rotation.entry[1][1], _mm_loadu_ps((const float*)g_Sun_Update_float));
-        ((Struct_140fb68d0_this*)this)->unkAC = (g_Sun_Update_float_2);
+        ((Struct_140fb68d0_this*)this)->rotationZZ = (g_Sun_Update_float_2);
 
         float v50_f = this->xAxis.x;
         float v54_f = this->xAxis.y;
@@ -439,11 +439,11 @@ void NiPSysPlanarCollider::UpdatePlane() {
         float extY = this->height;
 
         if (node) {
-            NiTransform nodeTrans = *(const NiTransform*)node->unk7C;
+            NiTransform nodeTrans = *(const NiTransform*)node->worldTransform;
             NiPSysColliderManager* sub30 = this->manager;
             Struct_140fb68d0_node* parent = (Struct_140fb68d0_node*)(*(char**)&sub30->target);
 
-            NiTransform parentTrans = *(const NiTransform*)parent->unk7C;
+            NiTransform parentTrans = *(const NiTransform*)parent->worldTransform;
             float invScale = 1.0f / parentTrans.m_fScale;
 
             NiTransform invParent;
@@ -534,12 +534,12 @@ unsigned long long NiPSysPlanarCollider::ProcessClone(char* table__p /* src: GUE
         unsigned long long bucketIdx = hash & (unsigned)(table->capacity - 1);  // src: GUESS (medium)
         Struct_140fb6f90_bucket* bucket = &((Struct_140fb6f90_bucket*)bucketArray)[bucketIdx];  // src: GUESS (medium)
         if (bucket->next) {
-            while (bucket->unk00 != (unsigned long long)this) {
+            while (bucket->key != (unsigned long long)this) {
                 bucket = (Struct_140fb6f90_bucket*)bucket->next;
                 if ((unsigned long long*)bucket == (unsigned long long*)table->sentinel)
                     goto LABEL_7;
             }
-            targetNode = (Struct_140fb6f90_targetNode*)bucket->unk08;
+            targetNode = (Struct_140fb6f90_targetNode*)bucket->clone;
         }
     }
 LABEL_7:
@@ -553,12 +553,12 @@ LABEL_7:
             bucket2 = &((Struct_140fb6f90_bucket*)buckets2)[bucketIdx2];
         }
         if (bucket2 && bucket2->next) {
-            while (bucket2->unk00 != colliderKey) {
+            while (bucket2->key != colliderKey) {
                 bucket2 = (Struct_140fb6f90_bucket*)bucket2->next;
                 if ((unsigned long long*)bucket2 == (unsigned long long*)table->sentinel)
                     goto LABEL_12;
             }
-            resolved = bucket2->unk08;
+            resolved = bucket2->clone;
         } else {
         LABEL_12:
             resolved = (unsigned long long)this->pkColliderObj;

@@ -84,11 +84,11 @@ namespace {
 // Struct_140833090_scorer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140833090_scorer {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float scoreMult;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;                        // 18
-    unsigned char unk20[0x8];           // 20
-    unsigned char unk28[0x8];           // 28
+    void* handler;                        // 18  src: GUESS (low)
+    unsigned char factorFunction[0x8];           // 20  src: GUESS (medium)
+    unsigned char scoreFunction[0x8];           // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140833090_scorer) == 0x30, "Struct_140833090_scorer layout");
 }
@@ -115,8 +115,8 @@ namespace {
 // Struct_14084da40_sharedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14084da40_sharedRef {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    char* handleRefObject;                        // 20  src: GUESS (low)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14084da40_sharedRef) == 0x30, "Struct_14084da40_sharedRef layout");
 }
@@ -379,7 +379,7 @@ float CombatMagicItemData::CalculateCost() {
 void CombatMagicItemData::AddEffect(char* target /* src: GUESS (medium) */, char* scorer /* src: GUESS (medium) */, float scale /* src: GUESS (medium) */) {
     SKD_FN(140833090);
     Struct_140833090_scorer* effectScorer = (Struct_140833090_scorer*)scorer;
-    float scorerFactor = (*(FunctionPointer<float(void*)>*)((char*)&effectScorer->unk20[0]))(this);  // src: GUESS (medium)
+    float scorerFactor = (*(FunctionPointer<float(void*)>*)((char*)&effectScorer->factorFunction[0]))(this);  // src: GUESS (medium)
     float scaled = scorerFactor * scale;  // src: GUESS (medium)
     float base;  // src: GUESS (medium)
     if (this->concentration) {
@@ -393,11 +393,11 @@ void CombatMagicItemData::AddEffect(char* target /* src: GUESS (medium) */, char
     if (!((form->data).flags & 0x600) && (form->data).taperDuration > 0.0f) {
         base += (form->data).taperDuration * (form->data).taperWeight * 0.5f;
     }
-    float weighted = (*(FunctionPointer<float(void*, void*, void*, float)>*)((char*)&effectScorer->unk28[0]))(this, target, scorer, base * scaled) * effectScorer->unk0C;  // src: GUESS (medium)
+    float weighted = (*(FunctionPointer<float(void*, void*, void*, float)>*)((char*)&effectScorer->scoreFunction[0]))(this, target, scorer, base * scaled) * effectScorer->scoreMult;  // src: GUESS (medium)
     const bool better = weighted > this->bestEffectScore;
     this->totalScore += weighted;
     // Only a strictly better candidate replaces the best slot, and only if the scorer has a handler.
-    if (better && effectScorer->unk18) {
+    if (better && effectScorer->handler) {
         this->bestEffectScore = weighted;
         *(char**)&this->bestEffect = target;
         this->bestEffectData = scorer;
@@ -457,16 +457,16 @@ CombatMagicItemData* CombatMagicItemData::DeletingDtor(unsigned int flags /* src
     SKD_FN(14084da40);
     Struct_14084da40_sharedRef* sharedRef = (Struct_14084da40_sharedRef*)this->target;  // src: GUESS (medium)
     if (sharedRef) {
-        volatile long* refCount = (volatile long*)&sharedRef->unk28;  // src: GUESS (medium)
+        volatile long* refCount = (volatile long*)&sharedRef->refCount;  // src: GUESS (medium)
         // Drop one reference; release the held object when the count reaches zero.
         if (((_InterlockedExchangeAdd(refCount, -1) - 1) & 0x3ff) == 0)
-            ((NiRefObject*)(&sharedRef->unk20))->DeleteThis();
+            ((NiRefObject*)(&sharedRef->handleRefObject))->DeleteThis();
     }
     sharedRef = (Struct_14084da40_sharedRef*)this->attacker;
     if (sharedRef) {
-        volatile long* refCount = (volatile long*)&sharedRef->unk28;  // src: GUESS (medium)
+        volatile long* refCount = (volatile long*)&sharedRef->refCount;  // src: GUESS (medium)
         if (((_InterlockedExchangeAdd(refCount, -1) - 1) & 0x3ff) == 0)
-            ((NiRefObject*)(&sharedRef->unk20))->DeleteThis();
+            ((NiRefObject*)(&sharedRef->handleRefObject))->DeleteThis();
     }
     // Reset the object's vtable to the base class table.
     *(void**)this = MagicItemTraversalFunctor_vftable;

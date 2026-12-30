@@ -17,7 +17,7 @@ namespace {
 // Struct_140a53320_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a53320_p {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a53320_p) == 0x10, "Struct_140a53320_p layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140a53320_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a53320_key {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a53320_key) == 0x10, "Struct_140a53320_key layout");
 }
@@ -153,13 +153,13 @@ extern "C" Variant* sub_140a53320(Variant* out /* src: GUESS (medium) */, TESObj
     RecPtr found;  // src: GUESS (medium)
     BSScript__IObjectHandlePolicy* strMgr = (BSScript__IObjectHandlePolicy*)((BSScript__IVirtualMachine*)self)->GetObjectHandlePolicy1();  // src: GUESS (medium)
     void* gfxStr = (void*)strMgr->GetHandleForObject(0x3C, name);  // src: GUESS (medium)
-    if (!((BSScript__IVirtualMachine*)self)->FindBoundObject((uint64_t)gfxStr, (const char*)(key->unk08), &found.p) &&
-        ((BSScript__IVirtualMachine*)self)->CreateObject2(&key->unk08, &found.p)) {
+    if (!((BSScript__IVirtualMachine*)self)->FindBoundObject((uint64_t)gfxStr, (const char*)(key->name), &found.p) &&
+        ((BSScript__IVirtualMachine*)self)->CreateObject2(&key->name, &found.p)) {
         if (found.p) {
             void** strMgr2 = (void**)((BSScript__IVirtualMachine*)self)->GetObjectHandlePolicy1();  // src: GUESS (medium)
             unsigned int index = 0;  // src: GUESS (low)
             Ptr36 subRef;  // src: GUESS (low)
-            RefObj* subObj = (RefObj*)((Struct_140a53320_p*)found.p)->unk08;  // src: GUESS (medium)
+            RefObj* subObj = (RefObj*)((Struct_140a53320_p*)found.p)->typeInfo;  // src: GUESS (medium)
             RefObj* subLocal = nullptr;  // src: GUESS (medium)
             if (subObj) {
                 subLocal = subObj;

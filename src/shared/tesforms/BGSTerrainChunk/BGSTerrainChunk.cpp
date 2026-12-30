@@ -77,9 +77,9 @@ namespace {
 // Struct_140510d90_chunkBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140510d90_chunkBase {
     unsigned char _pad_0[0x6C];
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    unsigned int unk74;                 // 74
+    float worldX;                        // 6C  src: GUESS (medium)
+    float worldY;                        // 70  src: GUESS (medium)
+    unsigned int worldZ;                 // 74  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140510d90_chunkBase) == 0x78, "Struct_140510d90_chunkBase layout");
 }
@@ -292,9 +292,9 @@ BGSTerrainChunk* BGSTerrainChunk::Construct(Opaque_140510d90_ownerPtr* ownerPtr 
 
         // Position is stored as cell coordinates shifted into fixed-point units.
         Struct_140510d90_chunkBase* chunkBase = (Struct_140510d90_chunkBase*)self->chunk;  // src: GUESS (medium)
-        chunkBase->unk6C = cellX << 12;
-        chunkBase->unk70 = cellY << 12;
-        chunkBase->unk74 = 0;
+        chunkBase->worldX = cellX << 12;
+        chunkBase->worldY = cellY << 12;
+        chunkBase->worldZ = 0;
 
         self->chunk->cullingMode = 1;
 

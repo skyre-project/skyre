@@ -8,7 +8,7 @@ namespace {
 // Struct_140dc0a60_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc0a60_p {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dc0a60_p) == 0x18, "Struct_140dc0a60_p layout");
@@ -18,7 +18,7 @@ namespace {
 // Struct_140dc0a60_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc0a60_q {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dc0a60_q) == 0x18, "Struct_140dc0a60_q layout");
@@ -46,9 +46,9 @@ extern "C" bool sub_140dc0a60(GASMouseCtorFunction* self, GASStringContext* stri
     if ((o.f & 2) == 0) {
         Struct_140dc0a60_p* p = (Struct_140dc0a60_p*)o.p;
         if (p) {
-            int unk10 = p->unk10;
+            int unk10 = p->refCount;
             if ((unk10 & 0x3ffffff) != 0) {
-                p->unk10 = unk10 - 1;
+                p->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)p);
             }
         }
@@ -58,9 +58,9 @@ extern "C" bool sub_140dc0a60(GASMouseCtorFunction* self, GASStringContext* stri
     if ((refFlags & 1) == 0) {
         Struct_140dc0a60_q* q = (Struct_140dc0a60_q*)o.q;
         if (q) {
-            int unk10 = q->unk10;
+            int unk10 = q->refCount;
             if ((unk10 & 0x3ffffff) != 0) {
-                q->unk10 = unk10 - 1;
+                q->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)q);
             }
         }

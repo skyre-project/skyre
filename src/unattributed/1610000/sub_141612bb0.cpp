@@ -9,9 +9,9 @@ namespace {
 // Struct_141612bb0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141612bb0_owner {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];           // 58
-    void* unk60;                        // 60
-    void* unk68;                        // 68
+    unsigned char entries[0x8];           // 58  src: GUESS (medium)
+    void* last;                        // 60  src: GUESS (medium)
+    void* capacityEnd;                        // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141612bb0_owner) == 0x70, "Struct_141612bb0_owner layout");
 }
@@ -41,12 +41,12 @@ extern "C" long long sub_141612bb0(Struct_141612bb0_owner* owner /* src: GUESS (
         // Virtual slot 0x70 of the new object; its return value is passed back to the caller.
         long long result = (*(long long (**)(void*))(*(char**)created + 0x70))(created);  // src: GUESS (low)
         // owner+0x60 is the vector end pointer, owner+0x68 the capacity end
-        char* end = (char*)owner->unk60;  // src: GUESS (medium)
+        char* end = (char*)owner->last;  // src: GUESS (medium)
         // Grow via Vector_InsertReallocate when the vector is full, otherwise append in place.
-        if ((char*)owner->unk68 == end)
-            return Vector_InsertReallocate((const void**)(&owner->unk58), end, &obj);
+        if ((char*)owner->capacityEnd == end)
+            return Vector_InsertReallocate((const void**)(&owner->entries), end, &obj);
         *(void**)end = created;
-        *(long long*)&owner->unk60 += 8;
+        *(long long*)&owner->last += 8;
         return result;
     } catch (...) {
         throw;

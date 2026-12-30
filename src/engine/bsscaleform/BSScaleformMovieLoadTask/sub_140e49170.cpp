@@ -35,7 +35,7 @@ namespace {
 struct Struct_140e49170_args {
     unsigned long long firstPos;           // 00  src: GUESS (low)
     unsigned long long secondPos;           // 08  src: GUESS (low)
-    unsigned long long unk10;           // 10
+    unsigned long long count;           // 10  src: GUESS (low)
     unsigned long long insertCount;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e49170_args) == 0x20, "Struct_140e49170_args layout");
@@ -116,7 +116,7 @@ extern "C" uint64_t sub_140e49170(Struct_140e51400* self /* src: GUESS (medium) 
         return result;
     }
     case 1: {
-        uint64_t count = args->unk10;
+        uint64_t count = args->count;
         uint64_t curLen = StyledText_GetTextLength(self->styledText);
         uint32_t maxChars = (self->maxLength);
         if (maxChars != 0 && curLen + count > (uint64_t)maxChars)
@@ -172,7 +172,7 @@ extern "C" uint64_t sub_140e49170(Struct_140e51400* self /* src: GUESS (medium) 
             if ((curLen + 1) + (cLo - cHi) > (uint64_t)(self->maxLength))
                 return result;
         }
-        result = insertText(self->styledText, &args->unk10, lo, 1, 0);
+        result = insertText(self->styledText, &args->count, lo, 1, 0);
         delPos = lo + 1;
         uint64_t endPos = hi + 1;
         delLen = endPos - delPos;
@@ -197,7 +197,7 @@ extern "C" uint64_t sub_140e49170(Struct_140e51400* self /* src: GUESS (medium) 
             if (remLen + args->insertCount > maxChars)
                 count = maxChars - remLen;
         }
-        result = insertText(self->styledText, (const void*)args->unk10, lo, count, 0);
+        result = insertText(self->styledText, (const void*)args->count, lo, count, 0);
         uint64_t endPos = hi + result;
         delPos = lo + result;
         delLen = endPos - delPos;
@@ -220,11 +220,11 @@ extern "C" uint64_t sub_140e49170(Struct_140e51400* self /* src: GUESS (medium) 
             uint64_t cLo = (lo < curLen) ? lo : curLen;
             uint64_t maxChars = (self->maxLength);
             uint64_t remLen = curLen + (cLo - cHi);
-            uint64_t addLen = StyledText_GetTextLength((void*)args->unk10);
+            uint64_t addLen = StyledText_GetTextLength((void*)args->count);
             if (remLen + addLen > maxChars)
                 maxIns = (uint64_t)(self->maxLength) - remLen;
         }
-        result = GFxStyledText_InsertStyledText(self->styledText, (GFxStyledText*)args->unk10, lo, maxIns);
+        result = GFxStyledText_InsertStyledText(self->styledText, (GFxStyledText*)args->count, lo, maxIns);
         uint64_t endPos = outOff + result;
         delPos = lo + result;
         delLen = endPos - delPos;

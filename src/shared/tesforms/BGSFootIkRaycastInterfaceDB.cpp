@@ -203,16 +203,16 @@ namespace {
 // Struct_14054aba0_record: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14054aba0_record {
     unsigned char _pad_0[0x2E];
-    signed char unk2E;  // 2E
+    signed char isKept;  // 2E  src: GUESS (low)
     unsigned char _pad_2F[0x1];
-    signed char unk30;  // 30
+    signed char isUpdated;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14054aba0_record) == 0x31, "Struct_14054aba0_record layout");
 }
 namespace {
 // Struct_14054aba0_cachedRaycastData_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14054aba0_cachedRaycastData_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char record[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x30];
 };
 static_assert(sizeof(Struct_14054aba0_cachedRaycastData_el) == 0x38, "Struct_14054aba0_cachedRaycastData_el layout");
@@ -466,8 +466,8 @@ void BGSFootIkRaycastInterfaceDB::ClearRecordFlags() {
     SKD_FN(14054aba0);
     // Walk every 0x38-byte record in the array at +0x40.
     for (unsigned i = 0; i < this->cachedRaycasts.size; i++) {  // src: GUESS (high)
-        Struct_14054aba0_record* record = (Struct_14054aba0_record*)((Struct_14054aba0_cachedRaycastData_el*)this->cachedRaycasts.items)[i].unk00;  // src: GUESS (medium)
+        Struct_14054aba0_record* record = (Struct_14054aba0_record*)((Struct_14054aba0_cachedRaycastData_el*)this->cachedRaycasts.items)[i].record;  // src: GUESS (medium)
         // Byte +0x2e gates whether the flag at +0x30 is cleared.
-        if (!record->unk2E) record->unk30 = 0;
+        if (!record->isKept) record->isUpdated = 0;
     }
 }

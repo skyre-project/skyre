@@ -96,7 +96,7 @@ namespace {
 // Struct_140683550_player: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140683550_player {
     unsigned char _pad_0[0xBEC];
-    unsigned char unkBEC;  // BEC
+    unsigned char playerFlags;  // BEC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140683550_player) == 0xBED, "Struct_140683550_player layout");
 }
@@ -111,7 +111,7 @@ namespace {
 struct Struct_140683550_criminalRef {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140683550_criminalRef) == 0x18, "Struct_140683550_criminalRef layout");
@@ -503,7 +503,7 @@ char Actor::MurderAlarm(TESForm* killer) {
     Actor* killerActor = (Actor*)(killer->formType == 0x3e ? ((char*)killer) : nullptr);  // src: GUESS (high)
     bool alarm = false;  // src: GUESS (medium)
     Struct_140683550_player* player = (Struct_140683550_player*)Player();  // src: GUESS (high)
-    if (killerActor && ((char*)killerActor) == *(char**)TESObjectREFR_pPlayerRefr && !(player->unkBEC & 4)) return 0;
+    if (killerActor && ((char*)killerActor) == *(char**)TESObjectREFR_pPlayerRefr && !(player->playerFlags & 4)) return 0;
     if (((char*)killer) == (char*)player) {
         bool check = true;  // src: GUESS (medium)
         if (this->IsInCombatantFaction()) {
@@ -560,7 +560,7 @@ char Actor::MurderAlarm(TESForm* killer) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&checkHandle, (char**)&criminalRef);
         bool valid = true;  // src: GUESS (medium)
         if (criminalRef) {
-            if ((criminalRef->unk10 & 0x820) != 0 || ((IsDeadFn)((void**)criminalRef->unk00)[0x4c8 / 8])((char*)criminalRef, true))
+            if ((criminalRef->formFlags & 0x820) != 0 || ((IsDeadFn)((void**)criminalRef->unk00)[0x4c8 / 8])((char*)criminalRef, true))
                 valid = false;
         }
         RefRelease((char*)criminalRef);

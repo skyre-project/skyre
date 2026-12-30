@@ -4,7 +4,7 @@ namespace {
 // Struct_140128090_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140128090_p {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char menuTexture[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
     long long unk20;                    // 20
@@ -19,7 +19,7 @@ extern "C" void* sub_140128090(void* self /* src: GUESS (medium) */) {
   Struct_140128090_p* p = (Struct_140128090_p*)self;
   if (!((char*)p)[0xC]) {
     p->unk18 = 0;
-    ReleaseMenuTexture((void**)&p->unk10);
+    ReleaseMenuTexture((void**)&p->menuTexture);
     p->unk20 = 0;
   }
   operator_delete_sized(self, 0x28);

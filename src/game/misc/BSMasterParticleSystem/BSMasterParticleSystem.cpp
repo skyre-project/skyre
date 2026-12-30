@@ -32,7 +32,7 @@ struct Struct_140ff0b10_particleArray {
 namespace {
 // Struct_140ffb260_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ffb260_unk00 {
-    unsigned long long unk00;  // 00
+    unsigned long long particle;  // 00  src: GUESS (medium)
 };
 }
 
@@ -48,8 +48,8 @@ static_assert(sizeof(Struct_140ffb520_b) == 0x18, "Struct_140ffb520_b layout");
 namespace {
 // Struct_140ffb260_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ffb260_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
@@ -190,17 +190,17 @@ struct TagScope_140ffbf00 {
 namespace {
 // Struct_140ffc290_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ffc290_ctx {
-    void* unk00;  // 00
+    void* particleNodes;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ffc290_ctx) == 0x8, "Struct_140ffc290_ctx layout");
 }
 namespace {
 // Struct_140ffc290_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ffc290_holder {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned unk10;  // 10
+    unsigned count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ffc290_holder) == 0x18, "Struct_140ffc290_holder layout");
 }
@@ -254,7 +254,7 @@ char BSMasterParticleSystem::LinkObject_140ffb260(NiStream* kStream /* name src:
         unsigned oldCount = arr->count;  // src: GUESS (medium) current element count
         // grow storage only when the requested count is larger than capacity
         if ((unsigned)tmp == oldCount ||
-            (tmp = arr->unk08, (unsigned)count <= (unsigned)tmp) ||
+            (tmp = arr->capacity, (unsigned)count <= (unsigned)tmp) ||
             ((unsigned)tmp ? (tmp = BSTArrayHeapAllocator_Reallocate((void**)arr, count, oldCount, 0, 0, 8))
                            : (tmp = BSTArrayHeapAllocator_Allocate((void**)arr, count, 8)),
              (char)tmp)) {
@@ -264,7 +264,7 @@ char BSMasterParticleSystem::LinkObject_140ffb260(NiStream* kStream /* name src:
             do {
                 tmp = (unsigned long long)NiStream_GetObjectFromLinkID(kStream);
                 offset += 8;
-                ((Struct_140ffb260_unk00*)((char*)arr->unk00 + offset))[-1].unk00 = tmp;
+                ((Struct_140ffb260_unk00*)((char*)arr->entries + offset))[-1].particle = tmp;
                 --count;
             } while (count);
         }
@@ -615,13 +615,13 @@ unsigned BSMasterParticleSystem::RegisterParticleNodesRecursive(void* ctx__p) {
         if (this) {
             // virtual 0x80 predicate: decides whether this node is registered
             if (this->AsParticlesGeom()) {
-                Struct_140ffc290_holder* holder = (Struct_140ffc290_holder*)ctx->unk00;  // src: GUESS (medium) -- owner of the registration array
+                Struct_140ffc290_holder* holder = (Struct_140ffc290_holder*)ctx->particleNodes;  // src: GUESS (medium) -- owner of the registration array
                 Functor allocFunctor;  // src: GUESS (medium) -- allocator functor passed to ReserveSlot
                 allocFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                 allocFunctor.owner = holder;
                 // BSTArrayBase::ReserveSlot (sub_140ce0a20) returns the index of the new slot
-                unsigned slot = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&holder->unk10, &allocFunctor, holder->unk08, result + 8u);  // src: GUESS (medium)
-                (((void**)holder->unk00))[slot] = this;
+                unsigned slot = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&holder->count, &allocFunctor, holder->capacity, result + 8u);  // src: GUESS (medium)
+                (((void**)holder->entries))[slot] = this;
             }
             NiNode* asNode = this->AsNode();  // src: GUESS (medium) -- vtbl slot 3 (AsNode)
             if (asNode) {

@@ -7,7 +7,7 @@ namespace {
 // Struct_14039b890_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14039b890_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* quest;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14039b890_self) == 0x10, "Struct_14039b890_self layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_14039b890_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14039b890_unk08 {
     unsigned char _pad_0[0x50];
-    unsigned int unk50;  // 50
+    unsigned int instanceId;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14039b890_unk08) == 0x54, "Struct_14039b890_unk08 layout");
 }
@@ -41,7 +41,7 @@ extern "C" void sub_14039b890(Struct_14039b890_self* self /* src: GUESS (medium)
     BSTArrayHeapAllocator_ctor(data);
     BSTArrayBase_ctor(&count);
     bool selfMatches = ((((unsigned int)(newState - 1)) & 0xFFFFFFF9u) == 0) && newState != 7;  // src: GUESS (medium)
-    TESQuest_GetVisibleObjectives(self->unk08, data, self);
+    TESQuest_GetVisibleObjectives(self->quest, data, self);
     unsigned int i = 0;  // src: GUESS (medium)
     while (i < count) {
         ObjectiveStateNode* child = (ObjectiveStateNode*)((void**)data[0])[i];  // src: GUESS (medium)
@@ -50,7 +50,7 @@ extern "C" void sub_14039b890(Struct_14039b890_self* self /* src: GUESS (medium)
             bool childMatches = ((((unsigned int)(childFlag - 1)) & 0xF9u) == 0) && childFlag != 7;  // src: GUESS (medium)
             if (childMatches == selfMatches) {
                 child->state = newState;
-                PlayerCharacter_UpdateInstancedQuestObjective(g_pPlayer, child, ((Struct_14039b890_unk08*)child->unk08)->unk50);
+                PlayerCharacter_UpdateInstancedQuestObjective(g_pPlayer, child, ((Struct_14039b890_unk08*)child->unk08)->instanceId);
             }
         }
         i++;

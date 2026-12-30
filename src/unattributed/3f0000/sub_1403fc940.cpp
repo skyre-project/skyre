@@ -15,7 +15,7 @@ namespace {
 // Struct_1403fc940_idx64: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403fc940_idx64 {
     unsigned char _pad_0[0x139];
-    unsigned char unk139;  // 139
+    unsigned char idCount;  // 139  src: GUESS (medium)
 };
 }
 
@@ -23,7 +23,7 @@ namespace {
 // Struct_1403fc940_unk08: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403fc940_unk08 {
     unsigned char _pad_0[0x139];
-    unsigned char unk139;  // 139
+    unsigned char idCount;  // 139  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403fc940_unk08) == 0x13A, "Struct_1403fc940_unk08 layout");
 }
@@ -51,7 +51,7 @@ namespace {
 struct Struct_1403fc940_slotEntry {
     Struct_1403fc940_entryTarget* entryTarget;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x24];
-    unsigned char unk2C;  // 2C
+    unsigned char shapeType;  // 2C  src: GUESS (low)
     unsigned char _pad_2D[0x3];
 };
 static_assert(sizeof(Struct_1403fc940_slotEntry) == 0x30, "Struct_1403fc940_slotEntry layout");
@@ -60,7 +60,7 @@ static_assert(sizeof(Struct_1403fc940_slotEntry) == 0x30, "Struct_1403fc940_slot
 namespace {
 // Struct_1403fc940_slotInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403fc940_slotInfo {
-    int unk00;  // 00
+    int shapeIndex;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_1403fc940_slotInfo) == 0x8, "Struct_1403fc940_slotInfo layout");
@@ -76,7 +76,7 @@ extern "C" unsigned sub_1403fc940(Struct_1403fcbb0* slots /* src: GUESS (medium)
     Struct_1403fc940_slotEntry* slotEntry = (Struct_1403fc940_slotEntry*)((char*)((long long*)slots)[idx64 + 1] + 0x20);  // src: GUESS (medium) -- record pointer slot of this slot object
     Struct_1403fc940_entryTarget* entryTarget = slotEntry->entryTarget;  // src: GUESS (medium) -- object referenced by the record
     if (entryTarget) entryTarget = entryTarget->next;
-    if ((slotEntry->unk2C & 0x7f) == 0x11) {
+    if ((slotEntry->shapeType & 0x7f) == 0x11) {
         float* vec = (float*)slots->contactPoint;  // src: GUESS (medium) -- float triple being forwarded
         float scaledPos[4];  // src: GUESS (medium) -- retail: {x, y, z} at rsp+0x30; the 4th dword is never written
         *(long long*)&scaledPos[0] = 0;
@@ -90,9 +90,9 @@ extern "C" unsigned sub_1403fc940(Struct_1403fcbb0* slots /* src: GUESS (medium)
     unsigned slotId = entryTarget->slotId;  // src: GUESS (medium) -- fallback return value
     hkpShape* shapeData = (hkpShape*)GetCdBodyShapeCollection(slotEntry);  // src: GUESS (low) -- lookup result
     if (shapeData) {
-        unsigned count = ((Struct_1403fc940_idx64*)(((long long*)slots)[idx64 + 1]))->unk139;  // src: GUESS (low) -- entry count
+        unsigned count = ((Struct_1403fc940_idx64*)(((long long*)slots)[idx64 + 1]))->idCount;  // src: GUESS (low) -- entry count
         if (count) {
-            unsigned* idList = &((unsigned*)slots->unk50)[(int)((int)idx64 * (unsigned)((Struct_1403fc940_unk08*)slots->bodyA)->unk139)];  // src: GUESS (low) -- id list
+            unsigned* idList = &((unsigned*)slots->unk50)[(int)((int)idx64 * (unsigned)((Struct_1403fc940_unk08*)slots->bodyA)->idCount)];  // src: GUESS (low) -- id list
             if (idList) {
                 char lookupBuf[0x200];  // src: GUESS (low) -- scratch buffer for the lookup
                 hkpTriangleShape* found = bhkUtilFunctions_GetChildShape(shapeData, idList, count, lookupBuf, 1);  // src: GUESS (low) -- lookup hit
@@ -100,7 +100,7 @@ extern "C" unsigned sub_1403fc940(Struct_1403fcbb0* slots /* src: GUESS (medium)
                     bhkShape* ownerObj = (bhkShape*)found->userData;  // src: GUESS (medium) -- object forwarded to sub_141082f40
                     if (ownerObj) {
                         Struct_1403fc940_slotInfo* slotInfo = (Struct_1403fc940_slotInfo*)sub_1403fcbb0(slots, idx64);  // src: GUESS (low) -- per-slot info, idx payload at offset 0
-                        return bhkShape_func(ownerObj, slotInfo->unk00);
+                        return bhkShape_func(ownerObj, slotInfo->shapeIndex);
                     }
                 }
             }

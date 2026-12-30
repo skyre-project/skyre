@@ -61,7 +61,7 @@ namespace {
 // Struct_1406dc610_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406dc610_form {
     unsigned char _pad_0[0x198];
-    unsigned short unk198;  // 198
+    unsigned short weaponFlags;  // 198  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406dc610_form) == 0x19A, "Struct_1406dc610_form layout");
 }
@@ -70,7 +70,7 @@ namespace {
 struct Struct_1406dc610_e {
     long long form;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long extraList;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406dc610_e) == 0x18, "Struct_1406dc610_e layout");
 }
@@ -342,10 +342,10 @@ void ActorEquipManager::EquipSummonedWeapon(Actor* actor /* src: GUESS (high) */
                         Struct_1406dc610_e* e = (Struct_1406dc610_e*)((long long*)list->handle + 3 * (unsigned long long)idx);  // src: GUESS (low) (new 0x18-byte entry)
                         e->form = (long long)form;
                         e->unk08 = 0;
-                        e->unk10 = (long long)extra;
+                        e->extraList = (long long)extra;
                     }
                 }
-            } else if (form && (form->formType != 0x29 || !((((Struct_1406dc610_form*)form)->unk198 >> 0xd) & 1))) {
+            } else if (form && (form->formType != 0x29 || !((((Struct_1406dc610_form*)form)->weaponFlags >> 0xd) & 1))) {
                 InventoryChanges* inv = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)actor);  // src: GUESS (medium) (actor inventory)
                 InventoryEntryData* entry = (InventoryEntryData*)inv->GetObjectInList(form, 1, 0);  // src: GUESS (medium) (inventory entry for form)
                 if (entry) {

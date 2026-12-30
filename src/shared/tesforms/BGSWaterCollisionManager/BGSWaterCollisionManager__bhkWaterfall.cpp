@@ -13,7 +13,7 @@
 namespace {
 // Struct_140526290_children_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140526290_children_el {
-    char* unk00;                        // 00
+    char* child;                        // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -32,13 +32,13 @@ static_assert(sizeof(Struct_140526290_refHdr) == 0xC, "Struct_140526290_refHdr l
 namespace {
 // Struct_140526290_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140526290_item {
-    int unk00;  // 00
+    int capacityFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* children;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int childCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned unk20;  // 20
+    unsigned refHandle;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140526290_item) == 0x28, "Struct_140526290_item layout");
 }
@@ -94,13 +94,13 @@ void BGSWaterCollisionManager__bhkWaterfall::ProcessCollisionEntries(float f /* 
         if (!ctx)
             continue;
         TESObjectREFR* node = 0;  // src: GUESS (medium)
-        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&item->unk20, &node);
+        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&item->refHandle, &node);
         if (node) {
-            for (unsigned i = 0; i < item->unk18; ++i) {
+            for (unsigned i = 0; i < item->childCount; ++i) {
                 char* children = (char*)&item->children;  // src: GUESS (low)
-                if (item->unk00 >= 0)
+                if (item->capacityFlags >= 0)
                     children = (char*)item->children;
-                BGSWaterCollisionManager_ApplyCurrent(f, node, ((Struct_140526290_children_el*)children)[i].unk00, ctx);
+                BGSWaterCollisionManager_ApplyCurrent(f, node, ((Struct_140526290_children_el*)children)[i].child, ctx);
             }
         }
         if (node) {

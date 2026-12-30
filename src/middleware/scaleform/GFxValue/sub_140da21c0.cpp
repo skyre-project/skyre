@@ -7,9 +7,9 @@ namespace {
 // Struct_140da21c0_buf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140da21c0_buf {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float translateX;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x8];
-    float unk14;  // 14
+    float translateY;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da21c0_buf) == 0x18, "Struct_140da21c0_buf layout");
 }
@@ -40,8 +40,8 @@ extern "C" long long sub_140da21c0(GASFnCall* fnCall) {
             float translateY = GASValue_ToNumber((Val*)secondArgument, (char*)fnCall->Env);
             GASMatrixObject_GetMatrixTwips(matrixBase, buf, (char*)fnCall->Env);
             char* environment = (char*)fnCall->Env;
-            ((Struct_140da21c0_buf*)buf)->unk08 = ((Struct_140da21c0_buf*)buf)->unk08 + translateX;
-            ((Struct_140da21c0_buf*)buf)->unk14 = ((Struct_140da21c0_buf*)buf)->unk14 + translateY;
+            ((Struct_140da21c0_buf*)buf)->translateX = ((Struct_140da21c0_buf*)buf)->translateX + translateX;
+            ((Struct_140da21c0_buf*)buf)->translateY = ((Struct_140da21c0_buf*)buf)->translateY + translateY;
             return GASMatrixObject_SetMatrix(matrixBase, environment, buf);
         }
     }

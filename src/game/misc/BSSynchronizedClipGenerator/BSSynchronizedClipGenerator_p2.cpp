@@ -97,9 +97,9 @@ typedef void (*Fn20)(void*, long long, unsigned);
 namespace {
 // Struct_140bb15e0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb15e0_entry {
-    long long unk00;                    // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    long long entries;                    // 00  src: GUESS (low)
+    int entryCount;                          // 08  src: GUESS (low)
+    int hashModulus;                          // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bb15e0_entry) == 0x10, "Struct_140bb15e0_entry layout");
 }
@@ -293,9 +293,9 @@ int BSSynchronizedClipGenerator::generateEventMap(hkbBehaviorGraphStringData* li
     hkMemoryAllocator* memMgr = tlsData->heap;  // src: GUESS (low) (allocator vtable at +8)
     Struct_140bb15e0_entry* entry = (Struct_140bb15e0_entry*)memMgr->blockAlloc(0x10);  // src: GUESS (medium) (16-byte table entry)
     if (entry) {
-        entry->unk00 = 0;
-        entry->unk08 = 0;
-        entry->unk0C = -1;
+        entry->entries = 0;
+        entry->entryCount = 0;
+        entry->hashModulus = -1;
     }
     const char* baseName = ((const char*)g_pszNPC);  // src: GUESS (medium) (default name when cache empty)
     this->eventMap = entry;

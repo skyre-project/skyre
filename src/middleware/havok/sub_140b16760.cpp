@@ -11,9 +11,9 @@ namespace {
 // Struct_140b16760_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b16760_v7 {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
+    void* boneIndices;                        // 30  src: GUESS (medium)
     int index;                          // 38  src: GUESS (low)
-    unsigned int unk3C;                 // 3C
+    unsigned int capacityAndFlags;                 // 3C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b16760_v7) == 0x40, "Struct_140b16760_v7 layout");
 }
@@ -49,9 +49,9 @@ extern "C" void* sub_140b16760(hkbKeyframeBonesModifier* self, unsigned short bo
         self->keyframedBonesList = newList;
     }
     Struct_140b16760_v7* list = (Struct_140b16760_v7*)self->keyframedBonesList;
-    if ((unsigned int)list->index == (list->unk3C & 0x3FFFFFFF))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&list->unk30, 2);
-    char* result = (char*)list->unk30;
+    if ((unsigned int)list->index == (list->capacityAndFlags & 0x3FFFFFFF))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&list->boneIndices, 2);
+    char* result = (char*)list->boneIndices;
     int idx = list->index;
     ((unsigned short*)result)[idx] = boneIndex;
     ++list->index;

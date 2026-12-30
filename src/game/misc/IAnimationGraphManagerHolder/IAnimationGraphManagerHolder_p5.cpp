@@ -8,13 +8,13 @@ namespace {
 // Struct_1406b7d50_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406b7d50_owner {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int entryCapacity;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
     void* entries;                        // 48  src: GUESS (low)
-    unsigned int unk50;                 // 50
+    unsigned int entryCount;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
     unsigned char _pad_58[0x48];
-    unsigned char unkA0[0x1];  // A0 only its address is used: extent unknown
+    unsigned char lock[0x1];  // A0 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b7d50_owner) == 0xA8, "Struct_1406b7d50_owner layout");
 }
@@ -62,16 +62,16 @@ void IAnimationGraphManagerHolder::UpdateRagdollConstraints_b7d50(void* arg /* s
         Struct_1406b7d50_owner* owner = (Struct_1406b7d50_owner*)ref.p;  // src: GUESS (medium)
         TagScope tag(0x3a);  // src: GUESS (low)
         SpinG ownerLock;  // src: GUESS (medium)
-        BSAutoLock_BSSpinLock_ctor(&ownerLock.l, &owner->unkA0);
+        BSAutoLock_BSSpinLock_ctor(&ownerLock.l, &owner->lock);
         int result = 1;  // src: GUESS (medium)
-        if (owner->unk50 != 0) {
+        if (owner->entryCount != 0) {
             do {
                 if (result != 1) break;
                 unsigned long long* entries = (unsigned long long*)&owner->entries;  // src: GUESS (medium)
-                if (owner->unk40 >= 0) entries = (unsigned long long*)owner->entries;
+                if (owner->entryCapacity >= 0) entries = (unsigned long long*)owner->entries;
                 result = RagdollSystemUtils_UpdateRagdollConstraints_call(arg, entries + idx);
                 idx = (unsigned)idx + 1;
-            } while ((unsigned)idx < owner->unk50);
+            } while ((unsigned)idx < owner->entryCount);
         }
     }
 }

@@ -47,7 +47,7 @@ namespace {
 // Struct_1408f0830_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f0830_tls {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_1408f0830_tls) == 0x2A10, "Struct_1408f0830_tls layout");
@@ -350,7 +350,7 @@ unsigned CombatPathT::GetDestinationLocationHash() {
     try {
         // Per-thread block selected by the TLS index; the guard is compared against its slot at +0x2a08.
         Struct_1408f0830_tls* tls = (Struct_1408f0830_tls*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
-        if (CombatPathT_GetDestinationLocationHash_guard <= tls->unk2A08)
+        if (CombatPathT_GetDestinationLocationHash_guard <= tls->initThreadEpoch)
             return CombatPathT_GetDestinationLocationHash_static_int;
         ((void (*)(int* initGuard /* src: GUESS (medium) */))crt_Init_thread_header)(&CombatPathT_GetDestinationLocationHash_guard);
         // Another thread already finished the init while we waited on the lock.

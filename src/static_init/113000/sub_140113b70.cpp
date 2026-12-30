@@ -17,7 +17,7 @@ namespace {
 // Struct_140113b70_DAT_14369ad38: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140113b70_DAT_14369ad38 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long count;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140113b70_DAT_14369ad38) == 0x10, "Struct_140113b70_DAT_14369ad38 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140113b70_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140113b70_v1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* root;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140113b70_v1) == 0x10, "Struct_140113b70_v1 layout");
 }
@@ -38,11 +38,11 @@ extern "C" char DAT_14369ad38[];
 extern "C" long long sub_140113b70(void* root /* src: GUESS (medium) */) {
     try {
         Struct_140113b70_v1* headNode = (Struct_140113b70_v1*)*(char**)g_pNode_3;
-        std_Tree_Erase_14110(root, (long long*)headNode->unk08);
+        std_Tree_Erase_14110(root, (long long*)headNode->root);
         ((Struct_g_pNode_3*)(*(char**)g_pNode_3))->unk08 = (char*)headNode;
         *(char**)(*(char**)g_pNode_3) = (char*)headNode;
         ((Struct_g_pNode_3*)(*(char**)g_pNode_3))->unk10 = (char*)headNode;
-        ((Struct_140113b70_DAT_14369ad38*)g_pNode_3)->unk08 = 0;
+        ((Struct_140113b70_DAT_14369ad38*)g_pNode_3)->count = 0;
         return (long long)*(char**)g_pNode_3;
     } catch (...) {
         throw;

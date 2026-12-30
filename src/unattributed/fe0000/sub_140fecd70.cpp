@@ -7,7 +7,7 @@ namespace {
 struct Struct_140fecd70_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fecd70_self) == 0x18, "Struct_140fecd70_self layout");
 }
@@ -22,7 +22,7 @@ extern "C" void sub_140fecd70(Struct_140fecd70_self* self /* src: GUESS (high) *
         NiTMapBase_RemoveAll_ed360(self);
         self->unk00 = NiTMapBase_NiTPointerAllocator_int64_int_bool_vftable;
         NiTMapBase_RemoveAll_ed360(self);
-        crt_NiFree(self->unk10);
+        crt_NiFree(self->buckets);
     } catch (...) {
         throw;
     }

@@ -23,7 +23,7 @@ namespace {
 // Struct_14072a6a0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14072a6a0_form {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14072a6a0_form) == 0x1B, "Struct_14072a6a0_form layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_14072a6a0_acquireObject: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14072a6a0_acquireObject {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int acquireType;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14072a6a0_acquireObject) == 0x24, "Struct_14072a6a0_acquireObject layout");
 }
@@ -270,7 +270,7 @@ char* AIProcess::SetTargetData(Actor* target /* src: GUESS (medium) */, TESPacka
 
             if (critType == 1) {
                 char* form = PackageTarget_GetTargObject(criteria);  // src: GUESS (medium) criteria form
-                unsigned char formType = ((Struct_14072a6a0_form*)form)->unk1A;
+                unsigned char formType = ((Struct_14072a6a0_form*)form)->formType;
                 if (formType == 0x5B) {
                     char* cur = (char*)this->targetFormList;  // src: GUESS (low) cached search cursor
                     short idx;  // src: GUESS (low) cursor index
@@ -434,8 +434,8 @@ char* AIProcess::SetTargetData(Actor* target /* src: GUESS (medium) */, TESPacka
             char* refOut = nullptr;  // src: GUESS (medium) resolved reference out-param
             BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)this->acquireObject, &refOut);
             char* ref = refOut;  // src: GUESS (medium) candidate reference
-            if (ref && ((Struct_14072a6a0_acquireObject*)this->acquireObject)->unk20 == 3) {
-                char* nonActorRef = (((Struct_14072a6a0_form*)ref)->unk1A == 0x3E) ? ref : nullptr;
+            if (ref && ((Struct_14072a6a0_acquireObject*)this->acquireObject)->acquireType == 3) {
+                char* nonActorRef = (((Struct_14072a6a0_form*)ref)->formType == 0x3E) ? ref : nullptr;
                 if (!nonActorRef) {
                     TESForm* npc = (TESForm*)TESObjectREFR_GetOwner(ref);  // src: GUESS (medium) owner form
                     if (npc && npc->formType == FormType::kNPC) {

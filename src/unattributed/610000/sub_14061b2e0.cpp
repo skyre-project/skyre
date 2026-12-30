@@ -8,7 +8,7 @@ namespace {
 // Struct_14061b2e0_srcBase_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14061b2e0_srcBase_h {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48
+    unsigned char secondEntries[0x8];  // 48  src: GUESS (medium)
 };
 }
 
@@ -34,6 +34,6 @@ extern "C" void sub_14061b2e0(Struct_14061b380* dstBase /* src: GUESS (medium) *
     if (count) {
         crt_memcpy_s_0c240(((Struct_14061b2e0_dstBase_el*)dstBase)[dstIndex].unk00, 16ULL * count, ((Struct_14061b2e0_dstBase_el*)srcBase)[srcIndex].unk00, 16ULL * count);
         // second block lands 9 slots past dstIndex and reads from the 0x48-byte offset of the source table
-        crt_memcpy_s_0c240(&((unsigned long long*)dstBase)[((unsigned __int64)dstIndex + 9)], 8ULL * count, (char*)&((Struct_14061b2e0_srcBase_el*)((Struct_14061b2e0_srcBase_h*)srcBase)->unk48)[srcIndex], 8ULL * count);
+        crt_memcpy_s_0c240(&((unsigned long long*)dstBase)[((unsigned __int64)dstIndex + 9)], 8ULL * count, (char*)&((Struct_14061b2e0_srcBase_el*)((Struct_14061b2e0_srcBase_h*)srcBase)->secondEntries)[srcIndex], 8ULL * count);
     }
 }

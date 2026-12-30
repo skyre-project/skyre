@@ -6,8 +6,8 @@ namespace {
 // Struct_1403e2a00_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403e2a00_self_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char conditions[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char teleportPath[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e2a00_self_2) == 0x20, "Struct_1403e2a00_self_2 layout");
 }
@@ -25,9 +25,9 @@ extern "C" void* TeleportPath_ctor(void* self);  // 1404e6a50
 
 extern "C" char* sub_1403e2a00(Struct_1403e2a00_self* self /* src: GUESS (medium) */) {
     try {
-        TESCondition_ctor(((Struct_1403e2a00_self_2*)self)->unk08);
+        TESCondition_ctor(((Struct_1403e2a00_self_2*)self)->conditions);
         self->unk14 = 0;
-        TeleportPath_ctor(((Struct_1403e2a00_self_2*)self)->unk18);
+        TeleportPath_ctor(((Struct_1403e2a00_self_2*)self)->teleportPath);
     } catch (...) {
         throw;
     }

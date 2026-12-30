@@ -32,9 +32,9 @@ static_assert(sizeof(Struct_141245800_idle) == 0x9C, "Struct_141245800_idle layo
 namespace {
 // Struct_141245a90_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141245a90_rc {
-    long unk00;                         // 00
+    long refCount;                         // 00  src: GUESS (medium)
     unsigned char unk04[0xE4];          // 04  src: SHAPE (embedded object: address only)
-    unsigned char unkE8[0x8];           // E8  src: SHAPE (embedded object: address only)
+    unsigned char idleName[0x8];           // E8  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141245a90_rc) == 0xF0, "Struct_141245a90_rc layout");
 }
@@ -152,9 +152,9 @@ void PathFollowerStatePlayIdle::ReleaseIdleRef() {
     volatile Struct_141245a90_rc* rc = (Struct_141245a90_rc*)this->idleData;  // src: GUESS (high) (refcount decremented via _InterlockedExchangeAdd)
     if (rc) {
         this->idleData = 0;
-        if (_InterlockedExchangeAdd(&rc->unk00, -1) == 1) {
+        if (_InterlockedExchangeAdd(&rc->refCount, -1) == 1) {
             // last reference: tear down subobjects, then free the block
-            ((Fn1)BSFixedString_Release)((char*)&rc->unkE8);
+            ((Fn1)BSFixedString_Release)((char*)&rc->idleName);
             ((Fn1)EmptyDtor)((char*)&rc->unk04);
             ((FnFree)operator_delete_sized)((void*)rc, 0xF8);
         }

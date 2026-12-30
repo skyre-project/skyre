@@ -18,8 +18,8 @@ namespace {
 // Struct_14034f780_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14034f780_actor {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    void* handleRefObject;                        // 20  src: GUESS (low)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14034f780_actor) == 0x30, "Struct_14034f780_actor layout");
 }
@@ -66,9 +66,9 @@ extern "C" char sub_14034f780(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SC
                     ++hitCount;
                 }
                 // release the reference; free the object when refcount drops to zero (low 10 bits)
-                if (actorHeld && (_InterlockedDecrement((volatile long*)&actorHeld->unk28) & 0x3FF) == 0) {
-                    void** vt = (void**)actorHeld->unk20;  // src: GUESS (low) vtable of the released object
-                    ((void (*)(void*))(*(const NiRefObject_vtbl**)&actorHeld->unk20)->DeleteThis)(&actorHeld->unk20);
+                if (actorHeld && (_InterlockedDecrement((volatile long*)&actorHeld->refCount) & 0x3FF) == 0) {
+                    void** vt = (void**)actorHeld->handleRefObject;  // src: GUESS (low) vtable of the released object
+                    ((void (*)(void*))(*(const NiRefObject_vtbl**)&actorHeld->handleRefObject)->DeleteThis)(&actorHeld->handleRefObject);
                 }
                 offset += 4;
                 --remaining;

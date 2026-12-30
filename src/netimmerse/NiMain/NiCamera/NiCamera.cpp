@@ -55,7 +55,7 @@ namespace {
 // Struct_140224660_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140224660_unk00 {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140224660_unk00) == 0x2A0C, "Struct_140224660_unk00 layout");
 }
@@ -293,7 +293,7 @@ char NiCamera::BoundInFrustum(long long cameraKey /* src: GUESS (low) */) {
     if (cameraKey) {
         // per-thread TLS block; the init counter gates the one-time plane setup
         Struct_140224660_tlsSlot* tlsSlot = (Struct_140224660_tlsSlot*)((char*)__readgsqword(0x58) + 8ull * _tls_index);  // src: GUESS (medium)
-        if (NiCamera_BoundInFrustum_guard > tlsSlot->unk00->unk2A08)
+        if (NiCamera_BoundInFrustum_guard > tlsSlot->unk00->initThreadEpoch)
             goto do_init;
     back:
         // re-extract the frustum planes only when the cached key or generation changed

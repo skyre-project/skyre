@@ -425,7 +425,7 @@ namespace {
 // Struct_1406167c0_tls_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406167c0_tls_2 {
     unsigned char _pad_0[0x768];
-    unsigned int unk768;  // 768
+    unsigned int allocTag;  // 768  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406167c0_tls_2) == 0x76C, "Struct_1406167c0_tls_2 layout");
 }
@@ -433,7 +433,7 @@ namespace {
 // Struct_1406167c0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406167c0_tls {
     unsigned char _pad_0[0x670];
-    unsigned int unk670;  // 670
+    unsigned int loadFlags;  // 670  src: GUESS (low)
     unsigned char _pad_674[0x4];
 };
 static_assert(sizeof(Struct_1406167c0_tls) == 0x678, "Struct_1406167c0_tls layout");
@@ -1363,7 +1363,7 @@ void BGSSaveLoadGame::InitForms(bool flag /* src: GUESS (medium) */) {
 unsigned int BGSSaveLoadGame::LoadCell(TESObjectCELL* cell /* src: GUESS (medium) */, BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) */) {
     SKD_FN(1406167c0);
     Struct_1406167c0_tls* tls = (Struct_1406167c0_tls*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (high) per-thread block base
-    unsigned int* tagPtr = &((Struct_1406167c0_tls_2*)tls)->unk768;  // src: GUESS (medium) thread tag slot
+    unsigned int* tagPtr = &((Struct_1406167c0_tls_2*)tls)->allocTag;  // src: GUESS (medium) thread tag slot
     unsigned int oldTag = *tagPtr;  // src: GUESS (medium) saved tag restored on exit
     *tagPtr = 0x6A;
 
@@ -1372,9 +1372,9 @@ unsigned int BGSSaveLoadGame::LoadCell(TESObjectCELL* cell /* src: GUESS (medium
         this->LoadForm(cell, (BGSLoadFormBuffer*)loadBuffer);
         TempCollector temp;  // src: GUESS (medium) scoped collector
         BGSSaveLoadReferencesMap_LoadReferencesForCell((char*)&this->references, cell, (char*)&temp);
-        tls->unk670 |= 2u;
+        tls->loadFlags |= 2u;
         BGSReconstructFormsInAllFilesMap_ReconstructForms(&temp, 1);
-        tls->unk670 &= ~2u;
+        tls->loadFlags &= ~2u;
 
         SubArray* arr = temp.arrays;  // src: GUESS (medium) iterator over the 3 arrays
         size_t count = 3;  // src: GUESS (high) loop count

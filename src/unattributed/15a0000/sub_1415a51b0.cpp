@@ -15,9 +15,9 @@ namespace {
 // Struct_1415a51b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415a51b0_self {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* entries;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    int unk28;  // 28
+    int count;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1415a51b0_self) == 0x30, "Struct_1415a51b0_self layout");
@@ -34,8 +34,8 @@ extern "C" unsigned int sub_1415a51b0(Struct_1415a51b0_self* self /* src: GUESS 
     Struct_1415a51b0_element* element;  // src: GUESS (medium) pointer to element idx
     CompactingStore_Accessor_ctor_e4800(guard);
     result = 0;
-    if (self->unk28)
-        array = (char*)self->unk18;
+    if (self->count)
+        array = (char*)self->entries;
     else
         array = 0;
     element = (Struct_1415a51b0_element*)(array + (uint64_t)idx * 0x30);

@@ -7,8 +7,8 @@ namespace {
 // Struct_1413909c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1413909c0_self {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    void* resource;                        // 28  src: GUESS (medium)
+    unsigned char deleter[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413909c0_self) == 0x38, "Struct_1413909c0_self layout");
 }
@@ -19,10 +19,10 @@ extern "C" char DAT_141afd3e0[];
 extern "C" void* sub_1413909c0(Struct_1413909c0_self* self) {
     try {
         *(void**)self = bnet_BaseCallbackJob_Job_vftable;
-        void (*fn)(void*) = *(void (**)(void*))self->unk30;
+        void (*fn)(void*) = *(void (**)(void*))self->deleter;
         if (fn)
-            fn(self->unk28);
-        self->unk28 = 0;
+            fn(self->resource);
+        self->resource = 0;
         *(void**)self = bnet_Job_vftable;
         return bnet_Job_vftable;
     } catch (...) {

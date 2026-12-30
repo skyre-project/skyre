@@ -55,7 +55,7 @@ namespace {
 struct Struct_141066a90_detachedOwner {
     Struct_141066a90_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* sceneObject;  // 10  src: GUESS (low) (field of NiCollisionObject)
 };
 static_assert(sizeof(Struct_141066a90_detachedOwner) == 0x18, "Struct_141066a90_detachedOwner layout");
 }
@@ -116,7 +116,7 @@ extern "C" void sub_141066a90(BSFadeNode* self /* src: GUESS (medium) */, Opaque
                             rc->DeleteThis();
                     }
                     Struct_141066a90_detachedOwner* detachedOwner = (Struct_141066a90_detachedOwner*)refTarget->hitObject;  // src: GUESS (medium)
-                    if (detachedOwner && (char*)detachedOwner->unk10 != (char*)refTarget)
+                    if (detachedOwner && (char*)detachedOwner->sceneObject != (char*)refTarget)
                         ((NiCollisionObject*)detachedOwner)->SetSceneGraphObject((NiAVObject*)(hkReferencedObject*)refTarget);  // class: GUESS (confidence: medium) (read, not recorded)
                 }
             }
@@ -138,7 +138,7 @@ extern "C" void sub_141066a90(BSFadeNode* self /* src: GUESS (medium) */, Opaque
                                 entryRefObj->DeleteThis();
                         }
                         Struct_141066a90_detachedOwner* detachedOwner2 = (Struct_141066a90_detachedOwner*)entryTarget->hitObject;  // src: GUESS (medium)
-                        if (detachedOwner2 && (char*)detachedOwner2->unk10 != (char*)entryTarget)
+                        if (detachedOwner2 && (char*)detachedOwner2->sceneObject != (char*)entryTarget)
                             ((NiCollisionObject*)detachedOwner2)->SetSceneGraphObject((NiAVObject*)(hkReferencedObject*)entryTarget);  // class: GUESS (confidence: medium) (read, not recorded)
                     }
                 }

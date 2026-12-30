@@ -6,7 +6,7 @@
 namespace {
 // Struct_140d048a0_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d048a0_cursor {
-    void* unk00;  // 00
+    void* position;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d048a0_cursor) == 0x8, "Struct_140d048a0_cursor layout");
 }
@@ -20,12 +20,12 @@ extern "C" void GUTF8Util_EncodeChar(char* dst /* src: GUESS (low) */, long long
 int64_t Scaleform__UTF8Util::DecodeNextChar_Advance0(void* cursor__p) {
     SKD_FN(140d048a0);
     Struct_140d048a0_cursor* cursor /* src: GUESS (high) */ = (Struct_140d048a0_cursor*)cursor__p;
-    char* pos = (char*)cursor->unk00;  // src: GUESS (high)
+    char* pos = (char*)cursor->position;  // src: GUESS (high)
     char lead = *pos;  // src: GUESS (high)
     if (!lead)
         return 0;
     ++pos;
-    cursor->unk00 = pos;
+    cursor->position = pos;
     if (lead >= 0)
         return (unsigned)lead;
 
@@ -57,7 +57,7 @@ int64_t Scaleform__UTF8Util::DecodeNextChar_Advance0(void* cursor__p) {
         if ((cont & 0xC0) != 0x80)
             return 0xFFFD;
         ++pos;
-        cursor->unk00 = pos;
+        cursor->position = pos;
         codePoint = (codePoint << 6) | (unsigned)(cont & 0x3F);
     }
 

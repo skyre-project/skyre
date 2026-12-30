@@ -25,7 +25,7 @@ namespace {
 // Struct_140514fd0_w: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140514fd0_w {
     unsigned char _pad_0[0x400];
-    unsigned long long unk400;  // 400
+    unsigned long long next;  // 400  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140514fd0_w) == 0x408, "Struct_140514fd0_w layout");
 }
@@ -157,13 +157,13 @@ extern "C" void sub_140514fd0(Table* table) {
                 if (!last || (w = q.writePtr, w == (uint64_t*)&last->endPtr)) {
                     w = q.freeList;
                     if (w) {
-                        q.freeList = (uint64_t*)((Struct_140514fd0_w*)w)->unk400;
+                        q.freeList = (uint64_t*)((Struct_140514fd0_w*)w)->next;
                     } else {
                         w = (uint64_t*)((AllocFn)AllocateFromScrapHeap)(&q.alloc, 0x408);
                     }
-                    ((Struct_140514fd0_w*)w)->unk400 = 0;
+                    ((Struct_140514fd0_w*)w)->next = 0;
                     *q.tailNext = w;
-                    q.tailNext = (uint64_t**)&((Struct_140514fd0_w*)w)->unk400;
+                    q.tailNext = (uint64_t**)&((Struct_140514fd0_w*)w)->next;
                     q.lastChunk = w;
                     uint64_t* curR = q.readPtr;
                     if (!curR)

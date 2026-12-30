@@ -59,7 +59,7 @@ namespace {
 // Struct_1401837d0_srcArr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401837d0_srcArr {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int refCount;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401837d0_srcArr) == 0x24, "Struct_1401837d0_srcArr layout");
 }
@@ -69,7 +69,7 @@ struct Struct_1401837d0_dst {
     unsigned char _pad_0[0x18];
     unsigned int capacity;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    int unk20;  // 20
+    int refCount;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401837d0_dst) == 0x24, "Struct_1401837d0_dst layout");
 }
@@ -223,7 +223,7 @@ void ExtraReflectorRefs::Copy(long long* srcArr /* src: GUESS (medium) */) {
             h5_tlsAllocTag = 0x61;
             if (*dstData != 0) {
                 BSTArrayHeapAllocator_Deallocate(dstData);
-                dst->unk20 = 0;
+                dst->refCount = 0;
             }
             h5_tlsAllocTag = savedTag;
         }
@@ -233,7 +233,7 @@ void ExtraReflectorRefs::Copy(long long* srcArr /* src: GUESS (medium) */) {
         AllocFunctorH allocFn;  // src: GUESS (medium)
         allocFn.vtbl = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFn.arr = dstData;
-        BSTArrayBase_SetAllocSize(&dst->unk20, &allocFn, (int)((long long*)dst)[3], newCap, 4);
+        BSTArrayBase_SetAllocSize(&dst->refCount, &allocFn, (int)((long long*)dst)[3], newCap, 4);
         if ((int)srcArr[4] != 0) {
             unsigned long long idx = 0;  // src: GUESS (medium)
             do {
@@ -242,12 +242,12 @@ void ExtraReflectorRefs::Copy(long long* srcArr /* src: GUESS (medium) */) {
                 allocFn2.vtbl = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                 allocFn2.arr = dstData;
                 // Claim a new slot in dst and copy the src element into it.
-                unsigned slot = BSTArrayBase_AddUninitialized(&dst->unk20, &allocFn2, (int)((long long*)dst)[3], 4);  // src: GUESS (medium)
+                unsigned slot = BSTArrayBase_AddUninitialized(&dst->refCount, &allocFn2, (int)((long long*)dst)[3], 4);  // src: GUESS (medium)
                 if (slot != 0xffffffff)
                     *(unsigned*)(*dstData + (unsigned long long)slot * 4) = srcBuf[idx];
                 unsigned nextIdx = (unsigned)idx + 1;  // src: GUESS (medium)
                 idx = nextIdx;
-            } while ((unsigned)idx < ((Struct_1401837d0_srcArr*)srcArr)->unk20);
+            } while ((unsigned)idx < ((Struct_1401837d0_srcArr*)srcArr)->refCount);
         }
     }
 }

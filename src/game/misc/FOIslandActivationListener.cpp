@@ -37,7 +37,7 @@ namespace {
 // Struct_1403fd240_ref: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403fd240_ref {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -54,7 +54,7 @@ namespace {
 // Struct_1403fd240_acquired_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403fd240_acquired_2 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403fd240_acquired_2) == 0x30, "Struct_1403fd240_acquired_2 layout");
 }
@@ -63,7 +63,7 @@ namespace {
 // Struct_1403fd240_acquired: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403fd240_acquired {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* handleRefObject;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403fd240_acquired) == 0x28, "Struct_1403fd240_acquired layout");
 }
@@ -377,7 +377,7 @@ void FOIslandActivationListener::entityAddedCallback(hkpWorldObject* self /* src
                 ref = (char*)TESObjectREFR_FindReferenceFor3D(refNode);
                 if (ref) {
                     // take an extra reference on the 3D ref before using it
-                    _InterlockedIncrement((volatile long*)&((Struct_1403fd240_ref*)ref)->unk28[0]);
+                    _InterlockedIncrement((volatile long*)&((Struct_1403fd240_ref*)ref)->refCount[0]);
                     acquired = (Struct_1403fd240_acquired*)ref;
                     acquiredCopy = ref;
                     if ((unsigned char)ref[0x1A] == 0x3E)
@@ -401,8 +401,8 @@ void FOIslandActivationListener::entityAddedCallback(hkpWorldObject* self /* src
         }
     LABEL_21:
         // drop the reference taken above; release the object when the count hits zero
-        if (acquired && (_InterlockedDecrement((volatile long*)((Struct_1403fd240_acquired_2*)acquired)->unk28) & 0x3FF) == 0)
-            ((NiRefObject*)&acquired->unk20)->DeleteThis();
+        if (acquired && (_InterlockedDecrement((volatile long*)((Struct_1403fd240_acquired_2*)acquired)->refCount) & 0x3FF) == 0)
+            ((NiRefObject*)&acquired->handleRefObject)->DeleteThis();
     } catch (...) {
         throw;
     }

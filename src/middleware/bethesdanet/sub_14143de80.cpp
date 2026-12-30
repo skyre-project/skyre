@@ -56,9 +56,9 @@ static_assert(sizeof(Struct_14143de80_selfVtbl) == 0x38, "Struct_14143de80_selfV
 struct Struct_14143de80_self {
     Struct_14143de80_selfVtbl* vtbl;  // 00
     unsigned char _pad_8[0x23028 - 0x8];
-    Struct_14143de80_operation* unk23028;  // 23028 // src: GUESS (confidence: medium) (the pending operation)
+    Struct_14143de80_operation* callback;  // 23028 // src: GUESS (confidence: medium) (the pending operation); name src: GUESS (medium)
 };
-static_assert(offsetof(Struct_14143de80_self, unk23028) == 0x23028, "unk23028");
+static_assert(offsetof(Struct_14143de80_self, callback) == 0x23028, "unk23028");
 static_assert(sizeof(Struct_14143de80_self) == 0x23030, "Struct_14143de80_self layout");
 
 // Struct_14143de80_list: the 0x310-byte converted list; only its head is cleared here; src: SHAPE
@@ -173,7 +173,7 @@ extern "C" Struct_14143de80_result* sub_14143de80(Struct_14143de80_self* self /*
     }
 
     // Hand the list to the pending operation, dropping what it held before.
-    Struct_14143de80_operation* operation = self->unk23028;
+    Struct_14143de80_operation* operation = self->callback;
     void* (*oldDeleter)(void*) = operation->unk88;
     operation->unk88 = Delete_FixedVector_3cb30;
     void* oldData = operation->list;
@@ -181,10 +181,10 @@ extern "C" Struct_14143de80_result* sub_14143de80(Struct_14143de80_self* self /*
     if (oldDeleter)
         oldDeleter(oldData);
     operation->hasResult = 1;
-    self->unk23028->resultCode = resultCode;
+    self->callback->resultCode = resultCode;
 
-    Struct_14143de80_operation* pending = self->unk23028;
-    self->unk23028 = nullptr;
+    Struct_14143de80_operation* pending = self->callback;
+    self->callback = nullptr;
     out->unk0 = pending;
     out->unk8 = bnet_DeleteObject_09e30;
     if (oldDeleter)

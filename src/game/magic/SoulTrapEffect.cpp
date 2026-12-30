@@ -48,8 +48,8 @@ namespace {
 // Struct_1405e2ae0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e2ae0_refObj {
     unsigned char _pad_0[0x20];
-    Struct_1405e2a10_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1405e2a10_unk20* handleRefObject;      // 20  src: GUESS (low)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e2ae0_refObj) == 0x30, "Struct_1405e2ae0_refObj layout");
 }
@@ -155,11 +155,11 @@ void SoulTrapEffect::Finish() {
         result = Actor_TrapSoul(resolvedRef, targetActor);
     if (refObj) {
         // drop the reference taken by the handle lookup; release when the low count bits wrap to zero
-        long prevCount = _InterlockedExchangeAdd((volatile long*)&refObj->unk28, -1);  // src: GUESS (medium)
+        long prevCount = _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);  // src: GUESS (medium)
         long newCount = prevCount - 1;  // src: GUESS (medium)
         result = newCount;
         if ((newCount & 0x3ff) == 0)
-            result = ((char (*)(void*))(*(const NiRefObject_vtbl**)&refObj->unk20)->DeleteThis)(&refObj->unk20);
+            result = ((char (*)(void*))(*(const NiRefObject_vtbl**)&refObj->handleRefObject)->DeleteThis)(&refObj->handleRefObject);
     }
     return;
 }

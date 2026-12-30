@@ -190,7 +190,7 @@ namespace {
 // Struct_1411f0a70_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411f0a70_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f0a70_entry) == 0x18, "Struct_1411f0a70_entry layout");
 }
@@ -363,9 +363,9 @@ __int64 BSPrecomputedNavmeshInfoPathMap::ClearPrecomputedPaths() {
             do {
                 --remaining;
                 // Release the callback slot at +0x10 if it is set, then clear it.
-                if (entry->unk10) {
+                if (entry->next) {
                     status = ((fn_t)EmptyFunction_f1fd0)(entry, ((Struct_1411f0a70_entry_2*)entry)->unk08);
-                    entry->unk10 = 0;
+                    entry->next = 0;
                 }
                 ++entry;
             } while (remaining);

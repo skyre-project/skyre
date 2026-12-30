@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1413b8ca0_inner) == 0x2C0, "Struct_1413b8ca0_inner l
 // Struct_1413b8ca0_owner: the object passed in; src: SHAPE (only the pointer at 23028 is used)
 struct Struct_1413b8ca0_owner {
     unsigned char _pad_0[0x23028];
-    Struct_1413b8ca0_inner* inner;  // 23028
+    Struct_1413b8ca0_inner* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413b8ca0_owner) == 0x23030, "Struct_1413b8ca0_owner layout");
 }
@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_1413b8ca0_owner) == 0x23030, "Struct_1413b8ca0_owner
 extern "C" void FixedString_Append_28a50(char* self /* src: GUESS (medium) */, const char* text /* src: GUESS (medium) */);  // 141328a50
 
 extern "C" void sub_1413b8ca0(char* owner /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_1413b8ca0_inner* inner = ((Struct_1413b8ca0_owner*)owner)->inner;
+    Struct_1413b8ca0_inner* inner = ((Struct_1413b8ca0_owner*)owner)->callback;
     if (inner->text.unk08 != 0)
         return;
     inner->text.unk08 = 0;

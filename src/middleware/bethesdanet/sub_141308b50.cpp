@@ -14,8 +14,8 @@ namespace {
 // Struct_141308b50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141308b50_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    char* unk20;                        // 20
+    unsigned char lock[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* session;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141308b50_self) == 0x28, "Struct_141308b50_self layout");
 }
@@ -23,12 +23,12 @@ extern "C" void bnet_SharedMutex_lock_shared();  // 141382200
 extern "C" void bnet_SharedMutex_unlock_shared();  // 141382260
 
 extern "C" unsigned int sub_141308b50(Struct_141308b50_self* self) {
-    char* lock = (char*)&self->unk18;
+    char* lock = (char*)&self->lock;
     unsigned int v = 0;
     try {
         if (lock)
             ((void (*)(char*))&bnet_SharedMutex_lock_shared)(lock);
-        Struct_141308b50_p* p = (Struct_141308b50_p*)self->unk20;
+        Struct_141308b50_p* p = (Struct_141308b50_p*)self->session;
         if (p)
             v = p->unk7F0;
         else

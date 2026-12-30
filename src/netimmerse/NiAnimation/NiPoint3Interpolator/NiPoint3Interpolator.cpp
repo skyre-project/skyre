@@ -67,9 +67,9 @@ namespace {
 // Struct_140f84f70_k: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f84f70_k {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float x;                        // 04  src: GUESS (medium)
+    float y;                        // 08  src: GUESS (medium)
+    float z;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f84f70_k) == 0x10, "Struct_140f84f70_k layout");
 }
@@ -418,9 +418,9 @@ void NiPoint3Interpolator::Collapse() {
         bool same = true;
         for (uint32_t i = 1; same && i < numKeys; ++i) {
             Struct_140f84f70_k* k = (Struct_140f84f70_k*)((char*)keys + i * (uint32_t)keySize);
-            bool eq = (x == k->unk04) &&
-                      (y == k->unk08) &&
-                      (z == k->unk0C);
+            bool eq = (x == k->x) &&
+                      (y == k->y) &&
+                      (z == k->z);
             same = eq ? same : false;
         }
         if (!same) {

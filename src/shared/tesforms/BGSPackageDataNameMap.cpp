@@ -105,9 +105,9 @@ namespace {
 // Struct_14044cfe0_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044cfe0_entries {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044cfe0_entries) == 0x18, "Struct_14044cfe0_entries layout");
 }
@@ -117,8 +117,8 @@ namespace {
 // Struct_14044cfe0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044cfe0_entry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;                // 08
-    unsigned char unk09;                // 09
+    unsigned char uniqueID;                // 08  src: GUESS (medium)
+    unsigned char isPublic;                // 09  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_14044cfe0_entry) == 0x10, "Struct_14044cfe0_entry layout");
@@ -357,13 +357,13 @@ __int64 BGSPackageDataNameMap::Load(TESFile* file /* src: GUESS (medium) */) {
             }
             allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             allocArgs[1] = entries;
-            entryIndex = BSTArrayBase_AddUninitialized(&entries->unk10, allocArgs, entries->unk08, 0x10);
+            entryIndex = BSTArrayBase_AddUninitialized(&entries->count, allocArgs, entries->capacity, 0x10);
             allocArgs[0] = BSTArrayBase_IAllocatorFunctor_vftable;
             if (entryIndex != 0xFFFFFFFFu) {
                 entry = &((Struct_14044cfe0_entry*)(*(char**)entries))[(unsigned long long)entryIndex];
                 BSFixedString_ctor_b1040(entry, &recordName);
-                entry->unk08 = ((unsigned char*)&flags)[0];
-                entry->unk09 = ((unsigned char*)&flags)[1];
+                entry->uniqueID = ((unsigned char*)&flags)[0];
+                entry->isPublic = ((unsigned char*)&flags)[1];
             }
             nextChunkId = file->GetCurrentSubRecordType();  // TESFile::GetCurrentSubRecordType
             status = ((__int64 (*)(void* self))BSFixedString_Release)(&recordName);  // src: GUESS (low)  // BSFixedString::Release

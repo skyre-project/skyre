@@ -27,10 +27,10 @@ namespace {
 // Struct_1407cd900_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407cd900_target {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0xD0];          // 58  src: SHAPE (embedded object: address only)
+    unsigned char startPoint[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char goalPoint[0xD0];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned int formHandle;                // 128  src: GUESS (low)
-    unsigned char unk12C[0x4];          // 12C  src: SHAPE (embedded object: address only)
+    unsigned char landingPosition[0x4];          // 12C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407cd900_target) == 0x130, "Struct_1407cd900_target layout");
 }
@@ -141,8 +141,8 @@ extern "C" char sub_1407cd900(float zOffset /* src: GUESS (low) */, Actor* refr 
         int actorType = (*(int (**)(void*))(*(char**)refGuard.p + 0x8))(refGuard.p);  // src: GUESS (low)
         if (actorType == PathingRequestFlyLand_GetClassType()) {
             Struct_1407cd900_target* target = (Struct_1407cd900_target*)refGuard.p;  // src: GUESS (medium)
-            TESObjectREFR_SetLocationOnReference(refr, (const float*)&target->unk12C);
-            float z = BSPathingGoal_GetZAngle((float*)&target->unk48, (float*)&target->unk58);
+            TESObjectREFR_SetLocationOnReference(refr, (const float*)&target->landingPosition);
+            float z = BSPathingGoal_GetZAngle((float*)&target->startPoint, (float*)&target->goalPoint);
             Vec3 offset;  // src: GUESS (medium) position offset written to refr
             *(uint64_t*)&offset.x = 0;
             offset.z = zOffset;

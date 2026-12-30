@@ -10,9 +10,9 @@ namespace {
 // Struct_1410eabf0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410eabf0_self {
     unsigned char _pad_0[0x34];
-    int unk34;  // 34
+    int triangleCapacity;  // 34  src: GUESS (medium)
     unsigned char _pad_38[0x74];
-    int unkAC;  // AC
+    int mappingCapacity;  // AC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410eabf0_self) == 0xB0, "Struct_1410eabf0_self layout");
 }
@@ -54,13 +54,13 @@ extern "C" long long sub_1410eabf0(hkpCompressedMeshShapeBuilder* self, clib::hk
     triangle.b = addVertex(&self->bigVertices, vertexB);
     triangle.c = addVertex(&self->bigVertices, vertexC);
     triangle.d = material;
-    if (self->bigTriangleCount == ((((Struct_1410eabf0_self*)self)->unk34) & 0x3fffffff))
+    if (self->bigTriangleCount == ((((Struct_1410eabf0_self*)self)->triangleCapacity) & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->bigTriangles, 0x10);
     result = (long long)self->bigTriangles + 0x10LL * self->bigTriangleCount;
     *(Rec16*)result = triangle;
     ++self->bigTriangleCount;
     if (map) {
-        if (self->bigTriangleMappingCount == ((((Struct_1410eabf0_self*)self)->unkAC) & 0x3fffffff))
+        if (self->bigTriangleMappingCount == ((((Struct_1410eabf0_self*)self)->mappingCapacity) & 0x3fffffff))
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->bigTriangleMappings, 0x14);
         result = (long long)self->bigTriangleMappings;
         mapRec = &((Struct_1410eabf0_v8*)result)[self->bigTriangleMappingCount];

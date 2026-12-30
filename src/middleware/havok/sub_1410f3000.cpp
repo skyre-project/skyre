@@ -11,7 +11,7 @@ namespace {
 // Struct_1410f3000_v3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410f3000_v3 {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* cellList;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410f3000_v3) == 0x30, "Struct_1410f3000_v3 layout");
 }
@@ -30,8 +30,8 @@ namespace {
 struct Struct_1410f3000_node {
     void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    int unk20;                          // 20
-    int unk24;                          // 24
+    int x;                          // 20  src: GUESS (medium)
+    int y;                          // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410f3000_node) == 0x28, "Struct_1410f3000_node layout");
 }
@@ -62,13 +62,13 @@ extern "C" unsigned char* sub_1410f3000(Struct_1410f3000_a1* gridCtx /* src: GUE
     }
     int ix = ox + X;
     int iy = oy + Y;
-    Struct_1410f3000_node* node = (Struct_1410f3000_node*)((Struct_1410f3000_v3*)gridData)->unk28;
+    Struct_1410f3000_node* node = (Struct_1410f3000_node*)((Struct_1410f3000_v3*)gridData)->cellList;
     if (!node) {
         *hitFlag = 0;
         return hitFlag;
     }
     do {
-        if (node->unk20 == ix && node->unk24 == iy) {
+        if (node->x == ix && node->y == iy) {
             *hitFlag = 1;
             return hitFlag;
         }

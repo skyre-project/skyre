@@ -94,7 +94,7 @@ namespace {
 // Struct_140c0dd00_node_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c0dd00_node_base_el {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long broadPhaseHandle;  // 10  src: GUESS (medium)
 };
 }
 
@@ -189,7 +189,7 @@ namespace {
 // Struct_140c0dd00_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c0dd00_a2 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* axes;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c0dd00_a2) == 0x38, "Struct_140c0dd00_a2 layout");
 }
@@ -198,7 +198,7 @@ namespace {
 // Struct_140c0dd00_axes: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140c0dd00_axes {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int endpointCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140c0dd00_axes) == 0x10, "Struct_140c0dd00_axes layout");
@@ -734,7 +734,7 @@ void hkp3AxisSweep::castAabb(void* a2__p, void* collector /* src: GUESS (medium)
         --num_owords;
     }
 
-    Struct_140c0dd00_axes* axes = (Struct_140c0dd00_axes*)*(uint8_t**)&((Struct_140c0dd00_a2*)bounds)->unk30;
+    Struct_140c0dd00_axes* axes = (Struct_140c0dd00_axes*)*(uint8_t**)&((Struct_140c0dd00_a2*)bounds)->axes;
     if (!axes) {
         axes = (Struct_140c0dd00_axes*)((uint8_t*)((__m128*)this) + 0xC0);
     }
@@ -744,7 +744,7 @@ void hkp3AxisSweep::castAabb(void* a2__p, void* collector /* src: GUESS (medium)
     uint8_t bit = 1;
 
     for (int i = 0; i < 3; ++i) {
-        int64_t count = *(int32_t*)&axes->unk08;
+        int64_t count = *(int32_t*)&axes->endpointCount;
         uint16_t* base = *(uint16_t**)axes;
         uint32_t qmin = min_q[i];
         uint32_t qmax = max_q[i];
@@ -961,7 +961,7 @@ void hkp3AxisSweep::castAabb(void* a2__p, void* collector /* src: GUESS (medium)
                     }
                     if (m != 0) {
                         uint8_t* node_base = *(uint8_t**)&((hkp3AxisSweep*)((__m128*)this))->nodes.data;
-                        uint64_t node_val = *(uint64_t*)&((Struct_140c0dd00_node_base_el*)node_base)[(uint64_t)idx].unk10;
+                        uint64_t node_val = *(uint64_t*)&((Struct_140c0dd00_node_base_el*)node_base)[(uint64_t)idx].broadPhaseHandle;
                         if ((node_val & 1) == 0) {
                             float f = (*(CallbackFn**)collector)[1](collector, node_val, 0);
                             min_frac = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(f), _mm_set_ss(min_frac)));
@@ -1026,7 +1026,7 @@ void hkp3AxisSweep::castAabb(void* a2__p, void* collector /* src: GUESS (medium)
 // Builds a temporary LIFO array of pointers from a1+0xB0, calls sub_140c0eeb0, and frees it.
 void hkp3AxisSweep::calcAabbCache(void* axes /* src: GUESS (medium) */, void* output /* src: GUESS (medium) */) {
     SKD_FN(140c0ed20);
-    int32_t count = *(int32_t*)&((Struct_140c0dd00_axes*)axes)->unk08;
+    int32_t count = *(int32_t*)&((Struct_140c0dd00_axes*)axes)->endpointCount;
     LocalArray arr;
     arr.m_size = 0;
     arr.m_initialCapacity = count;
@@ -1055,7 +1055,7 @@ void hkp3AxisSweep::calcAabbCache(void* axes /* src: GUESS (medium) */, void* ou
     arr.m_capacityAndFlags = capFlags;
 
     int32_t i = 0;
-    if (*(int32_t*)&((Struct_140c0dd00_axes*)axes)->unk08 > 0) {
+    if (*(int32_t*)&((Struct_140c0dd00_axes*)axes)->endpointCount > 0) {
         int64_t off = 0;
         do {
             Struct_140c0ed20_item* item = (Struct_140c0ed20_item*)*(char**)(*(char**)axes + off);
@@ -1066,7 +1066,7 @@ void hkp3AxisSweep::calcAabbCache(void* axes /* src: GUESS (medium) */, void* ou
             int64_t curIdx = i++;
             arr.m_size = i;
             buf[curIdx] = ptr;
-        } while (i < *(int32_t*)&((Struct_140c0dd00_axes*)axes)->unk08);
+        } while (i < *(int32_t*)&((Struct_140c0dd00_axes*)axes)->endpointCount);
     }
 
     hkp3AxisSweep_calcAabbCacheInternal(this, &arr, output);

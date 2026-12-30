@@ -14,7 +14,7 @@ namespace {
 // Struct_14050aab0_resMgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050aab0_resMgr {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x8];  // D0  src: SHAPE (embedded object: address only)
+    unsigned char entryDatabase[0x8];  // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14050aab0_resMgr) == 0xD8, "Struct_14050aab0_resMgr layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_14050aab0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050aab0_obj {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* baseForm;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14050aab0_obj) == 0x10, "Struct_14050aab0_obj layout");
 }
@@ -56,7 +56,7 @@ __int64 BGSBttDB::Request(void* outBuf__p, char* entry /* src: GUESS (medium) */
     SKD_FN(14050aab0);
     Opaque_14050aab0_outBuf* outBuf /* src: GUESS (low) */ = (Opaque_14050aab0_outBuf*)outBuf__p;
     Struct_14050aab0_obj* obj = (Struct_14050aab0_obj*)*(char**)entry;  // src: GUESS (medium) first field of entry is the owning object
-    TESForm* inner = (TESForm*)obj->unk08;  // src: GUESS (medium) sub-object at +8
+    TESForm* inner = (TESForm*)obj->baseForm;  // src: GUESS (medium) sub-object at +8
     void* filePath = (void*)inner->GetFormEditorID();  // src: GUESS (medium) path string from the sub-object's vtable
     char pathBuf[0x110];  // src: GUESS (medium) receives the formatted TerrainTreeFilePath
     BGSTerrainUtils_BuildTreeMeshFileName(pathBuf, 0x104, (const char*)filePath, sizeHint, slot, mode);
@@ -71,8 +71,8 @@ __int64 BGSBttDB::Request(void* outBuf__p, char* entry /* src: GUESS (medium) */
     Struct_140ec9c20* idPtr = (Struct_140ec9c20*)BSResource_ID_ctor(idBuf, pathBuf + 5);  // src: GUESS (medium) ID built from the path
     long long entryKey = 0;  // src: GUESS (low) out value from FindEntry
     unsigned int result = 1;  // src: GUESS (low) default result code
-    if (BSResource_GlobalTree_FindEntry(&resMgr->unkD0, idPtr, &entryKey, 0)) {
-        int lookupResult = BSResource_EntryDB_AcquireEntry(&resMgr->unkD0, pathBuf + 5, (void*)entryKey, outBuf, 0, &ctx);  // src: GUESS (medium) AcquireEntry status
+    if (BSResource_GlobalTree_FindEntry(&resMgr->entryDatabase, idPtr, &entryKey, 0)) {
+        int lookupResult = BSResource_EntryDB_AcquireEntry(&resMgr->entryDatabase, pathBuf + 5, (void*)entryKey, outBuf, 0, &ctx);  // src: GUESS (medium) AcquireEntry status
         result = lookupResult;
         if (lookupResult == 6) {
             BSResource_IEntryDB_QRequestQueuedCB_instance();

@@ -6,8 +6,8 @@ namespace {
 // Struct_140e4f5a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e4f5a0_self {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x180];         // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk1C8;               // 1C8
+    unsigned char entries[0x180];         // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char isDirty;               // 1C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e4f5a0_self) == 0x1C9, "Struct_140e4f5a0_self layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_140e4f5a0_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e4f5a0_request {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int paragraphId;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140e4f5a0_request) == 0x48, "Struct_140e4f5a0_request layout");
@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140e4f5a0_request) == 0x48, "Struct_140e4f5a0_reques
 namespace {
 // Struct_140e4f5a0_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e4f5a0_entries {
-    unsigned long long unk00;           // 00
+    unsigned long long elements;           // 00  src: GUESS (medium)
     unsigned long long entryCount;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e4f5a0_entries) == 0x10, "Struct_140e4f5a0_entries layout");
@@ -37,15 +37,15 @@ void GDocView::OnDocumentParagraphRemoving(void* request__p) {
     Struct_140e4f5a0_request* request /* src: GUESS (low) */ = (Struct_140e4f5a0_request*)request__p;
     uint32_t entryIndex = 0;  // src: GUESS (medium)
     bool matchFound = false;  // src: GUESS (medium)
-    Struct_140e4f5a0_entries* entries = (Struct_140e4f5a0_entries*)&self->unk48;  // src: GUESS (medium)
+    Struct_140e4f5a0_entries* entries = (Struct_140e4f5a0_entries*)&self->entries;  // src: GUESS (medium)
     while (entries) {
         uint64_t entryCount = entries->entryCount;  // src: GUESS (medium)
         if ((uint64_t)entryIndex >= entryCount || (int32_t)entryIndex < 0)
             break;
-        int32_t* entry = *(int32_t**)(entries->unk00 + 8ULL * entryIndex);  // src: GUESS (medium)
+        int32_t* entry = *(int32_t**)(entries->elements + 8ULL * entryIndex);  // src: GUESS (medium)
         bool isNegKey = ((uint32_t)entry[0] >> 31) != 0;  // src: GUESS (low)
         int32_t entryKey = isNegKey ? entry[1] : entry[7];  // src: GUESS (low)
-        if (request->unk40 == entryKey) {
+        if (request->paragraphId == entryKey) {
             // Matching record: mark it and remember that a run of matches started
             matchFound = true;
             if (isNegKey)
@@ -60,5 +60,5 @@ void GDocView::OnDocumentParagraphRemoving(void* request__p) {
             ++entryIndex;
     }
     // Flag the owner as dirty
-    self->unk1C8 |= 1;
+    self->isDirty |= 1;
 }

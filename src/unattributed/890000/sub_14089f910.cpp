@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_14089f910_handler_unk00) == 0x18, "Struct_14089f910_
 namespace {
 // Struct_14089f910_handler: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14089f910_handler {
-    Struct_14089f910_handler_unk00* unk00;  // 00
+    Struct_14089f910_handler_unk00* combatPath;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14089f910_handler) == 0x8, "Struct_14089f910_handler layout");
 }
@@ -37,8 +37,8 @@ __forceinline char* TlsObj() {
 }
 
 extern "C" long long sub_14089f910(Struct_14089f910_handler* handler /* src: GUESS (low) */) {
-    CombatPath_Update(handler->unk00);
-    int kind = handler->unk00->unk14;  // src: GUESS (medium)
+    CombatPath_Update(handler->combatPath);
+    int kind = handler->combatPath->unk14;  // src: GUESS (medium)
     if (kind == 5) {
         Opaque_14089f910_obj* obj = (Opaque_14089f910_obj*)TlsObj();  // src: GUESS (medium)
         CombatBehaviorThread_SetStatus(obj, (char*)1);

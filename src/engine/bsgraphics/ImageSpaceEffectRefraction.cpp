@@ -28,7 +28,7 @@ namespace {
 // Struct_1415655b0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415655b0_data {
     unsigned char _pad_0[0x138];
-    char* unk138;  // 138
+    char* sourceEffect;  // 138  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415655b0_data) == 0x140, "Struct_1415655b0_data layout");
 }
@@ -47,9 +47,9 @@ namespace {
 struct Struct_1415655b0_ownerBase {
     unsigned char _pad_0[0x90];
     unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
-    char unk98;                         // 98
+    char isActive;                         // 98  src: GUESS (low)
     unsigned char _pad_99[0xAF];
-    int unk148;  // 148
+    int vertexRegisterCount;  // 148  src: GUESS (medium)
     unsigned char _pad_14C[0x14];
     int altCount;  // 160  src: GUESS (low)
 };
@@ -176,13 +176,13 @@ long long ImageSpaceEffectRefraction::Setup(char* a2__p /* src: GUESS (medium) *
             target = mem->Construct();
         else
             target = 0;
-        char* owner = ((Struct_1415655b0_data*)manager->effects.data)->unk138;  // src: GUESS (low)
+        char* owner = ((Struct_1415655b0_data*)manager->effects.data)->sourceEffect;  // src: GUESS (low)
         Struct_1415655b0_ownerBase* ownerBase = (Struct_1415655b0_ownerBase*)(owner - 0x90);  // src: GUESS (low)
         if (!owner)
             ownerBase = 0;
-        ownerBase->unk98 = 1;
+        ownerBase->isActive = 1;
         int altCount = ownerBase->altCount;  // src: GUESS (low)
-        int bufCount = ownerBase->unk148 - 1;  // src: GUESS (low)
+        int bufCount = ownerBase->vertexRegisterCount - 1;  // src: GUESS (low)
         unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium)
         unsigned savedTag = *tlsTag;  // src: GUESS (medium)
         *tlsTag = 0x21;

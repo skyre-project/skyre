@@ -7,8 +7,8 @@ namespace {
 // Struct_1412d1950_cb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412d1950_cb {
     void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int useCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412d1950_cb) == 0x10, "Struct_1412d1950_cb layout");
 }
@@ -18,9 +18,9 @@ extern "C" void* sub_1412d1950(void** callable /* src: GUESS (medium) */) {
     try {
         Struct_1412d1950_cb* cb = (Struct_1412d1950_cb*)callable[0x11];
         if (cb) {
-            if (_InterlockedExchangeAdd((volatile long*)&cb->unk08, -1) == 1) {
+            if (_InterlockedExchangeAdd((volatile long*)&cb->useCount, -1) == 1) {
                 (*(VFn*)(cb->unk00))(cb);
-                if (_InterlockedExchangeAdd((volatile long*)&cb->unk0C, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&cb->weakCount, -1) == 1)
                     ((VFn)(((void**)cb->unk00)[1]))(cb);
             }
         }

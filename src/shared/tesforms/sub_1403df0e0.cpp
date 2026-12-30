@@ -9,14 +9,14 @@ namespace {
 // Struct_1403df0e0_srcValue: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403df0e0_srcValue {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 }
 struct MemoryManager;
 namespace {
 // Struct_1403df0e0_last: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403df0e0_last {
-    long long unk00;                    // 00
+    long long item;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403df0e0_last) == 0x10, "Struct_1403df0e0_last layout");
@@ -36,7 +36,7 @@ extern "C" void sub_1403df0e0(Struct_1403df0e0_last* node /* src: GUESS (low) */
             node = last;
             last = (Struct_1403df0e0_last*)last->next;
         }
-        if (node->unk00) {
+        if (node->item) {
             if (transform) {
                 node->next = transform(value, arg);
             } else {
@@ -45,14 +45,14 @@ extern "C" void sub_1403df0e0(Struct_1403df0e0_last* node /* src: GUESS (low) */
                 long long* newNode = (long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
                 if (newNode) {
                     *newNode = *srcValue;
-                    ((Struct_1403df0e0_srcValue*)newNode)->unk08 = 0;
+                    ((Struct_1403df0e0_srcValue*)newNode)->next = 0;
                     node->next = (long long)newNode;
                 } else {
                     node->next = 0;
                 }
             }
         } else {
-            node->unk00 = value;
+            node->item = value;
         }
     }
 }

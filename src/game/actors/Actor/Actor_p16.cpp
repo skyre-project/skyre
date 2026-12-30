@@ -320,9 +320,9 @@ namespace {
 // Struct_140763170_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140763170_p {
     unsigned char _pad_0[0x104];
-    unsigned int unk104;  // 104
+    unsigned int currentCombatTarget;  // 104  src: GUESS (low) (field of Actor)
     unsigned char _pad_108[0x58];
-    char* unk160;  // 160
+    char* combatController;  // 160  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140763170_p) == 0x168, "Struct_140763170_p layout");
 }
@@ -330,7 +330,7 @@ namespace {
 // Struct_140763170_task: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140763170_task {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140763170_task) == 0x10, "Struct_140763170_task layout");
 }
@@ -474,7 +474,7 @@ namespace {
 // Struct_14078c980_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14078c980_p {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14078c980_p) == 0x30, "Struct_14078c980_p layout");
 }
@@ -483,7 +483,7 @@ struct Opaque_14078c980_oldPtr;
 namespace {
 // Struct_14078c980_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14078c980_out {
-    void* unk00;  // 00
+    void* refObject;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14078c980_out) == 0x8, "Struct_14078c980_out layout");
 }
@@ -780,7 +780,7 @@ namespace {
 // Struct_140688470_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140688470_a1_2 {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140688470_a1_2) == 0xC0, "Struct_140688470_a1_2 layout");
 }
@@ -788,7 +788,7 @@ namespace {
 // Struct_140688470_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140688470_a1 {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* actorBase;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140688470_a1) == 0x48, "Struct_140688470_a1 layout");
 }
@@ -796,7 +796,7 @@ namespace {
 // Struct_140688470_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140688470_DAT_143230778 {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140688470_DAT_143230778) == 0xC0, "Struct_140688470_DAT_143230778 layout");
 }
@@ -1216,7 +1216,7 @@ void Actor::MountHorse() {
             if (((unsigned char)(formFlags >> 5) & 1) == 0 && (formFlags & 0x820) == 0) {
                 if (((PlayerCharacter*)g_pPlayer)->IsOnMount()) {
                     if (((PlayerCharacter*)g_pPlayer)->GetMount(&mountGuard.p)) {
-                        unsigned int mountHandle = ((Struct_140763170_p*)mountGuard.p)->unk104;  // src: GUESS (medium)
+                        unsigned int mountHandle = ((Struct_140763170_p*)mountGuard.p)->currentCombatTarget;  // src: GUESS (medium)
                         RefGuard targetGuard;  // src: GUESS (medium)
                         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&mountHandle, &targetGuard.p);
                         if (targetGuard.p == (char*)actor) {
@@ -1239,13 +1239,13 @@ void Actor::MountHorse() {
                                     Actor_AttackAlarm_82e70((char*)actor, g_pPlayer, 0);
                                 }
                                 Actor_Dismount_5db50(g_pPlayer, 0x16);
-                                CombatController_ShutdownCombat(((Struct_140763170_p*)mountGuard.p)->unk160);
-                                Struct_140763170_task* task = (Struct_140763170_task*)(new MountTask((void*)((Struct_140763170_p*)mountGuard.p)->unk160, (char*)actor, 3));  // src: GUESS (medium)
+                                CombatController_ShutdownCombat(((Struct_140763170_p*)mountGuard.p)->combatController);
+                                Struct_140763170_task* task = (Struct_140763170_task*)(new MountTask((void*)((Struct_140763170_p*)mountGuard.p)->combatController, (char*)actor, 3));  // src: GUESS (medium)
                                 void* current = g_Actor_MountHorse_pNiRefObject;  // src: GUESS (medium)
                                 if (current != task) {
                                     NiRefObject* previous = (NiRefObject*)current;  // src: GUESS (medium)
                                     if (task) {
-                                        _InterlockedIncrement((volatile long*)task->unk08);
+                                        _InterlockedIncrement((volatile long*)task->refCount);
                                     }
                                     current = task;
                                     g_Actor_MountHorse_pNiRefObject = task;
@@ -1376,14 +1376,14 @@ bool Actor::ResolveHandleIntoRefPtr(void* out__p) {
     Struct_14078c980_out* out /* src: GUESS (medium) */ = (Struct_14078c980_out*)out__p;
     RefP resolved;  // src: GUESS (medium) -- ref-counted result of the id lookup
     ((void (*)(void*, void*))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&this->formID, &resolved.p);
-    Opaque_14078c980_oldPtr* oldPtr = (Opaque_14078c980_oldPtr*)out->unk00;  // src: GUESS (high) -- previous value, released after the swap
+    Opaque_14078c980_oldPtr* oldPtr = (Opaque_14078c980_oldPtr*)out->refObject;  // src: GUESS (high) -- previous value, released after the swap
     if (oldPtr != resolved.p) {
         // add-ref the new object before it replaces the old one
-        if (resolved.p) _InterlockedIncrement((volatile long*)((Struct_14078c980_p*)resolved.p)->unk28);
-        out->unk00 = resolved.p;
+        if (resolved.p) _InterlockedIncrement((volatile long*)((Struct_14078c980_p*)resolved.p)->refCount);
+        out->refObject = resolved.p;
         RelRef(oldPtr);
     }
-    return out->unk00 != 0;
+    return out->refObject != 0;
 }
 
 // sub_1407ae9f0  name: Actor::StopBlockingIfActive  // src: GUESS (confidence: low) (checks IsBlocking on player actor, then sends action 0x2f to PlayerControls; otherwise returns false)
@@ -2043,16 +2043,16 @@ int64_t Actor::CalculateBribeAmount() {
     Struct_140688470_a1* actor = (Struct_140688470_a1*)this;
     typedef float(__fastcall * GetAVFn)(void*, int);
 
-    void* avTarget = ((Struct_140688470_a1_2*)actor)->unkB8;
+    void* avTarget = ((Struct_140688470_a1_2*)actor)->actorValueOwner;
     float mult = (*(GetAVFn*)(*(char**)avTarget + 0x8))(avTarget, 3) * fBribeMoralityMult + 1.0f;
 
     uint16_t playerLvl = TESActorBaseData_func((const Obj1dd3b0*)((char*)(*(PlayerCharacter**)&g_pPlayer)->data.objectReference + 0x30));
-    uint16_t targetLvl = TESActorBaseData_func((const Obj1dd3b0*)(actor->unk40 + 0x30));
+    uint16_t targetLvl = TESActorBaseData_func((const Obj1dd3b0*)(actor->actorBase + 0x30));
 
     float fPlayerLvl = (float)(int)playerLvl;
     float fTargetLvl = (float)(int)targetLvl * fBribeNPCLevelMult + fPlayerLvl;
 
-    void* avPlayer = ((Struct_140688470_DAT_143230778*)(*(PlayerCharacter**)&g_pPlayer))->unkB8;
+    void* avPlayer = ((Struct_140688470_DAT_143230778*)(*(PlayerCharacter**)&g_pPlayer))->actorValueOwner;
     float playerSkill = (*(GetAVFn*)(*(char**)avPlayer + 0x8))(avPlayer, 0x11);
     float targetSkill = (*(GetAVFn*)(*(char**)avTarget + 0x8))(avTarget, 0x11);
 

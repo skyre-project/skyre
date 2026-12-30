@@ -17,14 +17,14 @@
 namespace {
 // Struct_141227770_self: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141227770_self {
-    char* unk00;  // 00
+    char* movementState;  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1412277d0_self_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1412277d0_self_b {
-    char* unk00;  // 00
+    char* movementState;  // 00  src: GUESS (medium)
 };
 }
 
@@ -59,8 +59,8 @@ namespace {
 // Struct_141227770_dest: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141227770_dest {
     unsigned char _pad_0[0xC0];
-    float unkC0;                        // C0
-    float unkC4;                        // C4
+    float agentRadius;                        // C0  src: GUESS (medium)
+    float agentHeight;                        // C4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141227770_dest) == 0xC8, "Struct_141227770_dest layout");
 }
@@ -69,7 +69,7 @@ namespace {
 // Struct_1412277d0_path: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412277d0_path {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* nodes;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x70];
@@ -182,14 +182,14 @@ void MovementPathManagerAgentLoadedAreaMonitor::SetNewPath(long long aspRequest 
 long long MovementPathManagerAgentLoadedAreaMonitor::AddRestrictionsForRepath(void** outPtr /* src: GUESS (low) */) {
     SKD_FN(141227770);
     IMovementPathManagerAgent* self /* src: GUESS (low) */ = (IMovementPathManagerAgent*)this;
-    char* ownerObj = *(char**)&((Struct_141227770_self*)self)[-1].unk00;  // src: GUESS (medium) back-adjusted owner pointer
+    char* ownerObj = *(char**)&((Struct_141227770_self*)self)[-1].movementState;  // src: GUESS (medium) back-adjusted owner pointer
     float scaledValue = ((IMovementState*)ownerObj)->DoGetMovementWidth();  // src: GUESS (medium) vfA result
     Struct_141227770_dest* dest = (Struct_141227770_dest*)*outPtr;  // src: GUESS (low)
-    dest->unkC0 = scaledValue * 0.5f;
-    char* ownerObj2 = *(char**)&((Struct_141227770_self*)self)[-1].unk00;  // src: GUESS (low)
+    dest->agentRadius = scaledValue * 0.5f;
+    char* ownerObj2 = *(char**)&((Struct_141227770_self*)self)[-1].movementState;  // src: GUESS (low)
     float rawValue = ((IMovementState*)ownerObj2)->DoGetMovementHeight();  // src: GUESS (medium) vfC result
     Struct_141227770_dest* dest2 = (Struct_141227770_dest*)*outPtr;  // src: GUESS (low)
-    dest2->unkC4 = rawValue;
+    dest2->agentHeight = rawValue;
     return (long long)dest2;
 }
 
@@ -201,7 +201,7 @@ void MovementPathManagerAgentLoadedAreaMonitor::PathManagerUpdate(Opaque_1412277
     *outClass = 0;
     if (self->movementState) {
         Blob48 from;  // src: GUESS (medium)
-        IMovementState* owner = (IMovementState*)*(char**)&((Struct_1412277d0_self_b*)self)[-1].unk00;  // src: GUESS (low)
+        IMovementState* owner = (IMovementState*)*(char**)&((Struct_1412277d0_self_b*)self)[-1].movementState;  // src: GUESS (low)
         ((void (*)(void*, void*))(*(const IMovementState_vtbl**)owner)->DoGetPathingLocation)(owner, &from);
         Struct_1412277d0_aNode* fromNode = (Struct_1412277d0_aNode*)BSPathingLocation_GetCell((char*)&from);  // src: GUESS (low)
         Blob96 to;  // src: GUESS (medium)
@@ -222,12 +222,12 @@ void MovementPathManagerAgentLoadedAreaMonitor::PathManagerUpdate(Opaque_1412277
                     edgeKind = 0;
             }
             char* nodes = (char*)&path->nodes;  // src: GUESS (low)
-            if (path->unk08 >= 0)
+            if (path->capacity >= 0)
                 nodes = (char*)path->nodes;
             Struct_1412277d0_aNode* aNode = (Struct_1412277d0_aNode*)BSPathingLocation_GetCell((char*)ARRAY_ELEMENT(Struct_1412277d0_nodes2_el, nodes, (unsigned)idxA));  // src: GUESS (low)
             Struct_1412277d0_path* path2 = (Struct_1412277d0_path*)self->movementState;  // src: GUESS (low)
             char* nodes2 = (char*)&path2->nodes;  // src: GUESS (low)
-            if (path2->unk08 >= 0)
+            if (path2->capacity >= 0)
                 nodes2 = (char*)path2->nodes;
             Struct_1412277d0_aNode* bNode = (Struct_1412277d0_aNode*)BSPathingLocation_GetCell((char*)ARRAY_ELEMENT(Struct_1412277d0_nodes2_el, nodes2, (unsigned)idxB));  // src: GUESS (low)
             if (!fromNode->endNode || !aNode->endNode || !bNode->endNode || !vc50(fromNode->endNode, aNode) || !vc50(fromNode->endNode, bNode)) {

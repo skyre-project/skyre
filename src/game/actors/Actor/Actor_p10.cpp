@@ -364,9 +364,9 @@ namespace {
 // Struct_140685290_itemList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140685290_itemList {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* elements;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140685290_itemList) == 0x20, "Struct_140685290_itemList layout");
@@ -375,7 +375,7 @@ namespace {
 // Struct_140685a30_posA: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140685a30_posA {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float z;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140685a30_posA) == 0xC, "Struct_140685a30_posA layout");
 }
@@ -416,7 +416,7 @@ namespace {
 // Struct_140686260_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140686260_p {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* currentProcess;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140686260_p) == 0x100, "Struct_140686260_p layout");
 }
@@ -732,7 +732,7 @@ namespace {
 // Struct_1406b5b00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b5b00_self {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* currentProcess;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406b5b00_self) == 0x40, "Struct_1406b5b00_self layout");
 }
@@ -740,16 +740,16 @@ namespace {
 // Struct_1406b5b00_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b5b00_holder {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* movementBounds;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406b5b00_holder) == 0x58, "Struct_1406b5b00_holder layout");
 }
 namespace {
 // Struct_1406b5b00_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406b5b00_record {
-    float unk00;  // 00
+    float radius;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x28];
-    unsigned char unk2C;  // 2C
+    unsigned char overrideFlags;  // 2C  src: GUESS (medium)
     unsigned char _pad_2D[0x3];
 };
 static_assert(sizeof(Struct_1406b5b00_record) == 0x30, "Struct_1406b5b00_record layout");
@@ -760,7 +760,7 @@ namespace {
 // Struct_1406b5b40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b5b40_self {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* currentProcess;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406b5b40_self) == 0x40, "Struct_1406b5b40_self layout");
 }
@@ -776,9 +776,9 @@ namespace {
 // Struct_1406b5b40_info: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406b5b40_info {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float width;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x24];
-    unsigned int unk2C;  // 2C
+    unsigned int overrideFlags;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b5b40_info) == 0x30, "Struct_1406b5b40_info layout");
 }
@@ -788,7 +788,7 @@ namespace {
 // Struct_1406b5b80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b5b80_self {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* currentProcess;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406b5b80_self) == 0x40, "Struct_1406b5b80_self layout");
 }
@@ -796,7 +796,7 @@ namespace {
 // Struct_1406b5b80_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b5b80_holder {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* movementBounds;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406b5b80_holder) == 0x58, "Struct_1406b5b80_holder layout");
 }
@@ -804,9 +804,9 @@ namespace {
 // Struct_1406b5b80_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406b5b80_record {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float length;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x20];
-    unsigned int unk2C;  // 2C
+    unsigned int overrideFlags;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b5b80_record) == 0x30, "Struct_1406b5b80_record layout");
 }
@@ -1258,12 +1258,12 @@ float Actor::ComputeOffsetForFollowers(void* itemList__p, float pad /* src: GUES
     SKD_FN(140685290);
     Struct_140685290_itemList* itemList /* src: GUESS (low) */ = (Struct_140685290_itemList*)itemList__p;
     float sum = 0.0f;  // src: GUESS (medium)
-    if (itemList->unk18 != 0) {
-        for (unsigned i /* src: GUESS (medium) */ = 0; i < (unsigned int)itemList->unk18; ++i) {
-            ActorState* it = (ActorState*)(((char**)itemList->unk08)[(unsigned long long)i] + 0xc0);  // src: GUESS (medium) [retyped it -> ActorState: GUESS (confidence: medium), read off the code]
+    if (itemList->count != 0) {
+        for (unsigned i /* src: GUESS (medium) */ = 0; i < (unsigned int)itemList->count; ++i) {
+            ActorState* it = (ActorState*)(((char**)itemList->elements)[(unsigned long long)i] + 0xc0);  // src: GUESS (medium) [retyped it -> ActorState: GUESS (confidence: medium), read off the code]
             sum += ((float (*)(void*))(*(ActorState_vtbl**)it)->DoGetMovementRadius)(it) * 2.0f + pad;
         }
-        ActorState* first = (ActorState*)(*(char**)itemList->unk08 + 0xc0);  // src: GUESS (medium) [retyped first -> ActorState: GUESS (confidence: medium), read off the code]
+        ActorState* first = (ActorState*)(*(char**)itemList->elements + 0xc0);  // src: GUESS (medium) [retyped first -> ActorState: GUESS (confidence: medium), read off the code]
         sum -= ((float (*)(void*))(*(ActorState_vtbl**)first)->DoGetMovementRadius)(first);
         ActorState* me = &static_cast<ActorState&>(*this);  // src: GUESS (medium) [retyped me -> ActorState: GUESS (confidence: medium), read off the code]
         sum += ((float (*)(void*))(*(ActorState_vtbl**)me)->DoGetMovementRadius)(me);
@@ -1300,7 +1300,7 @@ float Actor::GetHeight() {
         if (ret == 0.0f) {
             Struct_140685a30_posA* posA = (Struct_140685a30_posA*)((char* (*)(void*, void*))((const Actor_vtbl*)vt)->GetBoundMax)(this, outBuf12);  // src: GUESS (low)
             Struct_140685a30_posA* posB = (Struct_140685a30_posA*)((char* (*)(void*, void*))((const Actor_vtbl*)vt)->GetBoundMin)(this, outBuf52);  // src: GUESS (low)
-            float heightDelta = posA->unk08 - posB->unk08;  // src: GUESS (medium)
+            float heightDelta = posA->z - posB->z;  // src: GUESS (medium)
             ret = this->GetScale() * heightDelta;  // src: GUESS (low)
             AIProcess_SetBaseScale(this->currentProcess, ret);  // src: GUESS (low)
         }
@@ -1308,7 +1308,7 @@ float Actor::GetHeight() {
     }
     Struct_140685a30_posA* posA = (Struct_140685a30_posA*)(char*)this->GetBoundMax((void*)outBuf52);  // src: GUESS (low)
     Struct_140685a30_posA* posB = (Struct_140685a30_posA*)((char* (*)(void*, void*))((const Actor_vtbl*)vt)->GetBoundMin)(this, outBuf12);  // src: GUESS (low)
-    float heightDelta = posA->unk08 - posB->unk08;  // src: GUESS (medium)
+    float heightDelta = posA->z - posB->z;  // src: GUESS (medium)
     return this->GetScale() * heightDelta;
 }
 
@@ -1388,9 +1388,9 @@ void Actor::CalculateMountPointClear() {
     SKD_FN(140686260);
     HandleGuard guard;  // src: GUESS (medium) -- out-param holder for the mounting actor
     if (this->GetMountedBy(&guard.p) && this->Get3D2()) {
-        float* targetPos = AIProcess_GetActorMountEntryPosition(((Struct_140686260_p*)guard.p)->unkF8);  // src: GUESS (medium)
+        float* targetPos = AIProcess_GetActorMountEntryPosition(((Struct_140686260_p*)guard.p)->currentProcess);  // src: GUESS (medium)
         Vec3 pt = {targetPos[0], targetPos[1], targetPos[2]};  // src: GUESS (medium) -- probe point copied from targetPos
-        Actor* navHandle = (Actor*)AIProcess_GetCharController(((Struct_140686260_p*)guard.p)->unkF8);  // src: GUESS (low)
+        Actor* navHandle = (Actor*)AIProcess_GetCharController(((Struct_140686260_p*)guard.p)->currentProcess);  // src: GUESS (low)
         if (navHandle) {
             Flags flags;  // src: GUESS (medium)
             *(uint32_t*)flags.rest = 0;
@@ -1414,7 +1414,7 @@ void Actor::CalculateMountPointClear() {
             pt.x = newX;
             pt.y = newY;
             pt.z = newZ;
-            Actor* navHandle2 = (Actor*)AIProcess_GetCharController(((Struct_140686260_p*)guard.p)->unkF8);  // src: GUESS (low)
+            Actor* navHandle2 = (Actor*)AIProcess_GetCharController(((Struct_140686260_p*)guard.p)->currentProcess);  // src: GUESS (low)
             if (!bhkCharacterController_CheckGoodPos(navHandle2, &pt, (const char*)&flags, false)) {
                 this->boolFlags &= ~4u;
                 return;
@@ -2184,10 +2184,10 @@ float Actor::DoGetMovementRadius_1406b5b00() {
     // this is the ActorState base at +0xC0; the fields are reached through it
     Struct_1406b5b00_self* self /* src: GUESS (medium) */ = (Struct_1406b5b00_self*)this;
     char* actor = (char*)this - 0xc0;
-    Struct_1406b5b00_holder* holder = (Struct_1406b5b00_holder*)self->unk38;  // src: GUESS (medium)
+    Struct_1406b5b00_holder* holder = (Struct_1406b5b00_holder*)self->currentProcess;  // src: GUESS (medium)
     if (holder) {
-        Struct_1406b5b00_record* record = (Struct_1406b5b00_record*)holder->unk50;  // src: GUESS (medium)
-        if (record && !IsStale_1406b5b00(record->unk2C)) return record->unk00;
+        Struct_1406b5b00_record* record = (Struct_1406b5b00_record*)holder->movementBounds;  // src: GUESS (medium)
+        if (record && !IsStale_1406b5b00(record->overrideFlags)) return record->radius;
     }
     // Secondary base at Actor+0xC0: forward to the primary-base implementation.
     return Actor_CalculateCachedRadius(actor);
@@ -2199,11 +2199,11 @@ float Actor::DoGetMovementWidth_1406b5b40() {
     SKD_FN(1406b5b40);
     Struct_1406b5b40_self* self /* src: GUESS (medium) */ = (Struct_1406b5b40_self*)this;
     Struct_1406b5b40_loaded* loaded;  // src: GUESS (low)
-    loaded = (Struct_1406b5b40_loaded*)self->unk38;
+    loaded = (Struct_1406b5b40_loaded*)self->currentProcess;
     if (loaded) {
         Struct_1406b5b40_info* info;  // src: GUESS (low)
         info = (Struct_1406b5b40_info*)loaded->info;
-        if (info && (info->unk2C & 2)) return info->unk04;
+        if (info && (info->overrideFlags & 2)) return info->width;
     }
     // fall back to the primary base (Actor::ComputeScaledBoundExtent, per known names)
     return Actor_ComputeScaledBoundExtent((char*)self - 0xc0);
@@ -2215,10 +2215,10 @@ float Actor::DoGetMovementLength_1406b5b80() {
     SKD_FN(1406b5b80);
     Struct_1406b5b80_self* self /* src: GUESS (medium) */ = (Struct_1406b5b80_self*)this;
     // self is the ActorState secondary base (obj+0xc0), not an Actor*, so offsets stay raw
-    Struct_1406b5b80_holder* holder = (Struct_1406b5b80_holder*)self->unk38;  // src: GUESS (medium)
+    Struct_1406b5b80_holder* holder = (Struct_1406b5b80_holder*)self->currentProcess;  // src: GUESS (medium)
     if (holder) {
-        Struct_1406b5b80_record* record = (Struct_1406b5b80_record*)holder->unk50;  // src: GUESS (medium)
-        if (record && (record->unk2C & 4)) return record->unk08;
+        Struct_1406b5b80_record* record = (Struct_1406b5b80_record*)holder->movementBounds;  // src: GUESS (medium)
+        if (record && (record->overrideFlags & 4)) return record->length;
     }
     return Actor_UpdateHeight((char*)self - 0xc0);
 }

@@ -18,7 +18,7 @@ namespace {
 // Struct_140601320_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140601320_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140601320_self) == 0x10, "Struct_140601320_self layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140601320_geom: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140601320_geom {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140601320_geom) == 0xC, "Struct_140601320_geom layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_140601320_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140601320_old {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140601320_old) == 0xC, "Struct_140601320_old layout");
 }
@@ -206,7 +206,7 @@ extern "C" void sub_140601320(Struct_140601320_self* self /* src: GUESS (high) *
         Struct_140601320_geom* geom = (Struct_140601320_geom*)*(void***)geoms.data;
         LockEnter();
 
-        HeapArray* entries = (HeapArray*)&self->unk08;
+        HeapArray* entries = (HeapArray*)&self->entries;
         unsigned slot = Append(entries, 0x70);
         if (slot != 0xFFFFFFFF) {
             Entry* e = (Entry*)(entries->data + (uint64_t)slot * 0x70);
@@ -362,9 +362,9 @@ extern "C" void sub_140601320(Struct_140601320_self* self /* src: GUESS (high) *
 
                 Struct_140601320_old* old = (Struct_140601320_old*)e->shape;
                 if ((void**)old != (void**)geom) {
-                    _InterlockedIncrement((volatile long*)&geom->unk08);
+                    _InterlockedIncrement((volatile long*)&geom->refCount);
                     e->shape = (void**)geom;
-                    if (old && _InterlockedExchangeAdd((volatile long*)&old->unk08, -1) == 1)
+                    if (old && _InterlockedExchangeAdd((volatile long*)&old->refCount, -1) == 1)
                         ((NiRefObject*)old)->DeleteThis();
                 }
                 e->unk68 = -1;

@@ -7,10 +7,10 @@ namespace {
 // Struct_140b1f2a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b1f2a0_a1 {
     unsigned char _pad_0[0x40];
-    unsigned long long unk40;           // 40
-    unsigned long long unk48;           // 48
+    unsigned long long minValues;           // 40  src: GUESS (medium)
+    unsigned long long maxValues;           // 48  src: GUESS (medium)
     unsigned char _pad_50[0xC];
-    unsigned char unk5C;  // 5C
+    unsigned char isDirty;  // 5C  src: GUESS (medium)
     unsigned char _pad_5D[0x3];
 };
 static_assert(sizeof(Struct_140b1f2a0_a1) == 0x60, "Struct_140b1f2a0_a1 layout");
@@ -36,7 +36,7 @@ extern "C" void sub_140b1f2a0(
             uint8_t oldVal = *(uint8_t*)storage;
             *(bool*)storage = newVal;
             if (markDirty && (oldVal != 0) != newVal) {
-                owner->unk5C = 1;
+                owner->isDirty = 1;
             }
         }
         return;
@@ -82,8 +82,8 @@ extern "C" void sub_140b1f2a0(
 
     if (clamp) {
         intptr_t idx = index;
-        int16_t maxVal = *(int16_t*)((uintptr_t)owner->unk48 + idx * 4);
-        int16_t minVal = *(int16_t*)((uintptr_t)owner->unk40 + idx * 4);
+        int16_t maxVal = *(int16_t*)((uintptr_t)owner->maxValues + idx * 4);
+        int16_t minVal = *(int16_t*)((uintptr_t)owner->minValues + idx * 4);
         if (val < minVal) {
             val = minVal;
         } else if (val > maxVal) {

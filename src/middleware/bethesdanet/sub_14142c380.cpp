@@ -7,11 +7,11 @@
 namespace {
 // Struct_14142c380_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14142c380_elem {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long bufferStart;           // 00  src: GUESS (medium)
+    unsigned long long bufferEnd;           // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;           // 18
-    unsigned char unk20;                // 20
+    unsigned long long length;           // 18  src: GUESS (medium)
+    unsigned char inlineBuffer;                // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_14142c380_elem) == 0x28, "Struct_14142c380_elem layout");
@@ -102,9 +102,9 @@ extern "C" unsigned int sub_14142c380(char** context /* src: GUESS (medium) */, 
             unsigned long long len = cur->len;
             const void* ptr = cur->ptr;
             Struct_14142c380_elem* elem = (Struct_14142c380_elem*)FixedVector_emplace_back_30750(out);
-            elem->unk18 = 0;
-            elem->unk20 = 0;
-            elem->unk08 = elem->unk00;
+            elem->length = 0;
+            elem->inlineBuffer = 0;
+            elem->bufferEnd = elem->bufferStart;
             FixedString_Append_70cc0((unsigned long long*)elem, ptr, len);
         }
         result = true;

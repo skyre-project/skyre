@@ -8,7 +8,7 @@ struct Struct_1401280d0_n {
     unsigned char _pad_0[0x10];
     char* next;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    char* unk28;                        // 28
+    char* payload;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401280d0_n) == 0x30, "Struct_1401280d0_n layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1401280d0_pl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401280d0_pl {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char menuTexture[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
     void* unk20;                        // 20
@@ -55,9 +55,9 @@ extern "C" void* sub_1401280d0(void** hdr) {
     Struct_1401280d0_n* n = (Struct_1401280d0_n*)*(char**)*hdr;
     if ((char*)n != (char*)*hdr) {
         do {
-            Struct_1401280d0_pl* pl = (Struct_1401280d0_pl*)n->unk28;
+            Struct_1401280d0_pl* pl = (Struct_1401280d0_pl*)n->payload;
             if (pl) {
-                if (((char*)pl)[0xc] == 0) { pl->unk18 = 0; ReleaseMenuTexture((char*)&pl->unk10); pl->unk20 = 0; }
+                if (((char*)pl)[0xc] == 0) { pl->unk18 = 0; ReleaseMenuTexture((char*)&pl->menuTexture); pl->unk20 = 0; }
                 operator_delete_sized(pl, 0x28);
             }
             n = (Struct_1401280d0_n*)n->next;

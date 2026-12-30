@@ -11,9 +11,9 @@ namespace {
 // field names: those of CombatEquipment at the same offsets
 struct Struct_140823370_owner {
     void* itemArray;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int itemCapacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned unk10;  // 10
+    unsigned itemCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     unsigned int slotMask;                 // 18
     float equipmentScore;                        // 1C
@@ -48,7 +48,7 @@ extern "C" char sub_140823370(Struct_140823370_owner* owner /* src: GUESS (mediu
     owner->slotMask = ownerFlags | entryFlags;
     allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocator.self = owner;
-    unsigned slot = BSTArrayBase_AddUninitialized(&owner->unk10, &allocator, owner->unk08, 8);  // src: GUESS (medium)
+    unsigned slot = BSTArrayBase_AddUninitialized(&owner->itemCount, &allocator, owner->itemCapacity, 8);  // src: GUESS (medium)
     if (slot != 0xFFFFFFFF) {
         ((char**)owner->itemArray)[slot] = (char*)entry;
         _InterlockedIncrement((volatile long*)&entry->_refCount);

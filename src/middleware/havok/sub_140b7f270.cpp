@@ -8,9 +8,9 @@ namespace {
 // Struct_140b7f270_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b7f270_p {
     unsigned char _pad_0[0x3];
-    unsigned char unk03;  // 03
+    unsigned char entrySize;  // 03  src: GUESS (medium)
     unsigned char _pad_4[0x3BC];
-    unsigned char unk3C0[0x8];  // 3C0
+    unsigned char sectorEnd[0x8];  // 3C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b7f270_p) == 0x3C8, "Struct_140b7f270_p layout");
 }
@@ -27,8 +27,8 @@ extern "C" void sub_140b7f270(hkpSimulationIsland* self, float a, float b, hkpCo
             if (k == n)
                 end = p + self->narrowphaseAgentTrack.unk00;
             else
-                end = (char*)&((Struct_140b7f270_p*)p)->unk3C0[0];
-            for (; p < end; p += ((Struct_140b7f270_p*)p)->unk03) hkAgentNnMachine_WarpTimeInAgent(p, a, b, c);
+                end = (char*)&((Struct_140b7f270_p*)p)->sectorEnd[0];
+            for (; p < end; p += ((Struct_140b7f270_p*)p)->entrySize) hkAgentNnMachine_WarpTimeInAgent(p, a, b, c);
             n = self->narrowphaseAgentTrack.unk10;
             off += 8;
         } while (k < n);
@@ -44,8 +44,8 @@ extern "C" void sub_140b7f270(hkpSimulationIsland* self, float a, float b, hkpCo
             if (k2 == n)
                 end = p + self->midphaseAgentTrack.unk00;
             else
-                end = (char*)&((Struct_140b7f270_p*)p)->unk3C0[0];
-            for (; p < end; p += ((Struct_140b7f270_p*)p)->unk03) hkAgentNnMachine_WarpTimeInAgent(p, a, b, c);
+                end = (char*)&((Struct_140b7f270_p*)p)->sectorEnd[0];
+            for (; p < end; p += ((Struct_140b7f270_p*)p)->entrySize) hkAgentNnMachine_WarpTimeInAgent(p, a, b, c);
             n = self->midphaseAgentTrack.unk10;
             off += 8;
         } while (k2 < n);

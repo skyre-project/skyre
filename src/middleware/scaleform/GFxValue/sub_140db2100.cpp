@@ -11,7 +11,7 @@ namespace {
 // Struct_140db2100_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db2100_v4 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char stringNode[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db2100_v4) == 0x50, "Struct_140db2100_v4 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140db2100_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db2100_v3 {
     unsigned char _pad_0[0xF0];
-    Struct_140db2100_unkF0* unkF0;  // F0
+    Struct_140db2100_unkF0* stringContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db2100_v3) == 0xF8, "Struct_140db2100_v3 layout");
 }
@@ -57,7 +57,7 @@ extern "C" int sub_140db2100(GASFnCall* fnCall) {
     GASValue_DropRefs(result);
     result->T = 0;
     Struct_140db2100_v3* environment = (Struct_140db2100_v3*)fnCall->Env;
-    if (environment->unkF0->unk558 == 1) {
+    if (environment->stringContext->unk558 == 1) {
         bool ok = GASFnCall_CheckThisPtr(fnCall, 8);
         if (ok) {
             Struct_140db2100_v4* thisPtr = (Struct_140db2100_v4*)fnCall->ThisPtr;
@@ -73,7 +73,7 @@ extern "C" int sub_140db2100(GASFnCall* fnCall) {
                 }
                 char* otherChars = (char*)*(long long*)otherText;
                 unsigned int length = GASString_GetLength(&otherText);
-                char* comparisonBase = thisPtr ? (char*)&thisPtr->unk48 : (char*)0x68;
+                char* comparisonBase = thisPtr ? (char*)&thisPtr->stringNode : (char*)0x68;
                 int comparison = GASString_LocaleCompare_CaseCheck(comparisonBase, otherChars, length, caseSensitive);
                 GASValue_SetNumber(fnCall->Result, comparison);
                 Obj* o = (Obj*)otherText;

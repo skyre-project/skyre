@@ -35,10 +35,10 @@ struct Struct_1415e5de0_node;
 namespace {
 // Struct_1415e5de0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e5de0_node {
-    int unk00;  // 00
+    int pictureId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x24];
-    void* unk28;                        // 28
-    Struct_1415e5de0_node* unk30;       // 30
+    void* pictureInfo;                        // 28  src: GUESS (medium)
+    Struct_1415e5de0_node* next;       // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e5de0_node) == 0x38, "Struct_1415e5de0_node layout");
 }
@@ -47,8 +47,8 @@ namespace {
 // Struct_1415e5de0_info: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e5de0_info {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float width;                        // 08  src: GUESS (medium)
+    float height;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e5de0_info) == 0x10, "Struct_1415e5de0_info layout");
 }
@@ -58,8 +58,8 @@ namespace {
 struct Struct_1415e5de0_ic {
     void* unk00;  // 00
     unsigned char _pad_8[0xC];
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int width;                 // 14  src: GUESS (low)
+    unsigned int height;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1415e5de0_ic) == 0x20, "Struct_1415e5de0_ic layout");
@@ -195,7 +195,7 @@ extern "C" void sub_1415e5de0(UI_bottomBar* menu /* src: GUESS (medium) */, cons
     Struct_1415e5de0_node* node = (Struct_1415e5de0_node*)g_pPictureRecord;  // src: GUESS (medium) (list cursor)
     Struct_1415e5de0_info* info = 0;  // src: GUESS (medium) (matching list payload, if any)
     while (node) {
-        if (node->unk00 == id) {
+        if (node->pictureId == id) {
             info = (Struct_1415e5de0_info*)(F_(void*, node, 0x28));
             break;
         }

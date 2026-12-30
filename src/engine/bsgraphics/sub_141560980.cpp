@@ -5,8 +5,8 @@ namespace {
 // Struct_141560980_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141560980_self {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
-    long long unk60;                    // 60
+    unsigned char headKey[0x8];           // 58  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    long long headNext;                    // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141560980_self) == 0x68, "Struct_141560980_self layout");
 }
@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_141560980_self) == 0x68, "Struct_141560980_self layo
 namespace {
 // Struct_141560980_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141560980_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* next;  // 08  src: GUESS (medium)
 };
@@ -23,13 +23,13 @@ static_assert(sizeof(Struct_141560980_node) == 0x10, "Struct_141560980_node layo
 extern "C" unsigned int sub_14154f720(int);
 
 extern "C" char sub_141560980(Struct_141560980_self* self /* src: GUESS (high) */, unsigned int minKey /* src: GUESS (medium) */, unsigned int maxKey /* src: GUESS (medium) */) {
-    Struct_141560980_node* node = (Struct_141560980_node*)&self->unk58;  // src: GUESS (medium) list head lives at +0x58
-    if (self->unk60 == 0 && node->unk00 == 0)
+    Struct_141560980_node* node = (Struct_141560980_node*)&self->headKey;  // src: GUESS (medium) list head lives at +0x58
+    if (self->headNext == 0 && node->key == 0)
         return 0;
     if (!node)
         return 0;
     for (;;) {
-        unsigned int key = node->unk00;  // src: GUESS (medium)
+        unsigned int key = node->key;  // src: GUESS (medium)
         if (key > maxKey)
             return 0;
         if (key < minKey)

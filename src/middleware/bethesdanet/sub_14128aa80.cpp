@@ -6,11 +6,11 @@
 namespace {
 // Struct_14128aa80_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14128aa80_p {
-    void* unk00;  // 00
+    void* bufferStart;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* bufferEnd;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14128aa80_p) == 0x28, "Struct_14128aa80_p layout");
 }
@@ -31,7 +31,7 @@ extern "C" void* sub_14128aa80(char* outBuf /* src: GUESS (medium) */, const voi
     JsonWriter_BeginMember(outBuf);
     JsonWriter_WriteKey(outBuf, mid);
     Struct_14128aa80_p* p = (Struct_14128aa80_p*)FixedString_FixedString_Format_fff60(formatBuf, numValue);
-    const char* s = (p->unk10 == p->unk00) ? (const char*)&p->unk20 : (const char*)p->unk00;
+    const char* s = (p->bufferEnd == p->bufferStart) ? (const char*)&p->inlineBuffer : (const char*)p->bufferStart;
     void* ret = FixedString_Append_8b8d0((Buf*)outBuf, s);
     if (formatBuf[0] && g_bnet_ModDetails_dtor_pItem) {
         void* f = g_bnet_ModDetails_dtor_ptr;

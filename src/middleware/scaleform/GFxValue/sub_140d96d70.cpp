@@ -95,7 +95,7 @@ namespace {
 // Struct_140d96d70_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d96d70_r {
     unsigned char _pad_0[0xF0];
-    unsigned char unkF0[0x24F0];        // F0  src: SHAPE (embedded object: address only)
+    unsigned char viewportTranslateX[0x24F0];        // F0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxMovieRoot)
     unsigned int Flags;               // 25E0  src: GUESS (low) (field of GFxMovieRoot)
 };
 static_assert(sizeof(Struct_140d96d70_r) == 0x25E4, "Struct_140d96d70_r layout");

@@ -8,9 +8,9 @@ namespace {
 // Struct_1412cbe60_v7: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412cbe60_v7 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* name;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    char* unk18;  // 18
+    char* description;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412cbe60_v7) == 0x20, "Struct_1412cbe60_v7 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 struct Struct_1412cbe60_a1 {
     unsigned char _pad_0[0x8];
     void* errorCode;                        // 08  src: GUESS (low)
-    void* unk10;                        // 10
+    void* contentId;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412cbe60_a1) == 0x18, "Struct_1412cbe60_a1 layout");
 }
@@ -46,17 +46,17 @@ extern "C" void sub_1412cbe60(Struct_1412cbe60_a1* self /* src: GUESS (medium) *
     int errorCode = *keyId;
     *(int*)self->errorCode = errorCode;
     if (!errorCode) {
-        int* unk10 = (int*)self->unk10;
+        int* unk10 = (int*)self->contentId;
         unk10[0] = *(int*)recordCopy;
         unk10[1] = *((int*)recordCopy + 1);
-        char* unk08 = ((Struct_1412cbe60_v7*)recordCopy)->unk08;
+        char* unk08 = ((Struct_1412cbe60_v7*)recordCopy)->name;
         char* chars = (char*)Default;
         if (unk08)
             chars = unk08;
         BSString_Set_0d710((BSStr*)(unk10 + 2), chars, 0);
         char* unk18 = (char*)Default;
-        if (((Struct_1412cbe60_v7*)recordCopy)->unk18)
-            unk18 = ((Struct_1412cbe60_v7*)recordCopy)->unk18;
+        if (((Struct_1412cbe60_v7*)recordCopy)->description)
+            unk18 = ((Struct_1412cbe60_v7*)recordCopy)->description;
         BSString_Set_0d710((BSStr*)(unk10 + 6), unk18, 0);
     }
 }

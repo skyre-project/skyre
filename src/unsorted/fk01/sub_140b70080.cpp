@@ -6,8 +6,8 @@ namespace {
 // Struct_140b70080_a0: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b70080_a0 {
     unsigned char _pad_0[0x3];
-    unsigned char unk03;                // 03
-    unsigned char unk04;                // 04
+    unsigned char itemCount;                // 03  src: GUESS (low)
+    unsigned char entryCount;                // 04  src: GUESS (low)
     unsigned char _pad_5[0xA];
     unsigned char unk0F[0x8];  // 0F
 };
@@ -135,7 +135,7 @@ extern "C" void sub_140b70080(const uint16_t* opStream /* src: GUESS (low) */, i
             cur += 2;
             break;
         case 0xD: {
-            int32_t n = ((Struct_140b70080_a0*)cur)->unk03;
+            int32_t n = ((Struct_140b70080_a0*)cur)->itemCount;
             tally->field_8 += n;
             tally->field_C += n;
             tally->field_4 += n << 5;
@@ -156,7 +156,7 @@ extern "C" void sub_140b70080(const uint16_t* opStream /* src: GUESS (low) */, i
             cur += 10;
             break;
         case 0x11: {
-            int32_t n = ((Struct_140b70080_a0*)cur)->unk04;
+            int32_t n = ((Struct_140b70080_a0*)cur)->entryCount;
             tally->field_8 += n;
             tally->field_4 += n * 0x30;
             tally->field_C += n * 2;

@@ -10,7 +10,7 @@ namespace {
 // Struct_140d47a20_unk40: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d47a20_unk40 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* sprite;  // 08  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_140d47a20_v3_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d47a20_v3_2 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* tabableCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d47a20_v3_2) == 0x18, "Struct_140d47a20_v3_2 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140d47a20_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d47a20_v8 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d47a20_v8) == 0xC, "Struct_140d47a20_v8 layout");
 }
@@ -84,7 +84,7 @@ extern "C" void sub_140d47a20(GFxMovieRoot* self, GFxMovieRoot__ProcessFocusKeyI
         Struct_140d47a20_v8* character = 0;
         if (modalClip) character = (Struct_140d47a20_v8*)GFxCharacterHandle_ResolveCharacter(modalClip, self);
         if (character) {
-            ++character->unk08;
+            ++character->refCount;
             GRefCountNTSImpl_Release(character);
             (*(void (**)(void*, ArgBlk*))(*(char**)character + 0x1c8))(character, &arg);
         } else {
@@ -92,14 +92,14 @@ extern "C" void sub_140d47a20(GFxMovieRoot* self, GFxMovieRoot__ProcessFocusKeyI
             if (unk48 > 0) {
                 long long position = 0x10 * unk48 - 0x10;
                 do {
-                    void* childChar = ((Struct_140d47a20_unk40*)((char*)self->MovieLevels + position))->unk08;
+                    void* childChar = ((Struct_140d47a20_unk40*)((char*)self->MovieLevels + position))->sprite;
                     (*(void (**)(void*, ArgBlk*))(*(char**)childChar + 0x1c8))(childChar, &arg);
                     --unk48;
                     position -= 0x10;
                 } while (unk48 > 0);
             }
         }
-        void* unk10 = (((Struct_140d47a20_v3_2*)focusGroup)->unk10);
+        void* unk10 = (((Struct_140d47a20_v3_2*)focusGroup)->tabableCount);
         if (arg.f0)
             G_QuickSort_GArray_FillTabableArray_TabIndex(&(*(unsigned char(*)[8])(&focusGroup->TabableArray)), 0, unk10, DAT_1432765e7[0]);
         else

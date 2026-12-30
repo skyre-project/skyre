@@ -46,7 +46,7 @@ namespace {
 // Struct_14086d930_firstArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086d930_firstArr {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14086d930_firstArr) == 0x18, "Struct_14086d930_firstArr layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_14086d930_secondArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086d930_secondArr {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14086d930_secondArr) == 0x18, "Struct_14086d930_secondArr layout");
 }
@@ -402,7 +402,7 @@ namespace {
 // Struct_14086ebc0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086ebc0_p {
     unsigned char _pad_0[0x158];
-    Struct_14086ebc0_q* unk158;  // 158
+    Struct_14086ebc0_q* controller;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14086ebc0_p) == 0x160, "Struct_14086ebc0_p layout");
 }
@@ -410,14 +410,14 @@ namespace {
 // Struct_14086ebc0_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086ebc0_q {
     unsigned char _pad_0[0x20];
-    Struct_14086ebc0_r* unk20;  // 20
+    Struct_14086ebc0_r* combatController;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14086ebc0_q) == 0x28, "Struct_14086ebc0_q layout");
 }
 namespace {
 // Struct_14086ebc0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086ebc0_r {
-    void* unk00;  // 00
+    void* combatGroup;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14086ebc0_r) == 0x8, "Struct_14086ebc0_r layout");
 }
@@ -505,12 +505,12 @@ void* CombatBehaviorController::Construct_14086d930(CombatController* owner /* s
     self->defaultThread = 0;
     Struct_14086d930_firstArr* firstArr = (Struct_14086d930_firstArr*)&self->threadArray;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor(firstArr);
-    BSTArrayBase_ctor(&firstArr->unk10);
+    BSTArrayBase_ctor(&firstArr->count);
     {
         AllocFunctor allocFn;  // src: GUESS (high)
         allocFn.vtbl = vtbl_1417e16e8;
         allocFn.arr = firstArr;
-        BSTArrayBase_InitialReserve(&firstArr->unk10, &allocFn, 0x20, 8);
+        BSTArrayBase_InitialReserve(&firstArr->count, &allocFn, 0x20, 8);
     }
     self->combatController = owner;
     (*(long long*)((unsigned char*)&self->resources.capacity)) = 0;
@@ -519,12 +519,12 @@ void* CombatBehaviorController::Construct_14086d930(CombatController* owner /* s
     self->resources.entries = 0;
     Struct_14086d930_secondArr* secondArr = (Struct_14086d930_secondArr*)&self->queuedThreads;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor(secondArr);
-    BSTArrayBase_ctor(&secondArr->unk10);
+    BSTArrayBase_ctor(&secondArr->count);
     {
         AllocFunctor allocFn;  // src: GUESS (high)
         allocFn.vtbl = vtbl_1417e16e8;
         allocFn.arr = secondArr;
-        BSTArrayBase_InitialReserve(&secondArr->unk10, &allocFn, 0x20, 8);
+        BSTArrayBase_InitialReserve(&secondArr->count, &allocFn, 0x20, 8);
     }
     self->nextThreadID = 0;
     return self;
@@ -1000,9 +1000,9 @@ void* CombatBehaviorController::GetCurrentCombatInventory() {
 void* CombatBehaviorController::GetCurrentCombatGroup() {
     SKD_FN(14086ebc0);
     Struct_14086ebc0_p* p = (Struct_14086ebc0_p*)g_tls6a0;
-    Struct_14086ebc0_q* q = p->unk158;
-    Struct_14086ebc0_r* r = q->unk20;
-    return r->unk00;
+    Struct_14086ebc0_q* q = p->controller;
+    Struct_14086ebc0_r* r = q->combatController;
+    return r->combatGroup;
 }
 
 // sub_14086ec00  name: CombatBehaviorController::GetCurrentCombatController  // src: COMMONLIB (CommonLibSSE-po3)

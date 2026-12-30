@@ -34,7 +34,7 @@ namespace {
 // Struct_1403f5e10_x128: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403f5e10_x128 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* rigidBody;  // 10  src: GUESS (low)
 };
 }
 
@@ -58,7 +58,7 @@ namespace {
 // Struct_1403f5e10_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f5e10_obj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f5e10_obj) == 0x28, "Struct_1403f5e10_obj layout");
 }
@@ -103,7 +103,7 @@ namespace {
 // Struct_1403f6530_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403f6530_entry {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f6530_entry) == 0x10, "Struct_1403f6530_entry layout");
 }
@@ -133,7 +133,7 @@ namespace {
 // Struct_1403f6530_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f6530_obj {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* acousticSpace;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f6530_obj) == 0x48, "Struct_1403f6530_obj layout");
 }
@@ -260,8 +260,8 @@ bool BGSAcousticSpaceListener::ContactPointAddedCallback(Struct_1403f5e10* point
     PlayerCharacter* player = g_pPlayer;  // src: GUESS (high) global player reference
     bool match;  // src: GUESS (medium) collidable B is the player
     if (player->Is3rdPersonVisible()) {
-        Struct_1403f5e10_obj* obj = (Struct_1403f5e10_obj*)((Struct_1403f5e10_x128*)(*(char**)&PlayerCamera_pInstance->rigidBody))->unk10;  // src: GUESS (medium) object held by camera state
-        char* coll = (char*)&obj->unk20;  // src: GUESS (medium) collidable at +0x20 of obj
+        Struct_1403f5e10_obj* obj = (Struct_1403f5e10_obj*)((Struct_1403f5e10_x128*)(*(char**)&PlayerCamera_pInstance->rigidBody))->rigidBody;  // src: GUESS (medium) object held by camera state
+        char* coll = (char*)&obj->collidable;  // src: GUESS (medium) collidable at +0x20 of obj
         if (!obj)
             coll = 0;
         match = (char*)point->unk30 == coll;
@@ -479,16 +479,16 @@ void BGSAcousticSpaceListener::ClearAcousticSpaceHandles() {
         if (remaining != 0) {
             do {
                 remaining -= 1;
-                if (entry->unk08 != 0) {
+                if (entry->next != 0) {
                     unsigned handleId = *(unsigned*)entry;  // src: GUESS (medium) (id resolved through the handle manager)
                     {
                         Struct_1403f6530_obj* obj = 0;  // src: GUESS (medium) (object returned by GetSmartPointer)
                         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handleId, &obj);
                         SP20 smartPtr;  // src: GUESS (low) (scoped holder for the resolved object)
                         smartPtr.p = (char*)obj;
-                        if (obj) TESAudio_ClearAcousticSpace(obj->unk40);
+                        if (obj) TESAudio_ClearAcousticSpace(obj->acousticSpace);
                     }
-                    entry->unk08 = 0;  // clear the entry once it has been handled
+                    entry->next = 0;  // clear the entry once it has been handled
                 }
                 ++entry;
             } while (remaining != 0);

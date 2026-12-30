@@ -326,14 +326,14 @@ namespace {
 // Struct_140925f70_h: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140925f70_h {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* extraLists;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140925f70_h) == 0x10, "Struct_140925f70_h layout");
 }
 namespace {
 // Struct_140925f70_pp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140925f70_pp {
-    void* unk00;  // 00
+    void* extraList;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140925f70_pp) == 0x8, "Struct_140925f70_pp layout");
 }
@@ -341,8 +341,8 @@ namespace {
 // Struct_140925f70_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140925f70_e {
     unsigned char _pad_0[0x18];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
+    float minHealth;                        // 18  src: GUESS (low)
+    float maxHealth;                        // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140925f70_e) == 0x20, "Struct_140925f70_e layout");
 }
@@ -855,15 +855,15 @@ void CraftingSubMenus__SmithingMenu::SetChosenItem(unsigned idx /* src: GUESS (m
             *(float*)(d + off + 0x24) - *(float*)(d + off + 0x20) >= 1.0f) {
             Helper* h = new Helper(*(void**)(arr->data + (size_t)(*(uint32_t*)&self->selectedIndex) * 0x30));  // src: GUESS (medium) (helper wrapping the entry)
             self->inventoryEntryData = (InventoryEntryData*)h;
-            Struct_140925f70_pp* pp = (Struct_140925f70_pp*)*(void***)&((Struct_140925f70_h*)h)->unk08;  // src: GUESS (low) (cached node pointer)
+            Struct_140925f70_pp* pp = (Struct_140925f70_pp*)*(void***)&((Struct_140925f70_h*)h)->extraLists;  // src: GUESS (low) (cached node pointer)
             ExtraDataList* n;  // src: GUESS (low) (node used for the update)
-            if (!pp || (n = (ExtraDataList*)pp->unk00) == 0) {
+            if (!pp || (n = (ExtraDataList*)pp->extraList) == 0) {
                 n = (ExtraDataList*)new Node();
                 ItemChange_AddExtraDataHead(self->inventoryEntryData, n, true);
             }
             Struct_140925f70_e* e = (Struct_140925f70_e*)(arr->data + (size_t)(*(uint32_t*)&self->selectedIndex) * 0x30);  // src: GUESS (medium) (selected entry)
-            float a = e->unk1C;  // src: GUESS (low) (range end)
-            float b = e->unk18;  // src: GUESS (low) (range start)
+            float a = e->maxHealth;  // src: GUESS (low) (range end)
+            float b = e->minHealth;  // src: GUESS (low) (range start)
             ExtraDataList_SetHealth(n, a > b ? a : b);
         }
     }

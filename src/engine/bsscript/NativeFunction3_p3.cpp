@@ -9,7 +9,7 @@ namespace {
 // Struct_140a5b680_frame: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a5b680_frame {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int argCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a5b680_frame) == 0x3C, "Struct_140a5b680_frame layout");
 }
@@ -17,9 +17,9 @@ static_assert(sizeof(Struct_140a5b680_frame) == 0x3C, "Struct_140a5b680_frame la
 namespace {
 // Struct_140a5b680_var2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a5b680_var2 {
-    int unk00;  // 00
+    int typeTag;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;  // 08
+    unsigned long long payload;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a5b680_var2) == 0x10, "Struct_140a5b680_var2 layout");
 }
@@ -67,7 +67,7 @@ char NativeFunction3::MarshallAndDispatch_TESObjectREFR_TESFormUIntBool_ToBool(u
     unsigned varBase = BSScript_Stack_GetPageForFrame(*frame, frame);  // src: GUESS (medium)
     long long nameArg = BSScript_TypeTraits_TESForm_GetFromStackFrame((char*)frame, 0, varBase);  // src: GUESS (low)
 
-    unsigned argCount = ((Struct_140a5b680_frame*)frame)->unk38;  // src: GUESS (medium)
+    unsigned argCount = ((Struct_140a5b680_frame*)frame)->argCount;  // src: GUESS (medium)
     int intArg = 0;  // src: GUESS (medium)
     if (argCount > 1) {
         int* var1 = (int*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, (void*)1, varBase);  // src: GUESS (medium)
@@ -77,14 +77,14 @@ char NativeFunction3::MarshallAndDispatch_TESObjectREFR_TESFormUIntBool_ToBool(u
         } else {
             intArg = 0;
         }
-        argCount = ((Struct_140a5b680_frame*)frame)->unk38;
+        argCount = ((Struct_140a5b680_frame*)frame)->argCount;
     }
 
     bool boolArg = false;  // src: GUESS (medium)
     if (argCount > 2) {
         Struct_140a5b680_var2* var2 = (Struct_140a5b680_var2*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, (void*)2, varBase);  // src: GUESS (medium)
-        if (GetVarType(&var2->unk00) == 5) {
-            boolArg = var2->unk08 != 0;
+        if (GetVarType(&var2->typeTag) == 5) {
+            boolArg = var2->payload != 0;
         }
     }
 

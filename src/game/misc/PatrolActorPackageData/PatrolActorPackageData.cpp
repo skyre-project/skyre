@@ -64,7 +64,7 @@ namespace {
 // Struct_1407bce20_entryRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407bce20_entryRef {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1407bce20_entryRef) == 0x78, "Struct_1407bce20_entryRef layout");
 }
@@ -619,11 +619,11 @@ bool PatrolActorPackageData::SetCurrentReference(int index /* src: GUESS (medium
             BSPointerHandleManagerInterface_GetSmartPointer(&arr[clamped], &entry);
             Struct_1407bce20_entryRef* entryRef = (Struct_1407bce20_entryRef*)entry;  // src: GUESS (medium)
             entryGuard.p = (char*)entryRef;
-            if (entryRef && (&entryRef->unk70) != nullptr) {
+            if (entryRef && (&entryRef->extraList) != nullptr) {
                 Actor* targetKey = (Actor*)target;  // src: GUESS (low)
-                if (ExtraDataList_GetPatrolRefCanBeUsedBy((ExtraDataList*)&entryRef->unk70, targetKey)) {
+                if (ExtraDataList_GetPatrolRefCanBeUsedBy((ExtraDataList*)&entryRef->extraList, targetKey)) {
                     PatrolActorPackageData_ClearReservedPatrolRef(this);
-                    ((ExtraDataList*)&entryRef->unk70)->SetPatrolRefInUse(targetKey);
+                    ((ExtraDataList*)&entryRef->extraList)->SetPatrolRefInUse(targetKey);
                     this->currentReference = clamped;
                 } else {
                     res = false;

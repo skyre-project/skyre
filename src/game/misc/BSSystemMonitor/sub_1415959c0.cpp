@@ -8,9 +8,9 @@ namespace {
 // Struct_1415959c0_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415959c0_base {
     unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int totalSize;                 // 04  src: GUESS (medium)
     unsigned long long unk08;           // 08
-    unsigned char unk10[0x1];           // 10 only its address is used: extent unknown
+    unsigned char entries[0x1];           // 10 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415959c0_base) == 0x18, "Struct_1415959c0_base layout");
 }
@@ -29,11 +29,11 @@ struct Entry {
 
 extern "C" void* sub_1415959c0(Struct_1415959c0_base* container /* src: GUESS (medium) */) {
     Struct_1415959c0_base* base = container;  // src: GUESS (low)
-    base->unk04 = 0x4C10;  // total container size
+    base->totalSize = 0x4C10;  // total container size
     base->unk08 = 0x27;
     base->unk00 = 1;
 
-    Entry* entries = (Entry*)&base->unk10;  // entries follow the 0x10-byte header (src: GUESS (low))
+    Entry* entries = (Entry*)&base->entries;  // entries follow the 0x10-byte header (src: GUESS (low))
     for (int i = 0; i < 0x40; ++i) {  // 64 entries
         entries[i].f100 = 0;
         entries[i].f108 = 0;

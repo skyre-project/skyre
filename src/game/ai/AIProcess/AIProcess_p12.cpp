@@ -85,7 +85,7 @@ namespace {
 // Struct_1406eee60_a2: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_1406eee60_a2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08
+    unsigned char refCount[0x8];           // 08  src: GUESS (medium)
 };
 }
 
@@ -439,7 +439,7 @@ namespace {
 // Struct_1406f13b0_player: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406f13b0_player {
     unsigned char _pad_0[0xBE8];
-    unsigned char unkBE8;               // BE8
+    unsigned char playerFlags;               // BE8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406f13b0_player) == 0xBE9, "Struct_1406f13b0_player layout");
 }
@@ -1808,9 +1808,9 @@ void AIProcess::ProcessGuardStartTravelToLocation(Actor* actor /* src: GUESS (hi
         unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium)
         core1_tlsAllocTag = 0x4e;
         char* req = newRequest();  // src: GUESS (medium)
-        if (req) _InterlockedIncrement((volatile long*)&((Struct_1406eee60_a2*)req)->unk08[0]);
+        if (req) _InterlockedIncrement((volatile long*)&((Struct_1406eee60_a2*)req)->refCount[0]);
         char* slot = req;  // src: GUESS (medium)
-        if (req) _InterlockedIncrement((volatile long*)&((Struct_1406eee60_a2*)req)->unk08[0]);
+        if (req) _InterlockedIncrement((volatile long*)&((Struct_1406eee60_a2*)req)->refCount[0]);
         TESObjectCELL* targetExtra = tgt->parentCell;  // src: GUESS (low)
         TESWorldSpace* targetWorld = tgt->GetWorldSpace();  // src: GUESS (low)
         actor->BuildRequest(&slot, &tgt->data.location.x, targetExtra, targetWorld, radius, 0);
@@ -1821,9 +1821,9 @@ void AIProcess::ProcessGuardStartTravelToLocation(Actor* actor /* src: GUESS (hi
         unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium)
         core1_tlsAllocTag = 0x4e;
         char* req = newRequest();  // src: GUESS (medium)
-        if (req) _InterlockedIncrement((volatile long*)&((Struct_1406eee60_a2*)req)->unk08[0]);
+        if (req) _InterlockedIncrement((volatile long*)&((Struct_1406eee60_a2*)req)->refCount[0]);
         char* slot = req;  // src: GUESS (medium)
-        if (req) _InterlockedIncrement((volatile long*)&((Struct_1406eee60_a2*)req)->unk08[0]);
+        if (req) _InterlockedIncrement((volatile long*)&((Struct_1406eee60_a2*)req)->refCount[0]);
         actor->BuildRequest(&slot, targetPos, helperB, (TESForm*)helperA, radius, 0);
         relRef(slot);
         finishRequest((char*)actor, (char*)outReq, req, 0);
@@ -1989,7 +1989,7 @@ char AIProcess::ProcessActivateOneHour(Actor* actor /* src: GUESS (medium) */) {
         if ((char*)targetRef == player) {
             bool cond = PlayerCharacter_IsSleepingorResting(player);
             player = g_pPlayer;
-            if (cond && (((Struct_1406f13b0_player*)player)->unkBE8 & 2) == 0) {
+            if (cond && (((Struct_1406f13b0_player*)player)->playerFlags & 2) == 0) {
                 PlayerCharacter_InterruptSleep(player);
                 this->AddToProcedureIndexRunning(actor, -2);
                 return 0;
@@ -2085,7 +2085,7 @@ char AIProcess::ProcessActivateOneHour(Actor* actor /* src: GUESS (medium) */) {
     if ((char*)middleTarget == player) {
         bool cond = PlayerCharacter_IsSleepingorResting(player);
         player = g_pPlayer;
-        if (cond && (((Struct_1406f13b0_player*)player)->unkBE8 & 2) == 0) {
+        if (cond && (((Struct_1406f13b0_player*)player)->playerFlags & 2) == 0) {
             PlayerCharacter_InterruptSleep(player);
             this->AddToProcedureIndexRunning(actor, -2);
             return 0;
@@ -2102,7 +2102,7 @@ char AIProcess::ProcessActivateOneHour(Actor* actor /* src: GUESS (medium) */) {
 
     if ((char*)middleTarget == player && PlayerCharacter_IsSleepingorResting(player)) {
         player = g_pPlayer;
-        if ((((Struct_1406f13b0_player*)player)->unkBE8 & 2) == 0) {
+        if ((((Struct_1406f13b0_player*)player)->playerFlags & 2) == 0) {
             PlayerCharacter_InterruptSleep(player);
             this->AddToProcedureIndexRunning(actor, -1);
             return 0;

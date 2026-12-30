@@ -13,9 +13,9 @@ namespace {
 // Struct_1401a82b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a82b0_self {
     unsigned char _pad_0[0x78];
-    void* unk78;  // 78
+    void* gridCells;  // 78  src: GUESS (medium)
     unsigned char _pad_80[0xC8];
-    void* unk148;  // 148
+    void* worldSpace;  // 148  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401a82b0_self) == 0x150, "Struct_1401a82b0_self layout");
 }
@@ -52,16 +52,16 @@ extern "C" void sub_1401a82b0(Struct_1401a82b0_self* self /* src: GUESS (medium)
             }
         }
     }
-    if (self->unk148 == nullptr) {
+    if (self->worldSpace == nullptr) {
         return;
     }
-    if (TESWorldSpace_GetTerrainManager((TESWorldSpace*)self->unk148) == nullptr) {
+    if (TESWorldSpace_GetTerrainManager((TESWorldSpace*)self->worldSpace) == nullptr) {
         return;
     }
     for (int y = 0; y < gridSize; ++y) {  // src: GUESS (medium)
         for (int x = 0; x < gridSize; ++x) {  // src: GUESS (medium)
             if ((rangeX == -1 || rangeX == y) && (rangeY == -1 || rangeY == x)) {
-                Struct_1401a82b0* entry = (Struct_1401a82b0*)*GridCellArray_Get(self->unk78, y, x);  // src: GUESS (medium)
+                Struct_1401a82b0* entry = (Struct_1401a82b0*)*GridCellArray_Get(self->gridCells, y, x);  // src: GUESS (medium)
                 if (entry != nullptr && entry->unk44 == 7) {
                     TESObjectCELL_ClearGrassFade(entry);
                 }

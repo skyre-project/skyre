@@ -21,7 +21,7 @@ namespace {
 // Struct_14077d350_refr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14077d350_refr {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int actorFlags;  // 38  src: GUESS (low)
 };
 }
 
@@ -82,9 +82,9 @@ inline void releaseRef(TESObjectREFR* refObj) {
 namespace {
 // Struct_14077d350_cached: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14077d350_cached {
-    unsigned int unk00;  // 00
+    unsigned int firstChild;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* nextChild;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14077d350_cached) == 0x10, "Struct_14077d350_cached layout");
 }
@@ -309,13 +309,13 @@ void ProcessLists::DisableExcessDeadActors(float deltaTime /* src: GUESS (medium
                             !currentProcess->GetFadeState() &&
                             !TESObjectREFR_GetQuestObject((char*)refr) &&
                             !refr->HasQuestObject() &&
-                            ((((Struct_14077d350_refr*)(Actor_GetActorBase((char*)refr)))->unk38 >> 5) & 1) == 0 &&
+                            ((((Struct_14077d350_refr*)(Actor_GetActorBase((char*)refr)))->actorFlags >> 5) & 1) == 0 &&
                             !ExtraDataList_HasExtra((char*)&refr->extraList, 0x88) &&
                             !TESObjectREFR_GetEditorDead(refr)) {
                             if (AIProcess_GetGreetingTimer(currentProcess) < 0.0f) {
                                 Struct_14077d350_cached* cached;  // src: GUESS (low) // cached lookup result
                                 if (!TESObjectREFR_GetEnableStateChildList((char*)refr) ||
-                                    (cached = (Struct_14077d350_cached*)TESObjectREFR_GetEnableStateChildList((char*)refr), cached->unk08 == nullptr && cached->unk00 == 0)) {
+                                    (cached = (Struct_14077d350_cached*)TESObjectREFR_GetEnableStateChildList((char*)refr), cached->nextChild == nullptr && cached->firstChild == 0)) {
                                     ++prunableCount;
                                     list.push_back((char*)refr);
                                 }

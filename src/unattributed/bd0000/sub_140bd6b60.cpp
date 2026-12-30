@@ -19,9 +19,9 @@ namespace {
 // Struct_140bd6b60_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd6b60_table {
     unsigned char _pad_0[0x7C];
-    unsigned int unk7C;  // 7C
+    unsigned int bucketCount;  // 7C  src: GUESS (medium)
     unsigned char _pad_80[0x8];
-    void* unk88;  // 88
+    void* sentinel;  // 88  src: GUESS (medium)
     unsigned char _pad_90[0x8];
     void* buckets;  // 98  src: GUESS (low)
 };
@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_140bd6b60_table) == 0xA0, "Struct_140bd6b60_table la
 namespace {
 // Struct_140bd6b60_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd6b60_node {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     int index;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
@@ -52,12 +52,12 @@ extern "C" char sub_140bd6b60(Struct_140bd6b60_self* self /* src: GUESS (medium)
     char* buckets = (char*)table->buckets;  // src: GUESS (medium)
     if (!buckets)
         return 0;
-    Struct_140bd6b60_node* node = (Struct_140bd6b60_node*)(buckets + 0x18 * (unsigned long long)(hash & (table->unk7C - 1)));  // src: GUESS (medium)
+    Struct_140bd6b60_node* node = (Struct_140bd6b60_node*)(buckets + 0x18 * (unsigned long long)(hash & (table->bucketCount - 1)));  // src: GUESS (medium)
     if (!node->next)
         return 0;
-    while (node->unk00 != *key) {
+    while (node->key != *key) {
         node = (Struct_140bd6b60_node*)node->next;
-        if ((char*)node == (char*)table->unk88)
+        if ((char*)node == (char*)table->sentinel)
             return 0;
     }
     long long index = node->index;  // src: GUESS (medium)

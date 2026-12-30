@@ -22,7 +22,7 @@ namespace {
 // Struct_14040cce0_x40: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14040cce0_x40 {
     unsigned char _pad_0[0x128];
-    char* unk128;  // 128
+    char* shaderProperty;  // 128  src: GUESS (low)
 };
 }
 
@@ -88,9 +88,9 @@ namespace {
 // Struct_14040cc30_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14040cc30_node {
     unsigned char _pad_0[0x98];
-    void* unk98;  // 98
+    void* texture;  // 98  src: GUESS (medium)
     unsigned char _pad_A0[0x10];
-    unsigned char unkB0[0x8];  // B0  src: SHAPE (embedded object: address only)
+    unsigned char textureName[0x8];  // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040cc30_node) == 0xB8, "Struct_14040cc30_node layout");
 }
@@ -99,7 +99,7 @@ namespace {
 // Struct_14040cce0_subRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14040cce0_subRef {
     void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040cce0_subRef) == 0x10, "Struct_14040cce0_subRef layout");
 }
@@ -177,13 +177,13 @@ void Clouds::RemoveTextures() {
             if (*layer) {
                 Struct_14040cc30_node* node = (Struct_14040cc30_node*)*(char**)(*layer + 0x128);  // src: GUESS (low)
                 // Drop the node's refcounted ref at +0x98 before resetting the name at +0xB0.
-                NiRefObject* refCount = (NiRefObject*)node->unk98;  // src: GUESS (medium)
+                NiRefObject* refCount = (NiRefObject*)node->texture;  // src: GUESS (medium)
                 if (refCount) {
-                    node->unk98 = 0;
+                    node->texture = 0;
                     if (_InterlockedExchangeAdd((volatile long*)&refCount->_refCount, -1) == 1)
                         refCount->DeleteThis();
                 }
-                BSFixedString_assign_b11e0((char**)&node->unkB0, (char**)g_EmptyFS);
+                BSFixedString_assign_b11e0((char**)&node->textureName, (char**)g_EmptyFS);
             }
             ++idx;
             layer++;
@@ -209,18 +209,18 @@ void Clouds::ClearTransTextures() {
             Struct_14040cce0_subRef* transTex = (Struct_14040cce0_subRef*)*slot;  // src: GUESS (medium)
             if (transTex != 0) {
                 *slot = 0;
-                volatile long* refCount = (volatile long*)&transTex->unk08;  // src: GUESS (medium)
+                volatile long* refCount = (volatile long*)&transTex->refCount;  // src: GUESS (medium)
                 long refOld = _InterlockedExchangeAdd(refCount, -1);  // src: GUESS (low)
                 if ((int)refOld == 1) {
                     ((NiRefObject*)transTex)->DeleteThis();  // class: GUESS (confidence: high) (read, not recorded)
                 }
             }
             if (slot[-0x40] != 0) {
-                Struct_14040cce0_sub* sub = (Struct_14040cce0_sub*)((Struct_14040cce0_x40*)(slot[-0x40]))->unk128;  // src: GUESS (low)
+                Struct_14040cce0_sub* sub = (Struct_14040cce0_sub*)((Struct_14040cce0_x40*)(slot[-0x40]))->shaderProperty;  // src: GUESS (low)
                 Struct_14040cce0_subRef* subRef = (Struct_14040cce0_subRef*)sub->subRef;  // src: GUESS (low)
                 if (subRef != 0) {
                     sub->subRef = 0;
-                    volatile long* subCount = (volatile long*)&subRef->unk08;  // src: GUESS (low)
+                    volatile long* subCount = (volatile long*)&subRef->refCount;  // src: GUESS (low)
                     long subOld = _InterlockedExchangeAdd(subCount, -1);  // src: GUESS (low)
                     if ((int)subOld == 1) {
                         ((NiRefObject*)subRef)->DeleteThis();  // class: GUESS (confidence: high) (read, not recorded)

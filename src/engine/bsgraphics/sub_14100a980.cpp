@@ -30,12 +30,12 @@ static_assert(sizeof(Struct_14100a980_recordArray) == 0x50, "Struct_14100a980_re
 namespace {
 // Struct_14100a980_texDesc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100a980_texDesc {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int width;                 // 00  src: GUESS (medium)
+    unsigned int height;                 // 04  src: GUESS (medium)
     unsigned int arrayCount;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x1];
     unsigned char arrayFlag;                // 0D  src: GUESS (low)
-    unsigned char unk0E;                // 0E
+    unsigned char isLowPrecision;                // 0E  src: GUESS (low)
     unsigned char _pad_F[0x1];
 };
 static_assert(sizeof(Struct_14100a980_texDesc) == 0x10, "Struct_14100a980_texDesc layout");
@@ -64,7 +64,7 @@ extern "C" __int64 sub_14100a980(Struct_14100a980_recordArray* recordArray /* sr
     unsigned int viewFmtA;  // src: GUESS (low)
     int viewFmtB;  // src: GUESS (low)
     // Pick the base format family; the flag at +0xE selects the alternate set.
-    if (texDesc->unk0E) {
+    if (texDesc->isLowPrecision) {
         typelessFmt = 0x35;
         viewFmtA = 0x37;
         viewFmtB = 0x38;
@@ -76,9 +76,9 @@ extern "C" __int64 sub_14100a980(Struct_14100a980_recordArray* recordArray /* sr
     unsigned __int64 index64 = recordIndex;  // src: GUESS (low)
     if (arrayFlag) viewFmtA = 0x2D;
     Fr f;
-    f.d18 = texDesc->unk00;
+    f.d18 = texDesc->width;
     if (arrayFlag) typelessFmt = 0x2C;
-    f.d19 = texDesc->unk04;
+    f.d19 = texDesc->height;
     if (arrayFlag) viewFmtB = 0x2E;
     __int64 device = recordArray->device;  // src: GUESS (medium)
     f.d21 = texDesc->arrayCount;

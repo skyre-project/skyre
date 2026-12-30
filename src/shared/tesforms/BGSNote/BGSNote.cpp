@@ -23,8 +23,8 @@ struct Opaque_1403945f0_s;
 namespace {
 // Struct_1403945f0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403945f0_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* quest;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403945f0_node) == 0x10, "Struct_1403945f0_node layout");
 }
@@ -230,12 +230,12 @@ bool BGSNote::Load(TESFile* file) {
                 if (this->quests.item != nullptr) {
                     Struct_1403945f0_node* node = (Struct_1403945f0_node*)MMAlloc16();
                     if (node) {
-                        node->unk00 = this->quests.item;
-                        node->unk08 = 0;
+                        node->quest = this->quests.item;
+                        node->next = 0;
                     } else {
                         node = 0;
                     }
-                    node->unk08 = this->quests.next;
+                    node->next = this->quests.next;
                     *(void***)&this->quests.next = (void**)node;
                 }
                 *(unsigned long long*)&this->quests.item = v;

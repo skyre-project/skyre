@@ -58,13 +58,13 @@ namespace {
 // Struct_1408731b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408731b0_self {
     unsigned char _pad_0[0x150];
-    unsigned int unk150;  // 150
+    unsigned int flags;  // 150  src: GUESS (low) (field of CombatBehaviorThread)
     unsigned char _pad_154[0x14];
-    int unk168;  // 168
+    int childCapacity;  // 168  src: GUESS (medium)
     unsigned char _pad_16C[0x4];
     void* childBase;  // 170  src: GUESS (low)
     unsigned char _pad_178[0x18];
-    unsigned int unk190;  // 190
+    unsigned int childCount;  // 190  src: GUESS (medium)
     unsigned char _pad_194[0x4];
 };
 static_assert(sizeof(Struct_1408731b0_self) == 0x198, "Struct_1408731b0_self layout");
@@ -902,10 +902,10 @@ struct ChainNode {
 void CombatBehaviorThread::Suspend() {
     SKD_FN(1408731b0);
     Struct_1408731b0_self* self /* src: GUESS (medium) */ = (Struct_1408731b0_self*)this;
-    self->unk150 |= 2u;
-    for (unsigned i = 0; i < self->unk190; i++) {
+    self->flags |= 2u;
+    for (unsigned i = 0; i < self->childCount; i++) {
         char* childBase = (char*)&self->childBase;  // src: GUESS (medium) - inline array base, or pointer to heap array when flag at +0x168 is >= 0
-        if (self->unk168 >= 0)
+        if (self->childCapacity >= 0)
             childBase = (char*)self->childBase;
         CombatBehaviorThread_Suspend((Struct_1408731b0_self*)(((char**)childBase)[i]));
     }

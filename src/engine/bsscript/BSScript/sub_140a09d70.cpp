@@ -15,7 +15,7 @@ namespace {
 // Struct_140a09d70_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a09d70_p {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a09d70_p) == 0x10, "Struct_140a09d70_p layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_140a09d70_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a09d70_resolved {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a09d70_resolved) == 0x10, "Struct_140a09d70_resolved layout");
 }
@@ -124,9 +124,9 @@ extern "C" unsigned long long* sub_140a09d70(unsigned long long* out /* src: GUE
     void* boundObj = (void*)owner->GetHandleForObject(0x2B, handle);  // src: GUESS (low)
 
     bool directHit = ((bool (*)(char*, void*, unsigned long long, long long*))(*(BSScript__IVirtualMachine_vtbl**)self)->FindBoundObject)(  // src: GUESS (low)
-        ((char*)self), boundObj, resolved->unk08, &slot.p);  // src: GUESS (low)
+        ((char*)self), boundObj, resolved->name, &slot.p);  // src: GUESS (low)
 
-    if (directHit || self->CreateObject2(&resolved->unk08, &slot.p)) {
+    if (directHit || self->CreateObject2(&resolved->name, &slot.p)) {
         if (!directHit) {
             if (!slot.p)
                 return out;  // src: GUESS (low)
@@ -136,7 +136,7 @@ extern "C" unsigned long long* sub_140a09d70(unsigned long long* out /* src: GUE
             {
                 RefObjPtr objRef;  // src: GUESS (low)
                 volatile long* objPtr = nullptr;  // src: GUESS (low)
-                volatile long* objRaw = *(volatile long**)&((Struct_140a09d70_p*)slot.p)->unk08;  // src: GUESS (low)
+                volatile long* objRaw = *(volatile long**)&((Struct_140a09d70_p*)slot.p)->typeInfo;  // src: GUESS (low)
                 if (objRaw) {
                     objPtr = objRaw;
                     _InterlockedIncrement(objRaw);

@@ -11,7 +11,7 @@ namespace {
 // Struct_1405068c0_leftNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405068c0_leftNode {
     unsigned char _pad_0[0x18];
-    Struct_1405068c0_leftNode* unk18;  // 18
+    Struct_1405068c0_leftNode* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405068c0_leftNode) == 0x20, "Struct_1405068c0_leftNode layout");
 }
@@ -55,16 +55,16 @@ extern "C" void** sub_1405068c0(void* ignoredOwner /* src: GUESS (low) unused */
             stepsLeft = runSize;
             rightLen = runSize;  // kept in sync with stepsLeft
             do {
-                right = right->unk18;
+                right = right->next;
                 ++leftLen;
                 --stepsLeft;
             } while (stepsLeft && right);
             while (leftLen) {
                 if (leftQuota && right && keyOf(left) >= keyOf((void**)right)) {
                 LABEL_10:
-                    nextRight = (void**)&right->unk18;
+                    nextRight = (void**)&right->next;
                     rightNode = (void**)right;
-                    right = right->unk18;
+                    right = right->next;
                     --leftQuota;
                     *tail = rightNode;
                     tail = (void***)nextRight;

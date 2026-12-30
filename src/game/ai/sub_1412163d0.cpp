@@ -6,9 +6,9 @@ namespace {
 // Struct_1412163d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412163d0_self {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int heapFlag;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char elements[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412163d0_self) == 0x40, "Struct_1412163d0_self layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1412163d0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412163d0_list {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* indices;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -37,10 +37,10 @@ extern "C" bool sub_1412163d0(
         do {
             if (res != 1)
                 break;
-            unsigned int idx = getIndex(&((unsigned long long*)list->unk08)[(uint64_t)i]);  // src: GUESS (medium)
-            void** base = (void**)&self->unk38;  // src: GUESS (medium)
+            unsigned int idx = getIndex(&((unsigned long long*)list->indices)[(uint64_t)i]);  // src: GUESS (medium)
+            void** base = (void**)&self->elements;  // src: GUESS (medium)
             // Negative flag at +0x30 means the base pointer must be dereferenced first.
-            if (self->unk30 >= 0)
+            if (self->heapFlag >= 0)
                 base = (void**)*base;
             res = visitor(&base[idx]);
             ++i;

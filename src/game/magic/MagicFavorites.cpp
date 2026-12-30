@@ -21,8 +21,8 @@ struct Opaque_140951050_midForm;
 namespace {
 // Struct_140951050_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140951050_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* forms;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -276,7 +276,7 @@ void MagicFavorites::SortedFormSet_AddSpellOrScroll(char* form /* src: GUESS (me
             for (;;) {
                 if (insertIdx != -1) break;
                 int mid = searchLo + ((searchHi - searchLo) >> 1);  // src: GUESS (low)
-                Opaque_140951050_midForm* midForm = (Opaque_140951050_midForm*)(((char**)arr->unk00))[(unsigned)mid];  // src: GUESS (medium)
+                Opaque_140951050_midForm* midForm = (Opaque_140951050_midForm*)(((char**)arr->forms))[(unsigned)mid];  // src: GUESS (medium)
                 if ((unsigned long long)form > (unsigned long long)midForm)
                     searchLo = mid + 1;
                 else if ((unsigned long long)form >= (unsigned long long)midForm)
@@ -294,8 +294,8 @@ void MagicFavorites::SortedFormSet_AddSpellOrScroll(char* form /* src: GUESS (me
     Functor functor;  // src: GUESS (low) grow functor for the array
     functor.vtbl = vtbl_1417e16e8;
     functor.array = arr;
-    if (BSTArrayBase_InsertUninitialized(&arr->count, &functor, arr->unk00, arr->unk08, insertIdx, 8))
-        (((char**)arr->unk00))[(unsigned)insertIdx] = form;
+    if (BSTArrayBase_InsertUninitialized(&arr->count, &functor, arr->forms, arr->capacity, insertIdx, 8))
+        (((char**)arr->forms))[(unsigned)insertIdx] = form;
 }
 
 // sub_1409513d0  name: MagicFavorites::ValidateFavorites  // src: LE_MAP (?ValidateFavorites@MagicFavorites@@QAEXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.8, 8.8 above the next one)

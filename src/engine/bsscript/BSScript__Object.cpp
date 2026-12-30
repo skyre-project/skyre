@@ -114,7 +114,7 @@ namespace {
 // Struct_14148e360_r15_val: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14148e360_r15_val {
     unsigned char _pad_0[0x80];
-    unsigned int unk80;  // 80
+    unsigned int stackID;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14148e360_r15_val) == 0x84, "Struct_14148e360_r15_val layout");
 }
@@ -122,7 +122,7 @@ namespace {
 // Struct_14148e360_type_info: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14148e360_type_info {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148e360_type_info) == 0x10, "Struct_14148e360_type_info layout");
 }
@@ -315,7 +315,7 @@ namespace {
 // Struct_14148f3f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148f3f0_self {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int lockStructure;  // 18  src: GUESS (low) (field of BSScript__Object)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14148f3f0_self) == 0x20, "Struct_14148f3f0_self layout");
@@ -324,7 +324,7 @@ namespace {
 // Struct_14148f420_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14148f420_unk00 {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148f420_unk00) == 0x2A0C, "Struct_14148f420_unk00 layout");
 }
@@ -332,14 +332,14 @@ namespace {
 // Struct_14148f420_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14148f420_self {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char variables[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148f420_self) == 0x38, "Struct_14148f420_self layout");
 }
 namespace {
 // Struct_14148f420_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148f420_tlsSlot {
-    Struct_14148f420_unk00* unk00;  // 00
+    Struct_14148f420_unk00* tlsBlock;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148f420_tlsSlot) == 0x8, "Struct_14148f420_tlsSlot layout");
 }
@@ -431,7 +431,7 @@ namespace {
 // Struct_14148f3c0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148f3c0_node {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int lockStructure;  // 18  src: GUESS (low) (field of BSScript__Object)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14148f3c0_node) == 0x20, "Struct_14148f3c0_node layout");
@@ -775,7 +775,7 @@ fail1:
 
 after_basic:
     if (r15_val) {
-        if (ok && !BSStream_WriteUInt32((char*)storage, ((Struct_14148e360_r15_val*)r15_val)->unk80)) {
+        if (ok && !BSStream_WriteUInt32((char*)storage, ((Struct_14148e360_r15_val*)r15_val)->stackID)) {
             ok = true;
             goto check_bit0;
         }
@@ -795,7 +795,7 @@ after_basic:
             buffer,
             0x400,
             "Failed to write basic script data for %s attached to %s",
-            (const char*)type_info->unk08,
+            (const char*)type_info->name,
             str29.data);
         writer->PostErrorToLogger_3(buffer, 2);
     }
@@ -830,7 +830,7 @@ check_bit0:
                 0x400,
                 "Failed to write variable %s on script %s attached to %s to save game",
                 str28.data,
-                (const char*)type_info->unk08,
+                (const char*)type_info->name,
                 str29.data);
             writer->PostErrorToLogger_3(buffer, 2);
         }
@@ -1162,12 +1162,12 @@ void BSScript__Object::UnlockForReset() {
     SKD_FN(14148f3f0);
     Struct_14148f3f0_self* self = (Struct_14148f3f0_self*)this;
     // Prefetch the target line for write before the CAS loop.
-    _m_prefetchw(&self->unk18);
+    _m_prefetchw(&self->lockStructure);
     long cur;  // src: GUESS (high) (current value re-read each iteration)
     long prev;  // src: GUESS (high) (value observed by the compare-exchange)
     do {
-        cur = self->unk18;
-        prev = _InterlockedCompareExchange((volatile long*)&self->unk18, cur & 0xFFFFFFFE, cur);
+        cur = self->lockStructure;
+        prev = _InterlockedCompareExchange((volatile long*)&self->lockStructure, cur & 0xFFFFFFFE, cur);
     } while (cur != prev);
 }
 
@@ -1201,7 +1201,7 @@ void BSScript__Object::Construct() {
                     slot = (char*)GetEmptyUserEvent();
                 }
                 ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(&((ScriptObjectHandleEntry*)this)->next, slot);
-                if (BSFixedString_QEmptyString_guard > tlsSlot->unk00->unk2A08) {
+                if (BSFixedString_QEmptyString_guard > tlsSlot->tlsBlock->initThreadEpoch) {
                     crt_Init_thread_header(&BSFixedString_QEmptyString_guard);
                     if (BSFixedString_QEmptyString_guard == -1) {
                         // tailfix 11-10: retail passes rdx = the BSFixedString* returned by sub_14017eed0 (the
@@ -1229,7 +1229,7 @@ void BSScript__Object::Construct() {
         } while (cur.p);
     }
     if ((*(unsigned char*)((ScriptObjectHandleEntry*)this) & 4) != 0) {
-        BSScript_ObjectTypeInfo_ConstructObjectMemberVars(((ScriptObjectHandleEntry*)this)->object, ((Struct_14148f420_self*)((ScriptObjectHandleEntry*)this))->unk30);
+        BSScript_ObjectTypeInfo_ConstructObjectMemberVars(((ScriptObjectHandleEntry*)this)->object, ((Struct_14148f420_self*)((ScriptObjectHandleEntry*)this))->variables);
         ((ScriptObjectHandleEntry*)this)->handle |= 1u;
     }
 }
@@ -1382,11 +1382,11 @@ void BSScript__Object::SetHandle(void* newPtr__p) {
 void BSScript__Object::LockForReset() {
     SKD_FN(14148f3c0);
     Struct_14148f3c0_node* node /* src: GUESS (medium) */ = (Struct_14148f3c0_node*)this;
-    _m_prefetchw(&node->unk18);
+    _m_prefetchw(&node->lockStructure);
     long cur;  // src: GUESS (medium)
     long prev;  // src: GUESS (medium)
     do {
-        cur = node->unk18;
-        prev = _InterlockedCompareExchange((volatile long*)&node->unk18, cur | 1, cur);
+        cur = node->lockStructure;
+        prev = _InterlockedCompareExchange((volatile long*)&node->lockStructure, cur | 1, cur);
     } while (cur != prev);
 }

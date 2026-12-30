@@ -5,10 +5,10 @@
 namespace {
 // Struct_140c4bdb0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c4bdb0_a1 {
-    unsigned short unk00;  // 00
+    unsigned short dataOffset;  // 00  src: GUESS (medium)
     unsigned char _pad_2[0x4];
-    unsigned short unk06;               // 06
-    float unk08;                        // 08
+    unsigned short numFrames;               // 06  src: GUESS (medium)
+    float duration;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x10];
     unsigned short stride;  // 1C  src: GUESS (low)
     unsigned char _pad_1E[0x2];
@@ -19,8 +19,8 @@ extern "C" __int64 hkaQuantizedAnimation_sampleFullPose_4bef0(void* header, char
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140c4bdb0(Struct_140c4bdb0_a1* self /* src: GUESS (medium) */, char* bonesOut, __int64 floatsOut, __int64 boneWeightsOut, __int64 floatWeightsOut, __int64 referencePose, __int64 referenceFloats, __int64 bonesScratch0, __int64 bonesScratch1, __int64 floatsScratch0, __int64 floatsScratch1, float value /* src: GUESS (low) */, char useSlerp, int frameSteppingTolerance) {
-    unsigned int curIv = self->unk06 - 2;
-    float frameTime = (value / self->unk08) * (float)(self->unk06 - 1);
+    unsigned int curIv = self->numFrames - 2;
+    float frameTime = (value / self->duration) * (float)(self->numFrames - 1);
     float delta;
     int iv = frameTime;
     if ((unsigned int)iv <= curIv) {
@@ -32,7 +32,7 @@ extern "C" __int64 sub_140c4bdb0(Struct_140c4bdb0_a1* self /* src: GUESS (medium
     } else {
         delta = 1.0f;
     }
-    unsigned short w0 = self->unk00;
+    unsigned short w0 = self->dataOffset;
     unsigned short stride = self->stride;
     char* poseFirst = (char*)self + (int)(curIv * stride + w0);
     char* poseSecond = (char*)self + (int)((curIv + 1) * stride + w0);

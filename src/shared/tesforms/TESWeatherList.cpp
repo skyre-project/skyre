@@ -235,15 +235,15 @@ namespace {
 // Struct_14030a580_entryData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14030a580_entryData {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float globalValue;  // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14030a580_entryData) == 0x38, "Struct_14030a580_entryData layout");
 }
 namespace {
 // Struct_14030a580_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14030a580_entry {
-    long long unk00;                    // 00
-    int unk08;                          // 08
+    long long weather;                    // 00  src: GUESS (medium)
+    int chance;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     long long entryData;  // 10  src: GUESS (low)
 };
@@ -252,7 +252,7 @@ static_assert(sizeof(Struct_14030a580_entry) == 0x18, "Struct_14030a580_entry la
 namespace {
 // Struct_14030a580_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14030a580_node {
-    long long unk00;                    // 00
+    long long weatherEntry;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14030a580_node) == 0x10, "Struct_14030a580_node layout");
@@ -524,12 +524,12 @@ bool TESWeatherList::UsesWeather(TESWeather* key /* src: GUESS (medium) */) {
     Struct_14030a580_node* node /* src: GUESS (medium) */ = (Struct_14030a580_node*)this;
     bool found = false;  // src: GUESS (high) set once a matching entry with nonzero value is seen
     while (node) {
-        Struct_14030a580_entry* entry = (Struct_14030a580_entry*)node->unk00;  // src: GUESS (medium) list node payload
+        Struct_14030a580_entry* entry = (Struct_14030a580_entry*)node->weatherEntry;  // src: GUESS (medium) list node payload
         if (!entry) break;
         found = false;
-        if (entry->unk00 == (long long)key) {
+        if (entry->weather == (long long)key) {
             Struct_14030a580_entryData* entryData = (Struct_14030a580_entryData*)entry->entryData;  // src: GUESS (low) sub-object at entry+0x10
-            int value = entryData ? (int)(long long)entryData->unk34 : entry->unk08;  // src: GUESS (low)
+            int value = entryData ? (int)(long long)entryData->globalValue : entry->chance;  // src: GUESS (low)
             if (value) found = true;
         }
         node = (Struct_14030a580_node*)node->next;

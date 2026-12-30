@@ -11,9 +11,9 @@
 namespace {
 // Struct_140d0aa20_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0aa20_node {
-    unsigned long long unk00;  // 00
+    unsigned long long chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d0aa20_node) == 0x18, "Struct_140d0aa20_node layout");
@@ -40,16 +40,16 @@ extern "C" void sub_140d0aa20(u64* self) {
     u64* limit;
     if (str == 0) {
         node = (Struct_140d0aa20_node*)(void*)heap->pEmptyStringNode;
-        limit = &node->unk00;
+        limit = &node->chars;
     } else {
         u64 len = -1;
         do { ++len; } while (str[len] != 0);
         node = (Struct_140d0aa20_node*)GASStringManager_CreateStringNode_0a130(heap, str, len);
         limit = (u64*)(void*)heap->pEmptyStringNode;
     }
-    if (&node->unk00 != limit) {
+    if (&node->chars != limit) {
         self[1] = (u64)node;
-        if (&node->unk00 != self) ++node->unk10;
+        if (&node->chars != self) ++node->refCount;
     }
     {
         char* p = (char*)(t8 & ~3ULL);

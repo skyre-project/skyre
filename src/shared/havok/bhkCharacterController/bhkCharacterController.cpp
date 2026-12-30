@@ -58,11 +58,11 @@ namespace {
 // Struct_141067390_a1: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_141067390_a1 {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int wantState;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x28];
-    unsigned int unk5C;  // 5C
+    unsigned int priority;  // 5C  src: GUESS (medium)
     unsigned char _pad_60[0x43];
-    unsigned char unkA3;  // A3
+    unsigned char hasBumper;  // A3  src: GUESS (medium)
 };
 }
 
@@ -181,9 +181,9 @@ namespace {
 // Struct_141065c60_outBuf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141065c60_outBuf {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float velocityX;                        // 10  src: GUESS (low)
+    float velocityY;                        // 14  src: GUESS (low)
+    float velocityZ;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141065c60_outBuf) == 0x1C, "Struct_141065c60_outBuf layout");
 }
@@ -225,9 +225,9 @@ namespace {
 // Struct_1410667c0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410667c0_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* impactTarget;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x28];
-    void* unk38;  // 38
+    void* next;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410667c0_entry) == 0x40, "Struct_1410667c0_entry layout");
 }
@@ -1301,9 +1301,9 @@ long long bhkCharacterController::MoveImmobile(char* outBuf /* src: GUESS (low) 
     SKD_FN(141065c60);
     // context state gates the fast path; the 0x1E0 block is the hkpCharacterContext
     if (checkContext && hkpCharacterContext_getState((char*)&this->context) == 2) {
-        ((Struct_141065c60_outBuf*)outBuf)->unk10 = (*(float*)&NiPoint3_ZERO);
-        ((Struct_141065c60_outBuf*)outBuf)->unk14 = (*(float*)&g_HighProcessData_ctor_float);
-        ((Struct_141065c60_outBuf*)outBuf)->unk18 = (*(float*)&g_HighProcessData_ctor_float_2);
+        ((Struct_141065c60_outBuf*)outBuf)->velocityX = (*(float*)&NiPoint3_ZERO);
+        ((Struct_141065c60_outBuf*)outBuf)->velocityY = (*(float*)&g_HighProcessData_ctor_float);
+        ((Struct_141065c60_outBuf*)outBuf)->velocityZ = (*(float*)&g_HighProcessData_ctor_float_2);
         return bhkCharacterController_Move((char*)this, outBuf);
     }
     this->ChangeSize(*(float*)outBuf);
@@ -1480,10 +1480,10 @@ __int64 bhkCharacterController::ClearHurtfulHits() {
         if (remaining) {
             do {
                 --remaining;
-                if (entry->unk38) {
-                    ((void (*)(void*, void*))EmptyFunction_6a700)(entry, &entry->unk08);
-                    entry->unk38 = 0;
-                    NiRefObject* refObj = (NiRefObject*)*(volatile long**)&entry->unk08;  // src: GUESS (low) refcounted object in slot
+                if (entry->next) {
+                    ((void (*)(void*, void*))EmptyFunction_6a700)(entry, &entry->impactTarget);
+                    entry->next = 0;
+                    NiRefObject* refObj = (NiRefObject*)*(volatile long**)&entry->impactTarget;  // src: GUESS (low) refcounted object in slot
                     if (refObj) {
                         if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
                             refObj->DeleteThis();
@@ -1560,11 +1560,11 @@ void bhkCharacterController::Init(const char* desc__p /* src: GUESS (high) */) {
     this->flags = flags;
 
     // Plain field copies from descriptor to object.
-    this->wantState = ((Struct_141067390_a1*)desc)->unk30;
+    this->wantState = ((Struct_141067390_a1*)desc)->wantState;
     *(unsigned int*)&this->acrobatics = desc->acrobatics;
     *(unsigned int*)&this->gravity = desc->gravity;
-    this->priority = ((Struct_141067390_a1*)desc)->unk5C;
-    this->hasBumper = ((Struct_141067390_a1*)desc)->unkA3;
+    this->priority = ((Struct_141067390_a1*)desc)->priority;
+    this->hasBumper = ((Struct_141067390_a1*)desc)->hasBumper;
 
     bhkCharacterController_SetShapes((char*)this, (const char*)desc);
 

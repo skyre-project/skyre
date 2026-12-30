@@ -25,8 +25,8 @@ struct Struct_140993140_self {
     unsigned char unk303A0[0x18];       // 303A0  src: SHAPE (embedded object: address only)
     unsigned char unk303B8[0x18];       // 303B8  src: SHAPE (embedded object: address only)
     unsigned char unk303D0[0x18];       // 303D0  src: SHAPE (embedded object: address only)
-    void* unk303E8;                     // 303E8
-    char* unk303F0;                     // 303F0
+    void* movieView;                     // 303E8  src: GUESS (medium)
+    char* inputHandler;                     // 303F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140993140_self) == 0x303F8, "Struct_140993140_self layout");
 }
@@ -111,13 +111,13 @@ struct Obj : Base {
 }
 
 extern "C" void sub_140993140(Struct_140993140_self* self) {
-    g_pMenuControls->UnregisterHandler((MenuEventHandler*)self->unk303F0);
-    Struct_140993140_refObj* refObj = (Struct_140993140_refObj*)self->unk303F0;  // src: GUESS (low) refcounted holder at +0x303f0
+    g_pMenuControls->UnregisterHandler((MenuEventHandler*)self->inputHandler);
+    Struct_140993140_refObj* refObj = (Struct_140993140_refObj*)self->inputHandler;  // src: GUESS (low) refcounted holder at +0x303f0
     // refcount release: last reference frees the object via vtable slot 1
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1) {
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
     }
-    void* ownedObj = self->unk303E8;  // src: GUESS (low) object released via vtable slot 0x228
+    void* ownedObj = self->movieView;  // src: GUESS (low) object released via vtable slot 0x228
     if (ownedObj) {
         ((GFxMovieView*)ownedObj)->vtbl->Release((GFxMovieView*)ownedObj);
     }

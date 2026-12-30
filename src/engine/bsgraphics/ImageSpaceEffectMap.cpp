@@ -20,7 +20,7 @@ namespace {
 // Struct_141584d90_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141584d90_data {
     unsigned char _pad_0[0x150];
-    char* unk150;  // 150
+    char* sourceEffect;  // 150  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141584d90_data) == 0x158, "Struct_141584d90_data layout");
 }
@@ -39,7 +39,7 @@ namespace {
 struct Struct_141584d90_base {
     unsigned char _pad_0[0x90];
     unsigned char unk90[0xB8];          // 90  src: SHAPE (embedded object: address only)
-    int unk148;                         // 148
+    int vertexRegisterCount;                         // 148  src: GUESS (medium)
     unsigned char _pad_14C[0x14];
     int heightCount;  // 160  src: GUESS (low)
 };
@@ -132,11 +132,11 @@ long long ImageSpaceEffectMap::Setup(char* target__p /* src: GUESS (medium) */) 
         ImageSpaceShaderParam* mem = (ImageSpaceShaderParam*)MMAlloc(0x80);  // src: GUESS (low) -- raw allocation for the pass object
         ImageSpaceShaderParam* pass = 0;  // src: GUESS (medium) -- object returned by sub_14152ae10
         if (mem) pass = mem->Construct();
-        char* targetChain = ((Struct_141584d90_data*)target->effects.data)->unk150;  // src: GUESS (low)
+        char* targetChain = ((Struct_141584d90_data*)target->effects.data)->sourceEffect;  // src: GUESS (low)
         Struct_141584d90_base* base = (Struct_141584d90_base*)(targetChain - 0x90);  // src: GUESS (medium) -- record behind the chain pointer
         if (!targetChain) base = 0;
         int heightCount = base->heightCount;  // src: GUESS (low) -- second buffer count
-        int widthCount = base->unk148 - 1;  // src: GUESS (low) -- first buffer count
+        int widthCount = base->vertexRegisterCount - 1;  // src: GUESS (low) -- first buffer count
         unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium) -- saved TLS alloc tag
         core1_tlsAllocTag = 0x21;
         MMFree(pass->vertexConstantGroup);

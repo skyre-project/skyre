@@ -55,9 +55,9 @@ namespace {
 // Struct_140451080_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140451080_refObj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
-    long long unk40;                    // 40
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char refCount[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long baseObject;                    // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140451080_refObj) == 0x48, "Struct_140451080_refObj layout");
 }
@@ -258,10 +258,10 @@ __int64 ObjectListItem::GetAcquireType(__int64 context /* src: GUESS (low) */) {
             Struct_140451080_refObj* refObj = 0;  // src: GUESS (low)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, (char**)&refObj);
             if (refObj) {
-                result = refObj->unk40;
-                char* refHolder = (char*)&refObj->unk20;  // src: GUESS (low)
+                result = refObj->baseObject;
+                char* refHolder = (char*)&refObj->handleRefObject;  // src: GUESS (low)
                 // Release the temp ref; the object is freed when the count drops to zero.
-                if ((_InterlockedDecrement((volatile long*)&refObj->unk28) & 0x3FF) == 0)
+                if ((_InterlockedDecrement((volatile long*)&refObj->refCount) & 0x3FF) == 0)
                     ((NiRefObject*)refHolder)->DeleteThis();
             }
         }

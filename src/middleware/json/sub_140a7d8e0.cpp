@@ -6,8 +6,8 @@ namespace {
 struct Struct_140a7d8e0_a2 {
     long long next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long length;                    // 10  src: GUESS (medium)
+    long long capacity;                    // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a7d8e0_a2) == 0x20, "Struct_140a7d8e0_a2 layout");
 }
@@ -16,10 +16,10 @@ extern "C" long long DAT_14325a7f0;
 
 extern "C" long long sub_140a7d8e0(long long self /* src: GUESS (medium) */, Struct_140a7d8e0_a2* object /* src: GUESS (low) */) {
     Struct_140a7d8e0_a2* unk00 = object;
-    if ((unsigned long long)object->unk18 >= 0x10ULL)
+    if ((unsigned long long)object->capacity >= 0x10ULL)
         unk00 = (Struct_140a7d8e0_a2*)object->next;
-    long long unk10 = object->unk10;
-    if ((unsigned long long)object->unk18 >= 0x10ULL)
+    long long unk10 = object->length;
+    if ((unsigned long long)object->capacity >= 0x10ULL)
         object = (Struct_140a7d8e0_a2*)object->next;
     long long r = Json_Value_find(self, (long long*)object, (char*)unk00 + unk10);
     if (!r)

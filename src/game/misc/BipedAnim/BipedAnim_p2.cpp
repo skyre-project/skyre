@@ -129,9 +129,9 @@ namespace {
 // Struct_14021b020_this_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14021b020_this_el {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long item;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    long long unk20;                    // 20
+    long long itemModel;                    // 20  src: GUESS (medium)
     unsigned char _pad_28[0x50];        // 28
 };
 }
@@ -140,9 +140,9 @@ namespace {
 // Struct_14021b880_self_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14021b880_self_b {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* item;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
-    long long unk30;  // 30
+    long long partNode;  // 30  src: GUESS (low)
 };
 }
 
@@ -150,7 +150,7 @@ namespace {
 // Struct_14021b880_record: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14021b880_record {
     unsigned char _pad_0[0x1A];
-    signed char unk1A;  // 1A
+    signed char formType;  // 1A  src: GUESS (medium)
 };
 }
 
@@ -182,7 +182,7 @@ static_assert(sizeof(Struct_14021da00_unk130) == 0x20, "Struct_14021da00_unk130 
 namespace {
 // Struct_14021b020_objects_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14021b020_objects_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char item[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x70];
 };
 static_assert(sizeof(Struct_14021b020_objects_el) == 0x78, "Struct_14021b020_objects_el layout");
@@ -768,7 +768,7 @@ struct Struct_14021bde0_d_2 {
     int copyType;                          // 28  src: GUESS (low)
     unsigned char appendChar;                // 2C  src: GUESS (low)
     unsigned char _pad_2D[0x3];
-    int unk30;                          // 30
+    int scaleX;                          // 30  src: GUESS (low)
     int scaleY;                          // 34  src: GUESS (low)
     int scaleZ;                          // 38  src: GUESS (low)
     unsigned char _pad_3C[0x2C];
@@ -1040,7 +1040,7 @@ namespace {
 struct Struct_14021cba0_obj {
     Struct_14021cba0_unk00* unk00;  // 00
     unsigned char _pad_8[0x120];
-    void* unk128;  // 128
+    void* lightingProperty;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14021cba0_obj) == 0x130, "Struct_14021cba0_obj layout");
 }
@@ -1084,7 +1084,7 @@ namespace {
 // Struct_14021da00_node: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14021da00_node {
     unsigned char _pad_0[0x130];
-    long long unk130;  // 130
+    long long skinInstance;  // 130  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14021da00_node) == 0x138, "Struct_14021da00_node layout");
 }
@@ -1983,9 +1983,9 @@ void BipedAnim::SetBipedTorch(TESObjectARMO* item /* src: GUESS (medium) */, cha
             if (slot == -1) return;
         }
         s64 slotIndex = slot;  // src: GUESS (medium) [retyped slotIndex -> s64: GUESS (confidence: low), read off the code]
-        if (bSkipRemovePart == 0) this->RemovePart((long long*)((Struct_14021b020_objects_el*)this->objects)[slotIndex].unk00, true, 0);
-        ((Struct_14021b020_this_el*)this)[slotIndex].unk10 = (long long)item;
-        ((Struct_14021b020_this_el*)this)[slotIndex].unk20 = (long long)item + 0x40;
+        if (bSkipRemovePart == 0) this->RemovePart((long long*)((Struct_14021b020_objects_el*)this->objects)[slotIndex].item, true, 0);
+        ((Struct_14021b020_this_el*)this)[slotIndex].item = (long long)item;
+        ((Struct_14021b020_this_el*)this)[slotIndex].itemModel = (long long)item + 0x40;
     }
 }
 
@@ -2246,8 +2246,8 @@ bool BipedAnim::QHasTorchObject(char resolveIndex /* src: GUESS (low) */) {
         }
         if (index != 0xFFFFFFFF) {
             long long offset = 0x78LL * (int)index;  // src: GUESS (low) record stride 0x78
-            char* record = ((Struct_14021b880_self_b*)((char*)self + offset))->unk10;  // src: GUESS (low)
-            result = record && ((Struct_14021b880_record*)record)->unk1A == 0x1F && ((Struct_14021b880_self_b*)((char*)self + offset))->unk30 != 0;
+            char* record = ((Struct_14021b880_self_b*)((char*)self + offset))->item;  // src: GUESS (low)
+            result = record && ((Struct_14021b880_record*)record)->formType == 0x1F && ((Struct_14021b880_self_b*)((char*)self + offset))->partNode != 0;
         }
     }
     return result;
@@ -2277,7 +2277,7 @@ NiAVObject* BipedAnim::CloneHelmet(void* data__p, BSFadeNode* ref /* src: GUESS 
     ((Struct_14021bde0_d_2*)B.d)->appendChar = g_TESBoundObject_Clone3D_77e20_flag;
     ((Struct_14021bde0_d_2*)B.d)->scaleZ = 0x3f800000;
     ((Struct_14021bde0_d_2*)B.d)->scaleY = 0x3f800000;
-    ((Struct_14021bde0_d_2*)B.d)->unk30 = 0x3f800000;
+    ((Struct_14021bde0_d_2*)B.d)->scaleX = 0x3f800000;
     ((Struct_14021bde0_d_2*)B.d)->unk68 = 0;
     NiAVObject* node;  // src: GUESS (medium) node taken from ref; used with raw byte offsets
     if (BSUtilities_HasMorpherController(ref) || (node = (NiAVObject*)NiObject_Clone_dc920(ref, (NiCloningProcess*)&outTemp)) == 0)
@@ -2480,7 +2480,7 @@ void* BipedAnim::GetLightingProperty(void* obj__p) {
     void* child;  // src: GUESS (low) object stored at +0x128
     if (!obj) return 0;
     if (!(*(void* (**)(void*))(obj->unk00)->unk38)(obj)) return 0;
-    child = obj->unk128;
+    child = obj->lightingProperty;
     if (!child) return 0;
     if ((*(void* (**)(void*))(*(char**)child + 0x10))(child) != (void*)BSLightingShaderProperty_ms_RTTI) return 0;
     return child;  // src: GUESS (low)
@@ -2529,8 +2529,8 @@ void BipedAnim::HideShowBufferedSkin(long long* nodeArg /* src: GUESS (medium) *
     NiNode* childInfo = (NiNode*)(long long)((NiObject*)node)->AsNode();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
     if (childInfo == 0) {
         childInfo = (NiNode*)(long long)((NiObject*)node)->AsTriShape();  // class: RECORDED (receiver seen in the original game)
-        if (childInfo != 0 && node->unk130 != 0 && ((Struct_14021da00_unk130*)node->unk130)->unk18 != 0) {
-            BSDismemberSkinInstance* key = NiDynamicCast(BSDismemberSkinInstance_ms_RTTI, (char*)node->unk130);  // src: GUESS (medium)
+        if (childInfo != 0 && node->skinInstance != 0 && ((Struct_14021da00_unk130*)node->skinInstance)->unk18 != 0) {
+            BSDismemberSkinInstance* key = NiDynamicCast(BSDismemberSkinInstance_ms_RTTI, (char*)node->skinInstance);  // src: GUESS (medium)
             BipedAnim_HideShowSkinParts(this, 0, key, flags, mode);
         }
     } else {

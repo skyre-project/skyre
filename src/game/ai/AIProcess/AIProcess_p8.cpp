@@ -73,8 +73,8 @@ namespace {
 // Struct_140721270_node: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 4 accesses, class not known)
 struct Struct_140721270_node {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* item;                        // 08  src: GUESS (medium)
+    void* extraList;                        // 10  src: GUESS (medium)
 };
 }
 
@@ -90,7 +90,7 @@ namespace {
 // Struct_140726250_sky: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140726250_sky {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0;  // A0
+    unsigned char flags;  // A0  src: GUESS (low) (field of TESWorldSpace)
 };
 }
 
@@ -144,7 +144,7 @@ namespace {
 // Struct_140720580_entry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140720580_entry {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int targetHandle;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140720580_entry) == 0x1C, "Struct_140720580_entry layout");
 }
@@ -154,7 +154,7 @@ namespace {
 struct Struct_140720580_inner {
     unsigned char _pad_0[0x58];
     unsigned char unk58[0x8];           // 58
-    void* unk60;                        // 60
+    void* subPackage;                        // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140720580_inner) == 0x68, "Struct_140720580_inner layout");
 }
@@ -184,7 +184,7 @@ namespace {
 // Struct_140726250_array: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140726250_array {
     unsigned char _pad_0[0x178];
-    void* unk178;  // 178
+    void* lightingProperty;  // 178  src: GUESS (low) (field of MiddleHighProcessData)
     unsigned char _pad_180[0x1A8];
     unsigned char calcLight;  // 328  // src: FO4_PDB (confidence: medium) (MiddleHighProcessData::bCalcLight)
     unsigned char _pad_329[0x7];
@@ -440,9 +440,9 @@ void AIProcess::RemoveQueuedItemWithDeletedExtra(Actor* actor, void* extra__p) {
     if (this->middleHigh == nullptr || actor == 0) return;
     // Each queued node holds a pending extra at +0x10; clear matches and warn.
     for (void** node = *(void***)&this->middleHigh->itemstoEquipUnequip; node != 0; node = (void**)*node) {  // src: GUESS (medium)
-        if (((Struct_140721270_node*)node)->unk10 == extra) {
-            ((Struct_140721270_node*)node)->unk10 = 0;
-            void* itemName = ((void* (*)(void*))(*(const TESForm_vtbl**)(((Struct_140721270_node*)node)->unk08))->GetFormEditorID)(((Struct_140721270_node*)node)->unk08);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
+        if (((Struct_140721270_node*)node)->extraList == extra) {
+            ((Struct_140721270_node*)node)->extraList = 0;
+            void* itemName = ((void* (*)(void*))(*(const TESForm_vtbl**)(((Struct_140721270_node*)node)->item))->GetFormEditorID)(((Struct_140721270_node*)node)->item);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
             void* actorName = (void*)actor->GetFormEditorID();  // src: GUESS (medium)
             crt_sprintf_s_18990(buf, 0x104, str_DeletingAnExtraThatIsCurrentlyQueuedToBe, actorName, itemName);
         }
@@ -485,10 +485,10 @@ void AIProcess::ClearTarget_MiddleHigh() {
     if (got.p) MiddleHighUtil::ClearReservation(self, (MiddleHighProcessData*)self->sourceFiles.array);
     Struct_140720580_inner* inner = (Struct_140720580_inner*)((char*)self->sourceFiles.array);  // src: GUESS (low)
     Opaque_140720440_subPackage* sub = 0;  // src: GUESS (low)
-    if (inner) sub = (Opaque_140720440_subPackage*)(inner->unk60);
+    if (inner) sub = (Opaque_140720440_subPackage*)(inner->subPackage);
     Struct_140720580_entry* entry = (Struct_140720580_entry*)inner->unk58;  // src: GUESS (low)
     if (!sub) entry = (Struct_140720580_entry*)(char*)&self->inGameFormFlags;
-    entry->unk18 = BSUntypedPointerHandle_16_10_hNull;
+    entry->targetHandle = BSUntypedPointerHandle_16_10_hNull;
     *(unsigned int*)&self->underWaterTimer = BSUntypedPointerHandle_16_10_hNull;  // same store as the original double-deref form
 }
 
@@ -513,7 +513,7 @@ void AIProcess::CalculateLightValue(TESObjectREFR* actor /* src: GUESS (high) */
     if ((AITimer_fTimer - *prevTime) <= threshold)
         return;
 
-    if (((Struct_140726250_array*)self->sourceFiles.array)->unk178) {
+    if (((Struct_140726250_array*)self->sourceFiles.array)->lightingProperty) {
         DummyGuard guard;
         timeOut = 0.0f;
         float extraTerm = 0.0f;  // src: GUESS (low)
@@ -568,12 +568,12 @@ void AIProcess::CalculateLightValue(TESObjectREFR* actor /* src: GUESS (high) */
 
                 long long shadowDirLight = (long long)shadowNode->sunShadowDirLight;
                 TES* sky = g_tes;  // src: GUESS (low)
-                if (!sky->interiorCell && (((Struct_140726250_sky*)(TES_GetWorldSpace((char*)sky)))->unkA0 & 0x40) == 0 && shadowDirLight && !DetectionManager_CheckLightVisibility(pDetectionManager, (BSLight*)shadowDirLight, actor, pos)) {
+                if (!sky->interiorCell && (((Struct_140726250_sky*)(TES_GetWorldSpace((char*)sky)))->flags & 0x40) == 0 && shadowDirLight && !DetectionManager_CheckLightVisibility(pDetectionManager, (BSLight*)shadowDirLight, actor, pos)) {
                     sunLight = nullptr;
                 }
                 sunTerm = timeOut;
             } else {
-                Opaque_140726250_cellData* cellData = (Opaque_140726250_cellData*)((Struct_140726250_unk178*)(((Struct_140726250_array*)self->sourceFiles.array)->unk178))->unk70;
+                Opaque_140726250_cellData* cellData = (Opaque_140726250_cellData*)((Struct_140726250_unk178*)(((Struct_140726250_array*)self->sourceFiles.array)->lightingProperty))->unk70;
                 baseLight = sub_141569070((char*)cellData, pos, ptrValue, 0);
                 if (sunLight) {
                     NiLight* nodeA = sunLight->light;  // src: GUESS (low)

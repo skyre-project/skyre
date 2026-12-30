@@ -4,9 +4,9 @@
 namespace {
 // Struct_140d65850_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d65850_a1 {
-    long long unk00;                    // 00
+    long long entries;                    // 00  src: GUESS (medium)
     long long size;                    // 08  src: GUESS (low)
-    long long unk10;                    // 10
+    long long capacity;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d65850_a1) == 0x18, "Struct_140d65850_a1 layout");
 }
@@ -17,7 +17,7 @@ extern "C" void GArrayDataBase_GASValue_Reserve_50560(void* a, long long b, unsi
 extern "C" void sub_140d65850(Struct_140d65850_a1* self, long long pheapAddr /* src: GUESS (medium) */, unsigned long long newSize /* src: GUESS (medium) */) {
     unsigned long long unk08 = self->size;
     if (newSize < unk08) {
-        char* cursor = (char*)(0x20 * unk08 + (unsigned long long)self->unk00 - 0x20);
+        char* cursor = (char*)(0x20 * unk08 + (unsigned long long)self->entries - 0x20);
         unsigned long long remaining = unk08 - newSize;
         if (remaining) {
             do {
@@ -26,10 +26,10 @@ extern "C" void sub_140d65850(Struct_140d65850_a1* self, long long pheapAddr /* 
                 --remaining;
             } while (remaining);
         }
-        if (newSize < ((unsigned long long)self->unk10 >> 1)) {
+        if (newSize < ((unsigned long long)self->capacity >> 1)) {
             GArrayDataBase_GASValue_Reserve_50560(self, pheapAddr, newSize);
         }
-    } else if (newSize >= (unsigned long long)self->unk10) {
+    } else if (newSize >= (unsigned long long)self->capacity) {
         GArrayDataBase_GASValue_Reserve_50560(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;

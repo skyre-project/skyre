@@ -5,19 +5,19 @@ namespace {
 // Struct_14141aec0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14141aec0_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* resource;                        // 10  src: GUESS (medium)
+    void* deleter;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14141aec0_a1) == 0x20, "Struct_14141aec0_a1 layout");
 }
 extern "C" void* sub_14141aec0(Struct_14141aec0_a1* self /* src: GUESS (high) */) {
     try {
-        void* r = self->unk18;
+        void* r = self->deleter;
         if (r) {
-            r = ((void* (*)(void*))r)(self->unk10);
-            self->unk10 = 0;
+            r = ((void* (*)(void*))r)(self->resource);
+            self->resource = 0;
         } else {
-            self->unk10 = 0;
+            self->resource = 0;
         }
         return r;
     } catch (...) {

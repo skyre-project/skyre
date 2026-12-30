@@ -14,7 +14,7 @@ namespace {
 // Struct_1409e87a0_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e87a0_other {
     unsigned char _pad_0[0x8];
-    Struct_1409e87a0_other_unk08* unk08;  // 08
+    Struct_1409e87a0_other_unk08* arguments;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e87a0_other) == 0x10, "Struct_1409e87a0_other layout");
 }
@@ -51,12 +51,12 @@ extern "C" char sub_1409e87a0(_A0x025735f6__TrackedStatsEventFunctor* self /* sr
     pair.b = 0;
     BSScript_Variable_FromString(&pair, &str);
     BSFixedString_Release(&str);
-    BSScript_Variable_Assign(other->unk08, &pair.a);
+    BSScript_Variable_Assign(other->arguments, &pair.a);
     BSScript_Variable_Cleanup(&pair);
 
     pair.a = 3;
     pair.b = self->statValue;
-    BSScript_Variable_Assign(&other->unk08->unk10, &pair.a);
+    BSScript_Variable_Assign(&other->arguments->unk10, &pair.a);
     BSScript_Variable_Cleanup(&pair);
     return 1;
 }

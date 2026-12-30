@@ -31,8 +31,8 @@ namespace {
 // Struct_1405d8fa0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405d8fa0_obj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d8fa0_obj) == 0x2C, "Struct_1405d8fa0_obj layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_1405d8fa0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405d8fa0_self {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char casterHandle[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d8fa0_self) == 0x58, "Struct_1405d8fa0_self layout");
 }
@@ -196,10 +196,10 @@ void* NonActorMagicCaster::GetCasterAsActor_1405d8fa0() {
     Struct_1405d8fa0_obj* obj = 0;  // src: GUESS (medium) (filled by BSPointerHandle::get)
     try {
         // BSPointerHandle::get at self+0x50 resolves the caster object into obj.
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)&self->unk50, (char**)&obj);  // src: GUESS (low)
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)&self->casterHandle, (char**)&obj);  // src: GUESS (low)
         if (obj) {
-            char* inner = (char*)&obj->unk20;  // src: GUESS (low) (object at +0x20 has a vtable)
-            long remaining = _InterlockedExchangeAdd((volatile long*)&obj->unk28, -1) - 1;  // src: GUESS (high) (refcount at +0x28)
+            char* inner = (char*)&obj->handleRefObject;  // src: GUESS (low) (object at +0x20 has a vtable)
+            long remaining = _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) - 1;  // src: GUESS (high) (refcount at +0x28)
             // Free through the inner object's vtable slot 1 when the low 10 bits of the count reach zero.
             if ((remaining & 0x3FF) == 0)
                 ((NiRefObject*)inner)->DeleteThis();

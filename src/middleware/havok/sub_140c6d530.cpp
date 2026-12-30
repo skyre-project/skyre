@@ -19,9 +19,9 @@ namespace {
 // Struct_140c6d530_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c6d530_a1 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x20];          // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x38];          // 58  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
+    unsigned char classNameMap[0x20];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char objectIndexMap[0x38];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char replacedObjectMap[0x8];           // 90  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c6d530_a1) == 0x98, "Struct_140c6d530_a1 layout");
 }
@@ -52,18 +52,18 @@ extern "C" long long sub_140c6d530(Struct_140c6b6c0* self /* src: GUESS (medium)
     void* classNameStr;
     char* details;
 
-    if (self->listener == 0 || hkDataObject_isNull(object) || (hkDataObject_getHandle((void**)object, &handleBuf), handleVal = handleBuf, objectIndex = hkMapBase_getWithDefault_6bf10(((Struct_140c6d530_a1*)self)->unk90, &handleVal, 0xFFFFFFFF), objectIndex == -1)) {
+    if (self->listener == 0 || hkDataObject_isNull(object) || (hkDataObject_getHandle((void**)object, &handleBuf), handleVal = handleBuf, objectIndex = hkMapBase_getWithDefault_6bf10(((Struct_140c6d530_a1*)self)->replacedObjectMap, &handleVal, 0xFFFFFFFF), objectIndex == -1)) {
         hkDataObject_ctor_5a910((char*)&wrappedRef, object);
     } else {
         hkRefPtr_ctor((char*)&wrappedRef, *((char***)self->unkA0)[objectIndex]);
     }
     handleVal = *hkDataObject_getHandle((void**)&wrappedRef, &handleBuf);
-    details = (char*)&((Struct_140c6d530_a2_el*)self->objectDetails)[(long long)hkMapBase_getWithDefault_6bf10(((Struct_140c6d530_a1*)self)->unk58, &handleVal, 0xFFFFFFFF)];
+    details = (char*)&((Struct_140c6d530_a2_el*)self->objectDetails)[(long long)hkMapBase_getWithDefault_6bf10(((Struct_140c6d530_a1*)self)->objectIndexMap, &handleVal, 0xFFFFFFFF)];
     hkOArchive_write8u((char*)self, 8);
     hkDataObject_getClass(&wrappedRef, (char*)&classHandle);
     if (classHandle) {
         classNameStr = ((void* (*)(char*))hkDataClass_getName)((char*)&classHandle);
-        resolvedObject = (int)(intptr_t)hkCachedHashMap_getWithDefault(((Struct_140c6d530_a1*)self)->unk38, classNameStr, (void*)(intptr_t)-1);
+        resolvedObject = (int)(intptr_t)hkCachedHashMap_getWithDefault(((Struct_140c6d530_a1*)self)->classNameMap, classNameStr, (void*)(intptr_t)-1);
     } else {
         resolvedObject = 0;
     }

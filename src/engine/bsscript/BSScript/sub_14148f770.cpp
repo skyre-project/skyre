@@ -11,9 +11,9 @@ namespace {
 // Struct_14148f770_a1: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_14148f770_a1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long typeInfo;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x20];
-    unsigned char unk30[0x8];  // 30
+    unsigned char variables[0x8];  // 30  src: GUESS (medium)
 };
 }
 
@@ -33,7 +33,7 @@ struct BSScript__Object;
 namespace {
 // Struct_14148f770_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148f770_obj {
-    void* unk00;  // 00
+    void* target;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148f770_obj) == 0x8, "Struct_14148f770_obj layout");
 }
@@ -173,11 +173,11 @@ struct ScrapStream {
 }  // namespace
 
 extern "C" void sub_14148f770(uint64_t* self /* src: GUESS (medium) */) {
-    unsigned count = BSScript_ObjectTypeInfo_GetVariableCount((void*)((Struct_14148f770_a1*)self)->unk08);
+    unsigned count = BSScript_ObjectTypeInfo_GetVariableCount((void*)((Struct_14148f770_a1*)self)->typeInfo);
     ArrGuard arrGuard;
     ObjGuard objGuard;
     if (count) {
-        PropVal* prop = (PropVal*)&((Struct_14148f770_a1*)self)->unk30[0];
+        PropVal* prop = (PropVal*)&((Struct_14148f770_a1*)self)->variables[0];
         u64 rem = count;
         do {
             if (prop->HasData()) {
@@ -188,11 +188,11 @@ extern "C" void sub_14148f770(uint64_t* self /* src: GUESS (medium) */) {
                         BSScript_Variable_FromArray(prop, &arrGuard.p);
                 } else if (prop->GetTypeFast() == 1u) {
                     Struct_14148f770_obj* obj = (Struct_14148f770_obj*)BSScript_Variable_AsObjectReference(prop);
-                    if ((uint64_t*)obj->unk00 == self) {
+                    if ((uint64_t*)obj->target == self) {
                         BSScript_Variable_FromObject_90830(prop, &objGuard.p);
                     } else {
                         ScrapStream stream;
-                        if (BSScript_Object_CountReferencesToTarget(obj->unk00, self, &stream, 2))
+                        if (BSScript_Object_CountReferencesToTarget(obj->target, self, &stream, 2))
                             BSScript_Variable_FromObject_90830(prop, &objGuard.p);
                     }
                 }

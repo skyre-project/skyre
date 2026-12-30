@@ -9,7 +9,7 @@ namespace {
 // Struct_1401fff20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401fff20_self {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* elements;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     unsigned int count;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
@@ -57,10 +57,10 @@ extern "C" __int64 sub_1401fff20(Struct_1401fff20_self* self /* src: GUESS (medi
         BSGraphics_Renderer_Lock(BSGraphics_gRenderer);
         void** it = nullptr;  // src: GUESS (medium) (array cursor)
         if (self->count)
-            it = (void**)self->unk18;
+            it = (void**)self->elements;
         for (;;) {
             unsigned long long count = self->count;  // src: GUESS (medium) (element count)
-            void** end = count ? (void**)self->unk18 + count : 0;  // src: GUESS (medium) (one past last)
+            void** end = count ? (void**)self->elements + count : 0;  // src: GUESS (medium) (one past last)
             if (it == end)
                 break;
             Struct_1401fff20_obj* obj = (Struct_1401fff20_obj*)*it++;  // src: GUESS (medium) (current element)

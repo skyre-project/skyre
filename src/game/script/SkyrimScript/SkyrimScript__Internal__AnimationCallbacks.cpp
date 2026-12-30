@@ -19,7 +19,7 @@ namespace {
 // Struct_1409ae710_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409ae710_ret {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -45,8 +45,8 @@ namespace {
 // Struct_1409ae710_cached: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ae710_cached {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x20];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x20];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char callbacks[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ae710_cached) == 0x30, "Struct_1409ae710_cached layout");
 }
@@ -257,12 +257,12 @@ __int64 SkyrimScript__Internal__AnimationCallbacks::RegisterScriptCallback(__int
         if (created != (__int64)cached) {
             __int64 prev = (__int64)cached;  // src: GUESS (medium)
             if (created)
-                _InterlockedIncrement((volatile long*)&((Struct_1409ae710_ret*)created)->unk08[0]);
+                _InterlockedIncrement((volatile long*)&((Struct_1409ae710_ret*)created)->refCount[0]);
             cached = (Struct_1409ae710_cached*)created;
             refSlot[0] = created;
             if (prev) {
                 // release the previous holder once its refcount drops to zero
-                if (_InterlockedExchangeAdd((volatile long*)&((Struct_1409ae710_cached*)prev)->unk08[0], -1) == 1) {
+                if (_InterlockedExchangeAdd((volatile long*)&((Struct_1409ae710_cached*)prev)->refCount[0], -1) == 1) {
                     char* o = (char*)prev;
                     ((PolymorphicObject*)o)->DeletingDtor(1);
                 }
@@ -273,10 +273,10 @@ __int64 SkyrimScript__Internal__AnimationCallbacks::RegisterScriptCallback(__int
     }
     {
         TagScope tg2((volatile int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768), 0x14);
-        result = sub_1409b1290((char*)&cached->unk28, (long**)callbackRef);
+        result = sub_1409b1290((char*)&cached->callbacks, (long**)callbackRef);
     }
     if (cached) {
-        if (_InterlockedExchangeAdd((volatile long*)&cached->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&cached->refCount, -1) == 1) {
             char* o = (char*)refSlot[0];
             return (long long)((PolymorphicObject*)o)->DeletingDtor(1);
         }

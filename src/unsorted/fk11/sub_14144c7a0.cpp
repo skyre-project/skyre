@@ -6,18 +6,18 @@
 namespace {
 // Struct_14144c7a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14144c7a0_a1 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long buffer;           // 00  src: GUESS (medium)
+    unsigned long long inlineMarker;           // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14144c7a0_a1) == 0x20, "Struct_14144c7a0_a1 layout");
 }
 
 extern "C" char* sub_14144c7a0(Struct_14144c7a0_a1* buffer /* src: GUESS (medium) */) {
-    char* data = (char*)buffer->unk00;
-    ptrdiff_t offset = buffer->unk18 * 0x380;
-    if (data != (char*)buffer->unk08)
+    char* data = (char*)buffer->buffer;
+    ptrdiff_t offset = buffer->count * 0x380;
+    if (data != (char*)buffer->inlineMarker)
         return data + (offset - 0x380);
     return (char*)buffer + (offset - 0x360);
 }

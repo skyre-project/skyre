@@ -163,11 +163,11 @@ namespace {
 // Struct_140675930_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140675930_mgr {
     unsigned char _pad_0[0x238];
-    void* unk238;                       // 238
-    void* unk240;                       // 240
+    void* drawAction;                       // 238  src: GUESS (medium)
+    void* sheatheAction;                       // 240  src: GUESS (medium)
     unsigned char _pad_248[0x9BB];
-    unsigned char unkC03;               // C03
-    unsigned char unkC04;               // C04
+    unsigned char hasDrawAction;               // C03  src: GUESS (medium)
+    unsigned char hasSheatheAction;               // C04  src: GUESS (medium)
     unsigned char _pad_C05[0x3];
 };
 static_assert(sizeof(Struct_140675930_mgr) == 0xC08, "Struct_140675930_mgr layout");
@@ -698,9 +698,9 @@ namespace {
 // Struct_14067fd10_pkgData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14067fd10_pkgData {
     unsigned char _pad_0[0x1C];
-    unsigned int unk1C;                 // 1C
-    short unk20;                        // 20
-    short unk22;                        // 22
+    unsigned int volleyFire;                 // 1C  src: GUESS (low) (field of TESUseWeaponPackageData)
+    short volleyShotsMin;                        // 20  src: GUESS (low) (field of TESUseWeaponPackageData)
+    short volleyShotsMax;                        // 22  src: GUESS (low) (field of TESUseWeaponPackageData)
 };
 static_assert(sizeof(Struct_14067fd10_pkgData) == 0x24, "Struct_14067fd10_pkgData layout");
 }
@@ -1291,8 +1291,8 @@ namespace {
 // Struct_1406a1e50_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406a1e50_target {
     unsigned char _pad_0[0xE8];
-    unsigned char unkE8[0x10];  // +E8
-    long long unkF8;  // F8
+    unsigned char flags[0x10];  // +E8  src: GUESS (medium)
+    long long currentProcess;  // F8  src: GUESS (medium)
     unsigned char _pad_100[0x10];
     float fSubtitleSpeechDelay;  // 110  src: GUESS (low)
     unsigned char _pad_114[0x164];
@@ -1305,7 +1305,7 @@ namespace {
 // Struct_1406a1e50_lookup: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a1e50_lookup {
     unsigned char _pad_0[0x1A];
-    char unk1A;  // 1A
+    char formType;  // 1A  src: GUESS (low) (field of TESForm)
 };
 static_assert(sizeof(Struct_1406a1e50_lookup) == 0x1B, "Struct_1406a1e50_lookup layout");
 }
@@ -1319,7 +1319,7 @@ struct Struct_1406a1ef0_self {
     unsigned char _pad_EC[0xC];
     long long linked;  // F8  src: GUESS (low)
     unsigned char _pad_100[0x178];
-    unsigned char unk278;  // 278
+    unsigned char soundCallBackSet;  // 278  src: GUESS (low) (field of Actor)
     unsigned char _pad_279[0x7];
 };
 static_assert(sizeof(Struct_1406a1ef0_self) == 0x280, "Struct_1406a1ef0_self layout");
@@ -1328,9 +1328,9 @@ namespace {
 // Struct_1406a1ef0_rel: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406a1ef0_rel {
     unsigned char _pad_0[0x24];
-    unsigned char unk24;  // 24
+    unsigned char packageType;  // 24  src: GUESS (medium)
     unsigned char _pad_25[0xD3];
-    unsigned int unkF8;  // F8
+    unsigned int waitTime;  // F8  src: GUESS (low)
     unsigned char _pad_FC[0x4];
 };
 static_assert(sizeof(Struct_1406a1ef0_rel) == 0x100, "Struct_1406a1ef0_rel layout");
@@ -1348,8 +1348,8 @@ namespace {
 struct Struct_1406a7f30_freeList {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    unsigned char unk18[0x208];         // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk220[0x8];          // 220  src: SHAPE (embedded object: address only)
+    unsigned char messageHandlers[0x208];         // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char handlerTable[0x8];          // 220  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406a7f30_freeList) == 0x228, "Struct_1406a7f30_freeList layout");
 }
@@ -2131,7 +2131,7 @@ void Actor::DrawWeaponMagicHands(bool isDrawing /* src: GUESS (high) */) {
             AIProcess* subObj = this->currentProcess;  // src: GUESS (medium) (current process of actor)
             if (!subObj || !sub_1406f30f0(subObj)) {
                 Struct_140675930_mgr* mgr = (Struct_140675930_mgr*)BGSDefaultObjectManager_func();  // src: GUESS (low) (default object manager)
-                void* action = mgr->unkC03 ? mgr->unk238 : nullptr;  // src: GUESS (low) (action from manager slot)
+                void* action = mgr->hasDrawAction ? mgr->drawAction : nullptr;  // src: GUESS (low) (action from manager slot)
                 TESActionData_140675930 actionData(1, (char*)this, action, nullptr);  // src: GUESS (medium) (action data for equip)
                 res = ((bool (*)(void* a))TESActionData_Process)(&actionData);
             }
@@ -2147,7 +2147,7 @@ void Actor::DrawWeaponMagicHands(bool isDrawing /* src: GUESS (high) */) {
             this->actorState2.weaponState = flags & ~0xE0u;
         } else if ((flags & 0xE0) != 0xA0 && (flags & 0xE0) != 0) {
             Struct_140675930_mgr* mgr = (Struct_140675930_mgr*)BGSDefaultObjectManager_func();  // src: GUESS (low) (default object manager)
-            void* action = mgr->unkC04 ? mgr->unk240 : nullptr;  // src: GUESS (low) (action from manager slot)
+            void* action = mgr->hasSheatheAction ? mgr->sheatheAction : nullptr;  // src: GUESS (low) (action from manager slot)
             TESActionData_140675930 actionData(1, (char*)this, action, nullptr);  // src: GUESS (medium) (action data for draw-off)
             bool res = ((bool (*)(void* a))TESActionData_Process)(&actionData);  // src: GUESS (medium) (result of draw-off action)
             this->actorState2.weaponState &= ~0xE0u;
@@ -2997,10 +2997,10 @@ unsigned long long* Actor::InitiateUseWeaponPackage(char* editorId /* src: GUESS
         ((char*)pkgData)[0x1B] = subType;
         ((char*)pkgData)[0x18] = flagA;
         ((char*)pkgData)[0x19] = flagB;
-        pkgData->unk1C = 0x10001;
+        pkgData->volleyFire = 0x10001;
         TESUseWeaponPackageData_SetAttackTarget((TESUseWeaponPackageData*)pkgData, scratch0);
-        pkgData->unk20 = timeWindow;
-        pkgData->unk22 = timeWindow;
+        pkgData->volleyShotsMin = timeWindow;
+        pkgData->volleyShotsMax = timeWindow;
         AIProcess_ComputeLastTimeProcessed(this->currentProcess);
         this->PutCreatedPackage(pkg, true, true);  // retail r8b = r9b = 1
         PackageTarget_dtor(scratch0);
@@ -3500,7 +3500,7 @@ void Actor::DialogueConversationCallBack(unsigned int formID /* src: GUESS (high
         return;
 
     Struct_1406a1e50_target* target = 0;  // src: GUESS (medium)
-    if (lookup->unk1A == '>')
+    if (lookup->formType == '>')
         target = (Struct_1406a1e50_target*)lookup;
     if (target == 0)
         return;
@@ -3509,14 +3509,14 @@ void Actor::DialogueConversationCallBack(unsigned int formID /* src: GUESS (high
         target->fSubtitleSpeechDelay = fSubtitleSpeechDelay;
     } else {
         unsigned char stateValue;  // src: GUESS (medium)
-        if (target->unkF8 != 0 && AIProcess_QTalkingtoPC((AIProcess*)target->unkF8))
+        if (target->currentProcess != 0 && AIProcess_QTalkingtoPC((AIProcess*)target->currentProcess))
             stateValue = 2;
         else
             stateValue = 1;
         target->stateValue = stateValue;
     }
 
-    unsigned int* flags = (unsigned int*)&target->unkE8[0];  // src: GUESS (medium)
+    unsigned int* flags = (unsigned int*)&target->flags[0];  // src: GUESS (medium)
     if (flag == 0)
         *flags = *flags & 0xefffffffu;
     else
@@ -3540,15 +3540,15 @@ int Actor::SoundFileCallBack(unsigned formKey /* src: GUESS (medium) */, char se
     AIProcess* linked = (AIProcess*)self->linked;  // src: GUESS (medium)
     if (linked) {
         Struct_1406a1ef0_rel* rel = (Struct_1406a1ef0_rel*)linked->GetPackageThatIsRunning();  // src: GUESS (medium)
-        if (rel && rel->unk24 == 0x1c) {
+        if (rel && rel->packageType == 0x1c) {
             // flag bit 0x80 selects between two float values stored at rel+0xf8
             if (self->flags & 0x80)
-                rel->unkF8 = 0x3e99999a;
+                rel->waitTime = 0x3e99999a;
             else
-                rel->unkF8 = 0x41a00000;
+                rel->waitTime = 0x41a00000;
         }
     }
-    if (setFlag) self->unk278 = 1;
+    if (setFlag) self->soundCallBackSet = 1;
     unsigned flags = self->flags;  // src: GUESS (medium)
     if (setFlag)
         flags |= 0x10000000u;
@@ -3600,9 +3600,9 @@ void* Actor::MessageMapKillSDM() {
     // vtbl is only assigned when the singleton exists; the null path returns it unset.
     if (freeList) {
         g_pBSTStaticFreeList = 0;
-        sub_1406ba8f0(&freeList->unk220);
+        sub_1406ba8f0(&freeList->handlerTable);
         freeList->unk00 = BSTStaticFreeList_ActorMovementMessageMap_16_RawMessageHandlerWrapperType_16_vftable;
-        CRT_EHVectorDestructorIterator(&freeList->unk18, 0x20, 0x10, EmptyFunction_ba8c0);
+        CRT_EHVectorDestructorIterator(&freeList->messageHandlers, 0x20, 0x10, EmptyFunction_ba8c0);
         freeList->unk00 = BSTFreeList_ActorMovementMessageMap_16_RawMessageHandlerWrapperType_vftable;
         g_pBSTStaticFreeList = 0;
         vtbl = BSTFreeList_ActorMovementMessageMap_16_RawMessageHandlerWrapperType_vftable;

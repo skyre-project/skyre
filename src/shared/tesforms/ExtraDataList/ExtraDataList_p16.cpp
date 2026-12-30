@@ -158,7 +158,7 @@ namespace {
 // Struct_140169170_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140169170_base {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 }
@@ -166,7 +166,7 @@ namespace {
 // Struct_140169170_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140169170_holder {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int activateRef;  // 10  src: GUESS (low) (field of ExtraOpenCloseActivateRef)
 };
 }
 extern "C" char DAT_1417e9a38[];
@@ -317,7 +317,7 @@ namespace {
 // Struct_14016c4d0_light: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14016c4d0_light {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float fade;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
     char unk20;  // 20
     unsigned char _pad_21[0x3];
@@ -388,8 +388,8 @@ struct LockGuard_14016ea60 {
 namespace {
 // Struct_14016eaf0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14016eaf0_node {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long crimeEntry;                    // 00  src: GUESS (medium)
+    long long next;                    // 08  src: GUESS (medium)
 };
 }
 extern "C" long long AIProcess_GetCrimeReaction(long long);  // 140701340
@@ -592,7 +592,7 @@ void ExtraDataList::SetOpenCloseActivateRef(unsigned* handle /* src: GUESS (low)
     if (ref != 0) {
         Struct_140169170_base* base = (Struct_140169170_base*)(ref + 0x20);  // src: GUESS (medium) ref's refcounted control block
         // drop the reference taken by the resolve call
-        long old = _InterlockedExchangeAdd((long*)&base->unk08, -1);  // src: GUESS (medium) previous refcount
+        long old = _InterlockedExchangeAdd((long*)&base->refCount, -1);  // src: GUESS (medium) previous refcount
         if (((old - 1) & 0x3ff) == 0) {
             void** vt = (void**)base->unk00;  // src: GUESS (medium) vtable of control block
             ((NiRefObject*)base)->DeleteThis();
@@ -606,10 +606,10 @@ void ExtraDataList::SetOpenCloseActivateRef(unsigned* handle /* src: GUESS (low)
         if (holder == 0) {
             ExtraOpenCloseActivateRef* newExtra = new ExtraOpenCloseActivateRef();  // src: GUESS (low)
             holder = (Struct_140169170_holder*)newExtra;
-            holder->unk10 = *handle;
+            holder->activateRef = *handle;
             ExtraDataList_Add(self, (BSExtraData*)newExtra);  // src: GUESS (low)
         } else {
-            holder->unk10 = *handle;
+            holder->activateRef = *handle;
         }
     }
 }
@@ -954,7 +954,7 @@ void ExtraDataList::SetLightFade(float radius /* src: GUESS (medium) */, long lo
     Struct_14016c4d0_light* light;  // src: GUESS (medium)
     // Radius is zero and the existing light has no remaining effect: drop the holder.
     if (radius == 0.0f &&
-        ((light = (Struct_14016c4d0_light*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(self, 0x91)) == 0 || light->unk10 == 0.0f) &&
+        ((light = (Struct_14016c4d0_light*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(self, 0x91)) == 0 || light->fade == 0.0f) &&
         ((light = (Struct_14016c4d0_light*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(self, 0x91)) == 0 || light->unk20 == 0)) {
         ((void (*)(void*, int))BaseExtraList_RemoveExtraByType)(self, 0x91);
     }
@@ -1211,9 +1211,9 @@ void ExtraDataList::RemovePlayerCrimeListExtra(Actor* actor /* src: GUESS (mediu
         if (targetList->persistentCell != nullptr) {
             TagScope68 tag;  // src: GUESS (low)
             for (Struct_14016eaf0_node* node = (Struct_14016eaf0_node*)*(long long**)&targetList->persistentCell;  // src: GUESS (medium)
-                 node != 0 && node->unk00 != 0;
-                 node = (Struct_14016eaf0_node*)node->unk08) {
-                long long entry = node->unk00;  // src: GUESS (low)
+                 node != 0 && node->crimeEntry != 0;
+                 node = (Struct_14016eaf0_node*)node->next) {
+                long long entry = node->crimeEntry;  // src: GUESS (low)
                 if (actor != nullptr) {
                     if (actor->currentProcess != nullptr &&
                         AIProcess_GetCrimeReaction((long long)actor->currentProcess) == entry) {

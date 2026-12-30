@@ -52,7 +52,7 @@ namespace {
 // Struct_140fc57d0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc57d0_held {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140fc57d0_held) == 0x10, "Struct_140fc57d0_held layout");
@@ -62,7 +62,7 @@ namespace {
 // Struct_140fc57d0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc57d0_item {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc57d0_item) == 0xC, "Struct_140fc57d0_item layout");
 }
@@ -409,13 +409,13 @@ unsigned int SynchronizedMap::ForEach(void** handle /* src: GUESS (low) */) {
         Struct_140fc57d0_item* item = (Struct_140fc57d0_item*)*handle;  // src: GUESS (medium) current entry
         arg = item;
         // AddRef the entry while the callback uses it
-        if (item) _InterlockedIncrement((volatile long*)&item->unk08);
+        if (item) _InterlockedIncrement((volatile long*)&item->refCount);
         arg = item;
         result = (*(unsigned char (**)(void*, unsigned, void**))(*(char**)this + 0x30))(this, index, &arg);
     }
     Struct_140fc57d0_held* held = (Struct_140fc57d0_held*)*handle;  // src: GUESS (medium) entry released at the end
     // Release the entry; destroy it when the count drops to zero
-    if (held && _InterlockedExchangeAdd((volatile long*)&held->unk08, -1) == 1)
+    if (held && _InterlockedExchangeAdd((volatile long*)&held->refCount, -1) == 1)
         (*(void (**)(void*))(held->unk00))(held);
     return (unsigned int)(unsigned char)(result);
 }

@@ -8,7 +8,7 @@ namespace {
 struct Struct_1404411b0_refObj {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404411b0_refObj) == 0xC, "Struct_1404411b0_refObj layout");
 }
@@ -19,7 +19,7 @@ extern "C" __int64 sub_1404411b0(volatile signed __int32** objRef /* src: GUESS 
         __int64 prevRefCount = 0;  // src: GUESS (medium)
         if (refObj) {
             // Atomically decrement the refcount at +8; the old value is returned.
-            prevRefCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refObj->unk08, 0xFFFFFFFF);
+            prevRefCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refObj->refCount, 0xFFFFFFFF);
             // Old count was 1, so this was the last reference: destroy via vtable slot 1 (offset 8).
             if ((int)prevRefCount == 1)
                 return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)&refObj->unk00)->DeleteThis)(&refObj->unk00);

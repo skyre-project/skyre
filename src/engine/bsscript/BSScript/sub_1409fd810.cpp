@@ -14,7 +14,7 @@ namespace {
 // Struct_1409fd810_v13: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409fd810_v13 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409fd810_v13) == 0x10, "Struct_1409fd810_v13 layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_1409fd810_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409fd810_resolved {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409fd810_resolved) == 0x10, "Struct_1409fd810_resolved layout");
 }
@@ -160,9 +160,9 @@ extern "C" unsigned long long* sub_1409fd810(unsigned long long* outVariant /* s
 
     void* ctx = (*(void* (**)(void*))((char*)*vm + 0x168))(vm);  // src: GUESS (low) (sub-object of vm)
     void* lookupKey = (*(void* (**)(void*, unsigned int, void*))(*(char**)ctx + 0x20))(ctx, 0x12, form);
-    if (!((BSScript__IVirtualMachine*)vm)->FindBoundObject((uint64_t)lookupKey, (const char*)(resolved->unk08), &recObj)) {
+    if (!((BSScript__IVirtualMachine*)vm)->FindBoundObject((uint64_t)lookupKey, (const char*)(resolved->name), &recObj)) {
         if (!(*(bool (**)(void*, unsigned long long, long long*))((char*)*vm + 0xA8))(
-                vm, (unsigned long long)&resolved->unk08, (long long*)&recObj)) {
+                vm, (unsigned long long)&resolved->name, (long long*)&recObj)) {
             goto LABEL_26;
         }
         if (!recObj)
@@ -180,7 +180,7 @@ extern "C" unsigned long long* sub_1409fd810(unsigned long long* outVariant /* s
                 refHolder.p = rawRef;
             }
             if ((*(bool (**)(void*, char*, unsigned int*))((char*)*vm + 0x68))(
-                    vm, (char*)((Struct_1409fd810_v13*)refObject)->unk08, &typeFlags)) {
+                    vm, (char*)((Struct_1409fd810_v13*)refObject)->name, &typeFlags)) {
                 void* formHandle = (*(void* (**)(void*, unsigned int, void*))((char*)*resolver + 0x20))(resolver, 0x12, form);
                 if ((*(bool (**)(void*, unsigned int, void*))((char*)*resolver + 0x8))(resolver, typeFlags, formHandle) ||
                     formHandle == (*(void* (**)(void*))((char*)*resolver + 0x18))(resolver)) {

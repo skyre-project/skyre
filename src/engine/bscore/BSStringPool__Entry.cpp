@@ -28,7 +28,7 @@ namespace {
 // Struct_140eb2570_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eb2570_table {
     unsigned char _pad_0[0x80100];
-    unsigned char unk80100;  // 80100
+    unsigned char isInitialized;  // 80100  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140eb2570_table) == 0x80101, "Struct_140eb2570_table layout");
 }
@@ -204,7 +204,7 @@ long long BSStringPool__Entry::release16() {
     entry = (Struct_140eb2570_entry*)(value - 0x18);
     value = (long long)BucketTable::GetSingleton();  // src: GUESS (low)
     table = (Struct_140eb2570_table*)value;
-    if (!table->unk80100) {
+    if (!table->isInitialized) {
         return value;  // src: GUESS (low)
     }
     word = entry->refCountAndFlags;

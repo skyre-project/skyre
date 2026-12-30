@@ -7,7 +7,7 @@ namespace {
 // Struct_1412ed720_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ed720_v4 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ed720_v4) == 0x18, "Struct_1412ed720_v4 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_1412ed720_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ed720_v6 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ed720_v6) == 0x18, "Struct_1412ed720_v6 layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_1412ed720_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ed720_v7 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* sharedState;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ed720_v7) == 0x20, "Struct_1412ed720_v7 layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_1412ed720_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ed720_v8 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ed720_v8) == 0x18, "Struct_1412ed720_v8 layout");
 }
@@ -56,19 +56,19 @@ struct CSGuard {
 extern "C" void** sub_1412ed720(void** weakRef /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
     Struct_1412ed720_v4* outerState = (Struct_1412ed720_v4*)weakRef[1];
     if (outerState) {
-        CSGuard outer((char*)&outerState->unk10);
+        CSGuard outer((char*)&outerState->lock);
         Struct_1412ed720_v6* innerState = (Struct_1412ed720_v6*)weakRef[1];
         Struct_1412ed720_v7* sharedObject = 0;
         if (innerState) {
-            CSGuard inner((char*)&innerState->unk10);
+            CSGuard inner((char*)&innerState->lock);
             sharedObject = (Struct_1412ed720_v7*)weakRef[0];
         }
         if (innerState && sharedObject) {
-            Struct_1412ed720_v8* unk18 = (Struct_1412ed720_v8*)sharedObject->unk18;
+            Struct_1412ed720_v8* unk18 = (Struct_1412ed720_v8*)sharedObject->sharedState;
             out[0] = weakRef[0];
             out[1] = unk18;
             if (unk18)
-                cs_enter(&unk18->unk10);
+                cs_enter(&unk18->lock);
         } else {
             out[0] = 0;
             out[1] = 0;

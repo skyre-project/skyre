@@ -7,7 +7,7 @@ struct Struct_140a7c810_p {
     char* unk00;                        // 00
     char* buffer;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;           // 18
+    unsigned long long length;           // 18  src: GUESS (medium)
     unsigned long long capacity;           // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a7c810_p) == 0x28, "Struct_140a7c810_p layout");
@@ -30,7 +30,7 @@ extern "C" void** sub_140a7c810(Struct_140a7c810_p* p) {
         }
         ((void (*)(void*))operator_delete_sized)(buf);
     }
-    p->unk18 = 0;
+    p->length = 0;
     p->capacity = 0xf;
     *(unsigned char*)&p->buffer = 0;
     p->unk00 = Json_Writer_vftable;

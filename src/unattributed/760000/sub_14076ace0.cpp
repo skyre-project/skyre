@@ -8,9 +8,9 @@ namespace {
 // Struct_14076ace0_easeTimer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14076ace0_easeTimer {
     unsigned char _pad_0[0xC];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    bool unk14;                         // 14
+    float duration;                        // 0C  src: GUESS (medium)
+    float startTime;                        // 10  src: GUESS (medium)
+    bool isFinished;                         // 14  src: GUESS (medium)
     unsigned char _pad_15[0x3];
 };
 static_assert(sizeof(Struct_14076ace0_easeTimer) == 0x18, "Struct_14076ace0_easeTimer layout");
@@ -24,20 +24,20 @@ extern "C" float crt_cosf(float x);  // 1415a98e8
 
 extern "C" float sub_14076ace0(Struct_14076ace0_easeTimer* easeTimer /* src: GUESS (medium) */) {
     // Offsets: 0x14 = finished flag, 0x10 = start time, 0x0c = duration
-    if (easeTimer->unk14)
+    if (easeTimer->isFinished)
         return kFloat_1_copy10;
 
     uint64_t nowInt = appTimer;  // src: GUESS (medium)
-    float start = easeTimer->unk10;  // src: GUESS (medium)
+    float start = easeTimer->startTime;  // src: GUESS (medium)
     float ratio = kFloat_1_copy10;  // src: GUESS (medium)
-    float end = start + easeTimer->unk0C;  // src: GUESS (medium)
+    float end = start + easeTimer->duration;  // src: GUESS (medium)
     float now = (float)(int64_t)nowInt;  // src: GUESS (medium)
 
     if (now < end)
         ratio = (now - start) / (end - start);
 
     float halfPi = kFloat_1p570796;  // src: GUESS (medium)
-    easeTimer->unk14 = (now > end);
+    easeTimer->isFinished = (now > end);
     // Cosine ease: maps the linear ratio through (1 - cos) style curve via sub_1415a98e8
     float eased = crt_cosf(halfPi - ratio * halfPi);  // src: GUESS (medium)
 

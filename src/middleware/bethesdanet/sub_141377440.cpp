@@ -9,10 +9,10 @@ namespace {
 struct Struct_141377440_a1 {
     char* unk00;  // 00
     unsigned char _pad_8[0x21FB0];
-    unsigned char unk21FB8[0x1070];     // 21FB8  src: SHAPE (embedded object: address only)
-    void* unk23028;                     // 23028
-    void* unk23030;                     // 23030
-    void* unk23038;                     // 23038
+    unsigned char jsonWriter[0x1070];     // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* callback;                     // 23028  src: GUESS (medium)
+    void* callbackDeleter;                     // 23030  src: GUESS (medium)
+    void* error;                     // 23038  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141377440_a1) == 0x23040, "Struct_141377440_a1 layout");
 }
@@ -27,12 +27,12 @@ extern "C" char str_141af2028[];
 extern "C" void* sub_141377440(Struct_141377440_a1* self, long long a2, int port /* src: GUESS (low) */, long long path /* src: GUESS (medium) */, int a5, void* callbackRef /* src: GUESS (low) */, char a7, char a8, char a9) {
     bnet_Request_ctor_d3800((char*)self, (void*)a2, port, (void*)path, a5, a7, a8, a9);
     self->unk00 = bnet_DownloadRequest_Base_vftable;
-    JsonWriter_ctor_ffec0((char*)&self->unk21FB8);
-    self->unk23028 = *(void**)callbackRef;
-    self->unk23030 = ((void**)callbackRef)[1];
+    JsonWriter_ctor_ffec0((char*)&self->jsonWriter);
+    self->callback = *(void**)callbackRef;
+    self->callbackDeleter = ((void**)callbackRef)[1];
     ((void**)callbackRef)[0] = 0;
     ((void**)callbackRef)[1] = 0;
-    self->unk23038 = 0;
+    self->error = 0;
     callbackRef = wstr_ApplicationJson;
     bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &callbackRef);
     return self;

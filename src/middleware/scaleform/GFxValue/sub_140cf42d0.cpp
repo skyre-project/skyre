@@ -11,7 +11,7 @@ namespace {
 // Struct_140cf42d0_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cf42d0_unkF0 {
     unsigned char _pad_0[0x550];
-    char* unk550;  // 550
+    char* objectPrototype;  // 550  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cf42d0_unkF0) == 0x558, "Struct_140cf42d0_unkF0 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140cf42d0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf42d0_v4 {
     unsigned char _pad_0[0xF0];
-    char* unkF0;  // F0
+    char* context;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf42d0_v4) == 0xF8, "Struct_140cf42d0_v4 layout");
 }
@@ -34,8 +34,8 @@ extern "C" void sub_140cf42d0(GFxMovieRoot* self, char* pvalue) {
     char buffer[40];
     Struct_140cf42d0_v4* environment = (Struct_140cf42d0_v4*)((void* (*)(void*))self->pLevel0Movie->vtbl->vf1C)(self->pLevel0Movie);
     GASObject* object = GASEnvironment_OperatorNew_2c5e0(environment,
-                                                         ((Struct_140cf42d0_unkF0*)environment->unkF0)->unk550,
-                                                         environment->unkF0 + 0x20,
+                                                         ((Struct_140cf42d0_unkF0*)environment->context)->objectPrototype,
+                                                         environment->context + 0x20,
                                                          0,
                                                          0xFFFFFFFFu);
     GASValue_ctor_0bb00((unsigned char*)buffer, (char*)object);

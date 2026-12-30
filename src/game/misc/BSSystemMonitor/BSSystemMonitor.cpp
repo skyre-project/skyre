@@ -434,7 +434,7 @@ namespace {
 // Struct_141595200_readPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141595200_readPtr {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int packetSize;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141595200_readPtr) == 0x8, "Struct_141595200_readPtr layout");
 }
@@ -528,10 +528,10 @@ namespace {
 // Struct_1415954f0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415954f0_self_2 {
     unsigned char _pad_0[0x880F0];
-    unsigned char unk880F0[0x4010];     // 880F0  src: SHAPE (embedded object: address only)
-    int unk8C100;                       // 8C100
+    unsigned char memOpQueue[0x4010];     // 880F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int freeQueue;                       // 8C100  src: GUESS (medium)
     unsigned char _pad_8C104[0x400C];
-    unsigned char unk90110;  // 90110
+    unsigned char sendMemOpMessages;  // 90110  src: GUESS (low) (field of BSSystemMonitor)
     unsigned char _pad_90111[0x3];
 };
 static_assert(sizeof(Struct_1415954f0_self_2) == 0x90114, "Struct_1415954f0_self_2 layout");
@@ -611,8 +611,8 @@ struct Struct_1415940b0_slotArray_2 {
     unsigned char _pad_0[0x210];
     unsigned char slots[0x10];         // 210  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char nextSlot[0x87DE0];      // 220  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char unk88000[0x4010];     // 88000  src: SHAPE (embedded object: address only)
-    unsigned char unk8C010[0x8];        // 8C010  src: SHAPE (embedded object: address only)
+    unsigned char queueBuffer[0x4010];     // 88000  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char messageQueue[0x8];        // 8C010  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415940b0_slotArray_2) == 0x8C018, "Struct_1415940b0_slotArray_2 layout");
 }
@@ -632,8 +632,8 @@ struct Struct_1415940b0_slotArray {
     unsigned char _pad_0[0x8C000];
     unsigned int unk8C000;              // 8C000
     unsigned int unk8C004;              // 8C004
-    unsigned int unk8C008;              // 8C008
-    unsigned int unk8C00C;              // 8C00C
+    unsigned int queueHead;              // 8C008  src: GUESS (medium)
+    unsigned int queueTail;              // 8C00C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415940b0_slotArray) == 0x8C010, "Struct_1415940b0_slotArray layout");
 }
@@ -641,7 +641,7 @@ namespace {
 // Struct_1415940b0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415940b0_self_2 {
     unsigned char _pad_0[0x90110];
-    unsigned short unk90110;  // 90110
+    unsigned short sendMemOpMessages;  // 90110  src: GUESS (low) (field of BSSystemMonitor)
     unsigned char _pad_90112[0x6];
     unsigned long long unk90118;  // 90118
 };
@@ -1079,11 +1079,11 @@ unsigned char BSSystemMonitor::DoSocketThreadProc() {
                     if (pendingLen >= 0xC) {
                         bool hasMore;  // src: GUESS (medium)
                         do {
-                            size_t pktSize = readPtr->unk04;  // src: GUESS (medium)
+                            size_t pktSize = readPtr->packetSize;  // src: GUESS (medium)
                             hasMore = (pendingLen >= pktSize);
                             if (pendingLen >= pktSize) {
                                 ((void (*)(void* a1, const void* a2))BSSystemMonitor_ProcessClientMessage)(self, readPtr);
-                                size_t pktAdvance = readPtr->unk04;  // src: GUESS (medium)
+                                size_t pktAdvance = readPtr->packetSize;  // src: GUESS (medium)
                                 readPtr = (Struct_141595200_readPtr*)((char*)readPtr + pktAdvance);
                                 pendingLen -= pktAdvance;
                                 hasMore = (pendingLen >= 0xC);
@@ -1122,13 +1122,13 @@ void BSSystemMonitor::DoMemOpsThreadProc() {
     InitBatch(batch);
 
     while (self->unkE0) {
-        DWORD timeout = ((Struct_1415954f0_self_2*)self)->unk90110 ? 1000u : 0xFFFFFFFFu;  // src: GUESS (low) wait timeout
+        DWORD timeout = ((Struct_1415954f0_self_2*)self)->sendMemOpMessages ? 1000u : 0xFFFFFFFFu;  // src: GUESS (low) wait timeout
         WaitForSingleObjectEx(*(HANDLE*)&self->clientMemOpMessageEvent, timeout, FALSE);
 
-        for (void* queued = BSTLocklessQueue_PtrMultiProdCons_Next(((Struct_1415954f0_self_2*)self)->unk880F0); queued != nullptr; queued = BSTLocklessQueue_PtrMultiProdCons_Next(((Struct_1415954f0_self_2*)self)->unk880F0)) {  // src: GUESS (medium) dequeued item
+        for (void* queued = BSTLocklessQueue_PtrMultiProdCons_Next(((Struct_1415954f0_self_2*)self)->memOpQueue); queued != nullptr; queued = BSTLocklessQueue_PtrMultiProdCons_Next(((Struct_1415954f0_self_2*)self)->memOpQueue)) {  // src: GUESS (medium) dequeued item
             batch->items[batch->count] = *(const Item*)queued;
             ++batch->count;
-            ((__int64 (*)(long* a1, __int64 a2))BSTLocklessQueue_PtrMultiProdCons_Add)((long*)&((Struct_1415954f0_self_2*)self)->unk8C100, (__int64)queued);
+            ((__int64 (*)(long* a1, __int64 a2))BSTLocklessQueue_PtrMultiProdCons_Add)((long*)&((Struct_1415954f0_self_2*)self)->freeQueue, (__int64)queued);
             SetEvent(*(HANDLE*)&self->messageAvailEvent);
 
             if (batch->count == 0x100) {
@@ -1199,14 +1199,14 @@ void* BSSystemMonitor::Construct_1415940b0() {
         --remaining;
     } while (remaining);
 
-    memset(((Struct_1415940b0_slotArray_2*)slotArray)->unk88000, 0, 0x4000);
+    memset(((Struct_1415940b0_slotArray_2*)slotArray)->queueBuffer, 0, 0x4000);
     _ReadWriteBarrier();
     slotArray->unk8C000 = 0;
-    slotArray->unk8C008 = 0;
+    slotArray->queueHead = 0;
     slotArray->unk8C004 = 0;
-    slotArray->unk8C00C = 0;
+    slotArray->queueTail = 0;
 
-    LockFreeQueue* queue = (LockFreeQueue*)((Struct_1415940b0_slotArray_2*)slotArray)->unk8C010;  // src: GUESS (medium) ring queue
+    LockFreeQueue* queue = (LockFreeQueue*)((Struct_1415940b0_slotArray_2*)slotArray)->messageQueue;  // src: GUESS (medium) ring queue
     memset(queue->buffer, 0, 0x4000);
     _ReadWriteBarrier();
     queue->unk4000 = 0;
@@ -1238,7 +1238,7 @@ void* BSSystemMonitor::Construct_1415940b0() {
         --slotCount;
     } while (slotCount);
 
-    ((Struct_1415940b0_self_2*)self)->unk90110 = 0;
+    ((Struct_1415940b0_self_2*)self)->sendMemOpMessages = 0;
     ((Struct_1415940b0_self_2*)self)->unk90118 = 0;
     self->threadSocketMonitor = self;
     self->unkE8 = self;

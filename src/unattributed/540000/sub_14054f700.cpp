@@ -7,7 +7,7 @@ namespace {
 // Struct_14054f700_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14054f700_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entryList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054f700_self) == 0x10, "Struct_14054f700_self layout");
 }
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_14054f700_self) == 0x10, "Struct_14054f700_self layo
 namespace {
 // Struct_14054f700_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14054f700_container {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -29,21 +29,21 @@ extern "C" __int64 sub_1405513f0(void* self);
 extern "C" void* DAT_1431df410;
 
 extern "C" __int64 sub_14054f700(Struct_14054f690* self /* src: GUESS (medium) */) {
-    Struct_14054f700_container* container = (Struct_14054f700_container*)((Struct_14054f700_self*)self)->unk08;  // src: GUESS (medium) (container at self+8)
+    Struct_14054f700_container* container = (Struct_14054f700_container*)((Struct_14054f700_self*)self)->entryList;  // src: GUESS (medium) (container at self+8)
     void** cur = 0;  // src: GUESS (medium) (iterator over entries)
     unsigned count;  // src: GUESS (medium) (entry count at container+0x10)
     if (container->count)
-        cur = (void**)container->unk00;
+        cur = (void**)container->entries;
     for (;;) {
         count = container->count;
-        void** endPtr = count ? ((void**)container->unk00 + count) : 0;  // src: GUESS (medium) (one past last entry)
+        void** endPtr = count ? ((void**)container->entries + count) : 0;  // src: GUESS (medium) (one past last entry)
         if (cur == endPtr)
             break;
         if (*cur)
             hkReferencedObject_RemoveReference((RefObj*)*cur);
         *cur++ = 0;
     }
-    void** data = (void**)container->unk00;  // src: GUESS (medium) (entry buffer)
+    void** data = (void**)container->entries;  // src: GUESS (medium) (entry buffer)
     if (data) {
         if (count) {
             unsigned long long remaining = (unsigned int)container->count;  // src: GUESS (medium) (loop counter)

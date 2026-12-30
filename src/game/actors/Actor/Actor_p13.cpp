@@ -89,9 +89,9 @@ struct Struct_1406a7c90_node {
     unsigned char _pad_0[0x18];
     float height;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x10];
-    unsigned int unk2C;  // 2C
+    unsigned int overrideFlags;  // 2C  src: GUESS (medium)
     unsigned char _pad_30[0x20];
-    void* unk50;  // 50
+    void* movementOverrides;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406a7c90_node) == 0x58, "Struct_1406a7c90_node layout");
 }
@@ -109,9 +109,9 @@ struct Struct_1406a7d30_holder {
     unsigned char _pad_0[0x20];
     float scale;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x8];
-    unsigned int unk2C;  // 2C
+    unsigned int overrideFlags;  // 2C  src: GUESS (medium)
     unsigned char _pad_30[0x20];
-    void* unk50;  // 50
+    void* movementOverrides;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406a7d30_holder) == 0x58, "Struct_1406a7d30_holder layout");
 }
@@ -144,7 +144,7 @@ namespace {
 // Struct_1406a9600_actionData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a9600_actionData {
     unsigned char _pad_0[0x18];
-    float unk18;  // 18
+    float jumpHeight;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1406a9600_actionData) == 0x20, "Struct_1406a9600_actionData layout");
@@ -153,9 +153,9 @@ namespace {
 // Struct_1406a9600_objMgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406a9600_objMgr {
     unsigned char _pad_0[0x1E0];
-    void* unk1E0;  // 1E0
+    void* keyword;  // 1E0  src: GUESS (medium)
     unsigned char _pad_1E8[0xA10];
-    char unkBF8;  // BF8
+    char hasKeyword;  // BF8  src: GUESS (medium)
     unsigned char _pad_BF9[0x7];
 };
 static_assert(sizeof(Struct_1406a9600_objMgr) == 0xC00, "Struct_1406a9600_objMgr layout");
@@ -202,9 +202,9 @@ namespace {
 // Struct_1406a98a0_handlerMgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a98a0_handlerMgr {
     unsigned char _pad_0[0x224];
-    unsigned int unk224;  // 224
+    unsigned int capacity;  // 224  src: GUESS (medium)
     unsigned char _pad_228[0x8];
-    char* unk230;  // 230
+    char* sentinel;  // 230  src: GUESS (medium)
     unsigned char _pad_238[0x180];
     char* table;  // 3B8  src: GUESS (low)
 };
@@ -220,7 +220,7 @@ static_assert(sizeof(Struct_1406a98a0_handler) == 0x8, "Struct_1406a98a0_handler
 namespace {
 // Struct_1406a98a0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406a98a0_entry {
-    int unk00;  // 00
+    int typeId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* handler;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
@@ -737,11 +737,11 @@ void* Actor::UpdateRootNodeHeight() {
     float height = this->GetWalkSpeed();  // src: GUESS (medium)
     Struct_1406a7c90_node* node = (Struct_1406a7c90_node*)this->currentProcess;  // src: GUESS (low)
     if (node) {
-        Struct_1406a7c90_node* obj3D = (Struct_1406a7c90_node*)node->unk50;  // src: GUESS (medium)
+        Struct_1406a7c90_node* obj3D = (Struct_1406a7c90_node*)node->movementOverrides;  // src: GUESS (medium)
         if (obj3D) {
             obj3D->height = height;
-            node = (Struct_1406a7c90_node*)node->unk50;
-            node->unk2C |= 0x1000u;  // flag bit set on the 3D node
+            node = (Struct_1406a7c90_node*)node->movementOverrides;
+            node->overrideFlags |= 0x1000u;  // flag bit set on the 3D node
         }
     }
     return node;  // src: GUESS (low)
@@ -772,11 +772,11 @@ void* Actor::UpdateModelScale() {
     float scale = this->GetJogSpeed();  // src: GUESS (low)
     Struct_1406a7d30_holder* holder = (Struct_1406a7d30_holder*)this->currentProcess;  // src: GUESS (low)
     if (holder) {
-        Struct_1406a7d30_holder* node = (Struct_1406a7d30_holder*)holder->unk50;  // src: GUESS (low)
+        Struct_1406a7d30_holder* node = (Struct_1406a7d30_holder*)holder->movementOverrides;  // src: GUESS (low)
         if (node) {
             node->scale = scale;
-            holder = (Struct_1406a7d30_holder*)holder->unk50;
-            holder->unk2C |= 0x800u;
+            holder = (Struct_1406a7d30_holder*)holder->movementOverrides;
+            holder->overrideFlags |= 0x800u;
         }
     }
     return holder;  // src: GUESS (low)
@@ -928,8 +928,8 @@ long long Actor::ProcessActionRequest(void* actionData__p) {
     Struct_1406a9600_actionData* actionData /* src: GUESS (low) */ = (Struct_1406a9600_actionData*)actionData__p;
     Struct_1406a9600_objMgr* objMgr = (Struct_1406a9600_objMgr*)BGSDefaultObjectManager_func();  // src: GUESS (medium)
     BGSKeyword* candidate;  // src: GUESS (low)
-    if (objMgr->unkBF8)
-        candidate = (BGSKeyword*)objMgr->unk1E0;
+    if (objMgr->hasKeyword)
+        candidate = (BGSKeyword*)objMgr->keyword;
     else
         candidate = 0;
     // 0x60-byte request object; base[0] is vtable-like, name at +0x28, buffer at +0x30, flags at +0x58
@@ -955,7 +955,7 @@ long long Actor::ProcessActionRequest(void* actionData__p) {
             if (process) {
                 bhkCharacterController* procData = AIProcess_GetCharController(process);  // src: GUESS (low)
                 if (procData)
-                    bhkCharacterController_Jump(procData, actionData->unk18);
+                    bhkCharacterController_Jump(procData, actionData->jumpHeight);
             }
         }
     }
@@ -993,17 +993,17 @@ long long Actor::HandleMovementMessage(MovementMessageMovementTypeChange* obj /*
     BSCRC32_CRC_4Bytes(&hash, typeId);
     char* table = handlerMgr->table;  // src: GUESS (medium) hash table base
     if (table != 0) {
-        unsigned long long bucket = (handlerMgr->unk224 - 1u) & hash;  // src: GUESS (medium) bucket index mask
+        unsigned long long bucket = (handlerMgr->capacity - 1u) & hash;  // src: GUESS (medium) bucket index mask
         Struct_1406a98a0_entry* entry = &((Struct_1406a98a0_entry*)table)[bucket];  // src: GUESS (medium) bucket entry
         if (entry->next != nullptr) {
             do {
-                if (entry->unk00 == typeId) {
+                if (entry->typeId == typeId) {
                     Struct_1406a98a0_handler* handler = (Struct_1406a98a0_handler*)entry->handler;  // src: GUESS (medium) registered handler
                     if (handler == 0) return 1;  // no handler registered for this type id
                     return ((long long (*)(void*, void*, void*))(*(const ActorMovementMessageMap_vtbl**)handler)->HandleMessage)(handler, this, obj);  // class: RECORDED (receiver seen in the original game)
                 }
                 entry = (Struct_1406a98a0_entry*)entry->next;  // src: GUESS (medium) chain link
-            } while ((char*)entry != handlerMgr->unk230);
+            } while ((char*)entry != handlerMgr->sentinel);
         }
     }
     return 1;  // default result when no matching entry is found

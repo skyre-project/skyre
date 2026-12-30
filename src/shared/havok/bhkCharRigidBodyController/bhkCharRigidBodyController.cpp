@@ -43,7 +43,7 @@
 namespace {
 // Struct_141099c20_this: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_141099c20_this {
-    int unk00;                          // 00
+    int flags;                          // 00  src: GUESS (medium)
     unsigned char _pad_4[0x114];        // 04
 };
 }
@@ -729,7 +729,7 @@ __int64 bhkCharRigidBodyController::CharacterCallback(hkpWorld* world, hkpCharac
     float posY = _mm_cvtss_f32(_mm_shuffle_ps(posYVec, posYVec, 0)) * scale;  // src: GUESS (medium)
     float posX = _mm_cvtss_f32(_mm_shuffle_ps(pos, pos, 0)) * scale;  // src: GUESS (medium)
     float posZ = _mm_cvtss_f32(_mm_shuffle_ps(pos, pos, 0xAA)) * scale;  // src: GUESS (medium)
-    int flags = ((Struct_141099c20_this*)this)[-1].unk00;  // src: GUESS (medium)
+    int flags = ((Struct_141099c20_this*)this)[-1].flags;  // src: GUESS (medium)
     if (!((unsigned char)(flags >> 17) & 1)) {
         // bit 17 clear: store the scaled vector back before the call
         float* comps = (float*)&pos;  // src: GUESS (low)
@@ -737,10 +737,10 @@ __int64 bhkCharRigidBodyController::CharacterCallback(hkpWorld* world, hkpCharac
         comps[1] = posY;
         comps[2] = posZ;
         BSTEventSource_bhkCharacterMoveFinishEvent_SendEvent(((char*)this) - 0x320, (char*)&pos);
-        flags = ((Struct_141099c20_this*)this)[-1].unk00;
+        flags = ((Struct_141099c20_this*)this)[-1].flags;
     }
     // clear flag 0x400 in the controller flags
-    ((Struct_141099c20_this*)this)[-1].unk00 = flags & 0xFFFFFBFF;
+    ((Struct_141099c20_this*)this)[-1].flags = flags & 0xFFFFFBFF;
     hkpCharacterRigidBodyListener_CharacterCallback((char*)this, world, characterRB);
     return bhkCharRigidBodyController_CheckStickyCollisions((char*)ctrl);
 }

@@ -8,7 +8,7 @@ namespace {
 // Struct_1405f4170_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f4170_entry {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char entryTag[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f4170_entry) == 0x20, "Struct_1405f4170_entry layout");
 }
@@ -17,8 +17,8 @@ namespace {
 // Struct_1405f4170_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f4170_subObj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x28];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x28];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pendingCount[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f4170_subObj) == 0x40, "Struct_1405f4170_subObj layout");
 }
@@ -69,12 +69,12 @@ extern "C" unsigned long long sub_1405f4170(long long requesterBase /* src: GUES
         Struct_1405f4170_subObj* subObj = (Struct_1405f4170_subObj*)(requesterBase + 8);
         Struct_1405f4170_entry* entry;
         {
-            CritSecLock lock(reinterpret_cast<CRITICAL_SECTION*>((char*)&subObj->unk10));
+            CritSecLock lock(reinterpret_cast<CRITICAL_SECTION*>((char*)&subObj->lock));
             entry = (Struct_1405f4170_entry*)BNETRequestList_AppendRequest(requestCode, reinterpret_cast<const char*>(srcName), reinterpret_cast<void*>(res), reinterpret_cast<char**>(subObj));
-            ++(*(unsigned int*)&subObj->unk38);
+            ++(*(unsigned int*)&subObj->pendingCount);
         }
         if (entry) {
-            *(unsigned int*)&entry->unk18 = entryTag;
+            *(unsigned int*)&entry->entryTag = entryTag;
         }
     }
     return res;

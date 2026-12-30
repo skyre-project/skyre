@@ -21,7 +21,7 @@ namespace {
 // Struct_14035d630_objB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14035d630_objB {
     unsigned char _pad_0[0x20];
-    Struct_14035d630_unk20* unk20;  // 20
+    Struct_14035d630_unk20* nameComponent;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14035d630_objB) == 0x28, "Struct_14035d630_objB layout");
 }
@@ -35,7 +35,7 @@ extern "C" char sub_14035d630(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     if (result) {
         if (pcell) {
             if (objB) {
-                long long hookValue = (*(long long (**)(char*))(objB->unk20)->unk28)((char*)&objB->unk20);  // src: GUESS (medium) value returned by vtable slot 0x28
+                long long hookValue = (*(long long (**)(char*))(objB->nameComponent)->unk28)((char*)&objB->nameComponent);  // src: GUESS (medium) value returned by vtable slot 0x28
                 TESFullName_SetFullName(&static_cast<TESFullName&>(*pcell), (const char*)hookValue);
                 pcell->AddChange(4);
             }

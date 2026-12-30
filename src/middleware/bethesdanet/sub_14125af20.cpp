@@ -7,7 +7,7 @@ namespace {
 struct Struct_14125af20_a1 {
     int contentKind;                          // 00  src: GUESS (low)
     int unk04;                          // 04
-    long long unk08;                    // 08
+    long long folderName;                    // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
@@ -21,10 +21,10 @@ extern "C" char DAT_141b58020[];
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_14125af20(Struct_14125af20_a1* self /* src: GUESS (medium) */, int contentKind /* src: GUESS (medium) */, long long numericId /* src: GUESS (medium) */) {
     self->contentKind = contentKind;
-    ((void (*)(void*, const char*, long long))FormatString_27190)(&self->unk08, str_D, numericId);
+    ((void (*)(void*, const char*, long long))FormatString_27190)(&self->folderName, str_D, numericId);
     self->unk04 = 0;
     const char* folderName = str_Empty_19;
-    long long p = self->unk08;
+    long long p = self->folderName;
     if (p)
         folderName = (const char*)p;
     return BSPlatform_MakeContentFolder(self, 0, folderName, &self->unk18);

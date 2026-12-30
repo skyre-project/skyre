@@ -138,7 +138,7 @@ namespace {
 // Struct_140754690_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140754690_self_2 {
     unsigned char _pad_0[0x698];
-    int unk698;  // 698
+    int magicCastSound;  // 698  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140754690_self_2) == 0x69C, "Struct_140754690_self_2 layout");
 }
@@ -361,9 +361,9 @@ namespace {
 // Struct_140778a10_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140778a10_self {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float positionX;                        // 54  src: GUESS (medium)
+    float positionY;                        // 58  src: GUESS (medium)
+    float positionZ;                        // 5C  src: GUESS (medium)
     unsigned char _pad_60[0x698];
     void* dof;  // 6F8  src: GUESS (low)
 };
@@ -427,7 +427,7 @@ void PlayerCharacter::ResetMagicCastSound_140754690(int soundId /* src: GUESS (l
     SKD_FN(140754690);
     Struct_140754690_self* self = (Struct_140754690_self*)this;
     // handle is the BSSoundHandle cached at self+0x698
-    int* handle = &((Struct_140754690_self_2*)self)->unk698;  // src: GUESS (medium)
+    int* handle = &((Struct_140754690_self_2*)self)->magicCastSound;  // src: GUESS (medium)
     if (BSSoundHandle_IsValid(handle) && BSSoundHandle_IsPlaying(handle))
         BSSoundHandle_Stop(handle);
     if (BSSoundHandle_IsValid(handle) && soundId == self->soundId) {
@@ -869,9 +869,9 @@ void* PlayerCharacter::UpdateDOFFocus() {
         float* targetPos = (float*)globalRef->target;  // src: GUESS (low)
         if (targetPos) {
             targetSpeed = fVATSDOFStrengthCap;
-            float dy = targetPos[0x16] - self->unk58;  // src: GUESS (low)
-            float dx = targetPos[0x15] - self->unk54;  // src: GUESS (low)
-            float dz = targetPos[0x17] - self->unk5C;  // src: GUESS (low)
+            float dy = targetPos[0x16] - self->positionY;  // src: GUESS (low)
+            float dx = targetPos[0x15] - self->positionX;  // src: GUESS (low)
+            float dz = targetPos[0x17] - self->positionZ;  // src: GUESS (low)
             float s = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (low)
             dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(s)));
         }

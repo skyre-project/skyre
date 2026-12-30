@@ -241,10 +241,11 @@ static_assert(sizeof(Struct_141064c30_obj) == 0x40, "Struct_141064c30_obj layout
 }
 namespace {
 // Struct_141064c30_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of bhkCharacterController at the same offsets
 struct Struct_141064c30_self {
     Struct_141064c30_unk00* unk00;  // 00
     unsigned char _pad_8[0x268];
-    void* unk270;  // 270
+    void* collisionBox;  // 270  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141064c30_self) == 0x278, "Struct_141064c30_self layout");
 }
@@ -447,7 +448,7 @@ void bhkCharacterController::AdjustLinkedBlockZOffset(float delta /* src: GUESS 
 void bhkCharacterController::SyncSubobjectActiveState(bool flag /* src: GUESS (medium) */) {
     SKD_FN(141064c30);
     Struct_141064c30_self* self /* src: GUESS (medium) */ = (Struct_141064c30_self*)this;
-    Struct_141064c30_obj* obj = (Struct_141064c30_obj*)self->unk270;  // src: GUESS (medium)
+    Struct_141064c30_obj* obj = (Struct_141064c30_obj*)self->collisionBox;  // src: GUESS (medium)
     if (obj && obj->isActive != flag) {
         if (flag) {
             long long value = (*(long long (**)(void*))(self->unk00)->unk78)(self);  // src: GUESS (low)

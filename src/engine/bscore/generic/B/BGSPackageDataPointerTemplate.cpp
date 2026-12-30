@@ -58,7 +58,7 @@ namespace {
 // Struct_14044f710_lhsCast: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044f710_lhsCast {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044f710_lhsCast) == 0x10, "Struct_14044f710_lhsCast layout");
 }
@@ -67,7 +67,7 @@ namespace {
 // Struct_14044f710_rhsCast: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044f710_rhsCast {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* target;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044f710_rhsCast) == 0x18, "Struct_14044f710_rhsCast layout");
 }
@@ -76,7 +76,7 @@ namespace {
 // Struct_1404538a0_castB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404538a0_castB {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* target;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404538a0_castB) == 0x20, "Struct_1404538a0_castB layout");
 }
@@ -85,8 +85,8 @@ namespace {
 // Struct_1404538a0_packageData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404538a0_packageData {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    void* unk10;                        // 10
+    unsigned long long name;           // 08  src: GUESS (medium)
+    void* target;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404538a0_packageData) == 0x18, "Struct_1404538a0_packageData layout");
 }
@@ -170,12 +170,12 @@ char BGSPackageDataPointerTemplate::IsNotEqual(BGSPackageDataTargetSelector* tar
     if (!lhsCast)
         return 1;
     // Compare the first qword's flag-free bits of both cast results.
-    if ((((unsigned long long*)&self->unk08)[0] ^ lhsCast->unk08) & ~3ULL)
+    if ((((unsigned long long*)&self->unk08)[0] ^ lhsCast->name) & ~3ULL)
         return 1;
     Struct_14044f710_rhsCast* rhsCast = (Struct_14044f710_rhsCast*)RTDynamicCast_a97da(target, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSPackageDataPointerTemplate_IPackageData_PackageTarget_RefkPackageDataTargetSelectorTypeName, 0);  // src: GUESS (medium)
     if (!rhsCast)
         return 1;
-    char nameMatch = PackageTarget_Compare(self->target, rhsCast->unk10);  // src: GUESS (medium)
+    char nameMatch = PackageTarget_Compare(self->target, rhsCast->target);  // src: GUESS (medium)
     if (nameMatch)
         return 1;
     return nameMatch;  // src: GUESS (low)
@@ -240,12 +240,12 @@ char BGSPackageDataPointerTemplate::IsNotEqual(void* target /* src: GUESS (mediu
     Struct_14044f3e0_castA* castA = (Struct_14044f3e0_castA*)RTDynamicCast_a97da(target, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IAITarget, 0);  // src: GUESS (medium)
     if (!castA) return 1;
     // Compare the tag bits (ignoring the low 2) of packageData+8 and castA+0x10.
-    if (((packageData->unk08) ^ castA->unk10) & 0xFFFFFFFFFFFFFFFCull)
+    if (((packageData->name) ^ castA->unk10) & 0xFFFFFFFFFFFFFFFCull)
         return 1;
     // Cast target to the second RTTI type for the final comparison.
     Struct_1404538a0_castB* castB = (Struct_1404538a0_castB*)RTDynamicCast_a97da(target, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSPackageDataPointerTemplate_IAITarget_PackageTarget_RefkPackageDataRef2TypeName, 0);  // src: GUESS (medium)
     if (!castB) return 1;
-    char matchResult = PackageTarget_Compare(packageData->unk10, castB->unk18);  // src: GUESS (low)
+    char matchResult = PackageTarget_Compare(packageData->target, castB->target);  // src: GUESS (low)
     if (matchResult) return 1;
     return matchResult;  // src: GUESS (low)
 }

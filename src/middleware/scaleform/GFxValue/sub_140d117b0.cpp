@@ -7,7 +7,7 @@ namespace {
 // Struct_140d117b0_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d117b0_q {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d117b0_q) == 0x18, "Struct_140d117b0_q layout");
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140d117b0_q) == 0x18, "Struct_140d117b0_q layout");
 namespace {
 // Struct_140d117b0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d117b0_p {
-    void* unk00;                        // 00
+    void* userData;                        // 00  src: GUESS (medium)
     void* userHandle;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d117b0_p) == 0x10, "Struct_140d117b0_p layout");
@@ -35,16 +35,16 @@ extern "C" char sub_140d117b0(GASObjectInterface* self) {
         char* userHandle = (char*)p->userHandle;
         if (userHandle) {
             sub_140cf8160(userHandle, 0, 0, 0);
-            (*(void (**)(char*, char*, void*))(*(char**)p->userHandle + 8))((char*)p->userHandle, (char*)p->unk00, self);
+            (*(void (**)(char*, char*, void*))(*(char**)p->userHandle + 8))((char*)p->userHandle, (char*)p->userData, self);
             p = (Struct_140d117b0_p*)(*(void**)&self->pUserDataHolder);
         }
         r = ((char (*)(GMemoryHeap*, char*))((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free)((GMemoryHeap*)GMemory_pGlobalHeap, (char*)p);
     }
     Struct_140d117b0_q* q = (Struct_140d117b0_q*)(*(void**)&self->pProto);
     if (q) {
-        unsigned v = q->unk10;
+        unsigned v = q->refCount;
         if (v & 0x3ffffff) {
-            q->unk10 = v - 1;
+            q->refCount = v - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)q);
         }
     }

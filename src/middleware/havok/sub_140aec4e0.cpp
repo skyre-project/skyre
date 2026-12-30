@@ -13,19 +13,19 @@ namespace {
 // Struct_140aec4e0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aec4e0_base {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int count;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aec4e0_base) == 0x8, "Struct_140aec4e0_base layout");
 }
 extern "C" void sub_140aec4e0(float scale /* src: GUESS (high) */, long long* poseRef /* src: GUESS (high) */) {
     Struct_140aec4e0_base* base = (Struct_140aec4e0_base*)*poseRef;
     int i = 3;
-    if (3 < base->unk04) {
+    if (3 < base->count) {
         long long off = 0x30;
         do {
             ++i;
             ((Struct_140aec4e0_base_b*)((char*)base + off))->unk18 = scale * ((Struct_140aec4e0_base_b*)((char*)base + off))->unk18;
             off += 0x10;
-        } while (i < base->unk04);
+        } while (i < base->count);
     }
 }

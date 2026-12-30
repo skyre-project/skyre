@@ -23,7 +23,7 @@ namespace {
 // Struct_140882350_GetEntryA_ctx: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140882350_GetEntryA_ctx {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* controller;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140882350_GetEntryA_ctx) == 0x160, "Struct_140882350_GetEntryA_ctx layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_140882350_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140882350_ctx {
     unsigned char _pad_0[0x158];
-    Struct_140882350_unk158* unk158;  // 158
+    Struct_140882350_unk158* controller;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140882350_ctx) == 0x160, "Struct_140882350_ctx layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_140882350_subCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140882350_subCtx {
     unsigned char _pad_0[0x10];
-    Struct_140882350_subCtx_unk10* unk10;  // 10
+    Struct_140882350_subCtx_unk10* combatStyle;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140882350_subCtx) == 0x18, "Struct_140882350_subCtx layout");
 }
@@ -114,7 +114,7 @@ struct ResolvedRef {
 
 __forceinline HandleEntry GetEntryA(Struct_140882350_GetEntryA_ctx* ctx /* src: GUESS (medium) TLS context */) {
     HandleEntry e;  // src: GUESS (low) return value
-    CombatController* subCtx = (CombatController*)((Struct_140882350_GetEntryA_unk158*)ctx->unk158)->unk20;  // src: GUESS (medium) sub-context
+    CombatController* subCtx = (CombatController*)((Struct_140882350_GetEntryA_unk158*)ctx->controller)->unk20;  // src: GUESS (medium) sub-context
     if (subCtx->cacheCount) {
         e.ptr = (char*)subCtx->cachedAttacker;
         e.handle = 0;
@@ -127,7 +127,7 @@ __forceinline HandleEntry GetEntryA(Struct_140882350_GetEntryA_ctx* ctx /* src: 
 
 __forceinline HandleEntry GetEntryB(Struct_140882350_GetEntryA_ctx* ctx /* src: GUESS (medium) TLS context */) {
     HandleEntry e;  // src: GUESS (low) return value
-    CombatController* subCtx = (CombatController*)((Struct_140882350_GetEntryA_unk158*)ctx->unk158)->unk20;  // src: GUESS (medium) sub-context
+    CombatController* subCtx = (CombatController*)((Struct_140882350_GetEntryA_unk158*)ctx->controller)->unk20;  // src: GUESS (medium) sub-context
     if (subCtx->cacheCount) {
         e.ptr = (char*)subCtx->cachedTarget;
         e.handle = 0;
@@ -160,8 +160,8 @@ unsigned int CombatBehaviorTreeCloseMovement::IsTargetOutOfCloseRange() {
     CombatAIFormulas_CalcAdvanceRanges(ptrA, ptrB, &distA, &distB);
 
     Struct_140882350_ctx* ctx = tlsSlot->context;  // src: GUESS (medium) TLS context
-    Struct_140882350_subCtx* subCtx = (ctx->unk158)->unk20;  // src: GUESS (medium) sub-context
-    float threshold = subCtx->unk10->unk19C + distA;  // src: GUESS (low) combined range limit
+    Struct_140882350_subCtx* subCtx = (ctx->controller)->unk20;  // src: GUESS (medium) sub-context
+    float threshold = subCtx->combatStyle->unk19C + distA;  // src: GUESS (low) combined range limit
 
     bool result;  // src: GUESS (medium) true when the LOS check blocks the match
     if (this->name.data &&

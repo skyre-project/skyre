@@ -11,10 +11,10 @@ namespace {
 // Struct_140ad7d40_o3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad7d40_o3 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int memSizeAndFlags;  // 08  src: GUESS (low) (field of hkbAnimationBindingSet)
     unsigned char _pad_C[0xC];
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
+    unsigned int count;                 // 18  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad7d40_o3) == 0x20, "Struct_140ad7d40_o3 layout");
 }
@@ -34,10 +34,10 @@ extern "C" hkbAnimationBindingSet* /* src: FO4_PDB */ sub_140ad7d40(hkbCharacter
             ((void**)o3)[1] = 0;
             ((void**)o3)[3] = 0;
             ((void**)o3)[0] = vtbl_1419c0f98;
-            o3->unk08 = 0x1ffff;
+            o3->memSizeAndFlags = 0x1ffff;
             ((void**)o3)[2] = 0;
-            o3->unk18 = 0;
-            o3->unk1C = 0x80000000u;
+            o3->count = 0;
+            o3->capacityAndFlags = 0x80000000u;
             hkbCharacterSetup* ls = self->setup;
             hkbAnimationBindingSet* old = ls->animationBindingSet;
             if (old != 0 && old != (void*)o3) hkReferencedObject_RemoveReference(old);

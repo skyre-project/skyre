@@ -41,8 +41,8 @@ namespace {
 // Struct_14092ad40_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14092ad40_entry {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char menuName[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char isHidden[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14092ad40_entry) == 0x28, "Struct_14092ad40_entry layout");
 }
@@ -349,16 +349,16 @@ BSEventNotifyControl DialogueMenu::ProcessEvent(const MenuOpenCloseEvent* event_
     // Gate at +0x160 picks the registered path (flag = true) or the unregistered path (flag = false).
     if (((Struct_UI_pInstance*)(*(void**)&UI_pInstance))->unk160 != 0) {
         entry = (Struct_14092ad40_entry*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create((unsigned long long*)&g_pInterfaceStrings->bsUIMessageData);
-        BSFixedString_assign_b11e0((char**)&entry->unk18, (char**)&g_pInterfaceStrings->dmfoStr);
-        *(char*)&entry->unk20 = 1;
+        BSFixedString_assign_b11e0((char**)&entry->menuName, (char**)&g_pInterfaceStrings->dmfoStr);
+        *(char*)&entry->isHidden = 1;
         UIMessageQueue_AddMessage((char*)g_pUIMessageQueue, &g_pInterfaceStrings->dialogueMenu, 0, entry);
         flag = true;
     } else {
         if (!DialogueMenu_bMenuFadingOut)
             goto LABEL_6;
         entry = (Struct_14092ad40_entry*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create((unsigned long long*)&g_pInterfaceStrings->bsUIMessageData);
-        BSFixedString_assign_b11e0((char**)&entry->unk18, (char**)&g_pInterfaceStrings->dmfoStr);
-        *(char*)&entry->unk20 = 0;
+        BSFixedString_assign_b11e0((char**)&entry->menuName, (char**)&g_pInterfaceStrings->dmfoStr);
+        *(char*)&entry->isHidden = 0;
         UIMessageQueue_AddMessage((char*)g_pUIMessageQueue, &g_pInterfaceStrings->dialogueMenu, 0, entry);
         flag = false;
     }

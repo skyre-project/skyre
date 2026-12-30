@@ -138,8 +138,8 @@ namespace {
 struct Struct_1411dd1c0_rec {
     unsigned int gridSize;  // 00
     unsigned char _pad_4[0x8];
-    unsigned int unk0C;                 // 0C
-    unsigned long long unk10;           // 10
+    unsigned int gridMinX;                 // 0C  src: GUESS (low)
+    unsigned long long gridMinY;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0x4];
@@ -359,11 +359,11 @@ void* BSNavmeshGrid::Construct_1411dd1c0() {
     SKD_FN(1411dd1c0);
     Struct_1411dd1c0_rec* rec /* src: GUESS (medium) */ = (Struct_1411dd1c0_rec*)this;
     rec->gridSize = 0;
-    rec->unk10 = 0;
+    rec->gridMinY = 0;
     rec->unk18 = 0;
     rec->unk20 = 0;
     rec->gridData = 0;
-    rec->unk0C = 0x7f7fffff;
+    rec->gridMinX = 0x7f7fffff;
     return rec;  // src: GUESS (low)
 }
 

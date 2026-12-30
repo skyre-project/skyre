@@ -7,20 +7,20 @@
 namespace {
 // Struct_140e25150_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e25150_self {
-    void* unk00;                        // 00
-    long long unk08;                    // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    long long count;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e25150_self) == 0x10, "Struct_140e25150_self layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" long long sub_140e25150(Struct_140e25150_self* lineStyles /* src: GUESS (low) */) {
     Struct_140e25150_self* self = lineStyles;
-    long long n = self->unk08;
-    char* i = (char*)self->unk00 + n * 0x20 - 0x20;
+    long long n = self->count;
+    char* i = (char*)self->entries + n * 0x20 - 0x20;
     for (; n; --n) {
         (*(void (**)(void*, int))(*(char**)i))(i, 0);
         i -= 0x20;
     }
     GMemoryHeap* obj = GMemory_pGlobalHeap;
-    return ((long long (*)(void*, void*))obj->vtbl->Free)(obj, self->unk00);
+    return ((long long (*)(void*, void*))obj->vtbl->Free)(obj, self->entries);
 }

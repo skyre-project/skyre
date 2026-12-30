@@ -9,20 +9,20 @@ struct Opaque_140d741d0_unused;
 namespace {
 // Struct_140d741d0_a: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d741d0_a {
-    long long unk00;  // 00
+    long long entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     long long capacity;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d741d0_a) == 0x18, "Struct_140d741d0_a layout");
 }
 extern "C" void sub_140d741d0(Struct_140d741d0_a* a, Opaque_140d741d0_unused* unused, s64 n) {
-    s64 cur = a->unk00;
+    s64 cur = a->entries;
     s64 cap;
     if (n == 0) {
         cap = 0;
         if (cur != 0) {
             ((void (*)(void*, long long))VT(GMemory_pGlobalHeap, 0x60))(GMemory_pGlobalHeap, cur);
-            a->unk00 = 0;
+            a->entries = 0;
             a->capacity = 0;
             return;
         }
@@ -30,13 +30,13 @@ extern "C" void sub_140d741d0(Struct_140d741d0_a* a, Opaque_140d741d0_unused* un
         cap = (n + 3) & ~3ULL;
         if (cur != 0) {
             cur = ((long long (*)(void*, long long, unsigned long long))VT(GMemory_pGlobalHeap, 0x58))(GMemory_pGlobalHeap, cur, cap * 0x18);
-            a->unk00 = cur;
+            a->entries = cur;
             a->capacity = cap;
             return;
         }
         int tag = 2;
         cur = ((long long (*)(void*, unsigned long long, void*))VT(GMemory_pGlobalHeap, 0x50))(GMemory_pGlobalHeap, cap * 0x18, &tag);
-        a->unk00 = cur;
+        a->entries = cur;
     }
     a->capacity = cap;
 }

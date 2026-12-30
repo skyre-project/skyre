@@ -36,7 +36,7 @@ namespace {
 // Struct_1408b5580_combatState_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b5580_combatState_3 {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char currentNodeRef[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b5580_combatState_3) == 0x130, "Struct_1408b5580_combatState_3 layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_1408b5580_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b5580_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* threadContext;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b5580_unk158) == 0x28, "Struct_1408b5580_unk158 layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_1408b5580_combatState_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b5580_combatState_2 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* controller;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b5580_combatState_2) == 0x160, "Struct_1408b5580_combatState_2 layout");
 }
@@ -122,14 +122,14 @@ void CombatBehaviorCastConcentrationSpell::Update() {
                 unsigned int hi;
             } s;
         } loaded;  // src: GUESS (low) (16-byte load from combat state)
-        loaded.x = _mm_loadu_si128((const __m128i*)((Struct_1408b5580_combatState_3*)combatState)->unk128);
+        loaded.x = _mm_loadu_si128((const __m128i*)((Struct_1408b5580_combatState_3*)combatState)->currentNodeRef);
         CombatBehaviorTreeNode* node;  // src: GUESS (low) (behavior node resolved from handle)
         if (loaded.s.p)
             node = (CombatBehaviorTreeNode*)(*(char**)loaded.s.p + loaded.s.hi);
         else
             node = 0;
         // Any failed check below aborts the cast and ascends the combat thread.
-        if (!*(int*)(*(char**)node + 0x30) || ((bool (*)(void*, void*))(*(CombatBehaviorTreeNode_vtbl**)(node->parent))->LoadGame)(node->parent, ((Struct_1408b5580_unk158*)combatState->unk158)->unk20) || (node->children != nullptr && !CombatProjectileAimController_CheckRange(node->children)) || !CombatBehaviorContextMagic_CheckAim(node, fCombatMagicConcentrationFiringArcMult * fCombatMagicProjectileFiringArc)) {
+        if (!*(int*)(*(char**)node + 0x30) || ((bool (*)(void*, void*))(*(CombatBehaviorTreeNode_vtbl**)(node->parent))->LoadGame)(node->parent, ((Struct_1408b5580_unk158*)combatState->controller)->threadContext) || (node->children != nullptr && !CombatProjectileAimController_CheckRange(node->children)) || !CombatBehaviorContextMagic_CheckAim(node, fCombatMagicConcentrationFiringArcMult * fCombatMagicProjectileFiringArc)) {
             CombatBehaviorContextMagic_StopCast(node);
             CombatBehaviorThread_Ascend(threadCtx->combatState);  // Ascend the combat thread
         }

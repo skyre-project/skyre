@@ -6,8 +6,8 @@ namespace {
 // Struct_141305850_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141305850_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x144];         // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk14C;                // 14C
+    unsigned char lock[0x144];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int language;                // 14C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141305850_a1) == 0x150, "Struct_141305850_a1 layout");
 }
@@ -26,10 +26,10 @@ struct SharedReleaseGuard {
 }
 
 extern "C" unsigned int sub_141305850(Struct_141305850_a1* session /* src: GUESS (medium) */) {
-    SharedReleaseGuard g = {(char*)&session->unk08};
-    void* lock = &session->unk08;
+    SharedReleaseGuard g = {(char*)&session->lock};
+    void* lock = &session->lock;
     if (lock)
         ((void (*)(void*))bnet_SharedMutex_lock_shared)(lock);
-    unsigned int v = bnet_GetBaseLanguage(session->unk14C);
+    unsigned int v = bnet_GetBaseLanguage(session->language);
     return v;
 }

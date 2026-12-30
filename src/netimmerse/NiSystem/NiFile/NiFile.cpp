@@ -18,11 +18,11 @@ namespace {
 // Struct_140eaf630_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eaf630_out {
     void* buffer;                        // 00  src: GUESS (medium)
-    int unk08;                          // 08
+    int fileSize;                          // 08  src: GUESS (medium)
     int bufferAllocSize;                          // 0C  src: GUESS (medium)
     int bufferReadSize;                          // 10  src: GUESS (medium)
-    int unk14;                          // 14
-    int unk18;                          // 18
+    int position;                          // 14  src: GUESS (medium)
+    int tellPosition;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140eaf630_out) == 0x20, "Struct_140eaf630_out layout");
@@ -210,12 +210,12 @@ void NiFile::get_info(void* out__p /* src: GUESS (medium) */) {
     SKD_FN(140eaf630);
     Struct_140eaf630_out* out = (Struct_140eaf630_out*)out__p;
     out->buffer = this->buffer;
-    out->unk08 = this->size();  // slot 0x38 = size()
+    out->fileSize = this->size();  // slot 0x38 = size()
     out->bufferAllocSize = this->bufferAllocSize;
     out->bufferReadSize = this->bufferReadSize;
-    out->unk14 = this->pos;
+    out->position = this->pos;
     int curPos = this->tell();  // slot 0x18 = tell()  // src: GUESS (medium)
-    out->unk18 = curPos;
+    out->tellPosition = curPos;
     return;  // src: GUESS (low)
 }
 

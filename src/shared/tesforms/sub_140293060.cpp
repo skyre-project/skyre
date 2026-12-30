@@ -6,7 +6,7 @@ namespace {
 struct Struct_140293060_cursor {
     unsigned char _pad_0[0x8];
     void* list;                        // 08  src: GUESS (low)
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140293060_cursor) == 0x18, "Struct_140293060_cursor layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_140293060_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140293060_self {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x18];
     unsigned long long tableBase;  // 28  src: GUESS (low)
 };
@@ -28,17 +28,17 @@ extern "C" unsigned __int64 sub_140293060(Struct_140293060_self* self /* src: GU
     unsigned __int64 scanEnd;  // src: GUESS (medium) loop bound for the compaction walk
     if (tableBase) {
         cursor = (Struct_140293060_cursor*)tableBase;
-        tableEnd = tableBase + 0x18ULL * self->unk0C;
+        tableEnd = tableBase + 0x18ULL * self->capacity;
         char liveFound = 0;  // src: GUESS (low) set once a live entry is seen
         do {
             if ((unsigned __int64)cursor >= tableEnd)
                 break;
-            if (cursor->unk10)
+            if (cursor->next)
                 liveFound = 1;
             else
                 ++cursor;
         } while (!liveFound);
-        scanEnd = tableBase + 0x18ULL * self->unk0C;
+        scanEnd = tableBase + 0x18ULL * self->capacity;
     } else {
         scanEnd = 0;
     }
@@ -66,7 +66,7 @@ extern "C" unsigned __int64 sub_140293060(Struct_140293060_self* self /* src: GU
         }
         do
             ++cursor;
-        while ((unsigned __int64)cursor < tableEnd && !cursor->unk10);
+        while ((unsigned __int64)cursor < tableEnd && !cursor->next);
     }
     return (unsigned __int64)cursor;  // src: GUESS (low)
 }

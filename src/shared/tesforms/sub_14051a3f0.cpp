@@ -15,7 +15,7 @@ namespace {
 // Struct_14051a3f0_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051a3f0_mgr {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
+    unsigned char releaseQueue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk228;                // 228
 };
 static_assert(sizeof(Struct_14051a3f0_mgr) == 0x22C, "Struct_14051a3f0_mgr layout");
@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_14051a3f0_mgr) == 0x22C, "Struct_14051a3f0_mgr layou
 namespace {
 // Struct_14051a3f0_srcSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051a3f0_srcSlot {
-    void* unk00;  // 00
+    void* entry;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14051a3f0_srcSlot) == 0x8, "Struct_14051a3f0_srcSlot layout");
 }
@@ -34,7 +34,7 @@ extern "C" void BSResource_EntryQueue_Push_14ca0(void* base, void* val, unsigned
 extern "C" char* DAT_1431fd0e8;
 
 extern "C" void sub_14051a3f0(char** dst /* src: GUESS (medium) destination smart-pointer slot */, Struct_14051a3f0_srcSlot* srcSlot /* src: GUESS (high) */) {
-    Struct_1405152e0* p = (Struct_1405152e0*)srcSlot->unk00;  // src: GUESS (medium) object being copied
+    Struct_1405152e0* p = (Struct_1405152e0*)srcSlot->entry;  // src: GUESS (medium) object being copied
     if (p)
         _InterlockedIncrement((volatile long*)&p->refCountAndState);
     Struct_1405152e0* old = (Struct_1405152e0*)*dst;  // src: GUESS (medium) previous value, released below
@@ -59,5 +59,5 @@ extern "C" void sub_14051a3f0(char** dst /* src: GUESS (medium) destination smar
         }
         cur = _InterlockedCompareExchange((volatile long*)&p->refCountAndState, 0x40000000, 0x30000001);
     } while (cur != 0x30000001);
-    BSResource_EntryQueue_Push_14ca0(&mgr->unk1F8, p, mgr->unk228 + 1);
+    BSResource_EntryQueue_Push_14ca0(&mgr->releaseQueue, p, mgr->unk228 + 1);
 }

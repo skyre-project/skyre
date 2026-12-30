@@ -10,9 +10,9 @@ namespace {
 // Struct_1409ce6d0_stream: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ce6d0_stream {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int totalSize;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int flags;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ce6d0_stream) == 0x14, "Struct_1409ce6d0_stream layout");
 }
@@ -67,7 +67,7 @@ extern "C" __int64 sub_1409ce6d0(BSScript__Internal__VirtualMachine* owner /* sr
     if (BSResource_GetOrCreateBaseStream(Buffer, &stream, 0, 0))
         goto LABEL_29;
     streamVol = (BSResource__Stream*)stream;
-    _m_prefetchw(&stream->unk10);
+    _m_prefetchw(&stream->flags);
     // Take a reference on the stream by bumping the flag bits at +0x10.
     do
         flags = streamVol->flags;
@@ -79,7 +79,7 @@ extern "C" __int64 sub_1409ce6d0(BSScript__Internal__VirtualMachine* owner /* sr
             "Failed to load script order file - initial load time may be slow",
             1);
     } else {
-        remaining = stream->unk08;
+        remaining = stream->totalSize;
         try {
             MemoryManager_AutoScrapBuffer_ctor(&dataBlock, remaining, 8);
         } catch (...) { throw; }
@@ -148,12 +148,12 @@ extern "C" __int64 sub_1409ce6d0(BSScript__Internal__VirtualMachine* owner /* sr
     // Drop the reference taken above; free the stream when the ref count hits zero.
     streamCopy2 = (__int64)stream;
     if (stream) {
-        result = stream->unk10;
+        result = stream->flags;
         do {
             prevRefs = result;
             newRefs = (int)result - 0x1000;
             result = (unsigned int)_InterlockedCompareExchange(
-                (volatile long*)&((Struct_1409ce6d0_stream*)streamCopy2)->unk10,
+                (volatile long*)&((Struct_1409ce6d0_stream*)streamCopy2)->flags,
                 (int)result - 0x1000,
                 result);
         } while ((int)result != prevRefs);

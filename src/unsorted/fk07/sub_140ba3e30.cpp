@@ -17,12 +17,12 @@ static_assert(sizeof(Struct_140ba3e30_a2_unk30) == 0x18, "Struct_140ba3e30_a2_un
 namespace {
 // Struct_140ba3e30_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba3e30_a2 {
-    int unk00;  // 00
+    int bodyIndex;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char bodies[0x18];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int state;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0xC];
-    Struct_140ba3e30_a2_unk30* unk30;  // 30
+    Struct_140ba3e30_a2_unk30* contactInfo;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ba3e30_a2) == 0x38, "Struct_140ba3e30_a2 layout");
 }
@@ -30,8 +30,8 @@ static_assert(sizeof(Struct_140ba3e30_a2) == 0x38, "Struct_140ba3e30_a2 layout")
 extern "C" void hkpTriggerVolume_addEvent(hkpTriggerVolume* self, hkReferencedObject* obj, int val);  // 140ba4900
 
 extern "C" void sub_140ba3e30(hkpContactListener* listenerBase /* src: GUESS (low) */, Struct_140ba3e30_a2* pairEvent /* src: GUESS (low) */) {
-    *(char*)&pairEvent->unk30->unk13 |= 8;
-    hkReferencedObject* v = (hkReferencedObject*)(*(void**)((char*)pairEvent + 8LL * (1 - pairEvent->unk00) + 8));
+    *(char*)&pairEvent->contactInfo->unk13 |= 8;
+    hkReferencedObject* v = (hkReferencedObject*)(*(void**)((char*)pairEvent + 8LL * (1 - pairEvent->bodyIndex) + 8));
     int state = pairEvent->state;
     if (state == 0) {
         hkpTriggerVolume_addEvent(SKD_DERIVED(hkpTriggerVolume, listenerBase), v, 3);

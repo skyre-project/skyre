@@ -18,9 +18,9 @@ namespace {
 // Struct_14099f5b0_eventBuf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14099f5b0_eventBuf {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int mapMarker;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14099f5b0_eventBuf) == 0x18, "Struct_14099f5b0_eventBuf layout");
@@ -77,9 +77,9 @@ extern "C" __int64 sub_14099f5b0(FastTravelConfirmCallback* callback /* src: GUE
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             Struct_14099f5b0_eventBuf* eventBuf = (Struct_14099f5b0_eventBuf*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (low)
             if (eventBuf) {
-                eventBuf->unk08 = 0;
+                eventBuf->refCount = 0;
                 eventBuf->unk00 = FadeThenFastTravelCallback_vftable;
-                eventBuf->unk10 = self->mapMenu->mapMarker;
+                eventBuf->mapMarker = self->mapMenu->mapMarker;
             } else {
                 eventBuf = 0;
             }

@@ -10,13 +10,13 @@ namespace {
 struct Struct_140b9e470_self {
     unsigned char _pad_0[0xC8];
     void* listeners;                        // C8
-    int unkD0;                          // D0
+    int listenerCount;                          // D0  src: GUESS (medium)
     unsigned char _pad_D4[0x4];
 };
 static_assert(sizeof(Struct_140b9e470_self) == 0xD8, "Struct_140b9e470_self layout");
 }
 extern "C" void sub_140b9e470(Struct_140b9e470_self* self, void* key) {
-    long long n = self->unkD0;
+    long long n = self->listenerCount;
     int idx = 0;
     if (n > 0) {
         void** arr = (void**)self->listeners;
@@ -25,8 +25,8 @@ extern "C" void sub_140b9e470(Struct_140b9e470_self* self, void* key) {
     }
     idx = -1;
 found:
-    self->unkD0 -= 1;
-    long long last = self->unkD0;
+    self->listenerCount -= 1;
+    long long last = self->listenerCount;
     if ((int)last != idx) {
         void** arr = (void**)self->listeners;
         arr[idx] = arr[last];

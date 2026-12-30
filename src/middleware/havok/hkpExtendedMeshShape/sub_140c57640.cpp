@@ -8,11 +8,11 @@ namespace {
 // Struct_140c57640_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c57640_v5 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x14];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    unsigned char vertexA[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char vertexB[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char vertexC[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c57640_v5) == 0x58, "Struct_140c57640_v5 layout");
 }
@@ -29,7 +29,7 @@ extern "C" unsigned sub_140c57640(hkpExtendedMeshShape* self /* src: LE_MAP */) 
     if (triangleCount)
         result = 0;
     Struct_140c57640_v5* object = (Struct_140c57640_v5*)((void* (*)(char*, unsigned, char*))(*(hkpExtendedMeshShape_vtbl**)self)->isConvex)((char*)self, result, shapeBuffer);
-    if (object->unk18 == 3 && *hkpTriangleUtil_isDegenerate(buffer, &object->unk30, &object->unk40, &object->unk50, hkDefaultTriangleDegeneracyTolerance))
+    if (object->shapeType == 3 && *hkpTriangleUtil_isDegenerate(buffer, &object->vertexA, &object->vertexB, &object->vertexC, hkDefaultTriangleDegeneracyTolerance))
         return ((unsigned (*)(char*, unsigned))(*(hkpExtendedMeshShape_vtbl**)self)->getMaximumProjection)((char*)self, result);
     return result;
 }

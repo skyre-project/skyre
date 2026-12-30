@@ -50,9 +50,9 @@ static_assert(sizeof(Struct_1408cc590_ref) == 0x10, "Struct_1408cc590_ref layout
 namespace {
 // Struct_1408cc910_newRequest: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408cc910_newRequest {
-    void* unk00;                        // 00
-    unsigned char unk08[0x110];         // 08  src: SHAPE (embedded object: address only)
-    int unk118;                         // 118
+    void* _refCount;                        // 00  src: GUESS (low) (field of CombatPathingRequestGeneric)
+    unsigned char refCount[0x110];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int goalPolicy;                         // 118  src: GUESS (low)
     unsigned char _pad_11C[0x4];
     void* searchVolume;                       // 120  src: GUESS (medium)
     int goalPosition;                         // 128  src: GUESS (medium)
@@ -61,7 +61,7 @@ struct Struct_1408cc910_newRequest {
     unsigned char _pad_134[0x4];
     void* losMap;                       // 138  src: GUESS (medium)
     void* navmeshSearch;                       // 140  src: GUESS (medium)
-    unsigned char unk148[0x8];          // 148  src: SHAPE (embedded object: address only)
+    unsigned char searchPolicy[0x8];          // 148  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408cc910_newRequest) == 0x150, "Struct_1408cc910_newRequest layout");
 }
@@ -292,8 +292,8 @@ long long CombatPathT_Generic_SearchWander_Standard_None::CreatePathingRequest_1
     newRequest = (Struct_1408cc910_newRequest*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x158, 0, 0);
     if (newRequest) {
         CombatPathingRequest_ctor_e4d90((void**)newRequest);
-        newRequest->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicySearchWander_Co_vftable;
-        newRequest->unk118 = (this->unk40);
+        newRequest->_refCount = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicySearchWander_Co_vftable;
+        newRequest->goalPolicy = (this->unk40);
         newRequest->searchVolume = (void*)this->searchVolume;
         if (this->searchVolume)
             _InterlockedIncrement((volatile long*)((char*)this->searchVolume + 0x80));
@@ -304,7 +304,7 @@ long long CombatPathT_Generic_SearchWander_Standard_None::CreatePathingRequest_1
         if (this->losMap)
             _InterlockedIncrement((volatile long*)((char*)this->losMap + 0x70));
         newRequest->navmeshSearch = (void*)this->navmeshSearch;
-        _mm_storeu_si128((__m128i*)&newRequest->unk148, _mm_loadu_si128((__m128i*)&this->searchPolicy[0]));
+        _mm_storeu_si128((__m128i*)&newRequest->searchPolicy, _mm_loadu_si128((__m128i*)&this->searchPolicy[0]));
     } else {
         newRequest = 0;
     }
@@ -312,7 +312,7 @@ long long CombatPathT_Generic_SearchWander_Standard_None::CreatePathingRequest_1
     if ((char*)newRequest == oldRequest)
         return (long long)this->request;
     if (newRequest)
-        _InterlockedIncrement((volatile long*)&newRequest->unk08);
+        _InterlockedIncrement((volatile long*)&newRequest->refCount);
     this->request = newRequest;
     if (!oldRequest)
         return (long long)newRequest;

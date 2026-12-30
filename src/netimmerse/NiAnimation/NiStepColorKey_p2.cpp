@@ -13,8 +13,8 @@ struct MemoryManager;
 namespace {
 // Struct_140f92470_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f92470_block {
-    unsigned long long unk00;           // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned long long count;           // 00  src: GUESS (medium)
+    unsigned char keys[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f92470_block) == 0x10, "Struct_140f92470_block layout");
 }
@@ -43,9 +43,9 @@ void* NiStepColorKey::CreateArray(unsigned int count /* src: GUESS (medium) */) 
         Struct_140f92470_block* block = (Struct_140f92470_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, total, 0, 0);  // src: GUESS (medium)
         if (!block)
             return nullptr;
-        block->unk00 = n;
-        void* payload = &block->unk08;  // src: GUESS (medium) (element data after count header)
-        EHVectorConstructorIterator(&block->unk08, 0x14, n, sub_140f92770, EmptyFunction_92780);
+        block->count = n;
+        void* payload = &block->keys;  // src: GUESS (medium) (element data after count header)
+        EHVectorConstructorIterator(&block->keys, 0x14, n, sub_140f92770, EmptyFunction_92780);
         return payload;  // src: GUESS (low)
     } catch (...) {
         throw;

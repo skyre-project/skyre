@@ -7,7 +7,7 @@ namespace {
 // Struct_140506dd0_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140506dd0_manager {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x8];  // 1F8  src: SHAPE (embedded object: address only)
+    unsigned char releaseQueue[0x8];  // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140506dd0_manager) == 0x200, "Struct_140506dd0_manager layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_140506dd0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140506dd0_obj {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int refCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140506dd0_obj) == 0x10, "Struct_140506dd0_obj layout");
 }
@@ -39,7 +39,7 @@ extern "C" void sub_140506dd0(s64* handle /* src: GUESS (medium) */) {
     Struct_140506dd0_obj* obj = (Struct_140506dd0_obj*)(*handle);  // src: GUESS (medium)
     if (!obj) return;
     Struct_140506dd0_manager* manager = (Struct_140506dd0_manager*)*(char**)BSResource_EntryDB_BGSBtoDB_DB_pInstance;  // src: GUESS (low)
-    volatile long* refCount = (volatile long*)&obj->unk0C;  // src: GUESS (medium)
+    volatile long* refCount = (volatile long*)&obj->refCount;  // src: GUESS (medium)
     long cur = *refCount;  // src: GUESS (medium)
     for (;;) {
         // 0x30000001 is the last-reference state: swap in 0x40000000 to claim teardown.
@@ -53,6 +53,6 @@ extern "C" void sub_140506dd0(s64* handle /* src: GUESS (medium) */) {
             cur = old;
         }
     }
-    Struct_140506dd0_subsystem* subsystem = (Struct_140506dd0_subsystem*)&manager->unk1F8;  // src: GUESS (low)
+    Struct_140506dd0_subsystem* subsystem = (Struct_140506dd0_subsystem*)&manager->releaseQueue;  // src: GUESS (low)
     BSResource_EntryQueue_Push(subsystem, obj, subsystem->unk30 + 1);
 }

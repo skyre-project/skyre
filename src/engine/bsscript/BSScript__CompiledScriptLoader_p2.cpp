@@ -33,7 +33,7 @@ namespace {
 // Struct_1414a6600_pnewFunction: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1414a6600_pnewFunction {
     unsigned char _pad_0[0x11];
-    signed char unk11;                  // 11
+    signed char isStatic;                  // 11  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a6600_pnewFunction) == 0x12, "Struct_1414a6600_pnewFunction layout");
 }
@@ -290,7 +290,7 @@ post:
     msg = buf;
     goto log2;
   }
-  if (((Struct_1414a6600_pnewFunction*)pnewFunction)->unk11) {
+  if (((Struct_1414a6600_pnewFunction*)pnewFunction)->isStatic) {
     BSCRC32_CRC_8Bytes(&h2, (unsigned long long)fnName.p);
     if (InTable((clib::BSTScatterTable*)arStaticFunctions, h2, fnName.p)) {
       crt_sprintf_s_18990(buf2, 0x400, "Duplicate static function \"%s\"", fnName.p);
@@ -301,14 +301,14 @@ post:
     }
   }
   if (isEmpty) {
-    if (!((Struct_1414a6600_pnewFunction*)pnewFunction)->unk11) goto inst;
+    if (!((Struct_1414a6600_pnewFunction*)pnewFunction)->isStatic) goto inst;
     ScatterTable_InsertOrAssign_a7aa0(arStaticFunctions + 8, &fnName.p, &pnewFunction, &ins1);
     ++i;
     n = count;
     strtab = (CompiledScriptStringTable*)self->readableStringTable;
     goto head;
   }
-  if (!((Struct_1414a6600_pnewFunction*)pnewFunction)->unk11) {
+  if (!((Struct_1414a6600_pnewFunction*)pnewFunction)->isStatic) {
 inst:
     ScatterTable_InsertOrAssign_a7aa0(arState + 8, &fnName.p, &pnewFunction, &ins2);
     strtab = (CompiledScriptStringTable*)self->readableStringTable;

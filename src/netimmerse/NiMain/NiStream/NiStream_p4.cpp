@@ -276,9 +276,9 @@ namespace {
 // Struct_140ee7140_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ee7140_stream {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int currentPosition;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* readFn;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ee7140_stream) == 0x18, "Struct_140ee7140_stream layout");
 }
@@ -1066,11 +1066,11 @@ unsigned long long NiStream::LoadRTTIString(char* buffer /* src: GUESS (medium) 
     int bytes;  // src: GUESS (medium)
     stream = (Struct_140ee7140_stream*)self->iStr;
     size = 4;
-    bytes = (((int (*)(void*, unsigned int*, unsigned int, int*, int))stream->unk10))(stream, &count, 4, &size, 1);
+    bytes = (((int (*)(void*, unsigned int*, unsigned int, int*, int))stream->readFn))(stream, &count, 4, &size, 1);
     size = 1;
-    stream->unk08 += bytes;
+    stream->currentPosition += bytes;
     stream2 = (Struct_140ee7140_stream*)self->iStr;
-    stream2->unk08 += (((int (*)(void*, char*, unsigned int, int*, int))stream2->unk10))(stream2, buffer, count, &size, 1);
+    stream2->currentPosition += (((int (*)(void*, char*, unsigned int, int*, int))stream2->readFn))(stream2, buffer, count, &size, 1);
     // NUL-terminate at the offset returned by the first read
     *(buffer + count) = 0;
     return count;  // src: GUESS (low)

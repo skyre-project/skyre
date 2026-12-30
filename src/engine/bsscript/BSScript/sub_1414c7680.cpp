@@ -8,8 +8,8 @@ namespace {
 // Struct_1414c7680_sharedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c7680_sharedObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char elements[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c7680_sharedObj) == 0x18, "Struct_1414c7680_sharedObj layout");
 }
@@ -20,7 +20,7 @@ struct Struct_1414c7680_self {
     unsigned char _pad_0[0x4];
     int remainingCount;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;  // 0C
+    unsigned int lastFree;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
     void* arrayEntry;  // 20  src: GUESS (low)
 };
@@ -48,8 +48,8 @@ extern "C" void sub_1414c7680(Struct_1414c7680_self* self /* src: GUESS (medium)
                     Struct_1414c7680_sharedObj* sharedObj = (Struct_1414c7680_sharedObj*)arrayEntry[1];  // src: GUESS (medium)
                     // last reference drops: destroy the shared object
                     if (sharedObj && _InterlockedExchangeAdd((volatile long*)sharedObj, -1) == 1) {
-                        BSTArray_dtor_c6d50(&sharedObj->unk10);
-                        BSFixedString_Release(&sharedObj->unk08);
+                        BSTArray_dtor_c6d50(&sharedObj->elements);
+                        BSFixedString_Release(&sharedObj->name);
                         operator_delete_sized(sharedObj, 0x28);
                     }
                     BSFixedString_Release(arrayEntry);
@@ -63,9 +63,9 @@ extern "C" void sub_1414c7680(Struct_1414c7680_self* self /* src: GUESS (medium)
         MemoryManager_Instance_cbuffer.Deallocate(arrayEntry, false);
         *(unsigned long long*)&self->remainingCount = 0;
         self->arrayEntry = 0;
-        self->unk0C = 0;
+        self->lastFree = 0;
     } else {
         *(unsigned long long*)&self->remainingCount = 0;
-        self->unk0C = 0;
+        self->lastFree = 0;
     }
 }

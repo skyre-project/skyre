@@ -13,7 +13,7 @@ namespace {
 // Struct_140d89f20_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d89f20_v3 {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char documentView[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d89f20_v3) == 0x88, "Struct_140d89f20_v3 layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140d89f20_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d89f20_v10 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d89f20_v10) == 0x14, "Struct_140d89f20_v10 layout");
 }
@@ -49,7 +49,7 @@ extern "C" void sub_140d89f20(GASFnCall* self /* src: GUESS (medium) */) {
     if (self->NArgs >= 1) {
         char* indexArgument = (char*)GASFnCall_Arg((char*)self, 0);
         unsigned int charIndex = (unsigned int)(long long)GASValue_ToNumber((Val*)indexArgument, (char*)self->Env);
-        char* p = characterObject ? (char*)&characterObject->unk80 : (char*)0x118;
+        char* p = characterObject ? (char*)&characterObject->documentView : (char*)0x118;
         char* docView = *(char**)p;
         float bounds[4];
         _mm_storeu_ps(bounds, _mm_setzero_ps());
@@ -70,9 +70,9 @@ extern "C" void sub_140d89f20(GASFnCall* self /* src: GUESS (medium) */) {
             GASRectangleObject_SetProperties_a9780((char*)rectangleObject, environment, rect);
             GASValue_SetAsObject((char*)self->Result, (char*)rectangleObject);
             if (rectangleObject) {
-                unsigned int unk10 = rectangleObject->unk10;
+                unsigned int unk10 = rectangleObject->refCount;
                 if ((unk10 & 0x3FFFFFF) != 0) {
-                    rectangleObject->unk10 = unk10 - 1;
+                    rectangleObject->refCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)rectangleObject);
                 }
             }

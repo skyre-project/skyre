@@ -11,7 +11,7 @@ namespace {
 // Struct_141118490_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141118490_DAT_1420bce08 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char bufFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141118490_DAT_1420bce08) == 0x28, "Struct_141118490_DAT_1420bce08 layout");
 }
@@ -141,14 +141,14 @@ extern "C" void sub_141118490(__m128* vertices /* src: GUESS (medium) */, int nu
                 ok = *hkGeomConvexHullTester_isValidHull((char*)&hullMode, (long long)&cfg, vertices, numVertices, (long long)hull, (long long)usedVertices);
                 arr35.size = 0;
                 if (arr35.capAndFlags >= 0) {
-                    (*(void (**)(void**, char*, unsigned int))((Struct_141118490_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+                    (*(void (**)(void**, char*, unsigned int))((Struct_141118490_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                         (void**)(&hkContainerHeapAllocator_s_alloc), arr35.data, (arr35.capAndFlags & 0x3FFFFFFF) << 4);
                 }
             }
             int cap39 = arr39.capAndFlags;
             arr39.size = 0;
             if (cap39 >= 0) {
-                (*(void (**)(void**, char*, unsigned int))((Struct_141118490_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+                (*(void (**)(void**, char*, unsigned int))((Struct_141118490_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                     (void**)(&hkContainerHeapAllocator_s_alloc), arr39.data, ((cap39 & 0x3FFFFFFF) * 3) << 4);
             }
         }
@@ -175,7 +175,7 @@ extern "C" void sub_141118490(__m128* vertices /* src: GUESS (medium) */, int nu
 
     arr31.size = 0;
     if (arr31.capAndFlags >= 0) {
-        (*(void (**)(void**, char*, unsigned int))((Struct_141118490_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void (**)(void**, char*, unsigned int))((Struct_141118490_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             (void**)(&hkContainerHeapAllocator_s_alloc), arr31.data, (arr31.capAndFlags & 0x3FFFFFFF) << 4);
     }
     arr31.data = nullptr;
@@ -183,7 +183,7 @@ extern "C" void sub_141118490(__m128* vertices /* src: GUESS (medium) */, int nu
 
     arr27.size = 0;
     if (arr27.capAndFlags >= 0) {
-        (*(void (**)(void**, char*, unsigned int))((Struct_141118490_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void (**)(void**, char*, unsigned int))((Struct_141118490_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             (void**)(&hkContainerHeapAllocator_s_alloc), arr27.data, (arr27.capAndFlags & 0x3FFFFFFF) << 4);
     }
 }

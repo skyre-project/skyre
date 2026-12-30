@@ -52,9 +52,9 @@ namespace {
 // Struct_14055cdf0_targetRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14055cdf0_targetRef {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float positionX;                        // 54  src: GUESS (medium)
+    float positionY;                        // 58  src: GUESS (medium)
+    float positionZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14055cdf0_targetRef) == 0x60, "Struct_14055cdf0_targetRef layout");
 }
@@ -419,9 +419,9 @@ void DragonCameraState::UpdateRotation_14055cdf0() {
                 playerNow = g_pPlayer;
             }
             float toPos[3];
-            toPos[0] = targetRef->unk54;
-            toPos[1] = targetRef->unk58;
-            toPos[2] = targetRef->unk5C;
+            toPos[0] = targetRef->positionX;
+            toPos[1] = targetRef->positionY;
+            toPos[2] = targetRef->positionZ;
 
             float fromPos[3];
             fromPos[0] = playerNow->data.location.x;

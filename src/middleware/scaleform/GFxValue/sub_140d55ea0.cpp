@@ -8,9 +8,9 @@ namespace {
 // Struct_140d55ea0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d55ea0_v3 {
     unsigned char _pad_0[0x30];
-    long long unk30;  // 30
+    long long parent;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x60];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d55ea0_v3) == 0xA0, "Struct_140d55ea0_v3 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140d55ea0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d55ea0_v2 {
     unsigned char _pad_0[0x310];
-    long long unk310;  // 310
+    long long rootNode;  // 310  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d55ea0_v2) == 0x318, "Struct_140d55ea0_v2 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140d55ea0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d55ea0_v4 {
     unsigned char _pad_0[0x24];
-    int unk24;  // 24
+    int level;  // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d55ea0_v4) == 0x28, "Struct_140d55ea0_v4 layout");
 }
@@ -45,19 +45,19 @@ extern "C" char sub_140d55ea0(GASFnCall* fnCall) {
     if (result) {
         Struct_140d55ea0_v4* unk310;
         for (;;) {
-            result = (Struct_140d55ea0_v2*)(GASObjectInterface_ToSprite_14840((char*)&unk30->unk98));
+            result = (Struct_140d55ea0_v2*)(GASObjectInterface_ToSprite_14840((char*)&unk30->objectInterface));
             if (result) {
-                unk310 = (Struct_140d55ea0_v4*)(result->unk310);
+                unk310 = (Struct_140d55ea0_v4*)(result->rootNode);
                 if (unk310)
                     break;
             }
-            unk30 = (Struct_140d55ea0_v3*)(unk30->unk30);
+            unk30 = (Struct_140d55ea0_v3*)(unk30->parent);
             if (!unk30) {
                 unk24 = 0;
                 goto LABEL_6;
             }
         }
-        unk24 = unk310->unk24;
+        unk24 = unk310->level;
     LABEL_6:
         resultValue = fnCall->Result;
         if (resultValue->T >= 5u)

@@ -32,7 +32,7 @@ namespace {
 // Struct_1401722f0_extra: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401722f0_extra {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int targetHandle;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401722f0_extra) == 0x14, "Struct_1401722f0_extra layout");
 }
@@ -60,7 +60,7 @@ namespace {
 struct Struct_1401722f0_record {
     char* unk00;                        // 00
     unsigned long long unk08;           // 08
-    int unk10;                          // 10
+    int targetHandle;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1401722f0_record) == 0x18, "Struct_1401722f0_record layout");
@@ -93,17 +93,17 @@ namespace {
 // Struct_1401746c0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401746c0_record {
     unsigned char _pad_0[0x5C];
-    unsigned int unk5C;                 // 5C
-    unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
+    unsigned int offsetX;                 // 5C  src: GUESS (medium)
+    unsigned int offsetY;                 // 60  src: GUESS (medium)
+    unsigned int offsetZ;                 // 64  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401746c0_record) == 0x68, "Struct_1401746c0_record layout");
 // Struct_140174760_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140174760_record {
     unsigned char _pad_0[0x50];
-    unsigned int unk50;                 // 50
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
+    unsigned int vectorX;                 // 50  src: GUESS (low)
+    unsigned int vectorY;                 // 54  src: GUESS (low)
+    unsigned int vectorZ;                 // 58  src: GUESS (low)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_140174760_record) == 0x60, "Struct_140174760_record layout");
@@ -216,7 +216,7 @@ void ExtraDataList::SetForcedTarget(int* ahRef /* name src: FO4_PDB */) {
         } else {
             Struct_1401722f0_extra* extra = (Struct_1401722f0_extra*)((BaseExtraList*)this)->GetExtraByType(0x9d);  // src: GUESS (medium) existing ExtraForcedTarget
             if (extra) {
-                extra->unk10 = *ahRef;
+                extra->targetHandle = *ahRef;
             } else {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -225,7 +225,7 @@ void ExtraDataList::SetForcedTarget(int* ahRef /* name src: FO4_PDB */) {
                     int value = *ahRef;  // src: GUESS (medium) copied form id
                     record->unk08 = 0;
                     record->unk00 = ExtraForcedTarget_vftable;
-                    record->unk10 = value;
+                    record->targetHandle = value;
                     this->Add((BSExtraData*)record);
                 } else {
                     this->Add(0);
@@ -337,9 +337,9 @@ void ExtraDataList::GetWaterfallPhantomOffset(unsigned int* out /* src: GUESS (h
     LockScope lockGuard((char*)&this->_lock);  // lock lives at this+0x18 (src: GUESS (low))
     Struct_1401746c0_record* record = (Struct_1401746c0_record*)((BaseExtraList*)this)->GetExtraByType(0xAB);  // src: GUESS (medium)
     if (record) {
-        out[0] = record->unk5C;
-        out[1] = record->unk60;
-        out[2] = record->unk64;
+        out[0] = record->offsetX;
+        out[1] = record->offsetY;
+        out[2] = record->offsetZ;
     } else {
         // fall back to the float defaults when no record is found
         float* outFloats = (float*)out;  // src: GUESS (medium)
@@ -369,9 +369,9 @@ void ExtraDataList::GetWaterfallPhantomVector(unsigned* outVals /* src: GUESS (m
     clib::NiPoint3* out = (clib::NiPoint3*)outVals;
     Struct_140174760_record* record = (Struct_140174760_record*)((BaseExtraList*)this)->GetExtraByType(0xAB);  // src: GUESS (medium)
     if (record) {
-        out->x = *(float*)&record->unk50;
-        out->y = *(float*)&record->unk54;
-        out->z = *(float*)&record->unk58;
+        out->x = *(float*)&record->vectorX;
+        out->y = *(float*)&record->vectorY;
+        out->z = *(float*)&record->vectorZ;
     } else {
         out->x = NiPoint3_ZERO;
         out->y = g_HighProcessData_ctor_float;

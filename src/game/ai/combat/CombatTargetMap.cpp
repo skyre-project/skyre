@@ -27,7 +27,7 @@ namespace {
 // Struct_14085be50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14085be50_self {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085be50_self) == 0x38, "Struct_14085be50_self layout");
 }
@@ -36,9 +36,9 @@ struct Opaque_14085be50_a5;
 namespace {
 // Struct_14085be50_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14085be50_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* reservations;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085be50_node) == 0x18, "Struct_14085be50_node layout");
@@ -220,7 +220,7 @@ namespace {
 // Struct_14085bfa0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14085bfa0_node {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sectors;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14085bfa0_node) == 0x10, "Struct_14085bfa0_node layout");
 }
@@ -230,9 +230,9 @@ struct Struct_14085bfa0_bucket;
 namespace {
 // Struct_14085bfa0_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14085bfa0_bucket {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* reservations;                        // 08  src: GUESS (medium)
     Struct_14085bfa0_bucket* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085bfa0_bucket) == 0x18, "Struct_14085bfa0_bucket layout");
@@ -241,7 +241,7 @@ namespace {
 // Struct_14085bfa0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14085bfa0_p {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int ownerHandle;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14085bfa0_p) == 0x18, "Struct_14085bfa0_p layout");
@@ -320,7 +320,7 @@ bool CombatTargetMap::FindTargetReservations(unsigned key /* src: GUESS (high) *
     SKD_FN(14085be50);
     clib::BSTScatterTable* self /* src: GUESS (high) */ = (clib::BSTScatterTable*)this;
     Opaque_14085be50_a5* outList /* src: GUESS (low) */ = (Opaque_14085be50_a5*)a5__p;
-    char* lock = (char*)((Struct_14085be50_self*)self)->unk30;  // src: GUESS (medium)
+    char* lock = (char*)((Struct_14085be50_self*)self)->lock;  // src: GUESS (medium)
     UnlockGuard unlockGuard{lock};  // src: GUESS (medium)
     BSReadWriteLock_LockForRead(lock);
     unsigned hash;  // src: GUESS (medium)
@@ -333,9 +333,9 @@ bool CombatTargetMap::FindTargetReservations(unsigned key /* src: GUESS (high) *
         Struct_14085be50_node* node = (Struct_14085be50_node*)(bucketTable + 0x18 * mask);  // src: GUESS (medium)
         if (node->next) {
             do {
-                if (node->unk00 == key) {
+                if (node->key == key) {
                     int keyCopy = *keyRef;  // src: GUESS (medium)
-                    result = CombatTargetReservation_FindTargetReservations(node->unk08, &keyCopy, maxSlots, outList);
+                    result = CombatTargetReservation_FindTargetReservations(node->reservations, &keyCopy, maxSlots, outList);
                     return result;
                 }
                 node = (Struct_14085be50_node*)node->next;
@@ -542,13 +542,13 @@ bool CombatTargetMap::CanReserveTarget(unsigned int reserveKey /* src: GUESS (me
     if (table) {
         Struct_14085bfa0_bucket* bucket = &((Struct_14085bfa0_bucket*)table)[(hash & ((unsigned int)lockedMap->unk0C - 1))];
         for (bool empty = (bucket->next == nullptr); !empty; empty = ((char*)bucket == (char*)lockedMap->unk18)) {
-            if (bucket->unk00 == reserveKey) {
-                Struct_14085bfa0_node* node = (Struct_14085bfa0_node*)bucket->unk08;
+            if (bucket->key == reserveKey) {
+                Struct_14085bfa0_node* node = (Struct_14085bfa0_node*)bucket->reservations;
                 int target = *refKey;
                 bool res = false;
 
                 ScrapArray arr;
-                BSTArray_CombatSector_Assign_5f470(&node->unk08, &arr);
+                BSTArray_CombatSector_Assign_5f470(&node->sectors, &arr);
 
                 unsigned int idx = 0;
                 unsigned int count = arr.alloc.size;
@@ -556,7 +556,7 @@ bool CombatTargetMap::CanReserveTarget(unsigned int reserveKey /* src: GUESS (me
                 if (count) {
                     while (true) {
                         Struct_14085bfa0_p* p = (Struct_14085bfa0_p*)entries[idx].ptr;
-                        if (p && p->unk10 == target) {
+                        if (p && p->ownerHandle == target) {
                             CombatTargetReservationUtilities_ClearReservation(&arr, idx);
                             count = arr.alloc.size;
                             entries = arr.data;

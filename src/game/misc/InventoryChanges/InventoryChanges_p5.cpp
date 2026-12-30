@@ -942,14 +942,14 @@ namespace {
 // Struct_14023b240_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14023b240_form {
     unsigned char _pad_0[0x1A];
-    char unk1A;  // 1A
+    char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14023b240_form) == 0x1B, "Struct_14023b240_form layout");
 }
 namespace {
 // Struct_14023b240_curNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14023b240_curNode {
-    long long unk00;                    // 00
+    long long entry;                    // 00  src: GUESS (medium)
     long long nextNode;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14023b240_curNode) == 0x10, "Struct_14023b240_curNode layout");
@@ -959,7 +959,7 @@ namespace {
 struct Struct_14023b240_entry {
     long long entryKey;                    // 00  src: GUESS (low)
     long long itemNode;                    // 08  src: GUESS (low)
-    int unk10;                          // 10
+    int countDelta;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14023b240_entry) == 0x18, "Struct_14023b240_entry layout");
@@ -3848,11 +3848,11 @@ void InventoryChanges::RemoveStolenItems(TESObjectREFR* targetForm /* src: GUESS
         curNode = (Struct_14023b240_curNode*)node;
         if (curNode == 0) return;
         nextNode = (long long*)curNode->nextNode;
-        if (nextNode == 0 && curNode->unk00 == 0) return;
-        entry = (Struct_14023b240_entry*)curNode->unk00;
+        if (nextNode == 0 && curNode->entry == 0) return;
+        entry = (Struct_14023b240_entry*)curNode->entry;
         onlyOne = false;
         node = nextNode;
-        if (entry == 0 || entry->unk10 < 0) continue;
+        if (entry == 0 || entry->countDelta < 0) continue;
         entryKey = (TESBoundObject*)entry->entryKey;
         itemNode = (InventoryChanges*)entry->itemNode;
         filterOwner = 0;
@@ -3867,7 +3867,7 @@ void InventoryChanges::RemoveStolenItems(TESObjectREFR* targetForm /* src: GUESS
             removedForm = 0;
             if (form != 0 && (flag = ((char (*)(long long))ExtraDataList_HasQuestObjectAlias)((long long)item), flag == '\0')) {
                 candidateForm = form;
-                if (((Struct_14023b240_form*)form)->unk1A == '\v') {
+                if (((Struct_14023b240_form*)form)->formType == '\v') {
                     candidateForm = 0;
                     removedForm = (TESFaction*)form;
                 }

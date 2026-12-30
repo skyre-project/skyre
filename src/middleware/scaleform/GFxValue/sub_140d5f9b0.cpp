@@ -9,7 +9,7 @@ namespace {
 // Struct_140d5f9b0_a: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d5f9b0_a {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5f9b0_a) == 0x14, "Struct_140d5f9b0_a layout");
 }
@@ -44,9 +44,9 @@ extern "C" char sub_140d5f9b0(GASFnCall* fnCall) {
     char r = GFxASCharacter_SetProtoToPrototypeOf(targetSprite, psrcObj);
     if ((h.f & 2) == 0) {
         if (h.a) {
-            int unk10 = ((Struct_140d5f9b0_a*)h.a)->unk10;
+            int unk10 = ((Struct_140d5f9b0_a*)h.a)->refCount;
             if ((unk10 & 0x3FFFFFF) != 0) {
-                ((Struct_140d5f9b0_a*)h.a)->unk10 = unk10 - 1;
+                ((Struct_140d5f9b0_a*)h.a)->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)h.a);
             }
         }
@@ -54,9 +54,9 @@ extern "C" char sub_140d5f9b0(GASFnCall* fnCall) {
     h.a = 0;
     if ((h.f & 1) == 0) {
         if (h.b) {
-            int unk10 = h.b->unk10;
+            int unk10 = h.b->refCount;
             if ((unk10 & 0x3FFFFFF) != 0) {
-                h.b->unk10 = unk10 - 1;
+                h.b->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)h.b);
             }
         }

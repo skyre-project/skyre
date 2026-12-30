@@ -62,7 +62,7 @@ namespace {
 // Struct_140267410_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140267410_a2 {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A[0x6];  // 1A  src: SHAPE (embedded object: address only)
+    unsigned char formType[0x6];  // 1A  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140267410_a2) == 0x20, "Struct_140267410_a2 layout");
 }
@@ -267,7 +267,7 @@ void BGSTalkingActivator::SetTempRef(void* a2__p) {
     SKD_FN(140267410);
     Struct_140267410_a1* object /* src: GUESS (low) */ = (Struct_140267410_a1*)this;
     Struct_140267410_a2* tempRef = (Struct_140267410_a2*)a2__p;
-    if (!tempRef || (*(unsigned char*)&tempRef->unk1A == 0x3E ? (void*)tempRef : nullptr) != nullptr) {
+    if (!tempRef || (*(unsigned char*)&tempRef->formType == 0x3E ? (void*)tempRef : nullptr) != nullptr) {
         object->tempRef = tempRef;
         Struct_140267410_vtbl* vtbl = (Struct_140267410_vtbl*)object->unk00;
         if (tempRef)

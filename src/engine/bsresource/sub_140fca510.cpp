@@ -5,7 +5,7 @@
 namespace {
 // Struct_140fca510_entry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fca510_entry {
-    void* unk00;  // 00
+    void* heldArray;  // 00  src: GUESS (medium)
 };
 }
 
@@ -13,7 +13,7 @@ namespace {
 // Struct_140fca510_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fca510_entries {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fca510_entries) == 0x18, "Struct_140fca510_entries layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140fca510_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fca510_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entryArray[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fca510_self) == 0x10, "Struct_140fca510_self layout");
 }
@@ -43,12 +43,12 @@ extern "C" __int64 sub_140fca510(clib::BSTScatterTable* self /* src: GUESS (medi
         if (entries) {
             count = self->capacity;
             if (count) {
-                char* entry = (char*)&entries->unk10;  // src: GUESS (medium) walks 0x18-stride entries
+                char* entry = (char*)&entries->next;  // src: GUESS (medium) walks 0x18-stride entries
                 Opaque_140fca510_zero* zero = 0;  // src: GUESS (high) null value stored into cleared entries
                 do {
                     --count;
                     if (*(void**)entry) {
-                        Opaque_140fca510_owned* owned = (Opaque_140fca510_owned*)((Struct_140fca510_entry*)entry)[-1].unk00;  // src: GUESS (medium) object owned by entry
+                        Opaque_140fca510_owned* owned = (Opaque_140fca510_owned*)((Struct_140fca510_entry*)entry)[-1].heldArray;  // src: GUESS (medium) object owned by entry
                         if (owned) {
                             sub_140fca5c0(owned);
                             operator_delete_sized(owned, 0x38);
@@ -68,5 +68,5 @@ extern "C" __int64 sub_140fca510(clib::BSTScatterTable* self /* src: GUESS (medi
     } catch (...) {
         throw;
     }
-    return BSResourceEntryArray_Destroy(((Struct_140fca510_self*)self)->unk08);
+    return BSResourceEntryArray_Destroy(((Struct_140fca510_self*)self)->entryArray);
 }

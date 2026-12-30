@@ -12,7 +12,7 @@ namespace {
 // Struct_140b42470_m_col1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b42470_m_col1 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int y;  // 04  src: GUESS (medium)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_140b42470_m_col2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b42470_m_col2 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int z;  // 08  src: GUESS (medium)
 };
 }
 
@@ -48,7 +48,7 @@ namespace {
 // Struct_140b42470_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b42470_a3 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* motion;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b42470_a3) == 0x18, "Struct_140b42470_a3 layout");
 }
@@ -199,7 +199,7 @@ int64_t hkpConvexTranslateShape::castRayWithCollectorImpl_140b42470(void* a2__p,
     __m128 from = _mm_sub_ps(rayIn->m_from, trans);
     localRay.m_extra = extra;
     __m128 to = _mm_sub_ps(rayIn->m_to, trans);
-    void* motion = ((Struct_140b42470_a3*)bodyCtx)->unk10;
+    void* motion = ((Struct_140b42470_a3*)bodyCtx)->motion;
     localRay.m_from = from;
 
     hkTransform t;
@@ -208,8 +208,8 @@ int64_t hkpConvexTranslateShape::castRayWithCollectorImpl_140b42470(void* a2__p,
     t.m_col1 = zero;
     t.m_col2 = zero;
     *(uint32_t*)((char*)&t.m_col0 + 0) = 0x3F800000;
-    *(uint32_t*)&((Struct_140b42470_m_col1*)(&t.m_col1))->unk04 = 0x3F800000;
-    *(uint32_t*)&((Struct_140b42470_m_col2*)(&t.m_col2))->unk08 = 0x3F800000;
+    *(uint32_t*)&((Struct_140b42470_m_col1*)(&t.m_col1))->y = 0x3F800000;
+    *(uint32_t*)&((Struct_140b42470_m_col2*)(&t.m_col2))->z = 0x3F800000;
     t.m_col3 = trans;
     localRay.m_to = to;
 

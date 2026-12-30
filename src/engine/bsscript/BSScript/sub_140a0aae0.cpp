@@ -17,7 +17,7 @@ namespace {
 // Struct_140a0aae0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a0aae0_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a0aae0_p) == 0x10, "Struct_140a0aae0_p layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140a0aae0_tagged: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a0aae0_tagged {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a0aae0_tagged) == 0x10, "Struct_140a0aae0_tagged layout");
 }
@@ -144,8 +144,8 @@ extern "C" unsigned long long* sub_140a0aae0(unsigned long long* out /* src: GUE
     BSScript__IObjectHandlePolicy* ctxSub = (BSScript__IObjectHandlePolicy*)((BSScript__IVirtualMachine*)ctx)->GetObjectHandlePolicy1();  // src: GUESS (low)
     void* lookupKey = (void*)ctxSub->GetHandleForObject(0xE, formKey);  // src: GUESS (low)
 
-    if (!((BSScript__IVirtualMachine*)ctx)->FindBoundObject((uint64_t)lookupKey, (const char*)(tagged->unk08), &recPtr.p)) {
-        if (((BSScript__IVirtualMachine*)ctx)->CreateObject2(&tagged->unk08, &recPtr.p)) {
+    if (!((BSScript__IVirtualMachine*)ctx)->FindBoundObject((uint64_t)lookupKey, (const char*)(tagged->name), &recPtr.p)) {
+        if (((BSScript__IVirtualMachine*)ctx)->CreateObject2(&tagged->name, &recPtr.p)) {
             if (!recPtr.p) {
                 return out;  // src: GUESS (low)
             }
@@ -153,7 +153,7 @@ extern "C" unsigned long long* sub_140a0aae0(unsigned long long* out /* src: GUE
             unsigned int policy = 0;  // src: GUESS (low)
             {
                 ObjPtr boundObj(recPtr.p->obj);  // src: GUESS (low)
-                if (((BSScript__IVirtualMachine*)ctx)->GetTypeIDForScriptObject(((Struct_140a0aae0_p*)boundObj.p)->unk08, &policy)) {
+                if (((BSScript__IVirtualMachine*)ctx)->GetTypeIDForScriptObject(((Struct_140a0aae0_p*)boundObj.p)->name, &policy)) {
                     void* handle2 = (void*)((BSScript__IObjectHandlePolicy*)ctxSub2)->GetHandleForObject(0xE, formKey);  // src: GUESS (low)
                     if (((BSScript__IObjectHandlePolicy*)ctxSub2)->HandleIsType(policy, (uint64_t)handle2) ||
                         handle2 == (*(void* (**)(void*))((char*)*ctxSub2 + 0x18))(ctxSub2)) {

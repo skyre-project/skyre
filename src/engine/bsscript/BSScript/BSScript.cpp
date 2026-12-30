@@ -258,7 +258,7 @@ namespace {
 // Struct_1409d1c20_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409d1c20_p {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409d1c20_p) == 0x10, "Struct_1409d1c20_p layout");
 }
@@ -266,7 +266,7 @@ namespace {
 // Struct_1409d1c20_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409d1c20_key {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409d1c20_key) == 0x10, "Struct_1409d1c20_key layout");
 }
@@ -813,8 +813,8 @@ uint64_t* BSScript::LoadVariant(uint64_t* out /* src: GUESS (medium) */, BGSKeyw
     ObjGuard objGuard;  // src: GUESS (medium)
     void* subStream = stream->GetObjectHandlePolicy1();  // src: GUESS (low)
     void* buf = (*(void*(__fastcall**)(void*, uint32_t, uint64_t))(*(uint64_t*)subStream + 0x20))(subStream, 4, (uint64_t)handle);  // src: GUESS (low)
-    if (!stream->FindBoundObject((uint64_t)buf, (const char*)(key->unk08), &objGuard.p)) {
-        if (stream->CreateObject2(&key->unk08, &objGuard.p)) {
+    if (!stream->FindBoundObject((uint64_t)buf, (const char*)(key->name), &objGuard.p)) {
+        if (stream->CreateObject2(&key->name, &objGuard.p)) {
             if (!objGuard.p)
                 return out;  // src: GUESS (low)
 
@@ -823,7 +823,7 @@ uint64_t* BSScript::LoadVariant(uint64_t* out /* src: GUESS (medium) */, BGSKeyw
             {
                 RefStrGuard keyGuard;  // src: GUESS (low)
                 RefStr* keyStr = nullptr;  // src: GUESS (low)
-                RefStr* keyStrTmp = (RefStr*)((Struct_1409d1c20_p*)objGuard.p)->unk08;  // src: GUESS (low)
+                RefStr* keyStrTmp = (RefStr*)((Struct_1409d1c20_p*)objGuard.p)->typeInfo;  // src: GUESS (low)
                 if (keyStrTmp) {
                     keyStr = keyStrTmp;
                     _InterlockedIncrement(&keyStrTmp->rc);

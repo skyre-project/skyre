@@ -27,7 +27,7 @@ namespace {
 // Struct_140153290_entries: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140153290_entries {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int stateFlags;  // 0C  src: GUESS (medium)
 };
 }
 
@@ -35,7 +35,7 @@ namespace {
 // Struct_14025d980_byteOffset: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_14025d980_byteOffset {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int stateFlags;  // 0C  src: GUESS (medium)
 };
 }
 
@@ -117,7 +117,7 @@ namespace {
 struct Struct_14019c920_list {
     int count;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x2A0];         // 08
+    unsigned char storage[0x2A0];         // 08  src: GUESS (medium)
     unsigned int unk2A8;                // 2A8
     unsigned char _pad_2AC[0x4];
 };
@@ -324,16 +324,16 @@ void BSQueuedResourceCollection::Run() {
         if (this->entryCapacity >= 0) entries = (char*)this->entryData;
         if (*(char**)(entryOffset + entries) != 0) {
             int tries = 8;  // src: GUESS (medium) pump attempts before the heavier call
-            unsigned int typeBits = ((Struct_140153290_entries*)(*(char**)(entryOffset + entries)))->unk0C & 0x70000000u;  // src: GUESS (high) masked type nibble
+            unsigned int typeBits = ((Struct_140153290_entries*)(*(char**)(entryOffset + entries)))->stateFlags & 0x70000000u;  // src: GUESS (high) masked type nibble
             while (typeBits != 0 && typeBits != 0x30000000u && typeBits != 0x40000000u &&
                    typeBits != 0x50000000u) {
                 if (tries == 0) {
                     BSQueuedResourceCollection_ProcessRequest(&pumpCtx->entryDatabase, *(char**)(entryOffset + entries));  // retail 0x140153324: rdx = the entry
-                    typeBits = ((Struct_140153290_entries*)(*(char**)(entryOffset + entries)))->unk0C & 0x70000000u;
+                    typeBits = ((Struct_140153290_entries*)(*(char**)(entryOffset + entries)))->stateFlags & 0x70000000u;
                 } else {
                     BSQueuedResourceCollection_ProcessDeferredJobs(pumpCtx, 0);
                     tries = tries - 1;
-                    typeBits = ((Struct_140153290_entries*)(*(char**)(entryOffset + entries)))->unk0C & 0x70000000u;
+                    typeBits = ((Struct_140153290_entries*)(*(char**)(entryOffset + entries)))->stateFlags & 0x70000000u;
                 }
             }
         }
@@ -361,7 +361,7 @@ void BSQueuedResourceCollection::Clear() {
     SKD_FN(14019c920);
     Struct_14019c920_list* list = (Struct_14019c920_list*)&this->entryCapacity;  // src: GUESS (medium)
     int count = list->count;  // src: GUESS (medium)
-    char** entries = (char**)&list->unk08;  // src: GUESS (medium)
+    char** entries = (char**)&list->storage;  // src: GUESS (medium)
     void* base = entries;  // src: GUESS (low)
     if (count >= 0)
         base = *entries;
@@ -477,16 +477,16 @@ void BSQueuedResourceCollection::WaitForPendingRecords() {
             }
             if (*(void**)(records + byteOffset) != nullptr) {
                 int spins = 8;  // src: GUESS (medium) (retry budget before the wait call)
-                unsigned int stateTag = ((Struct_14025d980_byteOffset*)(*(char**)(records + byteOffset)))->unk0C & 0x70000000u;  // src: GUESS (medium) (high tag bits at +0xc)
+                unsigned int stateTag = ((Struct_14025d980_byteOffset*)(*(char**)(records + byteOffset)))->stateFlags & 0x70000000u;  // src: GUESS (medium) (high tag bits at +0xc)
                 while (stateTag != 0 && stateTag != 0x30000000u && stateTag != 0x40000000u &&
                        stateTag != 0x50000000u) {
                     if (spins == 0) {
                         BSQueuedResourceCollection_ProcessRequest(&manager->entryDatabase, *(char**)(records + byteOffset));
-                        stateTag = ((Struct_14025d980_byteOffset*)(*(char**)(records + byteOffset)))->unk0C & 0x70000000u;
+                        stateTag = ((Struct_14025d980_byteOffset*)(*(char**)(records + byteOffset)))->stateFlags & 0x70000000u;
                     } else {
                         BSQueuedResourceCollection_ProcessDeferredJobs(manager, 0);
                         spins = spins - 1;
-                        stateTag = ((Struct_14025d980_byteOffset*)(*(char**)(records + byteOffset)))->unk0C & 0x70000000u;
+                        stateTag = ((Struct_14025d980_byteOffset*)(*(char**)(records + byteOffset)))->stateFlags & 0x70000000u;
                     }
                 }
             }

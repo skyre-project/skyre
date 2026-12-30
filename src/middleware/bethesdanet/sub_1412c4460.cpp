@@ -8,7 +8,7 @@ namespace {
 // Struct_1412c4460_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c4460_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* platform;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c4460_a1) == 0x10, "Struct_1412c4460_a1 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1412c4460_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c4460_a3 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c4460_a3) == 0x40, "Struct_1412c4460_a3 layout");
 }
@@ -70,7 +70,7 @@ extern "C" long long sub_1412c4460(Struct_1412c4460_a1* self /* src: GUESS (medi
     void (*function)(void*);
     Big big;
     void** callbackPtr;
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->unk08)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->platform)) {
         bnet_Mods_BaseUpdatePreferenceInfo_ctor(preferenceInfo);
         preferenceInfo[0] = bnet_Mods_UpdateContentPreferenceInfo_vftable;
         contentId = nullptr;
@@ -110,10 +110,10 @@ extern "C" long long sub_1412c4460(Struct_1412c4460_a1* self /* src: GUESS (medi
         std_shared_ptr_dtor_84e80(callbackHolder);
     }
     BSPlatform_ContentId_dtor(object);
-    char* unk38 = src->unk38;
+    char* unk38 = src->callbackImpl;
     if (unk38) {
         (*(void (**)(void*, bool))((*(char**)unk38) + 0x20))(unk38, unk38 != (char*)src);
-        src->unk38 = nullptr;
+        src->callbackImpl = nullptr;
     }
     return result;
 }

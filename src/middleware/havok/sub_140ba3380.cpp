@@ -9,7 +9,7 @@ namespace {
 // Struct_140ba3380_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba3380_a3 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba3380_a3) == 0xC, "Struct_140ba3380_a3 layout");
 }
@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_140ba3380_a3) == 0xC, "Struct_140ba3380_a3 layout");
 namespace {
 // Struct_140ba3380_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ba3380_a2 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* entities;                        // 00  src: GUESS (medium)
+    int entityCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140ba3380_a2) == 0x10, "Struct_140ba3380_a2 layout");
@@ -30,13 +30,13 @@ extern "C" hkpReorientAction* hkpReorientAction_ctor_a2fc0(hkpReorientAction*, v
 // Allocates a 0x70-byte record via the TLS manager and initialises it from source/infoA/infoB.
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkpReorientAction* sub_140ba3380(hkpReorientAction* source /* src: GUESS (high) */, Struct_140ba3380_a2* infoA /* src: GUESS (high) */, Struct_140ba3380_a3* infoB /* src: GUESS (high) */) {
-    if (infoA->unk08 != 1 || infoB->unk08)
+    if (infoA->entityCount != 1 || infoB->count)
         return 0;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mgr = tls->heap;
     hkpReorientAction* newAction = (hkpReorientAction*)mgr->blockAlloc(0x70);
     newAction->memSizeAndFlags = 0x70;
-    hkpReorientAction* result = hkpReorientAction_ctor_a2fc0(newAction, *(void**)infoA->unk00, &source->rotationAxis, &source->upAxis, source->strength, source->damping);
+    hkpReorientAction* result = hkpReorientAction_ctor_a2fc0(newAction, *(void**)infoA->entities, &source->rotationAxis, &source->upAxis, source->strength, source->damping);
     *(void**)&result->userData = (void*)source->userData;
     return result;
 }

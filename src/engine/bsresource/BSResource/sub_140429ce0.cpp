@@ -6,7 +6,7 @@ namespace {
 // Struct_140429ce0_cursorB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140429ce0_cursorB {
     unsigned char _pad_0[0x18];
-    long long unk18;                    // 18
+    long long next;                    // 18  src: GUESS (medium)
     void* payloadB;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140429ce0_cursorB) == 0x28, "Struct_140429ce0_cursorB layout");
@@ -16,7 +16,7 @@ namespace {
 // Struct_140429ce0_listA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140429ce0_listA {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* payloadA;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140429ce0_listA) == 0x28, "Struct_140429ce0_listA layout");
@@ -62,7 +62,7 @@ extern "C" void sub_140429ce0(void* unusedCtx /* src: GUESS (low) */, s64* listH
         cursorB = (Struct_140429ce0_cursorB*)listA;
         stepsLeft = runLength;
         do {
-            cursorB = (Struct_140429ce0_cursorB*)cursorB->unk18;
+            cursorB = (Struct_140429ce0_cursorB*)cursorB->next;
             countA = countA + 1;
             stepsLeft = stepsLeft - 1;
             countB = runLength;
@@ -79,7 +79,7 @@ extern "C" void sub_140429ce0(void* unusedCtx /* src: GUESS (low) */, s64* listH
                     keyB = 0;
                     if (payloadB != 0) keyB = ((unsigned long long (*)(void*))(*(const KeyedTask_vtbl**)payloadB)->GetKey)(payloadB);  // class: GUESS (confidence: low) (placeholder: class not known)
                     if (keyB <= keyA) {
-                        linkPtr = &cursorB->unk18;
+                        linkPtr = &cursorB->next;
                         nextTmp = *linkPtr;
                         countB = countB - 1;
                         *linkSlot = (long long)cursorB;
@@ -88,7 +88,7 @@ extern "C" void sub_140429ce0(void* unusedCtx /* src: GUESS (low) */, s64* listH
                         continue;
                     }
                 }
-                linkPtr = (long long*)&listA->unk18;
+                linkPtr = (long long*)&listA->next;
                 nextTmp = *linkPtr;
                 countA = countA - 1;
                 *linkSlot = (long long)listA;
@@ -97,7 +97,7 @@ extern "C" void sub_140429ce0(void* unusedCtx /* src: GUESS (low) */, s64* listH
                 continue;
             }
             if (countB == 0 || cursorB == 0) break;
-            linkPtr = &cursorB->unk18;
+            linkPtr = &cursorB->next;
             nextTmp = *linkPtr;
             countB = countB - 1;
             *linkSlot = (long long)cursorB;

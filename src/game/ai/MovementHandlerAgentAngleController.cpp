@@ -11,7 +11,7 @@
 namespace {
 // Struct_14122b000_self: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14122b000_self {
-    char* unk00;  // 00
+    char* movementState;  // 00  src: GUESS (medium)
 };
 }
 
@@ -57,9 +57,9 @@ float* MovementHandlerAgentAngleController::UpdateSmallDelta(Struct_14122b000* i
     float headingBuf[4];  // src: GUESS (medium) (buf[0] = rate, buf[2] = heading)
     ((unsigned long long*)headingBuf)[0] = 0;
     headingBuf[2] = 0.0f;
-    IMovementState* obj = (IMovementState*)((Struct_14122b000_self*)self)[-1].unk00;
+    IMovementState* obj = (IMovementState*)((Struct_14122b000_self*)self)[-1].movementState;
     ((void (*)(char*, float*))(*(IMovementState_vtbl**)obj)->DoGetEulerAngles)((char*)obj, headingBuf);
-    obj = (IMovementState*)((Struct_14122b000_self*)self)[-1].unk00;
+    obj = (IMovementState*)((Struct_14122b000_self*)self)[-1].movementState;
     float speed = obj->DoGetRotationSpeed();  // src: GUESS (low)
     float curHeading = wrapPi(headingBuf[2]);  // src: GUESS (medium)
     float* state = (float*)io->unk00;  // src: GUESS (medium)

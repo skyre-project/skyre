@@ -9,7 +9,7 @@ namespace {
 // Struct_1409780f0_args: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409780f0_args {
     unsigned char _pad_0[0x10];
-    double unk10;  // 10
+    double interpolation;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409780f0_args) == 0x18, "Struct_1409780f0_args layout");
 }
@@ -20,8 +20,8 @@ struct Struct_1409780f0_params {
     unsigned char _pad_0[0x18];
     void* menu;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
-    int unk30;                          // 30
+    void* args;                        // 28  src: GUESS (medium)
+    int argCount;                          // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1409780f0_params) == 0x38, "Struct_1409780f0_params layout");
@@ -30,8 +30,8 @@ static_assert(sizeof(Struct_1409780f0_params) == 0x38, "Struct_1409780f0_params 
 // params is the GFx callback block: handler at +0x18, arg count at +0x30, args at +0x28.
 extern "C" void sub_1409780f0(Struct_1409780f0_params* params /* src: GUESS (medium) */) {
     StatsMenu* menu = (StatsMenu*)params->menu;  // src: GUESS (medium)
-    if (!menu || params->unk30 != 1)
+    if (!menu || params->argCount != 1)
         return;
-    Struct_1409780f0_args* args = (Struct_1409780f0_args*)params->unk28;  // src: GUESS (medium)
-    menu->InterpolateCamera(args->unk10);
+    Struct_1409780f0_args* args = (Struct_1409780f0_args*)params->args;  // src: GUESS (medium)
+    menu->InterpolateCamera(args->interpolation);
 }

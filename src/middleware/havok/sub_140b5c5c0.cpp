@@ -21,7 +21,7 @@ namespace {
 // Struct_140b5c5c0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b5c5c0_found {
     unsigned char _pad_0[0x1C];
-    unsigned short unk1C;  // 1C
+    unsigned short attachmentCount;  // 1C  src: GUESS (low) (field of hkpCollisionCallbackUtil)
 };
 static_assert(sizeof(Struct_140b5c5c0_found) == 0x1E, "Struct_140b5c5c0_found layout");
 }
@@ -51,5 +51,5 @@ extern "C" void sub_140b5c5c0(ahkpWorld* owner) {
         o->attachmentCount = o->attachmentCount + 1;
         return;
     }
-    found->unk1C = found->unk1C + 1;
+    found->attachmentCount = found->attachmentCount + 1;
 }

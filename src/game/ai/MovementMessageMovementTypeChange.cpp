@@ -18,7 +18,7 @@ namespace {
 // Struct_1407a73f0_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a73f0_threadData {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_1407a73f0_threadData) == 0x2A10, "Struct_1407a73f0_threadData layout");
@@ -95,7 +95,7 @@ int MovementMessageMovementTypeChange::GetType_1407a73f0() {
     ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS array from TEB
     Struct_1407a73f0_threadData* threadData = (Struct_1407a73f0_threadData*)tlsSlots[tlsIndex];  // src: GUESS (low) per-thread data block
     // Fast path: generation counter in thread data is not newer than the guard.
-    if (MovementMessageMovementTypeChange_GetType_a73f0_guard <= threadData->unk2A08)
+    if (MovementMessageMovementTypeChange_GetType_a73f0_guard <= threadData->initThreadEpoch)
         return MovementMessageMovementTypeChange_GetType_a73f0_static_data;
     try {
         crt_Init_thread_header(&MovementMessageMovementTypeChange_GetType_a73f0_guard);

@@ -7,14 +7,14 @@ namespace {
 // Struct_141436b30_owner: the owner object, only the field this function reads; src: SHAPE (unk<offset>)
 struct Struct_141436b30_owner {
     unsigned char _pad_0[0x23028];
-    void* unk23028;  // 23028  // src: GUESS (medium) (object holding a string block at +0x2C0)
+    void* callback;  // 23028  // src: GUESS (medium) (object holding a string block at +0x2C0); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141436b30_owner) == 0x23030, "Struct_141436b30_owner layout");
 }
 
 extern "C" const char* sub_141436b30(void* self /* src: GUESS (high) */) {
     Struct_141436b30_owner* owner = (Struct_141436b30_owner*)self;
-    char* block = (char*)owner->unk23028;
+    char* block = (char*)owner->callback;
     if (block)
         return block + 0x2C0;
     return bnet_Request_GetDefaultErrorMessage(self);

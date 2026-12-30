@@ -8,10 +8,10 @@
 namespace {
 // Struct_140ea59f0_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ea59f0_result {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    unsigned short unk18;               // 18
+    void* left;                        // 00  src: GUESS (low)
+    void* parent;                        // 08  src: GUESS (low)
+    void* right;                        // 10  src: GUESS (low)
+    unsigned short nodeFlags;               // 18  src: GUESS (low)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_140ea59f0_result) == 0x20, "Struct_140ea59f0_result layout");
@@ -28,13 +28,13 @@ extern "C" void* sub_140ea59f0(s64 heapOwner /* src: GUESS (medium) */) {
     else
         result = (Struct_140ea59f0_result*)malloc(0x40);
     try {
-        result->unk00 = result;
-        result->unk08 = result;
-        result->unk10 = result;
+        result->left = result;
+        result->parent = result;
+        result->right = result;
     } catch (...) {
         MemFree_a7e90(heapOwner, result, 1);
         throw;
     }
-    result->unk18 = 0x101;
+    result->nodeFlags = 0x101;
     return result;
 }

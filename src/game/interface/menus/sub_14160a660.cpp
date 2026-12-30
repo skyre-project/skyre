@@ -28,7 +28,7 @@ namespace {
 struct Struct_14160a660_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x4];
-    unsigned char unk0C[0x8];           // 0C
+    unsigned char offset[0x8];           // 0C  src: GUESS (low)
     float posX;                        // 14  src: GUESS (low)
     float posY;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x94];
@@ -65,7 +65,7 @@ extern "C" __int64 sub_14160a660(Struct_14160a660_self* menuElem /* src: GUESS (
     if (vtable == (void*)UI_image2_vftable) {
         // default vtable: set position directly and skip the virtual call
         self->posX = posX;
-        (*(__int64*)&self->unk0C) = 0;
+        (*(__int64*)&self->offset) = 0;
         self->posY = posY;
         return 0;
     }

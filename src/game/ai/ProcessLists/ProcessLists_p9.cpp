@@ -761,8 +761,8 @@ namespace {
 // Struct_14077e220_handleRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14077e220_handleRef {
     unsigned char _pad_0[0x20];
-    Struct_14077e220_unk20* unk20;                        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_14077e220_unk20* handleRefObject;                        // 20  src: GUESS (low)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14077e220_handleRef) == 0x30, "Struct_14077e220_handleRef layout");
 }
@@ -1103,7 +1103,7 @@ static_assert(sizeof(Struct_140782610_unk00) == 0x10, "Struct_140782610_unk00 la
 namespace {
 // Struct_140782610_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140782610_node {
-    Struct_140782610_unk00* unk00;                    // 00
+    Struct_140782610_unk00* crime;                    // 00  src: GUESS (medium)
     Struct_140782610_node* next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140782610_node) == 0x10, "Struct_140782610_node layout");
@@ -1196,9 +1196,9 @@ namespace {
 // Struct_140782c90_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140782c90_arr {
     unsigned char _pad_0[0x10];
-    Struct_140782c90_unk10_el* unk10;                        // 10
+    Struct_140782c90_unk10_el* followers;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;                 // 20
+    unsigned int followerCount;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140782c90_arr) == 0x28, "Struct_140782c90_arr layout");
@@ -1809,9 +1809,9 @@ namespace {
 // Struct_140787c50_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140787c50_entries {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* actors;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;                 // 18
+    unsigned int actorCount;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140787c50_entries) == 0x20, "Struct_140787c50_entries layout");
@@ -1848,8 +1848,8 @@ namespace {
 // Struct_140787f60_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140787f60_obj_2 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x98];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unkC0[0x8];           // C0  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x98];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char movementState[0x8];           // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140787f60_obj_2) == 0xC8, "Struct_140787f60_obj_2 layout");
 }
@@ -1857,7 +1857,7 @@ namespace {
 // Struct_140787f60_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140787f60_obj {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
+    char* handleRefObject;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140787f60_obj) == 0x28, "Struct_140787f60_obj layout");
 }
@@ -2476,11 +2476,11 @@ long long ProcessLists::RebuildActorsCloseToPlayer() {
       lastResult = ActorRelativeToPlayer_Add(handleRef);  // src: GUESS (low)
       if (refObj) {
         // Drop the reference; free the object when its count reaches a multiple of 0x400.
-        long old = _InterlockedExchangeAdd((volatile long*)&refObj->unk28, -1);
+        long old = _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);
         unsigned newCount = old - 1;  // src: GUESS (medium)
         lastResult = newCount;
         if ((newCount & 0x3FF) == 0)
-          lastResult = ((long long (*)(void *))(*(const NiRefObject_vtbl**)&refObj->unk20)->DeleteThis)(&refObj->unk20);
+          lastResult = ((long long (*)(void *))(*(const NiRefObject_vtbl**)&refObj->handleRefObject)->DeleteThis)(&refObj->handleRefObject);
       }
       ++handleIndex;
     } while (handleIndex < this->highActorHandles.size);
@@ -2927,7 +2927,7 @@ unsigned int ProcessLists::GetNumberofCrimes(unsigned int slot /* src: GUESS (me
     if (!target) {
         do {
             total = index + 1;
-            if (!node->unk00)
+            if (!node->crime)
                 total = index;
             node = node->next;
             index = total;
@@ -2935,9 +2935,9 @@ unsigned int ProcessLists::GetNumberofCrimes(unsigned int slot /* src: GUESS (me
         return total;  // src: GUESS (low)
     }
     do {
-        if (!node->unk00)
+        if (!node->crime)
             break;
-        unsigned int handleBits = node->unk00->unk0C;  // src: GUESS (medium) handle id from entry
+        unsigned int handleBits = node->crime->unk0C;  // src: GUESS (medium) handle id from entry
         __int64 resolved = 0;  // src: GUESS (medium) pointer returned by BSPointerHandle::get
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleBits, &resolved);
         if (resolved == target)
@@ -3053,8 +3053,8 @@ void ProcessLists::BuildFollowerListRecursive(PlayerCharacter* parent /* src: GU
         BSReadWriteLock_LockForRead(lock);
         Struct_140782c90_arr* arr = (Struct_140782c90_arr*)ExtraDataList_GetFollowerExtra((char*)&parent->extraList);  // src: GUESS (medium)
         if (arr) {
-            for (unsigned i = 0; i < arr->unk20; ++i) {  // src: GUESS (high)
-                unsigned id = arr->unk10[(unsigned long long)i].unk00;  // src: GUESS (medium)
+            for (unsigned i = 0; i < arr->followerCount; ++i) {  // src: GUESS (high)
+                unsigned id = arr->followers[(unsigned long long)i].unk00;  // src: GUESS (medium)
                 if (addUnique(handles, id)) {
                     char* obj = 0;  // src: GUESS (medium)
                     ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&id, &obj);
@@ -3727,9 +3727,9 @@ __int64 ProcessLists::GetActorsWithinRangeOfPointFilter(void* owner__p, float sc
     Opaque_140787c50_owner* owner /* src: GUESS (low) */ = (Opaque_140787c50_owner*)owner__p;
     Struct_140787c50_entries* entries /* src: GUESS (medium) */ = (Struct_140787c50_entries*)entries__p;
     __int64 forwardArgs[3];  // src: GUESS (medium) (array passed to sub_14078ad20)
-    __int64* entry = (long long*)entries->unk08;  // src: GUESS (medium) (first element of the array at +8)
+    __int64* entry = (long long*)entries->actors;  // src: GUESS (medium) (first element of the array at +8)
     if (entry) {
-        unsigned int remaining = entries->unk18;  // src: GUESS (medium) (count at +0x18)
+        unsigned int remaining = entries->actorCount;  // src: GUESS (medium) (count at +0x18)
         if (remaining) {
             unsigned int left = remaining;  // src: GUESS (medium) (loop counter)
             do {
@@ -3742,7 +3742,7 @@ __int64 ProcessLists::GetActorsWithinRangeOfPointFilter(void* owner__p, float sc
                 --left;
             } while (left);
         }
-        entries->unk18 = 0;
+        entries->actorCount = 0;
     }
     forwardArgs[0] = (__int64)entries;
     forwardArgs[1] = extra;
@@ -3799,11 +3799,11 @@ void* ProcessLists::GetMovementState(unsigned int formID /* src: GUESS (high) (p
     // formType 0x3e gates whether the object is returned
     if (!obj || ((TESForm*)obj)->formType != 0x3e)
       return 0;
-    _InterlockedIncrement((volatile long*)((Struct_140787f60_obj_2*)obj)->unk28);
-    char* result = (char*)((Struct_140787f60_obj_2*)obj)->unkC0;  // src: GUESS (medium) (interior pointer returned to caller)
+    _InterlockedIncrement((volatile long*)((Struct_140787f60_obj_2*)obj)->refCount);
+    char* result = (char*)((Struct_140787f60_obj_2*)obj)->movementState;  // src: GUESS (medium) (interior pointer returned to caller)
     // last reference dropped when the new count's low 10 bits are zero
-    if (((_InterlockedExchangeAdd((volatile long*)((Struct_140787f60_obj_2*)obj)->unk28, -1) - 1) & 0x3ff) == 0)
-      ((NiRefObject*)&obj->unk20)->DeleteThis();
+    if (((_InterlockedExchangeAdd((volatile long*)((Struct_140787f60_obj_2*)obj)->refCount, -1) - 1) & 0x3ff) == 0)
+      ((NiRefObject*)&obj->handleRefObject)->DeleteThis();
     return result;
   } catch (...) {
     throw;

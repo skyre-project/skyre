@@ -79,7 +79,7 @@ namespace {
 struct Struct_140fde200_self {
     Struct_140fde200_unk00* unk00;  // 00
     unsigned char _pad_8[0x18];
-    long long unk20;  // 20
+    long long name;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fde200_self) == 0x28, "Struct_140fde200_self layout");
 }
@@ -422,6 +422,6 @@ long long BSUtilities::GetTextureName(void* self__p) {
         found = (node != 0);
     }
     if (found)
-        return self->unk20;
+        return self->name;
     return 0;
 }

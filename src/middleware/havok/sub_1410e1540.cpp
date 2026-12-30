@@ -6,14 +6,14 @@ namespace {
 // Struct_1410e1540_a1_hh: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410e1540_a1_hh {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20
+    unsigned char freeListCounts[0x8];  // 20  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1410e1540_a1_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410e1540_a1_el {
-    int unk00;                          // 00
+    int numElements;                          // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];          // 04
 };
 }
@@ -23,7 +23,7 @@ namespace {
 struct Struct_1410e1540_rbx {
     unsigned char _pad_0[0x18];
     void* elemPtr;                        // 18  src: GUESS (low)
-    int unk20;                          // 20
+    int numElements;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1410e1540_rbx) == 0x28, "Struct_1410e1540_rbx layout");
@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_1410e1540_rbx) == 0x28, "Struct_1410e1540_rbx layout
 extern "C" long long sub_1410e1540(hkThreadMemory* threadMem /* src: GUESS (medium) */, int rowIdx /* src: GUESS (medium) */) {
     unsigned int rowSize = ((unsigned int*)&threadMem->row_to_size_lut[0])[(long long)rowIdx];
     long long result = 2LL * rowIdx;
-    int edi = ((Struct_1410e1540_a1_el*)((Struct_1410e1540_a1_hh*)threadMem)->unk20)[result].unk00;
+    int edi = ((Struct_1410e1540_a1_el*)((Struct_1410e1540_a1_hh*)threadMem)->freeListCounts)[result].numElements;
     Struct_1410e1540_rbx* rbx = (Struct_1410e1540_rbx*)(&((unsigned long long*)threadMem)[result]);
     if (edi > 0) {
         do {
@@ -43,7 +43,7 @@ extern "C" long long sub_1410e1540(hkThreadMemory* threadMem /* src: GUESS (medi
             for (long long j = 0; j < r10; j++) {
                 void* elemPtr = rbx->elemPtr;
                 if (elemPtr) {
-                    --rbx->unk20;
+                    --rbx->numElements;
                     rbx->elemPtr = *(void**)elemPtr;
                 }
                 freeBatch[j] = elemPtr;

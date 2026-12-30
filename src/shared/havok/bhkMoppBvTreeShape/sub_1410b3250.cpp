@@ -16,7 +16,7 @@ namespace {
 // Struct_1410b3250_denom70: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b3250_denom70 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float offsetScale;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1410b3250_denom70) == 0x18, "Struct_1410b3250_denom70 layout");
@@ -28,7 +28,7 @@ struct Struct_1410b3250_ref {
     unsigned char _pad_0[0x28];
     long long numeratorObj;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x40];
-    long long unk70;  // 70
+    long long moppCode;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b3250_ref) == 0x78, "Struct_1410b3250_ref layout");
 }
@@ -49,9 +49,9 @@ extern "C" long long sub_1410b3250(bhkRefObject* self /* src: GUESS (medium) */,
     if (ref) {
         Struct_1410b3250_denom70* numeratorObj = (Struct_1410b3250_denom70*)ref->numeratorObj;  // src: GUESS (medium)
         if (numeratorObj) {
-            Struct_1410b3250_denom70* denom70 = (Struct_1410b3250_denom70*)ref->unk70;  // src: GUESS (medium)
+            Struct_1410b3250_denom70* denom70 = (Struct_1410b3250_denom70*)ref->moppCode;  // src: GUESS (medium)
             if (denom70)
-                dest->unk18 = numeratorObj->unk10 / denom70->unk10;
+                dest->unk18 = numeratorObj->offsetScale / denom70->offsetScale;
         }
     }
     return (long long)ref;

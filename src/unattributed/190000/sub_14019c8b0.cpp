@@ -8,7 +8,7 @@ namespace {
 // Struct_14019c8b0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019c8b0_owner {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int pruneThreshold;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14019c8b0_owner) == 0x20, "Struct_14019c8b0_owner layout");
@@ -38,6 +38,6 @@ extern "C" void sub_14019c8b0(PendingNodeList* list /* src: GUESS (medium) */, S
     Struct_14019c8b0_owner* owner = (Struct_14019c8b0_owner*)list->head;  // src: GUESS (medium) object that owns the list
     int count = self_->unk18;  // src: GUESS (medium) element count after insert
     self_->unk20 = node;
-    if (count == owner->unk18)
+    if (count == owner->pruneThreshold)
         PrunePendingNodeList((long long*)list);
 }

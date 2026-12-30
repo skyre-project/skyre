@@ -17,9 +17,9 @@ namespace {
 // Struct_141389c40_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141389c40_cur {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;  // 20
+    unsigned long long addCount;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x40];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char nextEntry[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141389c40_cur) == 0x70, "Struct_141389c40_cur layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_141389c40_v6: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141389c40_v6 {
     unsigned char _pad_0[0x68];
-    unsigned long long unk68;  // 68
+    unsigned long long nextCount;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141389c40_v6) == 0x70, "Struct_141389c40_v6 layout");
 }
@@ -131,7 +131,7 @@ extern "C" void* sub_141389c40(void* writer /* src: GUESS (medium) */, EntryList
     Entry* cur = entries->data;
     Entry* end = (Entry*)((Struct_141389c40_cur_el*)cur)[entries->count].unk00;
     if (cur != end) {
-        uint64_t* cursorBase = &((Struct_141389c40_cur*)cur)->unk20;
+        uint64_t* cursorBase = &((Struct_141389c40_cur*)cur)->addCount;
         do {
             JsonWriter_BeginObject_AsMember((char*)writer);
             int sys_id = cur->sys_id;
@@ -209,8 +209,8 @@ extern "C" void* sub_141389c40(void* writer /* src: GUESS (medium) */, EntryList
             JsonWriter_EndArray((long long*)writer);
             JsonWriter_EndObject((Q*)writer);
 
-            cur = (Entry*)((Struct_141389c40_cur*)cur)->unk68;
-            cursorBase = &((Struct_141389c40_v6*)cursorBase)->unk68;
+            cur = (Entry*)((Struct_141389c40_cur*)cur)->nextEntry;
+            cursorBase = &((Struct_141389c40_v6*)cursorBase)->nextCount;
         } while (cur != end);
     }
 

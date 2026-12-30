@@ -5,7 +5,7 @@
 namespace {
 // Struct_140506e30_entry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140506e30_entry {
-    void* unk00;  // 00
+    void* heldArray;  // 00  src: GUESS (medium)
 };
 }
 
@@ -13,7 +13,7 @@ namespace {
 // Struct_140506e30_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140506e30_table {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140506e30_table) == 0x18, "Struct_140506e30_table layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140506e30_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140506e30_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entryArray[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140506e30_self) == 0x10, "Struct_140506e30_self layout");
 }
@@ -43,12 +43,12 @@ extern "C" __int64 sub_140506e30(clib::BSTScatterTable* self) {
         if (table) {
             count = self->capacity;
             if (count) {
-                char* entry = (char*)&table->unk10;  // src: GUESS (medium) entry pointer lives at +0x10 of each 0x18 stride
+                char* entry = (char*)&table->next;  // src: GUESS (medium) entry pointer lives at +0x10 of each 0x18 stride
                 Opaque_140506e30_nullPtr* nullPtr = 0;  // src: GUESS (high)
                 do {
                     --count;
                     if (*(void**)entry) {
-                        Opaque_140506e30_obj* obj = (Opaque_140506e30_obj*)((Struct_140506e30_entry*)entry)[-1].unk00;  // src: GUESS (low)
+                        Opaque_140506e30_obj* obj = (Opaque_140506e30_obj*)((Struct_140506e30_entry*)entry)[-1].heldArray;  // src: GUESS (low)
                         if (obj) {
                             BSResource_EntryArray_Clear_06ee0(obj);
                             operator_delete_sized(obj, 0x38);
@@ -65,7 +65,7 @@ extern "C" __int64 sub_140506e30(clib::BSTScatterTable* self) {
         }
         self->free = count;
         self->good = count;
-        return BSResource_ClearEntries_06d40(((Struct_140506e30_self*)self)->unk08);
+        return BSResource_ClearEntries_06d40(((Struct_140506e30_self*)self)->entryArray);
     } catch (...) {
         throw;
     }

@@ -134,9 +134,9 @@ namespace {
 // Struct_140efc810_decalSrc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140efc810_decalSrc {
     unsigned char _pad_0[0xE4];
-    unsigned int unkE4;                 // E4
-    unsigned int unkE8;                 // E8
-    unsigned int unkEC;                 // EC
+    unsigned int centerX;                 // E4  src: GUESS (low)
+    unsigned int centerY;                 // E8  src: GUESS (low)
+    unsigned int centerZ;                 // EC  src: GUESS (low)
     float radius;                        // F0  src: GUESS (medium)
     unsigned char _pad_F4[0x4];
 };
@@ -616,9 +616,9 @@ long long BSGeometry::UpdateWorldBound_140efc810() {
         BSSkinnedDecalTriShape* subDecal = this->AsSkinnedDecalTriShape();  // src: GUESS (medium) skinned decal shape
         if (subDecal) {
             Struct_140efc810_decalSrc* decalSrc = (Struct_140efc810_decalSrc*)subDecal->eometry;  // src: GUESS (low) source block for bound copy
-            *(unsigned*)&this->worldBound.center.x = decalSrc->unkE4;
-            *(unsigned*)&this->worldBound.center.y = decalSrc->unkE8;
-            *(unsigned*)&this->worldBound.center.z = decalSrc->unkEC;
+            *(unsigned*)&this->worldBound.center.x = decalSrc->centerX;
+            *(unsigned*)&this->worldBound.center.y = decalSrc->centerY;
+            *(unsigned*)&this->worldBound.center.z = decalSrc->centerZ;
             this->worldBound.radius = decalSrc->radius;
         } else {
             Loc loc;

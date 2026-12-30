@@ -5,10 +5,10 @@
 namespace {
 // Struct_140140ca0_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140140ca0_b {
-    char* unk00;                        // 00
+    char* buffer;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned long long unk18;           // 18
+    unsigned char length[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long capacity;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140140ca0_b) == 0x20, "Struct_140140ca0_b layout");
 }
@@ -22,9 +22,9 @@ extern "C" bool sub_140140ca0(void* buf, const char* s) {
         ++n;
     } while (s[n]);
     char* d = (char*)b;
-    if (b->unk18 >= 0x10u)
-        d = b->unk00;
-    size_t sz = *(size_t*)&b->unk10;
+    if (b->capacity >= 0x10u)
+        d = b->buffer;
+    size_t sz = *(size_t*)&b->length;
     if (sz == n)
         return crt_memcmp(d, s, sz) == 0;
     return false;

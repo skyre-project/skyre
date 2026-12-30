@@ -37,10 +37,10 @@ struct Struct_1413d3800_a1 {
     void* headersCapacity;                      // 1388  src: GUESS (low)
     void* headerCount;                      // 1390  src: GUESS (medium)
     unsigned char _pad_1398[0x20400];
-    unsigned char unk21798[0x10];       // 21798  src: SHAPE (embedded object: address only)
-    unsigned char unk217A8[0x8];        // 217A8  src: SHAPE (embedded object: address only)
-    unsigned char unk217B0[0x10];       // 217B0  src: SHAPE (embedded object: address only)
-    unsigned char unk217C0[0x10];       // 217C0  src: SHAPE (embedded object: address only)
+    unsigned char hasInfiniteTimeout[0x10];       // 21798  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char hasTimeout[0x8];        // 217A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char retryDelay[0x10];       // 217B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char hasLogTexts[0x10];       // 217C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk217D0;                     // 217D0
     unsigned char unk217D8[0x20];       // 217D8  src: SHAPE (embedded object: address only)
     void* unk217F8;                     // 217F8
@@ -51,7 +51,7 @@ struct Struct_1413d3800_a1 {
     unsigned char _pad_21BD0[0x1E0];
     void* unk21DB0;  // 21DB0
     unsigned char _pad_21DB8[0x1E0];
-    unsigned char unk21F98[0x8];        // 21F98  src: SHAPE (embedded object: address only)
+    unsigned char skipsClientCert[0x8];        // 21F98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk21FA0;                     // 21FA0
 };
 static_assert(sizeof(Struct_1413d3800_a1) == 0x21FA8, "Struct_1413d3800_a1 layout");
@@ -125,17 +125,17 @@ extern "C" void* sub_1413d3800(Struct_1413d3800_a1* self, void* host /* src: GUE
     self->headersEnd = 0;
     self->headersCapacity = 0;
     self->headerCount = 0;
-    *(char*)&self->unk21798 = a6;
-    *(char*)&self->unk217A8 = 0;
-    bnet_RetryDelay_ctor(&self->unk217B0);
-    *(char*)&self->unk217C0 = hasLogTexts;
+    *(char*)&self->hasInfiniteTimeout = a6;
+    *(char*)&self->hasTimeout = 0;
+    bnet_RetryDelay_ctor(&self->retryDelay);
+    *(char*)&self->hasLogTexts = hasLogTexts;
     self->unk217D0 = 0;
     *(char*)&self->unk217D8 = 0;
     self->unk217F8 = 0;
     self->unk219E0 = 0;
     self->unk21BC8 = 0;
     self->unk21DB0 = 0;
-    *(char*)&self->unk21F98 = a8;
+    *(char*)&self->skipsClientCert = a8;
     self->unk21FA0 = 0;
     return self;
 }

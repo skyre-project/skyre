@@ -49,8 +49,8 @@ namespace {
 // Struct_141582fc0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141582fc0_data {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
-    char* unk20;                        // 20
+    char* secondBuffer;                        // 18  src: GUESS (low)
+    char* thirdBuffer;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141582fc0_data) == 0x28, "Struct_141582fc0_data layout");
 }
@@ -313,7 +313,7 @@ void ImageSpaceEffectGetHit::BorrowTextures(ImageSpaceEffectParam* param) {
     slot = (Struct_141554f40*)&this->buffers[1];
     ImageSpaceTexture_SetTextureRenderTarget(slot, 0x13);
     if (this->effectTextures.freeIdx > 3) {
-        char* linked = ((Struct_141582fc0_data*)this->effectTextures.data)->unk18;  // src: GUESS (low)
+        char* linked = ((Struct_141582fc0_data*)this->effectTextures.data)->secondBuffer;  // src: GUESS (low)
         if (slot) {
             if (!linked) ++this->effectTextures.size;
         } else if (linked) {
@@ -323,12 +323,12 @@ void ImageSpaceEffectGetHit::BorrowTextures(ImageSpaceEffectParam* param) {
         this->effectTextures.freeIdx = 4;
         if (slot) ++this->effectTextures.size;
     }
-    ((Struct_141582fc0_data*)this->effectTextures.data)->unk18 = (char*)slot;
+    ((Struct_141582fc0_data*)this->effectTextures.data)->secondBuffer = (char*)slot;
 
     slot = (Struct_141554f40*)&this->buffers[2];
     ImageSpaceTexture_SetTextureRenderTarget(slot, 0x14);
     if (this->effectTextures.freeIdx > 4) {
-        char* linked = ((Struct_141582fc0_data*)this->effectTextures.data)->unk20;  // src: GUESS (low)
+        char* linked = ((Struct_141582fc0_data*)this->effectTextures.data)->thirdBuffer;  // src: GUESS (low)
         if (slot) {
             if (!linked) ++this->effectTextures.size;
         } else if (linked) {

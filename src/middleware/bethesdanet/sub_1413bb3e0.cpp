@@ -7,7 +7,7 @@ namespace {
 struct Struct_1413bb3e0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x21FB0];
-    unsigned char unk21FB8[0x8];  // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned char jsonWriter[0x8];  // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413bb3e0_self) == 0x21FC0, "Struct_1413bb3e0_self layout");
 }
@@ -36,7 +36,7 @@ extern "C" void* sub_1413bb3e0(void* object /* src: GUESS (low) */, void* accoun
     const wchar_t* contentType;
     bnet_Request_ctor_d39a0(object, 1, str_accountsRecoverPassword, 1, 0, v7);
     self->unk00 = bnet_HttpRequest_void_t_vftable;
-    JsonWriter_ctor_ffec0(&self->unk21FB8);
+    JsonWriter_ctor_ffec0(&self->jsonWriter);
     ((void**)self)[0x4605] = ownedSlot[0];
     ((void**)self)[0x4606] = ownedSlot[1];
     ownedSlot[0] = 0;
@@ -48,8 +48,8 @@ extern "C" void* sub_1413bb3e0(void* object /* src: GUESS (low) */, void* accoun
     self->unk00 = DAT_141b069d8;
     bnet_Request_AddStandardHeaders(object);
     bnet_Request_AddHeader_d4050(object, str_ApplicationJson);
-    JsonWriter_BeginObject((char*)&self->unk21FB8);
-    JsonWriter_WriteTextMember(&self->unk21FB8, str_username, accountName);
-    JsonWriter_EndObject((Q*)&self->unk21FB8);
+    JsonWriter_BeginObject((char*)&self->jsonWriter);
+    JsonWriter_WriteTextMember(&self->jsonWriter, str_username, accountName);
+    JsonWriter_EndObject((Q*)&self->jsonWriter);
     return object;
 }

@@ -191,7 +191,7 @@ namespace {
 struct Struct_1408c7860_oldRef {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c7860_oldRef) == 0xC, "Struct_1408c7860_oldRef layout");
 }
@@ -207,7 +207,7 @@ static_assert(sizeof(Struct_1408c77b0_obj_unk00) == 0x18, "Struct_1408c77b0_obj_
 namespace {
 // Struct_1408c77b0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c77b0_obj {
-    Struct_1408c77b0_obj_unk00* unk00;  // 00
+    Struct_1408c77b0_obj_unk00* path;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c77b0_obj) == 0x8, "Struct_1408c77b0_obj layout");
 }
@@ -294,7 +294,7 @@ void* CombatBehaviorSearchWander::LoadGame(BGSLoadGameBuffer* stream /* src: GUE
             _InterlockedIncrement((volatile long*)(&newRef->_refCount));
         *refSlot = (volatile long*)newRef;
         if (oldRef) {
-            if (_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
                 return ((void* (*)(volatile long*))(*(const NiRefObject_vtbl**)&oldRef->unk00)->DeleteThis)(&oldRef->unk00);
         }
     }
@@ -306,8 +306,8 @@ void* CombatBehaviorSearchWander::LoadGame(BGSLoadGameBuffer* stream /* src: GUE
 __int64 CombatBehaviorSearchWander::Update() {
     SKD_FN(1408c77b0);
     Struct_1408c77b0_obj* obj /* src: GUESS (medium) */ = (Struct_1408c77b0_obj*)this;
-    CombatPath_Update(obj->unk00);
-    int objType = obj->unk00->unk14;  // src: GUESS (medium) (type field at +0x14)
+    CombatPath_Update(obj->path);
+    int objType = obj->path->unk14;  // src: GUESS (medium) (type field at +0x14)
     if (objType == 5) {
         char* thread = *(char**)(((char**)__readgsqword(0x58))[g_tls_index] + 0x6A0);  // src: GUESS (medium) (TLS slot +0x6A0)
         CombatBehaviorThread_SetStatus(thread, (char*)(unsigned char)1);

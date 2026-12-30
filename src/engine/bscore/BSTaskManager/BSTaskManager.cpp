@@ -50,7 +50,7 @@ namespace {
 // Struct_140fc3160_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fc3160_e {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc3160_e) == 0x10, "Struct_140fc3160_e layout");
 }
@@ -359,7 +359,7 @@ void BSTaskManager::ProcessTasks() {
         do {
             if (LockFreeHashMapIterator_Next((char*)this, &it, &evtSlot, (void**)&ref, true)) {
                 Struct_140fc2c50_req* e = (Struct_140fc2c50_req*)ref;  // src: GUESS (medium) queue entry
-                if (e) _InterlockedIncrement((volatile long*)((Struct_140fc3160_e*)e)->unk08);
+                if (e) _InterlockedIncrement((volatile long*)((Struct_140fc3160_e*)e)->refCount);
                 e = (Struct_140fc2c50_req*)ref;
                 BSTaskThread_sDoPauseSleep = 0;
                 for (;;) {
@@ -404,7 +404,7 @@ void BSTaskManager::ProcessTasks() {
                 }
                 e = (Struct_140fc2c50_req*)ref;
                 if (e) {
-                    long old = _InterlockedExchangeAdd((volatile long*)((Struct_140fc3160_e*)e)->unk08, -1);  // src: GUESS (medium) previous refcount
+                    long old = _InterlockedExchangeAdd((volatile long*)((Struct_140fc3160_e*)e)->refCount, -1);  // src: GUESS (medium) previous refcount
                     e = (Struct_140fc2c50_req*)ref;
                     if (old == 1) ((PolymorphicObject*)e)->DeletingDtor(1);
                 }
@@ -414,7 +414,7 @@ void BSTaskManager::ProcessTasks() {
         {
             char* e = (char*)ref;  // src: GUESS (medium) queue entry
             if (e) {
-                long old = _InterlockedExchangeAdd((volatile long*)&((Struct_140fc3160_e*)e)->unk08[0], -1);  // src: GUESS (medium) previous refcount
+                long old = _InterlockedExchangeAdd((volatile long*)&((Struct_140fc3160_e*)e)->refCount[0], -1);  // src: GUESS (medium) previous refcount
                 if (old == 1) {
                     e = (char*)ref;
                     ((PolymorphicObject*)e)->DeletingDtor(1);

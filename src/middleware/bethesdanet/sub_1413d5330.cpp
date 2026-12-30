@@ -9,12 +9,12 @@ namespace {
 // Struct_1413d5330_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413d5330_a1 {
     unsigned char _pad_0[0x217F8];
-    unsigned long long unk217F8;        // 217F8
-    unsigned char unk21800[0x10];       // 21800  src: SHAPE (embedded object: address only)
-    unsigned char unk21810[0x1D0];      // 21810  src: SHAPE (embedded object: address only)
-    unsigned long long unk219E0;        // 219E0
-    unsigned char unk219E8[0x10];       // 219E8  src: SHAPE (embedded object: address only)
-    unsigned char unk219F8[0x8];        // 219F8  src: SHAPE (embedded object: address only)
+    unsigned long long maskedFieldCount;        // 217F8  src: GUESS (medium)
+    unsigned char maskedFields[0x10];       // 21800  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char maskedFieldText[0x1D0];      // 21810  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned long long maskedArrayCount;        // 219E0  src: GUESS (medium)
+    unsigned char maskedArrayFields[0x10];       // 219E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char maskedArrayText[0x8];        // 219F8  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413d5330_a1) == 0x21A00, "Struct_1413d5330_a1 layout");
 }
@@ -57,9 +57,9 @@ extern "C" void sub_1413d5330(Struct_1413d5330_a1* self /* src: GUESS (medium) *
     FixedString_ctor_d7180((__int64)&fs, "\n\tBody: %.*s", bodyLen, bodyPtr);
 
     if (((char*)self)[0x217c0] && bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) > 0) {
-        char* cursor = (char*)&self->unk21800;
-        const char* s1 = (char*)&self->unk21810;
-        while ((uintptr_t)cursor < (uintptr_t)((char*)&self->unk21800 + self->unk217F8 * 0x30)) {
+        char* cursor = (char*)&self->maskedFields;
+        const char* s1 = (char*)&self->maskedFieldText;
+        while ((uintptr_t)cursor < (uintptr_t)((char*)&self->maskedFields + self->maskedFieldCount * 0x30)) {
             char* found = ((StrStrFn)&bnet_StrStr)(fs.buf, s1);
             if (found) {
                 size_t keyLen = s1 ? strnlen(s1, fs.len) : 0;
@@ -82,10 +82,10 @@ extern "C" void sub_1413d5330(Struct_1413d5330_a1* self /* src: GUESS (medium) *
             s1 += 0x30;
         }
 
-        char* p2 = (char*)&self->unk219E8;
-        const char* s2 = (char*)&self->unk219F8;
+        char* p2 = (char*)&self->maskedArrayFields;
+        const char* s2 = (char*)&self->maskedArrayText;
     loop2:
-        if ((uintptr_t)p2 < (uintptr_t)((char*)&self->unk219E8 + self->unk219E0 * 0x30)) {
+        if ((uintptr_t)p2 < (uintptr_t)((char*)&self->maskedArrayFields + self->maskedArrayCount * 0x30)) {
             char* found = ((StrStrFn)&bnet_StrStr)(fs.buf, s2);
             if (!found)
                 goto next2;

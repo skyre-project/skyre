@@ -7,10 +7,10 @@
 namespace {
 // Struct_140a7fca0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a7fca0_a2 {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* length;                        // 10  src: GUESS (medium)
+    void* capacity;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a7fca0_a2) == 0x20, "Struct_140a7fca0_a2 layout");
 }
@@ -46,9 +46,9 @@ extern "C" char sub_140a7fca0(long long self /* src: GUESS (high) */, Struct_140
     r.b = *((long long*)tok + 2);
     if ((StrTmp*)object != &r.s) {
         void* src = object;
-        if ((unsigned long long)object->unk18 >= 0x10)
-            src = object->unk00;
-        std_string_assign_0d1b0((long long*)&r.s, src, (unsigned long long)object->unk10);
+        if ((unsigned long long)object->capacity >= 0x10)
+            src = object->chars;
+        std_string_assign_0d1b0((long long*)&r.s, src, (unsigned long long)object->length);
     }
     r.c = extra;
     try {

@@ -415,14 +415,14 @@ namespace {
 // Struct_140cf1200_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf1200_self {
     unsigned char _pad_0[0x60];
-    Struct_140cf1200_entry* unk60;                        // 60
+    Struct_140cf1200_entry* mappingArrays;                        // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf1200_self) == 0x68, "Struct_140cf1200_self layout");
 }
 namespace {
 // Struct_140cf1200_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cf1200_entry {
-    void* unk00;                        // 00
+    void* entries;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -903,11 +903,11 @@ unsigned short ControlMap::GetMappings(int index /* src: GUESS (medium) */, unsi
     Struct_140cf1200_self* self /* src: GUESS (low) */ = (Struct_140cf1200_self*)this;
     unsigned short cursor = 3;  // starts after the 3-byte header (src: GUESS (low))
     *out = 2;
-    Struct_140cf1200_entry* entry = &self->unk60[index];  // src: GUESS (medium)
-    Struct_140cf1200_base* base = (Struct_140cf1200_base*)((entry->count) ? (char*)entry->unk00 : 0);  // src: GUESS (medium)
+    Struct_140cf1200_entry* entry = &self->mappingArrays[index];  // src: GUESS (medium)
+    Struct_140cf1200_base* base = (Struct_140cf1200_base*)((entry->count) ? (char*)entry->entries : 0);  // src: GUESS (medium)
     for (char* rec = (char*)&base->unk08; ; rec += 0x18) {  // src: GUESS (medium)
         unsigned int count = entry->count;  // src: GUESS (high)
-        char* recEnd = count ? (char*)entry->unk00 + 0x18 * count : 0;  // src: GUESS (medium)
+        char* recEnd = count ? (char*)entry->entries + 0x18 * count : 0;  // src: GUESS (medium)
         if (rec - 8 == recEnd || cursor >= capacity)
             break;
         if (rec[5]) {

@@ -98,9 +98,9 @@ namespace {
 // Struct_140f96400_dstBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f96400_dstBlock {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float rotation;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x28];
-    float unk30;  // 30
+    float inTangent;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f96400_dstBlock) == 0x34, "Struct_140f96400_dstBlock layout");
 }
@@ -108,9 +108,9 @@ namespace {
 // Struct_140f96400_srcBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f96400_srcBlock {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float rotation;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    float unk20;  // 20
+    float outTangent;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f96400_srcBlock) == 0x24, "Struct_140f96400_srcBlock layout");
 }
@@ -329,7 +329,7 @@ void NiTCBRotKey::Interpolate(float weight /* src: GUESS (low) */, void* srcBloc
     Struct_140f96400_dstBlock* dstBlock /* src: GUESS (low) */ = (Struct_140f96400_dstBlock*)dstBlock__p;
     Opaque_140f96400_ctx* ctx /* src: GUESS (low) */ = (Opaque_140f96400_ctx*)ctx__p;
     // Pass pointers into the two blocks at fixed field offsets; no conversion happens here.
-    NiQuaternion_Squad(ctx, weight, &srcBlock->unk04, &srcBlock->unk20, &dstBlock->unk30, &dstBlock->unk04);
+    NiQuaternion_Squad(ctx, weight, &srcBlock->rotation, &srcBlock->outTangent, &dstBlock->inTangent, &dstBlock->rotation);
 }
 
 // sub_140f96930  name: NiTCBRotKey::CalculateDVals  // src: LE_MAP (?CalculateDVals@NiTCBRotKey@@IAEXPBV1@0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

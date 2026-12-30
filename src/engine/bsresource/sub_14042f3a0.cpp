@@ -7,7 +7,7 @@
 namespace {
 // Struct_14042f3a0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042f3a0_slot {
-    void* unk00;  // 00
+    void* entry;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042f3a0_slot) == 0x8, "Struct_14042f3a0_slot layout");
 }
@@ -18,7 +18,7 @@ struct Opaque_14042f3a0_val;
 namespace {
 // Struct_14042f3a0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042f3a0_item {
-    unsigned int unk00;  // 00
+    unsigned int hash;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_14042f3a0_item) == 0x8, "Struct_14042f3a0_item layout");
@@ -121,7 +121,7 @@ extern "C" void sub_14042f3a0(HashTable* table /* src: GUESS (medium) */) {
         void* const sentinel = g_BSResource_EntryDB_GetOrCreateEntry_2b810_pNode;  // src: GUESS (medium)
         do {
             Struct_14042f3a0_slot* slot = (Struct_14042f3a0_slot*)&table->buckets[i];  // src: GUESS (medium)
-            Opaque_14042f3a0_val* val = (Opaque_14042f3a0_val*)slot->unk00;  // src: GUESS (medium)
+            Opaque_14042f3a0_val* val = (Opaque_14042f3a0_val*)slot->entry;  // src: GUESS (medium)
             if (val && val != sentinel) {
                 void** wp;  // src: GUESS (medium)
                 if (!q.tail || (wp = q.writePtr, wp == (void**)&q.tail->next)) {
@@ -143,7 +143,7 @@ extern "C" void sub_14042f3a0(HashTable* table /* src: GUESS (medium) */) {
                 }
                 q.writePtr = wp + 1;
                 ++q.count;
-                *wp = slot->unk00;
+                *wp = slot->entry;
             }
             ++i;
         } while (i < table->capacity);
@@ -173,7 +173,7 @@ extern "C" void sub_14042f3a0(HashTable* table /* src: GUESS (medium) */) {
                 uint32_t cap = table->capacity;  // src: GUESS (low)
                 void** buckets = table->buckets;  // src: GUESS (medium)
                 uint32_t mask = cap - 1;  // src: GUESS (low)
-                uint32_t idx = item->unk00 & mask;  // src: GUESS (low)
+                uint32_t idx = item->hash & mask;  // src: GUESS (low)
                 do {
                     if (buckets[idx]) {
                         idx = (idx * 5 + 1) & mask;

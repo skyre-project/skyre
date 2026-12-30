@@ -109,12 +109,12 @@ namespace {
 // Struct_1409c69e0_scatter: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409c69e0_scatter {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;                 // 2C
-    unsigned int unk30;                 // 30
+    unsigned int capacity;                 // 2C  src: GUESS (medium)
+    unsigned int freeCount;                 // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
-    void* unk38;  // 38
+    void* sentinel;  // 38  src: GUESS (medium)
     unsigned char _pad_40[0x8];
-    void* unk48;  // 48
+    void* entries;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c69e0_scatter) == 0x50, "Struct_1409c69e0_scatter layout");
 }
@@ -738,8 +738,8 @@ namespace {
 // Struct_1409c7bc0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409c7bc0_p {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    void* callbackArray;                        // 08  src: GUESS (low)
+    unsigned char callbackTable[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409c7bc0_p) == 0x18, "Struct_1409c7bc0_p layout");
 }
@@ -967,14 +967,14 @@ BSEventNotifyControl SkyrimScript__QuestCallbackMgr::UnregisterFormEntry(TESQues
                 SkyrimScript_QuestMgrInternal_WaitingOnQuestStartScripts_ResumeAllScripts((void*)p, form, *(&key->started) != 0, *(&key->failed) != 0);
                 unsigned int slotHash;  // src: GUESS (medium)
                 BSCRC32_CRC_4Bytes(&slotHash, *((unsigned int*)key));
-                ScatterNode* table = (ScatterNode*)((Struct_1409c69e0_scatter*)scatter)->unk48;
+                ScatterNode* table = (ScatterNode*)((Struct_1409c69e0_scatter*)scatter)->entries;
                 if (table) {
-                    unsigned int mask = ((Struct_1409c69e0_scatter*)scatter)->unk2C - 1;
+                    unsigned int mask = ((Struct_1409c69e0_scatter*)scatter)->capacity - 1;
                     ScatterNode* node = &table[slotHash & mask];
                     if (node->next) {
                         ScatterNode* prev = nullptr;
                         unsigned int target = *((unsigned int*)key);
-                        ScatterNode* sentinel = (ScatterNode*)((Struct_1409c69e0_scatter*)scatter)->unk38;
+                        ScatterNode* sentinel = (ScatterNode*)((Struct_1409c69e0_scatter*)scatter)->sentinel;
                         while (node->key != target) {
                             prev = node;
                             node = node->next;
@@ -1002,7 +1002,7 @@ BSEventNotifyControl SkyrimScript__QuestCallbackMgr::UnregisterFormEntry(TESQues
                             }
                             next->next = nullptr;
                         }
-                        ++((Struct_1409c69e0_scatter*)scatter)->unk30;
+                        ++((Struct_1409c69e0_scatter*)scatter)->freeCount;
                     }
                 }
             done:;
@@ -1490,7 +1490,7 @@ void SkyrimScript__QuestCallbackMgr::SkyrimScript_QuestCallbackMgr_ClearScatterT
                         volatile Struct_1409c7bc0_p* p = (Struct_1409c7bc0_p*)nodes->ptr;
                         if (p) {
                             if (_InterlockedExchangeAdd((volatile long*)p, -1) == 1) {
-                                ((void (*)(void* self))BSTArray_dtor_cac50)((void**)&p->unk08);
+                                ((void (*)(void* self))BSTArray_dtor_cac50)((void**)&p->callbackArray);
                                 ((void (*)(void* p, unsigned long long size))operator_delete_sized)((void*)p, 0x20);
                             }
                         }
@@ -1522,7 +1522,7 @@ void SkyrimScript__QuestCallbackMgr::SkyrimScript_QuestCallbackMgr_ClearScatterT
                         volatile Struct_1409c7bc0_p* p = (Struct_1409c7bc0_p*)nodes->ptr;
                         if (p) {
                             if (_InterlockedExchangeAdd((volatile long*)p, -1) == 1) {
-                                ((void (*)(char* entry /* src: GUESS (low) */))ScatterTable_Clear_cae60)((char*)p->unk10);
+                                ((void (*)(char* entry /* src: GUESS (low) */))ScatterTable_Clear_cae60)((char*)p->callbackTable);
                                 ((void (*)(void* p, unsigned long long size))operator_delete_sized)((void*)p, 0x38);
                             }
                         }
@@ -1554,7 +1554,7 @@ void SkyrimScript__QuestCallbackMgr::SkyrimScript_QuestCallbackMgr_ClearScatterT
                         volatile Struct_1409c7bc0_p* p = (Struct_1409c7bc0_p*)nodes->ptr;
                         if (p) {
                             if (_InterlockedExchangeAdd((volatile long*)p, -1) == 1) {
-                                ((void (*)(void* self))BSTArray_dtor_cac50)((void**)&p->unk08);
+                                ((void (*)(void* self))BSTArray_dtor_cac50)((void**)&p->callbackArray);
                                 ((void (*)(void* p, unsigned long long size))operator_delete_sized)((void*)p, 0x20);
                             }
                         }

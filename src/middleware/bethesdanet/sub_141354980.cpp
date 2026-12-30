@@ -27,7 +27,7 @@ namespace {
 // Struct_141354980_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141354980_a1 {
     unsigned char _pad_0[0x23028];
-    char* unk23028;  // 23028
+    char* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141354980_a1) == 0x23030, "Struct_141354980_a1 layout");
 }
@@ -150,7 +150,7 @@ extern "C" void** sub_141354980(Struct_141354980_a1* client /* src: GUESS (mediu
                 (*(void (**)(char*, char*))(*(char**)client + 0x30))((char*)client, errBuf.buf);
                 (*(void (**)(char*, void**, long long))(*(char**)client + 0x20))((char*)client, out, err);
             } else {
-                Struct_141354980_subObj* subObj = (Struct_141354980_subObj*)client->unk23028;
+                Struct_141354980_subObj* subObj = (Struct_141354980_subObj*)client->callback;
                 void* (*oldDel)(char*) = *(void* (**)(char*))((Struct_141354980_subObj_2*)subObj)->contentDeleter;
                 *(void* (**)(char*))((Struct_141354980_subObj_2*)subObj)->contentDeleter = DeleteContent_539f0;
                 guard.deleter = oldDel;
@@ -162,9 +162,9 @@ extern "C" void** sub_141354980(Struct_141354980_a1* client /* src: GUESS (mediu
                     guard.ptr = 0;
                 }
                 subObj->isDone = 1;
-                ((Struct_141354980_unk23028*)client->unk23028)->status = status;
-                void* resObj = client->unk23028;
-                client->unk23028 = 0;
+                ((Struct_141354980_unk23028*)client->callback)->status = status;
+                void* resObj = client->callback;
+                client->callback = 0;
                 out[0] = resObj;
                 out[1] = (void*)bnet_DeleteObject_09e30;
             }

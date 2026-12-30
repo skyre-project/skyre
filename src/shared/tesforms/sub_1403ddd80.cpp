@@ -8,7 +8,7 @@ namespace {
 // Struct_1403ddd80_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403ddd80_table {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char allocator[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403ddd80_table) == 0x10, "Struct_1403ddd80_table layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1403ddd80_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403ddd80_inner {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     void* heap;                        // 18  src: GUESS (low)
     void* slots;                        // 20  src: GUESS (low)
@@ -30,7 +30,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_142079388[];
 
 extern "C" char* sub_1403ddd80(clib::BSTScatterTable* table /* src: GUESS (medium) */, unsigned int requested /* src: GUESS (medium) */) {
-    Struct_1403ddd80_inner* inner = (Struct_1403ddd80_inner*)((Struct_1403ddd80_table*)table)->unk08;  // src: GUESS (low) sub-header at +8
+    Struct_1403ddd80_inner* inner = (Struct_1403ddd80_inner*)((Struct_1403ddd80_table*)table)->allocator;  // src: GUESS (low) sub-header at +8
     unsigned int capacity;  // src: GUESS (medium) power-of-two capacity
     if (requested) {
         capacity = 1;
@@ -53,13 +53,13 @@ extern "C" char* sub_1403ddd80(clib::BSTScatterTable* table /* src: GUESS (mediu
     inner->heap = heap;
     unsigned long long* slots;  // src: GUESS (medium) allocated slot array
     if (requested)
-        slots = heap->Allocate(16ULL * inner->unk04, 8);
+        slots = heap->Allocate(16ULL * inner->capacity, 8);
     else
         slots = 0;
     inner->slots = slots;
     if (requested) {
         if (slots) {
-            unsigned int n = inner->unk04;
+            unsigned int n = inner->capacity;
             if (n) {
                 unsigned long long* cursor = slots + 1;  // src: GUESS (low) walks the 16-byte slots
                 do {

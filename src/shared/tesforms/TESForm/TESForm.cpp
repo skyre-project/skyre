@@ -81,7 +81,7 @@ namespace {
 // Struct_140973930_this_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140973930_this_h {
     unsigned char _pad_0[0x4A8];
-    unsigned char unk4A8[0x8];  // 4A8
+    unsigned char listArray[0x8];  // 4A8  src: GUESS (low)
 };
 }
 
@@ -97,8 +97,8 @@ namespace {
 // Struct_1401df750_base_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1401df750_base_el {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08
-    unsigned char unk10[0x28];          // 10
+    unsigned char bipedModel[0x8];           // 08  src: GUESS (medium)
+    unsigned char modelPath[0x28];          // 10  src: GUESS (medium)
 };
 }
 
@@ -113,7 +113,7 @@ namespace {
 // Struct_1401df750_biped: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401df750_biped {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char worldModels[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESBipedModelForm)
 };
 static_assert(sizeof(Struct_1401df750_biped) == 0x10, "Struct_1401df750_biped layout");
 }
@@ -121,8 +121,8 @@ static_assert(sizeof(Struct_1401df750_biped) == 0x10, "Struct_1401df750_biped la
 namespace {
 // Struct_1401e6640_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e6640_o {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* _refCount;                        // 00  src: GUESS (low) (field of BSScript__IVirtualMachine)
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1401e6640_o) == 0x10, "Struct_1401e6640_o layout");
@@ -196,9 +196,9 @@ namespace {
 // Struct_1401e3020_DAT_14219ded8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401e3020_DAT_14219ded8 {
     unsigned char _pad_0[0xD58];
-    long long unkD58;  // D58
+    long long activeFile;  // D58  src: GUESS (low) (field of TESDataHandler)
     unsigned char _pad_D60[0x48];
-    char unkDA8;  // DA8
+    char loadingFiles;  // DA8  src: GUESS (low) (field of TESDataHandler)
     unsigned char _pad_DA9[0x7];
 };
 static_assert(sizeof(Struct_1401e3020_DAT_14219ded8) == 0xDB0, "Struct_1401e3020_DAT_14219ded8 layout");
@@ -210,7 +210,7 @@ namespace {
 // Struct_1401e6640_DAT_1421a36e0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401e6640_DAT_1421a36e0 {
     unsigned char _pad_0[0x210];
-    Struct_1401e6640_o* unk210;  // 210
+    Struct_1401e6640_o* virtualMachine;  // 210  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401e6640_DAT_1421a36e0) == 0x218, "Struct_1401e6640_DAT_1421a36e0 layout");
 }
@@ -219,7 +219,7 @@ namespace {
 // Struct_1401e6640_DAT_14219ded8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401e6640_DAT_14219ded8 {
     unsigned char _pad_0[0xDA8];
-    char unkDA8;  // DA8
+    char loadingFiles;  // DA8  src: GUESS (low) (field of TESDataHandler)
 };
 static_assert(sizeof(Struct_1401e6640_DAT_14219ded8) == 0xDA9, "Struct_1401e6640_DAT_14219ded8 layout");
 }
@@ -875,7 +875,7 @@ namespace {
 // Struct_140973930_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140973930_entry {
     unsigned char _pad_0[0x2];
-    unsigned char unk02;  // 02
+    unsigned char category;  // 02  src: GUESS (low)
     unsigned char _pad_3[0x5];
 };
 static_assert(sizeof(Struct_140973930_entry) == 0x8, "Struct_140973930_entry layout");
@@ -907,8 +907,8 @@ static_assert(sizeof(Struct_1401d35c0_fileArray) == 0x10, "Struct_1401d35c0_file
 namespace {
 // Struct_1401e3020_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401e3020_head {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long files;                    // 00  src: GUESS (medium)
+    long long fileCount;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401e3020_head) == 0x10, "Struct_1401e3020_head layout");
 }
@@ -956,9 +956,9 @@ static_assert(sizeof(Struct_140382a60_node2) == 0x10, "Struct_140382a60_node2 la
 namespace {
 // Struct_140973930_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140973930_entries {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int entryCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140973930_entries) == 0x18, "Struct_140973930_entries layout");
@@ -1531,11 +1531,11 @@ long long TESForm::GetGenderedBipedModel(TESObjectREFR* source /* src: GUESS (lo
         int slotIndex = 0;  // src: GUESS (medium) (0 = default slot)
         if (owner && owner->formType == FormType::kNPC)
             slotIndex = TESActorBase_GetSex((char*)owner);
-        if (!(unsigned)BSFixedString_length((char**)&((Struct_1401df750_base_el*)base)[slotIndex].unk10[0]) && slotIndex == 1)
+        if (!(unsigned)BSFixedString_length((char**)&((Struct_1401df750_base_el*)base)[slotIndex].modelPath[0]) && slotIndex == 1)
             slotIndex = 0;
-        slot = (TESModel*)&((Struct_1401df750_base_el*)base)[slotIndex].unk08[0];
+        slot = (TESModel*)&((Struct_1401df750_base_el*)base)[slotIndex].bipedModel[0];
     } else {
-        slot = (TESModel*)&biped->unk08;
+        slot = (TESModel*)&biped->worldModels;
     }
     return (long long)slot->GetModel();
 }
@@ -1587,9 +1587,9 @@ long long* TESForm::Construct() {
     *(long long*)&this->formFlags = 8;
     this->inGameFormFlags = 0;
 
-    if (g_pTESDataHandler != 0 && ((Struct_1401e3020_DAT_14219ded8*)g_pTESDataHandler)->unkDA8 == 0 && core4_tlsFlag5db == 0) {
+    if (g_pTESDataHandler != 0 && ((Struct_1401e3020_DAT_14219ded8*)g_pTESDataHandler)->loadingFiles == 0 && core4_tlsFlag5db == 0) {
         this->formID = TESDataHandler_GetNextID(g_pTESDataHandler);
-        TESFile* owner = (TESFile*)((Struct_1401e3020_DAT_14219ded8*)g_pTESDataHandler)->unkD58;
+        TESFile* owner = (TESFile*)((Struct_1401e3020_DAT_14219ded8*)g_pTESDataHandler)->activeFile;
         if (owner != nullptr) {
             TagScope inner(0x65);
             long long r = (long long)TESFile_GetThreadSafeParent(owner);
@@ -1600,7 +1600,7 @@ long long* TESForm::Construct() {
                 Struct_1401e3020_head* head = (Struct_1401e3020_head*)*(long long*)&this->sourceFiles.array;  // src: GUESS (medium)
                 if (head == 0)
                     goto skipStore;
-                newHead = (long long)TESFileArray_Remove((clib::BSTArray<void>*)head, (char*)*(long long*)(head->unk00 + (unsigned long long)((int)head->unk08 - 1) * 8));
+                newHead = (long long)TESFileArray_Remove((clib::BSTArray<void>*)head, (char*)*(long long*)(head->files + (unsigned long long)((int)head->fileCount - 1) * 8));
             } else {
                 char isDyn = TESFile_GetMaster(r);  // src: GUESS (medium)
                 long long cur = (long long)this->sourceFiles.array;  // src: GUESS (medium)
@@ -1763,9 +1763,9 @@ void TESForm::LoadVMData(TESFile* form) {
     TagScope_1401e6640 tag(0x18);
     if (form->currentform.formVersion > 0x11) {
         RefPtr owner;
-        Struct_1401e6640_o* o = ((Struct_1401e6640_DAT_1421a36e0*)GameVM_pInstance)->unk210;  // src: GUESS (low)
+        Struct_1401e6640_o* o = ((Struct_1401e6640_DAT_1421a36e0*)GameVM_pInstance)->virtualMachine;  // src: GUESS (low)
         if (o) {
-            _InterlockedIncrement((volatile long*)&o->unk08);
+            _InterlockedIncrement((volatile long*)&o->refCount);
             owner.p = (char*)o;
         }
         BSScript__ObjectBindPolicy* obj = (BSScript__ObjectBindPolicy*)((BSScript__IVirtualMachine*)o)->GetObjectBindPolicy1();
@@ -1783,7 +1783,7 @@ void TESForm::LoadVMData(TESFile* form) {
                 Struct_1401e6640_streamMgr* streamMgr = (Struct_1401e6640_streamMgr*)((BSScript__IVirtualMachine*)o)->GetObjectHandlePolicy1();  // src: GUESS (low)
                 Opaque_1401e6640_res* res = (Opaque_1401e6640_res*)(void*)((BSScript__IObjectHandlePolicy*)streamMgr)->GetHandleForObject((unsigned char)this->formType, (void*)this);
                 form->ReadData(buf, sz);
-                if (bBackgroundLoadVMData_General != 0 && ((Struct_1401e6640_DAT_14219ded8*)g_pTESDataHandler)->unkDA8 != 0) {
+                if (bBackgroundLoadVMData_General != 0 && ((Struct_1401e6640_DAT_14219ded8*)g_pTESDataHandler)->loadingFiles != 0) {
                     LoadTask* task = new LoadTask((long long)this->AsReference1() != 0,
                                                   (void*)buf, (char*)form, sz, (void*)res);
                     pIOManager->AddTask((void*)task);
@@ -2456,17 +2456,17 @@ void* TESForm::RaceSexMenu_FindNthEntryByByte(int slot /* src: GUESS (medium) */
     SKD_FN(140973930);
     int matchCount = 0;  // src: GUESS (medium)
     Struct_140973930_entry* result = 0;  // src: GUESS (high)
-    Struct_140973930_list* list = (Struct_140973930_list*)((char**)((Struct_140973930_this_h*)this)->unk4A8)[(long long)slot];  // src: GUESS (medium)
+    Struct_140973930_list* list = (Struct_140973930_list*)((char**)((Struct_140973930_this_h*)this)->listArray)[(long long)slot];  // src: GUESS (medium)
     if (list) {
         Struct_140973930_entries* entries = list->entries;  // src: GUESS (medium)
         if (entries) {
             unsigned int i = 0;  // src: GUESS (high)
             do {
                 // Stop once the index runs past the entry count.
-                if (i >= entries->unk10)
+                if (i >= entries->entryCount)
                     break;
-                Struct_140973930_entry* entry = (Struct_140973930_entry*)((char**)entries->unk00)[i];  // src: GUESS (medium)
-                if (entry->unk02 == byteValue) {
+                Struct_140973930_entry* entry = (Struct_140973930_entry*)((char**)entries->entries)[i];  // src: GUESS (medium)
+                if (entry->category == byteValue) {
                     if (matchCount == wantedIndex)
                         result = entry;
                     else

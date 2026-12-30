@@ -182,7 +182,7 @@ namespace {
 // Struct_1409fe3c0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409fe3c0_tls {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_1409fe3c0_tls) == 0x2A10, "Struct_1409fe3c0_tls layout");
@@ -1177,7 +1177,7 @@ long long NativeFunction1::Invoke(int* lookupKey /* src: GUESS (low) */, void* h
         result = 0;
     }
     Struct_1409fe3c0_tls* tls = (Struct_1409fe3c0_tls*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > tls->unk2A08) {
+    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > tls->initThreadEpoch) {
         crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
         if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
             BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
@@ -2456,7 +2456,7 @@ long long NativeFunction1::MarshallAndDispatch_BGSLocAlias(int* key /* src: GUES
     Opaque_140a17610_tls* tls = (Opaque_140a17610_tls*)__readgsqword(0x58);  // src: GUESS (low)
     Struct_1409fe3c0_tls* blk = (Struct_1409fe3c0_tls*)((char**)tls)[g_tls_index];  // src: GUESS (low)
     // one-time init guarded by a per-thread-slot counter; the -1 sentinel marks first run
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > blk->unk2A08) {
+    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > blk->initThreadEpoch) {
         crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
         if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
             BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
@@ -2592,7 +2592,7 @@ unsigned int NativeFunction1::MarshallAndDispatch_BGSLocation_Bool(int* arSelf /
 
     // Per-thread guard: reset the shared static pair once the guard counter hits -1.
     Struct_1409fe3c0_tls* threadLocal = (Struct_1409fe3c0_tls*)((char**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (low)
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > threadLocal->unk2A08) {
+    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > threadLocal->initThreadEpoch) {
         crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
         if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
             BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
@@ -3549,7 +3549,7 @@ char NativeFunction1::MarshallAndDispatch_Global_Float(void* arSelf /* name src:
     // TLS slot lookup for the guarded one-time init below
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
     Struct_1409fe3c0_tls* tlsBlock = (Struct_1409fe3c0_tls*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium)
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > tlsBlock->unk2A08) {
+    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > tlsBlock->initThreadEpoch) {
         crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
         if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
             BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
@@ -4290,7 +4290,7 @@ long long NativeFunction1::MarshallAndDispatch_TESObjectCELL_TESFaction(int* ctx
         ok = 0;
     // one-time init guarded by a TLS-indexed block
     Struct_1409fe3c0_tls* threadData = (Struct_1409fe3c0_tls*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > threadData->unk2A08) {
+    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > threadData->initThreadEpoch) {
         crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
         if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
             BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;

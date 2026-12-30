@@ -63,7 +63,7 @@ namespace {
 struct Struct_141437c80_self {
     char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x21FB0];
-    unsigned char unk21FB8[0x1088];     // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned char jsonWriter[0x1088];     // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char unk23040;                      // 23040
     unsigned char _pad_23041[0x7];
 };
@@ -113,18 +113,18 @@ extern "C" void* sub_141437c80(void* object /* src: GUESS (low) */, long long* s
     sessionToken.p = (void*)session[0];
     sessionToken.rc = rc;
     bnet_Request_AddSessionToken((Client*)object, sessionToken, false);
-    JsonWriter_BeginObject((char*)&self->unk21FB8);
+    JsonWriter_BeginObject((char*)&self->jsonWriter);
     void* platformName = GetPlatformName_18980(account->platform);
-    JsonWriter_WriteTextMember(&self->unk21FB8, str_scheme, platformName);
+    JsonWriter_WriteTextMember(&self->jsonWriter, str_scheme, platformName);
     void* unk10 = account->tokenBegin;
     if (account->tokenCapacity == unk10)
         unk10 = &account->tokenChars;
-    JsonWriter_WriteTextMember(&self->unk21FB8, str_token, unk10);
+    JsonWriter_WriteTextMember(&self->jsonWriter, str_token, unk10);
     if (*((char*)provider->hasLanguage)) {
         unsigned long long languageName = bnet_GetLanguageTag_Thunk(*(unsigned int*)provider);
-        JsonWriter_WriteTextMember(&self->unk21FB8, str_language, (void*)languageName);
+        JsonWriter_WriteTextMember(&self->jsonWriter, str_language, (void*)languageName);
     }
-    JsonWriter_EndObject((Q*)&self->unk21FB8);
+    JsonWriter_EndObject((Q*)&self->jsonWriter);
     Struct_141437c80_o* o = (Struct_141437c80_o*)session[1];
     if (o) {
         if (_InterlockedExchangeAdd((volatile long*)&o->useCount, -1) == 1) {

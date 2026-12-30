@@ -15,8 +15,8 @@ struct Struct_1414957e0_entry_el {
 namespace {
 // Struct_1414957e0_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414957e0_cursor {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* targetMap;                        // 00  src: GUESS (low)
+    unsigned int nextIndex;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1414957e0_cursor) == 0x10, "Struct_1414957e0_cursor layout");
@@ -49,9 +49,9 @@ extern "C" unsigned int sub_1414957e0(BSScript__ObjectTypeInfo* node /* src: GUE
         for (; entry != entryEnd; result = 1) {
             if (result != 1)
                 break;
-            char* dst = (char*)cursorPtr->unk00;  // src: GUESS (low)
-            slot = cursorPtr->unk08;
-            cursorPtr->unk08 = slot + 1;
+            char* dst = (char*)cursorPtr->targetMap;  // src: GUESS (low)
+            slot = cursorPtr->nextIndex;
+            cursorPtr->nextIndex = slot + 1;
             // InsertOrUpdate(key at dst+8, entry, &slot, &sink)
             BSScript_HashMap_u64_u32_InsertOrUpdate(dst + 8, entry, &slot, &sink);
             entry += 0x10;

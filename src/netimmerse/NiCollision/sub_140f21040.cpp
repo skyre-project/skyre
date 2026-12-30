@@ -8,7 +8,7 @@ namespace {
 // Struct_140f21040_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f21040_self {
     unsigned char _pad_0[0x118];
-    long long unk118;  // 118
+    long long children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -47,7 +47,7 @@ extern "C" int sub_140f21040(Struct_140f21040_self* self, float radius /* src: G
     if (!self->count)
         return 0;
     for (long long offset = 0;; offset += 8) {
-        long long entry = *(long long*)(offset + self->unk118);  // src: GUESS (medium)
+        long long entry = *(long long*)(offset + self->children);  // src: GUESS (medium)
         if (entry) {
             Rec rec;  // src: GUESS (medium)
             rec.p1 = src->unk08;

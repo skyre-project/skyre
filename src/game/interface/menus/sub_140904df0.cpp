@@ -13,10 +13,10 @@ struct MemoryManager;
 namespace {
 // Struct_140904df0_childArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140904df0_childArray {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140904df0_childArray) == 0x18, "Struct_140904df0_childArray layout");
 }
@@ -47,8 +47,8 @@ extern "C" StandardItemData* sub_140904df0(char* owner /* src: GUESS (medium) */
     void* fn[2];  // src: GUESS (low) allocator callback pair
     fn[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     fn[1] = childArray;
-    unsigned idx = BSTArrayBase_AddUninitialized(&childArray->unk10, fn, childArray->unk08, 8);  // src: GUESS (medium) insert index, 0xFFFFFFFF = failed
+    unsigned idx = BSTArrayBase_AddUninitialized(&childArray->count, fn, childArray->capacity, 8);  // src: GUESS (medium) insert index, 0xFFFFFFFF = failed
     if (idx != 0xFFFFFFFFu)
-        ((void**)childArray->unk00)[idx] = child;
+        ((void**)childArray->entries)[idx] = child;
     return child;  // src: GUESS (low)
 }

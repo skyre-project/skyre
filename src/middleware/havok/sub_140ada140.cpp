@@ -46,13 +46,14 @@ static_assert(sizeof(Struct_140ada140_v8) == 0x34, "Struct_140ada140_v8 layout")
 
 namespace {
 // Struct_140ada140_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkbWorld at the same offsets
 struct Struct_140ada140_a1 {
     unsigned char _pad_0[0x30];
     void* listeners;                        // 30  src: GUESS (medium)
     int listenerCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0xF4];
-    void* unk130;                       // 130
-    void* unk138;                       // 138
+    void* attachmentManager;                       // 130  src: GUESS (medium)
+    void* physicsInterface;                       // 138  src: GUESS (medium)
     unsigned char _pad_140[0x1B];
     unsigned char unk15B;  // 15B
     unsigned char _pad_15C[0x4];
@@ -89,7 +90,7 @@ extern "C" unsigned long long sub_140ada140(Struct_140ada140_a1* self, hkbCharac
         using slf_v22_t1 = char;
         slf_v22_t1& ownsOutput = *reinterpret_cast<slf_v22_t1*>(slf_v22 + 0x0 + 0x8);
         static_assert(sizeof(slf_v22_t1) <= 0x1, "splitlocal_fix: v23 overruns its retail slot");
-        hkbContext_ctor(buffer, (char*)character, (char*)self->unk138, (char*)self->unk130, 0);
+        hkbContext_ctor(buffer, (char*)character, (char*)self->physicsInterface, (char*)self->attachmentManager, 0);
         char isActive = 1;
         if (!behaviorGraph->isActive) {
             behaviorGraph->Activate(buffer);

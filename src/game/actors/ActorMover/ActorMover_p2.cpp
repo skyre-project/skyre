@@ -31,7 +31,7 @@ namespace {
 // Struct_140791750_x: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140791750_x {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -48,7 +48,7 @@ namespace {
 // Struct_140791750_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140791750_obj {
     char* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140791750_obj) == 0x10, "Struct_140791750_obj layout");
 }
@@ -431,7 +431,7 @@ unsigned char ActorMover::DidPathingFail() {
     struct RefRelease {
         char* o;  // src: GUESS (medium) (refcounted object to release)
         ~RefRelease() {
-            if (o && _InterlockedExchangeAdd((volatile long*)&((Struct_140791750_x*)o)->unk08[0], -1) == 1)
+            if (o && _InterlockedExchangeAdd((volatile long*)&((Struct_140791750_x*)o)->refCount[0], -1) == 1)
                 ((PolymorphicObject*)o)->DeletingDtor(1);
         }
     };
@@ -440,7 +440,7 @@ unsigned char ActorMover::DidPathingFail() {
     RefRelease objRef = {(char*)obj};  // src: GUESS (low)
     unsigned char flagByte = 0;  // returned flag byte, zero if no sub-interface (src: GUESS (low))
     if (obj) {
-        _InterlockedIncrement((volatile long*)&obj->unk08);
+        _InterlockedIncrement((volatile long*)&obj->refCount);
     }
     if (obj) {
         char* subIface = (char*)((IMovementControllerRegisterInterface*)obj)->GetInterface_3(IMovementQueryPathingState_TypeString);  // src: GUESS (medium) (queried sub-interface)

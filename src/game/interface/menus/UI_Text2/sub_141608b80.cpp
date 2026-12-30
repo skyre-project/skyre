@@ -8,20 +8,20 @@ namespace {
 // Struct_141608b80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141608b80_self {
     unsigned char _pad_0[0x9C];
-    int unk9C;  // 9C
+    int alignment;  // 9C  src: GUESS (low)
     unsigned char _pad_A0[0x38];
-    void* unkD8;  // D8
+    void* cachedLayout;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141608b80_self) == 0xE0, "Struct_141608b80_self layout");
 }
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 
 extern "C" void sub_141608b80(Struct_141608b80_self* self /* src: GUESS (high) */) {
-    if (self->unk9C != 2) {
-        Opaque_141608b80_held* held = (Opaque_141608b80_held*)self->unkD8;  // src: GUESS (medium)
+    if (self->alignment != 2) {
+        Opaque_141608b80_held* held = (Opaque_141608b80_held*)self->cachedLayout;  // src: GUESS (medium)
         if (held)
             GRefCountNTSImpl_Release(held);
-        self->unkD8 = 0;
-        self->unk9C = 2;
+        self->cachedLayout = 0;
+        self->alignment = 2;
     }
 }

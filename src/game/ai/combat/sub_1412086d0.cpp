@@ -18,7 +18,7 @@
 namespace {
 // Struct_1412086d0_unk28_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412086d0_unk28_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char vertexIndices[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1412086d0_unk28_el) == 0x10, "Struct_1412086d0_unk28_el layout");
@@ -92,7 +92,7 @@ extern "C" char sub_1412086d0(BSPathBuilder* self, Struct_141207fd0* queryPos /*
         float a[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (low) edge point A
         float b[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (low) edge point B
         BSNavmesh_GetEdgeVertices_df7f0((char*)nav, tri, edge, a, b);
-        const unsigned short* e = (const unsigned short*)((Struct_1412086d0_unk28_el*)nav->triangles)[(unsigned long long)tri].unk00;  // src: GUESS (medium) triangle indices
+        const unsigned short* e = (const unsigned short*)((Struct_1412086d0_unk28_el*)nav->triangles)[(unsigned long long)tri].vertexIndices;  // src: GUESS (medium) triangle indices
         const float* vertexA = Vtx((char*)nav, e[0]);  // src: GUESS (medium)
         const float* vertexB = Vtx((char*)nav, e[1]);  // src: GUESS (medium)
         const float* vertexC = Vtx((char*)nav, e[2]);  // src: GUESS (medium)
@@ -153,7 +153,7 @@ extern "C" char sub_1412086d0(BSPathBuilder* self, Struct_141207fd0* queryPos /*
         return 0;
     }
     IPathBuilderTracker_Message(self->GetNullPathTracker(), "Found valid portal");
-    const unsigned short* e = (const unsigned short*)((Struct_1412086d0_unk28_el*)nav->triangles)[(unsigned long long)(unsigned short)found].unk00;  // src: GUESS (medium)
+    const unsigned short* e = (const unsigned short*)((Struct_1412086d0_unk28_el*)nav->triangles)[(unsigned long long)(unsigned short)found].vertexIndices;  // src: GUESS (medium)
     float p[3];  // src: GUESS (medium) point built from the chosen triangle
     const float* vertexA = Vtx((char*)nav, e[0]);  // src: GUESS (medium)
     p[0] = vertexA[0];

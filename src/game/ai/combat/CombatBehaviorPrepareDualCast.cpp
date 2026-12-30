@@ -35,8 +35,8 @@ namespace {
 // Struct_1408b5a10_ctx_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b5a10_ctx_tls6a0 {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x30];         // 128  src: SHAPE (embedded object: address only)
-    char* unk158;                       // 158
+    unsigned char currentNodeRef[0x30];         // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    char* controller;                       // 158  src: GUESS (low)
 };
 }
 // Opaque_1408b5a10_combatCtx: an object the code only passes on; src: SHAPE (class not known)
@@ -47,7 +47,7 @@ struct Struct_1408b5a10_dialogueState {
     unsigned char _pad_0[0x28];
     unsigned int speakerHandle;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int useActorPointers;  // C8  src: GUESS (low) (field of CombatThreadContext)
     unsigned char _pad_CC[0x4];
     void* speakerRef;  // D0  src: GUESS (low)
 };
@@ -109,7 +109,7 @@ void CombatBehaviorPrepareDualCast::Update() {
         return;
     }
 
-    Pair128 actorPair = *(Pair128*)((Struct_1408b5a10_ctx_tls6a0*)ctx_tls6a0)->unk128;  // src: GUESS (low)
+    Pair128 actorPair = *(Pair128*)((Struct_1408b5a10_ctx_tls6a0*)ctx_tls6a0)->currentNodeRef;  // src: GUESS (low)
     CombatBehaviorTreeNode* actorRef = (CombatBehaviorTreeNode*)(actorPair.base ? (*actorPair.base + actorPair.offset) : nullptr);  // src: GUESS (low)
 
     if (!CombatBehaviorContextMagic_CheckDualCastSpells((char*)actorRef)) {
@@ -119,10 +119,10 @@ void CombatBehaviorPrepareDualCast::Update() {
         return;
     }
 
-    Struct_1408b5a10_dialogueState* dialogueState = (Struct_1408b5a10_dialogueState*)*(char**)(((Struct_1408b5a10_ctx_tls6a0*)ctx_tls6a0)->unk158 + 0x20);  // src: GUESS (low)
+    Struct_1408b5a10_dialogueState* dialogueState = (Struct_1408b5a10_dialogueState*)*(char**)(((Struct_1408b5a10_ctx_tls6a0*)ctx_tls6a0)->controller + 0x20);  // src: GUESS (low)
     Actor* speakerRef;  // src: GUESS (medium) [retyped speakerRef -> Actor: GUESS (confidence: medium), read off the code]
     unsigned speakerHandle;  // src: GUESS (medium)
-    if (dialogueState->unkC8 != 0) {
+    if (dialogueState->useActorPointers != 0) {
         speakerRef = (Actor*)dialogueState->speakerRef;
         speakerHandle = 0;
     } else {

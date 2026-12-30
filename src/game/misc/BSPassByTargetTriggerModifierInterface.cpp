@@ -13,7 +13,7 @@ namespace {
 // Struct_1407dbaa0_holder: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407dbaa0_holder {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* behaviorGraph;  // 58  src: GUESS (low)
 };
 }
 
@@ -21,7 +21,7 @@ namespace {
 // Struct_1407dbba0_arContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407dbba0_arContext {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* behaviorGraph;  // 58  src: GUESS (low)
 };
 }
 
@@ -29,7 +29,7 @@ namespace {
 // Struct_1407dbba0_target_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407dbba0_target_2 {
     unsigned char _pad_0[0xC0];
-    unsigned char unkC0[0x8];  // C0  src: SHAPE (embedded object: address only)
+    unsigned char movementState[0x8];  // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407dbba0_target_2) == 0xC8, "Struct_1407dbba0_target_2 layout");
 }
@@ -38,8 +38,8 @@ namespace {
 // Struct_1407dbaa0_mounterRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407dbaa0_mounterRef {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407dbaa0_mounterRef) == 0x30, "Struct_1407dbaa0_mounterRef layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_1407dbba0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407dbba0_target {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407dbba0_target) == 0x1B, "Struct_1407dbba0_target layout");
 }
@@ -121,7 +121,7 @@ BSPassByTargetTriggerModifierInterface* BSPassByTargetTriggerModifierInterface::
 unsigned int BSPassByTargetTriggerModifierInterface::GetEnabledImpl(void** holder /* src: GUESS (low) */) {
     SKD_FN(1407dbaa0);
     bool isDifferent = true;  // src: GUESS (medium) cleared only when the mounter is not the global
-    Struct_1407dbaa0_nodeA* nodeA = (Struct_1407dbaa0_nodeA*)((Struct_1407dbaa0_holder*)(*holder))->unk58;  // src: GUESS (low)
+    Struct_1407dbaa0_nodeA* nodeA = (Struct_1407dbaa0_nodeA*)((Struct_1407dbaa0_holder*)(*holder))->behaviorGraph;  // src: GUESS (low)
     if (nodeA) {
         Struct_1407dbaa0_nodeB* nodeB = nodeA->nodeB;  // src: GUESS (low)
         if (nodeB) {
@@ -137,8 +137,8 @@ unsigned int BSPassByTargetTriggerModifierInterface::GetEnabledImpl(void** holde
                     isDifferent = (mountedBy != g_pPlayer);
             }
             if (mounterRef) {
-                char* refCtl = (char*)((Struct_1407dbaa0_mounterRef*)mounterRef)->unk20;  // src: GUESS (low) refcount control block
-                long oldCount = _InterlockedExchangeAdd((volatile long*)((Struct_1407dbaa0_mounterRef*)mounterRef)->unk28, -1);  // src: GUESS (high)
+                char* refCtl = (char*)((Struct_1407dbaa0_mounterRef*)mounterRef)->handleRefObject;  // src: GUESS (low) refcount control block
+                long oldCount = _InterlockedExchangeAdd((volatile long*)((Struct_1407dbaa0_mounterRef*)mounterRef)->refCount, -1);  // src: GUESS (high)
                 if ((((unsigned)(oldCount - 1)) & 0x3FF) == 0)
                     ((NiRefObject*)refCtl)->DeleteThis();
             }
@@ -174,17 +174,17 @@ void BSPassByTargetTriggerModifierInterface::GetMovementDirectionImpl(void** arC
         float f[3];
     } pointOut;
     unsigned& zWord = *(unsigned*)&pointOut.f[2];  // src: GUESS (low)
-    Struct_1407dbba0_ownerRoot* ownerRoot = (Struct_1407dbba0_ownerRoot*)((Struct_1407dbba0_arContext*)(*arContext))->unk58;  // src: GUESS (low)
+    Struct_1407dbba0_ownerRoot* ownerRoot = (Struct_1407dbba0_ownerRoot*)((Struct_1407dbba0_arContext*)(*arContext))->behaviorGraph;  // src: GUESS (low)
     if (ownerRoot) {
         Struct_1407dbaa0_nodeB* ownerBase = ownerRoot->ownerBase;  // src: GUESS (low)
         if (ownerBase) {
             Struct_1407dbba0_target* target = (Struct_1407dbba0_target*)ownerBase->actor;  // src: GUESS (low)
             if (target) {
-                if (target->unk1A == 0x3E) {
+                if (target->formType == 0x3E) {
                     pointOut.q = 0;
                     zWord = 0;
                     // sub_1411d5f80 is Actor::PrepareSweepTest; it fills the 0xc point at pointOut
-                    IMovementState_GetDirectionVector(((Struct_1407dbba0_target_2*)target)->unkC0, &pointOut, 0);  // src: GUESS (low)
+                    IMovementState_GetDirectionVector(((Struct_1407dbba0_target_2*)target)->movementState, &pointOut, 0);  // src: GUESS (low)
                     float x = pointOut.f[0];  // src: GUESS (medium)
                     float y = pointOut.f[1];  // src: GUESS (medium)
                     float z = *(float*)&zWord;  // src: GUESS (medium)

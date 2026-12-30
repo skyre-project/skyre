@@ -16,9 +16,9 @@
 namespace {
 // Struct_1402629c0_fieldBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402629c0_fieldBase {
-    unsigned int unk00;  // 00
+    unsigned int fadeDistRadiusScale;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char sprites[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402629c0_fieldBase) == 0x10, "Struct_1402629c0_fieldBase layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1402629c0_spritesArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402629c0_spritesArray {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402629c0_spritesArray) == 0x18, "Struct_1402629c0_spritesArray layout");
 }
@@ -148,18 +148,18 @@ BGSLensFlare* BGSLensFlare::Construct() {
         this->TESForm::Construct();
         Struct_1402629c0_fieldBase* fieldBase = (Struct_1402629c0_fieldBase*)&this->fadeDistRadiusScale;  // fadeDistRadiusScale / colorInfluence block (src: GUESS (low))
         char* volatile hold = (char*)fieldBase;  // volatile keeps this temp store in place (src: GUESS (low))
-        Struct_1402629c0_spritesArray* spritesArray = (Struct_1402629c0_spritesArray*)&fieldBase->unk08;  // sprites BSTArray at 0x28  // src: GUESS (medium)
+        Struct_1402629c0_spritesArray* spritesArray = (Struct_1402629c0_spritesArray*)&fieldBase->sprites;  // sprites BSTArray at 0x28  // src: GUESS (medium)
         hold = (char*)spritesArray;
         BSTArrayHeapAllocator_ctor((char*)spritesArray);
-        BSTArrayBase_ctor((char*)&spritesArray->unk10);
+        BSTArrayBase_ctor((char*)&spritesArray->count);
         Struct_1402629c0_fn ctorArgs;  // src: GUESS (low)
         ctorArgs.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         ctorArgs.owner = spritesArray;
-        BSTArrayBase_InitialReserve(&spritesArray->unk10, (void***)&ctorArgs, 0x14, 8);
+        BSTArrayBase_InitialReserve(&spritesArray->count, (void***)&ctorArgs, 0x14, 8);
         *(void**)this = BGSLensFlare_vftable;
         this->formType = 0x87;
         *(unsigned int*)&this->colorInfluence = 0;
-        fieldBase->unk00 = 0x3F800000u;
+        fieldBase->fadeDistRadiusScale = 0x3F800000u;
     } catch (...) {
         throw;
     }

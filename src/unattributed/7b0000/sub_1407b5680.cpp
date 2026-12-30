@@ -11,9 +11,9 @@ namespace {
 // Struct_1407b5680_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b5680_self_2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char pendingAdd[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pendingRemove[0x18];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b5680_self_2) == 0x50, "Struct_1407b5680_self_2 layout");
 }
@@ -78,15 +78,15 @@ __forceinline void EraseOne(Arr* c /* src: GUESS (medium) */, unsigned idx /* sr
 }
 extern "C" void sub_1407b5680(Struct_1407b5680_self* self /* src: GUESS (high) */, BSTEventSink* listener /* src: GUESS (medium) */) {
     if (!listener) return;
-    LockGuard guard((char*)((Struct_1407b5680_self_2*)self)->unk48);  // src: GUESS (high) -- RAII recursive-lock release
+    LockGuard guard((char*)((Struct_1407b5680_self_2*)self)->lock);  // src: GUESS (high) -- RAII recursive-lock release
     if (self->notifying) {
-        Arr* pendingRemove = (Arr*)((Struct_1407b5680_self_2*)self)->unk30;  // src: GUESS (medium) -- queue used while iterating
+        Arr* pendingRemove = (Arr*)((Struct_1407b5680_self_2*)self)->pendingRemove;  // src: GUESS (medium) -- queue used while iterating
         if (Find(pendingRemove, listener) == 0xFFFFFFFFu) BSTArray_Push_35af0(pendingRemove, &listener);
     } else {
         unsigned idx = Find((Arr*)self, listener);  // src: GUESS (medium) -- index in active list
         if (idx != 0xFFFFFFFFu) sub_1407b4cb0(self, idx, 1);
     }
-    Arr* pendingAdd = (Arr*)((Struct_1407b5680_self_2*)self)->unk18;  // src: GUESS (medium) -- pending-add list
+    Arr* pendingAdd = (Arr*)((Struct_1407b5680_self_2*)self)->pendingAdd;  // src: GUESS (medium) -- pending-add list
     unsigned idx = Find(pendingAdd, listener);  // src: GUESS (medium) -- index in pending-add list
     if (idx != 0xFFFFFFFFu) EraseOne(pendingAdd, idx);
 }

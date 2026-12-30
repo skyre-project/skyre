@@ -18,7 +18,7 @@ struct Struct_1410edeb0_v1 {
     unsigned char _pad_0[0x150];
     char* unk150;  // 150
     unsigned char _pad_158[0x48];
-    unsigned char unk1A0[0x8];  // 1A0  src: SHAPE (embedded object: address only)
+    unsigned char centerOfMass[0x8];  // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410edeb0_v1) == 0x1A8, "Struct_1410edeb0_v1 layout");
 }
@@ -29,7 +29,7 @@ extern "C" void hkpEntity_Activate(char* self);  // 140b4aff0
 extern "C" void sub_1410edeb0(hkLiquidAction* self, hkStepInfo* arg) {
     Struct_1410edeb0_v1* entityRec = (Struct_1410edeb0_v1*)self->entity;
     float f = arg->deltaTime;
-    __m128 posVec = _mm_loadu_ps((float*)&entityRec->unk1A0);
+    __m128 posVec = _mm_loadu_ps((float*)&entityRec->centerOfMass);
     hkpEntity_Activate((char*)entityRec);
     (*(void (**)(void*, float, void*, void*))(entityRec->unk150 + 0xb0))(&entityRec->unk150, f, ((Struct_1410edeb0_self*)self)->unk40, &posVec);
 }

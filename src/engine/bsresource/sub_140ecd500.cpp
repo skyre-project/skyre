@@ -11,7 +11,7 @@ namespace {
 // Struct_140ecd500_buckets: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ecd500_buckets {
     unsigned char _pad_0[0xC0];
-    unsigned int unkC0;  // C0
+    unsigned int currentIndex;  // C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ecd500_buckets) == 0xC4, "Struct_140ecd500_buckets layout");
 }
@@ -27,14 +27,14 @@ static_assert(sizeof(Struct_140ecd500_buckets_a_e10) == 0x8, "Struct_140ecd500_b
 // Struct_140ecd500_buckets_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_140ecd500_buckets_a {
     unsigned char _pad_0[0x10];
-    Struct_140ecd500_buckets_a_e10 unk10[1];  // 10
+    Struct_140ecd500_buckets_a_e10 tails[1];  // 10  src: GUESS (medium)
 };
 }
 
 extern "C" void sub_140ecd500(char* self, BSResource__IEntryDB__PostFlushNotify* node /* src: GUESS (medium) */, int bias /* src: GUESS (low) */) {
     Struct_140ecd500_buckets* buckets = (Struct_140ecd500_buckets*)(self + 8);  // src: GUESS (high) (array of 8 slots at +8)
     node->state = 0;
-    unsigned long long bucketOff = 3ull * ((buckets->unkC0 + bias) & 7);  // src: GUESS (medium) (scaled slot index)
+    unsigned long long bucketOff = 3ull * ((buckets->currentIndex + bias) & 7);  // src: GUESS (medium) (scaled slot index)
     volatile long* bucketLock = (volatile long*)(&((unsigned long long*)buckets)[bucketOff]);  // src: GUESS (high) (lock dword of slot)
     if (_InterlockedCompareExchange(bucketLock, 1, 0) != 0) {
         do {
@@ -42,7 +42,7 @@ extern "C" void sub_140ecd500(char* self, BSResource__IEntryDB__PostFlushNotify*
         } while (_InterlockedCompareExchange(bucketLock, 1, 0) != 0);
     }
     _mm_mfence();
-    char*** tailLink = (char***)((Struct_140ecd500_buckets_a*)buckets)->unk10[bucketOff].unk00;  // src: GUESS (high) (tail-link ptr of slot)
+    char*** tailLink = (char***)((Struct_140ecd500_buckets_a*)buckets)->tails[bucketOff].unk00;  // src: GUESS (high) (tail-link ptr of slot)
     **tailLink = (char*)node;
     *tailLink = (char**)&node->next;
     *bucketLock = 0;

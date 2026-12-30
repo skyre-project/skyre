@@ -229,7 +229,7 @@ namespace {
 // Struct_140855b90_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140855b90_target {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140855b90_target) == 0xC0, "Struct_140855b90_target layout");
 }
@@ -239,9 +239,9 @@ struct Struct_140855b90_child {
     unsigned char _pad_0[0x28];
     int handleId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    int unkC8;  // C8
+    int cacheCount;  // C8  src: GUESS (low) (field of CombatController)
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* cachedAttacker;  // D0  src: GUESS (low) (field of CombatController)
 };
 static_assert(sizeof(Struct_140855b90_child) == 0xD8, "Struct_140855b90_child layout");
 }
@@ -467,7 +467,7 @@ namespace {
 struct Struct_140856ce0_target {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0xC4];
-    unsigned int unkC8;  // C8
+    unsigned int actorState;  // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140856ce0_target) == 0xCC, "Struct_140856ce0_target layout");
 }
@@ -790,8 +790,8 @@ namespace {
 // Struct_140856ac0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140856ac0_refObj {
     unsigned char _pad_0[0x20];
-    Struct_140856ac0_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_140856ac0_unk20* handleRefObject;      // 20  src: GUESS (low)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140856ac0_refObj) == 0x30, "Struct_140856ac0_refObj layout");
 }
@@ -874,8 +874,8 @@ __int64 CombatState::DoInitialUpdate() {
     char* resolved = 0;  // src: GUESS (medium)
     RefGuard guard;  // src: GUESS (low)
     guard.refBlock = 0;
-    if (child->unkC8) {
-        target = (Struct_140855b90_target*)child->unkD0;
+    if (child->cacheCount) {
+        target = (Struct_140855b90_target*)child->cachedAttacker;
         handleId = 0;
     } else {
         handleId = child->handleId;
@@ -887,7 +887,7 @@ __int64 CombatState::DoInitialUpdate() {
         target = (Struct_140855b90_target*)resolved;
     }
     CombatState_Update(self);
-    float queryValue = ((ActorValueOwner*)&target->unkB8)->GetActorValue(1);  // src: GUESS (medium) [retyped target -> ActorValueOwner: GUESS (confidence: medium), read off the code]
+    float queryValue = ((ActorValueOwner*)&target->actorValueOwner)->GetActorValue(1);  // src: GUESS (medium) [retyped target -> ActorValueOwner: GUESS (confidence: medium), read off the code]
     unsigned result = (unsigned)(int)queryValue;  // src: GUESS (medium)
     self->unk6C = result;
     self->unk6D = result;
@@ -1226,7 +1226,7 @@ unsigned int CombatState::CheckShouldFlee() {
     }
     RefRelease guard(ref);  // src: GUESS (low)
     bool passes;  // src: GUESS (medium) final comparison result
-    if ((target->unkC8 & 0x1e00000) == 0xe00000 ||
+    if ((target->actorState & 0x1e00000) == 0xe00000 ||
         ((TESObjectREFR*)target)->IsChild()) {
         passes = true;
     } else {
@@ -1701,8 +1701,8 @@ void CombatState::UpdateCombatStrength() {
     float cachedB = Actor_CalculateCombatStrength((Actor*)target, cachedA);  // src: GUESS (low)
     (self->unk74) = cachedB;
     if (refObj) {
-        long oldRefCount = _InterlockedExchangeAdd((volatile long*)&refObj->unk28, -1);  // src: GUESS (medium)
+        long oldRefCount = _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);  // src: GUESS (medium)
         if (((oldRefCount - 1) & 0x3FF) == 0)
-            ((NiRefObject*)&refObj->unk20)->DeleteThis();
+            ((NiRefObject*)&refObj->handleRefObject)->DeleteThis();
     }
 }

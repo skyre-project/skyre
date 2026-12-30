@@ -7,9 +7,9 @@ namespace {
 // Struct_140614dc0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140614dc0_self {
     unsigned char _pad_0[0x3C];
-    unsigned int unk3C;  // 3C
+    unsigned int capacity;  // 3C  src: GUESS (medium)
     unsigned char _pad_40[0x8];
-    void* unk48;  // 48
+    void* sentinel;  // 48  src: GUESS (medium)
     unsigned char _pad_50[0x8];
     void* buckets;  // 58  src: GUESS (low)
 };
@@ -19,8 +19,8 @@ static_assert(sizeof(Struct_140614dc0_self) == 0x60, "Struct_140614dc0_self layo
 namespace {
 // Struct_140614dc0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140614dc0_entry {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int key;                 // 00  src: GUESS (medium)
+    unsigned int mappedID;                 // 04  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140614dc0_entry) == 0x10, "Struct_140614dc0_entry layout");
@@ -38,13 +38,13 @@ extern "C" unsigned int sub_140614dc0(Struct_140614dc0_self* self /* src: GUESS 
     char* buckets = (char*)self->buckets;  // src: GUESS (medium) bucket array
     if (!buckets)
         return 0;
-    Struct_140614dc0_entry* entry = &((Struct_140614dc0_entry*)buckets)[(unsigned long long)(hash & (self->unk3C - 1))];  // src: GUESS (medium) bucket entry
+    Struct_140614dc0_entry* entry = &((Struct_140614dc0_entry*)buckets)[(unsigned long long)(hash & (self->capacity - 1))];  // src: GUESS (medium) bucket entry
     if (!entry->next)
         return 0;
-    while (entry->unk00 != formId) {
+    while (entry->key != formId) {
         entry = (Struct_140614dc0_entry*)entry->next;
-        if ((char*)entry == (char*)self->unk48)
+        if ((char*)entry == (char*)self->sentinel)
             return 0;
     }
-    return entry->unk04;
+    return entry->mappedID;
 }

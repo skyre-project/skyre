@@ -7,8 +7,8 @@
 namespace {
 // Struct_140b27a20_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b27a20_v6 {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
+    unsigned char leadingChar;                // 00  src: GUESS (medium)
+    unsigned char restOfPattern;                // 01  src: GUESS (medium)
     unsigned char _pad_2[0x6];
 };
 static_assert(sizeof(Struct_140b27a20_v6) == 0x8, "Struct_140b27a20_v6 layout");
@@ -22,9 +22,9 @@ extern "C" int sub_140b27a20(hkbClosestLocalFrameCollector* self, hkLocalFrame* 
     Struct_140b27a20_v6* unk80 = (Struct_140b27a20_v6*)self->namePattern;
     char* groupName = (char*)unk00;
     if (unk80) {
-        unk00 = unk80->unk00;
+        unk00 = unk80->leadingChar;
         if ((unsigned char)unk00) {
-            if ((unsigned char)unk00 != 0x2A || unk80->unk01) {
+            if ((unsigned char)unk00 != 0x2A || unk80->restOfPattern) {
                 if (!groupName)
                     return unk00;
                 int patternLength = hkString_strLen((char*)unk80);
@@ -35,8 +35,8 @@ extern "C" int sub_140b27a20(hkbClosestLocalFrameCollector* self, hkLocalFrame* 
                     if ((int)unk00 < savedLength - 1)
                         return unk00;
                     Struct_140b27a20_v6* pattern = (Struct_140b27a20_v6*)self->namePattern;
-                    if (pattern->unk00 == 0x2A)
-                        unk00 = hkString_strCmp(groupName + ((int)unk00 - savedLength + 1), (char*)&pattern->unk01);
+                    if (pattern->leadingChar == 0x2A)
+                        unk00 = hkString_strCmp(groupName + ((int)unk00 - savedLength + 1), (char*)&pattern->restOfPattern);
                     else
                         unk00 = ((int (*)(char*, char*, int))hkString_strNcmp)(groupName, (char*)pattern, savedLength - 1);
                 } else {

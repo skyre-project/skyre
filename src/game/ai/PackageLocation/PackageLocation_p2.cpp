@@ -17,7 +17,7 @@ namespace {
 // Struct_1404a33a0_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404a33a0_src {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
+    unsigned int locationData;                 // 04  src: GUESS (medium)
     unsigned int rad;                 // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404a33a0_src) == 0xC, "Struct_1404a33a0_src layout");
@@ -47,7 +47,7 @@ PackageLocation* PackageLocation::Construct(const char* src /* src: GUESS (mediu
 
     switch (type) {
     case 1:
-        *(uint64_t*)this->data = source->unk04;
+        *(uint64_t*)this->data = source->locationData;
         this->rad = 0;
         break;
     case 0:
@@ -55,11 +55,11 @@ PackageLocation* PackageLocation::Construct(const char* src /* src: GUESS (mediu
     case 8:
     case 9:
     case 10:
-        *(uint32_t*)this->data = source->unk04;
+        *(uint32_t*)this->data = source->locationData;
         break;
     case 4:
     case 6:
-        *(uint64_t*)this->data = source->unk04;
+        *(uint64_t*)this->data = source->locationData;
         break;
     case 2:
     case 3:
@@ -67,7 +67,7 @@ PackageLocation* PackageLocation::Construct(const char* src /* src: GUESS (mediu
         *(uint64_t*)this->data = 0;
         break;
     case 11:
-        *(uint8_t*)this->data = (uint8_t)source->unk04;
+        *(uint8_t*)this->data = (uint8_t)source->locationData;
         break;
     }
 

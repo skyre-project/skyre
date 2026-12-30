@@ -27,7 +27,7 @@ namespace {
 // Struct_140d0a930_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0a930_v5 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d0a930_v5) == 0x18, "Struct_140d0a930_v5 layout");
@@ -36,8 +36,8 @@ static_assert(sizeof(Struct_140d0a930_v5) == 0x18, "Struct_140d0a930_v5 layout")
 namespace {
 // Struct_140d0a930_rbx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d0a930_rbx {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* chars;                        // 00  src: GUESS (medium)
+    void* lowercaseNode;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0a930_rbx) == 0x10, "Struct_140d0a930_rbx layout");
 }
@@ -50,9 +50,9 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d0a930(long long* self) {
     Struct_140d0a930_rbx* rbx = (Struct_140d0a930_rbx*)*self;
-    if (rbx->unk08 == nullptr) {
+    if (rbx->lowercaseNode == nullptr) {
         unsigned long long sourceText, lowerCopy;
-        void** r = GString_ctor_fc860((void**)&sourceText, (const char*)rbx->unk00);
+        void** r = GString_ctor_fc860((void**)&sourceText, (const char*)rbx->chars);
         GString_ToLower((unsigned long long*)r, &lowerCopy);
         if (_InterlockedExchangeAdd(&((GString__DataDesc*)(sourceText & ~3ULL))->RefCount, -1) == 1)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(sourceText & ~3ULL));
@@ -70,9 +70,9 @@ extern "C" void sub_140d0a930(long long* self) {
         }
         void* emptyStringNode = (void*)rsi->pEmptyStringNode;
         if (unk40 != emptyStringNode) {
-            rbx->unk08 = unk40;
+            rbx->lowercaseNode = unk40;
             if (unk40 != (void*)rbx)
-                ++unk40->unk10;
+                ++unk40->refCount;
         }
         if (_InterlockedExchangeAdd(&((GString__DataDesc*)(lowerCopy & ~3ULL))->RefCount, -1) - 1 == 0)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(lowerCopy & ~3ULL));

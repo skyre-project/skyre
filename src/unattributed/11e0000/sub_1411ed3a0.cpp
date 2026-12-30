@@ -9,13 +9,13 @@ namespace {
 // Struct_1411ed3a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411ed3a0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* innerNodes;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int nodeCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0xC];
     void* slots;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
-    unsigned int unk38;  // 38
+    unsigned int slotCount;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_1411ed3a0_self) == 0x40, "Struct_1411ed3a0_self layout");
@@ -59,18 +59,18 @@ struct InnerNode {
 
 extern "C" void sub_1411ed3a0(Struct_1411ed3a0_self* self /* src: GUESS (medium) */) {
     // first loop: destroy each InnerNode in the first array, then free its heap block
-    for (uint32_t i = 0; i < self->unk18; ++i) {  // src: GUESS (medium)
-        u64* slots = (u64*)self->unk08;  // src: GUESS (low)
+    for (uint32_t i = 0; i < self->nodeCount; ++i) {  // src: GUESS (medium)
+        u64* slots = (u64*)self->innerNodes;  // src: GUESS (low)
         InnerNode* node = (InnerNode*)slots[i];  // src: GUESS (medium)
         node->~InnerNode();
-        u64* slotsAgain = (u64*)self->unk08;  // src: GUESS (low)
+        u64* slotsAgain = (u64*)self->innerNodes;  // src: GUESS (low)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
         heap->Deallocate(slotsAgain[i]);
     }
     // second loop: free each raw pointer in the second array
-    for (uint32_t j = 0; j < self->unk38; ++j) {  // src: GUESS (medium)
+    for (uint32_t j = 0; j < self->slotCount; ++j) {  // src: GUESS (medium)
         u64* rawSlots = (u64*)self->slots;  // src: GUESS (low)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

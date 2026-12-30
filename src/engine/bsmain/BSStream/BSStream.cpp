@@ -29,7 +29,7 @@ namespace {
 // Struct_140fd2050_o: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fd2050_o {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd2050_o) == 0x18, "Struct_140fd2050_o layout");
 }
@@ -41,8 +41,8 @@ struct Opaque_140fd2050_key;
 namespace {
 // Struct_140fd2050_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fd2050_e {
-    long long unk00;                    // 00
-    void* unk08;                        // 08
+    long long isSkipped;                    // 00  src: GUESS (low)
+    void* key;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd2050_e) == 0x18, "Struct_140fd2050_e layout");
@@ -537,7 +537,7 @@ char BSStream::LoadStream_140fd2050() {
                 if (this->backgroundLoadStatus == 2)
                     return 0;
                 Obj* o /* src: GUESS (medium) */ = ((Obj*)this->objects.data[i]);
-                if (!o || !IsNiObjectNET_140fd2050(o) || !this->FindObjectByName((char*)((Struct_140fd2050_o*)o)->unk10))
+                if (!o || !IsNiObjectNET_140fd2050(o) || !this->FindObjectByName((char*)((Struct_140fd2050_o*)o)->name))
                     ((ObjFn)(*(const NiObject_vtbl**)o)->LinkObject)(o, this);  // class: GUESS (confidence: medium) (read, not recorded)
                 i = ++this->link;
             } while (i < count);
@@ -552,7 +552,7 @@ char BSStream::LoadStream_140fd2050() {
                 bool skip /* src: GUESS (medium) */ = false;
                 if (o && IsNiObjectNET_140fd2050(o)) {
                     Struct_140fd2050* set /* src: GUESS (low) */ = this->objectRefMap;
-                    const Opaque_140fd2050_key* key /* src: GUESS (low) */ = (Opaque_140fd2050_key*)(set ? ((Struct_140fd2050_o*)o)->unk10 : 0);
+                    const Opaque_140fd2050_key* key /* src: GUESS (low) */ = (Opaque_140fd2050_key*)(set ? ((Struct_140fd2050_o*)o)->name : 0);
                     if (key) {
                         unsigned h /* src: GUESS (low) */;
                         BSCRC32_GenerateCRC_e2240(&h, key, 0);
@@ -560,12 +560,12 @@ char BSStream::LoadStream_140fd2050() {
                         if (tab) {
                             Struct_140fd2050_e* e /* src: GUESS (low) */ = &((Struct_140fd2050_e*)tab)[(h & (set->bucketCount - 1))];
                             if (e->next) {
-                                while ((const void*)e->unk08 != key) {
+                                while ((const void*)e->key != key) {
                                     e = (Struct_140fd2050_e*)e->next;
                                     if ((char*)e == (char*)set->unk18)
                                         goto notFound;
                                 }
-                                skip = e->unk00 != 0;
+                                skip = e->isSkipped != 0;
                             }
                         }
                     }

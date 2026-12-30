@@ -8,7 +8,7 @@ namespace {
 // Struct_140dc25f0_stringContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dc25f0_stringContext {
     unsigned char _pad_0[0x4F8];
-    char* unk4F8;  // 4F8
+    char* stringManager;  // 4F8  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_140dc25f0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc25f0_v9 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc25f0_v9) == 0x14, "Struct_140dc25f0_v9 layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_140dc25f0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc25f0_v4 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dc25f0_v4) == 0x18, "Struct_140dc25f0_v4 layout");
@@ -61,11 +61,11 @@ extern "C" void** sub_140dc25f0(GVClass_141a36470* self, void** stringContext) {
     *(void**)self = DAT_141a36470;
     propertyFlags = 0;
     self->unk20 = DAT_141a364f8;
-    constStringNode = (Struct_140dc25f0_v9*)GASStringManager_CreateConstStringNode(((Struct_140dc25f0_stringContext*)(*stringContext))->unk4F8, "available", 9, 0);
-    ++constStringNode->unk10;
+    constStringNode = (Struct_140dc25f0_v9*)GASStringManager_CreateConstStringNode(((Struct_140dc25f0_stringContext*)(*stringContext))->stringManager, "available", 9, 0);
+    ++constStringNode->refCount;
     (*(void (**)(void*, void*, void*, char*, char*))((Struct_140dc25f0_unk20*)self->unk20)->unk50)(&self->unk20, stringContext, &constStringNode, buffer, &propertyFlags);
     Struct_140dc25f0_v4* stringNodeRef = (Struct_140dc25f0_v4*)constStringNode;
-    if ((stringNodeRef->unk10)-- == 1)
+    if ((stringNodeRef->refCount)-- == 1)
         GASStringNode_ReleaseNode((Obj*)stringNodeRef);
     GASValue_dtor(buffer);
     GASNameFunction_AddConstMembers(&self->unk20, (long long*)stringContext, (long long*)DAT_141a36140, 7);

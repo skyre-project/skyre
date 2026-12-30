@@ -12,7 +12,7 @@ namespace {
 // Struct_1410b2870_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b2870_inner {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char shapeContainer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b2870_inner) == 0x28, "Struct_1410b2870_inner layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_1410b2870_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b2870_a2 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* referencedObject;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b2870_a2) == 0x18, "Struct_1410b2870_a2 layout");
 }
@@ -87,14 +87,14 @@ bhkMoppBvTreeShape* bhkMoppBvTreeShape::Construct(void* sourceData /* src: GUESS
         cd.f0 = 0;
         cd.f10 = nullptr;
         cd.f18 = kFloat_1_copy10;
-        cd.f8 = ((Struct_1410b2870_a2*)sourceData)->unk10;
+        cd.f8 = ((Struct_1410b2870_a2*)sourceData)->referencedObject;
 
         char buf[0x30];
         hkpMoppCompilerInput_ctor(buf);
         buf[0x1e] = buildFlag;
 
-        Struct_1410b2870_inner* inner = (Struct_1410b2870_inner*)*(char**)&((Struct_1410b2870_a2*)sourceData)->unk10;
-        void* moppInput = inner ? (char*)&inner->unk20 : nullptr;
+        Struct_1410b2870_inner* inner = (Struct_1410b2870_inner*)*(char**)&((Struct_1410b2870_a2*)sourceData)->referencedObject;
+        void* moppInput = inner ? (char*)&inner->shapeContainer : nullptr;
         cd.f10 = hkpMoppUtility_buildCode(moppInput, buf, nullptr);
 
         ((void (*)(void*, CreateData*))(*(bhkShape_vtbl**)(self_))->Init)(this, &cd);

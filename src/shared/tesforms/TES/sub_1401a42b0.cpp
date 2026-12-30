@@ -7,9 +7,9 @@ namespace {
 // Struct_1401a42b0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401a42b0_node {
     unsigned char _pad_0[0x118];
-    char* unk118;  // 118
+    char* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1401a42b0_node) == 0x128, "Struct_1401a42b0_node layout");
@@ -19,7 +19,7 @@ namespace {
 // Struct_1401a42b0_child: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401a42b0_child {
     unsigned char _pad_0[0x158];
-    unsigned short unk158;  // 158
+    unsigned short triangleCount;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401a42b0_child) == 0x15A, "Struct_1401a42b0_child layout");
 }
@@ -45,8 +45,8 @@ extern "C" unsigned int sub_1401a42b0(Opaque_1401a42b0_ctx* ctx /* src: GUESS (l
     unsigned int total = 0;  // src: GUESS (medium) (accumulated child weight)
     if (!node)
         return 0;
-    for (unsigned int i = 0; i < ((Struct_1401a42b0_node*)node)->unk122; ++i) {  // src: GUESS (high) (loop index over child count)
-        Obj* child = ((Obj**)((Struct_1401a42b0_node*)node)->unk118)[i];  // src: GUESS (medium)
+    for (unsigned int i = 0; i < ((Struct_1401a42b0_node*)node)->childCount; ++i) {  // src: GUESS (high) (loop index over child count)
+        Obj* child = ((Obj**)((Struct_1401a42b0_node*)node)->children)[i];  // src: GUESS (medium)
         if (child) {
             _InterlockedIncrement(&child->rc);
             ChildRef guard{child};  // src: GUESS (medium) (keeps refcount balanced on exit)
@@ -54,7 +54,7 @@ extern "C" unsigned int sub_1401a42b0(Opaque_1401a42b0_ctx* ctx /* src: GUESS (l
                 total += sub_1401a42b0(ctx, child, includeFlagged);
             } else if (((bool (*)(void*))child->vt[9])(child) &&
                        (includeFlagged || !(((unsigned char*)child)[0xf4] & 1))) {
-                total += ((Struct_1401a42b0_child*)child)->unk158;
+                total += ((Struct_1401a42b0_child*)child)->triangleCount;
             }
         }
     }

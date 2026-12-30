@@ -33,7 +33,7 @@ namespace {
 // Struct_1402be760_linkedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402be760_linkedObj {
     unsigned char _pad_0[0x220];
-    void* unk220;  // 220
+    void* encounterZone;  // 220  src: GUESS (low) (field of TESWorldSpace)
 };
 static_assert(sizeof(Struct_1402be760_linkedObj) == 0x228, "Struct_1402be760_linkedObj layout");
 }
@@ -41,9 +41,9 @@ namespace {
 // Struct_1402be760_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402be760_self {
     unsigned char _pad_0[0x40];
-    char unk40;  // 40
+    char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
     unsigned char _pad_41[0x7];
-    unsigned char unk48[0xE0];          // 48
+    unsigned char extraList[0xE0];          // 48  src: GUESS (low) (field of TESObjectCELL)
     void* linkedObj;                       // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402be760_self) == 0x130, "Struct_1402be760_self layout");
@@ -54,10 +54,10 @@ namespace {
 // Struct_1402bf430_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402bf430_self {
     unsigned char _pad_0[0x40];
-    char unk40;  // 40
+    char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
     unsigned char _pad_41[0x7];
-    unsigned char unk48[0xE0];          // 48
-    void* unk128;                       // 128
+    unsigned char extraList[0xE0];          // 48  src: GUESS (low) (field of TESObjectCELL)
+    void* worldSpace;                       // 128  src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_1402bf430_self) == 0x130, "Struct_1402bf430_self layout");
 }
@@ -390,7 +390,7 @@ namespace {
 // Struct_1402da100_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402da100_self {
     unsigned char _pad_0[0x130];
-    Struct_1402da100_self_unk130* unk130;  // 130
+    Struct_1402da100_self_unk130* loadedData;  // 130  src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_1402da100_self) == 0x138, "Struct_1402da100_self layout");
 }
@@ -437,11 +437,11 @@ uint32_t TESObjectCELL::GetCurrentWeather() {
 void* TESObjectCELL::HasLoadedCombinedObjects() {
     SKD_FN(1402be760);
     Struct_1402be760_self* self /* src: GUESS (medium) */ = (Struct_1402be760_self*)this;
-    Opaque_1402be760_innerPtr* innerPtr = (Opaque_1402be760_innerPtr*)ExtraDataList_GetEncounterZone(&self->unk48);  // src: GUESS (medium) first-stage lookup on embedded member at +0x48
-    if (!innerPtr && !(self->unk40 & 1)) {
+    Opaque_1402be760_innerPtr* innerPtr = (Opaque_1402be760_innerPtr*)ExtraDataList_GetEncounterZone(&self->extraList);  // src: GUESS (medium) first-stage lookup on embedded member at +0x48
+    if (!innerPtr && !(self->cellFlags & 1)) {
         Struct_1402be760_linkedObj* linkedObj = (Struct_1402be760_linkedObj*)self->linkedObj;  // src: GUESS (low) pointer stored at +0x128; falls back here when the lookup misses
         if (linkedObj)
-            return linkedObj->unk220;
+            return linkedObj->encounterZone;
     }
     return innerPtr;  // src: GUESS (low)
 }
@@ -452,12 +452,12 @@ void TESObjectCELL::SetWaterType(void* value /* src: GUESS (medium) */) {
     SKD_FN(1402bf430);
     Struct_1402bf430_self* self /* src: GUESS (medium) */ = (Struct_1402bf430_self*)this;
     TESWaterForm* expected = (TESWaterForm*)pDefaultWater;  // src: GUESS (medium) default compare value
-    if (!(self->unk40 & 1) && self->unk128)
-        expected = (TESWaterForm*)TESWorldSpace_GetWaterType((TESWorldSpace*)self->unk128);
+    if (!(self->cellFlags & 1) && self->worldSpace)
+        expected = (TESWaterForm*)TESWorldSpace_GetWaterType((TESWorldSpace*)self->worldSpace);
     // A value equal to the default is stored as null (no water type override).
     if (value == expected)
         value = 0;
-    ExtraDataList_SetWaterType(&self->unk48, value);
+    ExtraDataList_SetWaterType(&self->extraList, value);
 }
 
 // sub_1402bf600  name: TESObjectCELL::IsCrimeFlagSet  // src: GUESS (confidence: low) (returns true if bit 5 or 6 of a 16-bit flags field at +0x40 is set; its only caller is IsCrimeToActi)
@@ -773,11 +773,11 @@ bool TESObjectCELL::AddDecalRef(int* handle /* src: GUESS (low) */) {
     BSPointerHandleManagerInterface_GetSmartPointer(handle, &result);
     TESObjectREFR* held = result;  // src: GUESS (medium) copy kept for release below
     bool handled;  // src: GUESS (medium) dispatch taken flag
-    if (self->unk130 && result &&
+    if (self->loadedData && result &&
         result->Get3D2()) {
         handled = true;
         // Insert the handle into the forwarded target's array (BSTArray::InsertUnique).
-        BSTArray_unsigned_int_Add(&self->unk130->unk130, handle);
+        BSTArray_unsigned_int_Add(&self->loadedData->unk130, handle);
     } else {
         handled = false;
     }

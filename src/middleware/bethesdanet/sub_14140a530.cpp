@@ -8,8 +8,8 @@ namespace {
 // Struct_14140a530_a5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14140a530_a5 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    char unk10;                         // 10
+    unsigned long long length;           // 08  src: GUESS (medium)
+    char text;                         // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_14140a530_a5) == 0x18, "Struct_14140a530_a5 layout");
@@ -63,8 +63,8 @@ extern "C" void sub_14140a530(char* root /* src: GUESS (medium) */, char* member
         uint64_t count = buf.size;
         uint64_t expected = (*(uint64_t (**)(void*))(*(char**)converter + 0x40))(converter);
         if (count < expected) {
-            request->unk08 = 0;
-            request->unk10 = 0;
+            request->length = 0;
+            request->text = 0;
             uint64_t len1 = bnet_StringLength("Array at key \"");
             FixedString_Append_8baf0((char*)request, "Array at key \"", len1);
             FixedString_Append_28a50((char*)request, memberName);
@@ -73,10 +73,10 @@ extern "C" void sub_14140a530(char* root /* src: GUESS (medium) */, char* member
             *error = 0x1000000010002ULL;
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
-                    bnet_Log_BDK_Internal((void*)1, "JSON response error in CustomDataConverter: %s", (char*)&request->unk10);
+                    bnet_Log_BDK_Internal((void*)1, "JSON response error in CustomDataConverter: %s", (char*)&request->text);
                 }
                 if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
-                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in CustomDataConverter: %s", (char*)&request->unk10);
+                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in CustomDataConverter: %s", (char*)&request->text);
                 }
             }
         } else {

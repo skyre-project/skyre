@@ -11,9 +11,9 @@ namespace {
 // Struct_1407643d0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407643d0_p {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float positionX;                        // 54  src: GUESS (medium)
+    float positionY;                        // 58  src: GUESS (medium)
+    float positionZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407643d0_p) == 0x60, "Struct_1407643d0_p layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_1407643d0_tPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407643d0_tPtr {
     unsigned char _pad_0[0x104];
-    unsigned int unk104;  // 104
+    unsigned int currentCombatTarget;  // 104  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_1407643d0_tPtr) == 0x108, "Struct_1407643d0_tPtr layout");
 }
@@ -163,7 +163,7 @@ extern "C" void sub_1407643d0() {
     bool hasTarget = Actor_GetMount(g_pPlayer, &targetActor.p);  // src: GUESS (medium) target lookup result
     Struct_1407643d0_tPtr* tPtr = (Struct_1407643d0_tPtr*)targetActor.p;  // src: GUESS (medium) resolved target actor
     if (hasTarget) {
-        handle = tPtr->unk104;
+        handle = tPtr->currentCombatTarget;
         targetHandle = handle;
     }
 
@@ -178,9 +178,9 @@ extern "C" void sub_1407643d0() {
     if (handle != BSUntypedPointerHandle_16_10_hNull) {
         ActorRef handleActor;  // src: GUESS (medium) actor behind the handle
         BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&targetHandle, &handleActor.p);
-        centerPos.x = ((Struct_1407643d0_p*)handleActor.p)->unk54;
-        centerPos.y = ((Struct_1407643d0_p*)handleActor.p)->unk58;
-        centerPos.z = ((Struct_1407643d0_p*)handleActor.p)->unk5C;
+        centerPos.x = ((Struct_1407643d0_p*)handleActor.p)->positionX;
+        centerPos.y = ((Struct_1407643d0_p*)handleActor.p)->positionY;
+        centerPos.z = ((Struct_1407643d0_p*)handleActor.p)->positionZ;
     }
 
     ActorScrapArray actors;  // src: GUESS (medium) candidate actors in range

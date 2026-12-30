@@ -11,9 +11,9 @@ namespace {
 // Struct_140237180_candidate: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140237180_candidate {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESSoulGem)
     unsigned char _pad_14[0xF5];
-    unsigned char unk109;  // 109
+    unsigned char soulCapacity;  // 109  src: GUESS (low) (field of TESSoulGem)
     unsigned char _pad_10A[0x2];
 };
 static_assert(sizeof(Struct_140237180_candidate) == 0x10C, "Struct_140237180_candidate layout");
@@ -23,7 +23,7 @@ namespace {
 // Struct_140237180_bestEntry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140237180_bestEntry {
     unsigned char _pad_0[0x109];
-    unsigned char unk109;  // 109
+    unsigned char soulCapacity;  // 109  src: GUESS (low) (field of TESSoulGem)
 };
 static_assert(sizeof(Struct_140237180_bestEntry) == 0x10A, "Struct_140237180_bestEntry layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_140237180_currentBest: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140237180_currentBest {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESSoulGem)
 };
 static_assert(sizeof(Struct_140237180_currentBest) == 0x14, "Struct_140237180_currentBest layout");
 }
@@ -67,18 +67,18 @@ int32_t InventoryChanges__FindBestSoulGemVisitor::Visit(InventoryEntryData* entr
             unsigned int soulSize = Actor_GetSoulLevel(this->soulActor);  // src: GUESS (high)
             unsigned int gemCapacity = TESSoulGem_GetSoulLevelValue(soulSize);  // src: GUESS (low)
             if (remainingCount > 0 && (!skipCheck || (*(unsigned int*)(*(char**)ctx + 0x10) & 0x20000) != 0)) {
-                unsigned int candidateCapacity = TESSoulGem_GetSoulLevelValue(candidate->unk109);  // src: GUESS (medium)
+                unsigned int candidateCapacity = TESSoulGem_GetSoulLevelValue(candidate->soulCapacity);  // src: GUESS (medium)
                 unsigned int bestCapacity = 0;  // src: GUESS (medium)
                 Struct_140237180_bestEntry* bestEntry = (Struct_140237180_bestEntry*)this->bestSoulGem;  // src: GUESS (medium)
                 if (bestEntry)
-                    bestCapacity = TESSoulGem_GetSoulLevelValue(bestEntry->unk109);
+                    bestCapacity = TESSoulGem_GetSoulLevelValue(bestEntry->soulCapacity);
                 if (candidateCapacity >= gemCapacity) {
                     Struct_140237180_currentBest* currentBest = (Struct_140237180_currentBest*)this->bestSoulGem;  // src: GUESS (medium)
                     // Replace the recorded best when it is empty or the candidate is at least as good.
                     if (!currentBest || bestCapacity > candidateCapacity ||
                         (!skipCheck && bestCapacity == candidateCapacity &&
-                         (currentBest->unk10 & 0x20000) != 0 &&
-                         (candidate->unk10 & 0x20000) == 0)) {
+                         (currentBest->formFlags & 0x20000) != 0 &&
+                         (candidate->formFlags & 0x20000) == 0)) {
                         this->bestSoulGem = candidate;
                     }
                 }

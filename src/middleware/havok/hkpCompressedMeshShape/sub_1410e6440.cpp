@@ -10,7 +10,7 @@
 namespace {
 // Struct_1410e6440_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410e6440_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char transform[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x28];
 };
 static_assert(sizeof(Struct_1410e6440_data_el) == 0x30, "Struct_1410e6440_data_el layout");
@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1410e6440_data_el) == 0x30, "Struct_1410e6440_data_e
 namespace {
 // Struct_1410e6440_data_el_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410e6440_data_el_2 {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char convexPiece[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x48];
 };
 static_assert(sizeof(Struct_1410e6440_data_el_2) == 0x50, "Struct_1410e6440_data_el_2 layout");
@@ -29,8 +29,8 @@ namespace {
 // Struct_1410e6440_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410e6440_p {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char scale[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e6440_p) == 0x28, "Struct_1410e6440_p layout");
 }
@@ -59,10 +59,10 @@ extern "C" void sub_1410e6440(hkpCompressedMeshShape* self, hkpCompressedMeshSha
     s.v13 = *(__m128*)kVec4_0_0_0_1_copy2;
     s.v14 = *(__m128*)kVec4_1;
     if (transformIndex != 0xFFFF) {
-        Struct_1410e6440_p* p = (Struct_1410e6440_p*)((Struct_1410e6440_data_el*)self->transforms.data)[transformIndex].unk00;
+        Struct_1410e6440_p* p = (Struct_1410e6440_p*)((Struct_1410e6440_data_el*)self->transforms.data)[transformIndex].transform;
         s.v12 = *(__m128*)p;
-        s.v13 = *(__m128*)p->unk10;
-        s.v14 = *(__m128*)p->unk20;
+        s.v13 = *(__m128*)p->rotation;
+        s.v14 = *(__m128*)p->scale;
     }
     unsigned short reference = piece->reference;
     float tol = self->error;  // retail: xmm1, the callee's 2nd parameter (was a "dead" volatile load, rdx = a2 passed instead; 2026-11-12)
@@ -73,7 +73,7 @@ extern "C" void sub_1410e6440(hkpCompressedMeshShape* self, hkpCompressedMeshSha
     if (reference == 0xFFFF)
         unk00 = piece;
     else
-        unk00 = ((Struct_1410e6440_data_el_2*)self->convexPieces.data)[reference].unk00;
+        unk00 = ((Struct_1410e6440_data_el_2*)self->convexPieces.data)[reference].convexPiece;
     hkpCompressedMeshShape_Chunk_getVertices(unk00, tol, &s.v12, &s.v9);
     ComputeAABBFromPoints(s.v9, s.v10, bounds);
     s.v10 = 0;

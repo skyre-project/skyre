@@ -9,8 +9,8 @@ namespace {
 // Struct_140377030_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140377030_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* targetList;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140377030_entry) == 0x18, "Struct_140377030_entry layout");
 }
@@ -59,7 +59,7 @@ extern "C" char sub_140377030() {
         do {
             if ((char*)entry >= scanEnd)
                 break;
-            if (entry->unk10)
+            if (entry->next)
                 found = true;
             else
                 ++entry;
@@ -73,10 +73,10 @@ extern "C" char sub_140377030() {
     while ((char*)entry != endEntry) {
         if (status != 1)
             break;
-        status = ShowQuestTargetsFunctor_call(outBuf, entry, entry->unk08);
+        status = ShowQuestTargetsFunctor_call(outBuf, entry, entry->targetList);
         do
             ++entry;
-        while ((char*)entry < scanEnd && !entry->unk10);
+        while ((char*)entry < scanEnd && !entry->next);
     }
     return 1;
 }

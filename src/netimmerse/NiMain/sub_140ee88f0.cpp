@@ -4,11 +4,11 @@
 namespace {
 // Struct_140ee88f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ee88f0_self {
-    int unk00;  // 00
+    int capacityFlags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* storage;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];
-    int unk28;  // 28
+    int count;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140ee88f0_self) == 0x30, "Struct_140ee88f0_self layout");
@@ -25,12 +25,12 @@ struct Fin {
 
 extern "C" void sub_140ee88f0(Struct_140ee88f0_self* self /* src: GUESS (medium) */) {
     Fin f{(char*)self};
-    char* target = (char*)&self->unk08;  // src: GUESS (medium)
+    char* target = (char*)&self->storage;  // src: GUESS (medium)
     // Sign of the first int selects between the inline pointer and the stored one.
-    if (self->unk00 >= 0)
-        target = (char*)self->unk08;
+    if (self->capacityFlags >= 0)
+        target = (char*)self->storage;
     if (target) {
         BSTSmallArrayHeapAllocatorCore_Deallocate(self);
-        self->unk28 = 0;
+        self->count = 0;
     }
 }

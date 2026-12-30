@@ -8,10 +8,10 @@ namespace {
 // Struct_1408ccdd0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ccdd0_a1 {
     unsigned char _pad_0[0x118];
-    unsigned int unk118;  // 118
+    unsigned int formID;  // 118  src: GUESS (medium)
     unsigned char _pad_11C[0xC];
-    unsigned char unk128[0x20];         // 128  src: SHAPE (embedded object: address only)
-    unsigned char unk148[0x8];          // 148  src: SHAPE (embedded object: address only)
+    unsigned char location[0x20];         // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char searchPolicy[0x8];          // 148  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ccdd0_a1) == 0x150, "Struct_1408ccdd0_a1 layout");
 }
@@ -24,6 +24,6 @@ extern "C" void CombatPathingSearchPolicyStandard_LoadGame(void* self, BGSLoadGa
 extern "C" void sub_1408ccdd0(CombatPathingRequestGeneric* request /* src: GUESS (medium) */, BGSLoadGameBuffer* buffer /* src: GUESS (medium) */) {
     request->CombatPathingRequest::LoadGame(buffer);
     buffer->LoadFormID_140442b40(&request->unk118);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, ((Struct_1408ccdd0_a1*)request)->unk128, 0xCu, 4u);
-    CombatPathingSearchPolicyStandard_LoadGame(((Struct_1408ccdd0_a1*)request)->unk148, buffer);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, ((Struct_1408ccdd0_a1*)request)->location, 0xCu, 4u);
+    CombatPathingSearchPolicyStandard_LoadGame(((Struct_1408ccdd0_a1*)request)->searchPolicy, buffer);
 }

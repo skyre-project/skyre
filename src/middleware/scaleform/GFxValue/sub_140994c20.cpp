@@ -67,17 +67,17 @@ struct Struct_140994c20_a1 {
     float boundsMaxX;                        // 38  src: GUESS (medium)
     float boundsMaxY;                        // 3C  src: GUESS (medium)
     unsigned char _pad_40[0x302B8];
-    long long unk302F8;  // 302F8
+    long long camera;  // 302F8  src: GUESS (medium)
     unsigned char _pad_30300[0xD0];
-    void* unk303D0;                     // 303D0
-    unsigned char unk303D8;             // 303D8
+    void* rootInterface;                     // 303D0  src: GUESS (medium)
+    unsigned char rootType;             // 303D8  src: GUESS (medium)
     unsigned char _pad_303D9[0x7];
-    char* unk303E0;                     // 303E0
-    unsigned long long unk303E8;        // 303E8
+    char* rootHandle;                     // 303E0  src: GUESS (medium)
+    unsigned long long movieView;        // 303E8  src: GUESS (medium)
     unsigned char _pad_303F0[0x8];
-    int unk303F8;  // 303F8
+    int selectedIndex;  // 303F8  src: GUESS (medium)
     unsigned char _pad_303FC[0x2];
-    unsigned char unk303FE;  // 303FE
+    unsigned char needsRefresh;  // 303FE  src: GUESS (low)
     unsigned char _pad_303FF[0x1];
 };
 static_assert(sizeof(Struct_140994c20_a1) == 0x30400, "Struct_140994c20_a1 layout");
@@ -219,11 +219,11 @@ struct DisplayInfo {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140994c20(Struct_140994c20_a1* markers /* src: GUESS (medium) */) {
-    if ((u64)markers->unk303E8 == 0) {
+    if ((u64)markers->movieView == 0) {
         return;
     }
 
-    long long cam = markers->unk302F8;
+    long long cam = markers->camera;
     Struct_140994c20* cursor = (Struct_140994c20*)g_UIManager_ctor_pMenuCursorState;
     float curY = cursor->unk08;
     float curX = cursor->unk04;
@@ -303,7 +303,7 @@ extern "C" void sub_140994c20(Struct_140994c20_a1* markers /* src: GUESS (medium
 
         GFxValue_ObjectInterface_SetArraySize((long long)markers->markerDataInterface, markers->markerDataHandle, markers->markerCount * 4);
 
-        if (markers->unk303FE != 0) {
+        if (markers->needsRefresh != 0) {
             float safeX = GetAspectRatioAdjustedValue_703b0(BSScaleformManager_pInstance);
             float safeY = GetAspectRatioAdjustedValue_70400(BSScaleformManager_pInstance);
             float screenW = (float)(unsigned int)g_BSGraphics_Renderer_Init_07b70_int_33;
@@ -440,39 +440,39 @@ extern "C" void sub_140994c20(Struct_140994c20_a1* markers /* src: GUESS (medium
 
         if (GFxValue_ObjectInterface_GetArraySize((char*)markers->markerDataInterface, (char*)markers->markerDataHandle)) {
             GFxValue_ObjectInterface_Invoke(
-                (void**)markers->unk303D0,
-                markers->unk303E0,
+                (void**)markers->rootInterface,
+                markers->rootHandle,
                 0,
                 "RefreshMarkers",
                 0,
                 0,
-                (markers->unk303D8 & 0x8F) == 8);
+                (markers->rootType & 0x8F) == 8);
 
             GFxVal selVal((double)(float)selectedIdx);
             GFxValue_ObjectInterface_Invoke(
-                (void**)markers->unk303D0,
-                markers->unk303E0,
+                (void**)markers->rootInterface,
+                markers->rootHandle,
                 0,
                 "SetSelectedMarker",
                 (char*)&selVal,
                 1,
-                (markers->unk303D8 & 0x8F) == 8);
+                (markers->rootType & 0x8F) == 8);
         }
     }
 
-    if (selectedIdx != markers->unk303F8) {
-        markers->unk303F8 = selectedIdx;
+    if (selectedIdx != markers->selectedIndex) {
+        markers->selectedIndex = selectedIdx;
         GFxVal descObj;
         if (selectedIdx >= 0) {
-            unsigned int t = *(unsigned int*)&markers->unk303D8 & 0x8F;
+            unsigned int t = *(unsigned int*)&markers->rootType & 0x8F;
             if (t - 6 <= 2) {
                 if (GFxValue_ObjectInterface_GetMember(
-                        (void**)markers->unk303D0,
-                        (VObj*)markers->unk303E0,
+                        (void**)markers->rootInterface,
+                        (VObj*)markers->rootHandle,
                         "MarkerDescriptionObj",
                         (char*)&descObj,
                         t == 8)) {
-                    MapMarker_SetMarkerDescription(&descObj, (char*)markers, markers->unk303F8, (void*)markers->unk303E8);
+                    MapMarker_SetMarkerDescription(&descObj, (char*)markers, markers->selectedIndex, (void*)markers->movieView);
                 }
             }
         }
@@ -480,11 +480,11 @@ extern "C" void sub_140994c20(Struct_140994c20_a1* markers /* src: GUESS (medium
 
     GFxVal youAreHere;
     DisplayInfo dinfo;
-    unsigned int t = *(unsigned int*)&markers->unk303D8 & 0x8F;
+    unsigned int t = *(unsigned int*)&markers->rootType & 0x8F;
     if (t - 6 <= 2 &&
         GFxValue_ObjectInterface_GetMember(
-            (void**)markers->unk303D0,
-            (VObj*)markers->unk303E0,
+            (void**)markers->rootInterface,
+            (VObj*)markers->rootHandle,
             "YouAreHereMarker",
             (char*)&youAreHere,
             t == 8) &&

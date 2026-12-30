@@ -84,10 +84,10 @@ namespace {
 // Struct_140e5fed0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e5fed0_found {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long name;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
+    unsigned long long children;           // 30  src: GUESS (medium)
+    unsigned long long childCount;           // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e5fed0_found) == 0x40, "Struct_140e5fed0_found layout");
 }
@@ -194,20 +194,20 @@ void* GFxAmpMemItem::SearchForName(const char* targetName /* src: GUESS (high) *
     SKD_FN(140e5fed0);
     Struct_140e5fed0_found* node /* src: GUESS (medium) */ = (Struct_140e5fed0_found*)this;
     // Name is stored behind a tagged pointer at +0x10 (low 2 bits are flags).
-    const char* nodeName = (const char*)(((uintptr_t)node->unk10 & ~(uintptr_t)3) + 0xC);  // src: GUESS (medium)
+    const char* nodeName = (const char*)(((uintptr_t)node->name & ~(uintptr_t)3) + 0xC);  // src: GUESS (medium)
     if (strcmp(nodeName, targetName) == 0)
         return node;  // src: GUESS (low)
 
     // Children: array pointer at +0x30, count at +0x38.
     size_t i = 0;  // src: GUESS (low)
-    if (node->unk38 != 0) {
+    if (node->childCount != 0) {
         do {
-            Opaque_140e5fed0_child* child = (Opaque_140e5fed0_child*)*(void**)((uintptr_t)node->unk30 + i * 8);  // src: GUESS (low)
+            Opaque_140e5fed0_child* child = (Opaque_140e5fed0_child*)*(void**)((uintptr_t)node->children + i * 8);  // src: GUESS (low)
             Struct_140e5fed0_found* found = (Struct_140e5fed0_found*)GFxAmpMemItem_SearchForName((Struct_140e5fed0_found*)child, targetName);  // src: GUESS (medium)
             if (found != nullptr)
                 return found;  // src: GUESS (low)
             ++i;
-        } while (i < node->unk38);
+        } while (i < node->childCount);
     }
     return nullptr;
 }

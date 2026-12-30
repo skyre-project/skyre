@@ -74,8 +74,8 @@ namespace {
 // Struct_140f42c60_leafB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f42c60_leafB {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x98];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
+    unsigned char box[0x98];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char vertices[0x8];           // A0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f42c60_leafB) == 0xA8, "Struct_140f42c60_leafB layout");
 }
@@ -83,7 +83,7 @@ static_assert(sizeof(Struct_140f42c60_leafB) == 0xA8, "Struct_140f42c60_leafB la
 namespace {
 // Struct_140f42c60_outFlag: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f42c60_outFlag {
-    unsigned char unk00;  // 00
+    unsigned char hasCollision;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_140f42c60_outFlag) == 0x8, "Struct_140f42c60_outFlag layout");
@@ -346,12 +346,12 @@ long long NiOBBLeaf::FaceFaceCollision(void* leafB__p, s64 pkRoot0 /* name src: 
     // validation failed: no collision candidate
     if (!NiOBBLeaf_FindIntersection_42980(leafA, leafB, &pairCtx.f[0], &pairCtx.f[1]))
         return 0;
-    outFlag->unk00 = 1;
+    outFlag->hasCollision = 1;
     // +0xa0 is the leaf's per-node field (vertex0 in the layout)
     pairCtx.q0 = (long long)(leafA + 0xa0);
-    pairCtx.q1 = (long long)&leafB->unkA0;
+    pairCtx.q1 = (long long)&leafB->vertices;
     // +8 is the leaf's box (NiOBBox) at offset 0x08
     NiOBBox_ComputeNormal(leafA + 8, &pairCtx.f[1], &pairCtx.f[4]);
-    NiOBBox_ComputeNormal(&leafB->unk08, &pairCtx.f[1], &pairCtx.f[7]);
+    NiOBBox_ComputeNormal(&leafB->box, &pairCtx.f[1], &pairCtx.f[7]);
     return NiOBBNode_CollisionCallback(leafA, &pairCtx);
 }

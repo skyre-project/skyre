@@ -30,21 +30,21 @@ namespace {
 // Struct_140802310_entity: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140802310_entity {
     unsigned char _pad_0[0x160];
-    unsigned char unk160;  // 160
+    unsigned char motionType;  // 160  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140802310_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140802310_objectReference {
     unsigned char _pad_0[0xC8];
-    float unkC8;  // C8
+    float impactForce;  // C8  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140802310_hitNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140802310_hitNode {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* rigidBody;  // 18  src: GUESS (medium)
 };
 }
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
@@ -132,7 +132,7 @@ void Projectile::ApplyImpactForce(float* hitPos /* src: GUESS (medium) */, float
     Struct_140802310_hitNode* hitNode = (Struct_140802310_hitNode*)((char*)hitData + (int8_t)hitData->unk20);  // src: GUESS (medium)
     if (!hitNode)
         return;
-    bhkRefObject* holder = (bhkRefObject*)hitNode->unk18;  // src: GUESS (medium)
+    bhkRefObject* holder = (bhkRefObject*)hitNode->rigidBody;  // src: GUESS (medium)
     if (!holder)
         return;
     char* world = (char*)((bhkSerializable*)holder)->GetWorld2();  // src: GUESS (medium)
@@ -140,11 +140,11 @@ void Projectile::ApplyImpactForce(float* hitPos /* src: GUESS (medium) */, float
         return;
 
     Struct_140802310_entity* entity = (Struct_140802310_entity*)*(char**)&holder->referencedObject;  // src: GUESS (medium)
-    int layerInfo = entity ? entity->unk160 : 5;  // src: GUESS (low)
+    int layerInfo = entity ? entity->motionType : 5;  // src: GUESS (low)
     if (!IsDynamicMotionType(&layerInfo))
         return;
 
-    float baseVal = ((Struct_140802310_objectReference*)((TESObjectREFR*)this)->data.objectReference)->unkC8;  // src: GUESS (low)
+    float baseVal = ((Struct_140802310_objectReference*)((TESObjectREFR*)this)->data.objectReference)->impactForce;  // src: GUESS (low)
     float mag = TESHavokUtilities_ScaleGameplayImpulseForce(baseVal, holder, true);  // src: GUESS (low)
     if (mag == 0.0f)
         return;

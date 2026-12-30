@@ -247,8 +247,8 @@ namespace {
 // Struct_14052d410_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14052d410_DAT_143230778 {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
+    float posX;                        // 54  src: GUESS (medium)
+    float posY;                        // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14052d410_DAT_143230778) == 0x5C, "Struct_14052d410_DAT_143230778 layout");
 }
@@ -1804,13 +1804,13 @@ long long TESWaterSystem::RemoveLODWater(NiAVObject* child /* src: GUESS (medium
 void TESWaterSystem::AddRipple(clib::NiPoint2* pos /* src: GUESS (high) */, float size /* src: GUESS (high) */) {
     SKD_FN(14052d410);
     if (!bUseBulletWaterDisplacements_Water) return;
-    float dx = ((Struct_14052d410_DAT_143230778*)g_pPlayer)->unk54 - pos->x;  // src: GUESS (medium)
-    float dy = ((Struct_14052d410_DAT_143230778*)g_pPlayer)->unk58 - pos->y;  // src: GUESS (medium)
+    float dx = ((Struct_14052d410_DAT_143230778*)g_pPlayer)->posX - pos->x;  // src: GUESS (medium)
+    float dy = ((Struct_14052d410_DAT_143230778*)g_pPlayer)->posY - pos->y;  // src: GUESS (medium)
     if (dy * dy + dx * dx > fWadingWaterQuadSize_Water * fWadingWaterQuadSize_Water) return;
     // timeSinceLastRipplePlaced (D4) is reset when a ripple is placed
     *(int*)&this->timeSinceLastRipplePlaced = 0;
-    float u = ((pos->x - ((Struct_14052d410_DAT_143230778*)g_pPlayer)->unk54) - -512.0f) * 0.0009765625f - 0.5f;  // src: GUESS (medium)
-    float v = ((pos->y - ((Struct_14052d410_DAT_143230778*)g_pPlayer)->unk58) - -512.0f) * 0.0009765625f - 0.5f;  // src: GUESS (medium)
+    float u = ((pos->x - ((Struct_14052d410_DAT_143230778*)g_pPlayer)->posX) - -512.0f) * 0.0009765625f - 0.5f;  // src: GUESS (medium)
+    float v = ((pos->y - ((Struct_14052d410_DAT_143230778*)g_pPlayer)->posY) - -512.0f) * 0.0009765625f - 0.5f;  // src: GUESS (medium)
     float half = size * 0.5f;  // src: GUESS (high)
     float ax = u + half;  // src: GUESS (medium)
     float ay = v + half;  // src: GUESS (medium)

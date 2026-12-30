@@ -47,7 +47,7 @@ namespace {
 // Struct_14044a3c0_ownVal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044a3c0_ownVal {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long key;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044a3c0_ownVal) == 0x18, "Struct_14044a3c0_ownVal layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_14044a3c0_valueRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044a3c0_valueRef {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char key[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044a3c0_valueRef) == 0x18, "Struct_14044a3c0_valueRef layout");
 }
@@ -95,8 +95,8 @@ namespace {
 // Struct_14044a110_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14044a110_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    long long unk10;                    // 10
+    void* attackData;                        // 08  src: GUESS (medium)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044a110_entry) == 0x18, "Struct_14044a110_entry layout");
 }
@@ -105,7 +105,7 @@ namespace {
 // Struct_14044a3c0_cur2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14044a3c0_cur2 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044a3c0_cur2) == 0x18, "Struct_14044a3c0_cur2 layout");
 }
@@ -407,10 +407,10 @@ void BGSAttackDataMap::Clear() {
             int remaining = count;  // src: GUESS (medium) (loop counter)
             do {
                 --remaining;
-                if (entry->unk10) {
-                    ((void (*)(void*, void*))EmptyFunction_4b170)(entry, &entry->unk08);
-                    entry->unk10 = 0;
-                    NiRefObject* refHandle = (NiRefObject*)*(volatile long**)&entry->unk08;  // src: GUESS (low) (refcounted object held by entry)
+                if (entry->next) {
+                    ((void (*)(void*, void*))EmptyFunction_4b170)(entry, &entry->attackData);
+                    entry->next = 0;
+                    NiRefObject* refHandle = (NiRefObject*)*(volatile long**)&entry->attackData;  // src: GUESS (low) (refcounted object held by entry)
                     if (refHandle) {
                         // Drop the reference; release the object when this was the last one.
                         if (_InterlockedExchangeAdd((volatile long*)&refHandle->_refCount, -1) == 1)
@@ -525,7 +525,7 @@ void BGSAttackDataMap::InitItem(TESForm* loadFile /* src: GUESS (medium) */) {
         Struct_14044a3c0_ownVal* ownVal = (Struct_14044a3c0_ownVal*)Acquire((Struct_14044a060_Acquire_entry*)cur2);  // src: GUESS (medium)
         cur2 = (Struct_14044a3c0_cur2*)range[0];
         volatile long* tmpRef = nullptr;  // src: GUESS (medium)
-        bool found = BSTHashMap_Find_4b0a0(&raceMap->attackDataMap, &ownVal->unk10, &tmpRef);
+        bool found = BSTHashMap_Find_4b0a0(&raceMap->attackDataMap, &ownVal->key, &tmpRef);
         if (tmpRef) {
             Release((char*)tmpRef);
             cur2 = (Struct_14044a3c0_cur2*)range[0];
@@ -533,7 +533,7 @@ void BGSAttackDataMap::InitItem(TESForm* loadFile /* src: GUESS (medium) */) {
         if (found) {
             do
                 ++cur2;
-            while ((unsigned long long)cur2 < range[1] && !cur2->unk10);
+            while ((unsigned long long)cur2 < range[1] && !cur2->next);
             range[0] = (unsigned long long)cur2;
         } else {
             unsigned long long newRange[2];  // src: GUESS (low)
@@ -557,7 +557,7 @@ void BGSAttackDataMap::InitItem(TESForm* loadFile /* src: GUESS (medium) */) {
             char* valueSlot = (char*)valueRef;  // src: GUESS (medium)
             Advance(cur3, (char*)end3);
             volatile long* tmpRef2 = nullptr;  // src: GUESS (medium)
-            char* keyPtr = (char*)&valueRef->unk10;  // src: GUESS (medium)
+            char* keyPtr = (char*)&valueRef->key;  // src: GUESS (medium)
             bool hasKey = BSTHashMap_Find_4b0a0(&this->attackDataMap, (unsigned long long*)keyPtr, &tmpRef2);  // src: GUESS (low)
             if (tmpRef2) {
                 Release((char*)tmpRef2);

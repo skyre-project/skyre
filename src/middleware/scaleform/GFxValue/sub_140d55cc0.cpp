@@ -17,7 +17,7 @@ namespace {
 // Struct_140d55cc0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d55cc0_v3 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char logBase[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d55cc0_v3) == 0x20, "Struct_140d55cc0_v3 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140d55cc0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d55cc0_v4 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* namePath;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d55cc0_v4) == 0x20, "Struct_140d55cc0_v4 layout");
 }
@@ -34,9 +34,9 @@ static_assert(sizeof(Struct_140d55cc0_v4) == 0x20, "Struct_140d55cc0_v4 layout")
 namespace {
 // Struct_140d55cc0_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d55cc0_v8 {
-    long long unk00;  // 00
+    long long chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d55cc0_v8) == 0x18, "Struct_140d55cc0_v8 layout");
@@ -65,7 +65,7 @@ extern "C" long long sub_140d55cc0(GASFnCall* fnCall) {
         Struct_140d55cc0_v4* characterHandle = (Struct_140d55cc0_v4*)result->characterHandle;
         if (!characterHandle)
             characterHandle = (Struct_140d55cc0_v4*)GFxASCharacter_CreateCharacterHandle((long long*)spriteChar);
-        return GFxLogBase_GFxCharacter_LogScriptError((char*)&spriteChar->unk18, (long long)str_ErrorGFxSpriteGotoAndPlayNeedsOneArg, *(const char**)characterHandle->unk18);
+        return GFxLogBase_GFxCharacter_LogScriptError((char*)&spriteChar->logBase, (long long)str_ErrorGFxSpriteGotoAndPlayNeedsOneArg, *(const char**)characterHandle->namePath);
     }
     char* labelOrFrame = GASFnCall_Arg((char*)fnCall, 0);
     long long environment = (long long)fnCall->Env;
@@ -79,11 +79,11 @@ extern "C" long long sub_140d55cc0(GASFnCall* fnCall) {
     result = (Struct_140d55cc0_result*)r;
     object = (Struct_140d55cc0_v8*)labelText;
     if (r) {
-        if ((object->unk10)-- == 1)
+        if ((object->refCount)-- == 1)
             GASStringNode_ReleaseNode((Obj*)object);
         goto LABEL_13;
     }
-    if ((object->unk10)-- == 1)
+    if ((object->refCount)-- == 1)
         GASStringNode_ReleaseNode((Obj*)object);
     return (long long)result;
 LABEL_13:

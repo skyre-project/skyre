@@ -22,7 +22,7 @@ namespace {
 // Struct_140a02960_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a02960_tlsBlock {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_140a02960_tlsBlock) == 0x2A10, "Struct_140a02960_tlsBlock layout");
@@ -84,7 +84,7 @@ extern "C" void sub_140a02960(BSScript__Internal__VirtualMachine* self /* src: G
                 BGSRelationshipChangeRankEvent_ctor(eventArgs.d, actor, target, BGSRelationship_iNumericValueForRelationShip[oldRank], BGSRelationship_iNumericValueForRelationShip[newRank]);
                 Opaque_140a02960_tlsBase* tlsBase = (Opaque_140a02960_tlsBase*)__readgsqword(0x58);  // src: GUESS (low)
                 Struct_140a02960_tlsBlock* tlsBlock = (Struct_140a02960_tlsBlock*)((char**)tlsBase)[g_tls_index];  // src: GUESS (low)
-                if (Papyrus_Actor_SetRelationshipRank_guard > tlsBlock->unk2A08) {
+                if (Papyrus_Actor_SetRelationshipRank_guard > tlsBlock->initThreadEpoch) {
                     crt_Init_thread_header(&Papyrus_Actor_SetRelationshipRank_guard);
                     if (Papyrus_Actor_SetRelationshipRank_guard == -1) {
                         BGSStoryEventManager_ctor_32f90(g_BGSStoryEventManager);

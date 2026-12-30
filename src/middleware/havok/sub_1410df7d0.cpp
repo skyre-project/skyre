@@ -12,8 +12,8 @@ namespace {
 // Struct_1410df7d0_items: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1410df7d0_items {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10
-    char* unk20;                        // 20
+    unsigned char normal[0x10];          // 10  src: GUESS (medium)
+    char* contactMgr;                        // 20  src: GUESS (medium)
 };
 }
 
@@ -28,7 +28,7 @@ namespace {
 // Struct_1410df7d0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410df7d0_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* contactMgr;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410df7d0_entry) == 0x10, "Struct_1410df7d0_entry layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_1410df7d0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410df7d0_obj {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int type;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x34];
     int capacity;  // 48  src: GUESS (low)
 };
@@ -96,8 +96,8 @@ extern "C" void sub_1410df7d0(void* a1, hkpCharacterRigidBody* charBody /* src: 
         int64_t offset = 0;
         do {
             Struct_1410df7d0_entry* entry = (Struct_1410df7d0_entry*)*(char**)((char*)arr.data + offset);
-            Struct_1410df7d0_obj* obj = (Struct_1410df7d0_obj*)entry->unk08;
-            if (obj->unk10 == 0) {
+            Struct_1410df7d0_obj* obj = (Struct_1410df7d0_obj*)entry->contactMgr;
+            if (obj->type == 0) {
                 int cap = obj->capacity;
                 LocalArrU16 keys;
                 keys.data = nullptr;
@@ -134,7 +134,7 @@ extern "C" void sub_1410df7d0(void* a1, hkpCharacterRigidBody* charBody /* src: 
                     int64_t byteOff = idx64 * 0x30;
                     do {
                         char* items = (char*)charBody->verticalContactPoints.data;
-                        if (((Struct_1410df7d0_items*)((char*)items + byteOff))->unk20 == (char*)obj) {
+                        if (((Struct_1410df7d0_items*)((char*)items + byteOff))->contactMgr == (char*)obj) {
                             int i = 0;
                             int64_t i64 = 0;
                             if (keysSize > 0) {
@@ -143,7 +143,7 @@ extern "C" void sub_1410df7d0(void* a1, hkpCharacterRigidBody* charBody /* src: 
                                     uint16_t k = keys.data[i64];
                                     __m128* pVec = (*(__m128 * (__fastcall**)(char*, uint32_t))(*(char**)obj + 0x58))((char*)obj, k);
                                     __m128 vertPos = *(__m128*)(items + byteOff);
-                                    __m128 vertAux = _mm_cmpeq_ps(pVec[1], *(__m128*)&((Struct_1410df7d0_items*)((char*)items + byteOff))->unk10[0]);
+                                    __m128 vertAux = _mm_cmpeq_ps(pVec[1], *(__m128*)&((Struct_1410df7d0_items*)((char*)items + byteOff))->normal[0]);
                                     vertPos = _mm_cmpeq_ps(vertPos, pVec[0]);
                                     if (_mm_movemask_ps(_mm_and_ps(vertAux, vertPos)) == 0xF) {
                                         ((int*)pVec)[3] = 0x3FFA2BB3;

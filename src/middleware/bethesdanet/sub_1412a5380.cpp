@@ -8,9 +8,9 @@
 namespace {
 // Struct_1412a5380_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a5380_a3 {
-    unsigned long long unk00;  // 00
+    unsigned long long documents;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int documentCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1412a5380_a3) == 0x18, "Struct_1412a5380_a3 layout");
@@ -32,10 +32,10 @@ struct Functor {
 }
 
 extern "C" unsigned sub_1412a5380(void* object /* src: GUESS (low) */, unsigned char includeHidden /* src: GUESS (medium) */, Struct_1412a5380_a3* docArray /* src: GUESS (medium) */) {
-    unsigned long long rbx = docArray->unk00;
+    unsigned long long rbx = docArray->documents;
     unsigned result = 2;
     if (rbx) {
-        unsigned unk10 = docArray->unk10;
+        unsigned unk10 = docArray->documentCount;
         if (unk10) {
             unsigned long long remaining = unk10;
             do {
@@ -45,7 +45,7 @@ extern "C" unsigned sub_1412a5380(void* object /* src: GUESS (low) */, unsigned 
             } while (remaining);
         }
         BSTArrayHeapAllocator_Deallocate((void**)docArray);
-        docArray->unk10 = 0;
+        docArray->documentCount = 0;
     }
     if (!*(void**)object || !*((char*)*(void**)object + 0xA))
         return 3;

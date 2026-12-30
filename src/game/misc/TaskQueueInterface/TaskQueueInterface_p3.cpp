@@ -23,8 +23,8 @@ namespace {
 // Struct_140669610_msg: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140669610_msg {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned char unk10;                // 10
+    void* hitData;                        // 08  src: GUESS (medium)
+    unsigned char isProjectile;                // 10  src: GUESS (medium)
 };
 }
 namespace {
@@ -42,7 +42,7 @@ namespace {
 // Struct_140669610_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140669610_obj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char targetHandle[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140669610_obj) == 0x28, "Struct_140669610_obj layout");
 }
@@ -74,9 +74,9 @@ namespace {
 // Struct_140669410_msg: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140669410_msg {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    char* actor;                        // 08  src: GUESS (medium)
+    void* payload;                        // 10  src: GUESS (medium)
+    void* worldSpace;                        // 18  src: GUESS (medium)
 };
 }
 struct Opaque_140669410_queue;
@@ -128,8 +128,8 @@ void TaskQueueInterface::QueueWeaponKillForce(void* obj__p) {
     Struct_140669610_obj* obj /* src: GUESS (low) */ = (Struct_140669610_obj*)obj__p;
     Msg msg;  // src: GUESS (medium) message wrapper sent to the queue
     msg.type = 0x5c;
-    *(Obj90**)&((Struct_140669610_msg*)(&msg))->unk08 = new Obj90(((char*)obj));
-    unsigned formId = *(unsigned int*)&obj->unk20;  // src: GUESS (medium) id read from obj+0x20
+    *(Obj90**)&((Struct_140669610_msg*)(&msg))->hitData = new Obj90(((char*)obj));
+    unsigned formId = *(unsigned int*)&obj->targetHandle;  // src: GUESS (medium) id read from obj+0x20
     char* raw = 0;  // src: GUESS (low) pointer resolved from formId
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&formId, &raw);
     RefP28 rawGuard(raw);  // src: GUESS (low) RAII holder that keeps raw alive
@@ -139,7 +139,7 @@ void TaskQueueInterface::QueueWeaponKillForce(void* obj__p) {
         flag = 1;
     else
         flag = 0;  // src: GUESS (low)
-    ((Struct_140669610_msg*)(&msg))->unk10 = flag;
+    ((Struct_140669610_msg*)(&msg))->isProjectile = flag;
     TaskQueueInterface_TryQueueTask(queue, &msg);
 }
 
@@ -163,9 +163,9 @@ void TaskQueueInterface::QueueRefCountedMessage(Actor* obj, void* payload__p, TE
     Opaque_140669410_payload* payload /* src: GUESS (low) */ = (Opaque_140669410_payload*)payload__p;
     Msg msg;  // src: GUESS (medium)
     msg.type = 0x54;
-    ((Struct_140669410_msg*)(&msg))->unk08 = (char*)obj;
-    ((Struct_140669410_msg*)(&msg))->unk10 = payload;
-    ((Struct_140669410_msg*)(&msg))->unk18 = worldSpace;
+    ((Struct_140669410_msg*)(&msg))->actor = (char*)obj;
+    ((Struct_140669410_msg*)(&msg))->payload = payload;
+    ((Struct_140669410_msg*)(&msg))->worldSpace = worldSpace;
     // Hold a reference on the object while the message is in flight.
     if (obj) _InterlockedIncrement((volatile long*)&obj->_refCount);
     TaskQueueInterface_TryQueueTask(queue, &msg);

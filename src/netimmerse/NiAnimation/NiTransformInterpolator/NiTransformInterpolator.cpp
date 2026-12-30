@@ -73,9 +73,9 @@ namespace {
 // Struct_140f64260_seqInterp: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f64260_seqInterp {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
-    int unk40;                          // 40
-    short unk44;                        // 44
+    void* transformData;                        // 38  src: GUESS (medium)
+    int lastTransIndex;                          // 40  src: GUESS (low)
+    short lastScaleIndex;                        // 44  src: GUESS (low)
     unsigned char _pad_46[0x2];
 };
 static_assert(sizeof(Struct_140f64260_seqInterp) == 0x48, "Struct_140f64260_seqInterp layout");
@@ -88,10 +88,10 @@ struct MemoryManager;
 namespace {
 // Struct_140f637d0_srcBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f637d0_srcBytes {
-    int unk00;                          // 00
-    int unk04;                          // 04
-    int unk08;                          // 08
-    unsigned char unk0C[0x10];          // 0C
+    int translateX;                          // 00  src: GUESS (low)
+    int translateY;                          // 04  src: GUESS (low)
+    int translateZ;                          // 08  src: GUESS (low)
+    unsigned char rotation[0x10];          // 0C  src: GUESS (medium)
     int transformValueScale;                          // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f637d0_srcBytes) == 0x20, "Struct_140f637d0_srcBytes layout");
@@ -319,11 +319,11 @@ NiTransformInterpolator* NiTransformInterpolator::Construct_140f637d0(void* src 
     Struct_140f637d0_srcBytes* srcBytes = (Struct_140f637d0_srcBytes*)src;  // src: GUESS (medium) byte view of the source transform
     this->Construct_140f6e9c0();
     *(void**)this = NiTransformInterpolator_vftable;
-    *(int*)&this->transformValueTranslate.x = srcBytes->unk00;
-    *(int32_t*)&this->transformValueTranslate.y = srcBytes->unk04;
-    *(int32_t*)&this->transformValueTranslate.z = srcBytes->unk08;
+    *(int*)&this->transformValueTranslate.x = srcBytes->translateX;
+    *(int32_t*)&this->transformValueTranslate.y = srcBytes->translateY;
+    *(int32_t*)&this->transformValueTranslate.z = srcBytes->translateZ;
     // copies 16 bytes (0x24..0x33) as one block, matching the original vector copy
-    _mm_storeu_si128((__m128i*)&this->transformValueRotateW, _mm_loadu_si128((const __m128i*)&srcBytes->unk0C));
+    _mm_storeu_si128((__m128i*)&this->transformValueRotateW, _mm_loadu_si128((const __m128i*)&srcBytes->rotation));
     *(int*)&this->transformValueScale = srcBytes->transformValueScale;
     this->data = nullptr;  // clears the NiTransformData pointer
     *(int*)&this->lastTransIdx = 0;
@@ -737,16 +737,16 @@ BSGeometry* NiTransformInterpolator::GetSequenceInterpolator(float startTime /* 
             SlotGuard guard;  // src: GUESS (medium) scope-bound holder for the refreshed refcounted pointer
             guard.p = 0;
             transformData->GetSequenceData(startTime, endTime, &guard.p);
-            RC* oldRef = (RC*)((Struct_140f64260_seqInterp*)seqInterp)->unk38;  // src: GUESS (medium) previously held refcounted pointer
+            RC* oldRef = (RC*)((Struct_140f64260_seqInterp*)seqInterp)->transformData;  // src: GUESS (medium) previously held refcounted pointer
             if (oldRef != (RC*)guard.p) {
                 if (guard.p)
                     _InterlockedIncrement(&((RC*)guard.p)->rc);
-                ((Struct_140f64260_seqInterp*)seqInterp)->unk38 = guard.p;
+                ((Struct_140f64260_seqInterp*)seqInterp)->transformData = guard.p;
                 if (oldRef && _InterlockedExchangeAdd(&oldRef->rc, -1) == 1)
                     ((NiRefObject*)oldRef)->DeleteThis();
             }
-            ((Struct_140f64260_seqInterp*)seqInterp)->unk40 = 0;
-            ((Struct_140f64260_seqInterp*)seqInterp)->unk44 = 0;
+            ((Struct_140f64260_seqInterp*)seqInterp)->lastTransIndex = 0;
+            ((Struct_140f64260_seqInterp*)seqInterp)->lastScaleIndex = 0;
         }
     }
     return (BSGeometry*)seqInterp;  // src: GUESS (low)

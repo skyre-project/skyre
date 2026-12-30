@@ -8,9 +8,9 @@ namespace {
 // Struct_141244480_targetData: a record only this function uses, as far as it is known; src: SHAPE (the class is BSPathingFaceTarget, field names from there)
 struct Struct_141244480_targetData {
     int targetType;                          // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float targetX;                        // 04  src: GUESS (medium)
+    float targetY;                        // 08  src: GUESS (medium)
+    float targetZ;                        // 0C  src: GUESS (medium)
     float targetAngle;                        // 10
     unsigned char _pad_14[0x4];
 };
@@ -38,9 +38,9 @@ extern "C" void sub_141244480(Struct_141244480_targetData* targetData /* src: GU
         outAngles->z = targetData->targetAngle;
     } else if ((unsigned int)(kind - 2) <= 1) {
         NiPoint3 diff;  // src: GUESS (medium) offset from origin to target
-        float dx = targetData->unk04 - origin->x;  // src: GUESS (high) x offset
-        float dy = targetData->unk08 - origin->y;  // src: GUESS (high) y offset
-        float dz = targetData->unk0C - (heightOffset + origin->z);  // src: GUESS (high) z offset
+        float dx = targetData->targetX - origin->x;  // src: GUESS (high) x offset
+        float dy = targetData->targetY - origin->y;  // src: GUESS (high) y offset
+        float dz = targetData->targetZ - (heightOffset + origin->z);  // src: GUESS (high) z offset
         diff.x = dx;
         diff.y = dy;
         diff.z = dz;

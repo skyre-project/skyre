@@ -8,9 +8,9 @@ namespace {
 // Struct_140c2f050_shape0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c2f050_shape0 {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x1C];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char vertexB[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c2f050_shape0) == 0x48, "Struct_140c2f050_shape0 layout");
 }
@@ -19,9 +19,9 @@ namespace {
 // Struct_140c2f050_shape1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c2f050_shape1 {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x2C];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char vertexC[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c2f050_shape1) == 0x58, "Struct_140c2f050_shape1 layout");
 }
@@ -72,7 +72,7 @@ extern "C" void sub_140c2f050(ShapeEntry** entries /* src: GUESS (medium) */, vo
     __m128 m3 = xf0[3];
 
     __m128 capsuleVerts[2];
-    __m128* src0 = (__m128*)&shape0->unk40;
+    __m128* src0 = (__m128*)&shape0->vertexB;
     intptr_t diff0 = (char*)&capsuleVerts[1] - (char*)shape0;
     for (intptr_t i = 1; i >= 0; --i) {
         __m128 v = *src0;
@@ -94,7 +94,7 @@ extern "C" void sub_140c2f050(ShapeEntry** entries /* src: GUESS (medium) */, vo
     __m128 n3 = xf1[3];
 
     __m128 triVerts[3];
-    __m128* src1 = (__m128*)&shape1->unk50;
+    __m128* src1 = (__m128*)&shape1->vertexC;
     intptr_t diff1 = (char*)&triVerts[2] - (char*)shape1;
     for (intptr_t i = 2; i >= 0; --i) {
         __m128 v = *src1;
@@ -112,9 +112,9 @@ extern "C" void sub_140c2f050(ShapeEntry** entries /* src: GUESS (medium) */, vo
     HitBuffer hits;
     hkCollideCapsuleUtilCapsVsTri(
         capsuleVerts,
-        shape0->unk20,
+        shape0->radius,
         triVerts,
-        shape1->unk20,
+        shape1->radius,
         a3 + 8,
         kFloat_3p40282e38,
         0,

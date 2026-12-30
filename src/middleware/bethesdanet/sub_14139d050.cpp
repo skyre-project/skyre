@@ -11,9 +11,9 @@ struct Struct_14139d050_self {
     unsigned char _pad_8[0x21FB0];
     unsigned char unk21FB8;  // 21FB8
     unsigned char _pad_21FB9[0x106F];
-    void* unk23028;                     // 23028
-    void* unk23030;                     // 23030
-    void* unk23038;                     // 23038
+    void* callback;                     // 23028  src: GUESS (medium)
+    void* callbackDeleter;                     // 23030  src: GUESS (medium)
+    void* error;                     // 23038  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14139d050_self) == 0x23040, "Struct_14139d050_self layout");
 }

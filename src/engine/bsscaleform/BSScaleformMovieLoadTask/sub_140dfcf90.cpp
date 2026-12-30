@@ -24,7 +24,7 @@ namespace {
 // Struct_140dfcf90_table: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_140dfcf90_table {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long sizeMask;           // 08  src: GUESS (medium)
 };
 }
 struct Opaque_140dfcf90_alloc;
@@ -44,13 +44,13 @@ extern "C" void sub_140dfcf90(u64** tablePtr /* src: GUESS (medium) */, Opaque_1
   if (table == 0) {
     newCap = 8;
   } else {
-    if ((u64)(table[0] * 5) <= ((Struct_140dfcf90_table*)table)->unk08 * 4 + 4u) goto have;
-    newCap = ((Struct_140dfcf90_table*)table)->unk08 * 2 + 2;
+    if ((u64)(table[0] * 5) <= ((Struct_140dfcf90_table*)table)->sizeMask * 4 + 4u) goto have;
+    newCap = ((Struct_140dfcf90_table*)table)->sizeMask * 2 + 2;
   }
   BSTHashMap_Resize_00d10(tablePtr, alloc, newCap);
 have:
   table = *tablePtr;
-  hash = hash & ((Struct_140dfcf90_table*)table)->unk08;
+  hash = hash & ((Struct_140dfcf90_table*)table)->sizeMask;
   table[0] = table[0] + 1;
   u64* slots = *tablePtr;  // src: GUESS (medium)
   E* entry = ENT(slots, hash);  // src: GUESS (medium)
@@ -65,7 +65,7 @@ have:
   } else {
     u64 probe = hash;  // src: GUESS (medium)
     do {
-      probe = (probe + 1) & ((Struct_140dfcf90_table*)slots)->unk08;
+      probe = (probe + 1) & ((Struct_140dfcf90_table*)slots)->sizeMask;
     } while (ENT(slots, probe)->next != -2);
     E* freeEntry = ENT(slots, probe);  // src: GUESS (medium)
     if (entry->home == hash) {

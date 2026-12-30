@@ -17,7 +17,7 @@ struct Opaque_140cf20e0_key;
 namespace {
 // Struct_140cf20e0_outFound: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf20e0_outFound {
-    unsigned char unk00;  // 00
+    unsigned char isFound;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_140cf20e0_outFound) == 0x8, "Struct_140cf20e0_outFound layout");
@@ -33,7 +33,7 @@ extern "C" unsigned int sub_140cf20e0(clib::BSTArray<void>* records /* src: GUES
     int hi;  // src: GUESS (high) (upper bound of search range)
     long long mid64;  // src: GUESS (medium) (midpoint, widened for pointer offset)
     int cmp;  // src: GUESS (high) (comparator result)
-    outFound->unk00 = 0;
+    outFound->isFound = 0;
     count = records->size;
     if (!count)
         return 0;
@@ -47,7 +47,7 @@ extern "C" unsigned int sub_140cf20e0(clib::BSTArray<void>* records /* src: GUES
         if (cmp <= 0) {
             if (cmp >= 0) {
                 found = lo + ((hi - lo) >> 1);
-                outFound->unk00 = 1;
+                outFound->isFound = 1;
             } else {
                 hi = (int)mid64 - 1;
             }

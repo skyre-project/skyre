@@ -10,9 +10,9 @@ namespace {
 // Struct_140ce2090_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ce2090_self_2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char pendingAdd[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pendingRemove[0x18];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ce2090_self_2) == 0x50, "Struct_140ce2090_self_2 layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_140ce2090_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ce2090_self {
     unsigned char _pad_0[0x50];
-    char unk50;  // 50
+    char isNotifying;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ce2090_self) == 0x51, "Struct_140ce2090_self layout");
 }
@@ -77,16 +77,16 @@ __forceinline void EraseOne(Arr* c /* src: GUESS (medium) */, unsigned idx /* sr
 }
 extern "C" void sub_140ce2090(Struct_140ce2090_self* self, void* entry /* src: GUESS (medium) */) {
     if (!entry) return;
-    LockGuard g((char*)((Struct_140ce2090_self_2*)self)->unk48);  // src: GUESS (high)
-    if (self->unk50) {
+    LockGuard g((char*)((Struct_140ce2090_self_2*)self)->lock);  // src: GUESS (high)
+    if (self->isNotifying) {
         // iterating: defer the removal so the active list is not mutated mid-walk
-        Arr* pendingRemove = (Arr*)((Struct_140ce2090_self_2*)self)->unk30;  // src: GUESS (medium)
+        Arr* pendingRemove = (Arr*)((Struct_140ce2090_self_2*)self)->pendingRemove;  // src: GUESS (medium)
         if (Find(pendingRemove, entry) == 0xFFFFFFFFu) BSTArray_PushBack_e1d10(pendingRemove, &entry);
     } else {
         unsigned idx = Find((Arr*)self, entry);  // src: GUESS (high)
         if (idx != 0xFFFFFFFFu) BSTArrayBase_RemoveRange_e2030(self, idx, 1);
     }
-    Arr* pendingAdd = (Arr*)((Struct_140ce2090_self_2*)self)->unk18;  // src: GUESS (medium)
+    Arr* pendingAdd = (Arr*)((Struct_140ce2090_self_2*)self)->pendingAdd;  // src: GUESS (medium)
     unsigned idx = Find(pendingAdd, entry);  // src: GUESS (high)
     if (idx != 0xFFFFFFFFu) EraseOne(pendingAdd, idx);
 }

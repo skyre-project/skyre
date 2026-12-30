@@ -10,8 +10,8 @@ namespace {
 // Struct_141189a80_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141189a80_p {
     unsigned char _pad_0[0x620];
-    unsigned char unk620[0x20];         // 620  src: SHAPE (embedded object: address only)
-    unsigned char unk640[0x8];          // 640  src: SHAPE (embedded object: address only)
+    unsigned char textureList[0x20];         // 620  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];          // 640  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141189a80_p) == 0x648, "Struct_141189a80_p layout");
 }
@@ -26,10 +26,10 @@ extern "C" GVClass_141ab7618* sub_141189a80(void* self) {
     Struct_141189a80_p* p = (Struct_141189a80_p*)self;
     GVClass_141ab7618* newNode;
     GRendererD3D1xImpl_ReleaseQueuedResources(self);
-    EnterCriticalSection((LPCRITICAL_SECTION)&p->unk640);
+    EnterCriticalSection((LPCRITICAL_SECTION)&p->lock);
     newNode = (GVClass_141ab7618*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x80, 0);
     if (newNode) {
-        GRendererNode_LinkIntoList(newNode, &p->unk620);
+        GRendererNode_LinkIntoList(newNode, &p->textureList);
         newNode->renderer = (GVClass_141ab7768*)self;
         *(void**)newNode = GTextureD3D1x_vftable;
         newNode->texture = 0;
@@ -43,6 +43,6 @@ extern "C" GVClass_141ab7618* sub_141189a80(void* self) {
     } else {
         newNode = 0;
     }
-    LeaveCriticalSection((LPCRITICAL_SECTION)&p->unk640);
+    LeaveCriticalSection((LPCRITICAL_SECTION)&p->lock);
     return newNode;
 }

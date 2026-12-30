@@ -7,8 +7,8 @@
 namespace {
 // Struct_1409044c0_args: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409044c0_args {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* values;                        // 00  src: GUESS (medium)
+    void* valueCount;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409044c0_args) == 0x10, "Struct_1409044c0_args layout");
 }
@@ -21,9 +21,9 @@ long long BarterMenuTentativeInventoryUIInterface::Destruct_1409044c0() {
     SKD_FN(1409044c0);
     Struct_1409044c0_args* args /* src: GUESS (medium) */ = (Struct_1409044c0_args*)this;
     try {
-        ReleaseGFxValueArray(args->unk00, (long long)args->unk08);
+        ReleaseGFxValueArray(args->values, (long long)args->valueCount);
         // vfunc at +0x60 of the global object's vtable, called with args[0]
-        return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, args->unk00);
+        return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, args->values);
     } catch (...) {
         // rethrow unchanged so the caller sees the original exception
         throw;

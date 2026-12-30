@@ -8,10 +8,10 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_1413bed80(Struct_14134b620* p, char flags) {
     p->unk00 = bnet_Account_UpdateAccountRequest_Base_vftable;
-    void (*f)(void*) = *(void (**)(void*))(&p->releaseFunction);
+    void (*f)(void*) = *(void (**)(void*))(&p->callbackDeleter);
     if (f)
-        f(p->ownedResource);
-    p->ownedResource = 0;
+        f(p->callback);
+    p->callback = 0;
     bnet_TextBuffers_Clear((void**)&p->textBuffers);
     bnet_Request_dtor_283c0((char*)p);
     if (flags & 1)

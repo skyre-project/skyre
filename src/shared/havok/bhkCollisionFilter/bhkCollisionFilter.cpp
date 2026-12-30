@@ -69,7 +69,7 @@ namespace {
 // Struct_14107c720_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14107c720_cur {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
+    char* parent;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14107c720_cur) == 0x20, "Struct_14107c720_cur layout");
 }
@@ -78,7 +78,7 @@ namespace {
 // Struct_14107c720_parentA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14107c720_parentA {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
+    char* parent;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14107c720_parentA) == 0x20, "Struct_14107c720_parentA layout");
 }
@@ -108,7 +108,7 @@ namespace {
 // Struct_14107c720_infoA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14107c720_infoA {
     unsigned char _pad_0[0x20];
-    int unk20;                          // 20
+    int materialId;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_14107c720_infoA) == 0x28, "Struct_14107c720_infoA layout");
@@ -212,12 +212,12 @@ unsigned char* bhkCollisionFilter::isCollisionEnabled(unsigned char* result /* s
     bhkCollisionFilter* self /* src: GUESS (high) */ = this;  // src: GUESS (confidence: low) (read off the code: self -> bhkCollisionFilter)
     // Walk each body's parent chain (+0x18) to its root node.
     char* rootB = bodyB;  // src: GUESS (medium)
-    for (Struct_14107c720_cur* cur = (Struct_14107c720_cur*)*(char**)&((hkpCdBody*)bodyB)->parent; cur; cur = (Struct_14107c720_cur*)cur->unk18)  // src: GUESS (medium)
+    for (Struct_14107c720_cur* cur = (Struct_14107c720_cur*)*(char**)&((hkpCdBody*)bodyB)->parent; cur; cur = (Struct_14107c720_cur*)cur->parent)  // src: GUESS (medium)
         rootB = (char*)cur;
     Struct_14107c720_parentA* parentA = (Struct_14107c720_parentA*)*(char**)&((hkpCdBody*)bodyA)->parent;  // src: GUESS (medium)
     char* rootA = bodyA;  // src: GUESS (medium)
     unsigned int flagsB = ((hkpCollidable*)rootB)->broadPhaseHandle.collisionFilterInfo;  // src: GUESS (medium)
-    for (; parentA; parentA = (Struct_14107c720_parentA*)parentA->unk18)
+    for (; parentA; parentA = (Struct_14107c720_parentA*)parentA->parent)
         rootA = (char*)parentA;
     unsigned int flagsA = ((hkpCollidable*)rootA)->broadPhaseHandle.collisionFilterInfo;  // src: GUESS (medium)
     unsigned char buf[512];  // src: GUESS (medium) scratch for the shape lookup
@@ -227,7 +227,7 @@ unsigned char* bhkCollisionFilter::isCollisionEnabled(unsigned char* result /* s
         if (shapeA) {
             Struct_14107c720_infoA* infoA = shapeA->infoA;  // src: GUESS (low)
             if (infoA) {
-                if (infoA->unk20 == dword_1433376C8)
+                if (infoA->materialId == dword_1433376C8)
                     flagsA |= 0x1F00u;
             }
         }
@@ -237,7 +237,7 @@ unsigned char* bhkCollisionFilter::isCollisionEnabled(unsigned char* result /* s
         if (shapeB) {
             Struct_14107c720_infoA* infoB = shapeB->infoB;  // src: GUESS (low)
             if (infoB) {
-                if (infoB->unk20 == dword_1433376C8)
+                if (infoB->materialId == dword_1433376C8)
                     flagsB |= 0x1F00u;
             }
         }

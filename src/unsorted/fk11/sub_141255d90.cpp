@@ -9,9 +9,9 @@ namespace {
 // Struct_141255d90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141255d90_a1 {
     unsigned char _pad_0[0x9];
-    unsigned char unk09;  // 09
+    unsigned char isEnabled;  // 09  src: GUESS (medium)
     unsigned char _pad_A[0xBE];
-    void* unkC8;  // C8
+    void* queryService;  // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141255d90_a1) == 0xD0, "Struct_141255d90_a1 layout");
 }
@@ -100,7 +100,7 @@ struct FuncCopy {
 
 extern "C" unsigned long long sub_141255d90(Struct_141255d90_a1* object /* src: GUESS (low) */, char* label /* src: GUESS (low) */, s64 requestId /* src: GUESS (medium) */, s64 a4, FuncStorage* callback /* src: GUESS (low) */) {
     unsigned long long res = ~0ULL;
-    if (object->unk09 != 0 && object->unkC8 != nullptr) {
+    if (object->isEnabled != 0 && object->queryService != nullptr) {
         s64 id = 1;
         ReqObj req;
         req.f10 = 0xD;
@@ -111,7 +111,7 @@ extern "C" unsigned long long sub_141255d90(Struct_141255d90_a1* object /* src: 
         req.f08 = a4;
         BSPlatform_ContentQueryParams_AddCategory(&req, label);
         FuncCopy fc(callback);
-        res = sub_1412bf900(object->unkC8, &req, &fc);
+        res = sub_1412bf900(object->queryService, &req, &fc);
     }
     callback->~FuncStorage();
     return res;

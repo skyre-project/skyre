@@ -39,8 +39,8 @@ namespace {
 // Struct_1407ee0a0_handleRefr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407ee0a0_handleRefr {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // +20
-    unsigned char unk28[0x8];  // 28
+    unsigned char handleRefObject[0x8];  // +20  src: GUESS (medium)
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -48,7 +48,7 @@ namespace {
 // Struct_1407ee0a0_hazard: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407ee0a0_hazard {
     unsigned char _pad_0[0x14];
-    unsigned char unk14;  // 14
+    unsigned char flags;  // 14  src: GUESS (medium)
 };
 }
 struct ProcessLists;
@@ -251,11 +251,11 @@ void Hazard::Update(float dt /* src: GUESS (medium) */) {
                             BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)&handleId, &handleRefr);
                             args[0] = handleRefr;
                             if (handleRefr) {
-                                char* refrBase = (char*)&((Struct_1407ee0a0_handleRefr*)handleRefr)->unk20[0];  // src: GUESS (medium)
-                                if ((_InterlockedDecrement((volatile long*)&((Struct_1407ee0a0_handleRefr*)handleRefr)->unk28[0]) & 0x3FF) == 0)
+                                char* refrBase = (char*)&((Struct_1407ee0a0_handleRefr*)handleRefr)->handleRefObject[0];  // src: GUESS (medium)
+                                if ((_InterlockedDecrement((volatile long*)&((Struct_1407ee0a0_handleRefr*)handleRefr)->refCount[0]) & 0x3FF) == 0)
                                     ((NiRefObject*)refrBase)->DeleteThis();
                             }
-                            if ((((Struct_1407ee0a0_hazard*)(BGSHazard_GetData((char*)this->hazard)))->unk14 & 1) == 0)
+                            if ((((Struct_1407ee0a0_hazard*)(BGSHazard_GetData((char*)this->hazard)))->flags & 1) == 0)
                                 ProcessLists_ForHighProcessArray_FindTargetsHighProcessVisitor(ProcessLists_pInstance, args);
                             FindTargetsHighProcessVisitor_call(args, hPlayer);
                         }

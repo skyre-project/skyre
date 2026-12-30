@@ -122,7 +122,7 @@ namespace {
 // Struct_1407146e0_GetLocationOnActor: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407146e0_GetLocationOnActor {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float z;  // 08  src: GUESS (medium)
 };
 }
 
@@ -130,7 +130,7 @@ namespace {
 // Struct_1407146e0_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407146e0_ret {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float z;  // 08  src: GUESS (medium)
 };
 }
 
@@ -174,7 +174,7 @@ namespace {
 // Struct_140711780_cell: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140711780_cell {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char actorBaseData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140711780_cell) == 0x38, "Struct_140711780_cell layout");
 }
@@ -339,7 +339,7 @@ namespace {
 // Struct_140711780_DAT_1431a5690: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140711780_DAT_1431a5690 {
     unsigned char _pad_0[0x120];
-    unsigned int unk120;  // 120
+    unsigned int enabledControls;  // 120  src: GUESS (low) (field of ControlMap)
 };
 static_assert(sizeof(Struct_140711780_DAT_1431a5690) == 0x124, "Struct_140711780_DAT_1431a5690 layout");
 }
@@ -348,7 +348,7 @@ namespace {
 // Struct_140711780_sa: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140711780_sa {
     unsigned char _pad_0[0xE8];
-    unsigned int unkE8;  // E8
+    unsigned int boolBits;  // E8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140711780_sa) == 0xEC, "Struct_140711780_sa layout");
 }
@@ -357,7 +357,7 @@ namespace {
 // Struct_140711780_pkg: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140711780_pkg {
     unsigned char _pad_0[0xE0];
-    unsigned char unkE0[0x8];  // E0  src: SHAPE (embedded object: address only)
+    unsigned char crimeList[0x8];  // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140711780_pkg) == 0xE8, "Struct_140711780_pkg layout");
 }
@@ -416,7 +416,7 @@ namespace {
 // Struct_1407146e0_pkg2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407146e0_pkg2 {
     unsigned char _pad_0[0xFC];
-    unsigned char unkFC;  // FC
+    unsigned char sceneGenerated;  // FC  src: GUESS (low) (field of DialoguePackage)
 };
 static_assert(sizeof(Struct_1407146e0_pkg2) == 0xFD, "Struct_1407146e0_pkg2 layout");
 }
@@ -456,8 +456,8 @@ namespace {
 // Struct_1407182a0_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407182a0_item {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int crimeType;                 // 04  src: GUESS (medium)
+    unsigned int crimeTargetHandle;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x34];
     long long stolenFormId;  // 40  src: GUESS (low)
 };
@@ -633,10 +633,10 @@ static_assert(sizeof(Struct_1406eddf0_item) == 0x10, "Struct_1406eddf0_item layo
 namespace {
 // Struct_1406f4820_pendingList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406f4820_pendingList {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406f4820_pendingList) == 0x18, "Struct_1406f4820_pendingList layout");
 }
@@ -2243,9 +2243,9 @@ void AIProcess::QueueDialogueToSay(Actor* actor /* src: GUESS (medium) */, int r
         Functor allocFunctor;  // src: GUESS (low)
         allocFunctor.vtbl = vtbl_1417e16e8;
         allocFunctor.arr = pendingList;
-        slot = BSTArrayBase_AddUninitialized(&pendingList->unk10, &allocFunctor, pendingList->unk08, 8);
+        slot = BSTArrayBase_AddUninitialized(&pendingList->count, &allocFunctor, pendingList->capacity, 8);
     }
-    if (slot != 0xffffffff) ((Request**)pendingList->unk00)[slot] = request;
+    if (slot != 0xffffffff) ((Request**)pendingList->entries)[slot] = request;
 }
 
 // sub_1406f4b40  name: AIProcess::ClearQueueofGreetings  // src: GUESS (confidence: medium) (frees each queued entry of high->queueofGreetings, then releases the array and zeroes its size)
@@ -3666,7 +3666,7 @@ void AIProcess::ProcessAlarm_High(Actor* actor) {
             }
         }
     }
-    if ((char*)target == g_pPlayer && ((((Struct_140711780_DAT_1431a5690*)ControlMap_pInstance)->unk120 >> 6) & 1) == 0)
+    if ((char*)target == g_pPlayer && ((((Struct_140711780_DAT_1431a5690*)ControlMap_pInstance)->enabledControls >> 6) & 1) == 0)
         ((void (*)(Actor* actor, float f))Actor_StopMoving)(actor, 1.0f);
 
     bool started = false;  // r13b  // src: GUESS (medium)
@@ -3680,7 +3680,7 @@ void AIProcess::ProcessAlarm_High(Actor* actor) {
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&speakerHandle, (char**)&speaker);
     if (speaker) {
         Struct_140711780_sa* sa = (Struct_140711780_sa*)(speaker->formType == 0x3E ? (char*)speaker : nullptr);  // src: GUESS (medium)
-        if ((*(unsigned char*)&MenuTopicManager_pInstance->menuOpen) && sa && ((sa->unkE8 >> 0x1E) & 1)) {
+        if ((*(unsigned char*)&MenuTopicManager_pInstance->menuOpen) && sa && ((sa->boolBits >> 0x1E) & 1)) {
             if (char* hi = (char*)this->high)  // src: GUESS (medium)
                 HighProcessData_SetHeadtrackTarget(hi, 0, g_pPlayer);
             goto done;
@@ -3693,7 +3693,7 @@ void AIProcess::ProcessAlarm_High(Actor* actor) {
 
     {
         bool allDone = true;  // rbp+0x77  // src: GUESS (medium)
-        for (Entry_140711780* node = (Entry_140711780*)((Struct_140711780_pkg*)pkg)->unkE0; node;) {  // src: GUESS (medium)
+        for (Entry_140711780* node = (Entry_140711780*)((Struct_140711780_pkg*)pkg)->crimeList; node;) {  // src: GUESS (medium)
             Struct_14068fb70* e = (Struct_14068fb70*)node->item;  // src: GUESS (medium)
             if (!e)
                 break;
@@ -3722,7 +3722,7 @@ void AIProcess::ProcessAlarm_High(Actor* actor) {
                         if ((char*)cell == (char*)loc) {
                             playerNear = true;
                         } else if (locForm) {
-                            const char r = TESActorBaseData_GetFactionRank((char*)&cell->unk30, locForm, ((char*)actor) == g_pPlayer);  // src: GUESS (low)
+                            const char r = TESActorBaseData_GetFactionRank((char*)&cell->actorBaseData, locForm, ((char*)actor) == g_pPlayer);  // src: GUESS (low)
                             if ((float)(int)r > -1.0f)
                                 playerNear = true;
                         }
@@ -4518,7 +4518,7 @@ bool AIProcess::ProcessDialogueActivate_High(char* actor) {
         return false;
     }
 
-    if (!((Struct_1407146e0_pkg2*)pkg2)->unkFC)
+    if (!((Struct_1407146e0_pkg2*)pkg2)->sceneGenerated)
         DialoguePackage_SetSceneGenerated(pkg2, 1);
 
     unsigned speakerHandle;
@@ -4539,8 +4539,8 @@ bool AIProcess::ProcessDialogueActivate_High(char* actor) {
             radius = fAIDialogueDistance;
 
         Character* spk = (Character*)speaker.p;
-        float zSpk = ((Struct_1407146e0_GetLocationOnActor*)(spk->GetLocationOnActor()))->unk08;
-        float dz = fabsf(((Struct_1407146e0_ret*)(Actor_GetLocationOnActor(actor)))->unk08 - zSpk);
+        float zSpk = ((Struct_1407146e0_GetLocationOnActor*)(spk->GetLocationOnActor()))->z;
+        float dz = fabsf(((Struct_1407146e0_ret*)(Actor_GetLocationOnActor(actor)))->z - zSpk);
         float c = kFloat_20;
         if (dz > c)
             radius = radius + c;
@@ -4825,8 +4825,8 @@ void AIProcess::ProcessTakeBackItem_High(Actor* actor /* src: GUESS (medium) */)
             if (!item) {
                 break;
             }
-            if (item->unk04 <= 1u) {
-                unsigned id = item->unk08;
+            if (item->crimeType <= 1u) {
+                unsigned id = item->crimeTargetHandle;
                 unsigned tmp;
                 if (id == *actor->GetHandle(&tmp)) {
                     actor->InitiateAlarm((long long)item, 0, 1, nullptr);
@@ -4888,7 +4888,7 @@ void AIProcess::ProcessTakeBackItem_High(Actor* actor /* src: GUESS (medium) */)
         if (!item) {
             break;
         }
-        if (item->unk04 > 1u) {
+        if (item->crimeType > 1u) {
             list = list->next;
         } else {
             TESFaction* merchantFaction = actor->vendorFaction;

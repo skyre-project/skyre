@@ -48,14 +48,14 @@ namespace {
 // Struct_1406675a0_unk28: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406675a0_unk28 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int typeId;  // 08  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1406675a0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406675a0_obj {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406675a0_obj) == 0x2C, "Struct_1406675a0_obj layout");
 }
@@ -63,7 +63,7 @@ namespace {
 // Struct_1406675a0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406675a0_refObj {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406675a0_refObj) == 0x2C, "Struct_1406675a0_refObj layout");
 }
@@ -73,7 +73,7 @@ struct Struct_1406675a0_sigRow {
     unsigned char _pad_0[0x22];
     unsigned short entryCount;  // 22  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    void* unk28;  // 28
+    void* parameters;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406675a0_sigRow) == 0x30, "Struct_1406675a0_sigRow layout");
 }
@@ -294,10 +294,10 @@ struct Msg_1406684c0 {
 namespace {
 // Struct_140668580_event: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140668580_event {
-    unsigned int unk00;  // 00
+    unsigned int messageType;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    long long unk08;                    // 08
-    unsigned int unk10;                 // 10
+    long long worldObject;                    // 08  src: GUESS (medium)
+    unsigned int filterValue;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140668580_event) == 0x18, "Struct_140668580_event layout");
@@ -486,7 +486,7 @@ void TaskQueueInterface::QueueScriptFunctionCall(int id /* src: GUESS (medium) *
     *(unsigned*)&msg[0] = 0x1e;
     *(int*)&msg[1] = id;
     msg[2] = (unsigned long long)obj;
-    if (obj != nullptr) _InterlockedIncrement((volatile long*)&obj->unk28);
+    if (obj != nullptr) _InterlockedIncrement((volatile long*)&obj->refCount);
     Struct_1406675a0_sigRow* sigRow = (Struct_1406675a0_sigRow*)&((Struct_scriptFunctions_el*)scriptFunctions)[(unsigned long long)(unsigned)(id - 0x1000)];  // src: GUESS (high) -- signature row for id
     unsigned long long entryCount = sigRow->entryCount;  // src: GUESS (high) -- entry count
     if (entryCount != 0) {
@@ -494,7 +494,7 @@ void TaskQueueInterface::QueueScriptFunctionCall(int id /* src: GUESS (medium) *
         s64 entryOff = 0;  // src: GUESS (high) -- byte offset into entries
         for (s64 entryIdx = 0; entryIdx < (long long)entryCount; entryIdx++, entryOff += 0x10) {  // src: GUESS (high) -- entry index
             if (msgSlot < 16) {
-                int kind = ((Struct_1406675a0_unk28*)((char*)sigRow->unk28 + entryOff))->unk08;  // src: GUESS (medium) -- descriptor kind
+                int kind = ((Struct_1406675a0_unk28*)((char*)sigRow->parameters + entryOff))->typeId;  // src: GUESS (medium) -- descriptor kind
                 if (kind == 1 || kind == 8) {
                     *(unsigned*)&msg[msgSlot] = va_arg(ap, unsigned);
                     msgSlot++;
@@ -504,7 +504,7 @@ void TaskQueueInterface::QueueScriptFunctionCall(int id /* src: GUESS (medium) *
                 } else if (kind == 4 || kind == 6) {
                     Struct_1406675a0_refObj* refObj = (Struct_1406675a0_refObj*)(va_arg(ap, char*));  // src: GUESS (medium) -- refcounted pointer arg
                     msg[msgSlot] = (unsigned long long)refObj;
-                    if (refObj != nullptr) _InterlockedIncrement((volatile long*)&refObj->unk28);
+                    if (refObj != nullptr) _InterlockedIncrement((volatile long*)&refObj->refCount);
                     msgSlot++;
                 }
             }
@@ -922,9 +922,9 @@ void TaskQueueInterface::QueueHavokCollisionFilterChange(bhkWorldObject* obj /* 
     if (obj != nullptr) {
         // AddRef the object before it is stored in the event.
         _InterlockedIncrement((volatile long*)&obj->_refCount);
-        ((Struct_140668580_event*)event)->unk08 = (long long)obj;
-        ((Struct_140668580_event*)event)->unk00 = 0x25;
-        ((Struct_140668580_event*)event)->unk10 = value;
+        ((Struct_140668580_event*)event)->worldObject = (long long)obj;
+        ((Struct_140668580_event*)event)->messageType = 0x25;
+        ((Struct_140668580_event*)event)->filterValue = value;
         TaskQueueInterface_TryQueueTask(queue, event);
     }
 }

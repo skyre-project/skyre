@@ -34,7 +34,7 @@ namespace {
 // Struct_1410b2d60_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b2d60_owner {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char shapeContainer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b2d60_owner) == 0x28, "Struct_1410b2d60_owner layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_1410b2af0_other: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b2af0_other {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float scale;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b2af0_other) == 0x6C, "Struct_1410b2af0_other layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_1410b2b60_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b2b60_refObj {
     unsigned char _pad_0[0x70];
-    void* unk70;  // 70
+    void* moppCode;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b2b60_refObj) == 0x78, "Struct_1410b2b60_refObj layout");
 }
@@ -121,8 +121,8 @@ namespace {
 // Struct_1410b26f0_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410b26f0_block {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    void* moppCode;                        // 10  src: GUESS (medium)
+    unsigned int scale;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1410b26f0_block) == 0x20, "Struct_1410b26f0_block layout");
@@ -133,7 +133,7 @@ namespace {
 struct Struct_1410b2af0_subobject {
     unsigned char _pad_0[0x10];
     void* refObject;                        // 10  src: GUESS (low)
-    float unk18;                        // 18
+    float scale;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1410b2af0_subobject) == 0x20, "Struct_1410b2af0_subobject layout");
@@ -143,9 +143,9 @@ namespace {
 // Struct_1410b2b60_p2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410b2b60_p2 {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* sourceMoppCode;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x40];
-    void* unk70;  // 70
+    void* moppCode;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b2b60_p2) == 0x78, "Struct_1410b2b60_p2 layout");
 }
@@ -154,7 +154,7 @@ namespace {
 // Struct_1410b2d60_scaledShape: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410b2d60_scaledShape {
     void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    unsigned short memSize;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x66];
     void* moppCode;  // 70  src: GUESS (low)
 };
@@ -296,7 +296,7 @@ namespace {
 // Struct_1410b30e0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b30e0_inner {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char shapeContainer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b30e0_inner) == 0x28, "Struct_1410b30e0_inner layout");
 }
@@ -304,7 +304,7 @@ namespace {
 // Struct_1410b30e0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b30e0_ctx {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* referencedObject;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b30e0_ctx) == 0x18, "Struct_1410b30e0_ctx layout");
 }
@@ -446,16 +446,16 @@ void bhkMoppBvTreeShape::LoadWithEndianSwap(NiStream* ctx /* src: GUESS (low) */
     // Slot 0x2F returns a block whose +0x18 word is byte-swapped on non-native-endian streams.
     Struct_1410b26f0_block* block /* src: GUESS (low) */ = (Struct_1410b26f0_block*)this->CreateCinfo((bool*)&flag);
     if (ctx->saveLittleEndian != 1) {
-        unsigned* word /* src: GUESS (medium) */ = &block->unk18;
+        unsigned* word /* src: GUESS (medium) */ = &block->scale;
         *word = _byteswap_ulong(*word);
     }
     // sub_14108a040 is bhkBvTreeShape::SaveBinary and sub_1410949f0 is SerializeRecordWithPayload (per known names).
     this->bhkBvTreeShape::SaveBinary(ctx);
-    sub_1410949f0(ctx, block->unk10);
+    sub_1410949f0(ctx, block->moppCode);
     ((long long (*)(void*, unsigned))(*(const bhkMoppBvTreeShape_vtbl**)this)->KillCinfo)(this, flag);
     // Undo the swap only when the callee reported no out-flag.
     if (!flag && ctx->saveLittleEndian != 1) {
-        block->unk18 = _byteswap_ulong(block->unk18);
+        block->scale = _byteswap_ulong(block->scale);
     }
 }
 
@@ -495,7 +495,7 @@ long long bhkMoppBvTreeShape::CopyMembers(bhkMoppBvTreeShape* destShape /* src: 
     // Slot 0x2F returns a subobject; the caller scales its cached float by other->0x68.
     Struct_1410b2af0_subobject* subobject = (Struct_1410b2af0_subobject*)this->CreateCinfo((bool*)&scratch);  // src: GUESS (medium)
     Opaque_1410b2af0_refObject* refObject = (Opaque_1410b2af0_refObject*)subobject->refObject;  // src: GUESS (medium) hkRefPtr at +0x10
-    subobject->unk18 = ((Struct_1410b2af0_other*)other)->unk68 * subobject->unk18;
+    subobject->scale = ((Struct_1410b2af0_other*)other)->scale * subobject->scale;
     if (refObject)
         hkReferencedObject_AddReference((char*)refObject);
     return bhkBvTreeShape_CopyMembers(this, destShape, other);
@@ -522,12 +522,12 @@ bhkSerializable* bhkMoppBvTreeShape::GetOrCreateMoppInfo(bool* isNewInfo /* src:
         if (this->referencedObject != nullptr) {
             bhkBvTreeShape_CopyCinfo(this, block);
             hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (low)
-            *(void**)&block->unk10 = refObj ? ((Struct_1410b2b60_refObj*)refObj)->unk70 : nullptr;
+            *(void**)&block->unk10 = refObj ? ((Struct_1410b2b60_refObj*)refObj)->moppCode : nullptr;
             Struct_1410b2b60_p2* sourceRef = (Struct_1410b2b60_p2*)this->referencedObject;  // src: GUESS (low)
             if (sourceRef) {
-                Opaque_1410b2b60_sub28* sub28 = (Opaque_1410b2b60_sub28*)sourceRef->unk28;  // src: GUESS (low)
+                Opaque_1410b2b60_sub28* sub28 = (Opaque_1410b2b60_sub28*)sourceRef->sourceMoppCode;  // src: GUESS (low)
                 if (sub28) {
-                    Opaque_1410b2b60_sub70* sub70 = (Opaque_1410b2b60_sub70*)sourceRef->unk70;  // src: GUESS (low)
+                    Opaque_1410b2b60_sub70* sub70 = (Opaque_1410b2b60_sub70*)sourceRef->moppCode;  // src: GUESS (low)
                     if (sub70) {
                         float* numeratorBase = sourceRef ? (float*)sub28 : nullptr;  // src: GUESS (low)
                         float* denomBase = sourceRef ? (float*)sub70 : nullptr;  // src: GUESS (low)
@@ -576,7 +576,7 @@ long long bhkMoppBvTreeShape::Init(void* input /* src: GUESS (medium) */) {
         char buf[48];  // src: GUESS (low)
         hkpMoppCompilerInput_ctor(buf);
         Struct_1410b2d60_owner* owner = (Struct_1410b2d60_owner*)rec->ownerNode;  // src: GUESS (medium)
-        char* ctx = owner ? (char*)&owner->unk20 : 0;  // src: GUESS (low)
+        char* ctx = owner ? (char*)&owner->shapeContainer : 0;  // src: GUESS (low)
         ownedRef = (RefObj*)hkpMoppUtility_buildCode(ctx, buf, 0);
         moppCode = (hkpMoppCode*)rec->moppCode;
         if (!moppCode) moppCode = (hkpMoppCode*)ownedRef;
@@ -606,7 +606,7 @@ long long bhkMoppBvTreeShape::Init(void* input /* src: GUESS (medium) */) {
     hkMemoryRouter* tls2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
     hkMemoryAllocator* alloc2 = tls2->heap;  // src: GUESS (medium)
     Struct_1410b2d60_scaledShape* scaledShape = (Struct_1410b2d60_scaledShape*)alloc2->blockAlloc(0x80u);  // src: GUESS (medium)
-    scaledShape->unk08 = 0x80;
+    scaledShape->memSize = 0x80;
     hkpMoppBvTreeShape_ctor_41320(scaledShape, rec->ownerNode, codeBuf);
     scaledShape->unk00 = hkScaledMoppBvTreeShape_vftable;
     scaledShape->moppCode = moppCode;
@@ -722,14 +722,14 @@ void bhkMoppBvTreeShape::Init_1410b30e0(void* ctx__p, bool flag /* src: GUESS (l
     desc.field0 = 0;
     desc.field10 = nullptr;
     desc.field18 = kFloat_1_copy10;
-    desc.field8 = ctx->unk10;
+    desc.field8 = ctx->referencedObject;
 
     char info[0x30];  // src: GUESS (medium) this-info buffer
     ((void* (*)(void* a1))hkpMoppCompilerInput_ctor)(info);
     info[0x1E] = flag;
 
-    Struct_1410b30e0_inner* inner = (Struct_1410b30e0_inner*)ctx->unk10;  // src: GUESS (low)
-    void* subObj = inner ? (char*)&inner->unk20 : nullptr;  // src: GUESS (low)
+    Struct_1410b30e0_inner* inner = (Struct_1410b30e0_inner*)ctx->referencedObject;  // src: GUESS (low)
+    void* subObj = inner ? (char*)&inner->shapeContainer : nullptr;  // src: GUESS (low)
     desc.field10 = hkpMoppUtility_buildCode(subObj, info, nullptr);
 
     // vtbl slot 0x2E (+0x170) is Unk_2E in the header, so it stays a raw cast

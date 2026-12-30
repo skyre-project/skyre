@@ -6,7 +6,7 @@
 namespace {
 // Struct_140244f90_entry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140244f90_entry {
-    char* unk00;  // 00
+    char* heldMap;  // 00  src: GUESS (medium)
 };
 }
 
@@ -14,7 +14,7 @@ namespace {
 // Struct_140244f90_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140244f90_entries {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140244f90_entries) == 0x18, "Struct_140244f90_entries layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140244f90_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140244f90_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entryArray[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140244f90_self) == 0x10, "Struct_140244f90_self layout");
 }
@@ -41,11 +41,11 @@ extern "C" void sub_140244f90(clib::BSTScatterTable* self /* src: GUESS (high) *
         if (entries) {
             count = self->capacity;
             if (count) {
-                char* entry = (char*)&entries->unk10;  // src: GUESS (medium) key slot of the first entry
+                char* entry = (char*)&entries->next;  // src: GUESS (medium) key slot of the first entry
                 do {
                     --count;
                     if (*(long long*)entry) {
-                        Opaque_140244f90_payload* payload = (Opaque_140244f90_payload*)((Struct_140244f90_entry*)entry)[-1].unk00;  // src: GUESS (medium) entry payload pointer
+                        Opaque_140244f90_payload* payload = (Opaque_140244f90_payload*)((Struct_140244f90_entry*)entry)[-1].heldMap;  // src: GUESS (medium) entry payload pointer
                         if (payload) {
                             // payload is a nested map: clear it, then sized-free the 0x38-byte block
                             BSTHashMap_Clear_45040(payload);
@@ -67,5 +67,5 @@ extern "C" void sub_140244f90(clib::BSTScatterTable* self /* src: GUESS (high) *
         throw;
     }
     // tail call: BSResource_DestroyEntryArray on the embedded array at self+8
-    sub_140244ea0(((Struct_140244f90_self*)self)->unk08);
+    sub_140244ea0(((Struct_140244f90_self*)self)->entryArray);
 }

@@ -9,10 +9,10 @@ namespace {
 // Struct_1413cc640_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413cc640_a1 {
     unsigned char _pad_0[0x21FB8];
-    unsigned char unk21FB8[0x1070];     // 21FB8  src: SHAPE (embedded object: address only)
-    unsigned char unk23028[0x8];        // 23028  src: SHAPE (embedded object: address only)
-    unsigned char unk23030[0x8];        // 23030  src: SHAPE (embedded object: address only)
-    unsigned char unk23038[0x8];        // 23038  src: SHAPE (embedded object: address only)
+    unsigned char jsonWriter[0x1070];     // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char callback[0x8];        // 23028  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char callbackDeleter[0x8];        // 23030  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char error[0x8];        // 23038  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413cc640_a1) == 0x23040, "Struct_1413cc640_a1 layout");
 }
@@ -120,13 +120,13 @@ extern "C" void* sub_1413cc640(Struct_1413cc640_a1* req /* src: GUESS (medium) *
     bnet_Request_ctor_d39a0(req, 5, url_arg, 0, 0, 1);
 
     *reinterpret_cast<void***>(req) = vtbl_141b09e98;
-    JsonWriter_ctor_ffec0(&req->unk21FB8);
+    JsonWriter_ctor_ffec0(&req->jsonWriter);
 
-    *(uint64_t*)&req->unk23028 = callback[0];
-    *(uint64_t*)&req->unk23030 = callback[1];
+    *(uint64_t*)&req->callback = callback[0];
+    *(uint64_t*)&req->callbackDeleter = callback[1];
     callback[0] = 0;
     callback[1] = 0;
-    *(uint64_t*)&req->unk23038 = 0;
+    *(uint64_t*)&req->error = 0;
 
     bnet_Request_AddAgentHeader_ccc10((char*)req);
 

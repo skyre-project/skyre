@@ -18,7 +18,7 @@ namespace {
 // Struct_14047dc00_arContext_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14047dc00_arContext_b {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* packageState;  // 18  src: GUESS (low)
 };
 }
 
@@ -54,7 +54,7 @@ namespace {
 // Struct_14047dc00_arContext: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14047dc00_arContext {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* packageData;                        // 10  src: GUESS (low)
     char* unk18;                        // 18
 };
 }
@@ -63,7 +63,7 @@ namespace {
 // Struct_14047dc00_x18: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14047dc00_x18 {
     unsigned char _pad_0[0x28];
-    unsigned short unk28;  // 28
+    unsigned short flags;  // 28  src: GUESS (medium)
 };
 }
 
@@ -116,7 +116,7 @@ namespace {
 // Struct_14047dc00_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14047dc00_handle {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char boolFlags;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_14047dc00_handle) == 0x10, "Struct_14047dc00_handle layout");
@@ -437,9 +437,9 @@ L14:
 long long BGSProcedureSandbox::Process(void** arContext /* name src: FO4_PDB */) {
     SKD_FN(14047dc00);
     BGSProcedureSandboxExecState* target = (BGSProcedureSandboxExecState*)(((BGSProcessContext*)arContext)->execState);  // src: GUESS (low)
-    Struct_14047dc00_handle* handle = (Struct_14047dc00_handle*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 3u, (Struct_14044bcd0*)((Struct_14047dc00_arContext*)arContext[0])->unk10);  // src: GUESS (medium)
-    if (handle && (handle->unk08 & 2)) {
-        ((Struct_14047dc00_x18*)(((Struct_14047dc00_arContext_b*)arContext[0])->unk18))->unk28 |= 2;
+    Struct_14047dc00_handle* handle = (Struct_14047dc00_handle*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 3u, (Struct_14044bcd0*)((Struct_14047dc00_arContext*)arContext[0])->packageData);  // src: GUESS (medium)
+    if (handle && (handle->boolFlags & 2)) {
+        ((Struct_14047dc00_x18*)(((Struct_14047dc00_arContext_b*)arContext[0])->packageState))->flags |= 2;
     }
     IAIWorldLocation* obj = target->location;  // src: GUESS (low)
     if (obj && ((unsigned char (*)(void*))(*(IAIWorldLocation_vtbl**)obj)->IsValid)(obj)) {

@@ -10,7 +10,7 @@ struct Struct_140d7c330_p_2 {
     unsigned char _pad_0[0x20];
     void* unk20;  // 20
     unsigned char _pad_28[0x8];
-    void* unk30;  // 30
+    void* resourceKeyData;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7c330_p_2) == 0x38, "Struct_140d7c330_p_2 layout");
 }
@@ -47,7 +47,7 @@ extern "C" void* sub_140d7c330(GFxMovieDataDef* dataDef /* src: GUESS (high) */)
         RefCountImpl_Release(q);
     char* obj = (char*)(*(void**)&p->ResourceKey);
     if (obj)
-        (*(void (**)(void*, void*))(*(char**)obj + 0x10))(obj, (((Struct_140d7c330_p_2*)p)->unk30));
+        (*(void (**)(void*, void*))(*(char**)obj + 0x10))(obj, (((Struct_140d7c330_p_2*)p)->resourceKeyData));
     (((Struct_140d7c330_p_2*)p)->unk20) = GFxResourceReport_vftable;
     (*(void**)p) = GFxResource_vftable;
     return GFxResource_vftable;

@@ -11,9 +11,9 @@ namespace {
 // Struct_140b2c410_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b2c410_v10 {
     unsigned char _pad_0[0x48];
-    unsigned long long unk48;  // 48
+    unsigned long long animationName;  // 48  src: GUESS (medium)
     unsigned char _pad_50[0x20];
-    short unk70;  // 70
+    short bindingIndex;  // 70  src: GUESS (medium)
     unsigned char _pad_72[0x6];
 };
 static_assert(sizeof(Struct_140b2c410_v10) == 0x78, "Struct_140b2c410_v10 layout");
@@ -75,14 +75,14 @@ extern "C" void sub_140b2c410(hkbCharacterStringData* strings /* src: GUESS (low
     for (long long j = 0; j < cnt; ++j) {
         Struct_140b2c410_v10* clipGen = (Struct_140b2c410_v10*)arr.data[j];
         char* baseName = ((char* (*)(const char*, int))crt_strrchr_a5c00)(
-            (const char*)((clipGen->unk48) & ~1ull), 0x5c);
+            (const char*)((clipGen->animationName) & ~1ull), 0x5c);
         BStr s;
         hkStringBuf_ctor_ad370((char*)&s, baseName);
         if (s.len == 1)
-            hkStringBuf_assign((char*)&s, (const char*)((clipGen->unk48) & ~1ull));
+            hkStringBuf_assign((char*)&s, (const char*)((clipGen->animationName) & ~1ull));
         else
             hkStringBuf_lowerCase(&s);
-        clipGen->unk70 = (short)(long long)hkCachedHashMap_getWithDefault(tab, s.p, (void*)-1);
+        clipGen->bindingIndex = (short)(long long)hkCachedHashMap_getWithDefault(tab, s.p, (void*)-1);
         s.len = 0;
         if (s.cap >= 0)
             ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(s.p, (unsigned)(s.cap & 0x3fffffff));

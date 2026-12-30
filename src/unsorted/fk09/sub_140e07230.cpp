@@ -8,8 +8,8 @@ namespace {
 // Struct_140e07230_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e07230_v9 {
     unsigned char _pad_0[0xA0];
-    void* unkA0;                        // A0
-    unsigned int unkA8;                 // A8
+    void* entries;                        // A0  src: GUESS (medium)
+    unsigned int count;                 // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x4];
 };
 static_assert(sizeof(Struct_140e07230_v9) == 0xB0, "Struct_140e07230_v9 layout");
@@ -50,9 +50,9 @@ extern "C" bool sub_140e07230(
     uint32_t a7,
     float value1 /* src: GUESS (low) */) {
     Struct_140e07230_v9* shapes = (Struct_140e07230_v9*)drawingContext->Shapes;
-    if (shapes->unkA8 != 0 && (unsigned int)drawingContext->PathPacker_Line != 0) {
-        uint64_t count = *(uint64_t*)&shapes->unkA8;
-        Entry* base = (Entry*)shapes->unkA0;
+    if (shapes->count != 0 && (unsigned int)drawingContext->PathPacker_Line != 0) {
+        uint64_t count = *(uint64_t*)&shapes->count;
+        Entry* base = (Entry*)shapes->entries;
         Entry* last = &base[count - 1];
         if (last->f10 == 0 &&
             last->fC == styleId &&

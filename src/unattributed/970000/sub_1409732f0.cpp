@@ -9,8 +9,8 @@ namespace {
 // Struct_1409732f0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409732f0_inner {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char capacity[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409732f0_inner) == 0x18, "Struct_1409732f0_inner layout");
 }
@@ -72,10 +72,10 @@ extern "C" unsigned int sub_1409732f0(OuterArray* arr /* src: GUESS (medium) */,
         dst->f0 = src->f0;
         Struct_1409732f0_inner* inner = (Struct_1409732f0_inner*)(&dst->data);  // src: GUESS (medium) nested array header
         BSTArrayHeapAllocator_ctor(inner);
-        BSTArrayBase_ctor(&inner->unk10);
+        BSTArrayBase_ctor(&inner->count);
         {
             FunctorScope reserveFunctor(((char*)inner));  // src: GUESS (medium) allocator scope for nested reserve
-            BSTArrayBase_InitialReserve(&inner->unk10, &reserveFunctor, src->size, 0x138);
+            BSTArrayBase_InitialReserve(&inner->count, &reserveFunctor, src->size, 0x138);
         }
         uint32_t count = src->size;  // src: GUESS (medium) number of source items
         if (count != 0) {
@@ -87,9 +87,9 @@ extern "C" unsigned int sub_1409732f0(OuterArray* arr /* src: GUESS (medium) */,
                     {
                         FunctorScope appendFunctor(((char*)inner));  // src: GUESS (medium) allocator scope for nested append
                         innerIdx = BSTArrayBase_AddUninitialized(
-                            &inner->unk10,
+                            &inner->count,
                             &appendFunctor,
-                            *(unsigned int*)&inner->unk08,
+                            *(unsigned int*)&inner->capacity,
                             0x138);
                     }
                     if (innerIdx != 0xFFFFFFFFu) {

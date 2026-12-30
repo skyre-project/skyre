@@ -72,8 +72,8 @@ namespace {
 struct Struct_140fed6e0_queueData_2 {
     unsigned char _pad_0[0x10];
     unsigned char nextEntry[0xFFF0];        // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char unk10000[0x10010];    // 10000  src: SHAPE (embedded object: address only)
-    unsigned char unk20010[0x8];        // 20010  src: SHAPE (embedded object: address only)
+    unsigned char pendingRing[0x10010];    // 10000  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char freeRing[0x8];        // 20010  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fed6e0_queueData_2) == 0x20018, "Struct_140fed6e0_queueData_2 layout");
 }
@@ -82,15 +82,15 @@ namespace {
 // Struct_140fed6e0_queueData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fed6e0_queueData {
     unsigned char _pad_0[0x20000];
-    unsigned int unk20000;              // 20000
-    unsigned int unk20004;              // 20004
-    unsigned int unk20008;              // 20008
-    unsigned int unk2000C;              // 2000C
+    unsigned int pendingReadClaim;              // 20000  src: GUESS (low)
+    unsigned int pendingReadIndex;              // 20004  src: GUESS (low)
+    unsigned int pendingWriteIndex;              // 20008  src: GUESS (low)
+    unsigned int pendingWriteClaim;              // 2000C  src: GUESS (low)
     unsigned char _pad_20010[0x10000];
-    unsigned int unk30010;              // 30010
-    unsigned int unk30014;              // 30014
-    unsigned int unk30018;              // 30018
-    unsigned int unk3001C;              // 3001C
+    unsigned int freeReadClaim;              // 30010  src: GUESS (low)
+    unsigned int freeReadIndex;              // 30014  src: GUESS (medium)
+    unsigned int freeWriteIndex;              // 30018  src: GUESS (medium)
+    unsigned int freeWriteClaim;              // 3001C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fed6e0_queueData) == 0x30020, "Struct_140fed6e0_queueData layout");
 }
@@ -110,8 +110,8 @@ namespace {
 // Struct_140fee400_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fee400_this {
     unsigned char _pad_0[0x10140];
-    unsigned char unk10140[0x10010];    // 10140  src: SHAPE (embedded object: address only)
-    unsigned int unk20150;              // 20150
+    unsigned char pendingQueue[0x10010];    // 10140  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int freeQueue;              // 20150  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fee400_this) == 0x20154, "Struct_140fee400_this layout");
 }
@@ -129,9 +129,9 @@ namespace {
 // Struct_140fed6e0_queueCtrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fed6e0_queueCtrl {
     unsigned char _pad_0[0x10004];
-    unsigned char unk10004[0x4];        // 10004  src: SHAPE (embedded object: address only)
-    unsigned char unk10008[0x4];        // 10008  src: SHAPE (embedded object: address only)
-    unsigned char unk1000C[0x4];        // 1000C  src: SHAPE (embedded object: address only)
+    unsigned char readIndex[0x4];        // 10004  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char writeIndex[0x4];        // 10008  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char writeClaimIndex[0x4];        // 1000C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fed6e0_queueCtrl) == 0x10010, "Struct_140fed6e0_queueCtrl layout");
 }
@@ -546,41 +546,41 @@ BSCullingProcess* BSCullingProcess::Construct(long long owner /* src: GUESS (med
     PairMember* objectList = new ((char*)&this->objectArray) PairMember();  // src: GUESS (low)
 
     Struct_140fed6e0_queueData* queueData = (Struct_140fed6e0_queueData*)&this->cullQueue;  // src: GUESS (low)
-    memset(((Struct_140fed6e0_queueData_2*)queueData)->unk10000, 0, 0x10000);
+    memset(((Struct_140fed6e0_queueData_2*)queueData)->pendingRing, 0, 0x10000);
     _ReadWriteBarrier();
-    queueData->unk20000 = 0;
-    queueData->unk20008 = 0;
-    queueData->unk20004 = 0;
-    queueData->unk2000C = 0;
+    queueData->pendingReadClaim = 0;
+    queueData->pendingWriteIndex = 0;
+    queueData->pendingReadIndex = 0;
+    queueData->pendingWriteClaim = 0;
 
-    Struct_140fed6e0_queueCtrl* queueCtrl = (Struct_140fed6e0_queueCtrl*)((Struct_140fed6e0_queueData_2*)queueData)->unk20010;  // src: GUESS (low)
+    Struct_140fed6e0_queueCtrl* queueCtrl = (Struct_140fed6e0_queueCtrl*)((Struct_140fed6e0_queueData_2*)queueData)->freeRing;  // src: GUESS (low)
     memset(queueCtrl, 0, 0x10000);
     _ReadWriteBarrier();
-    queueData->unk30010 = 0;
-    queueData->unk30018 = 0;
-    queueData->unk30014 = 0;
-    queueData->unk3001C = 0;
+    queueData->freeReadClaim = 0;
+    queueData->freeWriteIndex = 0;
+    queueData->freeReadIndex = 0;
+    queueData->freeWriteClaim = 0;
 
     s64 slotCount = 0x1000;  // src: GUESS (medium)
     do {
         int ticket;  // src: GUESS (low)
         do {
             for (;;) {
-                ticket = *(volatile int*)&queueCtrl->unk1000C;
-                if ((((ticket + 1) ^ *(volatile int*)&queueCtrl->unk10004) & 0x1fff) != 0)
+                ticket = *(volatile int*)&queueCtrl->writeClaimIndex;
+                if ((((ticket + 1) ^ *(volatile int*)&queueCtrl->readIndex) & 0x1fff) != 0)
                     break;
                 Sleep(0);
             }
-        } while (ticket != _InterlockedCompareExchange((volatile long*)&queueCtrl->unk1000C, ticket + 1, ticket));
+        } while (ticket != _InterlockedCompareExchange((volatile long*)&queueCtrl->writeClaimIndex, ticket + 1, ticket));
 
         *((void**)queueCtrl + (ticket & 0x1fff)) = queueData;
 
-        for (int scanIndex = *(volatile int*)&queueCtrl->unk10008;  // src: GUESS (low)
+        for (int scanIndex = *(volatile int*)&queueCtrl->writeIndex;  // src: GUESS (low)
              *((void**)queueCtrl + (scanIndex & 0x1fff)) != nullptr;
-             scanIndex = *(volatile int*)&queueCtrl->unk10008) {
-            if (*(volatile int*)&queueCtrl->unk10008 == *(volatile int*)&queueCtrl->unk1000C)
+             scanIndex = *(volatile int*)&queueCtrl->writeIndex) {
+            if (*(volatile int*)&queueCtrl->writeIndex == *(volatile int*)&queueCtrl->writeClaimIndex)
                 break;
-            if (scanIndex != _InterlockedCompareExchange((volatile long*)&queueCtrl->unk10008, scanIndex + 1, scanIndex))
+            if (scanIndex != _InterlockedCompareExchange((volatile long*)&queueCtrl->writeIndex, scanIndex + 1, scanIndex))
                 break;
         }
 
@@ -848,7 +848,7 @@ long long BSCullingProcess::ProcessPendingGeometry() {
     }
 
     for (;;) {
-        entry = (Struct_140fee400_entry*)BSLockFreeQueue_Pop_eef70(((Struct_140fee400_this*)this)->unk10140);
+        entry = (Struct_140fee400_entry*)BSLockFreeQueue_Pop_eef70(((Struct_140fee400_this*)this)->pendingQueue);
         entryNode = entry;
         if (!entry)
             break;
@@ -856,7 +856,7 @@ long long BSCullingProcess::ProcessPendingGeometry() {
         if ((int)index <= -1) {
             ((void (*)(void*, void*, unsigned))(*(const BSCullingProcess_vtbl**)(self))->AppendNonAccum)(
                 this, entryNode->geometry, entryNode->appendFlags);
-            BSLockFreeQueue_Push_eee50(&((Struct_140fee400_this*)this)->unk20150, (s64)entryNode);
+            BSLockFreeQueue_Push_eee50(&((Struct_140fee400_this*)this)->freeQueue, (s64)entryNode);
         } else {
             group = (Struct_14021fd70*)((char**)self->alphaGroups.data)[index];
             Struct_140fee400_chunk* groupChunk = (Struct_140fee400_chunk*)group->lastPage;  // src: GUESS (low)
@@ -879,7 +879,7 @@ long long BSCullingProcess::ProcessPendingGeometry() {
             *chunkSlot = (void**)chunk + 1;
             ++group->elementCount;
             chunk->entries = entryNode->geometry;
-            BSLockFreeQueue_Push_eee50(&((Struct_140fee400_this*)this)->unk20150, (s64)entryNode);
+            BSLockFreeQueue_Push_eee50(&((Struct_140fee400_this*)this)->freeQueue, (s64)entryNode);
         }
     }
     return (long long)entry;

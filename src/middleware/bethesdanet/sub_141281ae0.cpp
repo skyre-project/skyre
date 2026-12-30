@@ -5,7 +5,7 @@ namespace {
 // Struct_141281ae0_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141281ae0_p_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char deleter[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141281ae0_p_2) == 0x18, "Struct_141281ae0_p_2 layout");
 }
@@ -14,20 +14,20 @@ namespace {
 // Struct_141281ae0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141281ae0_p {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* resource;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141281ae0_p) == 0x10, "Struct_141281ae0_p layout");
 }
 extern "C" void* sub_141281ae0(void* holder /* src: GUESS (medium) */) {
     try {
         Struct_141281ae0_p* p = (Struct_141281ae0_p*)holder;
-        void* (*fn)(void*) = *(void* (**)(void*))((Struct_141281ae0_p_2*)p)->unk10;
+        void* (*fn)(void*) = *(void* (**)(void*))((Struct_141281ae0_p_2*)p)->deleter;
         if (fn) {
-            void* r = fn(p->unk08);
-            p->unk08 = 0;
+            void* r = fn(p->resource);
+            p->resource = 0;
             return r;
         } else {
-            p->unk08 = 0;
+            p->resource = 0;
             return 0;
         }
     } catch (...) {

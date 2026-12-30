@@ -20,7 +20,7 @@ namespace {
 // Struct_1411fdd50_candRef: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1411fdd50_candRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -28,7 +28,7 @@ namespace {
 // Struct_1411fdd50_outRef: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1411fdd50_outRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 extern "C" char DAT_141ac12e0[];
@@ -83,9 +83,9 @@ bool MovementArbitrationMaxWeight::Arbitrate(VisitReturnData* visitor /* src: GU
         long long oldRef = *outRef;  // src: GUESS (medium)
         long long newRef = best.ref;  // src: GUESS (medium)
         if (newRef != oldRef) {
-            if (newRef) _InterlockedIncrement((volatile long*)&((Struct_1411fdd50_candRef*)newRef)->unk08[0]);
+            if (newRef) _InterlockedIncrement((volatile long*)&((Struct_1411fdd50_candRef*)newRef)->refCount[0]);
             *outRef = newRef;
-            if (oldRef && _InterlockedExchangeAdd((volatile long*)&((Struct_1411fdd50_outRef*)oldRef)->unk08[0], -1) == 1)
+            if (oldRef && _InterlockedExchangeAdd((volatile long*)&((Struct_1411fdd50_outRef*)oldRef)->refCount[0], -1) == 1)
                 ((PolymorphicObject*)oldRef)->DeletingDtor(1);
         }
         float bestScore = best.score;  // src: GUESS (medium)
@@ -95,9 +95,9 @@ bool MovementArbitrationMaxWeight::Arbitrate(VisitReturnData* visitor /* src: GU
                 long long prevRef = *outRef;  // src: GUESS (medium)
                 long long candRef = best.ref;  // src: GUESS (medium)
                 if (candRef != prevRef) {
-                    if (candRef) _InterlockedIncrement((volatile long*)&((Struct_1411fdd50_candRef*)candRef)->unk08[0]);
+                    if (candRef) _InterlockedIncrement((volatile long*)&((Struct_1411fdd50_candRef*)candRef)->refCount[0]);
                     *outRef = candRef;
-                    if (prevRef && _InterlockedExchangeAdd((volatile long*)&((Struct_1411fdd50_outRef*)prevRef)->unk08[0], -1) == 1)
+                    if (prevRef && _InterlockedExchangeAdd((volatile long*)&((Struct_1411fdd50_outRef*)prevRef)->refCount[0], -1) == 1)
                         ((PolymorphicObject*)prevRef)->DeletingDtor(1);
                 }
             }

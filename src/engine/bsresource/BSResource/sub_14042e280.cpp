@@ -9,7 +9,7 @@
 namespace {
 // Struct_14042e280_outRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042e280_outRef {
-    void* unk00;  // 00
+    void* entry;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042e280_outRef) == 0x8, "Struct_14042e280_outRef layout");
 }
@@ -71,13 +71,13 @@ extern "C" unsigned sub_14042e280(Struct_14042cd50* ctx /* src: GUESS (low) */,
     }
     while (!BSTSmartPointer_CompareExchange_51e20(&key->stream, &expectedSlot, &slotValue) || !held) {
         if (slotValue) {
-            char* oldRef = (char*)outRef->unk00;  // src: GUESS (medium)
+            char* oldRef = (char*)outRef->entry;  // src: GUESS (medium)
             if ((char*)slotValue == oldRef) {
                 result = 0;
                 goto cleanup;
             }
             AddRef((char*)slotValue);
-            *(long long*)&outRef->unk00 = slotValue;
+            *(long long*)&outRef->entry = slotValue;
             if (oldRef && ReleaseIsLast(oldRef))
                 DeleteObj(oldRef);
             held = expectedSlot;
@@ -127,11 +127,11 @@ extern "C" unsigned sub_14042e280(Struct_14042cd50* ctx /* src: GUESS (low) */,
         }
     }
     {
-        char* oldRef = (char*)outRef->unk00;  // src: GUESS (medium)
+        char* oldRef = (char*)outRef->entry;  // src: GUESS (medium)
         if (held != oldRef) {
             AddRef(held);
             held = expectedSlot;
-            outRef->unk00 = held;
+            outRef->entry = held;
             if (oldRef && ReleaseIsLast(oldRef))
                 DeleteObj(oldRef);
         }

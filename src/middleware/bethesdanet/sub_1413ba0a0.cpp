@@ -8,7 +8,7 @@ namespace {
 struct Struct_1413ba0a0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x21FB0];
-    unsigned char unk21FB8[0x8];  // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned char jsonWriter[0x8];  // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413ba0a0_self) == 0x21FC0, "Struct_1413ba0a0_self layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1413ba0a0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413ba0a0_v5 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413ba0a0_v5) == 0x28, "Struct_1413ba0a0_v5 layout");
 }
@@ -52,10 +52,10 @@ extern "C" void* sub_1413ba0a0(void* object /* src: GUESS (low) */, void* pathSu
     Struct_1413ba0a0_v5* url = (Struct_1413ba0a0_v5*)((FnStrArg)(void*)bnet_Url_ctor)((char*)urlStorage, str_v1DeviceAuth_2);
     bnet_Url_AppendPath((char*)urlStorage, (const char*)pathSuffix);
     flag = 1;
-    void* arg = (((void**)url)[2] == ((void**)url)[0]) ? (void*)&url->unk20 : ((void**)url)[0];
+    void* arg = (((void**)url)[2] == ((void**)url)[0]) ? (void*)&url->inlineBuffer : ((void**)url)[0];
     bnet_Request_ctor_d39a0(object, 4, arg, 0, 0, 1);
     self->unk00 = bnet_Account_DeviceAuthRequest_Base_vftable;
-    JsonWriter_ctor_ffec0(&self->unk21FB8);
+    JsonWriter_ctor_ffec0(&self->jsonWriter);
     ((void**)self)[0x4605] = ownedSlot[0];
     ((void**)self)[0x4606] = ownedSlot[1];
     ownedSlot[0] = 0;

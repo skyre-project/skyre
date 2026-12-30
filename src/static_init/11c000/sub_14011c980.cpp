@@ -5,8 +5,8 @@ namespace {
 // Struct_14011c980_v: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14011c980_v {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* last;                        // 08  src: GUESS (medium)
+    char* capacityEnd;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14011c980_v) == 0x18, "Struct_14011c980_v layout");
 }
@@ -15,10 +15,10 @@ extern "C" char* std_vector_Emplace_reallocate_1db90(Vec* v, char* where, const 
 extern "C" char* sub_14011e180(char* self, const char* src);
 
 extern "C" char* sub_14011c980(Vec* v, const void* val) {
-    char* cur = ((Struct_14011c980_v*)v)->unk08;
-    if (((Struct_14011c980_v*)v)->unk10 != cur) {
+    char* cur = ((Struct_14011c980_v*)v)->last;
+    if (((Struct_14011c980_v*)v)->capacityEnd != cur) {
         char* result = sub_14011e180(cur, (const char*)val);
-        ((Struct_14011c980_v*)v)->unk08 += 0xF8;
+        ((Struct_14011c980_v*)v)->last += 0xF8;
         return result;
     }
     return std_vector_Emplace_reallocate_1db90(v, cur, val);

@@ -264,7 +264,7 @@ namespace {
 // Struct_140ce6670_v16: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ce6670_v16 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long ownerHandle;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ce6670_v16) == 0x10, "Struct_140ce6670_v16 layout");
 }
@@ -272,15 +272,15 @@ namespace {
 // Struct_140ce6670_nextBlk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ce6670_nextBlk {
     long long lastHdr;                    // 00  src: GUESS (low)
-    long long unk08;                    // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    long long ownerHandle;                    // 08  src: GUESS (medium)
+    unsigned char payload[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ce6670_nextBlk) == 0x18, "Struct_140ce6670_nextBlk layout");
 }
 namespace {
 // Struct_140ce6670_v37: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ce6670_v37 {
-    long long unk00;                    // 00
+    long long payload;                    // 00  src: GUESS (medium)
     unsigned int lockBits;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -1122,7 +1122,7 @@ long long CompactingStore__Store::PushFree(u64** pfree /* src: GUESS (high) */, 
                 moved = 0;
                 savedHeader = lastHdr;
                 if (!(lastHdr & 1)) goto L11;
-                unk08 = (Struct_140ce6670_v37*)nextBlk->unk08;
+                unk08 = (Struct_140ce6670_v37*)nextBlk->ownerHandle;
                 curFreeSize = freeSize;
                 savedLockBits = (u32)unk08->lockBits & 0x7F800000;
                 lockBits = savedLockBits;
@@ -1173,7 +1173,7 @@ long long CompactingStore__Store::PushFree(u64** pfree /* src: GUESS (high) */, 
                     curFreeBlk = freeBlk;
                 }
                 _mm_mfence();
-                payload = (char*)&nextBlk->unk10;
+                payload = (char*)&nextBlk->payload;
                 blockSize = (u32)lastHdr & 0xFFFFFFFCu;
                 payloadSize = blockSize - 0x10;
                 if (savedHeader & 2) {
@@ -1196,8 +1196,8 @@ long long CompactingStore__Store::PushFree(u64** pfree /* src: GUESS (high) */, 
             L45:
                 *(long long*)cursor = savedHeader;
                 freeBlk = (u64*)(cursor + blockSize);
-                ((Struct_140ce6670_v16*)cursor)->unk08 = (long long)unk08;
-                unk08->unk00 = (long long)destination;
+                ((Struct_140ce6670_v16*)cursor)->ownerHandle = (long long)unk08;
+                unk08->payload = (long long)destination;
                 *freeBlk = freeSize;
                 {
                     u32 c = (u32)((freeSize + 7) >> 3) - 1;

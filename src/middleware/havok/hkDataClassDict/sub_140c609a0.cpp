@@ -7,7 +7,7 @@ namespace {
 // Struct_140c609a0_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c609a0_mgr {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+    unsigned char internedStrings[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c609a0_mgr) == 0x80, "Struct_140c609a0_mgr layout");
 }
@@ -38,10 +38,10 @@ extern "C" int32_t sub_140c609a0(hkDataClassDict* self, void* key) {
     void* interned;
     if (key) {
         Struct_140c609a0_mgr* mgr = (Struct_140c609a0_mgr*)((Struct_140c609a0_self_unk10*)self->world)->unk10;
-        interned = hkCachedHashMap_getWithDefault(&mgr->unk78, key, nullptr);
+        interned = hkCachedHashMap_getWithDefault(&mgr->internedStrings, key, nullptr);
         if (!interned) {
             interned = hkString_strDup_a5e80(key);
-            hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&mgr->unk78, (const char*)interned, interned);
+            hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&mgr->internedStrings, (const char*)interned, interned);
         }
     } else {
         interned = nullptr;

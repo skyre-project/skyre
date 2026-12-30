@@ -7,10 +7,10 @@ namespace {
 // Struct_1415cec70_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415cec70_item {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
+    unsigned long long itemsBegin;           // 38  src: GUESS (low)
+    unsigned long long itemsEnd;           // 40  src: GUESS (low)
     unsigned char _pad_48[0x8];
-    unsigned int unk50;  // 50
+    unsigned int category;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1415cec70_item) == 0x58, "Struct_1415cec70_item layout");
@@ -20,8 +20,8 @@ namespace {
 // Struct_1415cec70_found: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415cec70_found {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
+    unsigned long long itemsBegin;           // 38  src: GUESS (medium)
+    unsigned long long itemsEnd;           // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415cec70_found) == 0x48, "Struct_1415cec70_found layout");
 }
@@ -90,7 +90,7 @@ extern "C" void sub_1415cec70(int command /* src: GUESS (high) */, void*** args 
             void** arr = g_Marketplace_GetSideBarNodeForCommand_BSTArrayHeapAllocator;  // src: GUESS (medium)
             while (true) {
                 Struct_1415cec70_item* item = (Struct_1415cec70_item*)arr[startIndex];  // src: GUESS (medium)
-                if (item->unk50 == 8) {
+                if (item->category == 8) {
                     found = (Struct_1415cec70_found*)item;
                     break;
                 }
@@ -111,7 +111,7 @@ extern "C" void sub_1415cec70(int command /* src: GUESS (high) */, void*** args 
                 sub_1415d0650(found, &vg.v);
             }
         } else if (command == 0x3C) {
-            found->unk40 = found->unk38;
+            found->itemsEnd = found->itemsBegin;
             SendMarketplaceEvent(0x41u);
         }
     }

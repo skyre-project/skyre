@@ -22,8 +22,8 @@ namespace {
 // Struct_1410219c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410219c0_self {
     unsigned char _pad_0[0x2C];
-    int unk2C;                          // 2C
-    int unk30;                          // 30
+    int format;                          // 2C  src: GUESS (medium)
+    int dimension;                          // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410219c0_self) == 0x34, "Struct_1410219c0_self layout");
 }
@@ -258,7 +258,7 @@ namespace {
 // Struct_1410282a0_dstImages: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410282a0_dstImages {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char height[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410282a0_dstImages) == 0x10, "Struct_1410282a0_dstImages layout");
 }
@@ -266,14 +266,14 @@ namespace {
 // Struct_1410282a0_srcImages: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410282a0_srcImages {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int format;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410282a0_srcImages) == 0x14, "Struct_1410282a0_srcImages layout");
 }
 namespace {
 // Struct_1410282a0_resultImage: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410282a0_resultImage {
-    long long unk00;  // 00
+    long long imageCount;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x40];
     long long images;  // 48  src: GUESS (low)
 };
@@ -744,10 +744,10 @@ struct ScopedScanline {
 namespace {
 // Struct_1410351c0_pBC: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410351c0_pBC {
-    unsigned short unk00;  // 00
+    unsigned short alphaEndpoints;  // 00  src: GUESS (medium)
     unsigned char _pad_2[0x4];
-    unsigned short unk06;               // 06
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned short alphaIndicesHigh;               // 06  src: GUESS (medium)
+    unsigned char colorBlock[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410351c0_pBC) == 0x10, "Struct_1410351c0_pBC layout");
 }
@@ -766,7 +766,7 @@ struct Float4 {
 // static
 unsigned long long* DirectX::_DetermineImageArray(MemoryManager* self, int sampleArg /* src: GUESS (low) */, u64* outCount /* src: GUESS (medium) */, unsigned long long* outSum /* src: GUESS (medium) */) {
     SKD_FN(1410219c0);
-    int dimCount = ((Struct_1410219c0_self*)self)->unk30;  // src: GUESS (medium)
+    int dimCount = ((Struct_1410219c0_self*)self)->dimension;  // src: GUESS (medium)
     u64 outerIter = 0;  // src: GUESS (medium)
     u64 weightedSum = 0;  // src: GUESS (medium)
     u64 weightTotal = 0;  // src: GUESS (medium)
@@ -779,7 +779,7 @@ unsigned long long* DirectX::_DetermineImageArray(MemoryManager* self, int sampl
             unsigned long long stride2 = (unsigned long long)self->allowOtherContextAllocs;  // src: GUESS (low)
             if (self->heapsByContext[1]) {
                 do {
-                    DirectX_ComputePitch(((Struct_1410219c0_self*)self)->unk2C, stride0, stride1, callOut, &callVal, sampleArg);
+                    DirectX_ComputePitch(((Struct_1410219c0_self*)self)->format, stride0, stride1, callOut, &callVal, sampleArg);
                     if (stride2) {
                         weightedSum += stride2 * callVal;
                         weightTotal += stride2;
@@ -807,7 +807,7 @@ unsigned long long* DirectX::_DetermineImageArray(MemoryManager* self, int sampl
                     if (innerCount) {
                         int stepArg = sampleArg;  // src: GUESS (low)
                         do {
-                            DirectX_ComputePitch(((Struct_1410219c0_self*)self)->unk2C, stepA, stepB, callOut, &callVal, stepArg);
+                            DirectX_ComputePitch(((Struct_1410219c0_self*)self)->format, stepA, stepB, callOut, &callVal, stepArg);
                             weightedSum += callVal;
                             ++weightTotal;
                             innerCount = ((unsigned long long)self->heapsByContext[1]);
@@ -1804,7 +1804,7 @@ int32_t DirectX::Decompress_1410282a0(void* srcImages__p, uint64_t nimages /* sr
     }
 
     if (fmt == 0) {
-        fmt = DirectX_DefaultDecompress(srcImages->unk10);
+        fmt = DirectX_DefaultDecompress(srcImages->format);
         if (!fmt)
             return 0x80004005;
     } else if ((unsigned int)(fmt - 1) > 0x62) {
@@ -1820,7 +1820,7 @@ int32_t DirectX::Decompress_1410282a0(void* srcImages__p, uint64_t nimages /* sr
     if (hr < 0)
         return hr;
 
-    if (nimages != (uint64_t)resultImage->unk00) {
+    if (nimages != (uint64_t)resultImage->imageCount) {
         DirectX_ScratchImage_Release((MemoryManager*)resultImage);
         return 0x80004005;
     }
@@ -1835,7 +1835,7 @@ int32_t DirectX::Decompress_1410282a0(void* srcImages__p, uint64_t nimages /* sr
     if (!nimages)
         return 0;
 
-    uint8_t* dstPtr = (uint8_t*)&dstImages->unk08;  // src: GUESS (low)
+    uint8_t* dstPtr = (uint8_t*)&dstImages->height;  // src: GUESS (low)
     intptr_t srcDelta = (const uint8_t*)srcImages - (uint8_t*)dstImages;  // src: GUESS (low)
     while (true) {
         int srcFmt = *(const int*)(dstPtr + srcDelta + 8);  // src: GUESS (low)
@@ -4028,13 +4028,13 @@ void DirectX::D3DXEncodeBC3(void* pBC__p, void* pColor__p, uint32_t flags) {
     }
 
     // Colour half of the block.
-    EncodeBC1(&pBC->unk08, Color, 0, 0.0f, flags);
+    EncodeBC1(&pBC->colorBlock, Color, 0, 0.0f, flags);
 
     // Constant-alpha block: all samples are 1.0, so emit the fixed encoding.
     if (1.0f == fMinAlpha) {
-        pBC->unk00 = 0xFFFF;
+        pBC->alphaEndpoints = 0xFFFF;
         *(uint32_t*)((uint8_t*)pBC + 2) = 0;
-        pBC->unk06 = 0;
+        pBC->alphaIndicesHigh = 0;
         return;
     }
 
@@ -4054,7 +4054,7 @@ void DirectX::D3DXEncodeBC3(void* pBC__p, void* pColor__p, uint32_t flags) {
         ((uint8_t*)pBC)[0] = bStepA;
         ((uint8_t*)pBC)[1] = bStepB;
         *(uint32_t*)((uint8_t*)pBC + 2) = 0;
-        pBC->unk06 = 0;
+        pBC->alphaIndicesHigh = 0;
         return;
     }
 

@@ -11,7 +11,7 @@ namespace {
 // Struct_1409a8620_v1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409a8620_v1 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char userEventName[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409a8620_v1) == 0x20, "Struct_1409a8620_v1 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_1409a8620_DAT_1431dfd78: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409a8620_DAT_1431dfd78 {
     unsigned char _pad_0[0x82];
-    unsigned char unk82[0x6];  // 82  src: SHAPE (embedded object: address only)
+    unsigned char remapMode[0x6];  // 82  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MenuControls)
 };
 static_assert(sizeof(Struct_1409a8620_DAT_1431dfd78) == 0x88, "Struct_1409a8620_DAT_1431dfd78 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_1409a8620_DAT_1431a5698: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409a8620_DAT_1431a5698 {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char isRemapping[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409a8620_DAT_1431a5698) == 0x58, "Struct_1409a8620_DAT_1431a5698 layout");
 }
@@ -52,10 +52,10 @@ extern "C" long long sub_1409a8620(FxDelegateArgs* self) {
     long long movieView = (long long)self->_movieView;
     DAT_1420bc738 = (long long)userEventName;
     g_JournalInputMapping_RemapMovieView = movieView;
-    GFxValue_assign((long long*)g_JournalInputMapping_RemapValue_pObjectInterface, (long long*)((Struct_1409a8620_v1*)value)->unk18);
+    GFxValue_assign((long long*)g_JournalInputMapping_RemapValue_pObjectInterface, (long long*)((Struct_1409a8620_v1*)value)->userEventName);
     BSTEventSource_RegisterSink_44f40(g_Main_ctor_ptr, g_JournalInputMapping_RemapHandler);
-    *((char*)((Struct_1409a8620_DAT_1431dfd78*)g_pMenuControls)->unk82) = 1;
+    *((char*)((Struct_1409a8620_DAT_1431dfd78*)g_pMenuControls)->remapMode) = 1;
     long long result = (long long)PlayerControls_pInstance;
-    *((char*)((Struct_1409a8620_DAT_1431a5698*)PlayerControls_pInstance)->unk50) = 1;
+    *((char*)((Struct_1409a8620_DAT_1431a5698*)PlayerControls_pInstance)->isRemapping) = 1;
     return result;
 }

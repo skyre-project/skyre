@@ -188,9 +188,9 @@ namespace {
 // Struct_14087e8b0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14087e8b0_ctx {
     unsigned char _pad_0[0x148];
-    unsigned int unk148;  // 148
+    unsigned int status;  // 148  src: GUESS (medium)
     unsigned char _pad_14C[0xC];
-    Struct_14087e8b0_unk158* unk158;  // 158
+    Struct_14087e8b0_unk158* controller;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14087e8b0_ctx) == 0x160, "Struct_14087e8b0_ctx layout");
 }
@@ -200,7 +200,7 @@ struct Struct_14087e8b0_node {
     unsigned char _pad_0[0x28];
     unsigned int handleId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int useActorPointers;  // C8  src: GUESS (low) (field of CombatThreadContext)
     unsigned char _pad_CC[0x4];
     void* handlePtr;  // D0  src: GUESS (low)
 };
@@ -360,11 +360,11 @@ void CombatBehaviorDodgeThreat::Exit() {
     if (*slot) {
         ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
         Struct_14087e8b0_ctx* ctx = (Struct_14087e8b0_ctx*)tlsBase->unk6A0;  // src: GUESS (low)
-        if (ctx->unk148 != 2) {
-            Struct_14087e8b0_node* node = (ctx->unk158)->unk20;  // src: GUESS (low)
+        if (ctx->status != 2) {
+            Struct_14087e8b0_node* node = (ctx->controller)->unk20;  // src: GUESS (low)
             uint32_t handleId;  // src: GUESS (low)
             Actor* handlePtr;  // src: GUESS (low) [retyped handlePtr -> Actor: GUESS (confidence: medium), read off the code]
-            if (node->unkC8 != 0) {
+            if (node->useActorPointers != 0) {
                 handlePtr = (Actor*)node->handlePtr;
                 handleId = 0;
             } else {

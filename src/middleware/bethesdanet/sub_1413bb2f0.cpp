@@ -7,7 +7,7 @@ namespace {
 // The part of the object this function reads; src: SHAPE (unk<offset>)
 struct Struct_1413bb2f0_owner {
     unsigned char _pad_0[0x23028];
-    unsigned char* unk23028;  // 23028  // src: GUESS (confidence: low) (a text block; the message is at +0x2B8)
+    unsigned char* callback;  // 23028  // src: GUESS (confidence: low) (a text block; the message is at +0x2B8); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413bb2f0_owner) == 0x23030, "Struct_1413bb2f0_owner layout");
 }
@@ -24,7 +24,7 @@ extern "C" const char* sub_1413bb2f0(Struct_1413bb2f0_owner* owner /* src: GUESS
         return &str_PossibleCausesEmptyOrMalformedJSON;
     if (statusCode == 0x191)
         return &str_PossibleCausesInvalidOrMissingXClientAPI;
-    if (owner->unk23028)
-        return reinterpret_cast<const char*>(owner->unk23028 + 0x2B8);
+    if (owner->callback)
+        return reinterpret_cast<const char*>(owner->callback + 0x2B8);
     return bnet_Request_GetDefaultErrorMessage(owner, statusCode);
 }

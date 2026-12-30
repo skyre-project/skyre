@@ -15,7 +15,7 @@ namespace {
 // Struct_1407cf6d0_targetBone: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407cf6d0_targetBone {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407cf6d0_targetBone) == 0x18, "Struct_1407cf6d0_targetBone layout");
 }
@@ -24,11 +24,11 @@ namespace {
 // Struct_1407cf6d0_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of TESObjectREFR, field names from there)
 struct Struct_1407cf6d0_self {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x28];          // 38  src: SHAPE (embedded object: address only)
+    unsigned char graphHolder[0x28];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* parentCell;                        // 60
     unsigned char _pad_68[0x8];
     unsigned char extraList[0x18];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk88[0x8];           // 88  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407cf6d0_self) == 0x90, "Struct_1407cf6d0_self layout");
 }
@@ -193,7 +193,7 @@ extern "C" bool sub_1407cf6d0(Struct_1407cf6d0_self* self, void* const* boneName
                     targetPivot.z = z;
 
                     FixedStrings* settings = (FixedStrings*)FixedStrings_GetSingleton();
-                    IAnimationGraphManagerHolder_GetGraphVariableNiPoint3(&self->unk38, &settings->constraintOffset, &pivot);
+                    IAnimationGraphManagerHolder_GetGraphVariableNiPoint3(&self->graphHolder, &settings->constraintOffset, &pivot);
 
                     if (TaskQueueInterface_ShouldUseTaskQueue()) {
                         float strength = attach ? 0.0001f : 10000.0f;
@@ -205,9 +205,9 @@ extern "C" bool sub_1407cf6d0(Struct_1407cf6d0_self* self, void* const* boneName
                             if (attach) {
                                 int constraintKind = flyAction->constraintKind;
                                 unsigned* targetHandle = ((TESObjectREFR*)target)->GetHandle((unsigned*)&world);
-                                ExtraDataList_AddGroupConstraint(&self->extraList, 0, targetHandle, (long long)&bone->name, (long long)&targetBone->unk10, (unsigned*)&pivot, (unsigned*)&targetPivot, constraintKind, 0.0001f);
+                                ExtraDataList_AddGroupConstraint(&self->extraList, 0, targetHandle, (long long)&bone->name, (long long)&targetBone->name, (unsigned*)&pivot, (unsigned*)&targetPivot, constraintKind, 0.0001f);
                             } else {
-                                SpinLockGuard lock((char*)&self->unk88);
+                                SpinLockGuard lock((char*)&self->lock);
                                 ((BaseExtraList*)&self->extraList)->RemoveExtra(0xAE);
                             }
                             (*(void (**)(char*, uint32_t))(*(uintptr_t*)self + 0x50))((char*)self, 0x80000000u);

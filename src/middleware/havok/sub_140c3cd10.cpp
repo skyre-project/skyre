@@ -7,8 +7,8 @@ namespace {
 // Struct_140c3cd10_loadedBuffer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c3cd10_loadedBuffer {
     unsigned char _pad_0[0x18];
-    long long unk18;                    // 18
-    int unk20;                          // 20
+    long long sectionHeaders;                    // 18  src: GUESS (medium)
+    int sectionCount;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140c3cd10_loadedBuffer) == 0x28, "Struct_140c3cd10_loadedBuffer layout");
@@ -20,16 +20,16 @@ extern "C" void* hkPackfileSectionHeader_getImports(hkPackfileSectionHeader*, vo
 extern "C" __int64 sub_140c3cd10(Struct_140c3cd10_loadedBuffer* loadedBuffer /* name src: FO4_PDB */, __int64 expOut /* name src: FO4_PDB */, __int64 impOut /* name src: FO4_PDB */) {
     int index = 0;
     __int64 result;
-    if (loadedBuffer->unk20 > 0) {
+    if (loadedBuffer->sectionCount > 0) {
         __int64 offset = 0;
         do {
-            hkPackfileSectionHeader* section = (hkPackfileSectionHeader*)(offset + loadedBuffer->unk18);
+            hkPackfileSectionHeader* section = (hkPackfileSectionHeader*)(offset + loadedBuffer->sectionHeaders);
             char* sectionBegin = (char*)loadedBuffer + section->absoluteDataStart;
             hkPackfileSectionHeader_getExports(section, sectionBegin, (void*)expOut);
             result = (__int64)hkPackfileSectionHeader_getImports(section, sectionBegin, (void*)impOut);
             ++index;
             offset += 0x30;
-        } while (index < loadedBuffer->unk20);
+        } while (index < loadedBuffer->sectionCount);
     }
     return result;
 }

@@ -94,7 +94,7 @@ namespace {
 // Struct_1403adff0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403adff0_entry {
     unsigned char _pad_0[0x12];
-    unsigned char unk12[0x6];  // 12  src: SHAPE (embedded object: address only)
+    unsigned char isDone[0x6];  // 12  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403adff0_entry) == 0x18, "Struct_1403adff0_entry layout");
 }
@@ -102,11 +102,11 @@ namespace {
 // Struct_1403adff0_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403adff0_result {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* phases;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int phaseCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x7C];
-    char unkB0;  // B0
+    char isPlaying;  // B0  src: GUESS (low)
     unsigned char _pad_B1[0x7];
 };
 static_assert(sizeof(Struct_1403adff0_result) == 0xB8, "Struct_1403adff0_result layout");
@@ -318,11 +318,11 @@ void* BGSScenePhase::ScriptCallback(unsigned formID /* src: GUESS (medium) */, u
     SKD_FN(1403adff0);
     TESForm* form = TESForm_GetFormByNumericID(formID);  // src: GUESS (low)
     Struct_1403adff0_result* result = (Struct_1403adff0_result*)form;  // void* so the entry array pointer can be returned (src: GUESS (low))
-    if (result && result->unkB0 && result->unk30 > index) {
-        result = (Struct_1403adff0_result*)result->unk20;
+    if (result && result->isPlaying && result->phaseCount > index) {
+        result = (Struct_1403adff0_result*)result->phases;
         Struct_1403adff0_entry* entry = (Struct_1403adff0_entry*)((void**)result)[index];  // src: GUESS (medium)
         if (entry)
-            *((char*)entry->unk12) = 1;
+            *((char*)entry->isDone) = 1;
     }
     return result;
 }

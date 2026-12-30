@@ -9,8 +9,8 @@ namespace {
 // Struct_140c25bc0_motor_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c25bc0_motor_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char useConstraintTarget[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c25bc0_motor_2) == 0x30, "Struct_140c25bc0_motor_2 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140c25bc0_motor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c25bc0_motor {
     unsigned char _pad_0[0x10];
-    signed char unk10;  // 10
+    signed char motorType;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c25bc0_motor) == 0x11, "Struct_140c25bc0_motor layout");
 }
@@ -48,7 +48,7 @@ extern "C" void sub_140c25bc0(Struct_140c25bc0_motor* motor /* src: GUESS (high)
     const float* m = (const float*)motor;
     float o0, o1, maxForce, minForce, tau, damping;
 
-    switch (motor->unk10) {
+    switch (motor->motorType) {
     case 1: {
         float err = in->positionError;
         const float* step = in->stepInfo;
@@ -79,7 +79,7 @@ extern "C" void sub_140c25bc0(Struct_140c25bc0_motor* motor /* src: GUESS (high)
         break;
     }
     case 2:
-        if (*((char*)((Struct_140c25bc0_motor_2*)motor)->unk28))
+        if (*((char*)((Struct_140c25bc0_motor_2*)motor)->useConstraintTarget))
             o1 = (in->positionError + in->unk18) * in->stepInfo[4];
         else
             o1 = m[9];
@@ -110,7 +110,7 @@ extern "C" void sub_140c25bc0(Struct_140c25bc0_motor* motor /* src: GUESS (high)
         break;
     }
     case 4:
-        (*(void (**)(char*, const MotorIn*, float*))((Struct_140c25bc0_motor_2*)motor)->unk20)((char*)motor, in, out);
+        (*(void (**)(char*, const MotorIn*, float*))((Struct_140c25bc0_motor_2*)motor)->callback)((char*)motor, in, out);
         return;
     default:
         return;

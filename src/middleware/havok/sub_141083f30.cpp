@@ -6,7 +6,7 @@
 namespace {
 // Struct_141083f30_arr_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141083f30_arr_el {
-    char* unk00;                        // 00
+    char* stripsData;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_141083f30_data: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of NiTriStripsData, field names from there)
 struct Struct_141083f30_data {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+    unsigned char numStrips[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char pusStripLengths[0x8];           // 78  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141083f30_data) == 0x80, "Struct_141083f30_data layout");
@@ -25,7 +25,7 @@ namespace {
 // Struct_141083f30_stripData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141083f30_stripData {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char numTriangles[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141083f30_stripData) == 0x70, "Struct_141083f30_stripData layout");
 }
@@ -38,16 +38,16 @@ extern "C" uint32_t sub_141083f30(hkNiTriStripsShape* stripShape /* src: GUESS (
         uint64_t arr = stripShape->unk90;
         ++triCursor;
         uint32_t part = triCursor >> 20;
-        Struct_141083f30_stripData* stripData = (Struct_141083f30_stripData*)((Struct_141083f30_arr_el*)arr)[part].unk00;
-        uint32_t numTris = *(uint16_t*)&stripData->unk68;
+        Struct_141083f30_stripData* stripData = (Struct_141083f30_stripData*)((Struct_141083f30_arr_el*)arr)[part].stripsData;
+        uint32_t numTris = *(uint16_t*)&stripData->numTriangles;
         if ((triCursor & 0xFFFFF) >= numTris) {
             triCursor = (part + 1) << 20;
         }
         if (static_cast<int32_t>(triCursor >> 20) >= stripShape->unk9C) {
             break;
         }
-        Struct_141083f30_data* data = (Struct_141083f30_data*)((Struct_141083f30_arr_el*)arr)[(static_cast<uint64_t>(triCursor) >> 20)].unk00;
-        uint16_t numStrips = *(uint16_t*)&data->unk70;
+        Struct_141083f30_data* data = (Struct_141083f30_data*)((Struct_141083f30_arr_el*)arr)[(static_cast<uint64_t>(triCursor) >> 20)].stripsData;
+        uint16_t numStrips = *(uint16_t*)&data->numStrips;
         uint16_t* indices = reinterpret_cast<uint16_t*>(NiTriStripsData_GetStripLists((char*)data));
         uint16_t* stripLengths = *(uint16_t**)&data->pusStripLengths;
         uint32_t triIdx = triCursor & 0xFFFFF;

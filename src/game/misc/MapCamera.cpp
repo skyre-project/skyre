@@ -50,8 +50,8 @@ namespace {
 // Struct_140996740_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140996740_this {
     unsigned char _pad_0[0x44];
-    int unk44;                          // 44
-    int unk48;                          // 48
+    int mapPositionY;                          // 44  src: GUESS (low)
+    int mapPositionZ;                          // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140996740_this) == 0x4C, "Struct_140996740_this layout");
 }
@@ -581,8 +581,8 @@ void MapCamera::SetMapCameraRoot(void* newRoot__p, const float* mapPos /* src: G
 
         NiNode* node2 = this->cameraRoot;  // src: GUESS (medium)
         node2->world.translate.x = posX;
-        *(int*)&node2->world.translate.y = ((Struct_140996740_this*)this)->unk44;
-        *(int*)&node2->world.translate.z = ((Struct_140996740_this*)this)->unk48;
+        *(int*)&node2->world.translate.y = ((Struct_140996740_this*)this)->mapPositionY;
+        *(int*)&node2->world.translate.z = ((Struct_140996740_this*)this)->mapPositionZ;
 
         unsigned slotIdx = this->activeWorldStateIndex;  // src: GUESS (low)
         MapCameraStates_World_Init(((void**)this->worldStates)[slotIdx], dstPos);

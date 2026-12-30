@@ -37,7 +37,7 @@ namespace {
 // Struct_140325f50_cuePoints: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140325f50_cuePoints {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140325f50_cuePoints) == 0x14, "Struct_140325f50_cuePoints layout");
 }
@@ -167,11 +167,11 @@ BGSMusicSingleTrack* BGSMusicSingleTrack::Construct_140325f50() {
     // cuePoints BSTArray at +0x38; its inner buffer/alloc sits at +0x10 from there
     Struct_140325f50_cuePoints* cuePoints = (Struct_140325f50_cuePoints*)&this->cuePoints;  // src: GUESS (medium)
     AllocPart* cuePointsAlloc = new ((char*)cuePoints) AllocPart();  // src: GUESS (medium)
-    BSTArrayBase_ctor((char*)&cuePoints->unk10);
-    cuePoints->unk10 = 0;
+    BSTArrayBase_ctor((char*)&cuePoints->count);
+    cuePoints->count = 0;
     {
         Functor arrayGuard(((char*)cuePoints));  // src: GUESS (medium)
-        BSTArrayBase_InitialReserve(&cuePoints->unk10, &arrayGuard.vptr, 0, 4);
+        BSTArrayBase_InitialReserve(&cuePoints->count, &arrayGuard.vptr, 0, 4);
     }
 
     *(uint64_t*)&this->nextCuePoint = 0;  // nextCuePoint / loopsRemaining

@@ -11,9 +11,10 @@ union Word_141184500 {
 };
 
 // The part of the object this function fills; src: SHAPE (unk<offset>)
+// field names: those of GFxDrawTextImpl at the same offsets
 struct Struct_141184500_rect {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;                 // 20  // src: SHAPE
+    unsigned int matrix;                 // 20  // src: SHAPE; name src: GUESS (medium)
     unsigned int unk24;                 // 24  // src: SHAPE
     Word_141184500 unk28;               // 28  // src: GUESS (confidence: medium) (scaled by 20.0)
     unsigned int unk2C;                 // 2C  // src: SHAPE
@@ -28,7 +29,7 @@ extern "C" float DAT_141b5be8c;
 
 extern "C" void sub_141184500(Struct_141184500_rect* self /* src: GUESS (high) */,
                               const unsigned int* source /* src: GUESS (high) */) {
-    self->unk20 = source[0];
+    self->matrix = source[0];
     self->unk24 = source[1];
     self->unk28.bits = source[2];
     self->unk2C = source[3];

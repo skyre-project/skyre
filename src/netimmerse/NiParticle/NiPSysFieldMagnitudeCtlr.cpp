@@ -16,7 +16,7 @@ namespace {
 // Struct_140fafe20_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fafe20_ctx {
     unsigned char _pad_0[0x168];
-    Struct_140fafe20_node* unk168;  // 168
+    Struct_140fafe20_node* modifierListHead;  // 168  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fafe20_ctx) == 0x170, "Struct_140fafe20_ctx layout");
 }
@@ -61,7 +61,7 @@ namespace {
 struct Struct_140fafe20_match {
     Struct_140fafe20_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fafe20_match) == 0x18, "Struct_140fafe20_match layout");
 }
@@ -144,14 +144,14 @@ bool NiPSysFieldMagnitudeCtlr::InterpTargetIsCorrectType(NiObjectNET* ctx /* src
     SKD_FN(140fafe20);
     if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)ctx))
         return 0;
-    Struct_140fafe20_node* node = ((Struct_140fafe20_ctx*)ctx)->unk168;  // src: GUESS (low) list head at +0x168
+    Struct_140fafe20_node* node = ((Struct_140fafe20_ctx*)ctx)->modifierListHead;  // src: GUESS (low) list head at +0x168
     if (!node)
         return 0;
     Struct_140fafe20_match* match;  // src: GUESS (medium) node whose key equals this->unk50
     for (;;) {
         match = node->match;
         node = node->next;
-        if (match && match->unk10 == *(void**)&this->modifierName)
+        if (match && match->name == *(void**)&this->modifierName)
             break;
         if (!node)
             return 0;

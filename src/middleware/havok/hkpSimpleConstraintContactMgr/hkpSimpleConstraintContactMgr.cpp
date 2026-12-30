@@ -23,7 +23,7 @@ namespace {
 // Struct_140b7de60_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b7de60_a2 {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7de60_a2) == 0x21, "Struct_140b7de60_a2 layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_140b7de60_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7de60_v7 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7de60_v7) == 0xA, "Struct_140b7de60_v7 layout");
 }
@@ -98,12 +98,12 @@ extern "C" void QuantizeFloatToByte(void* p, int* out);  // 140aa4190
 __int64 hkpSimpleConstraintContactMgr::createContactMgr(__int64 collidableA /* src: GUESS (medium) */, __int64 collidableB /* src: GUESS (medium) */) {
     SKD_FN(140b7de60);
     hkpSimpleConstraintContactMgr__Factory* contactMgrFactory = (hkpSimpleConstraintContactMgr__Factory*)this;
-    char* bodyA = (char*)collidableA + ((Struct_140b7de60_a2*)collidableA)->unk20;
-    char* bodyB = (char*)collidableB + ((Struct_140b7de60_a2*)collidableB)->unk20;
+    char* bodyA = (char*)collidableA + ((Struct_140b7de60_a2*)collidableA)->ownerOffset;
+    char* bodyB = (char*)collidableB + ((Struct_140b7de60_a2*)collidableB)->ownerOffset;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
     Struct_140b7de60_v7* agentMem = (Struct_140b7de60_v7*)mm->blockAlloc(0xF0);
-    agentMem->unk08 = 0xF0;
+    agentMem->memSize = 0xF0;
     return hkpSimpleConstraintContactMgr_ctor(agentMem, contactMgrFactory->world, bodyA, bodyB);
 }
 

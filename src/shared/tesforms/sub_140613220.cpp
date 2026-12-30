@@ -7,7 +7,7 @@ namespace {
 // Struct_140613220_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140613220_self {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140613220_self) == 0x38, "Struct_140613220_self layout");
 }
@@ -19,9 +19,9 @@ struct Struct_140613220_n;
 namespace {
 // Struct_140613220_n: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140613220_n {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x14];
-    Struct_140613220_n* unk18;  // 18
+    Struct_140613220_n* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140613220_n) == 0x20, "Struct_140613220_n layout");
 }
@@ -45,20 +45,20 @@ struct LockG {
 extern "C" bool sub_140613220(clib::BSTScatterTable* self /* src: GUESS (high) */, unsigned id /* src: GUESS (high) */) {
     bool found;  // src: GUESS (high) (result of the lookup)
     {
-        LockG g((char*)((Struct_140613220_self*)self)->unk30);  // src: GUESS (high) (RAII guard for the set lock)
+        LockG g((char*)((Struct_140613220_self*)self)->lock);  // src: GUESS (high) (RAII guard for the set lock)
         unsigned h;  // src: GUESS (medium) (hash of id)
         BSCRC32_CRC_4Bytes(&h, id);
         char* tbl = (char*)self->entries;  // src: GUESS (medium) (bucket array)
         found = false;
         if (tbl) {
             Struct_140613220_n* n = &((Struct_140613220_n*)tbl)[((unsigned long long)(h & (self->capacity - 1)))];  // src: GUESS (medium) (current bucket node)
-            bool done = n->unk18 == nullptr;  // src: GUESS (low) (chain walk finished)
+            bool done = n->next == nullptr;  // src: GUESS (low) (chain walk finished)
             while (!done) {
-                if (n->unk00 == id) {
+                if (n->key == id) {
                     found = true;
                     break;
                 }
-                n = n->unk18;
+                n = n->next;
                 done = (char*)n == (char*)self->sentinel;  // stop at the end marker
             }
         }

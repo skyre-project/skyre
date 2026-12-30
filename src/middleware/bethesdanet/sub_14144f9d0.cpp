@@ -10,7 +10,7 @@ namespace {
 // Struct_14144f9d0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14144f9d0_v4 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineEntries[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14144f9d0_v4) == 0x28, "Struct_14144f9d0_v4 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_14144f9d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14144f9d0_a1 {
     unsigned char _pad_0[0x1598];
-    unsigned char unk1598[0x8];  // 1598  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 1598  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14144f9d0_a1) == 0x15A0, "Struct_14144f9d0_a1 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_14144f9d0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14144f9d0_a2 {
     unsigned char _pad_0[0x1598];
-    unsigned char unk1598[0x8];  // 1598  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 1598  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14144f9d0_a2) == 0x15A0, "Struct_14144f9d0_a2 layout");
 }
@@ -42,13 +42,13 @@ extern "C" void std_vector_dtor_56200(void* self);  // 141456200
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14144f9d0(Struct_14144f9d0_a1* self /* src: GUESS (medium) */, Struct_14144f9d0_a2* other /* src: GUESS (medium) */) {
     move_constructor_52cc0(self, other);
-    Struct_14144f9d0_v4* destVec = (Struct_14144f9d0_v4*)&self->unk1598;
+    Struct_14144f9d0_v4* destVec = (Struct_14144f9d0_v4*)&self->entries;
     unsigned long long* f = (unsigned long long*)destVec;
     f[0] = 0;
     f[1] = 0;
     f[2] = 0;
     f[3] = 0;
-    char* sourceVec = (char*)&other->unk1598;
+    char* sourceVec = (char*)&other->entries;
     unsigned long long* s = (unsigned long long*)sourceVec;
     unsigned long long b0 = f[0];
     unsigned long long e0 = f[1];
@@ -63,7 +63,7 @@ extern "C" void* sub_14144f9d0(Struct_14144f9d0_a1* self /* src: GUESS (medium) 
         unsigned long long i = 0;
         unsigned long long cnt = s[3];
         if (cnt) {
-            char* d = (char*)&destVec->unk20;
+            char* d = (char*)&destVec->inlineEntries;
             do {
                 FixedString_ctor_52650(d, d + (sourceVec - (char*)destVec));
                 ++i;

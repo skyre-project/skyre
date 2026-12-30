@@ -43,7 +43,7 @@ namespace {
 // Struct_1405e0350_arrayHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e0350_arrayHolder {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e0350_arrayHolder) == 0x14, "Struct_1405e0350_arrayHolder layout");
 }
@@ -51,7 +51,7 @@ static_assert(sizeof(Struct_1405e0350_arrayHolder) == 0x14, "Struct_1405e0350_ar
 namespace {
 // Struct_1405e0350_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e0350_entry {
-    void* unk00;  // 00
+    void* texture;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405e0350_entry) == 0x8, "Struct_1405e0350_entry layout");
 }
@@ -137,9 +137,9 @@ void ShaderReferenceEffect::ClearTextureRequests() {
     unsigned i;
     for (i = 0; i < this->textureRequests.size; ++i) {
         Struct_1405e0350_entry* entry = (Struct_1405e0350_entry*)ARRAY_ELEMENT(Struct_1405e0350_textureRequests_data_el, this->textureRequests.data, i);  // src: GUESS (medium) (pointer-pair entry)
-        NiRefObject* node = (NiRefObject*)(entry->unk00);  // src: GUESS (medium) (first pointer of the pair)
+        NiRefObject* node = (NiRefObject*)(entry->texture);  // src: GUESS (medium) (first pointer of the pair)
         if (node) {
-            entry->unk00 = 0;
+            entry->texture = 0;
             ReleasePooledNodeRef(node);
         }
     }
@@ -156,7 +156,7 @@ void ShaderReferenceEffect::ClearTextureRequests() {
             } while (remaining);
         }
         BSTArrayHeapAllocator_Deallocate((void**)arrayHolder);
-        arrayHolder->unk10 = 0;
+        arrayHolder->count = 0;
     }
 }
 

@@ -52,9 +52,9 @@ static_assert(sizeof(Struct_140a2a060_slotArray) == 0x80, "Struct_140a2a060_slot
 namespace {
 // Struct_140a2e4d0_intVar: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a2e4d0_intVar {
-    unsigned int unk00;                 // 00
+    unsigned int typeTag;                 // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    int unk08;                          // 08
+    int intPayload;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140a2e4d0_intVar) == 0x10, "Struct_140a2e4d0_intVar layout");
@@ -241,9 +241,9 @@ char NativeFunction9::MarshallAndDispatch(void* unk2 /* src: GUESS (low) */, voi
     // Optional trailing int argument; negative values are clamped to 0.
     if (args->size > 8) {
         Struct_140a2e4d0_intVar* intVar = (Struct_140a2e4d0_intVar*)BSScript_Stack_GetStackFrameVariable((char*)args->parent, args, 8, argCount);  // src: GUESS (low)
-        if (VType(intVar->unk00) == 3) {
+        if (VType(intVar->typeTag) == 3) {
             iv = 0;
-            if (intVar->unk08 >= 0) iv = intVar->unk08;
+            if (intVar->intPayload >= 0) iv = intVar->intPayload;
         }
     }
     (*(FunctionPointer<void(void*, unsigned, long long, bool, bool, bool, bool, bool, bool, bool, bool, int)>*)(&this->stub))(callee, stackId, 0, flag0, flag1, flag2, flag3, flag4, flag5, flag6, flag7, iv);

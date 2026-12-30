@@ -6,9 +6,9 @@ namespace {
 // Struct_14061b1b0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14061b1b0_base {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14061b1b0_base) == 0x20, "Struct_14061b1b0_base layout");
@@ -21,13 +21,13 @@ extern "C" void sub_14061b1b0(ScrapArray* self /* src: GUESS (medium) */) {
     try {
         Struct_14061b1b0_base* base = (Struct_14061b1b0_base*)self;  // src: GUESS (medium)
         Opaque_14061b1b0_countField* countField;  // src: GUESS (medium)
-        if (base->unk08) {
+        if (base->entries) {
             // Non-null field at +8 means the array must be torn down before the count reset.
             BSScrapArrayAllocator_Deallocate(self);
-            countField = (Opaque_14061b1b0_countField*)(&base->unk18);
-            base->unk18 = 0;
+            countField = (Opaque_14061b1b0_countField*)(&base->count);
+            base->count = 0;
         } else {
-            countField = (Opaque_14061b1b0_countField*)(&base->unk18);
+            countField = (Opaque_14061b1b0_countField*)(&base->count);
         }
         BSTArrayBase_dtor_e0ca0(countField);
     } catch (...) {

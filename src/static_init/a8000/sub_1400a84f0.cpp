@@ -17,7 +17,7 @@ struct Struct_1400a84f0_DAT_14324f418 {
     unsigned char _pad_0[0x4];
     unsigned char unk04[0x8];           // 04  src: SHAPE (embedded object: address only)
     unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
+    void* entries;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x300];
     unsigned long long unk318;          // 318
 };
@@ -51,7 +51,7 @@ extern "C" void sub_1400a84f0()
             memset(MovementControllerAI_LoadSet_static_data_4, 0, sizeof(MovementControllerAI_LoadSet_static_data_4));
             *(unsigned long long*)((Struct_1400a84f0_DAT_14324f418*)MovementControllerAI_LoadSet_static_data_4)->unk04 = 0;
             ((Struct_1400a84f0_DAT_14324f418*)MovementControllerAI_LoadSet_static_data_4)->unk0C = 0;
-            *(const void**)&((Struct_1400a84f0_DAT_14324f418*)MovementControllerAI_LoadSet_static_data_4)->unk10 = MovementControllerAI_LoadSet_static_data_2;
+            *(const void**)&((Struct_1400a84f0_DAT_14324f418*)MovementControllerAI_LoadSet_static_data_4)->entries = MovementControllerAI_LoadSet_static_data_2;
             ((Struct_1400a84f0_DAT_14324f418*)MovementControllerAI_LoadSet_static_data_4)->unk318 = 0;
             atexit(dtor_14179da50);
             _Init_thread_footer(&MovementControllerAI_LoadSet_guard_2);

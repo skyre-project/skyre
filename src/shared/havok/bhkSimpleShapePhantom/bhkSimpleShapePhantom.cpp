@@ -34,8 +34,8 @@ namespace {
 // Struct_141087cc0_buf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141087cc0_buf {
     unsigned char _pad_0[0x20];
-    int unk20;                          // 20
-    int unk24;                          // 24
+    int count;                          // 20  src: GUESS (medium)
+    int capacityAndFlags;                          // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141087cc0_buf) == 0x28, "Struct_141087cc0_buf layout");
 }
@@ -78,7 +78,7 @@ struct Struct_141087f20_obj {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
     unsigned char unk10[0x20];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char transform[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141087f20_obj) == 0x38, "Struct_141087f20_obj layout");
 }
@@ -318,13 +318,13 @@ void bhkSimpleShapePhantom::ReleaseSerializable(char freeData /* src: GUESS (med
     if (freeData) {
         bhkSerializable* buf = this->serializable;  // src: GUESS (medium)
         if (buf) {
-            ((Struct_141087cc0_buf*)buf)->unk20 = 0;
-            int packedCount = ((Struct_141087cc0_buf*)buf)->unk24;  // src: GUESS (medium)
+            ((Struct_141087cc0_buf*)buf)->count = 0;
+            int packedCount = ((Struct_141087cc0_buf*)buf)->capacityAndFlags;  // src: GUESS (medium)
             if (packedCount >= 0)
                 ((void (*)(char*, char*, unsigned int))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
                     hkContainerHeapAllocator_s_alloc, (char*)buf->serializable, 8 * (packedCount & 0x3fffffff));
             buf->serializable = nullptr;
-            ((Struct_141087cc0_buf*)buf)->unk24 = 0x80000000u;
+            ((Struct_141087cc0_buf*)buf)->capacityAndFlags = 0x80000000u;
             if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
             ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (high)
@@ -394,7 +394,7 @@ uint32_t bhkSimpleShapePhantom::LoadBinary_141087f20(NiStream* stream /* src: GU
     StreamRead((Stream*)stream->iStr, &tmpArr[1], 4, 4);
     StreamRead((Stream*)stream->iStr, &tmpArr[2], 4, 4);
 
-    StreamRead((Stream*)stream->iStr, &obj->unk30, 0x40, 0x40);
+    StreamRead((Stream*)stream->iStr, &obj->transform, 0x40, 0x40);
 
     StreamRead((Stream*)stream->iStr, &tmpEnd, 4, 4);
     StreamRead((Stream*)stream->iStr, &tmpEnd, 4, 4);

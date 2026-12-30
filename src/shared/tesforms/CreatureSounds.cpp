@@ -28,8 +28,8 @@ extern "C" MemoryManager DAT_14369a810;
 namespace {
 // Struct_1403af080_clone: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403af080_clone {
-    long long unk00;                    // 00
-    char unk08;                         // 08
+    long long sound;                    // 00  src: GUESS (low)
+    char chance;                         // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_1403af080_clone) == 0x10, "Struct_1403af080_clone layout");
@@ -126,8 +126,8 @@ void* CreatureSounds::Copy(void* slots__p) {
                         Struct_1403af080_clone* clone = (Struct_1403af080_clone*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
                         if (clone) {
                             if (src) {
-                                clone->unk00 = src->unk00;
-                                clone->unk08 = src->unk08;
+                                clone->sound = src->sound;
+                                clone->chance = src->chance;
                             }
                         }
                         ((void (*)(void* self, void* p, unsigned int idx))sub_1403af3d0)(self, clone, slotIdx);

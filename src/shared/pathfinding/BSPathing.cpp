@@ -55,7 +55,7 @@ namespace {
 // Struct_1411b90f0_req: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411b90f0_req {
     unsigned char _pad_0[0xA8];
-    signed char unkA8;  // A8
+    signed char isPathIncomplete;  // A8  src: GUESS (low)
 };
 }
 
@@ -119,7 +119,7 @@ struct Struct_1411bf0c0_e_b {
     long long unk28;                    // 28
     unsigned short unk30;               // 30
     unsigned char _pad_32[0x6];
-    unsigned int unk38;                 // 38
+    unsigned int goalX;                 // 38  src: GUESS (low)
     unsigned int goalY;                 // 3C  src: GUESS (low)
     unsigned int goalZ;                 // 40  src: GUESS (low)
 };
@@ -295,8 +295,8 @@ namespace {
 // Struct_1411b90f0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411b90f0_unk00 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x48];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
+    unsigned char start[0x48];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PathingRequest)
+    unsigned char goalLocation[0x8];           // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 extern "C" extern int DAT_1431ee908;  // thread-safe-static guard
@@ -511,7 +511,7 @@ struct Struct_1411bf0c0_e {
     unsigned char _pad_0[0x10];
     unsigned int startX;                 // 10  src: GUESS (low)
     unsigned int startY;                 // 14  src: GUESS (low)
-    unsigned int unk18;                 // 18
+    unsigned int startZ;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     char* startAction;  // 20  src: GUESS (medium)
 };
@@ -604,7 +604,7 @@ struct Struct_1411bf0c0_cur {
     long long unk28;                    // 28
     unsigned short unk30;               // 30
     unsigned char _pad_32[0x6];
-    unsigned int unk38;                 // 38
+    unsigned int goalX;                 // 38  src: GUESS (low)
     unsigned int goalY;                 // 3C  src: GUESS (low)
     unsigned int goalZ;                 // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
@@ -619,7 +619,7 @@ struct Struct_1411bf0c0_ne {
     unsigned char _pad_A[0x6];
     unsigned int startX;                 // 10  src: GUESS (low)
     unsigned int startY;                 // 14  src: GUESS (low)
-    unsigned int unk18;                 // 18
+    unsigned int startZ;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     char* startAction;  // 20  src: GUESS (medium)
 };
@@ -1194,7 +1194,7 @@ namespace {
 // Struct_1411be520_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411be520_record {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;                 // 38
+    unsigned int tangentX;                 // 38  src: GUESS (low)
     unsigned int tangentY;                 // 3C  src: GUESS (low)
     unsigned int tangentZ;                 // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
@@ -1216,7 +1216,7 @@ namespace {
 // Struct_1411be5f0_lastSeg: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411be5f0_lastSeg {
     unsigned char _pad_0[0x38];
-    int unk38;                          // 38
+    int tangentX;                          // 38  src: GUESS (low)
     int tangentY;                          // 3C  src: GUESS (low)
     int tangentZ;                          // 40  src: GUESS (low)
 };
@@ -1539,12 +1539,12 @@ bool BSPathing::BuildPath(Struct_1408dc9d0* movie /* src: GUESS (medium) */, lon
     }
     void** hd = e->handler;  // src: GUESS (medium) -- handler object registered for ((Pathing*)this) type
     if (!hd) return ok;
-    BSPathingLocation_ClearTriangleData(((Struct_1411b90f0_unk00*)movie->ptr)->unk10);
-    BSPathingLocation_ClearTriangleData(((Struct_1411b90f0_unk00*)movie->ptr)->unk58);
+    BSPathingLocation_ClearTriangleData(((Struct_1411b90f0_unk00*)movie->ptr)->start);
+    BSPathingLocation_ClearTriangleData(((Struct_1411b90f0_unk00*)movie->ptr)->goalLocation);
     long* r = *req;  // src: GUESS (medium) -- request reference handed to the handler
     if (r) _InterlockedIncrement(r);
     ok = ((bool (*)(void**, char**, long**))(*(const PathingRequest_vtbl**)hd)->GetType)(hd, (char**)movie, &r);
-    if ((ok || ((Struct_1411b90f0_req*)(*req))->unkA8) && !BSPathingSolution_IsValid(*req)) ok = false;
+    if ((ok || ((Struct_1411b90f0_req*)(*req))->isPathIncomplete) && !BSPathingSolution_IsValid(*req)) ok = false;
     return ok;
 }
 
@@ -1909,7 +1909,7 @@ unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* request /* src: GUE
         unsigned* startCoords = startPos;
         e->startX = startCoords[0];
         e->startY = startCoords[1];
-        e->unk18 = startCoords[2];
+        e->startZ = startCoords[2];
         char* rp = e->startAction;
         if (rp) {
             e->startAction = nullptr;
@@ -1959,7 +1959,7 @@ unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* request /* src: GUE
                 Struct_1411bf0c0_cur* cur = (Struct_1411bf0c0_cur*)(arr1.data + off);
                 cur->unk28 = *(long long*)(np.a);
                 cur->unk30 = ((Struct_1411bf0c0_a*)np.a)->unk08;
-                cur->unk38 = ((Struct_1411bf0c0_a*)np.a)->x;
+                cur->goalX = ((Struct_1411bf0c0_a*)np.a)->x;
                 cur->goalY = ((Struct_1411bf0c0_a*)np.a)->y;
                 cur->goalZ = ((Struct_1411bf0c0_a*)np.a)->z;
                 assignRef(&cur->goalAction, ((Struct_1411bf0c0_a*)np.a)->action);
@@ -1973,7 +1973,7 @@ unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* request /* src: GUE
                 ne->unk08 = ((Struct_1411bf0c0_a*)np.b)->unk08;
                 ne->startX = ((Struct_1411bf0c0_a*)np.b)->x;
                 ne->startY = ((Struct_1411bf0c0_a*)np.b)->y;
-                ne->unk18 = ((Struct_1411bf0c0_a*)np.b)->z;
+                ne->startZ = ((Struct_1411bf0c0_a*)np.b)->z;
                 assignRef(&ne->startAction, ((Struct_1411bf0c0_a*)np.b)->action);
             }
             release(((Struct_1411bf0c0_a*)np.b)->action);
@@ -1989,12 +1989,12 @@ unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* request /* src: GUE
         char* e = arr1.data;
         ((Struct_1411bf0c0_e_b*)((char*)e + o))->unk28 = *(long long*)last;
         ((Struct_1411bf0c0_e_b*)((char*)e + o))->unk30 = last->unk08;
-        ((Struct_1411bf0c0_e_b*)((char*)e + o))->unk38 = last->x;
+        ((Struct_1411bf0c0_e_b*)((char*)e + o))->goalX = last->x;
         ((Struct_1411bf0c0_e_b*)((char*)e + o))->goalY = last->y;
         ((Struct_1411bf0c0_e_b*)((char*)e + o))->goalZ = last->z;
         unsigned* endCoords = endPos;
         e = arr1.data;
-        ((Struct_1411bf0c0_e_b*)((char*)e + o))->unk38 = endCoords[0];
+        ((Struct_1411bf0c0_e_b*)((char*)e + o))->goalX = endCoords[0];
         ((Struct_1411bf0c0_e_b*)((char*)e + o))->goalY = endCoords[1];
         ((Struct_1411bf0c0_e_b*)((char*)e + o))->goalZ = endCoords[2];
         char* rp = ((Struct_1411bf0c0_o*)((char*)(arr1.data) + o))->goalAction;
@@ -2659,7 +2659,7 @@ void BSPathing::AdjustPathStartTangent(BSPathingRequest* request /* src: GUESS (
                     float resultBuf[4];  // src: GUESS (medium)
                     // retail passes request->start.tangent as the float argument (xmm2)
                     Struct_1411be520_result* result = (Struct_1411be520_result*)BSPathing_ComputeInitialTangentForActor((*(void**)&BSPathing_pInstance), resultBuf, request->start.tangent, record, farPos, request->actorAttributes.radius);  // src: GUESS (medium)
-                    record->unk38 = result->x;
+                    record->tangentX = result->x;
                     record->tangentY = result->y;
                     record->tangentZ = result->z;
                 }
@@ -2691,7 +2691,7 @@ void BSPathing::AdjustPathEndTangent(BSPathingRequest* request /* src: GUESS (me
             float tangent[3];  // src: GUESS (medium) output buffer for BSPathing_ComputeFinalTangentForActor
             Struct_1411be5f0_result* result = (Struct_1411be5f0_result*)BSPathing_ComputeFinalTangentForActor(*(void**)&BSPathing_pInstance, tangent, measure, last, request->actorAttributes.radius);  // src: GUESS (low)
             Struct_1411be5f0_lastSeg* lastSeg = (Struct_1411be5f0_lastSeg*)last;
-            lastSeg->unk38 = *(int*)result;
+            lastSeg->tangentX = *(int*)result;
             lastSeg->tangentY = result->y;
             lastSeg->tangentZ = result->z;
         }

@@ -25,8 +25,8 @@ static_assert(sizeof(Struct_140c10e90_a2) == 0x18, "Struct_140c10e90_a2 layout")
 namespace {
 // Struct_140c10e90_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c10e90_v6 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* first;                        // 00  src: GUESS (low)
+    void* second;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c10e90_v6) == 0x10, "Struct_140c10e90_v6 layout");
 }
@@ -50,8 +50,8 @@ extern "C" long long sub_140c10e90(Struct_140c10e90_a1* self /* src: GUESS (medi
     int i = h->count;
     Struct_140c10e90_v6* newPair = &((Struct_140c10e90_v6*)h->data)[(long long)i];
     h->count = i + 1;
-    newPair->unk00 = self->unk10;
+    newPair->first = self->unk10;
     long long result = other->unk10;
-    newPair->unk08 = (void*)result;
+    newPair->second = (void*)result;
     return result;
 }

@@ -5,7 +5,7 @@ namespace {
 // Struct_140b35200_self: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140b35200_self {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* entries;  // 18  src: GUESS (medium)
 };
 }
 struct RefObj;
@@ -18,10 +18,10 @@ extern "C" void sub_140b35200(char* self, RefObj* object /* src: GUESS (low) */,
     long long off;
     hkReferencedObject_AddReference((char*)object);
     off = 8 * (i + 8 * j);
-    hkReferencedObject_RemoveReference(*(RefObj**)&((Struct_140b35200_self*)((char*)self + off))->unk18);
-    *(RefObj**)&((Struct_140b35200_self*)((char*)self + off))->unk18 = object;
+    hkReferencedObject_RemoveReference(*(RefObj**)&((Struct_140b35200_self*)((char*)self + off))->entries);
+    *(RefObj**)&((Struct_140b35200_self*)((char*)self + off))->entries = object;
     hkReferencedObject_AddReference((char*)object);
     off = 8 * (j + 8 * i);
-    hkReferencedObject_RemoveReference(*(RefObj**)&((Struct_140b35200_self*)((char*)self + off))->unk18);
-    *(RefObj**)&((Struct_140b35200_self*)((char*)self + off))->unk18 = object;
+    hkReferencedObject_RemoveReference(*(RefObj**)&((Struct_140b35200_self*)((char*)self + off))->entries);
+    *(RefObj**)&((Struct_140b35200_self*)((char*)self + off))->entries = object;
 }

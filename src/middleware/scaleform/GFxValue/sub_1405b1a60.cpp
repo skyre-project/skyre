@@ -5,10 +5,10 @@
 namespace {
 // Struct_1405b1a60_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405b1a60_a1 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* objectInterface;                        // 00  src: GUESS (medium)
+    unsigned int valueType;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* objectData;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405b1a60_a1) == 0x18, "Struct_1405b1a60_a1 layout");
 }
@@ -36,8 +36,8 @@ extern "C" long long sub_1405b1a60(Struct_1405b1a60_a1* movieObject /* src: GUES
     Frame o;
     o.a = 0;
     o.b = 0;
-    bool f = (movieObject->unk08 & 0x8F) == 8;
-    if (GFxValue_ObjectInterface_GetMember((void**)movieObject->unk00, (VObj*)movieObject->unk10, str_contentId, (char*)&o, f)) {
+    bool f = (movieObject->valueType & 0x8F) == 8;
+    if (GFxValue_ObjectInterface_GetMember((void**)movieObject->objectInterface, (VObj*)movieObject->objectData, str_contentId, (char*)&o, f)) {
         void* p = (o.b & 0x40) ? *(void**)o.c : o.c;
         BNETRequester_StartRequest_f4ee0(g_pRequester, 11u, p, 0);
     }

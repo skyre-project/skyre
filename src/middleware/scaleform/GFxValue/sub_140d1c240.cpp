@@ -8,7 +8,7 @@ namespace {
 // Struct_140d1c240_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1c240_v11 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d1c240_v11) == 0x18, "Struct_140d1c240_v11 layout");
@@ -18,7 +18,7 @@ namespace {
 // Struct_140d1c240_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1c240_v13 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d1c240_v13) == 0x18, "Struct_140d1c240_v13 layout");
@@ -56,9 +56,9 @@ extern "C" long long sub_140d1c240(GASFnCall* self, long long resIn /* src: GUES
         if ((heldFlags & 2) == 0) {
             Struct_140d1c240_v11* heldFunction = (Struct_140d1c240_v11*)t.a;
             if (heldFunction) {
-                int unk10 = heldFunction->unk10;
+                int unk10 = heldFunction->refCount;
                 if ((unk10 & 0x3FFFFFF) != 0) {
-                    heldFunction->unk10 = unk10 - 1;
+                    heldFunction->refCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)heldFunction);
                     heldFlags = t.c;
                 }
@@ -68,9 +68,9 @@ extern "C" long long sub_140d1c240(GASFnCall* self, long long resIn /* src: GUES
         if ((heldFlags & 1) == 0) {
             Struct_140d1c240_v13* heldFrame = (Struct_140d1c240_v13*)t.b;
             if (heldFrame) {
-                int unk10 = heldFrame->unk10;
+                int unk10 = heldFrame->refCount;
                 if ((unk10 & 0x3FFFFFF) != 0) {
-                    heldFrame->unk10 = unk10 - 1;
+                    heldFrame->refCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)heldFrame);
                 }
             }

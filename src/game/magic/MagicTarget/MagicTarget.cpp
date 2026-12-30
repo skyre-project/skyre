@@ -45,7 +45,7 @@ namespace {
 // Struct_1405d1da0_arData: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405d1da0_arData {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* baseEffect;  // 10  src: GUESS (low)
 };
 }
 
@@ -104,8 +104,8 @@ namespace {
 // Struct_1405d2750_spell: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405d2750_spell {
     unsigned char _pad_0[0x140];
-    void* unk140;                       // 140
-    float unk148;                       // 148
+    void* addictionSpell;                       // 140  src: GUESS (medium)
+    float addictionChance;                       // 148  src: GUESS (medium)
     unsigned char _pad_14C[0x4];
 };
 static_assert(sizeof(Struct_1405d2750_spell) == 0x150, "Struct_1405d2750_spell layout");
@@ -144,9 +144,9 @@ namespace {
 // Struct_1405d1da0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405d1da0_inner {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int formID;  // 14  src: GUESS (low) (field of EffectSetting)
     unsigned char _pad_18[0xC4];
-    unsigned int unkDC;  // DC
+    unsigned int resistActorValue;  // DC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405d1da0_inner) == 0xE0, "Struct_1405d1da0_inner layout");
 }
@@ -172,8 +172,8 @@ static_assert(sizeof(Struct_1405d0db0_node) == 0x10, "Struct_1405d0db0_node layo
 namespace {
 // Struct_1405d1390_listNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405d1390_listNode {
-    long long unk00;                    // 00
-    Struct_1405d1390_listNode* unk08;   // 08
+    long long effect;                    // 00  src: GUESS (medium)
+    Struct_1405d1390_listNode* next;   // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d1390_listNode) == 0x10, "Struct_1405d1390_listNode layout");
 }
@@ -677,9 +677,9 @@ void MagicTarget::Dispel(unsigned char flag /* src: GUESS (medium) */) {
     SKD_FN(1405d1390);
     Struct_1405d1390_listNode* listNode = (Struct_1405d1390_listNode*)this->GetActiveEffectList();  // src: GUESS (medium)
     while (listNode != 0) {
-        Opaque_1405d1390_nextNode* nextNode = (Opaque_1405d1390_nextNode*)listNode->unk08;  // src: GUESS (medium)
-        if (nextNode == 0 && listNode->unk00 == 0) break;  // terminal node is empty
-        ActiveEffect* payload = (ActiveEffect*)(listNode->unk00);  // src: GUESS (medium)
+        Opaque_1405d1390_nextNode* nextNode = (Opaque_1405d1390_nextNode*)listNode->next;  // src: GUESS (medium)
+        if (nextNode == 0 && listNode->effect == 0) break;  // terminal node is empty
+        ActiveEffect* payload = (ActiveEffect*)(listNode->effect);  // src: GUESS (medium)
         listNode = (Struct_1405d1390_listNode*)nextNode;
         if (payload != nullptr) {
             if (flag != 0) payload->flags |= 0x80000000u;  // mark the effect when requested
@@ -716,14 +716,14 @@ char MagicTarget::IsSpellTarget(SpellItem* target /* src: GUESS (medium) */) {
     functor.result = 0;
     Struct_1405d1390_listNode* node = (Struct_1405d1390_listNode*)this->GetActiveEffectList();  // src: GUESS (medium) -- list head from vfn[7]
     int keepGoing;  // src: GUESS (medium) -- 1 = continue
-    if (node == 0 || node->unk00 == 0)
+    if (node == 0 || node->effect == 0)
         keepGoing = 0;
     else
         keepGoing = 1;  // src: GUESS (low)
     Fn& functorRef = functor;  // src: GUESS (low) -- alias for the calls below
     while (node != 0 && keepGoing == 1) {
-        keepGoing = ((int (*)(void*, void*))(*(const MagicTarget__ForEachActiveEffectVisitor_vtbl**)&functorRef)->Accept)(&functorRef, (void*)node->unk00);  // class: RECORDED (receiver seen in the original game)
-        node = node->unk08;
+        keepGoing = ((int (*)(void*, void*))(*(const MagicTarget__ForEachActiveEffectVisitor_vtbl**)&functorRef)->Accept)(&functorRef, (void*)node->effect);  // class: RECORDED (receiver seen in the original game)
+        node = node->next;
     }
     return functorRef.result;
 }
@@ -801,7 +801,7 @@ bool MagicTarget::AddTarget(void** arData /* name src: FO4_PDB */) {
     // Bail out early when the target is already handled and the gating checks pass.
     Struct_1405d1da0_p2* effectRecord = (Struct_1405d1da0_p2*)*(void**)&((MagicTargetData*)arData)->effect;  // src: GUESS (medium)
     Struct_1405d1da0_inner* inner = effectRecord->effectSetting;  // src: GUESS (medium)
-    if ((!inner || inner->unkDC != 0) &&
+    if ((!inner || inner->resistActorValue != 0) &&
         !((MagicItem*)((MagicTargetData*)arData)->magicItem)->IgnoresResistance() &&
         !((MagicItem*)((MagicTargetData*)arData)->magicItem)->GetNoAbsorb() &&
         this->CheckAbsorb((Actor*)(arData[0]), (MagicItem*)(((MagicTargetData*)arData)->magicItem), (Effect*)(*(void**)&((MagicTargetData*)arData)->effect))) {
@@ -810,7 +810,7 @@ bool MagicTarget::AddTarget(void** arData /* name src: FO4_PDB */) {
 
     TESObjectREFR* src = this->GetTargetStatsObject();  // src: GUESS (medium)
     if (src) {
-        Struct_1405d1da0_inner* innerData = (Struct_1405d1da0_inner*)((Struct_1405d1da0_arData*)*(void**)&((MagicTargetData*)arData)->effect)->unk10;  // src: GUESS (low)
+        Struct_1405d1da0_inner* innerData = (Struct_1405d1da0_inner*)((Struct_1405d1da0_arData*)*(void**)&((MagicTargetData*)arData)->effect)->baseEffect;  // src: GUESS (low)
         unsigned h1Tmp;  // src: GUESS (low)
         unsigned* sourceHandle = src->GetHandle(&h1Tmp);  // src: GUESS (low)
         RefPtr ref1;  // src: GUESS (medium)
@@ -826,7 +826,7 @@ bool MagicTarget::AddTarget(void** arData /* name src: FO4_PDB */) {
         RefPtr ref2;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h2Val, &ref2.p);
 
-        int v10 = innerData ? innerData->unk14 : 0;  // src: GUESS (low)
+        int v10 = innerData ? innerData->formID : 0;  // src: GUESS (low)
 
         // Lazily initialise the shared singleton guarded by DAT_1421a0590.
         if (BookMenu_InitBook_guard > boot_tls2a08) {
@@ -1017,8 +1017,8 @@ bool MagicTarget::CheckAddiction(char* spell /* src: GUESS (medium) */) {
     if (!spell)
         return false;
 
-    float chance = ((Struct_1405d2750_spell*)spell)->unk148;
-    if (!((Struct_1405d2750_spell*)spell)->unk140)
+    float chance = ((Struct_1405d2750_spell*)spell)->addictionChance;
+    if (!((Struct_1405d2750_spell*)spell)->addictionSpell)
         return false;
     if (chance == 0.0f)
         return false;
@@ -1133,10 +1133,10 @@ bool MagicTarget::CheckAddiction(char* spell /* src: GUESS (medium) */) {
 
     Opaque_1405ca4c0_owner* caster = (Opaque_1405ca4c0_owner*)((void* (*)(char*, unsigned int))(*(const Actor_vtbl**)actor)->GetMagicCaster)((char*)actor, 3);  // class: GUESS (confidence: medium) (read, not recorded)
     if (caster) {
-        MagicCaster_CastAddiction(caster, ((Struct_1405d2750_spell*)spell)->unk140, 0);
+        MagicCaster_CastAddiction(caster, ((Struct_1405d2750_spell*)spell)->addictionSpell, 0);
     }
 
-    TESForm* nextSpell = (TESForm*)((Struct_1405d2750_spell*)spell)->unk140;
+    TESForm* nextSpell = (TESForm*)((Struct_1405d2750_spell*)spell)->addictionSpell;
     EffectNode* node = (EffectNode*)this->GetActiveEffectList();
     while (node) {
         EffectNode* next = node->next;

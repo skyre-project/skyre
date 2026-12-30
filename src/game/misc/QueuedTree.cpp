@@ -24,9 +24,9 @@ namespace {
 // Struct_1401982d0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401982d0_ref {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
-    long long unk40;                    // 40
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char refCount[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long baseObject;                    // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401982d0_ref) == 0x48, "Struct_1401982d0_ref layout");
 }
@@ -99,7 +99,7 @@ void QueuedTree::QueueModels(Opaque_1401982d0_param_2* param_2, Opaque_1401982d0
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &ref, tagv, param_4);
 
     if (ref != 0) {
-        long long m = ref->unk40;  // src: GUESS (medium) (model node)
+        long long m = ref->baseObject;  // src: GUESS (medium) (model node)
         TESModel_QueueChildData(m + 0x30, this, boot_tls5d4);
         unsigned pri = TES_GetLODMult(m);  // src: GUESS (medium) (load priority)
         if (TESObjectREFR_GetVisibleDistant((long long)ref) != 0)
@@ -117,9 +117,9 @@ void QueuedTree::QueueModels(Opaque_1401982d0_param_2* param_2, Opaque_1401982d0
 
     if (ref != 0) {
         // drop the reference taken by GetSmartPointer; destroy when the count reaches zero
-        long prev = _InterlockedExchangeAdd((long*)&ref->unk28, -1);  // src: GUESS (medium)
+        long prev = _InterlockedExchangeAdd((long*)&ref->refCount, -1);  // src: GUESS (medium)
         if (((prev - 1) & 0x3ff) == 0) {
-            NiRefObject* base = (NiRefObject*)&ref->unk20;  // src: GUESS (medium)
+            NiRefObject* base = (NiRefObject*)&ref->handleRefObject;  // src: GUESS (medium)
             base->DeleteThis();
         }
     }

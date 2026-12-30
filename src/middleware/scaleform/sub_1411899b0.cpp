@@ -9,8 +9,8 @@ namespace {
 // Struct_1411899b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411899b0_a1 {
     unsigned char _pad_0[0x630];
-    unsigned char unk630[0x10];         // 630  src: SHAPE (embedded object: address only)
-    unsigned char unk640[0x8];          // 640  src: SHAPE (embedded object: address only)
+    unsigned char renderTargetList[0x10];         // 630  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];          // 640  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411899b0_a1) == 0x648, "Struct_1411899b0_a1 layout");
 }
@@ -24,10 +24,10 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" GVClass_141ab7728* sub_1411899b0(Struct_1411899b0_a1* renderer /* src: GUESS (medium) */) {
     GVClass_141ab7728* newNode;
     GRendererD3D1xImpl_ReleaseQueuedResources(renderer);
-    EnterCriticalSection((LPCRITICAL_SECTION)&renderer->unk640);
+    EnterCriticalSection((LPCRITICAL_SECTION)&renderer->lock);
     newNode = (GVClass_141ab7728*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x70, 0);
     if (newNode) {
-        sub_1411a3d10(newNode, &renderer->unk630);
+        sub_1411a3d10(newNode, &renderer->renderTargetList);
         *(void**)newNode = DAT_141ab7728;
         newNode->renderTexture = nullptr;
         newNode->depthStencilTexture = nullptr;
@@ -37,6 +37,6 @@ extern "C" GVClass_141ab7728* sub_1411899b0(Struct_1411899b0_a1* renderer /* src
     } else {
         newNode = nullptr;
     }
-    LeaveCriticalSection((LPCRITICAL_SECTION)&renderer->unk640);
+    LeaveCriticalSection((LPCRITICAL_SECTION)&renderer->lock);
     return newNode;
 }

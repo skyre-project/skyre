@@ -10,9 +10,9 @@ namespace {
 // Struct_140b2b8c0_base: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140b2b8c0_base {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* node;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x8];
-    char* unk60;  // 60
+    char* behaviorGraph;  // 60  src: GUESS (low)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_140b2b8c0_obj60: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b2b8c0_obj60 {
     unsigned char _pad_0[0xB8];
-    char* unkB8;  // B8
+    char* eventIdMap;  // B8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b2b8c0_obj60) == 0xC0, "Struct_140b2b8c0_obj60 layout");
 }
@@ -63,16 +63,16 @@ extern "C" void sub_140b2b8c0(hkbBehaviorGraph* behaviorGraph /* name src: FO4_P
             char* base = arr.data;
             void* mgr = hkSingleton_hkBuiltinTypeRegistry_s_instance;
             void* typeInfo = (*(void* (**)(void*))(*(char**)mgr + 0x28))(mgr);
-            char* node = ((Struct_140b2b8c0_base*)((char*)base + offset))->unk50;
+            char* node = ((Struct_140b2b8c0_base*)((char*)base + offset))->node;
             char* nodeClass = (*(char* (**)(void*, char*))(*(char**)typeInfo + 0x20))(typeInfo, node);
             char dummy;
             if (*hkClass_isSuperClass(hkbClipGeneratorClass, &dummy, nodeClass) != 0) {
-                hkbClipGenerator* n = (hkbClipGenerator*)((Struct_140b2b8c0_base*)((char*)base + offset))->unk50;
+                hkbClipGenerator* n = (hkbClipGenerator*)((Struct_140b2b8c0_base*)((char*)base + offset))->node;
                 if (n->animationControl != nullptr &&
                     (n->flags & 0x10) == 0 &&
                     (int16_t)n->animationBindingIndex == -1) {
-                    Struct_140b2b8c0_obj60* obj60 = (Struct_140b2b8c0_obj60*)((Struct_140b2b8c0_base*)((char*)base + offset))->unk60;
-                    hkbBehaviorLinkingUtils_addAnnotationTriggers(n, annotationToEventIdMap, obj60->unkB8);
+                    Struct_140b2b8c0_obj60* obj60 = (Struct_140b2b8c0_obj60*)((Struct_140b2b8c0_base*)((char*)base + offset))->behaviorGraph;
+                    hkbBehaviorLinkingUtils_addAnnotationTriggers(n, annotationToEventIdMap, obj60->eventIdMap);
                 }
             }
             offset += 0x90;

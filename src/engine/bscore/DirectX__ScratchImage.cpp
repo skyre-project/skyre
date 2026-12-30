@@ -48,13 +48,13 @@ struct Opaque_141021140_allocParam;
 namespace {
 // Struct_1410211b0_desc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410211b0_desc {
-    unsigned long long unk00;           // 00
+    unsigned long long width;           // 00  src: GUESS (medium)
     unsigned long long elemCount;           // 08  src: GUESS (low)
     int typeId;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned long long stride;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;  // 28
+    unsigned long long pixels;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410211b0_desc) == 0x30, "Struct_1410211b0_desc layout");
 }
@@ -73,11 +73,11 @@ struct Struct_141021580_meta {
     unsigned long long width;           // 00  src: GUESS (low)
     unsigned long long height;           // 08  src: GUESS (low)
     unsigned long long depth;           // 10  src: GUESS (low)
-    unsigned long long unk18;           // 18
+    unsigned long long arraySize;           // 18  src: GUESS (medium)
     unsigned long long mipLevels;           // 20  src: GUESS (low)
     unsigned int unk28;                 // 28
     int format;                          // 2C  src: GUESS (low)
-    unsigned int unk30;                 // 30
+    unsigned int dimension;                 // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_141021580_meta) == 0x38, "Struct_141021580_meta layout");
@@ -240,7 +240,7 @@ int DirectX__ScratchImage::InitializeFromImage(void* desc__p, bool validate /* s
     unsigned long long elemCount = desc->elemCount;  // src: GUESS (medium)
     int hr;  // src: GUESS (medium)
     if (elemCount <= 1 && validate) {
-        unsigned long long srcData = desc->unk00;  // src: GUESS (medium)
+        unsigned long long srcData = desc->width;  // src: GUESS (medium)
         int typeId = desc->typeId;  // src: GUESS (medium)
         // typeId must be in 1..0x63 and the source pointer must be set
         if ((unsigned)(typeId - 1) <= 0x62 && srcData) {
@@ -253,10 +253,10 @@ int DirectX__ScratchImage::InitializeFromImage(void* desc__p, bool validate /* s
             hr = 0x80070057;
         }
     } else {
-        hr = ((unsigned int (*)(void* a1, int a2, void* a3, void* a4, void* a5, unsigned long long a6))DirectX_ScratchImage_Initialize2D)(dst, desc->typeId, (void*)desc->unk00, (void*)elemCount, (void*)1, 1);  // src: GUESS (low)
+        hr = ((unsigned int (*)(void* a1, int a2, void* a3, void* a4, void* a5, unsigned long long a6))DirectX_ScratchImage_Initialize2D)(dst, desc->typeId, (void*)desc->width, (void*)elemCount, (void*)1, 1);  // src: GUESS (low)
     }
     if (hr >= 0) {
-        unsigned long long srcPtr = desc->unk28;  // src: GUESS (medium)
+        unsigned long long srcPtr = desc->pixels;  // src: GUESS (medium)
         unsigned long long dstPtr;  // src: GUESS (medium)
         Struct_1410211b0* dstDesc;  // src: GUESS (medium)
         u64 elemIndex;  // src: GUESS (medium)
@@ -360,11 +360,11 @@ long DirectX__ScratchImage::Initialize3DFromImages(void* images__p, size_t depth
     meta->width = width;
     meta->height = height;
     meta->depth = depth;
-    meta->unk18 = 1;
+    meta->arraySize = 1;
     meta->mipLevels = mipLevels;
     meta->unk28 = 0;
     meta->format = format;
-    meta->unk30 = 4;
+    meta->dimension = 4;
 
     unsigned long long nImages = 0;  // src: GUESS (medium)
     unsigned long long pixelSize = 0;  // src: GUESS (medium)

@@ -13,7 +13,7 @@ namespace {
 struct Struct_140bb63a0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x30];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSDecomposeVectorModifier)
 };
 static_assert(sizeof(Struct_140bb63a0_self) == 0x40, "Struct_140bb63a0_self layout");
 }
@@ -115,7 +115,7 @@ BSDecomposeVectorModifier* BSDecomposeVectorModifier::Construct_140bb63a0() {
     this->cachedBindables.size = 0;
     this->areBindablesCached = 0;
     self->unk00 = hkbNode_vftable;
-    hkStringPtr_ctor_a77c0((char*)&self->unk38);  // src: GUESS (low)
+    hkStringPtr_ctor_a77c0((char*)&self->name);  // src: GUESS (low)
     this->userData |= 2ull;
     this->id = 0xFFFF;
     self->unk00 = BSDecomposeVectorModifier_vftable;

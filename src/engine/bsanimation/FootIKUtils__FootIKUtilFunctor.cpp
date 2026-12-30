@@ -13,7 +13,7 @@ namespace {
 // Struct_1407dda40_outState_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407dda40_outState_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char errorTranslationZ[0x18];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1407dda40_outState_2) == 0x28, "Struct_1407dda40_outState_2 layout");
@@ -24,7 +24,7 @@ namespace {
 // Struct_1407dda40_graph: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407dda40_graph {
     unsigned char _pad_0[0x249];
-    unsigned char unk249[0x7];  // 249  src: SHAPE (embedded object: address only)
+    unsigned char doFootIk[0x7];  // 249  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407dda40_graph) == 0x250, "Struct_1407dda40_graph layout");
 }
@@ -78,7 +78,7 @@ struct InitGuard {
 // sub_1407dda40: updates actor/object state and position/transform fields from graph variables
 __int64 FootIKUtils__FootIKUtilFunctor::sub_1407dda40(BShkbAnimationGraph* graph /* src: GUESS (medium) */) {
     SKD_FN(1407dda40);
-    if (*reinterpret_cast<unsigned char*>((char*)((Struct_1407dda40_graph*)graph)->unk249) != 0) {  // doFootIK
+    if (*reinterpret_cast<unsigned char*>((char*)((Struct_1407dda40_graph*)graph)->doFootIk) != 0) {  // doFootIK
         hkbCharacterSetup* charCtrl = (hkbCharacterSetup*)graph->characterInstance.unk50;  // src: GUESS (low)
         hkbCharacterData* charRoot;  // src: GUESS (low)
         if (charCtrl && (charRoot = charCtrl->data) != nullptr &&
@@ -141,7 +141,7 @@ __int64 FootIKUtils__FootIKUtilFunctor::sub_1407dda40(BShkbAnimationGraph* graph
                 *(float*)&this->errorTranslationY = scalar;
                 __m128 vecZ = _mm_shuffle_ps(vecOut, vecOut, 0xAA);  // src: GUESS (low)
                 _mm_store_ss(&scalar, vecZ);
-                *reinterpret_cast<float*>((char*)((Struct_1407dda40_outState_2*)this)->unk08) = scalar;
+                *reinterpret_cast<float*>((char*)((Struct_1407dda40_outState_2*)this)->errorTranslationZ) = scalar;
                 char* resultPtr = hkbFootIkDriver_getHitSomething(graph->characterInstance.unk40, &scalar);  // src: GUESS (low)
                 this->hitSomething = (*resultPtr != 0);
                 *reinterpret_cast<unsigned short*>((char*)((Struct_1407dda40_outState_2*)this)->unk20) = 0x101;

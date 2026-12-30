@@ -12,7 +12,7 @@ namespace {
 // Struct_1415fc130_unk58: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415fc130_unk58 {
     unsigned char _pad_0[0x70];
-    char* unk70;                        // 70
+    char* rootElement;                        // 70  src: GUESS (low) (field of UI_bottomBar)
     char* sizers;                        // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415fc130_unk58) == 0x80, "Struct_1415fc130_unk58 layout");
@@ -106,7 +106,7 @@ extern "C" long long sub_1415fc130(SideBar* self /* src: GUESS (high) */) {
     UIMenu_AddButtonRow((char*)self->bottomBar, text2, textId2, &f, nullptr, nullptr, 0);
 
     {
-        char* ob = ((Struct_1415fc130_unk58*)self->bottomBar)->unk70;  // src: GUESS (low)
+        char* ob = ((Struct_1415fc130_unk58*)self->bottomBar)->rootElement;  // src: GUESS (low)
         return (*(long long (**)(char*))(*(char**)ob + 0xB0))(ob);
     }
 }

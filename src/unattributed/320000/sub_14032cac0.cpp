@@ -5,7 +5,7 @@
 namespace {
 // Struct_14032cac0_buckets_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14032cac0_buckets_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char keyValue[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_14032cac0_buckets_el) == 0x18, "Struct_14032cac0_buckets_el layout");
@@ -64,7 +64,7 @@ extern "C" long long sub_14032cac0(Tab* tab /* src: GUESS (medium) */) {
                 Ent* buckets = tab->buckets;  // src: GUESS (medium)
                 if (buckets) {
                     unsigned mask = tab->cap - 1;  // src: GUESS (medium)
-                    Ent* slot = (Ent*)((Struct_14032cac0_buckets_el*)buckets)[hash & mask].unk00;  // src: GUESS (medium)
+                    Ent* slot = (Ent*)((Struct_14032cac0_buckets_el*)buckets)[hash & mask].keyValue;  // src: GUESS (medium)
                     if (slot->next) {
                         unsigned oldCount = tab->count;  // src: GUESS (medium)
                         Ent* freeEnt = 0;  // src: GUESS (medium)
@@ -74,7 +74,7 @@ extern "C" long long sub_14032cac0(Tab* tab /* src: GUESS (medium) */) {
                             do {
                                 idx = mask & (idx - 1);
                                 tab->freeIdx = idx;
-                                cand = (Ent*)((Struct_14032cac0_buckets_el*)buckets)[idx].unk00;
+                                cand = (Ent*)((Struct_14032cac0_buckets_el*)buckets)[idx].keyValue;
                                 if (cand->next)
                                     cand = freeEnt;
                                 freeEnt = cand;
@@ -83,7 +83,7 @@ extern "C" long long sub_14032cac0(Tab* tab /* src: GUESS (medium) */) {
                         }
                         unsigned hash2;  // src: GUESS (medium)
                         BSCRC32_CRC_4Bytes(&hash2, *(unsigned*)slot);
-                        Ent* homeSlot = (Ent*)((Struct_14032cac0_buckets_el*)buckets)[(hash2 & (tab->cap - 1))].unk00;  // src: GUESS (medium)
+                        Ent* homeSlot = (Ent*)((Struct_14032cac0_buckets_el*)buckets)[(hash2 & (tab->cap - 1))].keyValue;  // src: GUESS (medium)
                         if (slot == homeSlot) {
                             if (freeEnt) {
                                 freeEnt->kv = oldBucket->kv;

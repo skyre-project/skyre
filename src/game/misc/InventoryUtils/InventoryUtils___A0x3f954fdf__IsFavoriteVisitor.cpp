@@ -6,7 +6,7 @@
 namespace {
 // Struct_140242390_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140242390_node {
-    void* unk00;                        // 00
+    void* extraList;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140242390_node) == 0x10, "Struct_140242390_node layout");
@@ -23,8 +23,8 @@ int InventoryUtils___A0x3f954fdf__IsFavoriteVisitor::Visit(Struct_140242390* key
     int result = 1;  // src: GUESS (medium) (stays 1 until a chain element matches)
     if (key->unk00 == this->unk08) {
         Struct_140242390_node* node = (Struct_140242390_node*)key->unk08;  // chain walk starts at key's next link (src: GUESS (low))
-        while (node != nullptr && node->unk00 != nullptr && result == 1) {
-            char matched = ExtraDataList_GetHotkey(node->unk00);  // src: GUESS (medium)
+        while (node != nullptr && node->extraList != nullptr && result == 1) {
+            char matched = ExtraDataList_GetHotkey(node->extraList);  // src: GUESS (medium)
             if (matched != 0) {
                 this->unk10 = 1;  // flag set on first match
                 result = 0;

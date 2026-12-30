@@ -9,7 +9,7 @@ namespace {
 struct Struct_140d85710_self {
     unsigned char _pad_0[0x68];
     unsigned char unk68[0x8];           // 68  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+    unsigned char prototypeBase[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d85710_self) == 0x78, "Struct_140d85710_self layout");
 }
@@ -33,7 +33,7 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" GVClass_141a2e5a8* sub_140d85710(GVClass_141a2e5a8* self, char flags) {
     *(void**)self = GASPrototype_GASMovieClipLoader_GASEnvironment_vftable;
     self->objectInterfaceVtable = GASPrototype_GASMovieClipLoader_GASEnvironment_vftable_20;
-    Struct_140d85710_p* p = (Struct_140d85710_p*)((Struct_140d85710_self*)self)->unk70;
+    Struct_140d85710_p* p = (Struct_140d85710_p*)((Struct_140d85710_self*)self)->prototypeBase;
     p->unk00 = GASPrototype_GASMovieClipLoader_GASEnvironment_vftable_70;
     GASPrototypeBase_dtor((Rec*)p);
     GHashSetBase_dtor_854c0(((Struct_140d85710_self*)self)->unk68);

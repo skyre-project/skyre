@@ -13,7 +13,7 @@ namespace {
 struct Struct_1414c3130_list {
     unsigned int itemCount;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* elements;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c3130_list) == 0x10, "Struct_1414c3130_list layout");
 }
@@ -21,8 +21,8 @@ static_assert(sizeof(Struct_1414c3130_list) == 0x10, "Struct_1414c3130_list layo
 namespace {
 // Struct_1414c3130_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c3130_target {
-    void* unk00;                        // 00
-    char unk08;                         // 08
+    void* key;                        // 00  src: GUESS (medium)
+    char isExactMatch;                         // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
     void* resolvedEntry;  // 10  src: GUESS (low)
 };
@@ -67,7 +67,7 @@ struct NodePtr {
 
 extern "C" int sub_1414c3130(Struct_1414c3130_list* list /* src: GUESS (medium) */, Struct_1414c3130_target* target /* src: GUESS (medium) */) {
     unsigned int itemCount = list->itemCount;  // src: GUESS (medium)
-    uint64_t* itemSlots = (itemCount <= 1u) ? (uint64_t*)&list->unk08 : (uint64_t*)list->unk08;  // src: GUESS (medium)
+    uint64_t* itemSlots = (itemCount <= 1u) ? (uint64_t*)&list->elements : (uint64_t*)list->elements;  // src: GUESS (medium)
     int keepScanning = 1;  // src: GUESS (medium)
 
     for (unsigned int i = 0; i < list->itemCount && keepScanning == 1; ++i) {  // src: GUESS (high)
@@ -86,7 +86,7 @@ extern "C" int sub_1414c3130(Struct_1414c3130_list* list /* src: GUESS (medium) 
                 resolvedEntry = prevEntry;
                 if (!chainNode)
                     break;
-                if (chainNode->key == target->unk00) {
+                if (chainNode->key == target->key) {
                     // Cache the matching item into the target, releasing the previous match.
                     if ((char*)item != prevEntry) {
                         if (item)
@@ -112,7 +112,7 @@ extern "C" int sub_1414c3130(Struct_1414c3130_list* list /* src: GUESS (medium) 
                     }
                 }
 
-                if (target->unk08 && chainNode) {
+                if (target->isExactMatch && chainNode) {
                     Node* oldNode = chainNode;  // src: GUESS (low)
                     chainNode = nullptr;
                     guard.p = nullptr;

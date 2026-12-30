@@ -803,7 +803,7 @@ namespace {
 // Struct_1414ed620_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414ed620_self_2 {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long rectEnd;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414ed620_self_2) == 0x20, "Struct_1414ed620_self_2 layout");
 }
@@ -924,10 +924,10 @@ namespace {
 // Struct_1414f4220_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414f4220_self {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* effects;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x2];
     unsigned short count;               // 32  src: GUESS (low)
-    unsigned short unk34;               // 34
+    unsigned short effectCount;               // 34  src: GUESS (medium)
     unsigned char _pad_36[0x2];
 };
 static_assert(sizeof(Struct_1414f4220_self) == 0x38, "Struct_1414f4220_self layout");
@@ -1494,7 +1494,7 @@ unsigned ImageSpaceManager::Initialize() {
             ((unsigned int (*)(void* p))sub_141536f50)(&this->data);
         }
         ((*(long long*)&this->rect)) = -1;
-        (((Struct_1414ed620_self_2*)this)->unk18) = -1;
+        (((Struct_1414ed620_self_2*)this)->rectEnd) = -1;
         this->mainTarget = 1;
         this->pingPongTarget = 2;
         *(int*)&this->debugDisplayTarget = -1;
@@ -1613,15 +1613,15 @@ void ImageSpaceManager::ShutdownEffects() {
     Struct_1414f4220_self* self /* src: GUESS (medium) */ = (Struct_1414f4220_self*)this;
     for (int i = 0; i < 0x9f; ++i) {  // src: GUESS (medium)
         unsigned off = (unsigned)i * 8;  // src: GUESS (medium)
-        void* obj = *(void**)(self->unk28 + off);  // src: GUESS (medium)
+        void* obj = *(void**)(self->effects + off);  // src: GUESS (medium)
         if (obj) {
             (*(void (**)(void*))(*(char**)obj + 0x18))(obj);
             ((PolymorphicObject*)obj)->DeletingDtor(1);
             unsigned short cnt = self->count;  // src: GUESS (low)
-            char* arr = self->unk28;  // src: GUESS (medium)
+            char* arr = self->effects;  // src: GUESS (medium)
             if ((unsigned)i < cnt) {
                 if (*(void**)(arr + off))
-                    --self->unk34;
+                    --self->effectCount;
             } else {
                 self->count = i + 1;
             }
@@ -1629,7 +1629,7 @@ void ImageSpaceManager::ShutdownEffects() {
         }
     }
     for (unsigned short j = 0; j < self->count;) {  // src: GUESS (medium)
-        char* arr = self->unk28;  // src: GUESS (medium)
+        char* arr = self->effects;  // src: GUESS (medium)
         unsigned idx = j;  // src: GUESS (medium)
         j++;
         *(void**)(arr + idx * 8) = 0;

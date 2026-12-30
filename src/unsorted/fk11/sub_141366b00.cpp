@@ -10,9 +10,9 @@ namespace {
 // Struct_141366b00_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141366b00_a1_3 {
     unsigned char _pad_0[0x23028];
-    unsigned long long unk23028;        // 23028
-    unsigned long long unk23030;        // 23030
-    unsigned long long unk23038;        // 23038
+    unsigned long long callback;        // 23028  src: GUESS (medium)
+    unsigned long long callbackDeleter;        // 23030  src: GUESS (medium)
+    unsigned long long error;        // 23038  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141366b00_a1_3) == 0x23040, "Struct_141366b00_a1_3 layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_141366b00_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141366b00_a1_2 {
     unsigned char _pad_0[0x21FB8];
-    unsigned char unk21FB8[0x8];  // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned char jsonWriter[0x8];  // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141366b00_a1_2) == 0x21FC0, "Struct_141366b00_a1_2 layout");
 }
@@ -30,9 +30,9 @@ namespace {
 // Struct_141366b00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141366b00_a1 {
     unsigned char _pad_0[0x23028];
-    unsigned long long unk23028;        // 23028
-    unsigned long long unk23030;        // 23030
-    unsigned long long unk23038;        // 23038
+    unsigned long long callback;        // 23028  src: GUESS (medium)
+    unsigned long long callbackDeleter;        // 23030  src: GUESS (medium)
+    unsigned long long error;        // 23038  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141366b00_a1) == 0x23040, "Struct_141366b00_a1 layout");
 }
@@ -140,7 +140,7 @@ struct StrBuf {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141366b00(Struct_141366b00_a1_2* request /* src: GUESS (medium) */, SharedPtrArg session /* src: GUESS (medium) */, Struct_141366b00_a3* reportInfo /* src: GUESS (medium) */, Struct_141366b00_a4* payload /* src: GUESS (medium) */) {
-    char* json = (char*)request->unk21FB8;
+    char* json = (char*)request->jsonWriter;
     {
         StrBuf buf("/ugcmods/v2/content/");
         bnet_Url_AppendPath((char*)&buf, (const char*)reportInfo->contentId);
@@ -154,11 +154,11 @@ extern "C" void* sub_141366b00(Struct_141366b00_a1_2* request /* src: GUESS (med
         bnet_Request_ctor_d39a0(request, 10, url, 1, 0, 0);
         *(void**)request = vtbl_141af2038;
         JsonWriter_ctor_ffec0(json);
-        (((Struct_141366b00_a1_3*)request)->unk23028) = payload->target;
-        (((Struct_141366b00_a1_3*)request)->unk23030) = payload->control;
+        (((Struct_141366b00_a1_3*)request)->callback) = payload->target;
+        (((Struct_141366b00_a1_3*)request)->callbackDeleter) = payload->control;
         payload->target = 0;
         payload->control = 0;
-        (((Struct_141366b00_a1_3*)request)->unk23038) = 0;
+        (((Struct_141366b00_a1_3*)request)->error) = 0;
         bnet_Request_AddAgentHeader_4a520(request);
         void* acceptVal = L"application/json";
         bnet_Request_AddHeader_49740((char*)request, L"Accept", &acceptVal);

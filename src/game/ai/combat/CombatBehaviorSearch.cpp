@@ -384,8 +384,8 @@ struct BGSLoadGameBuffer;
 namespace {
 // Struct_1408c73c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c73c0_self {
-    void* unk00;                        // 00
-    float unk08;                        // 08
+    void* aimController;                        // 00  src: GUESS (low)
+    float timer;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408c73c0_self) == 0x10, "Struct_1408c73c0_self layout");
@@ -776,14 +776,14 @@ void CombatBehaviorSearch::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (med
     SKD_FN(1408c73c0);
     Struct_1408c73c0_self* self /* src: GUESS (high) */ = (Struct_1408c73c0_self*)this;
     CombatProjectileAimController* newPtr = ReadTaggedObject_55090(stream);  // src: GUESS (medium) result of the lookup on stream
-    NiRefObject* oldPtr = (NiRefObject*)self->unk00;  // src: GUESS (medium) previous pointer held at self+0
-    if (self->unk00 != (void*)newPtr) {
+    NiRefObject* oldPtr = (NiRefObject*)self->aimController;  // src: GUESS (medium) previous pointer held at self+0
+    if (self->aimController != (void*)newPtr) {
         if (newPtr)
             _InterlockedIncrement((volatile long*)(&newPtr->_refCount));  // acquire ref on new object (refcount at +8)
-        self->unk00 = newPtr;
+        self->aimController = newPtr;
         // drop the old reference; last owner runs the vtable release at slot 1
         if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, -1) == 1)
             oldPtr->DeleteThis();
     }
-    AITimer_LoadGame(&self->unk08, stream);
+    AITimer_LoadGame(&self->timer, stream);
 }

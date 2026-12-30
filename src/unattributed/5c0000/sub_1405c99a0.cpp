@@ -13,7 +13,7 @@ namespace {
 // Struct_1405c99a0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c99a0_ref {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char magicTarget[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405c99a0_ref) == 0xA8, "Struct_1405c99a0_ref layout");
 }
@@ -63,7 +63,7 @@ extern "C" bool sub_1405c99a0(Struct_1405c99a0_args* args /* src: GUESS (low) */
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &outRef);
             Struct_1405c99a0_ref* ref = (Struct_1405c99a0_ref*)outRef;  // src: GUESS (medium)
             if (ref)
-                MagicTarget_Dispel_d12d0(&ref->unkA0, 0xC, (Actor*)args->caster);
+                MagicTarget_Dispel_d12d0(&ref->magicTarget, 0xC, (Actor*)args->caster);
             if ((char*)ref != (char*)actor)
                 g_pPlayer->SetLightTarget(actor);
             {

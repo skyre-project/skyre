@@ -18,7 +18,7 @@ namespace {
 // Struct_14135bc70_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14135bc70_a1 {
     unsigned char _pad_0[0x23028];
-    char* unk23028;  // 23028
+    char* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135bc70_a1) == 0x23030, "Struct_14135bc70_a1 layout");
 }
@@ -180,7 +180,7 @@ extern "C" __int64 sub_14135bc70(Struct_14135bc70_a1* client /* src: GUESS (medi
 
     Entry512 tmp(reply->status, reply->code, str);
 
-    Struct_14135bc70_dst* dst = (Struct_14135bc70_dst*)client->unk23028;
+    Struct_14135bc70_dst* dst = (Struct_14135bc70_dst*)client->callback;
     dst->status = tmp.f0;
     dst->code = tmp.f4;
 

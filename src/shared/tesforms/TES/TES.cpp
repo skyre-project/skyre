@@ -66,7 +66,7 @@ namespace {
 // Struct_1401a9df0_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401a9df0_entry_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401a9df0_entry_2) == 0x10, "Struct_1401a9df0_entry_2 layout");
 }
@@ -89,7 +89,7 @@ namespace {
 struct Struct_1401a9df0_node {
     char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char shape[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401a9df0_node) == 0x18, "Struct_1401a9df0_node layout");
 }
@@ -116,9 +116,9 @@ struct BGSDynamicPersistenceManager;
 namespace {
 // Struct_1401a6130_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a6130_e {
-    unsigned int unk00;  // 00
+    unsigned int cellKey;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    char* unk08;                        // 08
+    char* cell;                        // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401a6130_e) == 0x18, "Struct_1401a6130_e layout");
@@ -157,7 +157,7 @@ namespace {
 struct Struct_1401a9df0_accumNode {
     Struct_1401a9df0_accumNode* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    Struct_1401a9df0_owner* unk10;  // 10
+    Struct_1401a9df0_owner* owner;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401a9df0_accumNode) == 0x18, "Struct_1401a9df0_accumNode layout");
 }
@@ -753,12 +753,12 @@ probe:
                                 Struct_1401a6130_e* e = &((Struct_1401a6130_e*)(((TESWorldSpace*)world)->cellMap.entries))[(u64)(((unsigned)((TESWorldSpace*)world)->cellMap.capacity - 1) & h[0])];
                                 bool end = (u64)e->next == 0;
                                 while (!end) {
-                                    if (e->unk00 == key) {
-                                        found = (TESObjectCELL*)e->unk08;
+                                    if (e->cellKey == key) {
+                                        found = (TESObjectCELL*)e->cell;
                                         break;
                                     }
                                     e = (Struct_1401a6130_e*)e->next;
-                                    end = &e->unk00 == ((TESWorldSpace*)world)->cellMap.sentinel;
+                                    end = &e->cellKey == ((TESWorldSpace*)world)->cellMap.sentinel;
                                 }
                             }
                         }
@@ -804,7 +804,7 @@ void TES::ResetAllMultiBoundNodes(BSCullingProcess* cullProcess /* src: GUESS (m
         Struct_1401a9df0_node* node = (Struct_1401a9df0_node*)(*(char**)&portalGraph->occlusionShapes.head);  // src: GUESS (medium)
         if (node) {
             do {
-                char** slot = (char**)&node->unk10;  // src: GUESS (medium)
+                char** slot = (char**)&node->shape;  // src: GUESS (medium)
                 node = (Struct_1401a9df0_node*)node->next;
                 if (*slot)
                     *(int*)(*slot + 0x40) = 0;
@@ -816,12 +816,12 @@ void TES::ResetAllMultiBoundNodes(BSCullingProcess* cullProcess /* src: GUESS (m
                 break;
             Struct_1401a9df0_entry* entry = (Struct_1401a9df0_entry*)((char**)portalGraphReload->rooms.data)[index];  // src: GUESS (medium)
             if (entry) {
-                _InterlockedIncrement((volatile long*)((Struct_1401a9df0_entry_2*)entry)->unk08);
+                _InterlockedIncrement((volatile long*)((Struct_1401a9df0_entry_2*)entry)->refCount);
                 RefGuard_1401a9df0 guard{(char*)entry};  // src: GUESS (medium)
                 ((NiAVObject*)entry)->UpdateWorldBound();
                 Struct_1401a9df0_accumNode* accumNode = (Struct_1401a9df0_accumNode*)entry->accumNode;  // src: GUESS (medium)
                 while (accumNode) {
-                    Struct_1401a9df0_owner* owner = accumNode->unk10;  // src: GUESS (medium)
+                    Struct_1401a9df0_owner* owner = accumNode->owner;  // src: GUESS (medium)
                     accumNode = accumNode->next;
                     if (owner)
                         owner->unk40 = 0;

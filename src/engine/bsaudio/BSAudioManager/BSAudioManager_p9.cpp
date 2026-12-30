@@ -17,9 +17,9 @@
 namespace {
 // Struct_140ccae20_entry: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ccae20_entry {
-    int unk00;  // 00
+    int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    char* unk08;                        // 08
+    char* heapBuffer;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];        // 10
 };
 }
@@ -110,8 +110,8 @@ long long BSAudioManager::Shutdown() {
             u64 remaining = (unsigned int)g_BSAudioManager_Shutdown_cae20_BSTArrayBase;  // src: GUESS (medium)
             do {
                 char* handle = entry - 0x20;  // src: GUESS (low)
-                if (((Struct_140ccae20_entry*)entry)[-1].unk00 >= 0)
-                    handle = ((Struct_140ccae20_entry*)entry)[-1].unk08;
+                if (((Struct_140ccae20_entry*)entry)[-1].capacity >= 0)
+                    handle = ((Struct_140ccae20_entry*)entry)[-1].heapBuffer;
                 if (handle) {
                     BSTSmallArrayHeapAllocatorCore_Deallocate(entry - 0x28);
                     *(int*)entry = 0;

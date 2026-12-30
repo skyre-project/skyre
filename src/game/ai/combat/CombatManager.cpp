@@ -74,11 +74,11 @@ namespace {
 // Struct_140851910_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140851910_self {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* combatGroupsBase;                        // 08  src: GUESS (low) (field of CombatManager)
     unsigned char _pad_10[0x2];
-    unsigned short unk12;               // 12
+    unsigned short combatGroupCount;               // 12  src: GUESS (medium)
     unsigned char _pad_14[0x14];
-    void* unk28;                        // 28
+    void* threatMap;                        // 28  src: GUESS (low) (field of CombatManager)
 };
 static_assert(sizeof(Struct_140851910_self) == 0x30, "Struct_140851910_self layout");
 }
@@ -348,7 +348,7 @@ extern "C" void* DAT_1431A57A0;
 namespace {
 // Struct_140852df0_unk20_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140852df0_unk20_el {
-    unsigned int unk00;                 // 00
+    unsigned int memberHandle;                 // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];
 };
 static_assert(sizeof(Struct_140852df0_unk20_el) == 0xC, "Struct_140852df0_unk20_el layout");
@@ -359,7 +359,7 @@ struct Struct_140852df0_self {
     unsigned char _pad_0[0x8];
     char* combatGroupsBase;                        // 08
     unsigned char _pad_10[0x2];
-    unsigned short unk12;               // 12
+    unsigned short combatGroupCount;               // 12  src: GUESS (medium)
     unsigned char _pad_14[0x34];
     float combatMusicStartedTimeStamp;                        // 48
     unsigned char _pad_4C[0x4];
@@ -917,15 +917,15 @@ void CombatManager::Update(bool skipCallbacks /* src: GUESS (low) */) throw(...)
     TagScope_140851910 scope(0x74);  // src: GUESS (medium)
     if (!skipCallbacks) {
         // Count is a 16-bit field at +0x12; entries live in the array at +0x08.
-        for (unsigned int i = 0; i < self->unk12; ++i) {  // src: GUESS (medium)
-            CombatGroup* item = ((CombatGroup**)self->unk08)[i];  // src: GUESS (medium)
+        for (unsigned int i = 0; i < self->combatGroupCount; ++i) {  // src: GUESS (medium)
+            CombatGroup* item = ((CombatGroup**)self->combatGroupsBase)[i];  // src: GUESS (medium)
             if (item && !sub_1408197f0(item))
                 CombatGroup_Update(item);
         }
         const float delta = appTimer_2;  // src: GUESS (low)
         PlayerCharacter* const target = g_pPlayer;  // src: GUESS (low)
         PlayerCharacter_UpdatePlayerCombat(target, VATS_GetPlayerUpdateMult(VATS_pInstance) * delta);
-        CombatThreatMap_UpdateThreats(self->unk28);
+        CombatThreatMap_UpdateThreats(self->threatMap);
     }
 }
 
@@ -1328,7 +1328,7 @@ bool CombatManager::ShouldPlayCombatMusic() {
     bool hasMatch = false;                               // src: GUESS (medium) set once a linked ref passes the check
     float threshold = Actor_CalculateCombatStrength((*(char**)&g_pPlayer), kFloat_Neg1); // src: GUESS (low) scaled reference value
 
-    for (unsigned int i = 0; i < self->unk12; ++i) { // src: GUESS (medium) i indexes the element array
+    for (unsigned int i = 0; i < self->combatGroupCount; ++i) { // src: GUESS (medium) i indexes the element array
         if (done)
             break;
         Struct_14081b810* elem = (Struct_14081b810*)((char**)self->combatGroupsBase)[i]; // src: GUESS (medium) element pointer from array at +0x08
@@ -1344,7 +1344,7 @@ bool CombatManager::ShouldPlayCombatMusic() {
                     uint32_t handleCount = elem->memberCount; // src: GUESS (medium) count of handles
                     if (handleCount) {
                         for (uint32_t handleIdx = 0; handleIdx < handleCount; ++handleIdx) {
-                            unsigned refHandle = ((Struct_140852df0_unk20_el*)elem->memberHandles)[handleIdx].unk00; // src: GUESS (medium) handle from list at +0x20
+                            unsigned refHandle = ((Struct_140852df0_unk20_el*)elem->memberHandles)[handleIdx].memberHandle; // src: GUESS (medium) handle from list at +0x20
                             RefGuard_140852df0 guard;  // src: GUESS (low)
                             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&refHandle, &guard.p);  // src: GUESS (low)
                             Actor* ref = (Actor*)(guard.p);         // src: GUESS (medium) resolved reference
@@ -1370,7 +1370,7 @@ bool CombatManager::ShouldPlayCombatMusic() {
                 if (!hasMatch) {
                     uint32_t handleCount = elem->memberCount; // src: GUESS (medium) count of handles
                     for (uint32_t handleIdx = 0; handleIdx < handleCount; ++handleIdx) {
-                        unsigned refHandle = ((Struct_140852df0_unk20_el*)elem->memberHandles)[handleIdx].unk00; // src: GUESS (medium) handle from list at +0x20
+                        unsigned refHandle = ((Struct_140852df0_unk20_el*)elem->memberHandles)[handleIdx].memberHandle; // src: GUESS (medium) handle from list at +0x20
                         RefGuard_140852df0 guard;  // src: GUESS (low)
                         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&refHandle, &guard.p);  // src: GUESS (low)
                         Actor* candidate = (Actor*)(guard.p);       // src: GUESS (medium) resolved reference

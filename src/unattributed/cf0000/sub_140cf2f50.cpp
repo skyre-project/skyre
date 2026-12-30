@@ -5,7 +5,7 @@
 namespace {
 // Struct_140cf2f50_inElem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf2f50_inElem {
-    void* unk00;  // 00
+    void* position;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf2f50_inElem) == 0x8, "Struct_140cf2f50_inElem layout");
 }
@@ -16,7 +16,7 @@ extern "C" void** sub_140cf2f50(clib::BSTArray<void>* arrayHeader /* src: GUESS 
     char* data = (char*)arrayHeader->data;  // src: GUESS (medium)
     int count = arrayHeader->size;  // src: GUESS (medium)
     // element index = byte offset from the data start / 4
-    int index = ((__int64)((char*)inElem->unk00 - data)) >> 2;  // src: GUESS (medium)
+    int index = ((__int64)((char*)inElem->position - data)) >> 2;  // src: GUESS (medium)
     if (count == 1) {
         if (data) {
             arrayHeader->size = 0;
@@ -28,8 +28,8 @@ extern "C" void** sub_140cf2f50(clib::BSTArray<void>* arrayHeader /* src: GUESS 
         count = --*(int*)&arrayHeader->size;
     }
     if (count)
-        outElem->unk00 = &((unsigned int*)arrayHeader->data)[(unsigned)index];
+        outElem->position = &((unsigned int*)arrayHeader->data)[(unsigned)index];
     else
-        outElem->unk00 = 0;
+        outElem->position = 0;
     return (void**)outElem;  // src: GUESS (low)
 }

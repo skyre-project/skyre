@@ -11,7 +11,7 @@ namespace {
 // Struct_140bcfbf0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bcfbf0_a2 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* eventNames;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int nameCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -22,8 +22,8 @@ static_assert(sizeof(Struct_140bcfbf0_a2) == 0x20, "Struct_140bcfbf0_a2 layout")
 namespace {
 // Struct_140bcfbf0_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bcfbf0_v13 {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long eventName;           // 00  src: GUESS (medium)
+    unsigned int eventId;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -98,19 +98,19 @@ extern "C" unsigned char sub_140bcfbf0(BShkbAnimationGraph* self, Struct_140bcfb
         nameCount = eventNames->nameCount;
         if (nameCount) {
             do {
-                eventName = &((unsigned long long*)eventNames->unk08)[nameIndex];
+                eventName = &((unsigned long long*)eventNames->eventNames)[nameIndex];
                 projectData = (Struct_140bcf570*)*(char**)&self->projectDBData;
                 BSCRC32_CRC_8Bytes(&hashValue, *eventName);
                 unkC8 = (unsigned long long)projectData->unkC8;
                 if (unkC8) {
                     unkAC = &((Struct_140bcfbf0_v13*)unkC8)[(hashValue & (unsigned)(projectData->unkAC - 1))];
                     if (unkAC->next) {
-                        while (unkAC->unk00 != *eventName) {
+                        while (unkAC->eventName != *eventName) {
                             unkAC = (Struct_140bcfbf0_v13*)unkAC->next;
                             if ((unsigned long long)unkAC == (unsigned long long)projectData->unkB8)
                                 goto LABEL_10;
                         }
-                        unk08 = unkAC->unk08;
+                        unk08 = unkAC->eventId;
                         allocFunctor[0] = (unsigned long long)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                         allocFunctor[1] = (unsigned long long)&eventIds[0];
                         slotIndex = BSTArrayBase_AddUninitialized(reloadedSize, (IAllocatorFunctor*)allocFunctor, capacity, 4);

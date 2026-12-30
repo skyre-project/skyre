@@ -8,9 +8,9 @@
 namespace {
 // Struct_1414242a0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414242a0_a3 {
-    char* unk00;  // 00
+    char* bufferStart;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414242a0_a3) == 0x28, "Struct_1414242a0_a3 layout");
 }
@@ -55,9 +55,9 @@ extern "C" void* sub_1414242a0(void* self, void* object /* src: GUESS (low) */, 
         urlWithFlags = (long long*)bnet_Url_Url_WithFlags(&t, "/legal_documents/required", 0x26);
         void* languageTag = ((void* (*)(unsigned))bnet_GetLanguageTag_Thunk)(language);
         bnet_Url_AppendParameter(&t, "language", languageTag);
-        char* unk00 = options->unk00;
-        if (*((long long*)options + 2) == (long long)options->unk00)
-            unk00 = (char*)&options->unk20;
+        char* unk00 = options->bufferStart;
+        if (*((long long*)options + 2) == (long long)options->bufferStart)
+            unk00 = (char*)&options->inlineBuffer;
         bnet_Url_AppendParameter(&t, "format", unk00);
         void* countryCode = bnet_GetCountryCode(state);
         bnet_Url_AppendParameter(&t, "country", countryCode);

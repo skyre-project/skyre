@@ -15,9 +15,9 @@ static_assert(sizeof(Struct_1415a5010_entry) == 0x38, "Struct_1415a5010_entry la
 namespace {
 // Struct_1415a5010_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415a5010_table {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1415a5010_table) == 0x18, "Struct_1415a5010_table layout");
@@ -35,8 +35,8 @@ extern "C" unsigned int sub_1415a5010(Struct_1415a5010_table* table /* src: GUES
     CompactingStore_Accessor_ctor_e4800(guard);
     result = 0;
     // Table data is only valid when the count field at +0x10 is non-zero.
-    if (table->unk10)
-        base = (char*)table->unk00;
+    if (table->count)
+        base = (char*)table->entries;
     else
         base = 0;
     entry = (Struct_1415a5010_entry*)(base + idx * 0x38);

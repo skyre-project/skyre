@@ -5,17 +5,17 @@ namespace {
 // Struct_141465dc0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141465dc0_p {
     unsigned char _pad_0[0x20D0];
-    void* unk20D0;                      // 20D0
-    unsigned char unk20D8[0x8];         // 20D8  src: SHAPE (embedded object: address only)
+    void* resource;                      // 20D0  src: GUESS (medium)
+    unsigned char deleter[0x8];         // 20D8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141465dc0_p) == 0x20E0, "Struct_141465dc0_p layout");
 }
 extern "C" void sub_141465dc0(Struct_141465dc0_p* p) {
-    void (*fn)(void*) = *(void (**)(void*))(&p->unk20D8);
+    void (*fn)(void*) = *(void (**)(void*))(&p->deleter);
     if (fn) {
-        fn(p->unk20D0);
-        p->unk20D0 = nullptr;
+        fn(p->resource);
+        p->resource = nullptr;
     } else {
-        p->unk20D0 = nullptr;
+        p->resource = nullptr;
     }
 }

@@ -14,10 +14,10 @@ static_assert(sizeof(Struct_1412bfc80_unk08) == 0x10, "Struct_1412bfc80_unk08 la
 namespace {
 // Struct_1412bfc80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bfc80_a1 {
-    char* unk00;                        // 00
-    Struct_1412bfc80_unk08* unk08;      // 08
+    char* platform;                        // 00  src: GUESS (low)
+    Struct_1412bfc80_unk08* providers;      // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int providerCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1412bfc80_a1) == 0x20, "Struct_1412bfc80_a1 layout");
@@ -38,9 +38,9 @@ extern "C" long long BSPlatform_Catalog_GetPlayerItem_2d540(void* a, void* b, vo
 
 extern "C" long long sub_1412bfc80(Struct_1412bfc80_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Struct_1412bfc80_a3* callback /* src: GUESS (medium) */) {
     long long result = -1;
-    char* p = self->unk00;
-    if (p && p[0xa] && self->unk18 > 1) {
-        char* b = self->unk08->unk08;
+    char* p = self->platform;
+    if (p && p[0xa] && self->providerCount > 1) {
+        char* b = self->providers->unk08;
         if (b) {
             char buffer[0x28];
             alignas(8) unsigned char v13_ff[0x40];  // frame_fix: retail frame object v13 (v13,v14), class 25

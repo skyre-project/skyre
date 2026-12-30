@@ -7,9 +7,9 @@ namespace {
 // Struct_140e86200_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e86200_self {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long pageCount;           // 08  src: GUESS (medium)
     unsigned long long capacity;           // 10  src: GUESS (low)
-    void* unk18;                        // 18
+    void* pages;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e86200_self) == 0x20, "Struct_140e86200_self layout");
 }
@@ -24,7 +24,7 @@ extern "C" void* sub_140e86200(Struct_140e86200_self* container /* src: GUESS (m
     unsigned long long cap = self->capacity;
     void* result;
     if (idx >= cap) {
-        void* arr = self->unk18;
+        void* arr = self->pages;
         if (arr) {
             void* mgr = GMemory_pGlobalHeap;
             arr = (*(PFnRealloc*)(*(char**)mgr + 0x58))(mgr, arr, 8 * cap + 0x200);
@@ -33,13 +33,13 @@ extern "C" void* sub_140e86200(Struct_140e86200_self* container /* src: GUESS (m
             void* mgr = GMemory_pGlobalHeap;
             arr = (*(PFnAlloc*)(*(char**)mgr + 0x70))(mgr, container, 0x200, &allocFlags);
         }
-        self->unk18 = arr;
+        self->pages = arr;
         self->capacity += 0x40;
     }
     int pageFlags = 0x86;
     GMemoryHeap* mgr2 = GMemory_pGlobalHeap;
     result = (*(PFnAlloc*)(*(char**)mgr2 + 0x70))(mgr2, container, 0x1000, &pageFlags);
-    ((void**)self->unk18)[idx] = result;
-    self->unk08 += 1;
+    ((void**)self->pages)[idx] = result;
+    self->pageCount += 1;
     return result;
 }

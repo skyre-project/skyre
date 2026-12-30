@@ -40,7 +40,7 @@ namespace {
 // Struct_1408cf000_tlsBlock: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408cf000_tlsBlock {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128
+    unsigned char currentNodeRef[0x8];  // 128  src: GUESS (low)
 };
 }
 
@@ -112,10 +112,10 @@ namespace {
 // Struct_140881570_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140881570_this {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x9];           // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk39[0x7];           // 39  src: SHAPE (embedded object: address only)
-    unsigned char unk40;                // 40
+    unsigned char predicate[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char valueFunction[0x9];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char targetAccessor[0x7];           // 39  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char isFailOnFalse;                // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140881570_this) == 0x41, "Struct_140881570_this layout");
 }
@@ -134,9 +134,9 @@ namespace {
 // Struct_1408b0100_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b0100_this {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char predicate[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char attackerAccessor[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char isFailOnFalse[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b0100_this) == 0x40, "Struct_1408b0100_this layout");
 }
@@ -145,9 +145,9 @@ namespace {
 // Struct_1408b0160_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b0160_this {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x1];           // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk31[0x7];           // 31  src: SHAPE (embedded object: address only)
+    unsigned char predicate[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char attackerAccessor[0x1];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char targetAccessor[0x7];           // 31  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b0160_this) == 0x38, "Struct_1408b0160_this layout");
 }
@@ -176,8 +176,8 @@ namespace {
 // Struct_1408cf000_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408cf000_this {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    unsigned int unk30;                 // 30
+    unsigned char valueFunction[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int threshold;                 // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408cf000_this) == 0x34, "Struct_1408cf000_this layout");
 }
@@ -186,9 +186,9 @@ namespace {
 // Struct_1408d1df0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d1df0_this {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
-    void* unk30;                        // 30
-    unsigned char unk38;                // 38
+    void* predicate;                        // 28  src: GUESS (medium)
+    void* valueFunction;                        // 30  src: GUESS (medium)
+    unsigned char isFailOnFalse;                // 38  src: GUESS (low)
     unsigned char _pad_39[0x7];
 };
 static_assert(sizeof(Struct_1408d1df0_this) == 0x40, "Struct_1408d1df0_this layout");
@@ -509,12 +509,12 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode::DeletingDt
 // sub_140881570: calls getter chain, invokes +0x30 and +0x28 hooks, then tail-dispatches to sub_140872ff0 or sub_140872fa0.
 void CombatBehaviorTreeConditionalNode::Enter(Struct_140881570* apThread /* name src: FO4_PDB */) {
     SKD_FN(140881570);
-    Opaque_140881570_target* target = (Opaque_140881570_target*)CombatBehaviorTree_GetTarget((char*)((Struct_140881570_this*)this)->unk39);  // src: GUESS (medium) GetTarget(this+0x39)
+    Opaque_140881570_target* target = (Opaque_140881570_target*)CombatBehaviorTree_GetTarget((char*)((Struct_140881570_this*)this)->targetAccessor);  // src: GUESS (medium) GetTarget(this+0x39)
     Opaque_14055f290_object* attacker = (Opaque_14055f290_object*)CombatBehaviorTree::GetAttacker();  // src: GUESS (medium) GetAttacker()
-    float value = (*(FunctionPointer<float(void*, void*)>*)((Struct_140881570_this*)this)->unk30)(attacker, target);  // the inner function's result is the argument of the outer one (xmm0)
-    if ((*(FunctionPointer<bool(float)>*)((Struct_140881570_this*)this)->unk28)(value))
+    float value = (*(FunctionPointer<float(void*, void*)>*)((Struct_140881570_this*)this)->valueFunction)(attacker, target);  // the inner function's result is the argument of the outer one (xmm0)
+    if ((*(FunctionPointer<bool(float)>*)((Struct_140881570_this*)this)->predicate)(value))
         return CombatBehaviorThread_Descend((char*)apThread, 0);
-    if (((Struct_140881570_this*)this)->unk40)
+    if (((Struct_140881570_this*)this)->isFailOnFalse)
         apThread->unk148 = 1;  // flag set before the Ascend fallback
     return CombatBehaviorThread_Ascend((char*)apThread);  // CombatBehaviorThread::Ascend
 }
@@ -718,14 +718,14 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode::DeletingDt
 void CombatBehaviorTreeConditionalNode::Enter(Struct_1408b0100* apThread /* name src: FO4_PDB */) {
     SKD_FN(1408b0100);
     // Fetch the attacker from the sub-object at +0x30 (CombatBehaviorTree::GetAttacker per known names).
-    Opaque_14055f290_object* attacker = (Opaque_14055f290_object*)((void* (*)(char* a))CombatBehaviorTree_GetAttacker)((char*)((Struct_1408b0100_this*)this)->unk30);  // src: GUESS (high)
+    Opaque_14055f290_object* attacker = (Opaque_14055f290_object*)((void* (*)(char* a))CombatBehaviorTree_GetAttacker)((char*)((Struct_1408b0100_this*)this)->attackerAccessor);  // src: GUESS (high)
     if ((*(unsigned char (**)(void*))(*(char**)0 + 0))) {}
     // Virtual predicate at +0x28 decides which helper runs.
-    if ((*(FunctionPointer<bool(void*)>*)((Struct_1408b0100_this*)this)->unk28)(attacker)) {
+    if ((*(FunctionPointer<bool(void*)>*)((Struct_1408b0100_this*)this)->predicate)(attacker)) {
         CombatBehaviorThread_Descend((char*)apThread, 0);
         return;
     }
-    if (*((char*)((Struct_1408b0100_this*)this)->unk38))
+    if (*((char*)((Struct_1408b0100_this*)this)->isFailOnFalse))
         apThread->status = 1;
     CombatBehaviorThread_Ascend((char*)apThread);
 }
@@ -734,10 +734,10 @@ void CombatBehaviorTreeConditionalNode::Enter(Struct_1408b0100* apThread /* name
 // Dispatch on predicate at this+0x28; sets flag at thread+0x148 and forwards to a helper.
 void CombatBehaviorTreeConditionalNode::Enter(Struct_1408b0160* apThread /* name src: FO4_PDB */) {
     SKD_FN(1408b0160);
-    Opaque_140881570_target* target = (Opaque_140881570_target*)CombatBehaviorTree_GetTarget((char*)((Struct_1408b0160_this*)this)->unk31);  // src: GUESS (medium) (GetTarget)
-    Opaque_14055f290_object* attacker = (Opaque_14055f290_object*)((void* (*)(char* a))CombatBehaviorTree_GetAttacker)((char*)((Struct_1408b0160_this*)this)->unk30);  // src: GUESS (medium) (GetAttacker)
+    Opaque_140881570_target* target = (Opaque_140881570_target*)CombatBehaviorTree_GetTarget((char*)((Struct_1408b0160_this*)this)->targetAccessor);  // src: GUESS (medium) (GetTarget)
+    Opaque_14055f290_object* attacker = (Opaque_14055f290_object*)((void* (*)(char* a))CombatBehaviorTree_GetAttacker)((char*)((Struct_1408b0160_this*)this)->attackerAccessor);  // src: GUESS (medium) (GetAttacker)
     // predicate is a function pointer at +0x28 (not in the header), taking (attacker, target)
-    if (!(*(FunctionPointer<unsigned char(void*, void*)>*)((Struct_1408b0160_this*)this)->unk28)(attacker, target)) {
+    if (!(*(FunctionPointer<unsigned char(void*, void*)>*)((Struct_1408b0160_this*)this)->predicate)(attacker, target)) {
         return CombatBehaviorThread_Descend((char*)apThread, 0);
     }
     // flag byte at +0x38 requests a flag on the thread before ascending
@@ -816,13 +816,13 @@ void CombatBehaviorTreeConditionalNode::Enter(Struct_1408cf000* apThread /* name
     SKD_FN(1408cf000);
     unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index
     char* tlsBlock = *(char**)(*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8) + 0x6A0);  // src: GUESS (medium) per-thread block
-    __m128i ptrPair = _mm_loadu_si128((const __m128i*)&((Struct_1408cf000_tlsBlock*)tlsBlock)->unk128[0]);  // src: GUESS (medium) pointer + int pair
+    __m128i ptrPair = _mm_loadu_si128((const __m128i*)&((Struct_1408cf000_tlsBlock*)tlsBlock)->currentNodeRef[0]);  // src: GUESS (medium) pointer + int pair
     Struct_14087c7e0_list* dataPtr = (Struct_14087c7e0_list*)_mm_cvtsi128_si64(ptrPair);  // src: GUESS (medium) pointer half of the pair
     Opaque_1408cf000_slotAddr* slotAddr = 0;  // src: GUESS (low) address of counter slot
     if (dataPtr)
         slotAddr = (Opaque_1408cf000_slotAddr*)((char*)dataPtr->unk00 + ((unsigned int*)&ptrPair)[2]);
-    unsigned int value = (*(FunctionPointer<unsigned int(void*)>*)((Struct_1408cf000_this*)this)->unk28)(slotAddr);  // src: GUESS (medium) value read via node callback
-    if (value > ((Struct_1408cf000_this*)this)->unk30) {
+    unsigned int value = (*(FunctionPointer<unsigned int(void*)>*)((Struct_1408cf000_this*)this)->valueFunction)(slotAddr);  // src: GUESS (medium) value read via node callback
+    if (value > ((Struct_1408cf000_this*)this)->threshold) {
         CombatBehaviorThread_Descend((char*)apThread, 0);
         return;
     }
@@ -876,11 +876,11 @@ void CombatBehaviorTreeConditionalNode::Evaluate_1408d1df0(Struct_1408d1df0* thr
     else
         target = 0;
     // Hook stored at this+0x30 (not in the shared prefix header), called with the resolved target.
-    ((void (*)(char*))(((Struct_1408d1df0_this*)this)->unk30))(target);
+    ((void (*)(char*))(((Struct_1408d1df0_this*)this)->valueFunction))(target);
     // Predicate stored at this+0x28; true routes to sub_140872ff0.
-    if (((unsigned char (*)(void))(((Struct_1408d1df0_this*)this)->unk28))())
+    if (((unsigned char (*)(void))(((Struct_1408d1df0_this*)this)->predicate))())
         return CombatBehaviorThread_Descend((char*)thread, 0);
-    if (((Struct_1408d1df0_this*)this)->unk38)
+    if (((Struct_1408d1df0_this*)this)->isFailOnFalse)
         thread->unk148 = 1;
     return CombatBehaviorThread_Ascend((char*)thread);
 }

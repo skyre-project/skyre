@@ -214,7 +214,7 @@ namespace {
 // Struct_1407eeb90_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407eeb90_entry {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int loadStateFlags;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407eeb90_entry) == 0x10, "Struct_1407eeb90_entry layout");
 }
@@ -223,7 +223,7 @@ namespace {
 struct Struct_1407eeb90_self {
     Struct_1407eeb90_unk00* unk00;  // 00
     unsigned char _pad_8[0x98];
-    Struct_1407eeb90_entry* unkA0;  // A0
+    Struct_1407eeb90_entry* artEntry;  // A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407eeb90_self) == 0xA8, "Struct_1407eeb90_self layout");
 }
@@ -575,11 +575,11 @@ long long Hazard::FindTargets() {
 char Hazard::GetHazardArtReady() {
     SKD_FN(1407eeb90);
     Struct_1407eeb90_self* self = (Struct_1407eeb90_self*)this;
-    if (self->unkA0 == 0) return 1;
+    if (self->artEntry == 0) return 1;
     if (((TESObjectREFR*)self)->Get3D2() != nullptr) return 1;
-    Struct_1407eeb90_entry* entry = self->unkA0;  // src: GUESS (low) pointer at +0xa0, shape only
+    Struct_1407eeb90_entry* entry = self->artEntry;  // src: GUESS (low) pointer at +0xa0, shape only
     if (!entry) return 0;
-    unsigned bits = entry->unk0C;  // src: GUESS (low) bitfield word at +0xc
+    unsigned bits = entry->loadStateFlags;  // src: GUESS (low) bitfield word at +0xc
     if (((bits & 0x70000000u) + 0xd0000000u) & 0xefffffffu) return 0;
     ((Hazard*)self)->Load3D(0);
     return 1;

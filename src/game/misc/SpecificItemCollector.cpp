@@ -12,7 +12,7 @@ namespace {
 // Struct_1404042f0_body: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404042f0_body {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* parent;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404042f0_body) == 0x20, "Struct_1404042f0_body layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_1404042f0_hitInfo: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404042f0_hitInfo {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float hitFraction;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404042f0_hitInfo) == 0x14, "Struct_1404042f0_hitInfo layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_1404042f0_parentNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404042f0_parentNode {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* parent;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404042f0_parentNode) == 0x20, "Struct_1404042f0_parentNode layout");
 }
@@ -95,12 +95,12 @@ long long* SpecificItemCollector::Construct(int category /* src: GUESS (low) */,
 long long SpecificItemCollector::addRayHit(char* body /* src: GUESS (medium) */, char* hitInfo /* src: GUESS (medium) */) {
     SKD_FN(1404042f0);
     Struct_1404042f0_rootNode* rootNode = (Struct_1404042f0_rootNode*)body;  // src: GUESS (medium)
-    for (Struct_1404042f0_parentNode* parentNode = (Struct_1404042f0_parentNode*)((Struct_1404042f0_body*)body)->unk18; parentNode; parentNode = (Struct_1404042f0_parentNode*)parentNode->unk18) rootNode = (Struct_1404042f0_rootNode*)parentNode;
+    for (Struct_1404042f0_parentNode* parentNode = (Struct_1404042f0_parentNode*)((Struct_1404042f0_body*)body)->parent; parentNode; parentNode = (Struct_1404042f0_parentNode*)parentNode->parent) rootNode = (Struct_1404042f0_rootNode*)parentNode;
     unsigned rootFlags = rootNode->rootFlags;  // src: GUESS (medium)
     unsigned myFilter = this->filter.filter;  // src: GUESS (medium)
     unsigned flagDiff = rootFlags ^ myFilter;  // src: GUESS (low)
     if ((((unsigned char)flagDiff & 0x7F) != 0 || (flagDiff & 0xFFFF0000) == 0) &&
-        ((Struct_1404042f0_hitInfo*)hitInfo)->unk10 >= this->minHitFraction) {
+        ((Struct_1404042f0_hitInfo*)hitInfo)->hitFraction >= this->minHitFraction) {
         return hkpClosestRayHitCollector_addRayHit((char*)this, body, hitInfo);
     }
     return rootFlags;  // src: GUESS (low)

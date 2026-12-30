@@ -14,9 +14,9 @@
 namespace {
 // Struct_140322130_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140322130_entry {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
+    unsigned long long materialType;           // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140322130_entry) == 0x18, "Struct_140322130_entry layout");
@@ -35,7 +35,7 @@ namespace {
 // Struct_140322130_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140322130_prev {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140322130_prev) == 0x18, "Struct_140322130_prev layout");
 }
@@ -118,7 +118,7 @@ void BGSMaterialType::Destruct() {
         entry = (Struct_140322130_entry*)(g_BGSMaterialType_ptr_2 + (bucket + bucket * 2) * 8);
         if (entry->next) {
             prev = 0;
-            while (entry->unk00 != materialKey) {
+            while (entry->key != materialKey) {
                 prev = (Struct_140322130_prev*)entry;
                 entry = (Struct_140322130_entry*)entry->next;
                 if ((char*)entry == g_BGSMaterialType_ptr)
@@ -127,7 +127,7 @@ void BGSMaterialType::Destruct() {
             next = (Struct_140322130_next*)entry->next;
             if ((char*)next == g_BGSMaterialType_ptr) {
                 if (prev)
-                    prev->unk10 = g_BGSMaterialType_ptr;
+                    prev->next = g_BGSMaterialType_ptr;
                 entry->next = 0;
             } else {
                 entry->next = 0;
@@ -136,7 +136,7 @@ void BGSMaterialType::Destruct() {
                     entry->next = next->next;
                 } else {
                     *(unsigned long long*)entry = 0;
-                    entry->unk08 = 0;
+                    entry->materialType = 0;
                     entry->next = 0;
                     *_errno() = 0x16;
                     _invalid_parameter_noinfo();

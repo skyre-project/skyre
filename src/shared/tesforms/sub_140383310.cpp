@@ -16,10 +16,10 @@
 namespace {
 // Struct_140383310_resultArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140383310_resultArr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140383310_resultArr) == 0x18, "Struct_140383310_resultArr layout");
 }
@@ -81,11 +81,11 @@ extern "C" unsigned sub_140383310(Struct_140383310_typeInfo* typeInfo /* src: GU
         Functor functor;  // src: GUESS (medium)
         functor.vtbl = vtbl_1417e16e8;
         functor.arr = resultArr;
-        unsigned nameIdx = BSTArrayBase_AddUninitialized(&resultArr->unk10, &functor,  // src: GUESS (medium)
-                                                         resultArr->unk08, 8);
+        unsigned nameIdx = BSTArrayBase_AddUninitialized(&resultArr->count, &functor,  // src: GUESS (medium)
+                                                         resultArr->capacity, 8);
         functor.vtbl = vtbl_1417e1408;
         if (nameIdx != 0xFFFFFFFFu)
-            BSFixedString_ctor_b1040((void**)resultArr->unk00 + nameIdx, rec);
+            BSFixedString_ctor_b1040((void**)resultArr->entries + nameIdx, rec);
         result = 1;
     }
     (void)counter;

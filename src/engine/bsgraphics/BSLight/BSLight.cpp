@@ -38,8 +38,8 @@ namespace {
 // Struct_141576110_payload: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141576110_payload {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x10];         // 128
-    unsigned char unk138[0x8];          // 138
+    unsigned char lights[0x10];         // 128  src: GUESS (medium)
+    unsigned char lightCount[0x8];          // 138  src: GUESS (medium)
 };
 }
 
@@ -55,7 +55,7 @@ namespace {
 // Struct_141575d20_flagBlock: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141575d20_flagBlock {
     unsigned char _pad_0[0x20];
-    signed char unk20;                  // 20
+    signed char isDirty;                  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141575d20_flagBlock) == 0x21, "Struct_141575d20_flagBlock layout");
 }
@@ -472,7 +472,7 @@ unsigned short BSLight::TestFrustumCull(NiCullingProcess* vol /* src: GUESS (med
       node = node->next;
       if (linkedObj) {
         Struct_141575d20_flagBlock* flagBlock = (Struct_141575d20_flagBlock*)linkedObj->unk128->unk70; // src: GUESS (low)
-        if (flagBlock) flagBlock->unk20 = 1;
+        if (flagBlock) flagBlock->isDirty = 1;
       }
     }
   }
@@ -498,7 +498,7 @@ void BSLight::RemoveLightFromRoomAndPortals(BSPortalGraphEntry* portalEntry /* s
       node = node->next;
     } while (child == 0 || portalEntry->GetVisibilityFromMap((NiNode*)child->unk128) != 0);
     Opaque_141576110_payload* payload = (Opaque_141576110_payload*)child->unk128;  // src: GUESS (low) list owner, holds BSLight* entries
-    Erase((char*)&((Struct_141576110_payload*)payload)->unk138[0], (char*)&((Struct_141576110_payload*)payload)->unk128[0], (long long)this);
+    Erase((char*)&((Struct_141576110_payload*)payload)->lightCount[0], (char*)&((Struct_141576110_payload*)payload)->lights[0], (long long)this);
     if (this->portals.size == 0) continue;
     Erase((char*)&this->portals.size, (char*)&this->portals.data, (long long)child);
   }

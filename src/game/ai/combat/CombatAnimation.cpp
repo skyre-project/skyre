@@ -292,9 +292,9 @@ namespace {
 // Struct_14080e250_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatAnimation by the code it comes from or goes to, field names from there)
 struct Struct_14080e250_self {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long actor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];
-    unsigned char unk28[0x38];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char eventName[0x38];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char clipData[0x20];          // 60  src: SHAPE (embedded object: address only)
     int state;                          // 80
     unsigned char _pad_84[0x4];
@@ -310,9 +310,9 @@ namespace {
 // Struct_14080e320_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatAnimation by the code it comes from or goes to, field names from there)
 struct Struct_14080e320_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* actor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];
-    unsigned char unk28[0x38];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char eventName[0x38];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char clipData[0x20];          // 60  src: SHAPE (embedded object: address only)
     int state;                          // 80
     unsigned char _pad_84[0x4];
@@ -471,13 +471,13 @@ char CombatAnimation::GetEventData(void* queryCtx /* src: GUESS (low) */, float*
     Struct_14080e250_self* self /* src: GUESS (medium) */ = (Struct_14080e250_self*)this;
     int cachedState = self->state;  // 0 = not yet computed (src: GUESS (low))
     if (!cachedState) {
-        cachedState = 2 - (((unsigned char (*)(Actor_14080e250* param_1, void* param_2, void* param_3))AnimationSystemUtils_GetClipInfoFromEvent_477a0)((Actor_14080e250*)self->unk08, &self->unk28, &self->clipData) != 0);  // src: GUESS (low)
+        cachedState = 2 - (((unsigned char (*)(Actor_14080e250* param_1, void* param_2, void* param_3))AnimationSystemUtils_GetClipInfoFromEvent_477a0)((Actor_14080e250*)self->actor, &self->eventName, &self->clipData) != 0);  // src: GUESS (low)
         self->state = cachedState;
     }
     if (cachedState == 2 || !AnimationSystemUtils_GetEventTimeFromClipData((MovementWeightedPoseTrack*)&self->clipData, queryCtx, inVec))  // src: GUESS (low)
         return 0;
     AnimationSystemUtils_GetTranslationFromClipData_48d60(&self->clipData, inVec[0], outVec);  // retail: movss xmm1, [rbp] (a3)
-    float scale = TESObjectREFR_GetScale((TESObjectREFR*)self->unk08);  // src: GUESS (medium) scale from ref->GetScale
+    float scale = TESObjectREFR_GetScale((TESObjectREFR*)self->actor);  // src: GUESS (medium) scale from ref->GetScale
     float scaledX = scale * outVec[0];  // src: GUESS (medium)
     float scaledY = scale * outVec[1];  // src: GUESS (medium)
     float scaledZ = scale * outVec[2];  // src: GUESS (medium)
@@ -495,12 +495,12 @@ char CombatAnimation::GetTranslation(float* vec /* src: GUESS (medium) */) {
     // cached result at +0x80: 0 = not yet computed, 2 = failed
     int cacheState = self->state;  // src: GUESS (high)
     if (!cacheState) {
-        cacheState = 2 - (((unsigned char (*)(Actor_14080e320* param_1, void* param_2, void* param_3))AnimationSystemUtils_GetClipInfoFromEvent_477a0)((Actor_14080e320*)self->unk08, &self->unk28, &self->clipData) != 0);
+        cacheState = 2 - (((unsigned char (*)(Actor_14080e320* param_1, void* param_2, void* param_3))AnimationSystemUtils_GetClipInfoFromEvent_477a0)((Actor_14080e320*)self->actor, &self->eventName, &self->clipData) != 0);
         self->state = cacheState;
     }
     if (cacheState == 2 || !AnimationSystemUtils_GetTranslationFromClipData_485a0(&self->clipData, vec))
         return 0;
-    float scale = TESObjectREFR_GetScale((TESObjectREFR*)self->unk08);  // src: GUESS (medium)
+    float scale = TESObjectREFR_GetScale((TESObjectREFR*)self->actor);  // src: GUESS (medium)
     float x = scale * vec[0];  // src: GUESS (medium)
     float y = scale * vec[1];  // src: GUESS (medium)
     float z = scale * vec[2];  // src: GUESS (medium)

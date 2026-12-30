@@ -14,7 +14,7 @@ namespace {
 // Struct_1409e90e0_h: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409e90e0_h {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e90e0_h) == 0x10, "Struct_1409e90e0_h layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_1409e90e0_propKey: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e90e0_propKey {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e90e0_propKey) == 0x10, "Struct_1409e90e0_propKey layout");
 }
@@ -128,9 +128,9 @@ extern "C" unsigned long long* sub_1409e90e0(unsigned long long* result /* src: 
     void* lookupRes = (*(void* (**)(void*, unsigned int, void*))(*(char**)owner + 0x20))(owner, 0x8C, ref);  // src: GUESS (low)
 
     if (!(*(bool (**)(void*, void*, unsigned long long, long long*))(*(char**)obj + 0xE0))(
-            obj, lookupRes, propKey->unk08, &handle.h)) {
+            obj, lookupRes, propKey->name, &handle.h)) {
         if (!(*(bool (**)(void*, unsigned long long, long long*))(*(char**)obj + 0xA8))(
-                obj, (unsigned long long)&propKey->unk08, &handle.h))
+                obj, (unsigned long long)&propKey->name, &handle.h))
             return result;
 
         if (!handle.h)
@@ -140,7 +140,7 @@ extern "C" unsigned long long* sub_1409e90e0(unsigned long long* result /* src: 
         unsigned int index = 0;  // src: GUESS (low)
         {
             SmartPtr objRef;
-            RefObj* rcObj = (RefObj*)((Struct_1409e90e0_h*)handle.h)->unk08;  // src: GUESS (low)
+            RefObj* rcObj = (RefObj*)((Struct_1409e90e0_h*)handle.h)->typeInfo;  // src: GUESS (low)
             RefObj* rcHeld = nullptr;  // src: GUESS (low)
             if (rcObj) {
                 rcHeld = rcObj;

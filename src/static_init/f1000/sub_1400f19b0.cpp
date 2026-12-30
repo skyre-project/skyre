@@ -10,7 +10,7 @@ struct Struct_1400f19b0_DAT_14324fec8 {
     unsigned char _pad_0[0x4];
     unsigned char unk04[0x8];           // 04  src: SHAPE (embedded object: address only)
     int unk0C;                          // 0C
-    void* unk10;                        // 10
+    void* entries;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1400f19b0_DAT_14324fec8) == 0x18, "Struct_1400f19b0_DAT_14324fec8 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1400f19b0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1400f19b0_base {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;                        // 2A08
+    int initThreadEpoch;                        // 2A08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1400f19b0_base) == 0x2A0C, "Struct_1400f19b0_base layout");
 }
@@ -60,13 +60,13 @@ extern "C" int sub_1400f19b0(void) {
     {
         ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
         Struct_1400f19b0_base* base = (Struct_1400f19b0_base*)tls[g_tls_index];
-        if (ResolveFactoryObjectRef_guard > base->unk2A08) {
+        if (ResolveFactoryObjectRef_guard > base->initThreadEpoch) {
             crt_Init_thread_header(&ResolveFactoryObjectRef_guard);
             if (ResolveFactoryObjectRef_guard == -1) {
                 crt_memset(ResolveFactoryObjectRef_static_data_2, 0, 0x620);
                 *(long long*)((Struct_1400f19b0_DAT_14324fec8*)ResolveFactoryObjectRef_static_data_2)->unk04 = 0;
                 ((Struct_1400f19b0_DAT_14324fec8*)ResolveFactoryObjectRef_static_data_2)->unk0C = 0;
-                ((Struct_1400f19b0_DAT_14324fec8*)ResolveFactoryObjectRef_static_data_2)->unk10 = (void*)ResolveFactoryObjectRef_static_data;
+                ((Struct_1400f19b0_DAT_14324fec8*)ResolveFactoryObjectRef_static_data_2)->entries = (void*)ResolveFactoryObjectRef_static_data;
                 ResolveFactoryObjectRef_static_pEntry_2 = 0;
                 crt_atexit(sub_14179e230);
                 crt_Init_thread_footer(&ResolveFactoryObjectRef_guard);

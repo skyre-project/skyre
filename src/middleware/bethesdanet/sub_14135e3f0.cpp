@@ -12,7 +12,7 @@ namespace {
 struct Struct_14135e3f0_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x21FB0];
-    unsigned char unk21FB8[0x8];  // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned char jsonWriter[0x8];  // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135e3f0_a1) == 0x21FC0, "Struct_14135e3f0_a1 layout");
 }
@@ -81,7 +81,7 @@ extern "C" unsigned long long* sub_14135e3f0(Struct_14135e3f0_a1* self, unsigned
         unk20 = (unsigned long long)&urlText->inlineText;
     bnet_Request_ctor_d39a0(self, 0xA, (void*)unk20, 0, 0, 0);
     self->unk00 = bnet_Mods_ListContentRequest_Base_vftable;
-    JsonWriter_ctor_ffec0(&self->unk21FB8);
+    JsonWriter_ctor_ffec0(&self->jsonWriter);
     ((unsigned long long*)self)[0x4605] = callback[0];
     ((unsigned long long*)self)[0x4606] = callback[1];
     callback[0] = 0;

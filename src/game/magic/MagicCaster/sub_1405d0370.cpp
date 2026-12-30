@@ -24,13 +24,13 @@ static_assert(sizeof(Struct_1405d0370_cursor) == 0xC, "Struct_1405d0370_cursor l
 namespace {
 // Struct_1405d0370_records: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405d0370_records {
-    Struct_1405d0370_unk00_el* unk00;  // 00
+    Struct_1405d0370_unk00_el* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d0370_records) == 0x8, "Struct_1405d0370_records layout");
 }
 
 extern "C" char* sub_1405d0370(Struct_1405d0370_records* records /* src: GUESS (low) */, unsigned index /* src: GUESS (low) */, unsigned count /* src: GUESS (low) */) {
-    Struct_1405d0370_cursor* cursor = (Struct_1405d0370_cursor*)(records->unk00)[index].unk00;  // cursor = element at index, 12-byte stride (src: GUESS (low))
+    Struct_1405d0370_cursor* cursor = (Struct_1405d0370_cursor*)(records->entries)[index].unk00;  // cursor = element at index, 12-byte stride (src: GUESS (low))
     if (count) {
         u64 remaining = count;  // src: GUESS (medium)
         do {

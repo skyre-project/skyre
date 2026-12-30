@@ -15,7 +15,7 @@ namespace {
 // Struct_140fd4b60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd4b60_self {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char cacheTable[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd4b60_self) == 0x48, "Struct_140fd4b60_self layout");
 }
@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140fd4b60_self) == 0x48, "Struct_140fd4b60_self layo
 namespace {
 // Struct_140fd4b60_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd4b60_out {
-    void* unk00;  // 00
+    void* entry;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd4b60_out) == 0x8, "Struct_140fd4b60_out layout");
 }
@@ -47,7 +47,7 @@ struct Builder {
 }
 
 extern "C" bool sub_140fd4b60(Struct_140fd4b60_self* self, unsigned* key /* src: GUESS (medium) (lookup key, compared as 16 bytes) */, Struct_140fd4b60_out* out /* src: GUESS (high) (result stored to *out) */, bool locked /* src: GUESS (high) (selects direct lookup path) */) {
-    Struct_140fd4430* cacheTable = (Struct_140fd4430*)&self->unk40;  // src: GUESS (medium) (table at self+0x40)
+    Struct_140fd4430* cacheTable = (Struct_140fd4430*)&self->cacheTable;  // src: GUESS (medium) (table at self+0x40)
     Struct_140fd6a60* entry;  // src: GUESS (medium) (result slot, stored to *out)
     if (locked) {
         entry = (Struct_140fd6a60*)BSResource_ConcurrentCache_GetOrCreate(cacheTable, key);
@@ -90,6 +90,6 @@ extern "C" bool sub_140fd4b60(Struct_140fd4b60_self* self, unsigned* key /* src:
             }
         }
     }
-    out->unk00 = entry;
+    out->entry = entry;
     return entry != nullptr;
 }

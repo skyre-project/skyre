@@ -48,16 +48,16 @@ namespace {
 // Struct_1406dde60_array: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406dde60_array {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406dde60_array) == 0x14, "Struct_1406dde60_array layout");
 }
 namespace {
 // Struct_1406dde60_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406dde60_entry {
-    long long unk00;                    // 00
+    long long boundObject;                    // 00  src: GUESS (medium)
     long long copyList;                    // 08  src: GUESS (low)
-    long long unk10;                    // 10
+    long long equipSlot;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406dde60_entry) == 0x18, "Struct_1406dde60_entry layout");
 }
@@ -139,13 +139,13 @@ void DisplacedItems::AddDisplacedItem(long long handle /* src: GUESS (low) */, B
     LocalFunctor functor;  // src: GUESS (medium)
     functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.arr = (long long*)array;
-    unsigned index = BSTArrayBase_AddUninitialized(&((Struct_1406dde60_array*)array)->unk10, &functor,  // src: GUESS (low)
+    unsigned index = BSTArrayBase_AddUninitialized(&((Struct_1406dde60_array*)array)->count, &functor,  // src: GUESS (low)
                                                    array->slot, 0x18);  // src: GUESS (medium)
     if (index != 0xFFFFFFFFu) {
         u64 slot = index;  // src: GUESS (low)
         Struct_1406dde60_entry* entry = (Struct_1406dde60_entry*)((long long*)array->handle + 3 * slot);  // src: GUESS (medium)
-        entry->unk00 = handleCopy;
+        entry->boundObject = handleCopy;
         entry->copyList = (long long)copyList;
-        entry->unk10 = value;
+        entry->equipSlot = value;
     }
 }

@@ -10,7 +10,7 @@ namespace {
 // Struct_14149b5d0_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14149b5d0_e {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14149b5d0_e) == 0x18, "Struct_14149b5d0_e layout");
 }
@@ -41,12 +41,12 @@ extern "C" void sub_14149b5d0(clib::BSTScatterTableBody* self) {
         if (n) {
             do {
                 --n;
-                if (e->unk10) {
+                if (e->next) {
                     {
                         G g;  // src: GUESS (low) scope guard for the value dtor
                         g.e = (char*)e;
                     }
-                    e->unk10 = 0;
+                    e->next = 0;
                 }
                 ++e;
             } while (n);

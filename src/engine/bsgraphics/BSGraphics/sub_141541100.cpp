@@ -7,11 +7,11 @@ struct BSImagespaceShader;
 namespace {
 // Struct_141541100_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141541100_state {
-    long long unk00;                    // 00
-    char unk08;                         // 08
+    long long shader;                    // 00  src: GUESS (medium)
+    char isEnabled;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x3];
     int slotIndex;                          // 0C  src: GUESS (low)
-    int unk10;                          // 10
+    int renderTarget;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141541100_state) == 0x18, "Struct_141541100_state layout");
@@ -30,9 +30,9 @@ extern "C" char DAT_143335600[];
 
 extern "C" unsigned int sub_141541100(Struct_141541100_state* state /* src: GUESS (medium) */, unsigned int defaultResult /* src: GUESS (low) */) {
     // flag at +8 gates the whole refresh; otherwise the caller's value passes through
-    if (!state->unk08)
+    if (!state->isEnabled)
         return defaultResult;
-    BSImagespaceShader* target = (BSImagespaceShader*)state->unk00;  // src: GUESS (low) [retyped target -> BSImagespaceShader: GUESS (confidence: low), read off the code]
+    BSImagespaceShader* target = (BSImagespaceShader*)state->shader;  // src: GUESS (low) [retyped target -> BSImagespaceShader: GUESS (confidence: low), read off the code]
     float value = fExponentialShadowMapScale_Display;  // src: GUESS (low)
     sub_14158b430(target, &value);
     long long slotIndex = state->slotIndex;  // src: GUESS (medium)
@@ -48,8 +48,8 @@ extern "C" unsigned int sub_141541100(Struct_141541100_state* state /* src: GUES
         g_BSGraphics_Renderer_Init_07b70_ptr = entry;
         g_BSGraphics_ExecuteImagespacePass_flag = 1;
     }
-    BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, state->unk10, 0, 1);
-    BSImagespaceShader_Render_65090((void*)state->unk00, 0);
+    BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, state->renderTarget, 0, 1);
+    BSImagespaceShader_Render_65090((void*)state->shader, 0);
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, -1, 3, 1);
     BSGraphics_Renderer_ApplyState(BSGraphics_gRenderer, 0);
     return 0;

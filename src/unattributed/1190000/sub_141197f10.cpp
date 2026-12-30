@@ -10,7 +10,7 @@ namespace {
 // Struct_141197f10_info: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141197f10_info {
     unsigned char _pad_0[0x24];
-    unsigned char unk24[0x4];  // 24  src: SHAPE (embedded object: address only)
+    unsigned char signature[0x4];  // 24  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141197f10_info) == 0x28, "Struct_141197f10_info layout");
 }
@@ -48,13 +48,13 @@ extern "C" void sub_141197f10(Struct_141196a30* self /* src: GUESS (medium) */, 
     if (sigFilled < 8) {
         unsigned long long sigHave = sigFilled;  // src: GUESS (medium)
         int sigNeed = 8 - sigHave;  // src: GUESS (medium)
-        png_read_data_a18c0(self, (char*)info->unk24 + sigHave, sigNeed);
+        png_read_data_a18c0(self, (char*)info->signature + sigHave, sigNeed);
         self->signatureByteCount = 8;
-        int sigOk = png_sig_cmp(&info->unk24, sigHave, sigNeed);  // src: GUESS (low)
+        int sigOk = png_sig_cmp(&info->signature, sigHave, sigNeed);  // src: GUESS (low)
         if (sigOk != 0) {
             bool notpng = false;  // src: GUESS (medium) distinguishes wrong magic from truncated input
             if (sigHave < 4) {
-                sigOk = png_sig_cmp(&info->unk24, sigFilled, (long long)(4 - sigHave));
+                sigOk = png_sig_cmp(&info->signature, sigFilled, (long long)(4 - sigHave));
                 if (sigOk != 0) notpng = true;
             }
             png_error(self, notpng ? "Not a PNG file" : "PNG file corrupted by ASCII conversion");

@@ -9,11 +9,11 @@ namespace {
 // Struct_141373ff0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141373ff0_a3 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* bufferStart;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* bufferEnd;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141373ff0_a3) == 0x38, "Struct_141373ff0_a3 layout");
 }
@@ -47,7 +47,7 @@ extern "C" void* sub_141373ff0(Struct_14134b2f0* self, void* token /* src: GUESS
     self->unk00 = bnet_HttpRequest_void_t_vftable;
     JsonWriter_ctor_ffec0(&self->jsonWriter);
     self->callback = callbackRef[0];
-    self->callbackControl = callbackRef[1];
+    self->callbackDeleter = callbackRef[1];
     callbackRef[0] = 0;
     callbackRef[1] = 0;
     self->unk23038 = 0;
@@ -60,9 +60,9 @@ extern "C" void* sub_141373ff0(Struct_14134b2f0* self, void* token /* src: GUESS
     ((void (*)(void*))sub_1413d4070)(self);
     bnet_Request_AddHeader_d4890(self, token);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
-    void* unk10 = object->unk10;
-    if (object->unk20 == unk10)
-        unk10 = &object->unk30;
+    void* unk10 = object->bufferStart;
+    if (object->bufferEnd == unk10)
+        unk10 = &object->inlineBuffer;
     JsonWriter_BeginObject((char*)&self->jsonWriter);
     JsonWriter_WriteTextMember(&self->jsonWriter, str_token, unk10);
     JsonWriter_EndObject((Q*)&self->jsonWriter);

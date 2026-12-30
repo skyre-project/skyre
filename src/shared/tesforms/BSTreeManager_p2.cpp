@@ -25,7 +25,7 @@ namespace {
 // Struct_14043fa50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14043fa50_self {
     unsigned char _pad_0[0x78];
-    float unk78;  // 78
+    float windMagnitude;  // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_14043fa50_self) == 0x80, "Struct_14043fa50_self layout");
@@ -76,5 +76,5 @@ long long BSTreeManager::UpdateBranchAnimations(BSTreeNode* ctx /* src: GUESS (l
     Struct_14043fa50_self* self /* src: GUESS (high) */ = (Struct_14043fa50_self*)this;
     Struct_14043fa50_owner* owner /* src: GUESS (medium) */ = (Struct_14043fa50_owner*)owner__p;
     Struct_14043fa50_params* params /* src: GUESS (medium) */ = (Struct_14043fa50_params*)params__p;
-    return UpdateBranchAnimations_Impl(ctx, &owner->data, params->unk08, params->unk20, self->unk78);
+    return UpdateBranchAnimations_Impl(ctx, &owner->data, params->unk08, params->unk20, self->windMagnitude);
 }

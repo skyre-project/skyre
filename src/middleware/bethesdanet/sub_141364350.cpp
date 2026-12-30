@@ -13,7 +13,7 @@ namespace {
 struct Struct_141364350_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x21FB0];
-    unsigned char unk21FB8[0x8];  // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned char jsonWriter[0x8];  // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141364350_a1) == 0x21FC0, "Struct_141364350_a1 layout");
 }
@@ -101,12 +101,12 @@ extern "C" void* sub_141364350(Struct_141364350_a1* self, void** pair /* src: GU
     }
     bnet_Request_AddSessionToken(self, copy, false);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
-    JsonWriter_BeginObject((char*)&self->unk21FB8);
+    JsonWriter_BeginObject((char*)&self->jsonWriter);
     mediaClassificationString = GetMediaClassificationString(pathParts[1]);
-    JsonWriter_WriteTextMember(&self->unk21FB8, str_classification, mediaClassificationString);
-    JsonWriter_WriteTextMember(&self->unk21FB8, str_filename, pathParts[2]);
-    JsonWriter_WriteTextMember(&self->unk21FB8, str_checksumMd5, pathParts[3]);
-    JsonWriter_EndObject(&self->unk21FB8);
+    JsonWriter_WriteTextMember(&self->jsonWriter, str_classification, mediaClassificationString);
+    JsonWriter_WriteTextMember(&self->jsonWriter, str_filename, pathParts[2]);
+    JsonWriter_WriteTextMember(&self->jsonWriter, str_checksumMd5, pathParts[3]);
+    JsonWriter_EndObject(&self->jsonWriter);
     controlBlock = (volatile long*)pair[1];
     if (controlBlock) {
         if (_InterlockedExchangeAdd(controlBlock + 2, -1) == 1) {

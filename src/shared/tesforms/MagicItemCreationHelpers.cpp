@@ -19,9 +19,9 @@ namespace {
 // Struct_14063ffa0_data_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14063ffa0_data::unk00; class not known)
 struct Struct_14063ffa0_data_unk00 {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* effects;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
-    unsigned int unk68;  // 68
+    unsigned int effectCount;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 }
@@ -59,13 +59,13 @@ void MagicItemCreationHelpers::SaveCreatedItem(BGSSaveGameBuffer* self, void* da
         // Calling-convention shim: SaveDataEndian takes extra stack args the prototype hides.
         typedef void (*SaveDataFn)(char*, const void*, unsigned, unsigned, unsigned);  // src: GUESS (low)
         ((SaveDataFn)BGSSaveGameBuffer_SaveDataEndian)((char*)self, (char**)data + 1, 4u, 4u, 0u);
-        unsigned count = data->createdItem->unk68;  // src: GUESS (medium)
+        unsigned count = data->createdItem->effectCount;  // src: GUESS (medium)
         BGSSaveGameBuffer_SaveVariableSizedValue(self, count);
         if (count) {
             u64 offset = 0;  // src: GUESS (medium)
             do {
-                if (index < data->createdItem->unk68) {
-                    Opaque_14063ffa0_item* item = (Opaque_14063ffa0_item*)*(char**)(data->createdItem->unk58 + offset);  // src: GUESS (medium)
+                if (index < data->createdItem->effectCount) {
+                    Opaque_14063ffa0_item* item = (Opaque_14063ffa0_item*)*(char**)(data->createdItem->effects + offset);  // src: GUESS (medium)
                     if (item)
                         sub_140148740((char*)item, (char*)self);
                 }

@@ -15,7 +15,7 @@ namespace {
 // Struct_14021f1d0_extra: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021f1d0_extra {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collisionInfo[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14021f1d0_extra) == 0x28, "Struct_14021f1d0_extra layout");
 }
@@ -24,8 +24,8 @@ namespace {
 // Struct_14021f1d0_ctl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14021f1d0_ctl {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x20];          // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk28;                 // 28
+    unsigned char refCount[0x20];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int heirGain;                 // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14021f1d0_ctl) == 0x2C, "Struct_14021f1d0_ctl layout");
 }
@@ -118,11 +118,11 @@ done:
         collObj->SetBody(0);
         Ctl* ctl = new Ctl();  // src: GUESS (medium)
         bhkNiCollisionObject_SetWorldObject(ctl, hold.p);
-        ((Struct_14021f1d0_ctl*)ctl)->unk28 = 0x3f800000;
+        ((Struct_14021f1d0_ctl*)ctl)->heirGain = 0x3f800000;
         NiAVObject* sceneNode = collObj->sceneObject;  // src: GUESS (medium)
         NiCollisionObject* prevCtl = sceneNode->collisionObject;  // src: GUESS (low)
         if ((Ref*)prevCtl != (Ref*)ctl) {
-            _InterlockedIncrement((volatile long*)((Struct_14021f1d0_ctl*)ctl)->unk08);
+            _InterlockedIncrement((volatile long*)((Struct_14021f1d0_ctl*)ctl)->refCount);
             *(Ctl**)&sceneNode->collisionObject = ctl;
             if (prevCtl && _InterlockedExchangeAdd(&*(volatile long*)&prevCtl->_refCount, -1) == 1)
                 prevCtl->DeleteThis();
@@ -132,7 +132,7 @@ done:
             curCtl->SetSceneGraphObject(sceneNode);
     }
     Struct_14021f1d0_extra* extra = (Struct_14021f1d0_extra*)target->referencedObject;  // src: GUESS (low)
-    Struct_14021f1d0_extraData* extraData = (Struct_14021f1d0_extraData*)(extra ? (unsigned char*)&extra->unk20 : 0);  // src: GUESS (low)
+    Struct_14021f1d0_extraData* extraData = (Struct_14021f1d0_extraData*)(extra ? (unsigned char*)&extra->collisionInfo : 0);  // src: GUESS (low)
     if (extraData) oldFlags = extraData->flags;
     HavokCollidableRecord* ext = target->GetCollidable();  // src: GUESS (low)
     if (ext)

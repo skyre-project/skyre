@@ -6,7 +6,7 @@ namespace {
 // Struct_140119620_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140119620_a3 {
     unsigned char _pad_0[0x38];
-    char* unk38;                        // 38
+    char* impl;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140119620_a3) == 0x40, "Struct_140119620_a3 layout");
 }
@@ -40,7 +40,7 @@ extern "C" long long sub_140119620(char** buttonList /* src: GUESS (low) */, con
     }
     callbackResult = 0;
     {
-        char* bindingFirst = bindingSource->unk38;
+        char* bindingFirst = bindingSource->impl;
         if (bindingFirst)
             callbackResult = (*(long long (**)(void*, void*))(*(char**)bindingFirst))(bindingFirst, local);
     }
@@ -48,10 +48,10 @@ extern "C" long long sub_140119620(char** buttonList /* src: GUESS (low) */, con
     long long result = (long long)*buttonList;
     ++*(int*)(*buttonList + 0xd4);
     {
-        char* bindingLast = bindingSource->unk38;
+        char* bindingLast = bindingSource->impl;
         if (bindingLast) {
             result = (*(long long (**)(void*, bool))(*(char**)bindingLast + 0x20))(bindingLast, bindingLast != (char*)bindingSource);
-            bindingSource->unk38 = 0;
+            bindingSource->impl = 0;
         }
     }
     return result;

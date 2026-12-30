@@ -27,7 +27,7 @@ namespace {
 // Struct_140434850_oldObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140434850_oldObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140434850_oldObj) == 0x10, "Struct_140434850_oldObj layout");
 }
@@ -53,7 +53,7 @@ extern "C" char* sub_140434850(BSAutoQueuedResourceCollection* self /* src: GUES
         (self->queuedHandles) = newObj;
         // release the previous object; free it when the count drops to zero
         if (oldObj) {
-            if (_InterlockedExchangeAdd((volatile long*)((Struct_140434850_oldObj*)oldObj)->unk08, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)((Struct_140434850_oldObj*)oldObj)->refCount, -1) == 1)
                 ((PolymorphicObject*)oldObj)->DeletingDtor(1);
         }
     }

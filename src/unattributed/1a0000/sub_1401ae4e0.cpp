@@ -5,7 +5,7 @@ namespace {
 // Struct_1401ae4e0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401ae4e0_dst {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int typeId;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
     unsigned char unk18;                // 18
@@ -20,7 +20,7 @@ extern "C" void* sub_1401ae4e0(Struct_1401ae4e0_dst* dst /* src: GUESS (high) */
     void* srcString = InputEvent_QUserEvent_7eed0();  // src: GUESS (medium)
     BSFixedString_ctor_b1040(dst, srcString);
     // tag fields: type id 0xE, cleared 8-byte field, flag byte set to 1
-    dst->unk08 = 0xE;
+    dst->typeId = 0xE;
     dst->unk10 = 0;
     dst->unk18 = 1;
     return dst;

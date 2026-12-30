@@ -8,8 +8,8 @@ namespace {
 // Struct_141446a90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141446a90_self {
     unsigned char _pad_0[0x68];
-    void* unk68;                        // 68
-    unsigned char unk70[0x2];           // 70  src: SHAPE (embedded object: address only)
+    void* requestHandle;                        // 68  src: GUESS (medium)
+    unsigned char isHandleClosed[0x2];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk72[0x2];           // 72  src: SHAPE (embedded object: address only)
     int err;                          // 74  src: GUESS (low)
 };
@@ -22,9 +22,9 @@ extern "C" void sub_141446a90(void* a1);
 
 extern "C" void sub_141446a90(void* a1) {
     Struct_141446a90_self* self = (Struct_141446a90_self*)a1;
-    if (self->unk68) {
-        char wasClosed = _InterlockedExchange8((char volatile*)&self->unk70, 1);
-        if (!wasClosed && !WinHttpCloseHandle(self->unk68)) {
+    if (self->requestHandle) {
+        char wasClosed = _InterlockedExchange8((char volatile*)&self->isHandleClosed, 1);
+        if (!wasClosed && !WinHttpCloseHandle(self->requestHandle)) {
             unsigned int err = GetLastError();
             if (!self->err) {
                 if (err) {

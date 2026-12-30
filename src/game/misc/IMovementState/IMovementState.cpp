@@ -32,8 +32,8 @@ namespace {
 // Struct_1411d66f0_t: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1411d66f0_t {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
 };
 }
 
@@ -108,8 +108,8 @@ namespace {
 // Struct_1411d66f0_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d66f0_out {
     unsigned char _pad_0[0x24];
-    unsigned char unk24[0xC];           // 24  src: SHAPE (embedded object: address only)
-    unsigned int unk30;                 // 30
+    unsigned char translate[0xC];           // 24  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int scale;                 // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411d66f0_out) == 0x34, "Struct_1411d66f0_out layout");
 }
@@ -538,16 +538,16 @@ void IMovementState::GetTransform(void* out__p) {
     SKD_FN(1411d66f0);
     MovementTweenerArbiter* self /* src: GUESS (high) */ = (MovementTweenerArbiter*)this;
     Struct_1411d66f0_out* out /* src: GUESS (low) */ = (Struct_1411d66f0_out*)out__p;
-    ((void (*)(void*, void*))(*(MovementTweenerArbiter_vtbl**)(self))->GetArbiterSaveType)(self, &out->unk24);
+    ((void (*)(void*, void*))(*(MovementTweenerArbiter_vtbl**)(self))->GetArbiterSaveType)(self, &out->translate);
     Tri t;
     t.q = 0;
     t.d = 0;
     ((void (*)(void*, void*))(*(MovementTweenerArbiter_vtbl**)(self))->RegisterWithController)(self, &t);
     float x = *(float*)((char*)&t + 0);  // src: GUESS (medium)
-    float y = ((Struct_1411d66f0_t*)(&t))->unk04;  // src: GUESS (medium)
-    float z = ((Struct_1411d66f0_t*)(&t))->unk08;  // src: GUESS (medium)
+    float y = ((Struct_1411d66f0_t*)(&t))->y;  // src: GUESS (medium)
+    float z = ((Struct_1411d66f0_t*)(&t))->z;  // src: GUESS (medium)
     MovementUtils_ComputeRotationFromEulerAngles(z, x, y, out);
-    out->unk30 = 0x3F800000;
+    out->scale = 0x3F800000;
 }
 
 // sub_1411d6a50  name: IMovementState::NormalizeSpeed  // src: LE_MAP (?NormalizeSpeed@IMovementState@@QBEMM@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

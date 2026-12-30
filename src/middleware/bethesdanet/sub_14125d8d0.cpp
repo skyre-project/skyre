@@ -17,7 +17,7 @@ namespace {
 // Struct_14125d8d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14125d8d0_a1 {
     unsigned char _pad_0[0x1E0];
-    Struct_14125d8d0_unk1E0_el* unk1E0;  // 1E0
+    Struct_14125d8d0_unk1E0_el* entries;  // 1E0  src: GUESS (medium)
     unsigned char _pad_1E8[0x8];
     unsigned int count;  // 1F0  src: GUESS (low)
     unsigned char _pad_1F4[0x4];
@@ -86,11 +86,11 @@ struct DstArray {
 extern "C" void sub_14125d8d0(Struct_14125d8d0_a1* source /* src: GUESS (medium) */, DstArray* dest /* src: GUESS (medium) */) {
     const char** cur = nullptr;
     if (source->count)
-        cur = (const char**)source->unk1E0;
+        cur = (const char**)source->entries;
 
     while (true) {
         unsigned int count = source->count;
-        const char** end = count ? (const char**)(source->unk1E0)[count].unk00 : nullptr;
+        const char** end = count ? (const char**)(source->entries)[count].unk00 : nullptr;
         if (cur == end)
             break;
 

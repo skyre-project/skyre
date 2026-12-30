@@ -8,7 +8,7 @@ struct Struct_141383b90_d {
     unsigned short unk920;  // 920
     unsigned char _pad_922[0x2];
     unsigned int unk924;                // 924
-    unsigned char unk928[0x8];          // 928  src: SHAPE (embedded object: address only)
+    unsigned char hasValue[0x8];          // 928  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141383b90_d) == 0x930, "Struct_141383b90_d layout");
 }
@@ -27,9 +27,9 @@ extern "C" unsigned int sub_141383b90(Struct_141383b90_self* self, int idx, void
     Struct_141383b90_d* d = &((Struct_141383b90_d*)self)[idx];
     bnet_FixedString_ctor_837b0(d, p);
     d->unk920 = w;
-    bool zf = (*(char*)&d->unk928 == 0);
+    bool zf = (*(char*)&d->hasValue == 0);
     d->unk924 = v;
     if (zf)
-        *(char*)&d->unk928 = 1;
+        *(char*)&d->hasValue = 1;
     return v;
 }

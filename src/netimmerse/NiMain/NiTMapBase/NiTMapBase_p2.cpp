@@ -9,8 +9,8 @@ namespace {
 // Struct_140f7e360_pkItem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f7e360_pkItem {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    void* unk10;                        // 10
+    long long key;                    // 08  src: GUESS (medium)
+    void* sequence;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f7e360_pkItem) == 0x18, "Struct_140f7e360_pkItem layout");
 }
@@ -18,14 +18,14 @@ static_assert(sizeof(Struct_140f7e360_pkItem) == 0x18, "Struct_140f7e360_pkItem 
 // sub_140f7e360  name: NiTMapBase<NiTPointerAllocator<unsigned __int64>,char const * __ptr64,NiPointer<NiSequence> >::SetValue  // src: FO4_PDB (NiTMapBase<NiTPointerAllocator<unsigned __int64>,char const * __ptr64,NiPointer<NiSequence> >::SetValue, vtable sim 0.79)
 __int64 NiTMapBase::SetValue(char* pkItem /* name src: FO4_PDB */, __int64 key /* name src: FO4_PDB */, __int64* val /* name src: FO4_PDB */) {
     SKD_FN(140f7e360);
-    ((Struct_140f7e360_pkItem*)pkItem)->unk08 = key;
-    volatile long* oldObj = *(volatile long**)&((Struct_140f7e360_pkItem*)pkItem)->unk10;  // src: GUESS (medium)
+    ((Struct_140f7e360_pkItem*)pkItem)->key = key;
+    volatile long* oldObj = *(volatile long**)&((Struct_140f7e360_pkItem*)pkItem)->sequence;  // src: GUESS (medium)
     __int64 ret = *val;  // src: GUESS (low)
     if ((__int64)oldObj != ret) {
         // Take a reference on the new object before dropping the old one.
         if (ret)
             _InterlockedIncrement((volatile long*)(ret + 8));
-        *(__int64*)&((Struct_140f7e360_pkItem*)pkItem)->unk10 = ret;
+        *(__int64*)&((Struct_140f7e360_pkItem*)pkItem)->sequence = ret;
         if (oldObj) {
             ret = (unsigned int)_InterlockedExchangeAdd(oldObj + 2, -1);
             if ((int)ret == 1)

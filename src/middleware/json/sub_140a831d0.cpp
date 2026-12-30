@@ -9,8 +9,8 @@ namespace {
 // Struct_140a831d0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a831d0_a2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long start;           // 08  src: GUESS (medium)
+    unsigned long long end;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a831d0_a2) == 0x18, "Struct_140a831d0_a2 layout");
 }
@@ -86,9 +86,9 @@ struct StdString {
 
 extern "C" char sub_140a831d0(char* self /* src: GUESS (high) */, Struct_140a831d0_a2* tok /* src: GUESS (medium) */, u64* output /* src: GUESS (high) */) {
     StdString* decoded = (StdString*)output;
-    std_string_Reallocate((char*)output, tok->unk10 - tok->unk08 - 2);
-    const char* current = (const char*)(tok->unk08 + 1);
-    const char* end = (const char*)(tok->unk10 - 1);
+    std_string_Reallocate((char*)output, tok->end - tok->start - 2);
+    const char* current = (const char*)(tok->start + 1);
+    const char* end = (const char*)(tok->end - 1);
     if (current == end)
         return 1;
 

@@ -8,7 +8,7 @@ namespace {
 // Struct_1413be960_client: the client object, only the field this function reads (unk<offset>); src: SHAPE (a view, class not known)
 struct Struct_1413be960_client {
     unsigned char _pad_0[0x23028];
-    const char* unk23028;  // 23028  // src: GUESS (confidence: low) (pointer to a text buffer, the text starts at +0x2B8)
+    const char* callback;  // 23028  // src: GUESS (confidence: low) (pointer to a text buffer, the text starts at +0x2B8); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413be960_client) == 0x23030, "Struct_1413be960_client layout");
 }
@@ -23,7 +23,7 @@ extern "C" const char* sub_1413be960(Struct_1413be960_client* self /* src: GUESS
     if (*result)
         return result;
 
-    const char* text = self->unk23028;
+    const char* text = self->callback;
     if (text)
         return text + 0x2B8;
 

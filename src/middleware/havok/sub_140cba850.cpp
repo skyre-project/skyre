@@ -9,7 +9,7 @@ namespace {
 // Struct_140cba850_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cba850_a4 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char allocations[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cba850_a4) == 0x18, "Struct_140cba850_a4 layout");
 }
@@ -111,7 +111,7 @@ extern "C" OutPair* sub_140cba850(void*** allocRef /* src: GUESS (low) */, OutPa
             Struct_140cba850_allocVtbl* allocVtbl = (Struct_140cba850_allocVtbl*)*reinterpret_cast<void**>(allocObj);
             char* buf = (*reinterpret_cast<char* (**)(void*, uint64_t)>((char*)allocVtbl->unk08))(allocObj, totalSize);
 
-            ArrData* arr = reinterpret_cast<ArrData*>((char*)&copyInfo->unk10);
+            ArrData* arr = reinterpret_cast<ArrData*>((char*)&copyInfo->allocations);
             if (arr->size == (arr->capAndFlags & 0x3FFFFFFF)) {
                 hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, arr, 0x10);
             }

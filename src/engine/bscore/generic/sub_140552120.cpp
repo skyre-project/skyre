@@ -58,7 +58,7 @@ namespace {
 // Struct_140552120_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140552120_root {
     unsigned char _pad_0[0x58];
-    Struct_140552120_owner* unk58;  // 58
+    Struct_140552120_owner* behaviorGraph;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140552120_root) == 0x60, "Struct_140552120_root layout");
 }
@@ -66,7 +66,7 @@ static_assert(sizeof(Struct_140552120_root) == 0x60, "Struct_140552120_root layo
 namespace {
 // Struct_140552120_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140552120_entries {
-    Struct_140552120_unk00_el* unk00;   // 00
+    Struct_140552120_unk00_el* elements;   // 00  src: GUESS (medium)
     unsigned int count;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -97,7 +97,7 @@ inline void Probe(char* ctx /* src: GUESS (medium) */, char* owner /* src: GUESS
 extern "C" int sub_140552120(_A0x6a635d9d__SynchronizedClipGenVisitor* ctx /* src: GUESS (medium) */, long long key /* src: GUESS (low) */) {
     Struct_140552120_root* root = (Struct_140552120_root*)*(char**)&ctx->character;  // src: GUESS (medium)
     if (!root) return 1;
-    Struct_140552120_owner* owner = root->unk58;  // src: GUESS (medium)
+    Struct_140552120_owner* owner = root->behaviorGraph;  // src: GUESS (medium)
     if (!owner) return 1;
     unsigned flags = ctx->traversalFlags;  // src: GUESS (medium)
     if (flags & 1) {
@@ -105,7 +105,7 @@ extern "C" int sub_140552120(_A0x6a635d9d__SynchronizedClipGenVisitor* ctx /* sr
         unsigned count = entries->count;  // src: GUESS (medium)
         for (unsigned i = 0; i < count; ++i) {  // src: GUESS (medium)
             if (ctx->clonedClip) break;
-            Opaque_140552120_entry* entry = (Opaque_140552120_entry*)(entries->unk00)[(int)i].unk50;  // src: GUESS (medium)
+            Opaque_140552120_entry* entry = (Opaque_140552120_entry*)(entries->elements)[(int)i].unk50;  // src: GUESS (medium)
             if (entry) Probe((char*)ctx, (char*)owner, (char*)entry);
         }
         return 1;

@@ -7,7 +7,7 @@ namespace {
 // Struct_141363170_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141363170_a1 {
     unsigned char _pad_0[0x23028];
-    long long unk23028;  // 23028
+    long long callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141363170_a1) == 0x23030, "Struct_141363170_a1 layout");
 }
@@ -15,8 +15,8 @@ static_assert(sizeof(Struct_141363170_a1) == 0x23030, "Struct_141363170_a1 layou
 namespace {
 // Struct_141363170_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141363170_a2 {
-    long long unk00;                    // 00
-    void* unk08;                        // 08
+    long long result;                    // 00  src: GUESS (medium)
+    void* deleter;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141363170_a2) == 0x10, "Struct_141363170_a2 layout");
 }
@@ -33,10 +33,10 @@ extern "C" void* sub_141363170(Struct_141363170_a1* self /* src: GUESS (medium) 
     if (bnet_HttpResponse_HasError((char*)object)) {
         (*(void (**)(void*, void*, long long))(*(char**)self + 0x20))(self, out, errorCode);
     } else {
-        unk23028 = self->unk23028;
-        self->unk23028 = 0;
-        out->unk00 = unk23028;
-        out->unk08 = (void*)bnet_DeleteObject_09e30;
+        unk23028 = self->callback;
+        self->callback = 0;
+        out->result = unk23028;
+        out->deleter = (void*)bnet_DeleteObject_09e30;
     }
     return out;
 }

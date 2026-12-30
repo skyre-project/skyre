@@ -7,7 +7,7 @@ namespace {
 // Struct_141395c10_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141395c10_ptr {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk28;                        // 28
 };
 static_assert(sizeof(Struct_141395c10_ptr) == 0x30, "Struct_141395c10_ptr layout");
@@ -17,7 +17,7 @@ namespace {
 // Struct_141395c10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141395c10_self {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
+    char* sharedObject;                        // 20  src: GUESS (low)
     void* rep;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141395c10_self) == 0x30, "Struct_141395c10_self layout");
@@ -72,13 +72,13 @@ extern "C" void** sub_141395c10(Struct_141395c10_self* self, void** out) {
         _InterlockedIncrement(&rep->uses);
         rep = (RefBlock*)self->rep;
     }
-    Struct_141395c10_ptr* ptr = (Struct_141395c10_ptr*)self->unk20;
+    Struct_141395c10_ptr* ptr = (Struct_141395c10_ptr*)self->sharedObject;
     SharedGuard sg{(char*)ptr, rep};
     crt_Unlock_shared_ptr_spin_lock();
 
     void* result = nullptr;
     if (ptr) {
-        SRWSharedGuard lg((char*)&ptr->unk20);
+        SRWSharedGuard lg((char*)&ptr->lock);
         result = ptr->unk28;
     }
     *out = result;

@@ -13,7 +13,7 @@ namespace {
 // Struct_140fc60b0_ULL: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140fc60b0_ULL {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -173,10 +173,10 @@ extern "C" bool sub_140fc60b0(Ctx* c, unsigned bucket, Opaque_140fc60b0_key* key
                 if ((c->cur & ~1ULL) == 0) {
                     goto do_insert;
                 }
-                c->next = ((Struct_140fc60b0_ULL*)(c->cur & ~1ULL))->unk10;
+                c->next = ((Struct_140fc60b0_ULL*)(c->cur & ~1ULL))->next;
                 *c->hp0 = c->next & ~1ULL;
                 _mm_mfence();
-                if (c->next != ((Struct_140fc60b0_ULL*)(c->cur & ~1ULL))->unk10) {
+                if (c->next != ((Struct_140fc60b0_ULL*)(c->cur & ~1ULL))->next) {
                     goto retry_search;
                 }
                 uint64_t curKey = *(uint64_t*)(c->cur & ~1ULL);
@@ -202,7 +202,7 @@ extern "C" bool sub_140fc60b0(Ctx* c, unsigned bucket, Opaque_140fc60b0_key* key
                         uint64_t markedNext = MakeMarked(c->next);
                         // logically delete: set the mark bit on the node's next pointer
                         bool okMark = _InterlockedCompareExchange64(
-                                          (volatile int64_t*)&((Struct_140fc60b0_ULL*)(c->cur & ~1ULL))->unk10,
+                                          (volatile int64_t*)&((Struct_140fc60b0_ULL*)(c->cur & ~1ULL))->next,
                                           markedNext,
                                           expNext) == (int64_t)expNext;
                         _mm_mfence();

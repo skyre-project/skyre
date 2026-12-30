@@ -6,8 +6,8 @@
 namespace {
 // Struct_140b608c0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b608c0_arr {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long entries;                    // 00  src: GUESS (medium)
+    long long entryCount;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b608c0_arr) == 0x10, "Struct_140b608c0_arr layout");
 }
@@ -18,13 +18,13 @@ extern "C" void sub_140b608c0(ahkpWorld* self, hkpSimulationIsland* a) {
     unsigned char m = (char)a->activeMark & 3;
     if (m == 0) arr = (Struct_140b608c0_arr*)(&self->inactiveSimulationIslands.data);
     a->actionListCleanupNeeded = (char)a->actionListCleanupNeeded & 0xfc;
-    int base = arr->unk08;
+    int base = arr->entryCount;
     sub_140b5f3d0(a, self, arr, 0);
     unsigned char fl = (unsigned char)(char)a->activeMark;
-    if (base < (int)arr->unk08) {
+    if (base < (int)arr->entryCount) {
         int i = base;
         do {
-            hkpSimulationIsland* e = (hkpSimulationIsland*)((char**)arr->unk00)[(long long)i];
+            hkpSimulationIsland* e = (hkpSimulationIsland*)((char**)arr->entries)[(long long)i];
             *(char*)&e->activeMark = *(char*)&e->activeMark & 0xf3;
             *(char*)&e->activeMark = m << 2 | (*(char*)&e->activeMark & 0xfc) | m;
             if (m != 0 && ((fl >> 2) & 3) == 0) hkpWorldOperationUtil_markIslandInactive(self, e);
@@ -32,6 +32,6 @@ extern "C" void sub_140b608c0(ahkpWorld* self, hkpSimulationIsland* a) {
             char ci = i;
             i = i + 1;
             e->splitCheckFrameCounter = ((char)a->splitCheckFrameCounter - cb) + ci;
-        } while (i < (int)arr->unk08);
+        } while (i < (int)arr->entryCount);
     }
 }

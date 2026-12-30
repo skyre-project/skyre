@@ -8,7 +8,7 @@ namespace {
 // Struct_140d54850_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d54850_a1_2 {
     unsigned char _pad_0[0x9];
-    unsigned char unk09[0x7];  // 09  src: SHAPE (embedded object: address only)
+    unsigned char eventFlags[0x7];  // 09  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d54850_a1_2) == 0x10, "Struct_140d54850_a1_2 layout");
 }
@@ -58,7 +58,7 @@ static_assert(sizeof(Frame) == 0x80, "retail record rsp+0x20..rsp+0xa0");
 extern "C" long long sub_140d54850(Struct_140d54850_a1* self) {
     if (self->pData >= 0)
         return 0;
-    long long result = *(long long*)((Struct_140d54850_a1_2*)self)->unk09;
+    long long result = *(long long*)((Struct_140d54850_a1_2*)self)->eventFlags;
     if (result)
         return result;
     Frame f;

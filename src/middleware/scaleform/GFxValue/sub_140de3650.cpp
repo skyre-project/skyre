@@ -11,9 +11,9 @@ namespace {
 // Struct_140de3650_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140de3650_a1 {
     unsigned char _pad_0[0x6B];
-    unsigned char unk6B;  // 6B
+    unsigned char highlightAlpha;  // 6B  src: GUESS (medium)
     unsigned char _pad_6C[0x3];
-    unsigned char unk6F;  // 6F
+    unsigned char shadowAlpha;  // 6F  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de3650_a1) == 0x70, "Struct_140de3650_a1 layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140de3650_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140de3650_unkF0 {
     unsigned char _pad_0[0x4F8];
-    void* unk4F8;  // 4F8
+    void* stringManager;  // 4F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de3650_unkF0) == 0x500, "Struct_140de3650_unkF0 layout");
 }
@@ -69,7 +69,7 @@ extern "C" char sub_140de3650(GVClass_141a3aaf0* filterBase /* src: GUESS (mediu
         return 1;
     }
     if (strcmp(name, "highlightAlpha") == 0) {
-        unsigned char alpha = ((Struct_140de3650_a1*)filterBase)->unk6B;
+        unsigned char alpha = ((Struct_140de3650_a1*)filterBase)->highlightAlpha;
         double d;
         if (alpha == 0)
             d = 0.0f;
@@ -83,7 +83,7 @@ extern "C" char sub_140de3650(GVClass_141a3aaf0* filterBase /* src: GUESS (mediu
         return 1;
     }
     if (strcmp(name, "shadowAlpha") == 0) {
-        unsigned char alpha = ((Struct_140de3650_a1*)filterBase)->unk6F;
+        unsigned char alpha = ((Struct_140de3650_a1*)filterBase)->shadowAlpha;
         double d;
         if (alpha == 0)
             d = 0.0f;
@@ -108,7 +108,7 @@ extern "C" char sub_140de3650(GVClass_141a3aaf0* filterBase /* src: GUESS (mediu
         return 1;
     }
     if (strcmp(name, "type") == 0) {
-        void* mgr = ((Struct_140de3650_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk4F8;
+        void* mgr = ((Struct_140de3650_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->stringManager;
         const char* typeStr = ((filterBase->unk50 >> 9) & 1) ? "inner" : "outer";
         Obj* s = GASStringManager_CreateStringNode_09c80(mgr, typeStr);
         s->refCount++;

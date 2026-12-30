@@ -8,7 +8,7 @@ struct Struct_140125820_v {
     unsigned char _pad_0[0x18];
     unsigned short unk18;               // 18
     unsigned char _pad_1A[0x6];
-    unsigned char unk20[0x20];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char key[0x20];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk40;           // 40
 };
 static_assert(sizeof(Struct_140125820_v) == 0x48, "Struct_140125820_v layout");
@@ -22,7 +22,7 @@ extern "C" char* sub_140125820(char* items /* src: GUESS (low) */, void* unusedA
   Struct_140125820_v* v = (Struct_140125820_v*)sub_140125d90(items);
   v->unk18 = 0;
   try {
-    std_string_ctor_0cbc0((u64*)&v->unk20, (u64*)*key);
+    std_string_ctor_0cbc0((u64*)&v->key, (u64*)*key);
     v->unk40 = 0;
   } catch (...) {
     sub_140125d80(items, (char*)v);

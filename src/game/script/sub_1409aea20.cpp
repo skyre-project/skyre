@@ -9,7 +9,7 @@ namespace {
 // Struct_1409aea20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409aea20_self {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char callbackMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409aea20_self) == 0x28, "Struct_1409aea20_self layout");
 }
@@ -55,7 +55,7 @@ extern "C" __int64 sub_1409aea20(Struct_1409aea20_self* self /* src: GUESS (low)
     long long out = 0;  // src: GUESS (medium) out-param of sub_1409b16c0
     SkyrimScript__Internal__CallbackList* target = 0;  // src: GUESS (medium) resolved object from out
     __int64 result;  // src: GUESS (medium) return value, last status written
-    bool found = BSTHashMap_FindAndAssignRef(&self->unk20, key, &out);  // src: GUESS (low)
+    bool found = BSTHashMap_FindAndAssignRef(&self->callbackMap, key, &out);  // src: GUESS (low)
     target = (SkyrimScript__Internal__CallbackList*)out;
     result = found;
     if (found && target) {
@@ -64,7 +64,7 @@ extern "C" __int64 sub_1409aea20(Struct_1409aea20_self* self /* src: GUESS (low)
         if (!target->pendingLatentReturns.size) {
             result = target->registeredHandles.capacity;
             if ((unsigned int)result == target->registeredHandles.free)
-                result = BSTHashMap_erase(&self->unk20, (BSAnimationGraphEvent*)key);
+                result = BSTHashMap_erase(&self->callbackMap, (BSAnimationGraphEvent*)key);
         }
     }
     if (target) {

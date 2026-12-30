@@ -8,7 +8,7 @@ namespace {
 // Struct_140cee580_DAT_143275768_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cee580_DAT_143275768_el {
     unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int key;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cee580_DAT_143275768_el) == 0x8, "Struct_140cee580_DAT_143275768_el layout");
 }
@@ -61,7 +61,7 @@ extern "C" DWORD sub_140cee580(DWORD key /* src: GUESS (medium) */) {
     do {
         if (slotIdx >= g_Rumble_KillSDM_BSTArrayBase_4)
             break;
-        if (((Struct_140cee580_DAT_143275768_el*)g_CleanupStaticGlobals_17b1170_BSTArrayHeapAllocator)[(size_t)slotIdx].unk04 == key) {
+        if (((Struct_140cee580_DAT_143275768_el*)g_CleanupStaticGlobals_17b1170_BSTArrayHeapAllocator)[(size_t)slotIdx].key == key) {
             ((Struct_140cee580_DAT_143275768_el*)g_CleanupStaticGlobals_17b1170_BSTArrayHeapAllocator)[(size_t)slotIdx].unk00 = 0;
             found = 1;
         }
@@ -72,7 +72,7 @@ extern "C" DWORD sub_140cee580(DWORD key /* src: GUESS (medium) */) {
     for (slotIdx2 = 0; !found; ++slotIdx2) {
         if (slotIdx2 >= g_Rumble_KillSDM_BSTArrayBase_3)
             break;
-        if (((Struct_140cee580_DAT_143275768_el*)g_InitGlobalHolders_BSTArrayHeapAllocator)[(size_t)slotIdx2].unk04 == key) {
+        if (((Struct_140cee580_DAT_143275768_el*)g_InitGlobalHolders_BSTArrayHeapAllocator)[(size_t)slotIdx2].key == key) {
             ((Struct_140cee580_DAT_143275768_el*)g_InitGlobalHolders_BSTArrayHeapAllocator)[(size_t)slotIdx2].unk00 = 0;
             found = 1;
         }

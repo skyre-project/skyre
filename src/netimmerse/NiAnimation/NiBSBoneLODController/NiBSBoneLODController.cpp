@@ -19,7 +19,7 @@ namespace {
 // Struct_140fecc60_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fecc60_arr {
     void* unk00;                        // 00
-    long long unk08;                    // 08
+    long long elements;                    // 08  src: GUESS (low)
     int unk10;                          // 10
     int unk14;                          // 14
 };
@@ -35,9 +35,9 @@ struct Opaque_140feb960_o2;
 namespace {
 // Struct_140feb7f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140feb7f0_entry {
-    void* unk00;  // 00
+    void* bones;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int boneCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140feb7f0_entry) == 0x10, "Struct_140feb7f0_entry layout");
 }
@@ -356,11 +356,11 @@ void NiBSBoneLODController::SaveBinary(NiStream* stream__p /* src: GUESS (medium
             NiBinaryStream* entryWriter = stream->oStr;  // src: GUESS (low)
             size = 4;
             if (entry) {
-                value = entry->unk0C;
+                value = entry->boneCount;
                 unsigned entryWritten = (((unsigned int (*)(void*, void*, unsigned int, int*, int))entryWriter->_writeFn))(entryWriter, &value, 4, &size, 1);  // src: GUESS (medium) entryWritten
                 *(int*)&entryWriter->_absoluteCurrentPos += (int)entryWritten;
-                for (unsigned k = 0; k < (unsigned int)entry->unk0C; ++k) {  // src: GUESS (medium) loop index over child count
-                    (*(NiStream_vtbl**)stream)->SaveLinkID(stream, ((NiObject**)entry->unk00)[k]);
+                for (unsigned k = 0; k < (unsigned int)entry->boneCount; ++k) {  // src: GUESS (medium) loop index over child count
+                    (*(NiStream_vtbl**)stream)->SaveLinkID(stream, ((NiObject**)entry->bones)[k]);
                 }
             } else {
                 value = 0;
@@ -405,16 +405,16 @@ bool NiBSBoneLODController::IsEqual(NiObject* other__p /* src: GUESS (medium) */
         }
         if (!otherEntry)
             return 0;
-        if (selfEntry->unk0C != otherEntry->unk0C)
+        if (selfEntry->boneCount != otherEntry->boneCount)
             return 0;
-        if (selfEntry->unk0C != 0) {
+        if (selfEntry->boneCount != 0) {
             j = 0;
             for (;;) {
-                char* ownChild = ((char**)selfEntry->unk00)[j];  // src: GUESS (medium) element from this's sub-array
-                Opaque_140feb960_o2* otherChild = (Opaque_140feb960_o2*)((char**)otherEntry->unk00)[j];  // src: GUESS (medium) matching element from other's sub-array
+                char* ownChild = ((char**)selfEntry->bones)[j];  // src: GUESS (medium) element from this's sub-array
+                Opaque_140feb960_o2* otherChild = (Opaque_140feb960_o2*)((char**)otherEntry->bones)[j];  // src: GUESS (medium) matching element from other's sub-array
                 if (!(*(char (**)(void*, void*))(*(char**)ownChild + 0xE0))(ownChild, otherChild))
                     return 0;
-                if (++j >= (unsigned int)selfEntry->unk0C)
+                if (++j >= (unsigned int)selfEntry->boneCount)
                     break;
             }
         }
@@ -494,7 +494,7 @@ NiBSBoneLODController* NiBSBoneLODController::Construct() {
     Struct_140fecc60_arr* arr = (Struct_140fecc60_arr*)&this->lodBoneArrays;  // src: GUESS (medium) embedded NiTPrimitiveArray
     arr->unk10 = 0;
     arr->unk14 = 0x10000;
-    arr->unk08 = 0;
+    arr->elements = 0;
     arr->unk00 = NiTPrimitiveArray_NiTPrimitiveSet_NiNode_Ptr_Ptr_vftable;
     return this;
 }

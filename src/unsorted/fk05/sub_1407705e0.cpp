@@ -8,7 +8,7 @@ namespace {
 // Struct_1407705e0_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407705e0_a1_3 {
     unsigned char _pad_0[0x50];
-    unsigned char unk50;  // 50
+    unsigned char isNotifying;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407705e0_a1_3) == 0x51, "Struct_1407705e0_a1_3 layout");
 }
@@ -17,9 +17,9 @@ namespace {
 // Struct_1407705e0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407705e0_a1_2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char pendingAdd[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pendingRemove[0x18];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407705e0_a1_2) == 0x50, "Struct_1407705e0_a1_2 layout");
 }
@@ -95,10 +95,10 @@ extern "C" void sub_1407705e0(Struct_1407705e0_a1_2* owner /* src: GUESS (medium
     if (!item)
         return;
 
-    BSSpinLockGuard guard((volatile unsigned long*)owner->unk48);
+    BSSpinLockGuard guard((volatile unsigned long*)owner->lock);
 
-    if ((((Struct_1407705e0_a1_3*)owner)->unk50)) {
-        PtrArray* arr = (PtrArray*)owner->unk18;
+    if ((((Struct_1407705e0_a1_3*)owner)->isNotifying)) {
+        PtrArray* arr = (PtrArray*)owner->pendingAdd;
         if (FindIndex(arr, &item) == 0xFFFFFFFF)
             BSTArray_PushBack_69a90(arr, &item);
     } else {
@@ -107,7 +107,7 @@ extern "C" void sub_1407705e0(Struct_1407705e0_a1_2* owner /* src: GUESS (medium
             BSTArray_PushBack_69a90(arr, &item);
     }
 
-    PtrArray* remArr = (PtrArray*)owner->unk30;
+    PtrArray* remArr = (PtrArray*)owner->pendingRemove;
     unsigned int n = remArr->size;
     if (n) {
         unsigned int idx = 0xFFFFFFFF;

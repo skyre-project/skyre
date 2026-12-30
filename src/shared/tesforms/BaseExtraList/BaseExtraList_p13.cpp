@@ -10,7 +10,7 @@ namespace {
 // Struct_140167f30_entries_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140167f30_entries_el {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int refHandle;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];          // 0C
 };
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140167f30_children: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140167f30_children {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int capacityFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     void* dataBase;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
@@ -47,11 +47,11 @@ void BaseExtraList::RemoveLinkedRefChild(int* value /* src: GUESS (medium) */) {
         if (count != 0) {
             do {
                 long long* entries = (long long*)&children->dataBase;  // src: GUESS (low)
-                if (children->unk10 >= 0) entries = *(long long**)entries;
-                if (((Struct_140167f30_entries_el*)entries)[index].unk08 == *value) {
+                if (children->capacityFlags >= 0) entries = *(long long**)entries;
+                if (((Struct_140167f30_entries_el*)entries)[index].refHandle == *value) {
                     unsigned shift = (count - (unsigned)index != 1);  // src: GUESS (low)
                     long long* dataBase = (long long*)&children->dataBase;  // src: GUESS (low)
-                    if (children->unk10 >= 0) dataBase = (long long*)children->dataBase;
+                    if (children->capacityFlags >= 0) dataBase = (long long*)children->dataBase;
                     BSTArrayBase_MoveItems(&children->count, dataBase, index, count - shift, shift, 0x10);
                     children->count = (int)children->count - 1;
                     count = children->count;

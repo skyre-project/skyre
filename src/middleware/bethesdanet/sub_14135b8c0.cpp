@@ -28,7 +28,7 @@ namespace {
 // Struct_14135b8c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14135b8c0_a1 {
     unsigned char _pad_0[0x23028];
-    char* unk23028;  // 23028
+    char* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135b8c0_a1) == 0x23030, "Struct_14135b8c0_a1 layout");
 }
@@ -136,7 +136,7 @@ extern "C" void** sub_14135b8c0(Struct_14135b8c0_a1* client /* src: GUESS (mediu
                 (*(void (**)(void*, char*))(*(char**)client + 0x30))(client, errBuf.text);
                 (*(void (**)(void*, void**, unsigned long long))(*(char**)client + 0x20))(client, out, parseErr);
             } else {
-                Struct_14135b8c0_target* target = (Struct_14135b8c0_target*)client->unk23028;
+                Struct_14135b8c0_target* target = (Struct_14135b8c0_target*)client->callback;
                 void* (*oldDeleter)(void*) = *(void* (**)(void*))((Struct_14135b8c0_target_2*)target)->destroyFn;
                 *(void* (**)(void*))((Struct_14135b8c0_target_2*)target)->destroyFn = guard.deleter;
                 guard.deleter = oldDeleter;
@@ -151,9 +151,9 @@ extern "C" void** sub_14135b8c0(Struct_14135b8c0_a1* client /* src: GUESS (mediu
                 guard.ptr = nullptr;
 
                 target->hasResponse = 1;
-                ((Struct_14135b8c0_unk23028*)client->unk23028)->error = 0;
-                void* res = client->unk23028;
-                client->unk23028 = nullptr;
+                ((Struct_14135b8c0_unk23028*)client->callback)->error = 0;
+                void* res = client->callback;
+                client->callback = nullptr;
                 out[0] = res;
                 out[1] = (void*)bnet_DeleteObject_09e30;
             }

@@ -64,8 +64,8 @@ namespace {
 // Struct_140972920_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140972920_self {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* values;                        // 08  src: GUESS (medium)
+    void* valueCount;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140972920_self) == 0x18, "Struct_140972920_self layout");
 }
@@ -207,9 +207,9 @@ void** FxResponseArgsBase::Destruct_140972920() {
     SKD_FN(140972920);
     Struct_140972920_self* self /* src: GUESS (medium) */ = (Struct_140972920_self*)this;
     try {
-        ReleaseGFxValueArray((char*)self->unk08, (ptrdiff_t)self->unk10);
+        ReleaseGFxValueArray((char*)self->values, (ptrdiff_t)self->valueCount);
         // Singleton vfunc at +0x60 releases the object held in self[1].
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unk08);
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->values);
         self->unk00 = FxResponseArgsBase_vftable;
         return (void**)FxResponseArgsBase_vftable;
     } catch (...) {

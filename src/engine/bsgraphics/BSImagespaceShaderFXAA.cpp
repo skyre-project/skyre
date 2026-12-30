@@ -34,7 +34,7 @@ namespace {
 // Struct_14150b5b0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14150b5b0_data {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* sourceTexture;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14150b5b0_data) == 0x10, "Struct_14150b5b0_data layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_14150b5b0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14150b5b0_self {
     unsigned char _pad_0[0x118];
-    unsigned char unk118[0x8];  // 118  src: SHAPE (embedded object: address only)
+    unsigned char effectParam[0x8];  // 118  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14150b5b0_self) == 0x120, "Struct_14150b5b0_self layout");
 }
@@ -144,8 +144,8 @@ BSImagespaceShaderFXAA* BSImagespaceShaderFXAA::DeletingDtor(unsigned int flags 
 long long BSImagespaceShaderFXAA::Render(BSTriShape* param /* src: GUESS (low) */) {
     SKD_FN(14150b5b0);
     ImageSpaceEffect* self = (ImageSpaceEffect*)(void*)this;
-    sub_141555120(((Struct_14150b5b0_data*)self->effectTextures.data)->unk08, 1);
-    ImageSpaceEffect_SetEffectTexture(self, 2, ((Struct_14150b5b0_data*)self->effectTextures.data)->unk08, 1);
-    ImageSpaceEffect_SetEffectTexture(self, 3, ((Struct_14150b5b0_data*)self->effectTextures.data)->unk08, 1);
-    return BSImagespaceShader_Render_64e30(self, param, (ImageSpaceEffectParam*)((Struct_14150b5b0_self*)self)->unk118);
+    sub_141555120(((Struct_14150b5b0_data*)self->effectTextures.data)->sourceTexture, 1);
+    ImageSpaceEffect_SetEffectTexture(self, 2, ((Struct_14150b5b0_data*)self->effectTextures.data)->sourceTexture, 1);
+    ImageSpaceEffect_SetEffectTexture(self, 3, ((Struct_14150b5b0_data*)self->effectTextures.data)->sourceTexture, 1);
+    return BSImagespaceShader_Render_64e30(self, param, (ImageSpaceEffectParam*)((Struct_14150b5b0_self*)self)->effectParam);
 }

@@ -14,16 +14,16 @@ namespace {
 // Struct_140cf8960_xFFFFFFFFFFFFFFFCULL: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cf8960_xFFFFFFFFFFFFFFFCULL {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140cf8960_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cf8960_v12 {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140cf8960_v12) == 0x18, "Struct_140cf8960_v12 layout");
@@ -51,12 +51,12 @@ extern "C" unsigned long long sub_140cf8960(GFxValue__ObjectInterface* self, GSt
     char* root = ((char* (*)(char*)) & GASEnvironment_GetMovieRoot)((char*)envHandle);
     GFxMovieRoot_GFxValue2ASValue(root, (unsigned long long)thisVal, pdestVal);
     GASValue_ToStringImpl(pdestVal, (long long*)&textValue, envHandle, -1, 0);
-    GString_ctor_fc860((void**)&stringHolder, (const char*)textValue->unk00);
+    GString_ctor_fc860((void**)&stringHolder, (const char*)textValue->chars);
     GString_assign_fd1f0((unsigned long long*)pstr, &stringHolder);
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140cf8960_xFFFFFFFFFFFFFFFCULL*)(stringHolder & 0xFFFFFFFFFFFFFFFCULL))->unk08[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140cf8960_xFFFFFFFFFFFFFFFCULL*)(stringHolder & 0xFFFFFFFFFFFFFFFCULL))->refCount[0], -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(stringHolder & 0xFFFFFFFFFFFFFFFCULL));
     Struct_140cf8960_v12* textRef = textValue;
-    if (--textRef->unk10 == 0)
+    if (--textRef->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)textRef);
     return ((unsigned long long (*)(char*))&GASValue_dtor)(pdestVal);
 }

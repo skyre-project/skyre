@@ -17,7 +17,7 @@ namespace {
 // Struct_14078e940_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14078e940_self {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float levelThreshold;  // 04  src: GUESS (medium)
 };
 }
 
@@ -25,9 +25,9 @@ namespace {
 // Struct_14078e940_recOffset: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14078e940_recOffset {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float skillLevel;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    float unk10;  // 10
+    float levelThreshold;  // 10  src: GUESS (medium)
 };
 }
 struct Actor;
@@ -247,7 +247,7 @@ void CharacterProgression::BeginLevelUp(s64 unused /* src: GUESS (low) */) {
 long long CharacterProgression::InitializeData() {
     SKD_FN(14078e940);
     void** self /* src: GUESS (medium) block pointer whose record array is filled */ = (void**)this;
-    ((Struct_14078e940_self*)(*self))->unk04 = fXPLevelUpBase + fXPLevelUpMult;
+    ((Struct_14078e940_self*)(*self))->levelThreshold = fXPLevelUpBase + fXPLevelUpMult;
     long long recOffset = 0;  // src: GUESS (medium) byte offset advancing 12 per record
     unsigned int slotIndex = 6;  // src: GUESS (medium) first slot index, runs 6..23
     s64 remaining = 0x12;  // src: GUESS (high) 18 iterations per the header comment
@@ -269,8 +269,8 @@ long long CharacterProgression::InitializeData() {
             secondary = crt_powf(slotValue, fSkillUseCurve) * scale + bias;
         recordBase = (long long)*self;
         ++slotIndex;
-        ((Struct_14078e940_recOffset*)((char*)recOffset + recordBase))->unk08 = slotValue;
-        ((Struct_14078e940_recOffset*)((char*)recOffset + recordBase))->unk10 = secondary;
+        ((Struct_14078e940_recOffset*)((char*)recOffset + recordBase))->skillLevel = slotValue;
+        ((Struct_14078e940_recOffset*)((char*)recOffset + recordBase))->levelThreshold = secondary;
         recOffset += 0xc;
         *(int*)(flagOffset + recordBase) = 0;
         flagOffset += 4;

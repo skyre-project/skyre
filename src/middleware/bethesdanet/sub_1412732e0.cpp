@@ -7,9 +7,9 @@ namespace {
 // Struct_1412732e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412732e0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int entryCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412732e0_a1) == 0x14, "Struct_1412732e0_a1 layout");
 }
@@ -21,18 +21,18 @@ extern "C" bool sub_1412732e0(void* p, unsigned n) {
     Struct_1412732e0_a1* tArray = (Struct_1412732e0_a1*)p;
     bool result = true;
     if (n != 0) {
-        unsigned unk10 = tArray->unk10;
+        unsigned unk10 = tArray->entryCount;
         if (n == unk10) {
-            tArray->unk10 = n;
+            tArray->entryCount = n;
             return result;
         }
-        unsigned unk08 = tArray->unk08;
+        unsigned unk08 = tArray->capacity;
         if (n > unk08) {
             result = unk08 ? BSTArrayHeapAllocator_Reallocate((void**)p, n, unk10, 0, 0, 4) : BSTArrayHeapAllocator_Allocate((void**)p, n, 4);
             if (!result)
                 return result;
         }
     }
-    tArray->unk10 = n;
+    tArray->entryCount = n;
     return result;
 }

@@ -25,7 +25,7 @@ namespace {
 // Struct_14054cfb0_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14054cfb0_obj_2 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054cfb0_obj_2) == 0x30, "Struct_14054cfb0_obj_2 layout");
 }
@@ -34,9 +34,9 @@ namespace {
 // Struct_14054cfb0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14054cfb0_obj {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_1B[0x5];
-    char* unk20;  // 20
+    char* handleRefObject;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054cfb0_obj) == 0x28, "Struct_14054cfb0_obj layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_14054cfb0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14054cfb0_target {
     unsigned char _pad_0[0x204];
-    unsigned int unk204;  // 204
+    unsigned int boolFlags;  // 204  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_14054cfb0_target) == 0x208, "Struct_14054cfb0_target layout");
 }
@@ -93,7 +93,7 @@ namespace {
 // Struct_14054d400_entry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14054d400_entry {
     unsigned char _pad_0[0x8];
-    Struct_14054d400_owned* unk08;  // 08
+    Struct_14054d400_owned* behaviorGraph;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
 };
 static_assert(sizeof(Struct_14054d400_entry) == 0x18, "Struct_14054d400_entry layout");
@@ -103,7 +103,7 @@ namespace {
 // Struct_14054d400_owned: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054d400_owned {
     unsigned char _pad_0[0x70];
-    void* unk70;  // 70
+    void* animationManager;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14054d400_owned) == 0x78, "Struct_14054d400_owned layout");
 }
@@ -586,13 +586,13 @@ void** BGSSynchronizedAnimationInstance::Destruct() {
             Struct_14054cfb0_obj* obj = (Struct_14054cfb0_obj*)handle;  // src: GUESS (medium)
             if (obj) {
                 Struct_14054cfb0_target* target = 0;  // src: GUESS (low)
-                if (obj->unk1A == 0x3E)
+                if (obj->formType == 0x3E)
                     target = (Struct_14054cfb0_target*)obj;
                 if (target)
-                    target->unk204 &= 0xff7fffffu;
+                    target->boolFlags &= 0xff7fffffu;
             }
-            if (obj && ((_InterlockedExchangeAdd((volatile long*)((Struct_14054cfb0_obj_2*)obj)->unk28, -1) - 1) & 0x3FF) == 0)
-                ((NiRefObject*)&obj->unk20)->DeleteThis();
+            if (obj && ((_InterlockedExchangeAdd((volatile long*)((Struct_14054cfb0_obj_2*)obj)->refCount, -1) - 1) & 0x3FF) == 0)
+                ((NiRefObject*)&obj->handleRefObject)->DeleteThis();
         }
         char* entries78 = (char*)&this->characterHandles;  // src: GUESS (low)
         if (this->characterHandlesCapacity >= 0)
@@ -726,11 +726,11 @@ void BGSSynchronizedAnimationInstance::SetEntryOwners() {
             entryEnd += (unsigned long long)(this->characters.size) * 0x18;
         }
         if ((long long)entry == entryEnd) break;
-        Struct_14054d400_owned* owned = entry->unk08;  // src: GUESS (medium) object referenced by the entry
+        Struct_14054d400_owned* owned = entry->behaviorGraph;  // src: GUESS (medium) object referenced by the entry
         if (this != 0) hkReferencedObject_AddReference(this);  // take a reference on this for the new owner
-        long long prevOwner = (long long)owned->unk70;  // src: GUESS (medium) previous owner
+        long long prevOwner = (long long)owned->animationManager;  // src: GUESS (medium) previous owner
         if (prevOwner != 0) hkReferencedObject_RemoveReference(prevOwner);  // release the previous owner
-        owned->unk70 = this;
+        owned->animationManager = this;
         ++entry;
     }
 }

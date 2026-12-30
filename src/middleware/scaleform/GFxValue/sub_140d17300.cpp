@@ -9,7 +9,7 @@ namespace {
 // Struct_140d17300_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d17300_v1 {
     unsigned char _pad_0[0x100];
-    unsigned long long unk100;  // 100
+    unsigned long long nextReserved;  // 100  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d17300_v1) == 0x108, "Struct_140d17300_v1 layout");
 }
@@ -21,7 +21,7 @@ extern "C" unsigned long long sub_140d17300(GASPagedStack_GPtr_GASFunctionObject
     Struct_140d17300_v1* unk38 = (Struct_140d17300_v1*)(uint64_t)self->pReserved;
     unsigned long long result;
     if (unk38) {
-        result = unk38->unk100;
+        result = unk38->nextReserved;
         *(uint64_t*)&self->pReserved = result;
     } else {
         GMemoryHeap* obj = GMemory_pGlobalHeap;
@@ -49,10 +49,10 @@ extern "C" unsigned long long sub_140d17300(GASPagedStack_GPtr_GASFunctionObject
         self->Pages_Size = newSize;
         *(unsigned long long*)(unk20 + 8 * newSize - 8) = (unsigned long long)unk38;
         self->pPrevPageTop = self->pPageEnd - 8;
-        self->pPageEnd = (unsigned long long)&unk38->unk100;
+        self->pPageEnd = (unsigned long long)&unk38->nextReserved;
         *(uint64_t*)&self->pPageStart = (unsigned long long)unk38;
         *(uint64_t*)&self->pCurrent = (unsigned long long)unk38;
-        return (unsigned long long)&unk38->unk100;
+        return (unsigned long long)&unk38->nextReserved;
     }
     *(uint64_t*)&self->pCurrent -= 8;
     return result;

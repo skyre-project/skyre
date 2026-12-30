@@ -17,9 +17,9 @@ namespace {
 // Struct_140405cc0_extraCopy: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140405cc0_extraCopy {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140405cc0_extraCopy) == 0x128, "Struct_140405cc0_extraCopy layout");
@@ -56,11 +56,11 @@ extern "C" void sub_140405cc0(NiObject* root /* src: GUESS (low) */, int* counts
         Struct_140405cc0_extraCopy* extraCopy = extra;  // src: GUESS (low)
         if (extra) {
             unsigned childIndex = 0;  // src: GUESS (medium)
-            if (extra->unk122) {
+            if (extra->childCount) {
                 do {
-                    sub_140405cc0((NiObject*)(*(char**)((char*)extraCopy->unk118 + 8 * childIndex)), counts);
+                    sub_140405cc0((NiObject*)(*(char**)((char*)extraCopy->children + 8 * childIndex)), counts);
                     childIndex = childIndex + 1;
-                } while (childIndex < extraCopy->unk122);
+                } while (childIndex < extraCopy->childCount);
             }
         }
     }

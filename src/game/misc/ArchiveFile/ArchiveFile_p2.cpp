@@ -8,7 +8,7 @@ namespace {
 // Struct_140eb9cf0_parent_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eb9cf0_parent_2 {
     unsigned char _pad_0[0x1E0];
-    unsigned char unk1E0[0x8];  // 1E0  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 1E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb9cf0_parent_2) == 0x1E8, "Struct_140eb9cf0_parent_2 layout");
 }
@@ -17,9 +17,9 @@ namespace {
 // Struct_140eb9cf0_parent: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eb9cf0_parent {
     unsigned char _pad_0[0x58];
-    int unk58;  // 58
+    int auxFilePos;  // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x114];
-    int unk170;  // 170
+    int filePos;  // 170  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb9cf0_parent) == 0x174, "Struct_140eb9cf0_parent layout");
 }
@@ -61,13 +61,13 @@ unsigned ArchiveFile::Read_140eb97c0(void* buf /* src: GUESS (medium) */, unsign
 unsigned int ArchiveFile::Read(Opaque_140eb9cf0_buf* buf /* src: GUESS (medium) */) {
     SKD_FN(140eb9cf0);
     Struct_140eb9cf0_parent* parent = (Struct_140eb9cf0_parent*)this->archive;  // src: GUESS (high) shared parent stream
-    if (parent) EnterCriticalSection(((Struct_140eb9cf0_parent_2*)parent)->unk1E0);
+    if (parent) EnterCriticalSection(((Struct_140eb9cf0_parent_2*)parent)->lock);
     parent = (Struct_140eb9cf0_parent*)this->archive;
     int pos = this->auxTrueFilePos;  // src: GUESS (medium) our stream position
     if (pos == -1) pos = this->trueFilePos;
     unsigned int want = (unsigned int)pos + this->archiveOffset;  // src: GUESS (medium) parent-space target
-    int cur = parent->unk58;  // src: GUESS (medium) parent's current position
-    if (cur == -1) cur = parent->unk170;
+    int cur = parent->auxFilePos;  // src: GUESS (medium) parent's current position
+    if (cur == -1) cur = parent->filePos;
     if ((unsigned int)cur != want) {
         (*(SeekFn*)(*(char**)parent + 0x30))(parent, want, 0);
         parent = (Struct_140eb9cf0_parent*)this->archive;
@@ -75,6 +75,6 @@ unsigned int ArchiveFile::Read(Opaque_140eb9cf0_buf* buf /* src: GUESS (medium) 
     unsigned int count = (*(ReadFn*)(*(char**)parent + 0x58))(parent, buf, this->fileSize);  // src: GUESS (medium) bytes read
     this->trueFilePos += count;
     parent = (Struct_140eb9cf0_parent*)this->archive;
-    if (parent) LeaveCriticalSection(((Struct_140eb9cf0_parent_2*)parent)->unk1E0);
+    if (parent) LeaveCriticalSection(((Struct_140eb9cf0_parent_2*)parent)->lock);
     return count;  // src: GUESS (low)
 }

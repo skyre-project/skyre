@@ -152,7 +152,7 @@ namespace {
 // Struct_140bd4cb0_entries: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bd4cb0_entries {
     unsigned char _pad_0[0x8];
-    signed char unk08;  // 08
+    signed char isLocked;  // 08  src: GUESS (low)
 };
 }
 
@@ -251,10 +251,10 @@ namespace {
 // Struct_140ba4350_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba4350_self {
     unsigned char _pad_0[0x38];
-    char* unk38;                        // 38
+    char* unregisterEntries;                        // 38  src: GUESS (medium)
     int unregisterCount;                          // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
-    Struct_140ba4350_unk48* unk48;  // 48
+    Struct_140ba4350_unk48* worldHolder;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ba4350_self) == 0x50, "Struct_140ba4350_self layout");
 }
@@ -275,7 +275,7 @@ struct Struct_140bc9aa0_self {
     unsigned char characterInstance[0xA0];          // C0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BShkbAnimationGraph)
     unsigned char boneNodes[0x18];         // 160  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BShkbAnimationGraph)
     unsigned char fadeControllers[0x18];         // 178  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BShkbAnimationGraph)
-    unsigned char unk190[0x18];         // 190  src: SHAPE (embedded object: address only)
+    unsigned char boneDetailLevels[0x18];         // 190  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BShkbAnimationGraph)
     unsigned char unk1A8[0x18];         // 1A8  src: SHAPE (embedded object: address only)
     unsigned char stateTags[0x28];         // 1C0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BShkbAnimationGraph)
     unsigned int interpolationTimeOffsets;                // 1E8  src: GUESS (low) (field of BShkbAnimationGraph)
@@ -290,7 +290,7 @@ struct Struct_140bc9aa0_self {
     unsigned long long unk228;          // 228
     unsigned long long interpolationAmounts;          // 230  src: GUESS (low) (field of BShkbAnimationGraph)
     unsigned long long physicsWorld;          // 238  src: GUESS (low) (field of BShkbAnimationGraph)
-    unsigned int unk240;                // 240
+    unsigned int poseBoneCount;                // 240  src: GUESS (low) (field of BShkbAnimationGraph)
     unsigned short numAnimBones;              // 244  src: GUESS (low) (field of BShkbAnimationGraph)
     char unk246;                        // 246
     char unk247;                        // 247
@@ -338,7 +338,7 @@ namespace {
 // Struct_140bd4cb0_constraintData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd4cb0_constraintData {
     unsigned char _pad_0[0x28];
-    Struct_140bd36a0_cur0* unk28;  // 28
+    Struct_140bd36a0_cur0* ragdoll;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bd4cb0_constraintData) == 0x30, "Struct_140bd4cb0_constraintData layout");
 }
@@ -346,7 +346,7 @@ static_assert(sizeof(Struct_140bd4cb0_constraintData) == 0x30, "Struct_140bd4cb0
 namespace {
 // Struct_140bd3d20_elemPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd3d20_elemPtr {
-    void* unk00;  // 00
+    void* rigidBody;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bd3d20_elemPtr) == 0x8, "Struct_140bd3d20_elemPtr layout");
 }
@@ -462,7 +462,7 @@ namespace {
 // Struct_140bd3d20_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd3d20_elem {
     unsigned char _pad_0[0x18];
-    Struct_140bd3d20_sub* unk18;  // 18
+    Struct_140bd3d20_sub* constraintOwner;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bd3d20_elem) == 0x20, "Struct_140bd3d20_elem layout");
 }
@@ -480,7 +480,7 @@ namespace {
 // Struct_140bd4cb0_constraintInstance: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd4cb0_constraintInstance {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* constraintWrapper;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd4cb0_constraintInstance) == 0x60, "Struct_140bd4cb0_constraintInstance layout");
 }
@@ -528,7 +528,7 @@ namespace {
 // Struct_140bd3d20_sub: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd3d20_sub {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* constraints;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
     unsigned int subCount;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
@@ -1439,8 +1439,8 @@ namespace {
 // Struct_140bd3fe0_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd3fe0_ent {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0xE0];         // 150  src: SHAPE (embedded object: address only)
-    float unk230;                       // 230
+    unsigned char motion[0xE0];         // 150  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkpRigidBody)
+    float linearVelocity;                       // 230  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd3fe0_ent) == 0x234, "Struct_140bd3fe0_ent layout");
 }
@@ -1448,7 +1448,7 @@ namespace {
 // Struct_140bd3fe0_matchedObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bd3fe0_matchedObj {
     unsigned char _pad_0[0x18];
-    unsigned short unk18;  // 18
+    unsigned short flags;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd3fe0_matchedObj) == 0x1A, "Struct_140bd3fe0_matchedObj layout");
 }
@@ -1611,7 +1611,7 @@ void BShkbAnimationGraph::SetGraphVariableFloat(ahkpWorld* world /* src: GUESS (
 void BShkbAnimationGraph::SetGraphVariableInt() {
     SKD_FN(140ba4350);
     Struct_140ba4350_self* self = (Struct_140ba4350_self*)this;
-    Opaque_140ba4350_owner* owner = (Opaque_140ba4350_owner*)(self->unk48)->unk10;  // src: GUESS (low)
+    Opaque_140ba4350_owner* owner = (Opaque_140ba4350_owner*)(self->worldHolder)->unk10;  // src: GUESS (low)
     hkpWorld_removeWorldPostSimulationListener(owner, &this->sinks.capacity);
     sub_140ba4820(owner);
     int registerCount = (this->pendingRegisters.capacity);  // src: GUESS (medium)
@@ -1624,7 +1624,7 @@ void BShkbAnimationGraph::SetGraphVariableInt() {
     if (unregisterCount > 0) {
         long long entryOffset = 0;  // src: GUESS (low)
         do {
-            hkReferencedObject_RemoveReference(*(RefObj**)(entryOffset + self->unk38 + 8));
+            hkReferencedObject_RemoveReference(*(RefObj**)(entryOffset + self->unregisterEntries + 8));
             entryOffset += 0x18;
             --unregisterCount;
         } while (unregisterCount);
@@ -1658,7 +1658,7 @@ BShkbAnimationGraph* BShkbAnimationGraph::Construct(TESObjectREFR* parent /* src
     hkbCharacter_ctor_d72f0((char*)&self->characterInstance);
     new ((char*)&self->boneNodes) Slot;
     new ((char*)&self->fadeControllers) Slot;
-    new ((char*)&self->unk190) Slot;
+    new ((char*)&self->boneDetailLevels) Slot;
     new ((char*)&self->unk1A8) DSlot(0x80000000u);
     new ((char*)&self->stateTags) DSlot2(0x80000000u);
     self->projectName = 0;
@@ -1671,7 +1671,7 @@ BShkbAnimationGraph* BShkbAnimationGraph::Construct(TESObjectREFR* parent /* src
     self->unk228 = 0;
     self->interpolationAmounts = 0;
     self->physicsWorld = 0;
-    self->unk240 = 0;
+    self->poseBoneCount = 0;
     self->numAnimBones = 0;
     self->unk246 = 0;
     self->unk247 = flag;
@@ -2248,7 +2248,7 @@ void BShkbAnimationGraph::SetRagdollConstraintsFromBhkConstraints() {
         if (lookupCount <= 0)
             continue;
         void** cursor = lookup->arr10;  // src: GUESS (low)
-        Opaque_140bd3d20_target* target = (Opaque_140bd3d20_target*)elemPtr->unk00;  // src: GUESS (low)
+        Opaque_140bd3d20_target* target = (Opaque_140bd3d20_target*)elemPtr->rigidBody;  // src: GUESS (low)
         while (*cursor != target) {
             ++idx1;
             ++scanCount;
@@ -2284,13 +2284,13 @@ void BShkbAnimationGraph::SetRagdollConstraintsFromBhkConstraints() {
         Struct_140bd3d20_elem* elem = (Struct_140bd3d20_elem*)base->arr10[i];  // src: GUESS (low)
         if (!elem)
             continue;
-        Struct_140bd3d20_sub* sub = elem->unk18;  // src: GUESS (low)
+        Struct_140bd3d20_sub* sub = elem->constraintOwner;  // src: GUESS (low)
         if (!sub || !curItem)
             continue;
 
         uint32_t subCount = sub->subCount;  // src: GUESS (low)
         for (uint32_t j = 0; j < subCount; ++j) {
-            void** child = ((void***)sub->unk28)[j];  // src: GUESS (low)
+            void** child = ((void***)sub->constraints)[j];  // src: GUESS (low)
             if (!child)
                 continue;
 
@@ -2562,7 +2562,7 @@ void BShkbAnimationGraph::ToggleConstraints(bool disable /* src: COMMONLIB (vtab
     }
     this->characterInstance.unk50 = constraintData;
 
-    Struct_140bd36a0_cur0* constraintInfo = constraintData->unk28;  // src: GUESS (low)
+    Struct_140bd36a0_cur0* constraintInfo = constraintData->ragdoll;  // src: GUESS (low)
     char* constraintLink = (char*)constraintInfo->unk10;  // src: GUESS (low)
     if (constraintLink) {
         hkReferencedObject_AddReference(constraintLink);
@@ -2584,14 +2584,14 @@ void BShkbAnimationGraph::ToggleConstraints(bool disable /* src: COMMONLIB (vtab
         int64_t entryOffset = 0;  // src: GUESS (medium)
         do {
             char* entries = (char*)newSkeleton->bones.data;  // src: GUESS (medium)
-            if (*(char*)&((Struct_140bd4cb0_entries*)((char*)entries + entryOffset))->unk08 == 0) {
+            if (*(char*)&((Struct_140bd4cb0_entries*)((char*)entries + entryOffset))->isLocked == 0) {
                 char* boneMap = (char*)ragdoll->boneToRigidBodyMap.data;  // src: GUESS (medium)
                 int64_t boneIndex = *(int*)(boneMap + idxOffset);  // src: GUESS (medium)
                 if ((int)boneIndex - 1 >= 0) {
                     char* constraintArray = (char*)ragdoll->constraints.data;  // src: GUESS (medium)
                     Struct_140bd4cb0_constraintInstance* constraintInstance = (Struct_140bd4cb0_constraintInstance*)((char**)constraintArray)[boneIndex - 1];  // src: GUESS (medium)
                     if (constraintInstance) {
-                        bhkConstraint* constraintHandle = (bhkConstraint*)constraintInstance->unk58;  // src: GUESS (medium)
+                        bhkConstraint* constraintHandle = (bhkConstraint*)constraintInstance->constraintWrapper;  // src: GUESS (medium)
                         if (constraintHandle) {
                             guard = LockGuard_140bd4cb0((char*)sub_140bdc7a0(ragdoll));
                             sub_141091af0(constraintHandle, disable);
@@ -3252,7 +3252,7 @@ void BShkbAnimationGraph::SetMotionType_140bd3fe0(int motionKind /* src: GUESS (
                 (*(void(__fastcall**)(char*, int, __int64, __int64))(*(char**)matchedObj + 0x170))(
                     (char*)matchedObj, motionKind, 0, 0);
                 if (!ok)
-                    matchedObj->unk18 |= 0x40;
+                    matchedObj->flags |= 0x40;
                 (*(void(__fastcall**)(char*))(*(char**)matchedObj + 0x158))((char*)matchedObj);
 
                 {
@@ -3268,7 +3268,7 @@ void BShkbAnimationGraph::SetMotionType_140bd3fe0(int motionKind /* src: GUESS (
                 int flagVal2 = *(unsigned char*)(arr.data[i] + 0x160);
                 if (IsDynamicMotionType(&flagVal2)) {
                     Struct_140bd3fe0_ent* ent = (Struct_140bd3fe0_ent*)arr.data[i];
-                    __m128 v = _mm_loadu_ps(&ent->unk230);
+                    __m128 v = _mm_loadu_ps(&ent->linearVelocity);
                     __m128 v2 = _mm_mul_ps(v, v);
                     __m128 y = _mm_shuffle_ps(v2, v2, 0x55);
                     __m128 xy = _mm_add_ss(y, v2);
@@ -3277,7 +3277,7 @@ void BShkbAnimationGraph::SetMotionType_140bd3fe0(int motionKind /* src: GUESS (
                     if (_mm_comilt_ss(lenSq, _mm_load_ss(&g_BShkbAnimationGraph_SetMotionType_float))) {
                         __m128 newVel = _mm_add_ps(v, g_BShkbAnimationGraph_SetMotionType_vector);
                         ((void (*)(hkpRigidBody_140bd3fe0* self))hkpEntity_Activate)((hkpRigidBody_140bd3fe0*)ent);
-                        char* motion = (char*)&ent->unk150;
+                        char* motion = (char*)&ent->motion;
                         (*(void(__fastcall**)(char*, __m128*))(*(char**)motion + 0x80))(motion, &newVel);
                     }
                 }

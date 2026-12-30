@@ -7,9 +7,9 @@ namespace {
 // Struct_140cf8ac0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cf8ac0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* movieRoot;                        // 08  src: GUESS (medium)
+    void* environment;                        // 10  src: GUESS (medium)
+    void* visitor;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf8ac0_a1) == 0x20, "Struct_140cf8ac0_a1 layout");
 }
@@ -30,11 +30,11 @@ extern "C" char sub_140cf8ac0(Struct_140cf8ac0_a1* self, long long** namePtr, ch
 extern "C" char sub_140cf8ac0(Struct_140cf8ac0_a1* self /* src: GUESS (medium) */, long long** namePtr /* src: GUESS (medium) */, char* source /* src: GUESS (medium) */) {
     Out o;
     o.v = 0;
-    void* p = self->unk10;
-    void* q = self->unk08;
+    void* p = self->environment;
+    void* q = self->movieRoot;
     o.f = 0;
     GFxMovieRoot_ASValue2GFxValue(q, p, source, &o);
-    void* obj = self->unk18;
+    void* obj = self->visitor;
     (*(void (**)(void*, long long, Out*))(*(char**)obj + 8))(obj, **namePtr, &o);
     unsigned int result = o.f >> 6;
     if (o.f & 0x40)

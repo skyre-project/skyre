@@ -20,7 +20,7 @@ namespace {
 struct Struct_14135abf0_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x23020];
-    char* unk23028;  // 23028
+    char* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135abf0_a1) == 0x23030, "Struct_14135abf0_a1 layout");
 }
@@ -144,7 +144,7 @@ extern "C" long long sub_14135abf0(Struct_14135abf0_a1* self /* src: GUESS (medi
 
     {
         Record rec(response->status, response->code, buf);
-        Struct_14134ee40* dst = (Struct_14134ee40*)self->unk23028;
+        Struct_14134ee40* dst = (Struct_14134ee40*)self->callback;
         dst->httpStatus = rec.a;
         dst->errorCode = rec.b;
 

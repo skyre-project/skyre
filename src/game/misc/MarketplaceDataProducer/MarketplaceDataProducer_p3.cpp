@@ -117,7 +117,7 @@ static_assert(sizeof(Struct_140594480_obj) == 0x3C, "Struct_140594480_obj layout
 namespace {
 // Struct_140594480_pair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140594480_pair {
-    Struct_140594480_obj* unk00;        // 00
+    Struct_140594480_obj* result;        // 00  src: GUESS (low)
     long long refBlock;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140594480_pair) == 0x10, "Struct_140594480_pair layout");
@@ -269,7 +269,7 @@ bool MarketplaceDataProducer::sub_140593a00(void* refs__p) {
 __int64 MarketplaceDataProducer::sub_140594480(unsigned int flags /* src: GUESS (low) */, void* pair__p, char flag /* src: GUESS (low) */) {
     SKD_FN(140594480);
     Struct_140594480_pair* pair /* src: GUESS (low) */ = (Struct_140594480_pair*)pair__p;
-    Struct_140594480_obj* obj = pair->unk00;  // src: GUESS (medium) first element of pair, object with type tag at +0x18
+    Struct_140594480_obj* obj = pair->result;  // src: GUESS (medium) first element of pair, object with type tag at +0x18
     int typeTag = obj->typeTag;  // src: GUESS (medium) type tag read from object
     unsigned char isFlagged;  // src: GUESS (medium) boolean result of tag lookup
     switch (typeTag) {

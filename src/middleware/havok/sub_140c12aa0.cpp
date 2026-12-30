@@ -17,7 +17,7 @@ namespace {
 // Struct_140c12aa0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c12aa0_a1 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c12aa0_a1) == 0xC, "Struct_140c12aa0_a1 layout");
 }
@@ -60,7 +60,7 @@ extern "C" int sub_140c12aa0(IntArray** indices /* src: GUESS (medium) */, IntAr
     int t = elementsPerGroup->data[maxIdx];
     elementsPerGroup->data[maxIdx] = elementsPerGroup->data[0];
     elementsPerGroup->data[0] = t;
-    for (int k = 0; k < ((Struct_140c12aa0_a1*)indices)->unk08; ++k) {
+    for (int k = 0; k < ((Struct_140c12aa0_a1*)indices)->count; ++k) {
         int* p = (*(IntArray**)indices)->data;
         p[k] = remap[p[k]];
     }

@@ -5,11 +5,11 @@
 namespace {
 // Struct_140e4d700_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e4d700_record {
-    int unk00;  // 00
+    int memSizeAndFlags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x7];
-    unsigned char unk0B;  // 0B
+    unsigned char shortTextLength;  // 0B  src: GUESS (low)
     unsigned char _pad_C[0x14];
-    unsigned int unk20;  // 20
+    unsigned int textLength;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140e4d700_record) == 0x28, "Struct_140e4d700_record layout");
@@ -36,10 +36,10 @@ extern "C" unsigned long long sub_140e4d700(GFxTextDocView* self /* src: GUESS (
         if (outValid)
             *outValid = sub_140e33300(table->data[idx]);
         Struct_140e4d700_record* record = (Struct_140e4d700_record*)table->data[idx];  // src: GUESS (medium)
-        if (record->unk00 >= 0)
-            return record->unk20;
+        if (record->memSizeAndFlags >= 0)
+            return record->textLength;
         else
-            return record->unk0B;
+            return record->shortTextLength;
     } else {
         if (outValid)
             *outValid = false;

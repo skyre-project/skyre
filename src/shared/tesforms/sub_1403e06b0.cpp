@@ -9,7 +9,7 @@ namespace {
 // Struct_1403e06b0_a0: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 4 accesses, class not known)
 struct Struct_1403e06b0_a0 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long head;  // 08  src: GUESS (medium)
 };
 }
 
@@ -32,22 +32,22 @@ struct Node {
 }
 
 extern "C" void sub_1403e06b0(u64* list /* src: GUESS (medium) */, DelFn del /* src: GUESS (medium) */, Opaque_1403e06b0_arg* arg /* src: GUESS (medium) */) throw(...) {
-    u64 node = ((Struct_1403e06b0_a0*)list)->unk08;  // src: GUESS (medium)
+    u64 node = ((Struct_1403e06b0_a0*)list)->head;  // src: GUESS (medium)
     if (node != 0) {
         do {
             u64* link = (u64*)(node + 8);  // src: GUESS (high)
             node = *link;
             *link = 0;
             if (del != 0) {
-                del((void*)((Struct_1403e06b0_a0*)list)->unk08, arg);
+                del((void*)((Struct_1403e06b0_a0*)list)->head, arg);
             } else {
-                Node* n = (Node*)((Struct_1403e06b0_a0*)list)->unk08;  // src: GUESS (medium)
+                Node* n = (Node*)((Struct_1403e06b0_a0*)list)->head;  // src: GUESS (medium)
                 if (n) {
                     n->~Node();
                     Node::operator delete(n);
                 }
             }
-            ((Struct_1403e06b0_a0*)list)->unk08 = node;
+            ((Struct_1403e06b0_a0*)list)->head = node;
         } while (node != 0);
         *list = 0;
     } else {

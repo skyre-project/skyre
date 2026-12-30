@@ -7,8 +7,8 @@ namespace {
 // Struct_1410509e0_cs: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410509e0_cs {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x100];         // 28  src: SHAPE (embedded object: address only)
-    int unk128;                         // 128
+    unsigned char threadEntries[0x100];         // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int threadCount;                         // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410509e0_cs) == 0x12C, "Struct_1410509e0_cs layout");
 }
@@ -31,13 +31,13 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void sub_1410509e0(LPCRITICAL_SECTION cs) {
     EnterCriticalSection(cs);
     if (g_pbhkMemorySystem != 0) {
-        Struct_1410509e0_e* e = (Struct_1410509e0_e*)((Struct_1410509e0_cs*)cs)->unk28;
+        Struct_1410509e0_e* e = (Struct_1410509e0_e*)((Struct_1410509e0_cs*)cs)->threadEntries;
         int i = 0;
-        if (((Struct_1410509e0_cs*)cs)->unk128 > 0) {
+        if (((Struct_1410509e0_cs*)cs)->threadCount > 0) {
             while (GetCurrentThreadId() != *(unsigned*)e) {
                 ++i;
                 ++e;
-                if (i >= ((Struct_1410509e0_cs*)cs)->unk128)
+                if (i >= ((Struct_1410509e0_cs*)cs)->threadCount)
                     goto LABEL_8;
             }
             HavokThread_QuitMemory(e->threadMem);

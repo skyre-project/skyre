@@ -11,7 +11,7 @@ namespace {
 // Struct_140fc2bb0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc2bb0_entry {
     unsigned char _pad_0[0x60];
-    unsigned char unk60;  // 60
+    unsigned char shouldExit;  // 60  src: GUESS (medium)
     unsigned char _pad_61[0x7];
 };
 static_assert(sizeof(Struct_140fc2bb0_entry) == 0x68, "Struct_140fc2bb0_entry layout");
@@ -21,8 +21,8 @@ namespace {
 // Struct_140fc2bb0_entryAgain: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc2bb0_entryAgain {
     unsigned char _pad_0[0x50];
-    unsigned long long unk50;           // 50
-    unsigned long long unk58;           // 58
+    unsigned long long wakeEvent;           // 50  src: GUESS (medium)
+    unsigned long long semaphore;           // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc2bb0_entryAgain) == 0x60, "Struct_140fc2bb0_entryAgain layout");
 }
@@ -36,10 +36,10 @@ void BSTaskManager::Shutdown() {
     SKD_FN(140fc2bb0);
     for (unsigned i = 0; i < this->workerThreadCount; ++i) {  // src: GUESS (high)
         Struct_140fc2bb0_entry* entry = (Struct_140fc2bb0_entry*)((char**)this->workerThreads)[i];  // src: GUESS (medium)
-        entry->unk60 = 1;
+        entry->shouldExit = 1;
         Struct_140fc2bb0_entryAgain* entryAgain = (Struct_140fc2bb0_entryAgain*)((char**)this->workerThreads)[i];  // src: GUESS (low)
-        SetEvent((HANDLE)entryAgain->unk50);
-        ReleaseSemaphore((HANDLE)entryAgain->unk58, 1, nullptr);
+        SetEvent((HANDLE)entryAgain->wakeEvent);
+        ReleaseSemaphore((HANDLE)entryAgain->semaphore, 1, nullptr);
         BSThread_Close(((char**)this->workerThreads)[i]);  // src: GUESS (low)
     }
 }

@@ -13,7 +13,7 @@ namespace {
 // Struct_140c00b30_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c00b30_data {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c00b30_data) == 0xC, "Struct_140c00b30_data layout");
 }
@@ -24,14 +24,14 @@ struct Opaque_140c00b30_a1;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" unsigned __int64 sub_140c00b30(Opaque_140c00b30_a1* builder /* src: GUESS (medium) */, Struct_140c00b30_data* data /* name src: FO4_PDB */) {
     unsigned __int64 result = hkaQuantizedAnimationBuilder_align_005d0(builder, 4);
     int i = 0;
-    if (data->unk08 > 0) {
+    if (data->count > 0) {
         __int64 off = 0;
         do {
             float v = ((Struct_140c00b30_data_b*)((char*)(*(char**)data) + off))->unk04 * 0.000015259022f;
             sub_140c00760(builder, (char*)&v);
             ++i;
             off += 0xC;
-        } while (i < data->unk08);
+        } while (i < data->count);
     }
     return result;
 }

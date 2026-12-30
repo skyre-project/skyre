@@ -45,7 +45,7 @@ namespace {
 // Struct_14089af30_unk120: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14089af30_unk120 {
     unsigned char _pad_0[0x40];
-    unsigned int unk40;  // 40
+    unsigned int flags;  // 40  src: GUESS (low)
 };
 }
 namespace {
@@ -296,7 +296,7 @@ namespace {
 // Struct_14089af30_unk50: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14089af30_unk50 {
     unsigned char _pad_0[0x120];
-    char* unk120;  // 120
+    char* searchNode;  // 120  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14089af30_unk50) == 0x128, "Struct_14089af30_unk50 layout");
 }
@@ -305,7 +305,7 @@ struct Opaque_14089af30_query;
 namespace {
 // Struct_14089af30_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14089af30_node {
-    unsigned int unk00;                 // 00
+    unsigned int key;                 // 00  src: GUESS (medium)
     unsigned char count;                // 04  src: GUESS (low)
     unsigned char _pad_5[0x3];
     void* next;  // 08  src: GUESS (medium)
@@ -472,7 +472,7 @@ namespace {
 // Struct_1408e44b0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e44b0_refObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408e44b0_refObj) == 0x10, "Struct_1408e44b0_refObj layout");
@@ -1131,7 +1131,7 @@ float CombatPathingSearchPolicyFlank::CalculateCost(void* query__p, Struct_1404e
     Opaque_14089af30_query* query /* src: GUESS (low) */ = (Opaque_14089af30_query*)query__p;
     float baseScore = CombatPathingSearchPolicyStandard_CalculateCost(self, query, point);  // src: GUESS (medium)
     float score = baseScore;  // src: GUESS (medium)
-    unsigned flags = *(unsigned*)&((Struct_14089af30_unk120*)(((Struct_14089af30_unk50*)self->search)->unk120))->unk40 & 0xF;  // src: GUESS (medium)
+    unsigned flags = *(unsigned*)&((Struct_14089af30_unk120*)(((Struct_14089af30_unk50*)self->search)->searchNode))->flags & 0xF;  // src: GUESS (medium)
     if (flags >> 1) {
         float halfCount = (float)(long long)(((flags >> 1) + 1) >> 1);  // src: GUESS (low)
         score = baseScore * (halfCount * fCombatFlankingDirectionOffsetCostMult);
@@ -1147,7 +1147,7 @@ float CombatPathingSearchPolicyFlank::CalculateCost(void* query__p, Struct_1404e
         unsigned bucketIndex = (self->flags - 1) & hash;  // src: GUESS (medium)
         Struct_14089af30_node* node = &((Struct_14089af30_node*)buckets)[(unsigned long long)bucketIndex];  // src: GUESS (medium)
         if (node->next) {
-            while (node->unk00 != key) {
+            while (node->key != key) {
                 node = (Struct_14089af30_node*)node->next;
                 if ((char*)node == (char*)self->locationCountSentinel)
                     return score;  // src: GUESS (low)
@@ -1435,7 +1435,7 @@ void CombatPathingSearchPolicyFlank::SaveGame_1408e44b0(BGSSaveGameBuffer* buf /
     Guard guard((char*)buf);  // src: GUESS (low)
     Struct_1408e44b0_refObj* refObj = (Struct_1408e44b0_refObj*)src->unk00;  // src: GUESS (medium)
     if (refObj)
-        _InterlockedIncrement((volatile long*)&refObj->unk08);
+        _InterlockedIncrement((volatile long*)&refObj->refCount);
     // Guard vtable slot 0x60 (slot 12) takes the object pointer by address.
     (*(void (**)(void*, void*))(*(char**)guard.v + 0x60))(guard.v, &refObj);
     ((F5)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &src->unk08[0], 1u, 1u, 0u);
@@ -1443,7 +1443,7 @@ void CombatPathingSearchPolicyFlank::SaveGame_1408e44b0(BGSSaveGameBuffer* buf /
     ((F5)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &src->unk0A[0], 1u, 1u, 0u);
     ((F5)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &src->unk0B[0], 1u, 1u, 0u);
     // Drop our ref; if it was the last one, call the object's vtable slot 0 (destructor).
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
+    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
 }
 

@@ -19,7 +19,7 @@ namespace {
 struct Struct_141554f90_refObj {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141554f90_refObj) == 0xC, "Struct_141554f90_refObj layout");
 }
@@ -61,8 +61,8 @@ struct GlobalTable {
 namespace {
 // Struct_1415550d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415550d0_self {
-    void* unk00;                        // 00
-    long long unk08;                    // 08
+    void* textureRef;                        // 00  src: GUESS (medium)
+    long long renderTarget;                    // 08  src: GUESS (medium)
     long long unk10;                    // 10
 };
 static_assert(sizeof(Struct_1415550d0_self) == 0x18, "Struct_1415550d0_self layout");
@@ -94,7 +94,7 @@ unsigned long long ImageSpaceTexture::SetTextureDepthBuffer(unsigned value /* sr
     volatile Struct_141554f90_refObj* refObj = (Struct_141554f90_refObj*)self->texture;  // src: GUESS (medium) refcounted object at +0
     if (refObj) {
         self->texture = 0;
-        result = (unsigned)_InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1);
+        result = (unsigned)_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);
         // Last reference dropped: call the object's slot-1 destructor/release.
         if ((int)result == 1)
             result = ((unsigned long long (*)(volatile long*))(*(const NiRefObject_vtbl**)&refObj->unk00)->DeleteThis)(&refObj->unk00);
@@ -127,13 +127,13 @@ void ImageSpaceTexture::GetDimensions(int* outFirst /* src: GUESS (medium) */, i
 void ImageSpaceTexture::ClearTexture() {
     SKD_FN(1415550d0);
     Struct_1415550d0_self* self = (Struct_1415550d0_self*)this;  // src: GUESS (high)
-    volatile long* refObj = (volatile long*)self->unk00;  // src: GUESS (high)
+    volatile long* refObj = (volatile long*)self->textureRef;  // src: GUESS (high)
     if (refObj) {
-        self->unk00 = 0;
+        self->textureRef = 0;
         // Atomic decrement of the refcount at refObj + 8 bytes; the last release calls the object's slot-1 destructor.
         if (_InterlockedExchangeAdd(refObj + 2, -1) == 1)
             ((NiRefObject*)refObj)->DeleteThis();
     }
-    self->unk08 = -1;
+    self->renderTarget = -1;
     self->unk10 = 0;
 }

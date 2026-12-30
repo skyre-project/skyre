@@ -6,7 +6,7 @@ namespace {
 // Struct_140242bf0_mgrA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140242bf0_mgrA {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x8];  // D0  src: SHAPE (embedded object: address only)
+    unsigned char entryDatabase[0x8];  // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140242bf0_mgrA) == 0xD8, "Struct_140242bf0_mgrA layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_140242bf0_mgrB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140242bf0_mgrB {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x8];  // D0  src: SHAPE (embedded object: address only)
+    unsigned char entryDatabase[0x8];  // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140242bf0_mgrB) == 0xD8, "Struct_140242bf0_mgrB layout");
 }
@@ -62,8 +62,8 @@ extern "C" int sub_140242bf0(void* name /* src: GUESS (medium) */, Opaque_140242
         key.v = keyVal;
         out = 0;
         int innerResult = 1;  // src: GUESS (low)
-        if (BSResource_GlobalTree_GetOrLoadEntry(&mgrA->unkD0, &key, &out, 0)) {
-            innerResult = BSIStream_ProcessJob(&mgrA->unkD0, 0, out, arg, dispatchTmp);
+        if (BSResource_GlobalTree_GetOrLoadEntry(&mgrA->entryDatabase, &key, &out, 0)) {
+            innerResult = BSIStream_ProcessJob(&mgrA->entryDatabase, 0, out, arg, dispatchTmp);
         }
         if (innerResult != 1) return innerResult;
     }
@@ -73,8 +73,8 @@ extern "C" int sub_140242bf0(void* name /* src: GUESS (medium) */, Opaque_140242
     Struct_140242bf0_mgrB* mgrB = (Struct_140242bf0_mgrB*)BSResource_EntryDB_LipSynchAnim_pInstance;  // src: GUESS (medium) manager instance
     key2.v = keyVal2;
     out = 0;
-    if (BSResource_GlobalTree_GetOrLoadEntry(&mgrB->unkD0, &key2, &out, 0)) {
-        result = BSIStream_ProcessJob(&mgrB->unkD0, 0, out, arg, dispatchTmp);
+    if (BSResource_GlobalTree_GetOrLoadEntry(&mgrB->entryDatabase, &key2, &out, 0)) {
+        result = BSIStream_ProcessJob(&mgrB->entryDatabase, 0, out, arg, dispatchTmp);
     }
     return result;
 }

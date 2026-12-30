@@ -7,7 +7,7 @@ namespace {
 // Struct_1411b83e0_newRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411b83e0_newRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b83e0_newRef) == 0x10, "Struct_1411b83e0_newRef layout");
 }
@@ -25,9 +25,9 @@ struct Opaque_1411b83e0_newRef;
 namespace {
 // Struct_1411b83e0_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b83e0_holder {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1411b83e0_holder) == 0x18, "Struct_1411b83e0_holder layout");
@@ -50,7 +50,7 @@ void BSPathingLocation::SetupData(unsigned* arLocation /* name src: FO4_PDB */, 
     void* oldRef = (*(void**)&((BSPathingLocation*)dstRecord)->pathingCell);  // src: GUESS (medium)
     if (newRef != oldRef) {
         // add-ref the new object before releasing the old one
-        if (newRef) _InterlockedIncrement((volatile long*)((Struct_1411b83e0_newRef*)newRef)->unk08);
+        if (newRef) _InterlockedIncrement((volatile long*)((Struct_1411b83e0_newRef*)newRef)->refCount);
         (*(void**)&((BSPathingLocation*)dstRecord)->pathingCell) = newRef;
         RelNi(oldRef);
     }
@@ -61,9 +61,9 @@ void BSPathingLocation::SetupData(unsigned* arLocation /* name src: FO4_PDB */, 
         return;
     }
     Struct_1411b83e0_holder* holder = (Struct_1411b83e0_holder*)((void**)(*(long long*)&((BSPathingLocation*)dstRecord)->navMeshes));  // src: GUESS (medium)
-    if (holder != 0 && holder->unk10 == 1) {
+    if (holder != 0 && holder->count == 1) {
         ((BSPathingLocation*)dstRecord)->flags |= 1;
-        Opaque_1411b83e0_firstEntry* firstEntry = (Opaque_1411b83e0_firstEntry*)*(void**)holder->unk00;  // src: GUESS (low)
+        Opaque_1411b83e0_firstEntry* firstEntry = (Opaque_1411b83e0_firstEntry*)*(void**)holder->entries;  // src: GUESS (low)
         ((BSPathingLocation*)dstRecord)->triangle = 0xffff;
         *(void**)&(*(long long*)&((BSPathingLocation*)dstRecord)->navMesh) = firstEntry;
         (*(long long*)&((BSPathingLocation*)dstRecord)->navMeshes) = 0;

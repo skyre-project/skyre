@@ -46,9 +46,9 @@ static_assert(offsetof(Struct_141416c60_state, error) == 0x98, "error");
 struct Struct_141416c60_self {
     void** vtbl;  // 00
     unsigned char _pad_8[0x23020];
-    Struct_141416c60_state* unk23028;  // 23028
+    Struct_141416c60_state* callback;  // 23028  src: GUESS (medium)
 };
-static_assert(offsetof(Struct_141416c60_self, unk23028) == 0x23028, "unk23028");
+static_assert(offsetof(Struct_141416c60_self, callback) == 0x23028, "unk23028");
 static_assert(sizeof(Struct_141416c60_self) == 0x23030, "Struct_141416c60_self layout");
 
 }  // namespace
@@ -129,7 +129,7 @@ extern "C" void sub_141416c60(Struct_141416c60_self* self /* src: GUESS (high) *
     FixedString_Append_8baf0(&error.message, buffer.text, buffer.length);
     ClearText(error.unk218);
 
-    Struct_141416c60_state* state = self->unk23028;
+    Struct_141416c60_state* state = self->callback;
     state->error.status = error.status;
     state->error.errorCode = error.errorCode;
     ClearText(state->error.message);

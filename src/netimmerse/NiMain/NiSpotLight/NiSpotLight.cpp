@@ -16,9 +16,9 @@ namespace {
 // Struct_140f16370_pObject: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f16370_pObject {
     unsigned char _pad_0[0x15C];
-    float unk15C;                       // 15C
-    float unk160;                       // 160
-    float unk164;                       // 164
+    float outerSpotAngle;                       // 15C  src: GUESS (medium)
+    float innerSpotAngle;                       // 160  src: GUESS (medium)
+    float spotExponent;                       // 164  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f16370_pObject) == 0x168, "Struct_140f16370_pObject layout");
 }
@@ -146,11 +146,11 @@ bool NiSpotLight::IsEqual(NiObject* pObject /* name src: FO4_PDB */) {
     SKD_FN(140f16370);
     if (!this->NiPointLight::IsEqual(pObject))
         return false;
-    if (((Struct_140f16370_pObject*)pObject)->unk15C != this->outerSpotAngle)
+    if (((Struct_140f16370_pObject*)pObject)->outerSpotAngle != this->outerSpotAngle)
         return false;
-    if (((Struct_140f16370_pObject*)pObject)->unk164 != this->spotExponent)
+    if (((Struct_140f16370_pObject*)pObject)->spotExponent != this->spotExponent)
         return false;
-    if (((Struct_140f16370_pObject*)pObject)->unk160 != this->innerSpotAngle)
+    if (((Struct_140f16370_pObject*)pObject)->innerSpotAngle != this->innerSpotAngle)
         return false;
     return true;
 }

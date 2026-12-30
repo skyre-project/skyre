@@ -9,8 +9,8 @@ struct GASArraySortFunctor;
 namespace {
 // Struct_140d6a410_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6a410_p {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* previousEntry;                        // 00  src: GUESS (medium)
+    void* nextEntry;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6a410_p) == 0x10, "Struct_140d6a410_p layout");
 }
@@ -100,9 +100,9 @@ extern "C" bool sub_140d6a410(char*** elements /* src: GUESS (medium) */, s64 st
             for (; i < end; ++i) {
                 for (; GASArraySortFunctor_Compare(comparator, (*elements)[k + 1], (*elements)[k]) < 0; --k) {
                     Struct_140d6a410_p* p = (Struct_140d6a410_p*)(*elements + k);
-                    char* t = (char*)p->unk08;
-                    p->unk08 = p->unk00;
-                    p->unk00 = t;
+                    char* t = (char*)p->nextEntry;
+                    p->nextEntry = p->previousEntry;
+                    p->previousEntry = t;
                     if (k == start)
                         break;
                 }

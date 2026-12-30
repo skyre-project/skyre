@@ -9,7 +9,7 @@
 namespace {
 // Struct_140949e40_rep: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140949e40_rep {
-    char unk00;  // 00
+    char text;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_140949e40_rep) == 0x8, "Struct_140949e40_rep layout");
@@ -165,8 +165,8 @@ extern "C" void sub_140949e40(BSStr* textOut /* src: GUESS (low) */, void* tagCo
                 if (capFlag)
                     pos = BSString_GetLength_49ae0(textOut);
                 BSString_Append_497e0(textOut, (const char*)rep);
-                if (capFlag && rep->unk00 && !isupper((const char)rep->unk00)) {
-                    char up = toupper((const char)rep->unk00);
+                if (capFlag && rep->text && !isupper((const char)rep->text)) {
+                    char up = toupper((const char)rep->text);
                     char* d = textOut->data;
                     if (d) {
                         unsigned int curLen = StrLen(textOut);

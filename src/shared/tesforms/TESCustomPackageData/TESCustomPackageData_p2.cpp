@@ -44,20 +44,20 @@ namespace {
 // Struct_14049f880_obj0: a record only this function uses (the mode-0 sub-object); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_14049f880_obj0 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int floatValue;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14049f880_obj0) == 0x18, "Struct_14049f880_obj0 layout");
 // Struct_14049f880_obj1: a record only this function uses (the mode-1 sub-object); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_14049f880_obj1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08  flags
+    unsigned long long flags;  // 08  flags  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14049f880_obj1) == 0x10, "Struct_14049f880_obj1 layout");
 // Struct_14049f880_obj2: a record only this function uses (the mode-2 sub-object); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_14049f880_obj2 {
     unsigned char _pad_0[0x10];
-    Opaque_14049f880_wrapper* unk10;  // 10
+    Opaque_14049f880_wrapper* location;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14049f880_obj2) == 0x18, "Struct_14049f880_obj2 layout");
 }
@@ -100,14 +100,14 @@ long long TESCustomPackageData::InitWaitForDialoguePackageData() {
     SKD_FN(14049f880);
     Struct_14049f880_obj0* obj0 = (Struct_14049f880_obj0*)sub_1404508f0(kPackageDataFloatTypeName);  // src: GUESS (medium) (first sub-object, mode 0)
     Opaque_14049f880_wrapper* wrapper = 0;  // src: GUESS (low) (handle built from a 0x18 allocation)
-    obj0->unk10 = 0;
+    obj0->floatValue = 0;
     Struct_14049f880_obj1* obj1 = (Struct_14049f880_obj1*)sub_1404508f0(kPackageDataBoolTypeName);  // src: GUESS (medium) (second sub-object, mode 1)
-    obj1->unk08 |= 2;
+    obj1->flags |= 2;
     Struct_14049f880_obj2* obj2 = (Struct_14049f880_obj2*)sub_1404508f0(kPackageDataLocationTypeName);  // src: GUESS (medium) (third sub-object, mode 2)
     Struct_14049f880_obj2* obj2Arg = obj2;  // src: GUESS (low) (mode-2 argument, falls back to a sentinel)
     Opaque_14049f880_wrapper** slot;  // src: GUESS (low) (field inside obj2 that receives the wrapper)
     if (obj2) {
-        slot = &obj2->unk10;
+        slot = &obj2->location;
     } else {
         slot = (Opaque_14049f880_wrapper**)0x18;  // retail null-adjusted sentinel
         obj2Arg = (Struct_14049f880_obj2*)8;

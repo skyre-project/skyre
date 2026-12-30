@@ -378,8 +378,8 @@ namespace {
 // Struct_1406f2910_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406f2910_ref {
     unsigned char _pad_0[0x20];
-    Struct_1406f2910_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1406f2910_unk20* handleRefObject;      // 20  src: GUESS (low)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406f2910_ref) == 0x30, "Struct_1406f2910_ref layout");
 }
@@ -1874,9 +1874,9 @@ unsigned char AIProcess::PerformInstantInteractionAnimationIfQueued(Actor* targe
         }
         if (ref2) {
             // drop the reference taken by sub_14017ebe0; release when the count hits a 0x400 boundary
-            long prevCount = _InterlockedExchangeAdd((volatile long*)&ref2->unk28, -1);  // src: GUESS (medium)
+            long prevCount = _InterlockedExchangeAdd((volatile long*)&ref2->refCount, -1);  // src: GUESS (medium)
             if (((prevCount - 1) & 0x3ff) == 0)
-                ((NiRefObject*)&ref2->unk20)->DeleteThis();
+                ((NiRefObject*)&ref2->handleRefObject)->DeleteThis();
         }
     }
     return handled;  // src: GUESS (low)

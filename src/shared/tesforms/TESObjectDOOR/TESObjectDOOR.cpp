@@ -447,7 +447,7 @@ namespace {
 // Struct_140284040_camera: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140284040_camera {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char position[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140284040_camera) == 0xA8, "Struct_140284040_camera layout");
 }
@@ -455,7 +455,7 @@ namespace {
 // Struct_140284040_ret: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140284040_ret {
     unsigned char _pad_0[0xA0];
-    char* unkA0;  // A0
+    char* menuSound;  // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140284040_ret) == 0xA8, "Struct_140284040_ret layout");
 }
@@ -463,7 +463,7 @@ namespace {
 // Struct_140284040_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140284040_ctx {
     unsigned char _pad_0[0x40];
-    long long unk40;  // 40
+    long long baseObject;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140284040_ctx) == 0x48, "Struct_140284040_ctx layout");
 }
@@ -507,7 +507,7 @@ namespace {
 // Struct_1402846b0_DAT_1431a5690: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402846b0_DAT_1431a5690 {
     unsigned char _pad_0[0x120];
-    unsigned int unk120;  // 120
+    unsigned int enabledControls;  // 120  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402846b0_DAT_1431a5690) == 0x124, "Struct_1402846b0_DAT_1431a5690 layout");
 }
@@ -515,7 +515,7 @@ namespace {
 // Struct_1402846b0_payload: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402846b0_payload {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int outFlags;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -1421,8 +1421,8 @@ long long TESObjectDOOR::DoorTeleportPlayerArrivalCallback(void* ctx__p) {
     ret = Actor_WarpTo(g_pPlayer, pos, angleZ, angleX, cell, worldSpace, 0);  // src: GUESS (low)
     if (ctx) {
         TESObjectDOOR_PlayerPullFollower();
-        ret = ctx->unk40;
-        BGSSoundDescriptorForm* menuSound = (BGSSoundDescriptorForm*)((Struct_140284040_ret*)ret)->unkA0;  // src: GUESS (medium) passed to PlayMenuSound
+        ret = ctx->baseObject;
+        BGSSoundDescriptorForm* menuSound = (BGSSoundDescriptorForm*)((Struct_140284040_ret*)ret)->menuSound;  // src: GUESS (medium) passed to PlayMenuSound
         if (menuSound)
             ((void (*)(BGSSoundDescriptorForm* menuSound /* src: GUESS (medium) */))UIUtils_PlayMenuSound_92170)(menuSound);
     }
@@ -1435,7 +1435,7 @@ long long TESObjectDOOR::DoorTeleportPlayerArrivalCallback(void* ctx__p) {
                 Struct_140284040_camera* camera = (Struct_140284040_camera*)*(char**)&Main_spWorldRoot->camera;
                 TESWorldSpace* worldSpaceRef = g_pPlayer->GetWorldSpace();  // src: GUESS (low)
                 BGSTerrainManager* handle = TESWorldSpace_GetTerrainManager(worldSpaceRef);  // src: GUESS (low)
-                ret = BGSTerrainManager_Update(handle, &camera->unkA0, &updateFlag);  // src: GUESS (low)
+                ret = BGSTerrainManager_Update(handle, &camera->position, &updateFlag);  // src: GUESS (low)
                 goto LABEL_11;
             }
             if ((((char*)cell)[0x40] & 1) == 0)
@@ -1578,7 +1578,7 @@ long long TESObjectDOOR::AutoDoorCallback(BSFadeNode* refHandle /* src: GUESS (l
                         if (process) {
                             if (process->GetFadeState() != 4) {
                                 if (PlayerControls_IsActivateDisabled(PlayerControls_pInstance) ||
-                                    (((Struct_1402846b0_DAT_1431a5690*)ControlMap_pInstance)->unk120 & 0x40) == 0) {
+                                    (((Struct_1402846b0_DAT_1431a5690*)ControlMap_pInstance)->enabledControls & 0x40) == 0) {
                                     if (((*(unsigned char*)&g_pPlayer->playerFlags.goToJailQueued) & 1) == 0) {
                                         if (mode) {
                                             if (forceFlag && mode == 1) {
@@ -1590,7 +1590,7 @@ long long TESObjectDOOR::AutoDoorCallback(BSFadeNode* refHandle /* src: GUESS (l
                                                 char* payloadOrNull = (char*)payload;  // src: GUESS (low)
                                                 dispatchSlots[3] = (char*)payload;
                                                 if (payload) {
-                                                    payload->unk08 = 0;
+                                                    payload->refCount = 0;
                                                     payload->unk00 = AutoDoorFadeCallback_vftable;
                                                     payload->outFlags = outFlags;
                                                 } else {

@@ -19,9 +19,9 @@ struct Struct_140e94b70_a1 {
     unsigned char _pad_0[0x1F8];
     void* verts;  // 1F8  src: GUESS (low)
     unsigned char _pad_200[0xF8];
-    unsigned char unk2F8[0x20];         // 2F8  src: SHAPE (embedded object: address only)
-    unsigned char unk318[0x20];         // 318  src: SHAPE (embedded object: address only)
-    unsigned char unk338[0x8];          // 338  src: SHAPE (embedded object: address only)
+    unsigned char leftChain[0x20];         // 2F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rightChain[0x20];         // 318  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char loop[0x8];          // 338  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e94b70_a1) == 0x340, "Struct_140e94b70_a1 layout");
 }
@@ -68,9 +68,9 @@ inline void AddTriangle(char* self, unsigned a, unsigned b, unsigned c) {
 }
 
 extern "C" void sub_140e94b70(Struct_140e94b70_a1* tessellator /* src: GUESS (medium) */) {
-    Chain* left = (Chain*)&tessellator->unk2F8;
-    Chain* right = (Chain*)&tessellator->unk318;
-    Chain* loop = (Chain*)&tessellator->unk338;
+    Chain* left = (Chain*)&tessellator->leftChain;
+    Chain* right = (Chain*)&tessellator->rightChain;
+    Chain* loop = (Chain*)&tessellator->loop;
 
     unsigned count = 0;
     loop->size = 0;

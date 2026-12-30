@@ -4,10 +4,10 @@
 namespace {
 // Struct_14042a650_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042a650_refObj {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char fileData[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042a650_refObj) == 0x18, "Struct_14042a650_refObj layout");
 }
@@ -22,12 +22,12 @@ extern "C" long long sub_14042a650(volatile long** handle /* src: GUESS (low) */
     volatile Struct_14042a650_refObj* refObj = (Struct_14042a650_refObj*)*handle;  // src: GUESS (medium)
     unsigned prevRefCount;  // src: GUESS (medium)
     if (refObj) {
-        prevRefCount = _InterlockedExchangeAdd(&refObj->unk00, -1);
+        prevRefCount = _InterlockedExchangeAdd(&refObj->refCount, -1);
         if (prevRefCount == 1) {
             // Sub-objects at +0x10 and +0x8 are torn down before the block is freed.
-            FanFgFileDataS_dtor((char*)&refObj->unk10);
-            BSFixedString_Release((clib::BSFixedString*)&refObj->unk08);
-            return ((long long (*)(volatile long*, unsigned))operator_delete_sized)(&refObj->unk00, 0xc8);
+            FanFgFileDataS_dtor((char*)&refObj->fileData);
+            BSFixedString_Release((clib::BSFixedString*)&refObj->name);
+            return ((long long (*)(volatile long*, unsigned))operator_delete_sized)(&refObj->refCount, 0xc8);
         }
     }
     return prevRefCount;  // src: GUESS (low)

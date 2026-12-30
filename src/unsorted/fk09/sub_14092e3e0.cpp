@@ -18,9 +18,9 @@ static_assert(sizeof(Struct_14092e3e0_listState) == 0x14, "Struct_14092e3e0_list
 namespace {
 // Struct_14092e3e0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14092e3e0_arr {
-    void* unk00;  // 00
+    void* objectInterface;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* valueHandle;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14092e3e0_arr) == 0x18, "Struct_14092e3e0_arr layout");
 }
@@ -117,7 +117,7 @@ extern "C" unsigned int sub_14092e3e0(VisitorCtx* self, TESForm* form, __int64 a
         FavoritesMenu_AddItem(self->listState, form, 0);
 
         Struct_14092e3e0_arr* arr = self->arrVal;
-        GFxValue_ObjectInterface_PushBack(arr->unk00, arr->unk10, &entry);
+        GFxValue_ObjectInterface_PushBack(arr->objectInterface, arr->valueHandle, &entry);
     }
     return 1;
 }

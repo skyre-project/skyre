@@ -29,7 +29,7 @@ namespace {
 struct Struct_14044ede0_this {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    unsigned long long name;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044ede0_this) == 0x18, "Struct_14044ede0_this layout");
 }
@@ -172,10 +172,10 @@ void BGSNamedPackageData::LoadPackage_IAITarget(TESFile* file /* src: GUESS (hig
 BGSNamedPackageData* BGSNamedPackageData::DeletingDtor_IAITarget(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14044ede0);
     // clear low bits of the +0x10 field before base cleanup
-    ((Struct_14044ede0_this*)this)->unk10 &= ~3ULL;
+    ((Struct_14044ede0_this*)this)->name &= ~3ULL;
     (*(void**)this) = BGSNamedPackageData_IAITarget_vftable;
     ((Struct_14044ede0_this*)this)->unk08 = BGSNamedPackageData_IAITarget_vftable_IPackageData;
-    BSFixedString_Release((clib::BSFixedString*)(&((Struct_14044ede0_this*)this)->unk10));
+    BSFixedString_Release((clib::BSFixedString*)(&((Struct_14044ede0_this*)this)->name));
     ((Struct_14044ede0_this*)this)->unk08 = IPackageData_vftable;
     (*(void**)this) = IAIWorldLocationHandle_vftable;
     // bit 0 of flags requests freeing the 0x18-byte object

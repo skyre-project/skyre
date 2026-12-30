@@ -46,10 +46,10 @@ namespace {
 // Struct_140419c80_object: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140419c80_object {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x44];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140419c80_object) == 0x78, "Struct_140419c80_object layout");
 }
@@ -374,11 +374,11 @@ BGSLightingTemplate* Sky::GetPreviousRoomLightingTemplate() {
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&this->previousRoom, &resolved);
     Struct_140419c80_object* object = (Struct_140419c80_object*)resolved;  // src: GUESS (medium)
     if (object)
-        result = ExtraDataList_GetRoomLightingTemplate(&object->unk70);
+        result = ExtraDataList_GetRoomLightingTemplate(&object->extraList);
     if (object) {
         // Drop one reference; destroy when the low 10 bits of the count reach zero.
-        NiRefObject* refHolder = (NiRefObject*)&object->unk20;  // src: GUESS (medium)
-        if (((_InterlockedExchangeAdd((volatile long*)&object->unk28, -1) - 1) & 0x3FF) == 0)
+        NiRefObject* refHolder = (NiRefObject*)&object->handleRefObject;  // src: GUESS (medium)
+        if (((_InterlockedExchangeAdd((volatile long*)&object->refCount, -1) - 1) & 0x3FF) == 0)
             ((NiRefObject*)refHolder)->DeleteThis();
     }
     return (BGSLightingTemplate*)result;

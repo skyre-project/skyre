@@ -15,7 +15,7 @@ namespace {
 // Struct_1406e8580_package: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406e8580_package {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x88];          // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x88];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unkF8[0x8];           // F8  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1406e8580_package) == 0x100, "Struct_1406e8580_package layout");
@@ -85,10 +85,10 @@ extern "C" char* sub_1406e8580(AIProcess* self /* src: GUESS (high) */, Struct_1
     BSPointerHandleManagerInterface_GetSmartPointer(&self->target, &handleRef.p);
 
     if (!skipResolve && (!targetRef || targetRef->IsInterruptPackage())) {
-        targetRef = ExtraDataList_GetPackageExtra(&package->unk70);
-        procIndex = ExtraDataList_GetPackageExtraIndex(&package->unk70);
+        targetRef = ExtraDataList_GetPackageExtra(&package->extraList);
+        procIndex = ExtraDataList_GetPackageExtraIndex(&package->extraList);
         int outIndex;  // src: GUESS (low)
-        int* handle = ExtraDataList_GetPackageExtraTarget(&package->unk70, &outIndex);  // src: GUESS (low)
+        int* handle = ExtraDataList_GetPackageExtraTarget(&package->extraList, &outIndex);  // src: GUESS (low)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &handleRef.p);
     }
 

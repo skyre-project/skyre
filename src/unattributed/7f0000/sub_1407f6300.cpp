@@ -10,7 +10,7 @@ namespace {
 // Struct_1407f6300_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407f6300_self {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* light;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f6300_self) == 0x28, "Struct_1407f6300_self layout");
 }
@@ -18,11 +18,11 @@ static_assert(sizeof(Struct_1407f6300_self) == 0x28, "Struct_1407f6300_self layo
 extern "C" ShadowSceneNode* DAT_1420d68b0;
 
 extern "C" void sub_1407f6300(Struct_1407f6300_self* self /* src: GUESS (medium) */) {
-    if (self->unk20) {
-        g_pMainShadowSceneNode->RemoveLight((NiPointLight*)self->unk20);
-        NiRefObject* obj = (NiRefObject*)self->unk20;  // src: GUESS (medium)
+    if (self->light) {
+        g_pMainShadowSceneNode->RemoveLight((NiPointLight*)self->light);
+        NiRefObject* obj = (NiRefObject*)self->light;  // src: GUESS (medium)
         if (obj) {
-            self->unk20 = 0;
+            self->light = 0;
             // refcount at +8; the last release calls the vtable's slot 1 (destructor-like)
             if (_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1)
                 obj->DeleteThis();

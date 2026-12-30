@@ -6,9 +6,9 @@ namespace {
 // Struct_140540dd0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140540dd0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140540dd0_self) == 0x20, "Struct_140540dd0_self layout");
@@ -25,12 +25,12 @@ extern "C" void sub_140540dd0(ScrapArray* arr /* src: GUESS (medium) */) {
     try {
         Struct_140540dd0_self* self = (Struct_140540dd0_self*)arr;  // src: GUESS (medium) same object viewed as raw bytes
         char* subobject;  // src: GUESS (low) subobject at +0x18
-        if (self->unk08) {
+        if (self->entries) {
             BSScrapArrayAllocator_Deallocate(arr);
-            subobject = (char*)&self->unk18;
-            self->unk18 = 0;
+            subobject = (char*)&self->count;
+            self->count = 0;
         } else {
-            subobject = (char*)&self->unk18;
+            subobject = (char*)&self->count;
         }
         BSTArrayBase_dtor_e0ca0(subobject);
     } catch (...) {

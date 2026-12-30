@@ -71,7 +71,7 @@ namespace {
 // Struct_1409794f0_q: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409794f0_q {
     unsigned char _pad_0[0x50];
-    long long unk50;  // 50
+    long long node;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409794f0_q) == 0x58, "Struct_1409794f0_q layout");
 }
@@ -80,7 +80,7 @@ namespace {
 // Struct_1409794f0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409794f0_unk00 {
     unsigned char _pad_0[0x48];
-    int unk48;  // 48
+    int perkNodeIndex;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409794f0_unk00) == 0x4C, "Struct_1409794f0_unk00 layout");
 }
@@ -632,7 +632,7 @@ namespace {
 // Struct_14097bd30_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14097bd30_node {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _refCount;  // 08  src: GUESS (low) (field of NiNode)
 };
 static_assert(sizeof(Struct_14097bd30_node) == 0xC, "Struct_14097bd30_node layout");
 }
@@ -640,7 +640,7 @@ namespace {
 // Struct_14097bd30_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14097bd30_old {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _refCount;  // 08  src: GUESS (low) (field of NiNode)
 };
 static_assert(sizeof(Struct_14097bd30_old) == 0xC, "Struct_14097bd30_old layout");
 }
@@ -648,7 +648,7 @@ namespace {
 // Struct_14097bd30_cam: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14097bd30_cam {
     unsigned char _pad_0[0x184];
-    unsigned int unk184;  // 184
+    unsigned int lodAdjust;  // 184  src: GUESS (low) (field of NiCamera)
 };
 static_assert(sizeof(Struct_14097bd30_cam) == 0x188, "Struct_14097bd30_cam layout");
 }
@@ -910,7 +910,7 @@ void StatsMenu::GetNodeInfo(long long* outSlot /* src: GUESS (medium) */, long l
                 }
             }
         }
-        *outSlot = ((Struct_1409794f0_q*)f.q)->unk50;
+        *outSlot = ((Struct_1409794f0_q*)f.q)->node;
         uint32_t k = this->selectedTree;  // src: GUESS (medium)
         unsigned id = 0xB;  // src: GUESS (low)
         if ((g_StatsMenu_flag)) {
@@ -924,7 +924,7 @@ void StatsMenu::GetNodeInfo(long long* outSlot /* src: GUESS (medium) */, long l
         }
         // perkTree lives at +0x118 of the resolved ActorValueInfo.
         BGSSkillPerkTreeNode* form = ActorValueList_GetActorValueInfo(id)->perkTree;  // src: GUESS (medium)
-        int v = ((Struct_1409794f0_unk00*)recRef->statsNode)->unk48;  // src: GUESS (low)
+        int v = ((Struct_1409794f0_unk00*)recRef->statsNode)->perkNodeIndex;  // src: GUESS (low)
         Query q;  // src: GUESS (low)
         BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor((clib::BSTScatterTable*)&q);
         q.out = 0;
@@ -1238,9 +1238,9 @@ void StatsMenu::SetupCamera() {
     Struct_14097bd30_old* old = (Struct_14097bd30_old*)this->cameraPosition;  // src: GUESS (medium)
     if ((char*)old != (char*)node) {
         if (node)
-            _InterlockedIncrement((volatile long*)&node->unk08);
+            _InterlockedIncrement((volatile long*)&node->_refCount);
         *(char**)&this->cameraPosition = (char*)node;
-        if (old && _InterlockedExchangeAdd((volatile long*)&old->unk08, -1) == 1)
+        if (old && _InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
             ((VDel)vfn(old, 8))((char*)old);
     }
     BSFixedString_Release(&name);
@@ -1389,7 +1389,7 @@ void StatsMenu::SetupCamera() {
             ((VDel)vfn(prev, 8))((char*)prev);
         *(unsigned int*)&this->camera->lodAdjust = 0;
     } else {
-        ((Struct_14097bd30_cam*)cam)->unk184 = 0;
+        ((Struct_14097bd30_cam*)cam)->lodAdjust = 0;
     }
 }
 

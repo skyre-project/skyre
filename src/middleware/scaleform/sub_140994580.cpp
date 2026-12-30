@@ -28,7 +28,7 @@ struct Struct_140994580_v1 {
     int rightScreen;                          // 98  src: GUESS (low)
     int bottomScreen;                          // 9C  src: GUESS (low)
     unsigned char _pad_A0[0x303A8];
-    char* unk30448;  // 30448
+    char* camera;  // 30448  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140994580_v1) == 0x30450, "Struct_140994580_v1 layout");
 }
@@ -47,13 +47,13 @@ extern "C" long long sub_140994580(FxDelegateArgs* self) {
     float inp[2];
     int o1[2];
     int o2[2];
-    char* obj = handler->unk30448;
+    char* obj = handler->camera;
     Struct_140994580_src* src = (Struct_140994580_src*)self->_args;
     inp[0] = *(const double*)&src->startX;
     inp[1] = *(const double*)&src->startY;
     (*(long long (**)(void*, int*, float*, float*))(*(char**)obj + 0x200))(obj, o1, inp, rectValues);
     src = (Struct_140994580_src*)self->_args;
-    obj = handler->unk30448;
+    obj = handler->camera;
     inp[0] = *(const double*)&src->endX;
     inp[1] = *(const double*)&src->endY;
     long long r = (*(long long (**)(void*, int*, float*, float*))(*(char**)obj + 0x200))(obj, o2, inp, rectValues);

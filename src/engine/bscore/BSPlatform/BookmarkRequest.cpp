@@ -9,7 +9,7 @@ namespace {
 // Struct_14135f330_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14135f330_a1_2 {
     unsigned char _pad_0[0x21FB8];
-    unsigned char unk21FB8[0x8];  // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned char jsonWriter[0x8];  // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135f330_a1_2) == 0x21FC0, "Struct_14135f330_a1_2 layout");
 }
@@ -180,7 +180,7 @@ void* BookmarkRequest::Construct_14135f330(void* a2__p, void* a3__p, void* a4__p
     }
     bnet_Request_ctor_d39a0(owner, 10, strArg, 0, 0, 0);
     *(void***)owner = vtbl_141af5fe0;
-    JsonWriter_ctor_ffec0((char*)((Struct_14135f330_a1_2*)owner)->unk21FB8);
+    JsonWriter_ctor_ffec0((char*)((Struct_14135f330_a1_2*)owner)->jsonWriter);
 
     owner->callback = handler->callback;
     owner->callbackDeleter = handler->callbackDeleter;

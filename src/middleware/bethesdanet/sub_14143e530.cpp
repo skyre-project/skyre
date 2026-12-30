@@ -52,9 +52,9 @@ static_assert(sizeof(Struct_14143e530_jsonText) == 0x18, "Struct_14143e530_jsonT
 struct Struct_14143e530_self {
     void** vtbl;  // 00
     unsigned char _pad_8[0x23020];
-    Struct_14143e530_errorRecord* unk23028;  // 23028  // src: GUESS (confidence: medium) (where the error is stored)
+    Struct_14143e530_errorRecord* callback;  // 23028  // src: GUESS (confidence: medium) (where the error is stored); name src: GUESS (medium)
 };
-static_assert(offsetof(Struct_14143e530_self, unk23028) == 0x23028, "unk23028");
+static_assert(offsetof(Struct_14143e530_self, callback) == 0x23028, "unk23028");
 }
 
 extern "C" const Struct_14143e530_jsonText* bnet_HttpResponse_GetErrorMessage(HttpResponse* response, Struct_14143e530_jsonText* result);  // 1413e07b0: bnet::HttpResponse::GetErrorMessage  // src: FO4_PDB
@@ -126,7 +126,7 @@ extern "C" void sub_14143e530(Struct_14143e530_self* self /* src: GUESS (high) *
     info.unk218.length = 0;
     info.unk218.data[0] = 0;
 
-    Struct_14143e530_errorRecord* record = self->unk23028;
+    Struct_14143e530_errorRecord* record = self->callback;
     record->code = info.code;
     record->errorCode = info.errorCode;
     record->message.length = 0;

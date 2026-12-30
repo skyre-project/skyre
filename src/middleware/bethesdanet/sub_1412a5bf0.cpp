@@ -18,7 +18,7 @@ namespace {
 struct Struct_1412a5bf0_self {
     char* entries;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int entryCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1412a5bf0_self) == 0x18, "Struct_1412a5bf0_self layout");
@@ -46,7 +46,7 @@ extern "C" unsigned sub_1412a5bf0(void* owner /* src: GUESS (medium) */, void* a
     unsigned status = 2;
     Struct_1412a5bf0_v3* entries = (Struct_1412a5bf0_v3*)self->entries;
     if (entries) {
-        unsigned long long n = self->unk10;
+        unsigned long long n = self->entryCount;
         if (n) {
             char* p = (char*)&entries->unk18;
             do {
@@ -57,7 +57,7 @@ extern "C" unsigned sub_1412a5bf0(void* owner /* src: GUESS (medium) */, void* a
             } while (n);
         }
         BSTArrayHeapAllocator_Deallocate((void**)self);
-        self->unk10 = 0;
+        self->entryCount = 0;
     }
     char* ga = *(char**)owner;
     if (!ga || !ga[0xa] || !bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser)) {

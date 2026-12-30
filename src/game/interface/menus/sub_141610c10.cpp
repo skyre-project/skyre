@@ -9,7 +9,7 @@ struct Struct_141610c10_self {
     unsigned char _pad_0[0x20];
     float baseValue;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    float unk28;  // 28
+    float rightEdge;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_141610c10_self) == 0x30, "Struct_141610c10_self layout");
@@ -27,16 +27,16 @@ extern "C" long long sub_141610c10(Struct_141610c10_self* self /* src: GUESS (me
     if (sum > *(float*)kFloat_2515) {
         float delta = *(float*)kFloat_2515 - sum;  // src: GUESS (medium)
         float newLo = delta + self->baseValue;  // src: GUESS (medium)
-        float newHi = delta + self->unk28;  // src: GUESS (medium)
+        float newHi = delta + self->rightEdge;  // src: GUESS (medium)
         self->baseValue = newLo;
-        self->unk28 = newHi;
+        self->rightEdge = newHi;
     }
     if (sum < *(float*)kFloat_1325) {
         float delta = *(float*)kFloat_1325 - sum;  // src: GUESS (medium)
         float newLo = delta + self->baseValue;  // src: GUESS (medium)
-        float newHi = delta + self->unk28;  // src: GUESS (medium)
+        float newHi = delta + self->rightEdge;  // src: GUESS (medium)
         self->baseValue = newLo;
-        self->unk28 = newHi;
+        self->rightEdge = newHi;
     }
     return rawValue;  // src: GUESS (low)
 }

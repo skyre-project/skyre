@@ -9,8 +9,8 @@ namespace {
 struct Struct_140d6e9e0_q {
     unsigned char _pad_0[0x8];
     float widthRaw;                        // 08  src: GUESS (low)
-    float unk0C;                        // 0C
-    int unk10;                          // 10
+    float aspectRatio;                        // 0C  src: GUESS (medium)
+    int eyeSeparation;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d6e9e0_q) == 0x18, "Struct_140d6e9e0_q layout");
@@ -22,11 +22,11 @@ extern "C" void sub_140d6e9e0(GRenderer* renderer /* src: GUESS (medium) */, Str
     GRenderer* p = renderer;
     Struct_140d6e9e0_q* q = stereoParams;
     _mm_storeu_ps(&p->S3DParams_DisplayWidthCm, _mm_loadu_ps((float*)q));
-    p->S3DParams_EyeSeparationCm = q->unk10;
+    p->S3DParams_EyeSeparationCm = q->eyeSeparation;
     if (p->S3DParams_DisplayWidthCm == 0.0f) {
         double widthRaw = q->widthRaw;
-        float d = 1.0f / q->unk0C;
-        d = d / q->unk0C;
+        float d = 1.0f / q->aspectRatio;
+        d = d / q->aspectRatio;
         d = d + 1.0f;
         double r = crt_sqrt(d);
         double v = widthRaw / r;

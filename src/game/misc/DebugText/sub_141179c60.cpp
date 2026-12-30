@@ -6,9 +6,9 @@ namespace {
 // Struct_141179c60_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141179c60_entry {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* text;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x10];
-    int unk30;  // 30
+    int textId;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_141179c60_entry) == 0x38, "Struct_141179c60_entry layout");
@@ -40,12 +40,12 @@ extern "C" void sub_141179c60(DebugText* self /* src: GUESS (high) */, int id /*
                         goto LABEL_10;
                 }
                 if (id >= 0) {
-                    if (id == entry->unk30) {
-                        (*(void (**)(void*, void*))(*(char**)self + 0x1C0))(self, entry->unk18);
+                    if (id == entry->textId) {
+                        (*(void (**)(void*, void*))(*(char**)self + 0x1C0))(self, entry->text);
                         return;
                     }
                 } else {
-                    (*(void (**)(void*, void*))(*(char**)self + 0x1C0))(self, entry->unk18);
+                    (*(void (**)(void*, void*))(*(char**)self + 0x1C0))(self, entry->text);
                 }
             }
         }

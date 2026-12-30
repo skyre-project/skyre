@@ -15,7 +15,7 @@ namespace {
 // Struct_140b7ea80_toiEvent: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b7ea80_toiEvent {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* world;  // 10  src: GUESS (medium)
 };
 }
 
@@ -23,8 +23,8 @@ namespace {
 // Struct_140b7e730_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b7e730_a1_2 {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
+    unsigned long long bodyA;           // 20  src: GUESS (medium)
+    unsigned long long bodyB;           // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7e730_a1_2) == 0x30, "Struct_140b7e730_a1_2 layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140b7e580_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b7e580_a1_2 {
     unsigned char _pad_0[0x22];
-    unsigned short unk22;  // 22
+    unsigned short contactPointDelay;  // 22  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7e580_a1_2) == 0x24, "Struct_140b7e580_a1_2 layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_140b7e580_bodyA: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b7e580_bodyA {
     unsigned char _pad_0[0x298];
-    unsigned short unk298;  // 298
+    unsigned short listenerCount;  // 298  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7e580_bodyA) == 0x29A, "Struct_140b7e580_bodyA layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_140b7e580_a5: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b7e580_a5 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long constraintOwner;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7e580_a5) == 0x10, "Struct_140b7e580_a5 layout");
 }
@@ -69,7 +69,7 @@ namespace {
 // Struct_140b7e8c0_a10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b7e8c0_a10 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int propertyFlags;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b7e8c0_a10) == 0x14, "Struct_140b7e8c0_a10 layout");
 }
@@ -78,7 +78,7 @@ namespace {
 // Struct_140b7e8c0_a5: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b7e8c0_a5 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* constraintOwner;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7e8c0_a5) == 0x10, "Struct_140b7e8c0_a5 layout");
 }
@@ -87,7 +87,7 @@ namespace {
 // Struct_140b7ea80_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b7ea80_a2 {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char separatingVelocity[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b7ea80_a2) == 0x8, "Struct_140b7ea80_a2 layout");
 }
@@ -96,7 +96,7 @@ namespace {
 // Struct_140b7e730_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7e730_v3 {
     unsigned char _pad_0[0x298];
-    unsigned short unk298;  // 298
+    unsigned short listenerCount;  // 298  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7e730_v3) == 0x29A, "Struct_140b7e730_v3 layout");
 }
@@ -105,7 +105,7 @@ namespace {
 // Struct_140b7e730_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7e730_v4 {
     unsigned char _pad_0[0x298];
-    unsigned short unk298;  // 298
+    unsigned short listenerCount;  // 298  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7e730_v4) == 0x29A, "Struct_140b7e730_v4 layout");
 }
@@ -156,7 +156,7 @@ namespace {
 // Struct_140b7ea80_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7ea80_v7 {
     unsigned char _pad_0[0x298];
-    short unk298;  // 298
+    short listenerCount;  // 298  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7ea80_v7) == 0x29A, "Struct_140b7ea80_v7 layout");
 }
@@ -165,7 +165,7 @@ namespace {
 // Struct_140b7ea80_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7ea80_v8 {
     unsigned char _pad_0[0x298];
-    short unk298;  // 298
+    short listenerCount;  // 298  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7ea80_v8) == 0x29A, "Struct_140b7ea80_v8 layout");
 }
@@ -203,7 +203,7 @@ namespace {
 // Struct_140b7e8c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b7e8c0_a1 {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
+    void* bodyA;                        // 20  src: GUESS (low)
     void* entity;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b7e8c0_a1) == 0x30, "Struct_140b7e8c0_a1 layout");
@@ -358,23 +358,23 @@ uint64_t hkpReportContactMgr::addContactPointImpl_140b7e580(uint64_t ctxA /* src
     ev.zero58 = 0;
 
     if ((uint32_t)this->type == 0) {
-        ev.delay = ((Struct_140b7e580_a1_2*)a1)->unk22;
+        ev.delay = ((Struct_140b7e580_a1_2*)a1)->contactPointDelay;
     } else {
         ev.delay = 0;
     }
 
     hkpWorldCallbackUtil_fireContactPointAdded(this->world, &ev);
 
-    if (((Struct_140b7e580_bodyA*)bodyA)->unk298 != 0) {
+    if (((Struct_140b7e580_bodyA*)bodyA)->listenerCount != 0) {
         hkpEntityCallbackUtil_fireContactPointAddedInternal(bodyA, &ev);
     }
-    if (((Struct_140b7e580_bodyA*)bodyB)->unk298 != 0) {
+    if (((Struct_140b7e580_bodyA*)bodyB)->listenerCount != 0) {
         hkpEntityCallbackUtil_fireContactPointAddedInternal(bodyB, &ev);
     }
 
     if (ev.status == 1) {
         (*(void (**)(char*, uint64_t, uint64_t))(*(uint64_t*)a1 + 0x28))(
-            (char*)a1, 0, ((Struct_140b7e580_a5*)ownerRec)->unk08);
+            (char*)a1, 0, ((Struct_140b7e580_a5*)ownerRec)->constraintOwner);
         return 0xFFFF;
     }
 
@@ -388,8 +388,8 @@ unsigned __int64 hkpReportContactMgr::removeContactPointImpl_140b7e730(short cpI
     SKD_FN(140b7e730);
     hkpReportContactMgr* reportContactMgr = this;
     CallFrame f;
-    Struct_140b7e730_v3* entity = (Struct_140b7e730_v3*)(((Struct_140b7e730_a1_2*)reportContactMgr)->unk20);
-    Struct_140b7e730_v4* unk28 = (Struct_140b7e730_v4*)(((Struct_140b7e730_a1_2*)reportContactMgr)->unk28);
+    Struct_140b7e730_v3* entity = (Struct_140b7e730_v3*)(((Struct_140b7e730_a1_2*)reportContactMgr)->bodyA);
+    Struct_140b7e730_v4* unk28 = (Struct_140b7e730_v4*)(((Struct_140b7e730_a1_2*)reportContactMgr)->bodyB);
     f.w = cpId;
     f.v11 = (__int64)reportContactMgr;
     __int64 world = (__int64)reportContactMgr->world;
@@ -398,9 +398,9 @@ unsigned __int64 hkpReportContactMgr::removeContactPointImpl_140b7e730(short cpI
     f.z = 0;
     f.v12 = constraintOwner;
     unsigned __int64 result = hkpWorldCallbackUtil_fireContactPointRemoved(world, &f);
-    if (entity->unk298)
+    if (entity->listenerCount)
         result = hkpEntityCallbackUtil_fireContactPointRemovedInternal((__int64)entity, &f);
-    if (unk28->unk298)
+    if (unk28->listenerCount)
         return hkpEntityCallbackUtil_fireContactPointRemovedInternal((__int64)unk28, &f);
     return result;
 }
@@ -450,10 +450,10 @@ int hkpReportContactMgr::addToiImpl_140b7e8c0(void* bodyA /* src: GUESS (medium)
     c.p1 = bodyB;
     c.v17 = 0;
     c.v18 = contactPoint;
-    ((Struct_140b7e8c0_a10*)out)->unk10 = 0x1000000;
+    ((Struct_140b7e8c0_a10*)out)->propertyFlags = 0x1000000;
     c.v21 = *projVel;
     hkpRigidBody* entity = (hkpRigidBody*)self->entity;
-    hkpRigidBody* unk20 = (hkpRigidBody*)self->unk20;
+    hkpRigidBody* unk20 = (hkpRigidBody*)self->bodyA;
     c.v19 = gskCache;
     c.v20 = out;
     c.v23 = self;
@@ -467,7 +467,7 @@ int hkpReportContactMgr::addToiImpl_140b7e8c0(void* bodyA /* src: GUESS (medium)
     if (entity->contactListeners.size != 0)
         hkpEntityCallbackUtil_fireContactPointAddedInternal(entity, &c);
     if (c.v22 == 1) {
-        this->removeToiImpl(((Struct_140b7e8c0_a5*)outputRec)->unk08, out);
+        this->removeToiImpl(((Struct_140b7e8c0_a5*)outputRec)->constraintOwner, out);
     } else {
         *projVel = c.v21;
     }
@@ -515,19 +515,19 @@ unsigned long long hkpReportContactMgr::confirmToi_140b7ea80(unsigned long long*
     b.v15 = toiEvent + 5;
     b.v16 = 0;
     b.v17 = 0;
-    b.v18 = (char*)((Struct_140b7ea80_a2*)toiEvent)->unk04;
+    b.v18 = (char*)((Struct_140b7ea80_a2*)toiEvent)->separatingVelocity;
     b.v19 = &value;
     b.v20 = toiEvent + 9;
     b.v21 = 0;
     b.v22 = 0;
-    result = hkpWorldCallbackUtil_fireContactPointCallback(((Struct_140b7ea80_toiEvent*)toiEvent[2])->unk10, &b);
+    result = hkpWorldCallbackUtil_fireContactPointCallback(((Struct_140b7ea80_toiEvent*)toiEvent[2])->world, &b);
     Struct_140b7ea80_v7* entity = (Struct_140b7ea80_v7*)toiEvent[2];
     b.v9 = 0;
-    if (entity->unk298)
+    if (entity->listenerCount)
         result = hkpEntityCallbackUtil_fireContactPointCallbackInternal(entity, &b);
     Struct_140b7ea80_v8* secondEntity = (Struct_140b7ea80_v8*)toiEvent[3];
     b.v9 = 1;
-    if (secondEntity->unk298)
+    if (secondEntity->listenerCount)
         return hkpEntityCallbackUtil_fireContactPointCallbackInternal(secondEntity, &b);
     return result;
 }

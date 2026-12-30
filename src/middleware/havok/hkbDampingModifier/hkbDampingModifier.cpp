@@ -43,9 +43,9 @@ namespace {
 // Struct_140b07280_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b07280_a2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char dampedVector[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char vecErrorSum[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char vecPreviousError[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int dampedValue;                 // 40  src: GUESS (medium)
     unsigned int errorSum;                 // 44  src: GUESS (medium)
     unsigned int error;                 // 48  src: GUESS (medium)
@@ -70,9 +70,9 @@ namespace {
 // Struct_140b072c0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b072c0_src {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char dampedVector[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char vecErrorSum[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char vecPreviousError[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int dampedValue;                 // 40  src: GUESS (medium)
     unsigned int errorSum;                 // 44  src: GUESS (medium)
     unsigned int error;                 // 48  src: GUESS (medium)
@@ -102,9 +102,9 @@ void hkbDampingModifier::getInternalState_140b07280(void* a2__p) {
     SKD_FN(140b07280);
     const Struct_140b07280_a1* self = (const Struct_140b07280_a1*)this;
     Struct_140b07280_a2* state = (Struct_140b07280_a2*)a2__p;
-    (*(__m128*)&state->unk10) = *(const __m128*)&self->dampedVector;
-    (*(__m128*)&state->unk20) = *(const __m128*)&self->vecErrorSum;
-    (*(__m128*)&state->unk30) = *(const __m128*)&self->vecPreviousError;
+    (*(__m128*)&state->dampedVector) = *(const __m128*)&self->dampedVector;
+    (*(__m128*)&state->vecErrorSum) = *(const __m128*)&self->vecErrorSum;
+    (*(__m128*)&state->vecPreviousError) = *(const __m128*)&self->vecPreviousError;
     state->dampedValue = self->dampedValue;
     state->errorSum = self->errorSum;
     state->error = self->previousError;
@@ -116,9 +116,9 @@ void hkbDampingModifier::setInternalState_140b072c0(void* src__p) {
     SKD_FN(140b072c0);
     Struct_140b072c0_dst* dst = (Struct_140b072c0_dst*)this;
     const Struct_140b072c0_src* src = (const Struct_140b072c0_src*)src__p;
-    (*(__m128*)&dst->dampedVector) = *(const __m128*)&src->unk10;
-    (*(__m128*)&dst->vecErrorSum) = *(const __m128*)&src->unk20;
-    (*(__m128*)&dst->vecPreviousError) = *(const __m128*)&src->unk30;
+    (*(__m128*)&dst->dampedVector) = *(const __m128*)&src->dampedVector;
+    (*(__m128*)&dst->vecErrorSum) = *(const __m128*)&src->vecErrorSum;
+    (*(__m128*)&dst->vecPreviousError) = *(const __m128*)&src->vecPreviousError;
     dst->dampedValue = src->dampedValue;
     dst->errorSum = src->errorSum;
     dst->previousError = src->error;

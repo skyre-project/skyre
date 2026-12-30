@@ -213,7 +213,7 @@ namespace {
 // Struct_140eb6770_slash: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb6770_slash {
     unsigned char _pad_0[0x1];
-    unsigned char unk01[0x102];         // 01  src: SHAPE (embedded object: address only)
+    unsigned char fileName[0x102];         // 01  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk103[0x5];          // 103  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140eb6770_slash) == 0x108, "Struct_140eb6770_slash layout");
@@ -222,8 +222,8 @@ namespace {
 // Struct_140eb6770_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eb6770_p {
     unsigned char _pad_0[0x1B8];
-    unsigned char unk1B8[0x50];         // 1B8  src: SHAPE (embedded object: address only)
-    unsigned char unk208;               // 208
+    unsigned char directoryEntries[0x50];         // 1B8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Archive)
+    unsigned char archiveFlags;               // 208  src: GUESS (low) (field of Archive)
 };
 static_assert(sizeof(Struct_140eb6770_p) == 0x209, "Struct_140eb6770_p layout");
 }
@@ -818,7 +818,7 @@ bool ArchiveManager::ResolveArchiveFilePath(char* outPath /* src: GUESS (high) *
             found_in_loop:
                 assignGlobalRef(&ArchiveManager_spLastArchive, (char*)cur);
                 foundArc.reset(*it);
-                folderEntry = (Struct_140eb6770_folderEntry*)(*(uintptr_t*)((Struct_140eb6770_p*)foundArc.p)->unk1B8 + 0x18 * sectionIdx);
+                folderEntry = (Struct_140eb6770_folderEntry*)(*(uintptr_t*)((Struct_140eb6770_p*)foundArc.p)->directoryEntries + 0x18 * sectionIdx);
             }
         next_iter:
             ++it;
@@ -843,7 +843,7 @@ after_search:
     if (!fileCount) {
         return false;
     }
-    unsigned char noLock = ((Struct_140eb6770_p*)foundArc.p)->unk208 & 0x20;
+    unsigned char noLock = ((Struct_140eb6770_p*)foundArc.p)->archiveFlags & 0x20;
     if (!noLock) {
         EnterCriticalSection((LPCRITICAL_SECTION)(foundArc.p + 0x1E0));
         fileCount = folderEntry->fileCount;
@@ -870,7 +870,7 @@ after_search:
     if (!slash) {
         return false;
     }
-    strcpy_s((char*)&slash->unk01, outPath - (char*)slash + 0x103, fileName);
+    strcpy_s((char*)&slash->fileName, outPath - (char*)slash + 0x103, fileName);
     if (!noLock) {
         LeaveCriticalSection((LPCRITICAL_SECTION)(foundArc.p + 0x1E0));
     }

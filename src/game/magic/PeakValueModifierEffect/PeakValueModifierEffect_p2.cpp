@@ -22,7 +22,7 @@ extern "C" EffectSetting* ActiveEffect_QEffectSetting(ActiveEffect* a);  // 1405
 namespace {
 // Struct_1405da420_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405da420_node {
-    void* unk00;                        // 00
+    void* effect;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405da420_node) == 0x10, "Struct_1405da420_node layout");
@@ -65,9 +65,9 @@ void PeakValueModifierEffect::FindAndLinkPeakEffect() {
     if (!node)
         goto L17;
     do {
-        if (!node->unk00)
+        if (!node->effect)
             break;
-        ActiveEffect* candidate = (ActiveEffect*)((((EffectSetting*)(ActiveEffect_QEffectSetting((ActiveEffect*)node->unk00)))->data.archetype == 0x22) ? (char*)node->unk00 : 0);  // src: GUESS (medium)
+        ActiveEffect* candidate = (ActiveEffect*)((((EffectSetting*)(ActiveEffect_QEffectSetting((ActiveEffect*)node->effect)))->data.archetype == 0x22) ? (char*)node->effect : 0);  // src: GUESS (medium)
         if (this->IsPeakValueMatch((PeakValueModifierEffect*)candidate)) {
             float candidateMag = absf_(candidate->GetMagnitude());  // src: GUESS (medium)
             float compareMag = absf_(this->GetMagnitude());  // src: GUESS (medium)

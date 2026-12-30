@@ -6,9 +6,9 @@
 namespace {
 // Struct_14019cdb0_unk08_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14019cdb0_unk08_el {
-    unsigned int unk00;  // 00
+    unsigned int threadId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* threadInterface;  // 08  src: GUESS (medium)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 // Struct_14019cdb0_slotCache: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14019cdb0_slotCache {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019cdb0_slotCache) == 0x10, "Struct_14019cdb0_slotCache layout");
 }
@@ -32,9 +32,9 @@ extern "C" void* sub_14019cdb0(SynchronizedQueue* self /* src: GUESS (medium) */
         if (slotIndex < ((unsigned int*)slotCache)[0]) {  // bounds check against slot count
             // vslot 1 of self's vtable creates the per-thread object for this slot
             tlsValue = self->AllocateInterface(slotIndex);
-            ((Struct_14019cdb0_unk08_el*)slotCache->unk08)[(unsigned long long)slotIndex].unk08 = tlsValue;
+            ((Struct_14019cdb0_unk08_el*)slotCache->entries)[(unsigned long long)slotIndex].threadInterface = tlsValue;
             unsigned long threadId = GetCurrentThreadId();  // src: GUESS (medium)
-            *(unsigned long*)&((Struct_14019cdb0_unk08_el*)slotCache->unk08)[(unsigned long long)slotIndex].unk00 = threadId;
+            *(unsigned long*)&((Struct_14019cdb0_unk08_el*)slotCache->entries)[(unsigned long long)slotIndex].threadId = threadId;
             TlsSetValue(((unsigned int*)slotCache)[1], tlsValue);
         }
     }

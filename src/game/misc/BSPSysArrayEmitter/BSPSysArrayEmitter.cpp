@@ -31,8 +31,8 @@ static_assert(sizeof(Struct_140fe0960_slot) == 0x8, "Struct_140fe0960_slot layou
 namespace {
 // Struct_140fe0f10_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fe0f10_bucket {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long clone;           // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe0f10_bucket) == 0x18, "Struct_140fe0f10_bucket layout");
@@ -246,14 +246,14 @@ void BSPSysArrayEmitter::ProcessClone(NiCloningProcess* arCloneData /* name src:
         return;
     }
 
-    while (bucket->unk00 != (unsigned long long)this) {
+    while (bucket->key != (unsigned long long)this) {
         bucket = (Struct_140fe0f10_bucket*)bucket->next;
         if ((uint64_t*)bucket == (uint64_t*)arCloneData->cloneMap.sentinel) {
             return;
         }
     }
 
-    BSPSysArrayEmitter* slot = (BSPSysArrayEmitter*)bucket->unk08;  // src: GUESS (medium)
+    BSPSysArrayEmitter* slot = (BSPSysArrayEmitter*)bucket->clone;  // src: GUESS (medium)
     unsigned int count = slot->objectsSize;  // src: GUESS (medium)
     unsigned int matched = 0;  // src: GUESS (low)
 
@@ -270,8 +270,8 @@ void BSPSysArrayEmitter::ProcessClone(NiCloningProcess* arCloneData /* name src:
                 Struct_140fe0f10_bucket* entry = (Struct_140fe0f10_bucket*)(tbl + 24ULL * (hashIn & (arCloneData->cloneMap.capacity - 1)));  // src: GUESS (medium)
                 if (entry->next != 0) {
                     for (;;) {
-                        if (entry->unk00 == key) {
-                            volatile signed __int32* raw = (volatile signed __int32*)entry->unk08;  // src: GUESS (medium)
+                        if (entry->key == key) {
+                            volatile signed __int32* raw = (volatile signed __int32*)entry->clone;  // src: GUESS (medium)
                             ++matched;
                             RefObj keepAlive(raw);  // src: GUESS (low)
 

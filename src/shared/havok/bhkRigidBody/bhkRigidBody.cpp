@@ -159,7 +159,7 @@ namespace {
 // Struct_141056a60_refObj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141056a60_refObj_2 {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x8];  // 150  src: SHAPE (embedded object: address only)
+    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141056a60_refObj_2) == 0x158, "Struct_141056a60_refObj_2 layout");
 }
@@ -319,7 +319,7 @@ namespace {
 // Struct_1410583d0_body: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410583d0_body {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long world;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x148];
     unsigned char state;  // 160  src: GUESS (low)
     unsigned char _pad_161[0x7];
@@ -355,9 +355,9 @@ namespace {
 // Struct_141056a60_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141056a60_shape {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char shapeContainer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141056a60_shape) == 0x28, "Struct_141056a60_shape layout");
 }
@@ -920,11 +920,11 @@ long long bhkRigidBody::LinkObject_141056a60(NiStream* stream) {
             unsigned char state = refObj->state;  // src: GUESS (low)
             if (state && (state <= 3 || state == 6)) {
                 Struct_141056a60_shape* shape = (Struct_141056a60_shape*)refObj->shape;  // src: GUESS (low)
-                if (shape && shape->unk18 == 9) {
-                    char* sub = (char*)&shape->unk20;  // src: GUESS (low)
+                if (shape && shape->shapeType == 9) {
+                    char* sub = (char*)&shape->shapeContainer;  // src: GUESS (low)
                     int count = ((hkpShapeContainer*)sub)->getNumChildShapes();  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
                     if (count > 0) {
-                        float scale = bhkRigidBody_GetInverseMass((hkpMotion*)((Struct_141056a60_refObj_2*)refObj)->unk150);  // src: GUESS (low)
+                        float scale = bhkRigidBody_GetInverseMass((hkpMotion*)((Struct_141056a60_refObj_2*)refObj)->motion);  // src: GUESS (low)
                         int total = ((hkpShapeContainer*)sub)->getNumChildShapes();  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
                         scale = scale / (float)total;
                         return ((long long (*)(char*, float))hkpRigidBody_setMass)((char*)refObj, scale);
@@ -1295,7 +1295,7 @@ unsigned int bhkRigidBody::MoveToWorld_1410583d0(bhkWorld* world /* src: GUESS (
         bool attach = moved != 0;  // src: GUESS (medium)
         if (!attach) {
             Struct_1410583d0_body* body = (Struct_1410583d0_body*)this->referencedObject;  // src: GUESS (medium)
-            if (body && body->unk10 != 0) {
+            if (body && body->world != 0) {
                 unsigned char state = body->state;  // src: GUESS (medium)
                 if ((unsigned char)(state - 1) <= 2 || state == 6)
                     attach = true;

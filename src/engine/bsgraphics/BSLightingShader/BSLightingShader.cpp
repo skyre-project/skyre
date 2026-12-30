@@ -223,7 +223,7 @@ namespace {
 // Struct_141547210_slotTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141547210_slotTable {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141547210_slotTable) == 0x10, "Struct_141547210_slotTable layout");
 }
@@ -391,9 +391,9 @@ namespace {
 struct Struct_141547210_refCounts {
     unsigned char _pad_0[0x4];
     unsigned int count;                 // 04  src: GUESS (low)
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
+    unsigned int freeCount;                 // 08  src: GUESS (medium)
+    unsigned int lastFreeIndex;                 // 0C  src: GUESS (low)
+    void* sentinel;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     void* slotTable;  // 20  src: GUESS (low)
 };
@@ -756,15 +756,15 @@ BSLightingShader* BSLightingShader::Construct() {
         edi += edi;
     } while (edi < 0x100);
     refCounts->count = edi;
-    refCounts->unk08 = edi;
-    refCounts->unk0C = edi;
-    refCounts->unk10 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;
+    refCounts->freeCount = edi;
+    refCounts->lastFreeIndex = edi;
+    refCounts->sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;
     Struct_141547210_slotTable* slotTable = (Struct_141547210_slotTable*)MMAlloc((unsigned long long)edi << 4);  // src: GUESS (medium) 16-byte bucket array
     refCounts->slotTable = slotTable;
     if (slotTable) {
         unsigned count = refCounts->count;  // src: GUESS (medium) bucket count
         if (count) {
-            unsigned long long* entry = &slotTable->unk08;  // src: GUESS (medium) next-pointer slot
+            unsigned long long* entry = &slotTable->next;  // src: GUESS (medium) next-pointer slot
             do {
                 *entry = 0;
                 entry += 2;

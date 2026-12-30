@@ -18,9 +18,9 @@ namespace {
 // Struct_1404acf60_geomXform: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404acf60_geomXform {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0xC];           // 7C  src: SHAPE (embedded object: address only)
-    unsigned char unk88[0xC];           // 88  src: SHAPE (embedded object: address only)
-    unsigned char unk94[0x4];           // 94  src: SHAPE (embedded object: address only)
+    unsigned char world[0xC];           // 7C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSGeometry)
+    unsigned char worldAxisY[0xC];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char worldAxisZ[0x4];           // 94  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404acf60_geomXform) == 0x98, "Struct_1404acf60_geomXform layout");
 }
@@ -70,9 +70,9 @@ void BSTempEffectGeometryDecal::GetXMProjection(void* outRows__p, void* outMax__
 
     // attachedGeometry (BSGeometry*) at +0x38; its transform block is read via byte offsets
     const Struct_1404acf60_geomXform* geomXform = (Struct_1404acf60_geomXform*)*(const char**)&this->attachedGeometry;  // src: GUESS (medium)
-    __m128 worldAxisX = load_vec3((const char*)&geomXform->unk7C);
-    __m128 worldAxisY = load_vec3((const char*)&geomXform->unk88);
-    __m128 worldAxisZ = load_vec3((const char*)&geomXform->unk94);
+    __m128 worldAxisX = load_vec3((const char*)&geomXform->world);
+    __m128 worldAxisY = load_vec3((const char*)&geomXform->worldAxisY);
+    __m128 worldAxisZ = load_vec3((const char*)&geomXform->worldAxisZ);
     __m128 worldW = kVec4_0_0_0_1_copy4;
 
     __m128 extent = load_vec3((char*)&this->direction.x);  // src: GUESS (high) (direction field)

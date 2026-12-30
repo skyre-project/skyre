@@ -12,11 +12,11 @@ namespace {
 // Struct_1402c8400_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402c8400_self {
     unsigned char _pad_0[0x94];
-    unsigned int unk94;  // 94
+    unsigned int capacity;  // 94  src: GUESS (medium)
     unsigned char _pad_98[0x18];
     void* scatterTable;  // B0  src: GUESS (low)
     unsigned char _pad_B8[0x68];
-    unsigned char unk120[0x8];  // 120  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c8400_self) == 0x128, "Struct_1402c8400_self layout");
 }
@@ -82,14 +82,14 @@ struct Entry {
 
 extern "C" void sub_1402c8400(Struct_1402c8400_self* self /* src: GUESS (medium) */) {
     TagScope tag(0x6a);
-    SpinLockGuard lock((unsigned*)&self->unk120);
+    SpinLockGuard lock((unsigned*)&self->lock);
 
     // scan for the first entry with a non-null next link
     Entry* cursor = nullptr;  // src: GUESS (medium)
     Entry* rangeEnd = nullptr;  // src: GUESS (medium)
     Entry* scatterTable = (Entry*)self->scatterTable;  // src: GUESS (medium)
     if (scatterTable) {
-        rangeEnd = scatterTable + self->unk94;
+        rangeEnd = scatterTable + self->capacity;
         bool found = false;  // src: GUESS (medium)
         cursor = scatterTable;
         do {
@@ -101,7 +101,7 @@ extern "C" void sub_1402c8400(Struct_1402c8400_self* self /* src: GUESS (medium)
                 ++cursor;
         } while (!found);
     }
-    Entry* tableEnd = scatterTable ? (scatterTable + self->unk94) : nullptr;  // src: GUESS (medium)
+    Entry* tableEnd = scatterTable ? (scatterTable + self->capacity) : nullptr;  // src: GUESS (medium)
 
     if (cursor != tableEnd) {
         TESObjectREFR* slotRef;  // src: GUESS (medium) [retyped slotRef -> TESObjectREFR: GUESS (confidence: medium), read off the code]

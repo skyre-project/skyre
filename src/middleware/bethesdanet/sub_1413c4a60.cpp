@@ -38,9 +38,9 @@ static_assert(offsetof(Struct_1413c4a60_target, lastError) == 0x98, "lastError")
 struct Struct_1413c4a60_self {
     void** vtbl;  // 00
     unsigned char _pad_8[0x23020];
-    Struct_1413c4a60_target* unk23028;  // 23028
+    Struct_1413c4a60_target* callback;  // 23028  src: GUESS (medium)
 };
-static_assert(offsetof(Struct_1413c4a60_self, unk23028) == 0x23028, "unk23028");
+static_assert(offsetof(Struct_1413c4a60_self, callback) == 0x23028, "unk23028");
 
 // src: SHAPE (unk<offset>)
 // HttpResponse in sub_1413c4a60: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
@@ -129,7 +129,7 @@ extern "C" void sub_1413c4a60(Struct_1413c4a60_self* self /* src: GUESS (high) *
     error.unk218.length = 0;
     error.unk218.buf[0] = 0;
 
-    Struct_1413c4a60_target* target = self->unk23028;
+    Struct_1413c4a60_target* target = self->callback;
     target->lastError.status = error.status;
     target->lastError.errorCode = error.errorCode;
     AssignString(&target->lastError.message, &error.message);

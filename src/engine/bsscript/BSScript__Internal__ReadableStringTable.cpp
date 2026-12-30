@@ -8,11 +8,11 @@ struct ScrapHeap;
 namespace {
 // Struct_1414aaed0_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414aaed0_newNode {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    int unk10;                          // 10
+    unsigned long long allocator;           // 00  src: GUESS (low)
+    unsigned long long elements;           // 08  src: GUESS (low)
+    int capacity;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414aaed0_newNode) == 0x20, "Struct_1414aaed0_newNode layout");
 }
@@ -46,10 +46,10 @@ u64* BSScript__Internal__ReadableStringTable::GetEntryArray() {
         newNode = (Struct_1414aaed0_newNode*)(rawNode + 1);
     }
     if (newNode) {
-        newNode->unk00 = 0;
-        newNode->unk08 = 0;
-        newNode->unk10 = 0;
-        BSTArrayBase_ctor(&newNode->unk18);
+        newNode->allocator = 0;
+        newNode->elements = 0;
+        newNode->capacity = 0;
+        BSTArrayBase_ctor(&newNode->count);
     } else {
         newNode = 0;
     }

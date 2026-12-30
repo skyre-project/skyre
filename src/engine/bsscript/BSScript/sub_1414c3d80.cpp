@@ -11,8 +11,8 @@ struct BSScript__Internal__IFuncCallQuery;
 namespace {
 // Struct_1414c3d80_table_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414c3d80_table_el {
-    char* unk00;                        // 00
-    char* unk08;                        // 08
+    char* stack;                        // 00  src: GUESS (medium)
+    char* query;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c3d80_table_el) == 0x10, "Struct_1414c3d80_table_el layout");
 }
@@ -21,9 +21,9 @@ namespace {
 // Struct_1414c3d80_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414c3d80_table {
     unsigned char _pad_0[0x810];
-    int unk810;  // 810
+    int count;  // 810  src: GUESS (medium)
     unsigned char _pad_814[0x4];
-    unsigned int unk818;  // 818
+    unsigned int head;  // 818  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c3d80_table) == 0x81C, "Struct_1414c3d80_table layout");
 }
@@ -94,8 +94,8 @@ extern "C" unsigned int sub_1414c3d80(BSTCommonStaticMessageQueue* table /* src:
     // Acquire spin lock on self+8.
     while (_InterlockedCompareExchange((volatile long*)&table->lock, 1, 0));
     _mm_mfence();
-    entriesLeft = ((Struct_1414c3d80_table*)table)->unk810;
-    ringIndex = ((Struct_1414c3d80_table*)table)->unk818;
+    entriesLeft = ((Struct_1414c3d80_table*)table)->count;
+    ringIndex = ((Struct_1414c3d80_table*)table)->head;
     if (entriesLeft) {
         wasFlagged = saveState->wasFlagged;
         for (;;) {
@@ -105,7 +105,7 @@ extern "C" unsigned int sub_1414c3d80(BSTCommonStaticMessageQueue* table /* src:
                 break;
             serializer = (BSMemStorage*)saveState->serializer;
             eventCtx = saveState->eventContext;
-            entryValue = *(unsigned int*)(((Struct_1414c3d80_table_el*)table)[((unsigned long long)ringIndex + 1)].unk00 + 0x80);
+            entryValue = *(unsigned int*)(((Struct_1414c3d80_table_el*)table)[((unsigned long long)ringIndex + 1)].stack + 0x80);
             if ((char)serializer->swapBytes != 0)
                 entryValue = _byteswap_ulong(entryValue);
             if (serializer->useStreamBuffer && serializer->streamBuffer) {
@@ -119,7 +119,7 @@ extern "C" unsigned int sub_1414c3d80(BSTCommonStaticMessageQueue* table /* src:
             } else {
                 writeErr = serializer->Write(4, &entryValue);
             }
-            queuedItem = (BSScript__Internal__IFuncCallQuery*)((Struct_1414c3d80_table_el*)table)[((unsigned long long)ringIndex + 1)].unk08;
+            queuedItem = (BSScript__Internal__IFuncCallQuery*)((Struct_1414c3d80_table_el*)table)[((unsigned long long)ringIndex + 1)].query;
             (void)di;
             if (writeErr)
                 break;

@@ -172,7 +172,7 @@ namespace {
 // Struct_14022da70_result: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14022da70_result {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int handleRefCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14022da70_result) == 0x2C, "Struct_14022da70_result layout");
 }
@@ -181,7 +181,7 @@ namespace {
 // Struct_14022da70_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14022da70_owner {
     unsigned char _pad_0[0x200];
-    unsigned int unk200;  // 200
+    unsigned int equippedWeight;  // 200  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_14022da70_owner) == 0x204, "Struct_14022da70_owner layout");
 }
@@ -1294,7 +1294,7 @@ unsigned* InventoryChanges::RemoveItem(unsigned* outHandle, char* ref, char* ite
                                 RefRelease(old);
                         }
                         valid = (slot->flags & 0x4000000) && (slot->flags & 0x3F00000) == age &&
-                                (((Struct_14022da70_result*)result)->unk28 >> 11) == index;
+                                (((Struct_14022da70_result*)result)->handleRefCount >> 11) == index;
                     }
                     if (!valid && result) {
                         char* old = result;
@@ -1661,11 +1661,11 @@ Finish:
     *(unsigned int*)&changes->totalWeight = kNegOne;
     if (char* owner = (char*)changes->owner) {
         if (FormType(owner) == kActorType)
-            ((Struct_14022da70_owner*)owner)->unk200 = kNegOne;
+            ((Struct_14022da70_owner*)owner)->equippedWeight = kNegOne;
     }
 
 ReturnCreated:
-    if (!result || (((Struct_14022da70_result*)result)->unk28 & 0x3FF) != 0)
+    if (!result || (((Struct_14022da70_result*)result)->handleRefCount & 0x3FF) != 0)
         CreateRefHandle(outHandle, result);
     else
         *outHandle = BSUntypedPointerHandle_16_10_hNull;

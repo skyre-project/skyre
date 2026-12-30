@@ -15,7 +15,7 @@ namespace {
 struct Struct_140bb2a00_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x30];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSIStateManagerModifier)
 };
 static_assert(sizeof(Struct_140bb2a00_self) == 0x40, "Struct_140bb2a00_self layout");
 }
@@ -60,7 +60,7 @@ static_assert(sizeof(Struct_140bb2d60_unk00) == 0x60, "Struct_140bb2d60_unk00 la
 namespace {
 // Struct_140bb2d60_arContext: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb2d60_arContext {
-    Struct_140bb2d60_unk00* unk00;  // 00
+    Struct_140bb2d60_unk00* character;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bb2d60_arContext) == 0x8, "Struct_140bb2d60_arContext layout");
 }
@@ -114,7 +114,7 @@ BSIStateManagerModifier* BSIStateManagerModifier::Construct_140bb2a00() {
     this->cachedBindables.capacityAndFlags = 0x80000000u;
     this->areBindablesCached = 0;
     self->unk00 = hkbNode_vftable;
-    hkStringPtr_ctor_a77c0(&self->unk38);  // src: GUESS (low)
+    hkStringPtr_ctor_a77c0(&self->name);  // src: GUESS (low)
     this->id = 0xFFFF;
     self->unk00 = BSIStateManagerModifier_vftable;
     *(void**)&this->stateManagerStateListener = BSIStateManagerModifier_BSIStateManagerStateListener_vftable;
@@ -168,7 +168,7 @@ void BSIStateManagerModifier::OnStateEntry(void* arContext__p, hkbStateMachine* 
     SKD_FN(140bb2d60);
     Struct_140bb2d60* self /* src: GUESS (medium) */ = (Struct_140bb2d60*)this;
     Struct_140bb2d60_arContext* arContext /* name src: FO4_PDB */ = (Struct_140bb2d60_arContext*)arContext__p;
-    Opaque_140bb2d60_node* node = (Opaque_140bb2d60_node*)(arContext->unk00)->unk58;  // src: GUESS (medium)
+    Opaque_140bb2d60_node* node = (Opaque_140bb2d60_node*)(arContext->character)->unk58;  // src: GUESS (medium)
     int count = arStateMachine->activeTransitions.size;  // src: GUESS (low)
     int id;  // src: GUESS (medium)
     if (count > 0) {

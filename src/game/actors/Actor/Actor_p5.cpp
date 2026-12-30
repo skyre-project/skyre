@@ -42,7 +42,7 @@ namespace {
 // Struct_140683c70_victim_v: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140683c70_victim_v {
     unsigned char _pad_0[0x1A];
-    signed char unk1A;  // 1A
+    signed char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140683c70_victim_v) == 0x1B, "Struct_140683c70_victim_v layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_140683c70_victim: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140683c70_victim {
     unsigned char _pad_0[0x230];
-    char* unk230;  // 230
+    char* crimeFaction;  // 230  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140683c70_victim) == 0x238, "Struct_140683c70_victim layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_140683c70_w_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140683c70_w_p {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140683c70_w_p) == 0x100, "Struct_140683c70_w_p layout");
 }
@@ -79,7 +79,7 @@ namespace {
 // Struct_1406c93b0_group: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406c93b0_group {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int memberCount;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406c93b0_group) == 0x34, "Struct_1406c93b0_group layout");
 }
@@ -88,7 +88,7 @@ namespace {
 // Struct_1406c93b0_pkg: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1406c93b0_pkg {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int packFlags;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406c93b0_pkg) == 0x28, "Struct_1406c93b0_pkg layout");
 }
@@ -478,7 +478,7 @@ namespace {
 struct Struct_14069d730_criminalRef {
     void* unk00;  // 00
     unsigned char _pad_8[0xF0];
-    void* unkF8;  // F8
+    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_14069d730_criminalRef) == 0x100, "Struct_14069d730_criminalRef layout");
 }
@@ -555,7 +555,7 @@ void Actor::TrespassAlarm(TESObjectREFR* target /* src: GUESS (medium) */, char*
         Actor* tmpRef = 0;  // src: GUESS (medium)
         if (victim) {
             TESObjectREFR* w;  // src: GUESS (medium) [retyped w -> TESObjectREFR: GUESS (confidence: medium), read off the code]
-            if ((char)((Struct_140683c70_victim_v*)victim)->unk1A == 0x0b) {
+            if ((char)((Struct_140683c70_victim_v*)victim)->formType == 0x0b) {
                 char tmp[8];  // src: GUESS (low)
                 {
                     ActorPtr pick(ProcessLists_pInstance->GetActorRefInHigh((unsigned*)tmp, (TESFaction*)victim, false, true));  // src: GUESS (medium)
@@ -576,7 +576,7 @@ void Actor::TrespassAlarm(TESObjectREFR* target /* src: GUESS (medium) */, char*
                     w = (TESObjectREFR*)pick.p;
                 }
                 if (!w) {
-                    TESFaction* fac = (TESFaction*)*(char**)&((Struct_140683c70_victim*)victim)->unk230;  // src: GUESS (medium)
+                    TESFaction* fac = (TESFaction*)*(char**)&((Struct_140683c70_victim*)victim)->crimeFaction;  // src: GUESS (medium)
                     if (fac) {
                         unsigned short gold = Actor_CalculateCrimeGold(actor, crime->crimeType, fac, Crime_CalculateValueofStolenItem(crime));  // src: GUESS (medium)
                         crime->unk58 = gold;
@@ -616,7 +616,7 @@ void Actor::TrespassAlarm(TESObjectREFR* target /* src: GUESS (medium) */, char*
             if (w.p) {
                 unsigned h = list.data[i];  // src: GUESS (low)
                 Crime_AddtoActorKnowList(crime, &h);
-                AIProcess_SetCrimeReaction(((Struct_140683c70_w_p*)w.p)->unkF8, crime);
+                AIProcess_SetCrimeReaction(((Struct_140683c70_w_p*)w.p)->currentProcess, crime);
             }
         }
     }
@@ -977,7 +977,7 @@ bool Actor::StartCombat(Actor* target /* src: GUESS (medium) */, char* group /* 
         started = true;
         if (!this->combatController) {
             TESFaction* crimeFac = (TESFaction*)Actor_GetCrimeTrackingFaction(this);  // src: GUESS (medium) crime faction
-            if (group && ((Struct_1406c93b0_group*)group)->unk30 != 0) {
+            if (group && ((Struct_1406c93b0_group*)group)->memberCount != 0) {
                 AIProcess_SetIsAggressor(this->currentProcess, CombatGroup_GetCombatGroupIsAggressor(group));
             } else if (target && !((unsigned char)(target->boolFlags >> 15) & 1)) {
                 if (((char*)target) == (char*)g_pPlayer) {
@@ -994,7 +994,7 @@ bool Actor::StartCombat(Actor* target /* src: GUESS (medium) */, char* group /* 
         noalarm: {
             AIProcess* proc = this->currentProcess;  // src: GUESS (medium) actor's current process
             char* pkg = proc->currentPackage.package ? (char*)&proc->currentPackage : 0;  // src: GUESS (low) package sub-struct
-            if (proc->currentPackage.package && pkg && ((unsigned char)(((Struct_1406c93b0_pkg*)pkg)->unk24 >> 21) & 1) && !((unsigned char)(((Struct_1406c93b0_pkg*)pkg)->unk24 >> 20) & 1)) {
+            if (proc->currentPackage.package && pkg && ((unsigned char)(((Struct_1406c93b0_pkg*)pkg)->packFlags >> 21) & 1) && !((unsigned char)(((Struct_1406c93b0_pkg*)pkg)->packFlags >> 20) & 1)) {
                 void** item = Actor_GetBestWeapon(this, 5);  // src: GUESS (medium) combat spell/potion slot
                 if (item && *item && ((TESForm*)(*item))->formType == ')') {
                     ActorEquipManager_EquipObject_dc220(ActorEquipManager_pInstance, this, item, 1, 0);
@@ -1103,7 +1103,7 @@ void Actor::AddCrimeTrackingFactionCrimeGold(Struct_14068fb70* crime /* src: GUE
     ActorPtr_14069d730 criminal((char*)&crime->criminalHandle);
     Struct_14069d730_criminalRef* criminalRef = (Struct_14069d730_criminalRef*)criminal.p;  // src: GUESS (medium)
     if (criminalRef) {
-        if (criminalRef->unkF8) AIProcess_SetEndAlarm(criminalRef->unkF8, 0);
+        if (criminalRef->currentProcess) AIProcess_SetEndAlarm(criminalRef->currentProcess, 0);
         if (criminalRef == ((void*)TESObjectREFR_pPlayerRefr)) {
             // player is the criminal: store and apply the bounty
             unsigned short bounty = Actor_CalculateCrimeGold(this, crime->crimeType, ((void*)crime->crimeFaction), Crime_CalculateValueofStolenItem(crime));  // src: GUESS (medium)

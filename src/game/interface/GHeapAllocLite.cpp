@@ -68,7 +68,7 @@ namespace {
 // Struct_1411b0ed0_nextNeighbor: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411b0ed0_nextNeighbor {
     unsigned char _pad_0[0x40];
-    unsigned long long unk40;  // 40
+    unsigned long long segment;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b0ed0_nextNeighbor) == 0x48, "Struct_1411b0ed0_nextNeighbor layout");
 }
@@ -76,8 +76,8 @@ namespace {
 // Struct_1411b0ed0_prevNeighbor: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1411b0ed0_prevNeighbor {
     unsigned char _pad_0[0x40];
-    unsigned long long unk40;           // 40
-    unsigned long long unk48;           // 48
+    unsigned long long segment;           // 40  src: GUESS (medium)
+    unsigned long long unitCount;           // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b0ed0_prevNeighbor) == 0x50, "Struct_1411b0ed0_prevNeighbor layout");
 }
@@ -175,10 +175,10 @@ struct Struct_1411b1ab0_chainNode {
     unsigned char _pad_0[0x8];
     Struct_1411b1ab0_chainNode* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    Struct_1411b1ab0_chainNode* unk18;  // 18
-    Struct_1411b1ab0_chainNode* unk20;  // 20
+    Struct_1411b1ab0_chainNode* leftChild;  // 18  src: GUESS (low)
+    Struct_1411b1ab0_chainNode* rightChild;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x20];
-    unsigned long long unk48;  // 48
+    unsigned long long unitCount;  // 48  src: GUESS (medium)
     unsigned char _pad_50[0xFAF];
     unsigned char unkFFF[0x1];  // FFF  src: SHAPE (embedded object: address only)
 };
@@ -431,15 +431,15 @@ uint64_t* GHeapAllocLite::Free(uint64_t key /* src: GUESS (low) */, BSFreeBlockT
     prevNeighbor = ((uint64_t (*)(uint64_t* a1, uint64_t a2))GRadixTree_GHeapDualTNode_GHeapAllocLite_AddrAccessor_FindLeEq)((uint64_t*)poolTree, (uint64_t)freeBlock);
     nextNeighbor = FindBestFitFreeBlock((uint64_t*)poolTree, (uint64_t)freeBlock + span);
     nextCandidate = (Struct_1411b0ed0_nextCandidate*)nextNeighbor;
-    if (!prevNeighbor || ((Struct_1411b0ed0_prevNeighbor*)prevNeighbor)->unk40 != key || (uint64_t)((char*)prevNeighbor + (((Struct_1411b0ed0_prevNeighbor*)prevNeighbor)->unk48 << pool->unitShift)) != (uint64_t)freeBlock)
+    if (!prevNeighbor || ((Struct_1411b0ed0_prevNeighbor*)prevNeighbor)->segment != key || (uint64_t)((char*)prevNeighbor + (((Struct_1411b0ed0_prevNeighbor*)prevNeighbor)->unitCount << pool->unitShift)) != (uint64_t)freeBlock)
         prevNeighbor = 0;
-    if (!nextNeighbor || ((Struct_1411b0ed0_nextNeighbor*)nextNeighbor)->unk40 != key || nextNeighbor != (uint64_t)((char*)freeBlock + span))
+    if (!nextNeighbor || ((Struct_1411b0ed0_nextNeighbor*)nextNeighbor)->segment != key || nextNeighbor != (uint64_t)((char*)freeBlock + span))
         nextCandidate = 0;
     total = span >> pool->unitShift;
     freeBlock->blockEnd = total;
     *(uint64_t*)&freeBlock->blockData = key;
     if (prevNeighbor) {
-        prevSize = ((Struct_1411b0ed0_prevNeighbor*)prevNeighbor)->unk48;
+        prevSize = ((Struct_1411b0ed0_prevNeighbor*)prevNeighbor)->unitCount;
         pool->freeUnits -= prevSize;
         total += prevSize;
         freeBlock = (BSFreeBlockTreeNode*)prevNeighbor;
@@ -681,19 +681,19 @@ unsigned long long GHeapAllocLite::visitUnusedInTree(void* node__p, void* visito
     if (node) {
         Struct_1411b1ab0_chainNode* chainNode = node;  // src: GUESS (low) walks the chain linked at +0x20
         do {
-            GHeapAllocLite_visitUnusedInTree(shift_base, chainNode->unk18, visitor, flags);  // src: GUESS (low) recurse into child at +0x18
+            GHeapAllocLite_visitUnusedInTree(shift_base, chainNode->leftChild, visitor, flags);  // src: GUESS (low) recurse into child at +0x18
             Struct_1411b1ab0_chainNode* ringNode = chainNode;  // src: GUESS (low) walks the ring linked at +0x08
             do {
                 unsigned long long pageStart = ((unsigned long long)&ringNode->unkFFF) & 0xFFFFFFFFFFFFF000ULL;  // src: GUESS (medium) first page boundary at or after span
                 visitResult = pageStart + 0x1000;
-                unsigned long long pageEnd = ((unsigned long long)ringNode + (ringNode->unk48 << *shift_base)) & 0xFFFFFFFFFFFFF000ULL;  // src: GUESS (medium) page-aligned span end
+                unsigned long long pageEnd = ((unsigned long long)ringNode + (ringNode->unitCount << *shift_base)) & 0xFFFFFFFFFFFFF000ULL;  // src: GUESS (medium) page-aligned span end
                 if (visitResult <= pageEnd) {
                     visitResult = (*(unsigned long long (**)(void*, unsigned int, unsigned long long, unsigned long long, unsigned long long))(*(char**)visitor + 8))(
                         visitor, flags, 0, pageStart, pageEnd - pageStart);
                 }
                 ringNode = ringNode->next;
             } while (ringNode != chainNode);
-            chainNode = chainNode->unk20;
+            chainNode = chainNode->rightChild;
         } while (chainNode);
     }
     return visitResult;  // src: GUESS (low)

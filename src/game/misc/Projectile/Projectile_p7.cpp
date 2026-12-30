@@ -26,7 +26,7 @@ namespace {
 // Struct_1407ff170_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407ff170_unk00 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* shapeWrapper;  // 10  src: GUESS (low)
 };
 }
 
@@ -41,7 +41,7 @@ namespace {
 // Struct_1407fc080_val: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407fc080_val {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char refHandle[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407fc080_val) == 0x20, "Struct_1407fc080_val layout");
 }
@@ -50,7 +50,7 @@ struct Opaque_1407fc080_res;
 namespace {
 // Struct_1407fc080_n: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407fc080_n {
-    void* unk00;                        // 00
+    void* impact;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407fc080_n) == 0x10, "Struct_1407fc080_n layout");
@@ -62,7 +62,7 @@ namespace {
 // Struct_1407ff170_unk1F8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407ff170_unk1F8 {
     unsigned char _pad_0[0x2E8];
-    void* unk2E8;  // 2E8
+    void* materialOverride;  // 2E8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407ff170_unk1F8) == 0x2F0, "Struct_1407ff170_unk1F8 layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_1407ff170_suppressor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407ff170_suppressor {
     unsigned char _pad_0[0x1F8];
-    char* unk1F8;  // 1F8
+    char* race;  // 1F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_1407ff170_suppressor) == 0x200, "Struct_1407ff170_suppressor layout");
 }
@@ -183,10 +183,10 @@ Struct_1407f1040* Projectile::GetImpactData(Actor* targetActor /* src: GUESS (me
     Struct_1407fc080_n* n = (Struct_1407fc080_n*)&this->impacts;  // src: GUESS (high) list cursor
     while (n != 0) {
         char** next = (char**)n->next;  // src: GUESS (high) next link
-        if (next == 0 && n->unk00 == nullptr) break;
-        Struct_1407fc080_val* val = (Struct_1407fc080_val*)n->unk00;  // src: GUESS (high) current node
+        if (next == 0 && n->impact == nullptr) break;
+        Struct_1407fc080_val* val = (Struct_1407fc080_val*)n->impact;  // src: GUESS (high) current node
         RefGuard g(0);
-        BSPointerHandleManagerInterface_GetSmartPointer(&val->unk18, &g.p);
+        BSPointerHandleManagerInterface_GetSmartPointer(&val->refHandle, &g.p);
         if (g.p == (char*)targetActor) res = (Opaque_1407fc080_res*)val;
         n = (Struct_1407fc080_n*)next;
         if (res != 0) break;
@@ -217,8 +217,8 @@ BGSMaterialType* Projectile::GetMaterialAtImpact(Projectile__ImpactData* unused 
     if (self) {
         Struct_1407ff170_suppressor* suppressor = 0;  // src: GUESS (low)
         if (self->formType == 0x3e) suppressor = (Struct_1407ff170_suppressor*)self;
-        if (suppressor && recordKind != 0x1d && suppressor->unk1F8) {
-            BGSMaterialType* suppressedResult = (BGSMaterialType*)((Struct_1407ff170_unk1F8*)suppressor->unk1F8)->unk2E8;  // src: GUESS (medium)
+        if (suppressor && recordKind != 0x1d && suppressor->race) {
+            BGSMaterialType* suppressedResult = (BGSMaterialType*)((Struct_1407ff170_unk1F8*)suppressor->race)->materialOverride;  // src: GUESS (medium)
             if (suppressedResult) return suppressedResult;
         }
     }
@@ -228,7 +228,7 @@ BGSMaterialType* Projectile::GetMaterialAtImpact(Projectile__ImpactData* unused 
         if (triggered) return triggered;
     }
     if (record->shape) {
-        bhkShape* recordData = (bhkShape*)((Struct_1407ff170_unk00*)record->shape)->unk10;  // src: GUESS (medium)
+        bhkShape* recordData = (bhkShape*)((Struct_1407ff170_unk00*)record->shape)->shapeWrapper;  // src: GUESS (medium)
         if (recordData) {
             if (overrideIndex == -1) {
                 return BGSMaterialType::GetMaterialType(recordData->materialID);

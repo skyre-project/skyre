@@ -11,7 +11,7 @@ namespace {
 // Struct_14016bd10_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14016bd10_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14016bd10_self) == 0x20, "Struct_14016bd10_self layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_14016bd10_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14016bd10_result {
     unsigned char _pad_0[0x30];
-    long long unk30;  // 30
+    long long imageSpace;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14016bd10_result) == 0x38, "Struct_14016bd10_result layout");
 }
@@ -72,7 +72,7 @@ extern "C" long long sub_14016bd10(BaseExtraList* self /* src: GUESS (medium) */
     unsigned tlsIndex = g_tls_index;  // src: GUESS (low)
     unsigned* tagSlot = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8) + 0x768);  // src: GUESS (low)
     TagScope tg(tagSlot, 0x61);
-    char* lockPtr = (char*)((Struct_14016bd10_self*)self)->unk18;  // src: GUESS (medium)
+    char* lockPtr = (char*)((Struct_14016bd10_self*)self)->lock;  // src: GUESS (medium)
     LockRel lr = {lockPtr};
     BSReadWriteLock_LockForWrite(lockPtr);
     if (value) {
@@ -99,7 +99,7 @@ extern "C" long long sub_14016bd10(BaseExtraList* self /* src: GUESS (medium) */
     Struct_14016bd10_result* result = (Struct_14016bd10_result*)found;
     if (found) {
         result = (Struct_14016bd10_result*)found->data;
-        result->unk30 = value;
+        result->imageSpace = value;
     }
     return (long long)result;
 }

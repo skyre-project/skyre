@@ -10,9 +10,9 @@ struct Struct_140564db0_DAT_143204950 {
     unsigned char _pad_0[0xC];
     unsigned char unk0C[0x8];           // 0C  src: SHAPE (embedded object: address only)
     int unk14;                          // 14
-    void* unk18;                        // 18
+    void* emptyEntry;                        // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    long long unk28;  // 28
+    long long entries;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140564db0_DAT_143204950) == 0x30, "Struct_140564db0_DAT_143204950 layout");
 }
@@ -28,8 +28,8 @@ namespace {
 // Struct_1408748a0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408748a0_cur {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    void* unk10;                        // 10
+    char* behaviorTree;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408748a0_cur) == 0x18, "Struct_1408748a0_cur layout");
 }
@@ -40,8 +40,8 @@ namespace {
 // Struct_140874950_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140874950_cursor {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* behaviorTree;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140874950_cursor) == 0x18, "Struct_140874950_cursor layout");
 }
@@ -60,8 +60,8 @@ void* CombatBehaviorTreeManager::func() {
         if (CombatBehaviorTree_ctor_guard == -1) {
             *(long long*)((Struct_140564db0_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->unk0C = 0;
             ((Struct_140564db0_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->unk14 = 0;
-            ((Struct_140564db0_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->unk18 = CombatBehaviorTree_ctor_static_data;
-            ((Struct_140564db0_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->unk28 = 0;
+            ((Struct_140564db0_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->emptyEntry = CombatBehaviorTree_ctor_static_data;
+            ((Struct_140564db0_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->entries = 0;
             atexit(dtor_141790dc0);
             _Init_thread_footer(&CombatBehaviorTree_ctor_guard);
             return g_CombatBehaviorTreeManager_func_data;
@@ -84,7 +84,7 @@ long long CombatBehaviorTreeManager::InitializeTrees() {
         do {
             if ((char*)cur >= end)
                 break;
-            if (cur->unk10)
+            if (cur->next)
                 found = 1;
             else
                 ++cur;
@@ -98,12 +98,12 @@ long long CombatBehaviorTreeManager::InitializeTrees() {
             break;
         char* target = 0;  // src: GUESS (medium) object held by the current entry
         if (cur)
-            target = cur->unk08;
+            target = cur->behaviorTree;
         // virtual slot 0 on the entry's object (release/cleanup)
         (*(void (**)(void*))(*(char**)target))(target);
         do
             ++cur;
-        while ((char*)cur < end && !cur->unk10);
+        while ((char*)cur < end && !cur->next);
     }
     return arrayEnd;  // src: GUESS (low)
 }
@@ -124,7 +124,7 @@ void* CombatBehaviorTreeManager::ValidateTrees() {
         do {
             if ((char*)cursor >= limit)
                 break;
-            if (cursor->unk10)
+            if (cursor->next)
                 found = 1;
             else
                 ++cursor;
@@ -136,10 +136,10 @@ void* CombatBehaviorTreeManager::ValidateTrees() {
         tableEnd = tableNow ? tableNow + 0x18 * (size_t)base->behaviorTreeMap.capacity : 0;
         if ((char*)cursor == tableEnd)
             break;
-        CombatBehaviorTree_ValidateTree(cursor ? cursor->unk08 : 0);
+        CombatBehaviorTree_ValidateTree(cursor ? cursor->behaviorTree : 0);
         do
             ++cursor;
-        while ((char*)cursor < limit && !cursor->unk10);
+        while ((char*)cursor < limit && !cursor->next);
     }
     return tableEnd;  // src: GUESS (low)
 }

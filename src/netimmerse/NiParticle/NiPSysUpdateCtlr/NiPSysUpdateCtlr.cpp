@@ -30,7 +30,7 @@ namespace {
 // Struct_140fa27f0_ctlrExtra: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa27f0_ctlrExtra {
     unsigned char _pad_0[0x64];
-    float unk64;  // 64
+    float updatePeriod;  // 64  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fa27f0_ctlrExtra) == 0x68, "Struct_140fa27f0_ctlrExtra layout");
 }
@@ -49,9 +49,9 @@ namespace {
 struct Struct_140fa27f0_ctlr {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned char unk10;  // 10
+    unsigned char flags;  // 10  src: GUESS (low) (field of NiTimeController)
     unsigned char _pad_11[0x2F];
-    void* unk40;  // 40
+    void* next;  // 40  src: GUESS (low) (field of NiTimeController)
     unsigned char _pad_48[0x10];
     void* ctlrExtra;  // 58  src: GUESS (low)
 };
@@ -126,7 +126,7 @@ char NiPSysUpdateCtlr::Update(float* UpdateData /* name src: FO4_PDB */) {
             if (rtti)
                 break;
         LABEL_5:
-            ctlr = (Struct_140fa27f0_ctlr*)ctlr->unk40;
+            ctlr = (Struct_140fa27f0_ctlr*)ctlr->next;
             if (!ctlr)
                 goto LABEL_8;
         }
@@ -143,9 +143,9 @@ LABEL_8:
     float curTime = lastTime;  // src: GUESS (medium)
     if (lastTime != *(const float*)&negmaxBits) {
         if (match) {
-            if ((match->unk10 & 6) == 0) {
+            if ((match->flags & 6) == 0) {
                 float newTime = *UpdateData;  // src: GUESS (medium)
-                if ((float)(*UpdateData - lastTime) > ctlrExtra->unk64) {
+                if ((float)(*UpdateData - lastTime) > ctlrExtra->updatePeriod) {
                     this->lastTime = newTime;
                     curTime = newTime;
                 }

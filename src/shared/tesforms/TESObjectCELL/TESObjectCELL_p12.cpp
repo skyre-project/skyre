@@ -81,7 +81,7 @@ namespace {
 // Struct_1402c9b90_map: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1402c9b90_map {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* buckets;  // 10  src: GUESS (medium)
 };
 }
 struct BGSLightingTemplate;
@@ -149,9 +149,9 @@ namespace {
 // Struct_1402bccc0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402bccc0_self {
     unsigned char _pad_0[0x40];
-    char unk40;  // 40
+    char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
     unsigned char _pad_41[0x2F];
-    void* unk70;  // 70
+    void* cellLand;  // 70  src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_1402bccc0_self) == 0x78, "Struct_1402bccc0_self layout");
 }
@@ -488,9 +488,9 @@ namespace {
 // Struct_1402c9b90_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402c9b90_node {
     void* next;                        // 00  src: GUESS (medium)
-    unsigned int unk08;                 // 08
+    unsigned int key;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* multiBoundNode;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c9b90_node) == 0x18, "Struct_1402c9b90_node layout");
 }
@@ -576,11 +576,11 @@ namespace {
 // Struct_1402caf40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402caf40_self {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int formID;  // 14  src: GUESS (low) (field of TESObjectCELL)
     unsigned char _pad_18[0x28];
-    char unk40;  // 40
+    char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
     unsigned char _pad_41[0xE7];
-    void* unk128;                       // 128
+    void* worldSpace;                       // 128  src: GUESS (low) (field of TESObjectCELL)
     void* holderSlot;                       // 130  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402caf40_self) == 0x138, "Struct_1402caf40_self layout");
@@ -759,7 +759,7 @@ namespace {
 // Struct_1402cdd80_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402cdd80_it {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402cdd80_it) == 0x10, "Struct_1402cdd80_it layout");
 }
@@ -767,7 +767,7 @@ namespace {
 // Struct_1402cdd80_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402cdd80_container {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     void* slots;  // 20  src: GUESS (low)
 };
@@ -1336,17 +1336,17 @@ float TESObjectCELL::GetDataAmbientFresnel() {
 void TESObjectCELL::SetLand(void* newObj /* src: GUESS (medium) */) {
     SKD_FN(1402bccc0);
     Struct_1402bccc0_self* self /* src: GUESS (medium) */ = (Struct_1402bccc0_self*)this;
-    if ((self->unk40 & 1) == 0 && self->unk70 != newObj) {
+    if ((self->cellFlags & 1) == 0 && self->cellLand != newObj) {
         unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
         ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned __int64)tlsIndex * 8);  // src: GUESS (medium)
         unsigned int* tlsSlot = &tlsBase->allocTag;  // src: GUESS (medium)
         unsigned int savedTag = *tlsSlot;  // src: GUESS (medium)
         // Tag the thread-local slot while the old object is released.
         *tlsSlot = 0x6C;
-        void** oldObj = (void**)self->unk70;  // src: GUESS (medium)
+        void** oldObj = (void**)self->cellLand;  // src: GUESS (medium)
         if (oldObj)
             (*(void (**)(void*, int, unsigned int))(*(char**)oldObj))(oldObj, 1, tlsIndex);
-        self->unk70 = newObj;
+        self->cellLand = newObj;
         *tlsSlot = savedTag;
     }
 }
@@ -2210,13 +2210,13 @@ bool TESObjectCELL::TestObjectAgainstRoom(TESObjectREFR* objectRef /* src: GUESS
     unsigned* keyPtr = portalRef->GetHandle(outBuf);
     unsigned handleKey = *keyPtr;
     unsigned idx = ((unsigned int (*)(void*, unsigned int*))(*(NiTMapBase_vtbl**)map)->KeyToHashIndex)(map, &handleKey);
-    Struct_1402c9b90_node* node = (Struct_1402c9b90_node*)((void***)((Struct_1402c9b90_map*)map)->unk10)[idx];
+    Struct_1402c9b90_node* node = (Struct_1402c9b90_node*)((void***)((Struct_1402c9b90_map*)map)->buckets)[idx];
     if (!node) {
         return false;
     }
 
     while (true) {
-        unsigned nk = node->unk08;
+        unsigned nk = node->key;
         unsigned secondKey = *keyPtr;
         if (((bool (*)(void*, unsigned int*, unsigned int*))(*(NiTMapBase_vtbl**)map)->IsKeysEqual)(map, &secondKey, &nk)) {
             break;
@@ -2227,7 +2227,7 @@ bool TESObjectCELL::TestObjectAgainstRoom(TESObjectREFR* objectRef /* src: GUESS
         }
     }
 
-    BSMultiBoundNode* found = (BSMultiBoundNode*)node->unk10;  // src: GUESS (confidence: low) (read off the code: found -> BSMultiBoundNode)
+    BSMultiBoundNode* found = (BSMultiBoundNode*)node->multiBoundNode;  // src: GUESS (confidence: low) (read off the code: found -> BSMultiBoundNode)
     if (!found) {
         return false;
     }
@@ -2428,7 +2428,7 @@ long long TESObjectCELL::CreatePortalGraph() {
     Struct_1402caf40_self* self /* src: GUESS (high) */ = (Struct_1402caf40_self*)this;
     TagScope_1402caf40 ts;
     if (!*(void**)self->holderSlot) {
-        if ((self->unk40 & 1) != 0) {
+        if ((self->cellFlags & 1) != 0) {
             if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
             BSPortalGraph* held = (BSPortalGraph*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xc8, 0, 0);  // src: GUESS (medium)
@@ -2443,9 +2443,9 @@ long long TESObjectCELL::CreatePortalGraph() {
                 if (oldHeld && _InterlockedExchangeAdd(oldHeld + 2, 0xFFFFFFFF) == 1)
                     ((NiRefObject*)oldHeld)->DeleteThis();
             }
-            *(int*)(*(char**)self->holderSlot + 0xc0) = self->unk14;
+            *(int*)(*(char**)self->holderSlot + 0xc0) = self->formID;
         } else {
-            TESWorldSpace_CreatePortalGraph((TESWorldSpace*)self->unk128);
+            TESWorldSpace_CreatePortalGraph((TESWorldSpace*)self->worldSpace);
             volatile long** slot = (volatile long**)self->holderSlot;  // src: GUESS (medium)
             volatile long* oldHeld = *slot;  // src: GUESS (medium)
             if (*slot) {
@@ -2558,14 +2558,14 @@ int TESObjectCELL::AddObstaclesAndDoors() {
     char* slotsEnd = 0;  // src: GUESS (medium)
     char* slots = (char*)container->slots;  // src: GUESS (low)
     if (slots) {
-        slotsEnd = slots + ((unsigned long long)container->unk04 << 4);
+        slotsEnd = slots + ((unsigned long long)container->capacity << 4);
         bool found = false;  // src: GUESS (medium)
         it = (Struct_1402cdd80_it*)slots;
         // advance to first live slot (+8 non-null)
         do {
             if ((char*)it >= slotsEnd)
                 break;
-            if (it->unk08)
+            if (it->next)
                 found = true;
             else
                 ++it;
@@ -2596,7 +2596,7 @@ int TESObjectCELL::AddObstaclesAndDoors() {
             // step to next live slot
             do
                 ++it;
-            while ((char*)it < slotsEnd && !it->unk08);
+            while ((char*)it < slotsEnd && !it->next);
         } while ((char*)it != endIt);
     }
     return 1;

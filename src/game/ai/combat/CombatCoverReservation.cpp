@@ -23,9 +23,9 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 namespace {
 // Struct_140811d10_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140811d10_e {
-    long long unk00;                    // 00
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    long long owner;                    // 00  src: GUESS (medium)
+    float startOffset;                        // 08  src: GUESS (medium)
+    float endOffset;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140811d10_e) == 0x10, "Struct_140811d10_e layout");
 }
@@ -35,7 +35,7 @@ struct Struct_140811d10_target {
     unsigned char _pad_0[0x68];
     int handleId;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x2C];
-    float unk98;  // 98
+    float segmentOffset;  // 98  src: GUESS (low)
     unsigned char _pad_9C[0x4];
 };
 static_assert(sizeof(Struct_140811d10_target) == 0xA0, "Struct_140811d10_target layout");
@@ -208,10 +208,10 @@ char CombatCoverReservation::ReserveCover(void* target__p) {
             char* arr = (char*)self->segments;  // src: GUESS (medium) range slot array
             for (;;) {
                 Struct_140811d10_e* e = (Struct_140811d10_e*)(arr + 0x10ull * slot);  // src: GUESS (medium) current 16-byte slot
-                if (!e->unk00) {
-                    float c = target->unk98;  // src: GUESS (low) target centre
+                if (!e->owner) {
+                    float c = target->segmentOffset;  // src: GUESS (low) target centre
                     float h = width * 0.5f;  // src: GUESS (low) half width
-                    if (c - h >= e->unk08 && h + c <= e->unk0C) {
+                    if (c - h >= e->startOffset && h + c <= e->endOffset) {
                         CombatCoverReservation_ReserveCoverSegment(self, target, slot, width);
                         break;
                     }

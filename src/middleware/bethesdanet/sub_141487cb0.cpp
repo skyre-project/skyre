@@ -8,11 +8,11 @@ namespace {
 // Struct_141487cb0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141487cb0_a3 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* bufferStart;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* bufferEnd;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141487cb0_a3) == 0x38, "Struct_141487cb0_a3 layout");
 }
@@ -61,9 +61,9 @@ extern "C" void* sub_141487cb0(Struct_14134dc00* self, void* token /* src: GUESS
     sub_1413d4070();
     bnet_Request_AddHeader_d4890(self, token);
     bnet_Request_AddHeader_d4050(self, "application/json");
-    unk10 = object->unk10;
-    if (object->unk20 == unk10)
-        unk10 = &object->unk30;
+    unk10 = object->bufferStart;
+    if (object->bufferEnd == unk10)
+        unk10 = &object->inlineBuffer;
     JsonWriter_BeginObject((char*)&self->jsonWriter);
     JsonWriter_WriteTextMember(&self->jsonWriter, "token", unk10);
     JsonWriter_EndObject((Q*)&self->jsonWriter);

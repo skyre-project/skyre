@@ -10,15 +10,15 @@ namespace {
 // Struct_140bf5d80_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bf5d80_a2 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* binding;  // 38  src: GUESS (low) (field of hkaDefaultAnimationControl)
     unsigned char _pad_40[0x18];
     unsigned int masterWeight;                 // 58  src: GUESS (medium)
     unsigned int playbackSpeed;                 // 5C  src: GUESS (medium)
     unsigned int overflowCount;                 // 60  src: GUESS (medium)
     unsigned int underflowCount;                 // 64  src: GUESS (medium)
     unsigned char _pad_68[0x8];
-    unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
+    unsigned char easeInCurve[0x10];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkaDefaultAnimationControl)
+    unsigned char easeOutCurve[0x10];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkaDefaultAnimationControl)
     unsigned int easeInvDuration;                 // 90  src: GUESS (medium)
     unsigned int easeT;                 // 94  src: GUESS (medium)
     unsigned int easeStatus;                 // 98  src: GUESS (medium)
@@ -35,7 +35,7 @@ extern "C" void hkaDefaultAnimationControl_setSkeletonMapper(char* self, void* a
 extern "C" char DAT_141a09e38[];
 
 extern "C" char* sub_140bf5d80(hkaDefaultAnimationControl* self, Struct_140bf5d80_a2* other) {
-    hkaAnimationControl_ctor((char*)self, (char*)other->unk38);
+    hkaAnimationControl_ctor((char*)self, (char*)other->binding);
     (*(void**)self) = hkaDefaultAnimationControl_vftable;
     *(unsigned long long*)&self->defaultListeners.data = 0;
     *(unsigned int*)&self->defaultListeners.size = 0;
@@ -44,8 +44,8 @@ extern "C" char* sub_140bf5d80(hkaDefaultAnimationControl* self, Struct_140bf5d8
     *(unsigned int*)&self->playbackSpeed = other->playbackSpeed;
     self->overflowCount = other->overflowCount;
     self->underflowCount = other->underflowCount;
-    (*(__m128*)(unsigned char*)&self->easeInCurve) = *(__m128*)&other->unk70;
-    (*(__m128*)(unsigned char*)&self->easeOutCurve) = *(__m128*)&other->unk80;
+    (*(__m128*)(unsigned char*)&self->easeInCurve) = *(__m128*)&other->easeInCurve;
+    (*(__m128*)(unsigned char*)&self->easeOutCurve) = *(__m128*)&other->easeOutCurve;
     *(unsigned int*)&self->easeInvDuration = other->easeInvDuration;
     *(unsigned int*)&self->easeT = other->easeT;
     *(unsigned int*)&self->easeStatus = other->easeStatus;

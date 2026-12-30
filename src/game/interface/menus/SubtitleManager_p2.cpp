@@ -12,9 +12,9 @@ namespace {
 // Struct_140983e80_records: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140983e80_records {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // +08
+    unsigned int capacity;  // +08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140983e80_records) == 0x18, "Struct_140983e80_records layout");
 }
@@ -23,7 +23,7 @@ namespace {
 struct Struct_140983e80_self {
     unsigned char _pad_0[0x8];
     unsigned char subtitlePriorityArray[0x18];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SubtitleManager)
 };
 static_assert(sizeof(Struct_140983e80_self) == 0x28, "Struct_140983e80_self layout");
 }
@@ -87,7 +87,7 @@ void SubtitleManager::ShowSubtitle(Actor* ref /* src: GUESS (medium) referenced 
     SKD_FN(140983e80);
     Struct_140983e80_self* self = (Struct_140983e80_self*)this;
     TagScope tag(0x46);  // src: GUESS (low) alloc-tag scope
-    SpinGuard guard((char*)&self->unk20);  // src: GUESS (medium) lock guard for self+0x20
+    SpinGuard guard((char*)&self->lock);  // src: GUESS (medium) lock guard for self+0x20
     if (ref && ((char*)ref) != g_pPlayer && (bGeneralSubtitles_Interface || bDialogueSubtitles_Interface) && !IsStringBlank(name)) {
         u32 handle;  // src: GUESS (medium) record handle, 0 flags -> DAT_14219e55c fallback
         if ((ref->_refCount & 0x3ff) == 0)
@@ -102,7 +102,7 @@ void SubtitleManager::ShowSubtitle(Actor* ref /* src: GUESS (medium) referenced 
         u32 slot;  // src: GUESS (medium) index returned by AddUninitialized, or 0xffffffff
         {
             Functor f(((char*)records));  // src: GUESS (low) allocator functor for the array
-            slot = BSTArrayBase_AddUninitialized(&records->unk10, &f, records->unk08, 0x20);
+            slot = BSTArrayBase_AddUninitialized(&records->count, &f, records->capacity, 0x20);
         }
         if (slot != 0xffffffff) rec.CopyTo(*(Rec**)records + slot);
     }

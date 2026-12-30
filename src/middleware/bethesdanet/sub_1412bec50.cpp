@@ -26,7 +26,7 @@ namespace {
 // Struct_1412bec50_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bec50_a3 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412bec50_a3) == 0x40, "Struct_1412bec50_a3 layout");
 }
@@ -68,7 +68,7 @@ extern "C" unsigned long long sub_1412bec50(void* object /* src: GUESS (low) */,
         typedef volatile long long v14_ff_t;
         v14_ff_t& copy = *reinterpret_cast<v14_ff_t*>(v13_ff + 0x38);
         copy = 0;
-        void* unk38 = onDone->unk38;
+        void* unk38 = onDone->callbackImpl;
         if (unk38)
             copy = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, callback);
         Pair pr;

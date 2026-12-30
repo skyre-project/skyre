@@ -21,7 +21,7 @@ namespace {
 // Struct_140d55bb0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d55bb0_v4 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* namePath;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d55bb0_v4) == 0x20, "Struct_140d55bb0_v4 layout");
 }
@@ -29,9 +29,9 @@ static_assert(sizeof(Struct_140d55bb0_v4) == 0x20, "Struct_140d55bb0_v4 layout")
 namespace {
 // Struct_140d55bb0_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d55bb0_v8 {
-    long long unk00;  // 00
+    long long chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d55bb0_v8) == 0x18, "Struct_140d55bb0_v8 layout");
@@ -56,7 +56,7 @@ extern "C" void sub_140d55bb0(GASFnCall* object /* src: GUESS (low) */) {
             characterHandle = (Struct_140d55bb0_v4*)GFxASCharacter_CreateCharacterHandle((long long*)sprite);
         GFxLogBase_GFxCharacter_LogScriptError((char*)&(*(unsigned char(*)[184])(&sprite->unk18)),
                                                "Error: %s, GFx_SpriteGotoAndPlay needs one arg\n",
-                                               *(long long*)characterHandle->unk18);
+                                               *(long long*)characterHandle->namePath);
         return;
     }
     char* labelOrFrame = GASFnCall_Arg((char*)object, 0);
@@ -68,11 +68,11 @@ extern "C" void sub_140d55bb0(GASFnCall* object /* src: GUESS (low) */) {
         bool ok = ((bool (*)(GFxSprite*, long long, unsigned int*, bool))sprite->vtbl->vf50)(sprite, *(long long*)labelText, &frameNumber, true);
         Struct_140d55bb0_v8* labelNode = (Struct_140d55bb0_v8*)labelText;
         if (!ok) {
-            if (--labelNode->unk10 == 0)
+            if (--labelNode->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)labelNode);
             return;
         }
-        if (--labelNode->unk10 == 0)
+        if (--labelNode->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)labelNode);
     } else {
         frameNumber = (unsigned int)GASValue_ToUInt32(labelOrFrame, unk30) - 1;

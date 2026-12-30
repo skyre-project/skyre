@@ -22,7 +22,7 @@ namespace {
 // Struct_140e7f3d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e7f3d0_a1 {
     unsigned char _pad_0[0xD8];
-    unsigned int unkD8;  // D8
+    unsigned int kerningPairOffset;  // D8  src: GUESS (low)
     unsigned char _pad_DC[0x4];
 };
 static_assert(sizeof(Struct_140e7f3d0_a1) == 0xE0, "Struct_140e7f3d0_a1 layout");
@@ -35,13 +35,13 @@ static __forceinline void put_byte_paged(char* self, unsigned idx, unsigned char
 }
 
 extern "C" void sub_140e7f3d0(Struct_140e7f3d0_a1* self /* src: GUESS (medium) */, int firstChar /* src: GUESS (medium) */, int secondChar /* src: GUESS (medium) */, int adjustment /* src: GUESS (medium) */) {
-    unsigned b = self->unkD8 + 4;
+    unsigned b = self->kerningPairOffset + 4;
     put_byte_paged((char*)self, b, firstChar);
     put_byte_paged((char*)self, b + 1, firstChar >> 8);
-    unsigned c = self->unkD8 + 6;
+    unsigned c = self->kerningPairOffset + 6;
     put_byte_paged((char*)self, c, secondChar);
     put_byte_paged((char*)self, c + 1, secondChar >> 8);
-    unsigned d = self->unkD8 + 8;
+    unsigned d = self->kerningPairOffset + 8;
     put_byte_paged((char*)self, d, adjustment);
     put_byte_paged((char*)self, d + 1, adjustment >> 8);
 }

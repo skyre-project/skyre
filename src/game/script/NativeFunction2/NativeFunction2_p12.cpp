@@ -22,9 +22,9 @@ static_assert(sizeof(Struct_140a37160_firstSlot) == 0x10, "Struct_140a37160_firs
 namespace {
 // Struct_140a37300_varA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a37300_varA {
-    unsigned int unk00;  // 00
+    unsigned int varType;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    long long unk08;  // 08
+    long long boolValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a37300_varA) == 0x10, "Struct_140a37300_varA layout");
 }
@@ -116,27 +116,27 @@ char NativeFunction2::MarshallAndDispatch_140a37300(int* arSelf /* name src: FO4
     bool boolA = false;  // src: GUESS (medium)
     if (count) {
         Struct_140a37300_varA* varA = (Struct_140a37300_varA*)BSScript_Stack_GetStackFrameVariable((char*)arStackFrame->parent, arStackFrame, 0, varIdx);  // src: GUESS (medium)
-        unsigned int tagA = varA->unk00;  // src: GUESS (medium)
+        unsigned int tagA = varA->varType;  // src: GUESS (medium)
         if (tagA >= 0x10u) {
             bool isPrimA = (tagA - 0xBu) <= 4u || (tagA & 1) != 0;  // src: GUESS (low)
             tagA = 1;
             if (isPrimA)
                 tagA = 0xB;
         }
-        boolA = tagA == 5 && varA->unk08 != 0;
+        boolA = tagA == 5 && varA->boolValue != 0;
         count = arStackFrame->size;
     }
     bool boolB = false;  // src: GUESS (medium)
     if (count > 1) {
         Struct_140a37300_varA* varB = (Struct_140a37300_varA*)BSScript_Stack_GetStackFrameVariable((char*)arStackFrame->parent, arStackFrame, (void*)1, varIdx);  // src: GUESS (medium)
-        unsigned int tagB = varB->unk00;  // src: GUESS (medium)
+        unsigned int tagB = varB->varType;  // src: GUESS (medium)
         if (tagB >= 0x10u) {
             bool isPrimB = (tagB - 0xBu) <= 4u || (tagB & 1) != 0;  // src: GUESS (low)
             tagB = 1;
             if (isPrimB)
                 tagB = 0xB;
         }
-        boolB = tagB == 5 && varB->unk08 != 0;
+        boolB = tagB == 5 && varB->boolValue != 0;
     }
     PredFn pred = (PredFn)this->stub;  // src: GUESS (medium)
     long long lookupResult = BSScript_TypeTraits_TESFaction_ExtractFromVariable(arSelf, arVM);  // src: GUESS (medium)

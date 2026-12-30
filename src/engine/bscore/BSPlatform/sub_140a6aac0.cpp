@@ -13,7 +13,7 @@ namespace {
 // Struct_140a6aac0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a6aac0_a2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char contentId[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a6aac0_a2) == 0x18, "Struct_140a6aac0_a2 layout");
 }
@@ -93,7 +93,7 @@ extern "C" long long sub_140a6aac0(Struct_140a6aac0* self /* src: GUESS (medium)
         {
             T D;  // src: GUESS (low)
             copyT(D, B);
-            BSPlatform_ContentId_assign(((Struct_140a6aac0_a2*)keyInfo)->unk10, &D);
+            BSPlatform_ContentId_assign(((Struct_140a6aac0_a2*)keyInfo)->contentId, &D);
             BSPlatform_ContentId_dtor(&D);
         }
         bool valid;  // src: GUESS (low)

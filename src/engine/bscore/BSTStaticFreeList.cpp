@@ -76,7 +76,7 @@ namespace {
 struct Struct_1406bc1d0_obj {
     char* unk00;  // 00
     unsigned char _pad_8[0x10];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406bc1d0_obj) == 0x20, "Struct_1406bc1d0_obj layout");
 }
@@ -556,7 +556,7 @@ void* BSTStaticFreeList::DeletingDtor_ActorMovementMessageMap(unsigned int flags
     SKD_FN(1406bc1d0);
     Struct_1406bc1d0_obj* obj = (Struct_1406bc1d0_obj*)this;  // src: GUESS (medium) (same object as self, byte view for field offsets)
     obj->unk00 = BSTStaticFreeList_ActorMovementMessageMap_16_RawMessageHandlerWrapperType_16_vftable;
-    CRT_EHVectorDestructorIterator(&obj->unk18, 0x20, 0x10, EmptyFunction_ba8c0);  // 16-element pool of 0x20-byte entries at +0x18 (src: GUESS (low))
+    CRT_EHVectorDestructorIterator(&obj->entries, 0x20, 0x10, EmptyFunction_ba8c0);  // 16-element pool of 0x20-byte entries at +0x18 (src: GUESS (low))
     obj->unk00 = BSTFreeList_ActorMovementMessageMap_16_RawMessageHandlerWrapperType_vftable;
     if (flags & 1)
         operator_delete_sized(obj, 0x218);  // flags bit 0: free the object

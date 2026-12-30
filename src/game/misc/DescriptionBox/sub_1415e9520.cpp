@@ -88,17 +88,17 @@ struct Struct_1415e9520_self {
     void* tagField;                        // A0  src: GUESS (medium)
     unsigned int scrollOffset;                 // A8  src: GUESS (medium)
     unsigned int previousScrollOffset;                 // AC  src: GUESS (medium)
-    unsigned int unkB0;                 // B0
+    unsigned int scrollTo;                 // B0  src: GUESS (low) (field of DescriptionBox)
     unsigned char scrollEasing[0x8];           // B4  src: GUESS (low)
-    unsigned char unkBC[0x8];           // BC
-    unsigned char unkC4[0x8];           // C4
+    unsigned char scrollElapsed[0x8];           // BC  src: GUESS (low) (field of DescriptionBox)
+    unsigned char scrollStep[0x8];           // C4  src: GUESS (low) (field of DescriptionBox)
     unsigned char _pad_CC[0x4];
     unsigned int fadeAlpha;                 // D0  src: GUESS (medium)
     unsigned int previousFadeAlpha;                 // D4  src: GUESS (medium)
     unsigned int targetFadeAlpha;                 // D8  src: GUESS (low)
     unsigned char fadeEasing[0x4];           // DC  src: GUESS (low)
     unsigned char _pad_E0[0x4];
-    unsigned char unkE4[0x8];  // E4
+    unsigned char brightnessElapsed[0x8];  // E4  src: GUESS (low) (field of DescriptionBox)
 };
 static_assert(sizeof(Struct_1415e9520_self) == 0xF0, "Struct_1415e9520_self layout");
 }
@@ -250,7 +250,7 @@ extern "C" uint64_t sub_1415e9520(Struct_1415e9520_self* self /* src: GUESS (hig
     self->previousFadeAlpha = oldD0;
     self->targetFadeAlpha = 0x3f19999a;
     *(uint64_t*)&self->fadeEasing = 3;
-    (*(uint64_t*)&self->unkE4) = 0;
+    (*(uint64_t*)&self->brightnessElapsed) = 0;
 
     (*(void (**)(char*))(self->unk00)->unk48)((char*)self);
 
@@ -266,10 +266,10 @@ extern "C" uint64_t sub_1415e9520(Struct_1415e9520_self* self /* src: GUESS (hig
     uint32_t oldA8 = self->scrollOffset;  // src: GUESS (medium) saved old value of 0xA8
     self->scrollOffset = 0;
     self->previousScrollOffset = oldA8;
-    self->unkB0 = 0;
+    self->scrollTo = 0;
     (*(uint64_t*)&self->scrollEasing) = 3;
-    (*(uint64_t*)&self->unkBC) = 0;
-    (*(uint64_t*)&self->unkC4) = 0x437a0000ULL;
+    (*(uint64_t*)&self->scrollElapsed) = 0;
+    (*(uint64_t*)&self->scrollStep) = 0x437a0000ULL;
 
     float bottomEdge = self->bottomEdge;
     float rightEdge = self->rightEdge;

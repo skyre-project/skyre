@@ -33,9 +33,9 @@ namespace {
 // Struct_140536570_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140536570_item {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of BGSStoryManagerBranchNode)
     unsigned char _pad_14[0xC];
-    unsigned int unk20;  // 20
+    unsigned int lastVisitorID;  // 20  src: GUESS (low) (field of BGSStoryManagerBranchNode)
 };
 static_assert(sizeof(Struct_140536570_item) == 0x24, "Struct_140536570_item layout");
 }
@@ -491,7 +491,7 @@ unsigned int BGSStoryManagerQuestFinder::VisitBranchNode(BGSStoryManagerEventNod
                     unsigned int tag = this->queryID;
                     do {
                         Struct_140536570_item* item = (Struct_140536570_item*)arr[i];
-                        if (item->unk20 != tag && ((item->unk10 >> 5) & 1) == 0) {
+                        if (item->lastVisitorID != tag && ((item->formFlags >> 5) & 1) == 0) {
                             if (pick == 0) {
                                 res = ((unsigned int (*)(char*, char*))(*(const BGSStoryManagerBranchNode_vtbl**)item)->AcceptVisitor)((char*)item, (char*)this);
                                 --validCount;
@@ -509,8 +509,8 @@ unsigned int BGSStoryManagerQuestFinder::VisitBranchNode(BGSStoryManagerEventNod
                 if (i >= count)
                     break;
                 Struct_140536570_item* item = (Struct_140536570_item*)((char**)aNode->children.data)[i];
-                if (item->unk20 != this->queryID &&
-                    ((item->unk10 >> 5) & 1) == 0) {
+                if (item->lastVisitorID != this->queryID &&
+                    ((item->formFlags >> 5) & 1) == 0) {
                     res = ((unsigned int (*)(char*, char*))(*(const BGSStoryManagerBranchNode_vtbl**)item)->AcceptVisitor)((char*)item, (char*)this);
                 }
                 ++i;

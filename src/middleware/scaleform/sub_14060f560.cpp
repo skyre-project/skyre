@@ -19,8 +19,8 @@ namespace {
 // Struct_14060f560_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14060f560_p {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
-    void* unk40;                        // 40
+    void* callable;                        // 38  src: GUESS (medium)
+    void* waiterTag;                        // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14060f560_p) == 0x48, "Struct_14060f560_p layout");
 }
@@ -109,10 +109,10 @@ extern "C" void sub_14060f560(Struct_14060f560_self* callback /* src: GUESS (med
                         DAT_143220b50, 0x48);
                     fn[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                     Struct_14060f560_p* p = &((Struct_14060f560_p*)g_BNetLogin_Waiters)[(size_t)slotIndex];
-                    p->unk38 = nullptr;
+                    p->callable = nullptr;
                     if (secondCallable)
-                        p->unk38 = (*(void* (**)(void*, void*))(*(char**)secondCallable))(secondCallable, p);
-                    p->unk40 = unk40;
+                        p->callable = (*(void* (**)(void*, void*))(*(char**)secondCallable))(secondCallable, p);
+                    p->waiterTag = unk40;
                     unk38 = (char*)secondCallable;
                     if (secondCallable) {
                         void* d = secondCopy;

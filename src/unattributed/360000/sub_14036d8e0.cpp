@@ -6,8 +6,8 @@
 namespace {
 // Struct_14036d8e0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14036d8e0_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* setting;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14036d8e0_node) == 0x10, "Struct_14036d8e0_node layout");
 }
@@ -20,10 +20,10 @@ extern "C" Setting* sub_14036d8e0(INISettingCollection* self /* src: GUESS (medi
     if (!node)
         return nullptr;
     for (;;) {
-        void** nextSlot = &node->unk08;  // link to the next node (src: GUESS (low))
-        if (!node->unk08 && !node->unk00)
+        void** nextSlot = &node->next;  // link to the next node (src: GUESS (low))
+        if (!node->next && !node->setting)
             return nullptr;
-        Setting* current = (Setting*)node->unk00;  // src: GUESS (medium)
+        Setting* current = (Setting*)node->setting;  // src: GUESS (medium)
         if (_stricmp(current->name, apID) == 0)
             return current;  // src: GUESS (low)
         node = (Struct_14036d8e0_node*)*nextSlot;

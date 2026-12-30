@@ -10,7 +10,7 @@ namespace {
 // Struct_NullEdge_tlsBlock: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_NullEdge_tlsBlock {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
 };
 }
 
@@ -68,7 +68,7 @@ struct Struct_1410f7740_hull {
     unsigned char _pad_6C[0x14C];
     int dimension;  // 1B8 // src: GUESS (confidence: high) (2 or 3)
     unsigned char _pad_1BC[0x4];
-    int unk1C0;  // 1C0
+    int hullId;  // 1C0  src: GUESS (low)
     unsigned char _pad_1C4[0x2];
     unsigned char indicesBuilt;  // 1C6 // src: GUESS (confidence: high) (assert text)
     unsigned char _pad_1C7[0x1];
@@ -148,7 +148,7 @@ __forceinline int NextEdge(int index) {
 __forceinline Edge NullEdge() {
     char* tlsBlock = ((char**)__readgsqword(0x58))[g_tls_index];
     Edge* nullEdge = (Edge*)hkgpConvexHullImpl_Edge_null_e;
-    if (hkgpConvexHullImpl_Edge_null_guard > ((Struct_NullEdge_tlsBlock*)tlsBlock)->unk2A08) {
+    if (hkgpConvexHullImpl_Edge_null_guard > ((Struct_NullEdge_tlsBlock*)tlsBlock)->initThreadEpoch) {
         crt_Init_thread_header(&hkgpConvexHullImpl_Edge_null_guard);
         if (hkgpConvexHullImpl_Edge_null_guard == -1) {
             nullEdge->tri = nullptr;
@@ -178,7 +178,7 @@ extern "C" int sub_1410f7740(Struct_1410f7740_hull* hull /* src: GUESS (high) */
         char buffer[0x200];
         hkErrStream_ctor(errStream, buffer, 0x200);
         char* s = (char*)hkOstream_write_char_const((char*)errStream, str_NoIndexAvailable);
-        s = hkOstream_write_unsigned_int(s, hull->unk1C0);
+        s = hkOstream_write_unsigned_int(s, hull->hullId);
         hkOstream_write_char_const(s, str_hkgpConvexHullBuildIndicesNeedToBeCalled);
         void* error = hkSingleton_hkError_s_instance;
         typedef int (*MessageFn)(void*, int, int, const char*, const char*, int);

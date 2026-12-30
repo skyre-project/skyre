@@ -66,11 +66,12 @@ struct TESObjectCELL;
 extern "C" long long TESObjectCELL_SetWarnToLeave(TESObjectCELL* self, char v);  // 1402bf630
 namespace {
 // Struct_140191ce0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of DoorTeleportData at the same offsets
 struct Struct_140191ce0_self {
-    unsigned int unk00;                 // 00
-    unsigned char unk04[0x10];          // 04
-    float unk14;                        // 14
-    float unk18;                        // 18
+    unsigned int linkedDoor;                 // 00  src: GUESS (medium)
+    unsigned char position[0x10];          // 04  src: GUESS (low) (field of DoorTeleportData)
+    float angleY;                        // 14  src: GUESS (low)
+    float angleZ;                        // 18  src: GUESS (low)
     unsigned char tailByte;                // 1C  src: GUESS (low)
     unsigned char _pad_1D[0x3];
 };
@@ -235,11 +236,11 @@ void DoorTeleportData::Load(TESFile* apFile /* name src: FO4_PDB */) {
     }
     __m128i block16 = _mm_loadu_si128((const __m128i*)&xtel.u[1]);  // src: GUESS (medium) (16-byte block at payload +4)
     float tailFloat6 = xtel.f[6];  // src: GUESS (medium) (dword at payload +0x18)
-    self->unk00 = xtel.u[0];
+    self->linkedDoor = xtel.u[0];
     unsigned char tailByte = xtel.b[0x1c];  // src: GUESS (medium) (byte at payload +0x1c)
-    _mm_storeu_si128((__m128i*)&self->unk04, block16);
-    self->unk14 = xtel.f[5];
-    self->unk18 = tailFloat6;
+    _mm_storeu_si128((__m128i*)&self->position, block16);
+    self->angleY = xtel.f[5];
+    self->angleZ = tailFloat6;
     self->tailByte = tailByte;
 }
 

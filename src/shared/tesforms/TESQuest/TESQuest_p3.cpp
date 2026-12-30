@@ -108,8 +108,8 @@ namespace {
 // Struct_1403d5c70_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403d5c70_entry {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403d5c70_entry) == 0x2C, "Struct_1403d5c70_entry layout");
 }
@@ -166,7 +166,7 @@ namespace {
 struct Struct_1403d5c70_cursor {
     unsigned char _pad_0[0x4];
     int refID;                          // 04  src: GUESS (low)
-    char* unk08;                        // 08
+    char* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403d5c70_cursor) == 0x10, "Struct_1403d5c70_cursor layout");
 }
@@ -202,9 +202,9 @@ static_assert(sizeof(Struct_1403d5280_next) == 0x18, "Struct_1403d5280_next layo
 namespace {
 // Struct_1403d5280_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403d5280_node {
-    unsigned int unk00;  // 00
+    unsigned int aliasID;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    long long unk08;                    // 08
+    long long location;                    // 08  src: GUESS (low)
     char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403d5280_node) == 0x18, "Struct_1403d5280_node layout");
@@ -367,7 +367,7 @@ namespace {
 // Struct_1403d4bc0_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403d4bc0_sub {
     unsigned char _pad_0[0x98];
-    void* unk98;  // 98
+    void* ownerQuest;  // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403d4bc0_sub) == 0xA0, "Struct_1403d4bc0_sub layout");
 }
@@ -522,8 +522,8 @@ static_assert(sizeof(Struct_1403d0dc0_cursor) == 0x10, "Struct_1403d0dc0_cursor 
 namespace {
 // Struct_1403d0ec0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403d0ec0_entry {
-    unsigned short unk00;               // 00
-    char unk02;                         // 02
+    unsigned short stageIndex;               // 00  src: GUESS (medium)
+    char stageFlags;                         // 02  src: GUESS (medium)
     unsigned char _pad_3[0x5];
 };
 static_assert(sizeof(Struct_1403d0ec0_entry) == 0x8, "Struct_1403d0ec0_entry layout");
@@ -898,7 +898,7 @@ struct Arr {
 namespace {
 // Struct_1403d5280_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403d5280_entry {
-    unsigned int unk00;                 // 00
+    unsigned int formID;                 // 00  src: GUESS (medium)
     int refCount;                          // 04  src: GUESS (low)
     void* next;                        // 08  src: GUESS (medium)
 };
@@ -1588,7 +1588,7 @@ unsigned char TESQuest::IsStageDone(unsigned short id /* src: GUESS (medium) sta
         char* next = (char*)node->next;  // src: GUESS (medium) link to the following node
         Struct_1403d0ec0_entry* entry = (Struct_1403d0ec0_entry*)node->unk00;  // src: GUESS (medium) node data pointer
         if (!next && !entry) break;
-        if (entry->unk00 == id) return entry->unk02 & 1;
+        if (entry->stageIndex == id) return entry->stageFlags & 1;
         node = (Struct_1403cffd0_list*)next;
     }
     return 0;
@@ -2703,7 +2703,7 @@ after_remove:
     Struct_1403d4bc0_targetRef* targetRef = (Struct_1403d4bc0_targetRef*)ref.p;  // src: GUESS (medium) (ref pointer resolved from handle)
     if (targetRef) {
         Struct_1403d4bc0_sub* sub = (Struct_1403d4bc0_sub*)(*(char* (**)(char*))((uintptr_t)targetRef->unk00 + 0x250))((char*)targetRef);
-        if (sub && (char*)sub->unk98 == (char*)this) {
+        if (sub && (char*)sub->ownerQuest == (char*)this) {
             (*(void (**)(char*, unsigned long long))((uintptr_t)targetRef->unk00 + 0x258))((char*)targetRef, 0);
         }
         unsigned int hVal = handle;
@@ -2822,7 +2822,7 @@ void TESQuest::ClearRefCollectionAlias(BGSBaseAlias* rec) {
             Struct_1403d5280_node* node = (Struct_1403d5280_node*)(bucketBase + 0x18ULL * (unsigned)(hash & (unsigned)((int)this->aliasedLocMap.capacity - 1)));  // src: GUESS (low)
             if (node->next) {
                 Struct_1403d5280_prev* prev = 0;  // src: GUESS (medium)
-                while (node->unk00 != key) {
+                while (node->aliasID != key) {
                     prev = (Struct_1403d5280_prev*)node;
                     node = (Struct_1403d5280_node*)node->next;
                     if ((char*)node == (char*)this->aliasedLocMap.sentinel)
@@ -2841,7 +2841,7 @@ void TESQuest::ClearRefCollectionAlias(BGSBaseAlias* rec) {
                         *(double*)&node->next = next->next;
                     } else {
                         *(long long*)node = 0;
-                        node->unk08 = 0;
+                        node->location = 0;
                         node->next = 0;
                         *_errno() = 0x16;
                         _invalid_parameter_noinfo();
@@ -2860,7 +2860,7 @@ void TESQuest::ClearRefCollectionAlias(BGSBaseAlias* rec) {
                 Struct_1403d5280_entry* entry = (Struct_1403d5280_entry*)(table + 0x10ULL * (unsigned)(hash & (unsigned)((g_TESQuest_int)-1)));  // src: GUESS (low)
                 if (entry->next) {
                     Opaque_1403d5280_tableEnd* tableEnd = (Opaque_1403d5280_tableEnd*)g_TESQuest_pNode16;  // src: GUESS (low)
-                    while (entry->unk00 != formId) {
+                    while (entry->formID != formId) {
                         entry = (Struct_1403d5280_entry*)entry->next;
                         if ((void*)entry == tableEnd)
                             goto LABEL_25;
@@ -2973,7 +2973,7 @@ bool TESQuest::HasAliasWithFormID(int formID /* src: GUESS (medium) */) {
         cursor = (Struct_1403d5c70_cursor*)this->refAliasMap.entries;
         do {
             if ((char*)cursor >= end) break;
-            if (cursor->unk08)
+            if (cursor->next)
                 hasLive = true;
             else
                 ++cursor;
@@ -2989,14 +2989,14 @@ bool TESQuest::HasAliasWithFormID(int formID /* src: GUESS (medium) */) {
         if (cursor) refID = cursor->refID;
         do {
             ++cursor;
-        } while ((char*)cursor < end && !cursor->unk08);
+        } while ((char*)cursor < end && !cursor->next);
         Struct_1403d5c70_entry* entry = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&refID, (Struct_14017be10*)&entry);
         if (entry) {
             if (((TESForm*)entry)->formID == formID) found = true;
-            NiRefObject* holder = (NiRefObject*)&entry->unk20;  // src: GUESS (low)
+            NiRefObject* holder = (NiRefObject*)&entry->handleRefObject;  // src: GUESS (low)
             // Drop the intrusive ref count; release the holder when it reaches zero.
-            if (((_InterlockedExchangeAdd((volatile long*)&entry->unk28, -1) - 1) & 0x3FF) == 0)
+            if (((_InterlockedExchangeAdd((volatile long*)&entry->refCount, -1) - 1) & 0x3FF) == 0)
                 ((NiRefObject*)holder)->DeleteThis();
         }
     }

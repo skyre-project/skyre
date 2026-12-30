@@ -8,7 +8,7 @@ namespace {
 // Struct_1405f4ee0_f: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1405f4ee0_f {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callable;  // 38  src: GUESS (medium)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 // Struct_1405f4ee0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f4ee0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char requestList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f4ee0_a1) == 0x10, "Struct_1405f4ee0_a1 layout");
 }
@@ -88,17 +88,17 @@ extern "C" long long sub_1405f4ee0(Struct_1405f4ee0_a1* self /* src: GUESS (medi
     if (flag) {
         f.vt = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BSUserContent_const_ptr64_vo;
         f.fn = (void*)BNETRequester_OnRequestDone_fa660;
-        ((Struct_1405f4ee0_f*)(&f))->unk38 = &f;
+        ((Struct_1405f4ee0_f*)(&f))->callable = &f;
         h = BSPlatform_BSBethesdaPlatform_DispatchContentRequest(g_pBSPlatform_BSBethesdaPlatform, BSPlatform_ContentId_ContentId_Copy(&r, &c), &f);
     } else {
         f.vt = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BSUserContent_const_ptr64_vo;
         f.fn = (void*)BNETRequester_OnRequestDone_fa660;
-        ((Struct_1405f4ee0_f*)(&f))->unk38 = &f;
+        ((Struct_1405f4ee0_f*)(&f))->callable = &f;
         h = BSPlatform_BSBethesdaPlatform_RequestContentDetails(g_pBSPlatform_BSBethesdaPlatform, BSPlatform_ContentId_ContentId_Copy(&r, &c), &f);
     }
     if (h == -1)
         BNETRequester_QueueRequestResponse(self, requestCode, srcName, 2);
     else
-        BNETRequestList_Add(&self->unk08, requestCode, srcName, h);
+        BNETRequestList_Add(&self->requestList, requestCode, srcName, h);
     return h;
 }

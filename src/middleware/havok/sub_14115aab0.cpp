@@ -7,11 +7,11 @@
 namespace {
 // Struct_14115aab0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14115aab0_a1 {
-    unsigned long long unk00;  // 00
+    unsigned long long nodes;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int treeDepth;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    unsigned long long unk20;  // 20
+    unsigned long long projectedEntries;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14115aab0_a1) == 0x28, "Struct_14115aab0_a1 layout");
 }
@@ -20,11 +20,11 @@ extern "C" long long hkKdTreeAabbQueryUtils_queryAabbInternal(void*, unsigned lo
                                                               unsigned long long, unsigned long long, unsigned long long, int);
 
 extern "C" long long sub_14115aab0(__m128* root, unsigned long long aabb, unsigned long long hitsOut, int maxHits) {
-    int n = ((Struct_14115aab0_a1*)root)->unk10;
+    int n = ((Struct_14115aab0_a1*)root)->treeDepth;
     int treeDepth = (n > 0) ? n : 0x80;
     __m128 offset = root[3];
     __m128 scale = _mm_sub_ps(root[4], root[3]);
-    unsigned long long lo = ((Struct_14115aab0_a1*)root)->unk00;
-    unsigned long long d2 = ((Struct_14115aab0_a1*)root)->unk20;
+    unsigned long long lo = ((Struct_14115aab0_a1*)root)->nodes;
+    unsigned long long d2 = ((Struct_14115aab0_a1*)root)->projectedEntries;
     return hkKdTreeAabbQueryUtils_queryAabbInternal((void*)lo, d2, &scale, &offset, aabb, treeDepth, 0, 0, hitsOut, maxHits);
 }

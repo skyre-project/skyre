@@ -8,7 +8,7 @@ namespace {
 // Struct_1409cb360_prevRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409cb360_prevRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char callbackArray[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409cb360_prevRef) == 0x10, "Struct_1409cb360_prevRef layout");
 }
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1409cb360_prevRef) == 0x10, "Struct_1409cb360_prevRe
 namespace {
 // Struct_1409cb360_outRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cb360_outRef {
-    void* unk00;  // 00
+    void* entry;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409cb360_outRef) == 0x8, "Struct_1409cb360_outRef layout");
 }
@@ -27,7 +27,7 @@ struct Opaque_1409cb360_foundRef;
 namespace {
 // Struct_1409cb360_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409cb360_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* foundRef;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
@@ -49,21 +49,21 @@ extern "C" bool sub_1409cb360(clib::BSTScatterTable* table /* src: GUESS (medium
     Struct_1409cb360_node* node = &((Struct_1409cb360_node*)buckets)[bucketIndex];  // src: GUESS (medium)
     if (node->next == 0)
         return false;
-    while (node->unk00 != *keyPtr) {
+    while (node->key != *keyPtr) {
         node = (Struct_1409cb360_node*)node->next;
         if ((char*)node == (char*)table->sentinel)
             return false;
     }
     Opaque_1409cb360_foundRef* foundRef = (Opaque_1409cb360_foundRef*)node->foundRef;  // src: GUESS (medium)
-    Opaque_1409cb360_foundRef* prevRef = (Opaque_1409cb360_foundRef*)outRef->unk00;  // src: GUESS (medium)
+    Opaque_1409cb360_foundRef* prevRef = (Opaque_1409cb360_foundRef*)outRef->entry;  // src: GUESS (medium)
     if (foundRef != prevRef) {
         // Take a reference on the new object, then release the old one.
         if (foundRef)
             _InterlockedIncrement((volatile long*)foundRef);
-        outRef->unk00 = foundRef;
+        outRef->entry = foundRef;
         if (prevRef) {
             if (_InterlockedExchangeAdd((volatile long*)prevRef, -1) == 1) {
-                BSTArray_dtor_cac50(((Struct_1409cb360_prevRef*)prevRef)->unk08);
+                BSTArray_dtor_cac50(((Struct_1409cb360_prevRef*)prevRef)->callbackArray);
                 operator_delete_sized(prevRef, 0x20);
             }
         }

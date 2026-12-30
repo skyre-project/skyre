@@ -10,9 +10,9 @@ struct Struct_140a75e80_self {
     unsigned char _pad_0[0x48];
     unsigned int unk48;  // 48
     unsigned char _pad_4C[0x4];
-    unsigned long long unk50;  // 50
+    unsigned long long name;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x20];
-    unsigned char unk78[0x1];  // 78 only its address is used: extent unknown
+    unsigned char version[0x1];  // 78 only its address is used: extent unknown  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a75e80_self) == 0x80, "Struct_140a75e80_self layout");
 }
@@ -75,7 +75,7 @@ extern "C" bool sub_140a75e80(Struct_140a75e80_self* self /* src: GUESS (medium)
     const char* matchedStr = nullptr;  // src: GUESS (medium) (tracks which string was non-null)
     TempRec48 tmp(other);
 
-    const char* selfStr = (const char* const)self->unk50;  // src: GUESS (medium) (string at +0x50)
+    const char* selfStr = (const char* const)self->name;  // src: GUESS (medium) (string at +0x50)
     if (!selfStr)
         selfStr = str_Empty_19;
 
@@ -87,6 +87,6 @@ extern "C" bool sub_140a75e80(Struct_140a75e80_self* self /* src: GUESS (medium)
 
     bool namesEqual = selfStr ? (_stricmp(tmpStr, selfStr) == 0) : (matchedStr == nullptr);  // src: GUESS (medium)
     bool equal = (namesEqual && tmp.f0 == (const uint32_t)self->unk48 &&  // src: GUESS (low)
-                  sub_140ce8290(&self->unk78, (char*)&TempRec78(other).r));  // src: GUESS (medium)
+                  sub_140ce8290(&self->version, (char*)&TempRec78(other).r));  // src: GUESS (medium)
     return !equal;
 }

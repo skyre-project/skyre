@@ -126,7 +126,7 @@ namespace {
 // Struct_140287a00_member58: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140287a00_member58 {
     void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char fullName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140287a00_member58) == 0x10, "Struct_140287a00_member58 layout");
 }
@@ -135,7 +135,7 @@ namespace {
 // Struct_140329070_embedded: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140329070_embedded {
     void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char fullName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140329070_embedded) == 0x10, "Struct_140329070_embedded layout");
 }
@@ -144,7 +144,7 @@ namespace {
 // Struct_1403b2510_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b2510_inner {
     void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char fullName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b2510_inner) == 0x10, "Struct_1403b2510_inner layout");
 }
@@ -153,9 +153,9 @@ namespace {
 // Struct_14025cbe0_artObject: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14025cbe0_artObject {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* modelSwap;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x30];
-    int unk68;  // 68
+    int data;  // 68  src: GUESS (low) (field of BGSArtObject)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_14025cbe0_artObject) == 0x70, "Struct_14025cbe0_artObject layout");
@@ -1769,11 +1769,11 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSArtObject() {
         if (!artObject)
             return nullptr;
         artObject->TESBoundObject::Construct();  // src: GUESS (low)
-        BGSModelMaterialSwap_ctor((TESModelTextureSwap*)&((Struct_14025cbe0_artObject*)artObject)->unk30);  // src: GUESS (low)
+        BGSModelMaterialSwap_ctor((TESModelTextureSwap*)&((Struct_14025cbe0_artObject*)artObject)->modelSwap);  // src: GUESS (low)
         *(void**)artObject = BGSArtObject_vftable;
-        ((Struct_14025cbe0_artObject*)artObject)->unk30 = BGSArtObject_vftable_TESModelTextureSwap;
+        ((Struct_14025cbe0_artObject*)artObject)->modelSwap = BGSArtObject_vftable_TESModelTextureSwap;
         artObject->formType = 0x7D;
-        ((Struct_14025cbe0_artObject*)artObject)->unk68 = 0;
+        ((Struct_14025cbe0_artObject*)artObject)->data = 0;
         return artObject;  // src: GUESS (low)
     } catch (...) {
         throw;
@@ -2927,7 +2927,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESObjectTREE() {
     TESModel_ctor((void**)&static_cast<TESModel&>(*tree));  // src: GUESS (low)
     Struct_140287a00_member58* member58 = (Struct_140287a00_member58*)&static_cast<TESFullName&>(*tree);  // src: GUESS (low)
     member58->unk00 = vtbl_1417e1430;
-    BGSLocalizedString_ctor(&member58->unk08);
+    BGSLocalizedString_ctor(&member58->fullName);
     TESProduceForm_ctor((char*)&static_cast<TESProduceForm&>(*tree));  // src: GUESS (low)
     *(void**)tree = vtbl_141819390;
     *(void**)&static_cast<TESModel&>(*tree) = vtbl_141819630;
@@ -4214,7 +4214,7 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSSoundCategory() {
             // embedded sub-object at +0x20, its vtable and +0x28 member are set up below
             Struct_140329070_embedded* embedded = (Struct_140329070_embedded*)&static_cast<TESFullName&>(*category);  // src: GUESS (medium) (sub-object at offset 0x20)
             embedded->unk00 = TESFullName_vftable;
-            BGSLocalizedString_ctor(&embedded->unk08);
+            BGSLocalizedString_ctor(&embedded->fullName);
             *(void**)category = BGSSoundCategory_vftable;
             embedded->unk00 = BGSSoundCategory_vftable_TESFullName;
             *(void**)&static_cast<BSISoundCategory&>(*category) = BGSSoundCategory_vftable_BSISoundCategory;
@@ -4881,7 +4881,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESClass() {
         obj->TESForm::Construct();  // src: GUESS (low)
         Struct_1403b2510_inner* inner = (Struct_1403b2510_inner*)&static_cast<TESFullName&>(*obj);  // src: GUESS (low) embedded sub-object at +0x20
         inner->unk00 = vtbl_1417e1430;
-        BGSLocalizedString_ctor(&inner->unk08);
+        BGSLocalizedString_ctor(&inner->fullName);
         (&static_cast<TESDescription&>(*obj))->Construct();  // src: GUESS (low)
         TESTexture_ctor((char*)&static_cast<TESTexture&>(*obj));  // src: GUESS (low)
         *(void**)obj = vtbl_14185b410;

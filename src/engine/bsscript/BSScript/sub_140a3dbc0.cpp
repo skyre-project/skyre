@@ -15,7 +15,7 @@ namespace {
 // Struct_140a3dbc0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a3dbc0_p {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a3dbc0_p) == 0x10, "Struct_140a3dbc0_p layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_140a3dbc0_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a3dbc0_key {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a3dbc0_key) == 0x10, "Struct_140a3dbc0_key layout");
 }
@@ -134,10 +134,10 @@ extern "C" unsigned long long* sub_140a3dbc0(unsigned long long* out /* src: GUE
     RecGuard rec;
     void* mgr1 = (*(void* (**)(void*))((char*)*owner + 0x168))(owner);
     void* ctxHandle = (void*)((BSScript__IObjectHandlePolicy*)mgr1)->GetHandleForObject(0xE, ctx);
-    bool found = ((BSScript__IVirtualMachine*)owner)->FindBoundObject((uint64_t)ctxHandle, (const char*)(*(uintptr_t*)&key->unk08), &rec.p);
+    bool found = ((BSScript__IVirtualMachine*)owner)->FindBoundObject((uint64_t)ctxHandle, (const char*)(*(uintptr_t*)&key->name), &rec.p);
 
     if (!found) {
-        if (!((BSScript__IVirtualMachine*)owner)->CreateObject2((void*)&key->unk08, (void*)&rec.p))
+        if (!((BSScript__IVirtualMachine*)owner)->CreateObject2((void*)&key->name, (void*)&rec.p))
             goto done_lookup;
         if (!rec.p)
             return out;  // src: GUESS (low)
@@ -146,7 +146,7 @@ extern "C" unsigned long long* sub_140a3dbc0(unsigned long long* out /* src: GUE
         unsigned int code = 0;
         {
             RefGuard boundHolder;
-            RefObj* boundObject = (RefObj*)((Struct_140a3dbc0_p*)rec.p)->unk08;
+            RefObj* boundObject = (RefObj*)((Struct_140a3dbc0_p*)rec.p)->typeInfo;
             if (boundObject) {
                 _InterlockedIncrement(&boundObject->rc);
                 boundHolder.p = boundObject;

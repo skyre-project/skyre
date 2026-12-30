@@ -10,10 +10,10 @@ namespace {
 // Struct_140d67cc0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d67cc0_v4 {
     unsigned char _pad_0[0x70];
-    char* unk70;                        // 70
-    int unk78;                          // 78
+    char* elements;                        // 70  src: GUESS (medium)
+    int elementCount;                          // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x18];
-    unsigned char unk94[0x4];  // 94  src: SHAPE (embedded object: address only)
+    unsigned char hasCustomLength[0x4];  // 94  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d67cc0_v4) == 0x98, "Struct_140d67cc0_v4 layout");
 }
@@ -30,18 +30,18 @@ extern "C" char sub_140d67cc0(GASFnCall* fnCall) {
     if (GASFnCall_CheckThisPtr(fnCall, 7)) {
         Struct_140d67cc0_v4* thisArray = (Struct_140d67cc0_v4*)fnCall->ThisPtr;
         thisArray = (Struct_140d67cc0_v4*)(thisArray ? (char*)thisArray - 0x20 : 0);
-        int n = thisArray->unk78;
-        *(char*)&thisArray->unk94 = 0;
+        int n = thisArray->elementCount;
+        *(char*)&thisArray->hasCustomLength = 0;
         GASValue* result = fnCall->Result;
         if (n) {
-            void* lastElement = *(void**)(thisArray->unk70 + (long long)n * 8 - 8);
+            void* lastElement = *(void**)(thisArray->elements + (long long)n * 8 - 8);
             if (lastElement) {
                 GASValue_assign((unsigned char*)result, (unsigned char*)lastElement);
             } else {
                 GASValue_DropRefs((unsigned char*)result);
                 result->T = 0;
             }
-            long long arraySize = *(long long*)&thisArray->unk78;
+            long long arraySize = *(long long*)&thisArray->elementCount;
             if (arraySize)
                 GASArrayObject_Resize((char*)thisArray, arraySize - 1);
             r = arraySize;

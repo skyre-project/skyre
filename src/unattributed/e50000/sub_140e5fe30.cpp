@@ -8,9 +8,9 @@ struct Opaque_140e5fe30_val;
 namespace {
 // Struct_140e5fe30_array: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e5fe30_array {
-    void* unk00;                        // 00
+    void* entries;                        // 00  src: GUESS (medium)
     unsigned long long size;           // 08  src: GUESS (medium)
-    unsigned long long unk10;           // 10
+    unsigned long long capacity;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e5fe30_array) == 0x18, "Struct_140e5fe30_array layout");
 }
@@ -21,7 +21,7 @@ extern "C" void sub_140e5fe30(Struct_140e5fe30_array* array /* src: GUESS (mediu
     Struct_140e5fe30_array* self = array;  // src: GUESS (medium) object base, fields at +0x8 size and +0x10 capacity
     unsigned long long size = self->size;  // src: GUESS (medium) current element count
     if (newSize < size) {
-        void** elem = (void**)(self->unk00) + (size - 1);  // src: GUESS (medium) last element of the data buffer
+        void** elem = (void**)(self->entries) + (size - 1);  // src: GUESS (medium) last element of the data buffer
         u64 remaining = size - newSize;  // src: GUESS (medium) elements to destroy
         if (size != newSize) {
             do {
@@ -32,10 +32,10 @@ extern "C" void sub_140e5fe30(Struct_140e5fe30_array* array /* src: GUESS (mediu
             } while (remaining);
         }
         // shrink well below capacity: reallocate to a smaller buffer
-        if (newSize < (self->unk10) >> 1) {
+        if (newSize < (self->capacity) >> 1) {
             GArrayDataBase_Reserve_8_eb300(array, val, newSize);
         }
-    } else if (newSize >= self->unk10) {
+    } else if (newSize >= self->capacity) {
         // grow past capacity: reallocate with headroom (newSize * 1.25)
         GArrayDataBase_Reserve_8_eb300(array, val, newSize + (newSize >> 2));
     }

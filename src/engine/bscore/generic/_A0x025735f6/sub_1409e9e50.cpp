@@ -27,7 +27,7 @@ namespace {
 // Struct_1409e9e50_rcObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e9e50_rcObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char typeName[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e9e50_rcObj) == 0x10, "Struct_1409e9e50_rcObj layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_1409e9e50_candNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e9e50_candNode {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeName;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e9e50_candNode) == 0x10, "Struct_1409e9e50_candNode layout");
 }
@@ -114,8 +114,8 @@ extern "C" void* sub_1409e9e50(unsigned long long* out /* src: GUESS (medium) */
     Opaque_1409e9e50_typeTable* typeTable = (Opaque_1409e9e50_typeTable*)vslot<FnGet>(vm, SlotOf(BSScript__Internal__VirtualMachine, GetObjectHandlePolicy1))(vm);  // src: GUESS (medium)
     Opaque_1409e9e50_lookupKey* lookupKey = (Opaque_1409e9e50_lookupKey*)vslot<FnVal>(typeTable, SlotOf(BSScript__IObjectHandlePolicy, GetHandleForObject))(typeTable, 0x3D, formKey);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
     Struct_1409e9e50_candNode* candNode = (Struct_1409e9e50_candNode*)candidate;  // src: GUESS (medium)
-    if (!(vslot<Fn4>(vm, SlotOf(BSScript__Internal__VirtualMachine, FindBoundObject))(vm, lookupKey, candNode->unk08, &found) ||
-          !vslot<char (*)(void*, void*, void*)>(vm, SlotOf(BSScript__Internal__VirtualMachine, CreateObject2))(vm, &candNode->unk08, &found))) {
+    if (!(vslot<Fn4>(vm, SlotOf(BSScript__Internal__VirtualMachine, FindBoundObject))(vm, lookupKey, candNode->typeName, &found) ||
+          !vslot<char (*)(void*, void*, void*)>(vm, SlotOf(BSScript__Internal__VirtualMachine, CreateObject2))(vm, &candNode->typeName, &found))) {
         if (found) {
             Opaque_1409e9e50_typeTable2* typeTable2 = (Opaque_1409e9e50_typeTable2*)vslot<FnGet>(vm, SlotOf(BSScript__Internal__VirtualMachine, GetObjectHandlePolicy1))(vm);  // src: GUESS (medium)
             unsigned slotIdx = 0;  // src: GUESS (low)
@@ -128,7 +128,7 @@ extern "C" void* sub_1409e9e50(unsigned long long* out /* src: GUESS (medium) */
                 _InterlockedIncrement((volatile long*)rcPtr);
                 rcHold.p = (volatile long*)rcPtr;
             }
-            if (vslot<char (*)(void*, void*, void*)>(vm, SlotOf(BSScript__Internal__VirtualMachine, GetTypeIDForScriptObject))(vm, &rcObj->unk08, &slotIdx)) {
+            if (vslot<char (*)(void*, void*, void*)>(vm, SlotOf(BSScript__Internal__VirtualMachine, GetTypeIDForScriptObject))(vm, &rcObj->typeName, &slotIdx)) {
                 Opaque_1409e9e50_key2* key2 = (Opaque_1409e9e50_key2*)vslot<FnVal>(typeTable2, SlotOf(BSScript__IObjectHandlePolicy, GetHandleForObject))(typeTable2, 0x3D, formKey);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
                 if (vslot<char (*)(void*, unsigned, void*)>(typeTable2, SlotOf(BSScript__IObjectHandlePolicy, HandleIsType))(typeTable2, slotIdx, key2) ||  // class: GUESS (confidence: medium) (read, not recorded)
                     key2 == vslot<FnGet>(typeTable2, SlotOf(BSScript__IObjectHandlePolicy, EmptyHandle))(typeTable2)) {  // class: GUESS (confidence: medium) (read, not recorded)

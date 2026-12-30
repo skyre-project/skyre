@@ -9,7 +9,7 @@ namespace {
 // Struct_140e73cd0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e73cd0_a2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e73cd0_a2) == 0xC, "Struct_140e73cd0_a2 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140e73cd0_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e73cd0_v11 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* resource;                        // 10  src: GUESS (low)
     void* imageCreator;                        // 18  src: GUESS (low)
@@ -45,12 +45,12 @@ extern "C" void* sub_140e73cd0(void* object /* src: GUESS (low) */, Struct_140e7
     if (keyObj) {
         keyObj->unk00 = GRefCountImplCore_vftable;
         keyObj->unk00 = DAT_141a3fe78;
-        keyObj->unk08 = 1;
+        keyObj->refCount = 1;
         keyObj->resource = 0;
         keyObj->imageCreator = 0;
         keyObj->fileOpener = 0;
         if (fileOpener) {
-            ++fileOpener->unk08;
+            ++fileOpener->refCount;
             void* unk28 = keyObj->fileOpener;
             if (unk28)
                 GRefCountNTSImpl_Release(unk28);

@@ -162,7 +162,7 @@ namespace {
 // Struct_140469970_node_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140469970_node_c {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int fleeDistance;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140469970_node_c) == 0x18, "Struct_140469970_node_c layout");
@@ -403,8 +403,8 @@ void BGSProcedureFlee::UpdateExecState(Struct_1404696e0* params /* src: GUESS (m
     float clamped_val = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(raw_val), _mm_set_ss(fAIDistanceRadiusMinLocation)));  // src: GUESS (medium) clamped to minimum
     (((Struct_140469970_inst*)inst)->maxDistance) = clamped_val;
 
-    ((Struct_140469970_inst*)inst)->unk38 = node_c->unk10;
-    ((Struct_140469970_inst*)inst)->fleeDistance = node_d->unk10;
+    ((Struct_140469970_inst*)inst)->unk38 = node_c->fleeDistance;
+    ((Struct_140469970_inst*)inst)->fleeDistance = node_d->fleeDistance;
     ((Struct_140469970_inst*)inst)->unk6A = 0x100;
 
     Struct_140469970_node_7* node_7 = (Struct_140469970_node_7*)((char* (*)(char* a1, unsigned int a2, long long a3))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 7, ((Struct_140469970_unk00*)params->params)->packageData);  // src: GUESS (low) flag node

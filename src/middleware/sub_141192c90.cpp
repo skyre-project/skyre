@@ -5,10 +5,10 @@ namespace {
 // Struct_141192c90_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141192c90_v4 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x20];
-    long long unk30;                    // 30
-    long long unk38;                    // 38
+    long long size;                    // 30  src: GUESS (low)
+    long long baseAddress;                    // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141192c90_v4) == 0x40, "Struct_141192c90_v4 layout");
 }
@@ -19,8 +19,8 @@ extern "C" __int64 sub_141192c90(__int64* heapBins /* src: GUESS (low) */, void*
     if (flags & 4) {
         Struct_141192c90_v4* unk08 = (Struct_141192c90_v4*)heapBins[3];
         __int64* i = heapBins + 2;
-        for (; (__int64*)unk08 != i; unk08 = (Struct_141192c90_v4*)unk08->unk08) {
-            result = (*(__int64 (**)(void*, void*, __int64, __int64, int))(*(char**)visitor + 8))(visitor, unk08, unk08->unk38, unk08->unk30, 4);
+        for (; (__int64*)unk08 != i; unk08 = (Struct_141192c90_v4*)unk08->next) {
+            result = (*(__int64 (**)(void*, void*, __int64, __int64, int))(*(char**)visitor + 8))(visitor, unk08, unk08->baseAddress, unk08->size, 4);
         }
         if (flags & 8)
             return GHeapFreeBin_VisitMem(heapBins + 6, visitor, heapBins[4], 5);

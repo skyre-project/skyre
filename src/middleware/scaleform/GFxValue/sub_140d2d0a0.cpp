@@ -5,8 +5,8 @@
 namespace {
 // Struct_140d2d0a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d2d0a0_a1 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* heap;                        // 00  src: GUESS (medium)
+    void* items;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2d0a0_a1) == 0x10, "Struct_140d2d0a0_a1 layout");
 }
@@ -23,9 +23,9 @@ extern "C" void GArrayDataBase_Reserve_175c0(void*, void*, unsigned long long); 
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140d2d0a0(Struct_140d2d0a0_a1* self, void* value /* src: GUESS (medium) */) {
-    Vec16* unk08 = (Vec16*)self->unk08;
+    Vec16* unk08 = (Vec16*)self->items;
     if (!unk08) {
-        void* p = (*(void* (**)(void*, unsigned int, void*))(*(char**)self->unk00 + 0x50))(self->unk00, 0x18, 0);
+        void* p = (*(void* (**)(void*, unsigned int, void*))(*(char**)self->heap + 0x50))(self->heap, 0x18, 0);
         if (p) {
             unk08 = (Vec16*)p;
             unk08->data = 0;
@@ -34,7 +34,7 @@ extern "C" void* sub_140d2d0a0(Struct_140d2d0a0_a1* self, void* value /* src: GU
         } else {
             unk08 = 0;
         }
-        self->unk08 = unk08;
+        self->items = unk08;
     }
     unsigned long long size = unk08->size;
     unsigned long long capacity = unk08->cap;

@@ -111,7 +111,7 @@ struct Opaque_1404a88f0_srcPtr;
 namespace {
 // Struct_1404a88f0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404a88f0_cur {
-    unsigned short unk00;  // 00
+    unsigned short functionID;  // 00  src: GUESS (medium)
     unsigned char _pad_2[0x6];
 };
 static_assert(sizeof(Struct_1404a88f0_cur) == 0x8, "Struct_1404a88f0_cur layout");
@@ -154,9 +154,9 @@ namespace {
 // Struct_1404a8dc0_funcEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404a8dc0_funcEntry {
     unsigned char _pad_0[0x22];
-    unsigned short unk22;  // 22
+    unsigned short paramCount;  // 22  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    Struct_1404a8dc0_unk28_el* unk28;  // 28
+    Struct_1404a8dc0_unk28_el* params;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404a8dc0_funcEntry) == 0x30, "Struct_1404a8dc0_funcEntry layout");
 }
@@ -222,7 +222,7 @@ namespace {
 // Struct_1404a8d60_param_table_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404a8d60_param_table_el {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int paramType;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];          // 0C
 };
 }
@@ -230,9 +230,9 @@ namespace {
 // Struct_1404a8d60_func_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404a8d60_func_entry {
     unsigned char _pad_0[0x22];
-    unsigned short unk22;  // 22
+    unsigned short paramCount;  // 22  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    void* unk28;  // 28
+    void* params;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404a8d60_func_entry) == 0x30, "Struct_1404a8d60_func_entry layout");
 }
@@ -353,7 +353,7 @@ long long TESParameters::Copy(void* src__p, unsigned short* dst /* src: GUESS (l
         } while (i < count);
         cur = src;
     }
-    long long ret = cur->unk00;  // src: GUESS (medium)
+    long long ret = cur->functionID;  // src: GUESS (medium)
     *dst = ret;
     unsigned int count2 = RecCount(ret);  // src: GUESS (medium)
     if (count2 > 2)
@@ -364,9 +364,9 @@ long long TESParameters::Copy(void* src__p, unsigned short* dst /* src: GUESS (l
         void** slot2 = (void**)(dst + 4);  // src: GUESS (medium)
         long long delta = (char*)cur - (char*)dst;  // src: GUESS (medium)
         do {
-            if (j >= RecCount(cur->unk00) ||
-                ((RecType(cur->unk00, off2)) != 0 &&
-                 RecType(cur->unk00, off2) != 0x4C)) {
+            if (j >= RecCount(cur->functionID) ||
+                ((RecType(cur->functionID, off2)) != 0 &&
+                 RecType(cur->functionID, off2) != 0x4C)) {
                 Opaque_1404a88f0_fresh* val = (Opaque_1404a88f0_fresh*)*(void**)((char*)slot2 + delta);  // src: GUESS (medium)
                 ret = (long long)val;
                 *slot2 = val;
@@ -444,8 +444,8 @@ unsigned long long TESParameters::Compare(void* arFuncData__p, void* arCompareTo
 bool TESParameters::GetParamIsReference(unsigned short* funcRef /* src: GUESS (medium) */, unsigned paramIndex /* src: GUESS (high) */) {
     SKD_FN(1404a8dc0);
     Struct_1404a8dc0_funcEntry* funcEntry = (Struct_1404a8dc0_funcEntry*)&((Struct_scriptFunctions_el*)scriptFunctions)[(unsigned long long)*funcRef];  // src: GUESS (medium) 0x50-byte function table entry
-    if (paramIndex < funcEntry->unk22) {
-        unsigned paramType = funcEntry->unk28[paramIndex].unk08;  // src: GUESS (medium) param record, type at +8
+    if (paramIndex < funcEntry->paramCount) {
+        unsigned paramType = funcEntry->params[paramIndex].unk08;  // src: GUESS (medium) param record, type at +8
         if (paramType <= 0x1a && ((0x5000050u >> paramType) & 1)) return true;
     }
     return false;
@@ -502,8 +502,8 @@ char TESParameters::GetParamIsTESForm(unsigned short* id_ptr /* src: GUESS (medi
     unsigned short func_id = *id_ptr;  // src: GUESS (medium)
     if (func_id == 0x197) return ((unsigned char (*)(void* a, void* b))sub_14032f600)(id_ptr, (void*)param_index);
     Struct_1404a8d60_func_entry* func_entry = (Struct_1404a8d60_func_entry*)&((Struct_scriptFunctions_el*)scriptFunctions)[(unsigned long long)func_id];  // src: GUESS (medium)
-    if (param_index >= func_entry->unk22) return 0;
-    char* param_table = (char*)func_entry->unk28;  // src: GUESS (medium)
-    int param_type = ((Struct_1404a8d60_param_table_el*)param_table)[param_index].unk08;  // src: GUESS (low)
+    if (param_index >= func_entry->paramCount) return 0;
+    char* param_table = (char*)func_entry->params;  // src: GUESS (medium)
+    int param_type = ((Struct_1404a8d60_param_table_el*)param_table)[param_index].paramType;  // src: GUESS (low)
     return g_Script_ParseParameters_data[(long long)param_type * 8];
 }

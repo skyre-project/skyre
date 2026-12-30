@@ -5,11 +5,11 @@
 namespace {
 // Struct_14143e140_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14143e140_a3 {
-    char* unk00;  // 00
+    char* bufferStart;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* bufferEnd;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14143e140_a3) == 0x28, "Struct_14143e140_a3 layout");
 }
@@ -22,9 +22,9 @@ extern "C" long long* sub_14143e140(long long unusedArg /* src: GUESS (low) */, 
         volatile int st = 0;
         bnet_Url_ctor((char*)urlOut, "/catalog/category/paths");  // retail: rdx = str 0x141b17478
         st = 1;
-        char* v = options->unk00;
-        if (options->unk10 == v)
-            v = (char*)&options->unk20;
+        char* v = options->bufferStart;
+        if (options->bufferEnd == v)
+            v = (char*)&options->inlineBuffer;
         bnet_Url_AppendParameter(urlOut, str_categoryAlias, v);
         return urlOut;
     } catch (...) {

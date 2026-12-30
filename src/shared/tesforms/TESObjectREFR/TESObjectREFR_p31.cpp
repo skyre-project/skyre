@@ -88,7 +88,7 @@ namespace {
 // Struct_1402f4cc0_desc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402f4cc0_desc {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char soundDescriptor[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402f4cc0_desc) == 0x28, "Struct_1402f4cc0_desc layout");
 }
@@ -117,9 +117,9 @@ struct Struct_1402f4cc0_base {
     unsigned char _pad_0[0x30];
     Struct_1402f4cc0_desc* unk30;  // 30
     unsigned char _pad_38[0x48];
-    Struct_1402f4cc0_desc* unk80;  // 80
+    Struct_1402f4cc0_desc* staticSound;  // 80  src: GUESS (medium)
     unsigned char _pad_88[0x20];
-    Struct_1402f4cc0_desc* unkA8;  // A8
+    Struct_1402f4cc0_desc* activatorSound;  // A8  src: GUESS (medium)
     unsigned char _pad_B0[0x60];
     Struct_1402f4cc0_desc* unk110;  // 110
 };
@@ -538,13 +538,13 @@ void TESObjectREFR::AttachSound(bool attach) {
                 break;
             case FormType::kActivator:
             case FormType::kDoor:
-                desc = ((Struct_1402f4cc0_base*)base)->unkA8;
+                desc = ((Struct_1402f4cc0_base*)base)->activatorSound;
                 break;
             case FormType::kLight:
                 desc = ((Struct_1402f4cc0_desc*)((TESObjectLIGH*)base)->sound);
                 break;
             case FormType::kMovableStatic:
-                desc = ((Struct_1402f4cc0_base*)base)->unk80;
+                desc = ((Struct_1402f4cc0_base*)base)->staticSound;
                 break;
             }
 
@@ -560,7 +560,7 @@ void TESObjectREFR::AttachSound(bool attach) {
             }
             if (desc) {
                 BSAudioManager* mgr = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium) (BSAudioManager singleton)
-                mgr->GetSoundHandle(&rec.id, &desc->unk20, ofs ? 0x4000u : 0u);
+                mgr->GetSoundHandle(&rec.id, &desc->soundDescriptor, ofs ? 0x4000u : 0u);
                 BSSoundHandle_SetPosition_c99c0(&rec.id, ax, ay, az);
                 if (ofs)
                     BSSoundHandle_SetPosition_c9a30(&rec.id, bx, by, bz);

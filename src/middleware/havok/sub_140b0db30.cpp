@@ -10,7 +10,7 @@ namespace {
 // Struct_140b0db30_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b0db30_p2 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char upAxis[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b0db30_p2) == 0x38, "Struct_140b0db30_p2 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140b0db30_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b0db30_v8 {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short worldFromModelOffset;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b0db30_v8) == 0x16, "Struct_140b0db30_v8 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140b0db30_v8_end: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b0db30_v8_end {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short worldFromModelOffset;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b0db30_v8_end) == 0x16, "Struct_140b0db30_v8_end layout");
 }
@@ -78,7 +78,7 @@ extern "C" void sub_140b0db30(__m128* self, void** context /* src: GUESS (medium
 
     __m128 axis = kVec4_Zero_copy2;
     Struct_140b0db30_v8* trackHeader = (Struct_140b0db30_v8*)*output;
-    __m128* worldFromModel = (__m128*)((int64_t)trackHeader + (int16_t)trackHeader->unk14);
+    __m128* worldFromModel = (__m128*)((int64_t)trackHeader + (int16_t)trackHeader->worldFromModelOffset);
 
     sub_140b0de50(self, context, worldFromModel, raycastUp, &axis);
 
@@ -88,7 +88,7 @@ extern "C" void sub_140b0db30(__m128* self, void** context /* src: GUESS (medium
     Struct_140b0db30_p0* charRoot = (Struct_140b0db30_p0*)*context;
     Struct_140b0db30_p1* charSetup = (Struct_140b0db30_p1*)charRoot->charSetup;
     Struct_140b0db30_p2* skelRef = (Struct_140b0db30_p2*)charSetup->skelRef;
-    __m128 upAxis = *(__m128*)&skelRef->unk30[0];
+    __m128 upAxis = *(__m128*)&skelRef->upAxis[0];
 
     __m128 rotationProducts = _mm_mul_ps(rotQuat, upAxis);
     __m128 partialProjection = _mm_add_ss(_mm_shuffle_ps(rotationProducts, rotationProducts, 0x55), rotationProducts);
@@ -164,7 +164,7 @@ extern "C" void sub_140b0db30(__m128* self, void** context /* src: GUESS (medium
             hkQuaternion_setAxisAngle((float*)(self + 0xB), &axis, angle2);
 
             Struct_140b0db30_v8_end* v8_end = (Struct_140b0db30_v8_end*)*output;
-            __m128* outQuat = (__m128*)((int64_t)v8_end + 0x10 + (int16_t)v8_end->unk14);
+            __m128* outQuat = (__m128*)((int64_t)v8_end + 0x10 + (int16_t)v8_end->worldFromModelOffset);
             hkQuaternion_setMul_a2410(outQuat, self + 0xB, outQuat);
         }
     }

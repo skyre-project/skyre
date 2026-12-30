@@ -5,20 +5,20 @@ namespace {
 // Struct_1415994b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415994b0_self {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* callback;  // F8  src: GUESS (medium)
     unsigned char _pad_100[0x1C];
-    unsigned char unk11C;  // 11C
+    unsigned char storedState;  // 11C  src: GUESS (low)
     unsigned char _pad_11D[0x3];
 };
 static_assert(sizeof(Struct_1415994b0_self) == 0x120, "Struct_1415994b0_self layout");
 }
 extern "C" void sub_1415994b0(Struct_1415994b0_self* self, unsigned char newValue /* src: GUESS (medium) */) {
     void (*callback)(unsigned char);  // src: GUESS (medium)
-    if (newValue == self->unk11C ||
-        (callback = (void (*)(unsigned char))self->unkF8) == 0) {
-        self->unk11C = newValue;
+    if (newValue == self->storedState ||
+        (callback = (void (*)(unsigned char))self->callback) == 0) {
+        self->storedState = newValue;
     } else {
         callback(newValue);
-        self->unk11C = newValue;
+        self->storedState = newValue;
     }
 }

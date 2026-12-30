@@ -17,9 +17,9 @@ namespace {
 // Struct_140efe090_clone: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140efe090_clone {
     unsigned char _pad_0[0x140];
-    unsigned int unk140;                // 140
-    unsigned int unk144;                // 144
-    unsigned int unk148;                // 148
+    unsigned int constAttenuation;                // 140  src: GUESS (low) (field of NiPointLight)
+    unsigned int linearAttenuation;                // 144  src: GUESS (low) (field of NiPointLight)
+    unsigned int quadraticAttenuation;                // 148  src: GUESS (low) (field of NiPointLight)
 };
 static_assert(sizeof(Struct_140efe090_clone) == 0x14C, "Struct_140efe090_clone layout");
 }
@@ -184,9 +184,9 @@ NiObject* NiPointLight::CreateClone(void* cloning /* src: GUESS (high) */) {
     TagScope scope(0x3D);  // src: GUESS (low) -- allocation tag for the clone
     NiPointLight_140efe090* clone = new NiPointLight_140efe090();  // src: GUESS (high)
     this->CopyMembers((char*)clone, cloning);
-    ((Struct_140efe090_clone*)clone)->unk140 = *(uint32_t*)&this->constAttenuation;
-    ((Struct_140efe090_clone*)clone)->unk144 = *(uint32_t*)&this->linearAttenuation;
-    ((Struct_140efe090_clone*)clone)->unk148 = *(uint32_t*)&this->quadraticAttenuation;
+    ((Struct_140efe090_clone*)clone)->constAttenuation = *(uint32_t*)&this->constAttenuation;
+    ((Struct_140efe090_clone*)clone)->linearAttenuation = *(uint32_t*)&this->linearAttenuation;
+    ((Struct_140efe090_clone*)clone)->quadraticAttenuation = *(uint32_t*)&this->quadraticAttenuation;
     return (NiObject*)(clone);
 }
 

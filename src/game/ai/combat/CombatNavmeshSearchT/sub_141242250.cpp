@@ -10,7 +10,7 @@ namespace {
 // Struct_141242250_tris_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141242250_tris_h {
     unsigned char _pad_0[0x6];
-    unsigned char unk06[0x8];  // 06
+    unsigned char neighbors[0x8];  // 06  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ struct Struct_BSNavmesh_triangles_data_el_2 {
 namespace {
 // Struct_141242250_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141242250_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char vertexIndices[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_141242250_data_el) == 0x10, "Struct_141242250_data_el layout");
@@ -205,7 +205,7 @@ extern "C" bool sub_141242250(RayInput* rayIn /* src: GUESS (medium) */,
             char* tris = (char*)((BSNavmesh*)curRef.mesh)->triangles.data;
             int flags = ((Struct_BSNavmesh_triangles_data_el_2*)tris)[curRef.tri].unk0C;
             if (_bittest((const long*)&flags, edge)) {
-                uint32_t adjIdx = ((uint16_t*)((Struct_141242250_tris_h*)tris)->unk06)[((int)edge + 8LL * curRef.tri)];
+                uint32_t adjIdx = ((uint16_t*)((Struct_141242250_tris_h*)tris)->neighbors)[((int)edge + 8LL * curRef.tri)];
                 if (adjIdx < ((BSNavmesh*)curRef.mesh)->extraEdgeInfo.size) {
                     portalInfo = (Opaque_141242250_portalInfo*)&((clib::BSNavmeshEdgeExtraInfo*)(((BSNavmesh*)curRef.mesh)->extraEdgeInfo.data))[(uint16_t)adjIdx];
                 }
@@ -273,7 +273,7 @@ extern "C" bool sub_141242250(RayInput* rayIn /* src: GUESS (medium) */,
 
             nextTri = nextRef.tri;
             nextMesh = (BSNavmesh*)nextRef.mesh;
-            uint16_t* triPtr = (uint16_t*)((Struct_141242250_data_el*)nextMesh->triangles.data)[nextTri].unk00;
+            uint16_t* triPtr = (uint16_t*)((Struct_141242250_data_el*)nextMesh->triangles.data)[nextTri].vertexIndices;
             float* verts = (float*)nextMesh->vertices.data;
             size_t firstVertex = 3ULL * triPtr[0];
             size_t secondVertex = 3ULL * triPtr[1];
@@ -308,7 +308,7 @@ extern "C" bool sub_141242250(RayInput* rayIn /* src: GUESS (medium) */,
         }
 
         if (nudgeEnd) {
-            uint16_t* triPtr = (uint16_t*)((Struct_141242250_data_el*)nextMesh->triangles.data)[nextTri].unk00;
+            uint16_t* triPtr = (uint16_t*)((Struct_141242250_data_el*)nextMesh->triangles.data)[nextTri].vertexIndices;
             float* verts = (float*)nextMesh->vertices.data;
             size_t firstVertex = 3ULL * triPtr[0];
             size_t secondVertex = 3ULL * triPtr[1];

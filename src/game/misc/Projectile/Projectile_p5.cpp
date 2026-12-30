@@ -748,7 +748,7 @@ namespace {
 // Struct_140803900_inner_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140803900_inner_3 {
     unsigned char _pad_0[0x110];
-    unsigned char unk110[0x8];  // 110  src: SHAPE (embedded object: address only)
+    unsigned char muzzleFlashModel[0x8];  // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140803900_inner_3) == 0x118, "Struct_140803900_inner_3 layout");
 }
@@ -756,7 +756,7 @@ namespace {
 // Struct_140803900_inner_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140803900_inner_2 {
     unsigned char _pad_0[0x80];
-    unsigned int unk80;  // 80
+    unsigned int flags;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140803900_inner_2) == 0x84, "Struct_140803900_inner_2 layout");
 }
@@ -767,7 +767,7 @@ namespace {
 // Struct_140803900_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140803900_obj {
     unsigned char _pad_0[0x40];
-    Struct_140803900_inner* unk40;  // 40
+    Struct_140803900_inner* baseObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140803900_obj) == 0x48, "Struct_140803900_obj layout");
 }
@@ -1786,9 +1786,9 @@ void Projectile::TurnOffTracer() {
 bool Projectile::HasMuzzleFlash() {
     SKD_FN(140803900);
     Struct_140803900_obj* obj /* src: GUESS (medium) */ = (Struct_140803900_obj*)this;
-    Struct_140803900_inner_2* inner = (Struct_140803900_inner_2*)obj->unk40;  // src: GUESS (medium) pointer stored at obj+0x40
-    if (((inner->unk80) >> 3) & 1) {  // flag bit 3 gates the check
-        if ((unsigned int)BSFixedString_length(((Struct_140803900_inner_3*)inner)->unk110))
+    Struct_140803900_inner_2* inner = (Struct_140803900_inner_2*)obj->baseObject;  // src: GUESS (medium) pointer stored at obj+0x40
+    if (((inner->flags) >> 3) & 1) {  // flag bit 3 gates the check
+        if ((unsigned int)BSFixedString_length(((Struct_140803900_inner_3*)inner)->muzzleFlashModel))
             return true;
     }
     return false;

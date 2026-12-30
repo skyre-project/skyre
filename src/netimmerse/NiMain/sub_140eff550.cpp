@@ -8,9 +8,9 @@ namespace {
 // Struct_140eff550_children: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eff550_children {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* childArray;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140eff550_children) == 0x128, "Struct_140eff550_children layout");
@@ -24,12 +24,12 @@ extern "C" void sub_140eff550(BSFaceGenNiNode* apObj3D /* name src: FO4_PDB */, 
             apPalette->SetAVObject((void*)&((NiObjectNET*)((void**)apObj3D))->name.data, (NiAVObject*)apObj3D);
         }
         Struct_140eff550_children* children = (Struct_140eff550_children*)apObj3D->AsNode();  // src: GUESS (low)
-        if (children != 0 && children->unk122 != 0) {
+        if (children != 0 && children->childCount != 0) {
             unsigned int idx = 0;  // src: GUESS (medium)
             do {
-                sub_140eff550((BSFaceGenNiNode*)(((void***)children->unk118)[idx]), apPalette);
+                sub_140eff550((BSFaceGenNiNode*)(((void***)children->childArray)[idx]), apPalette);
                 idx = idx + 1;
-            } while (idx < children->unk122);
+            } while (idx < children->childCount);
         }
     }
 }

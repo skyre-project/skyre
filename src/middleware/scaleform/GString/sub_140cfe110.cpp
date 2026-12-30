@@ -11,8 +11,8 @@ namespace {
 // Struct_140cfe110_newBuf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfe110_newBuf {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    int refCount;                          // 08  src: GUESS (medium)
+    unsigned char chars[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cfe110_newBuf) == 0x10, "Struct_140cfe110_newBuf layout");
 }
@@ -41,14 +41,14 @@ extern "C" __int64 sub_140cfe110(Struct_140cfe3d0* strHandle /* src: GUESS (medi
     if (len) {
         newBuf = (Struct_140cfe110_newBuf*)(*(void* (**)(void*, size_t, int))(*(char**)allocator + 0x50))(allocator, len + 0x10, 0);
         ((char*)newBuf)[len + 0xc] = 0;
-        newBuf->unk08 = 1;
+        newBuf->refCount = 1;
         *(size_t*)newBuf = len;
     } else {
         // empty string: share the static empty buffer, bump its refcount
         _InterlockedExchangeAdd(&g_GString_data, 1);
         newBuf = (Struct_140cfe110_newBuf*)Scaleform_String_NullData;
     }
-    crt_memcpy(&newBuf->unk0C, src, len);
+    crt_memcpy(&newBuf->chars, src, len);
     strHandle->unk00 = (__int64)newBuf | (*(int*)strHandle & 3);
     // release the previous buffer's reference
     unsigned int prevRefCount = _InterlockedExchangeAdd(&((GString__DataDesc*)oldBuf)->RefCount, -1);  // src: GUESS (medium)

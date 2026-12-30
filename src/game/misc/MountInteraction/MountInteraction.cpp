@@ -34,7 +34,7 @@ namespace {
 // Struct_14073d430_targetRefr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14073d430_targetRefr_2 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char animationGraphHolder[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14073d430_targetRefr_2) == 0x40, "Struct_14073d430_targetRefr_2 layout");
 }
@@ -140,7 +140,7 @@ namespace {
 // Struct_14073d430_targetRefr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14073d430_targetRefr {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int stateFlags;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14073d430_targetRefr) == 0xCC, "Struct_14073d430_targetRefr layout");
 }
@@ -730,14 +730,14 @@ char MountInteraction::UpdateMountedWeaponAnimVars() {
         NiAVObject* weaponNode = ((TESObjectREFR*)targetRefr)->Get3D1(0);  // src: GUESS (medium) node from vfunc 0x378
         if (weaponNode && collisionLayer)
             bhkUtilFunctions::SetLayerAndGroup(weaponNode, 0x21, collisionLayer);
-        if ((targetRefr->unkC8 & 0x2c000) != 0) {
+        if ((targetRefr->stateFlags & 0x2c000) != 0) {
             BSFixedString_ctor_b0f90(&boolVarName, "bWantMountedWeaponAnims");
-            IAnimationGraphManagerHolder_SetGraphVariableBool(((Struct_14073d430_targetRefr_2*)targetRefr)->unk38, &boolVarName, 1);
+            IAnimationGraphManagerHolder_SetGraphVariableBool(((Struct_14073d430_targetRefr_2*)targetRefr)->animationGraphHolder, &boolVarName, 1);
             BSFixedString_Release((clib::BSFixedString*)&boolVarName);
             if (rider) {
                 BSFixedString_ctor_b0f90(&intVarName, "iWantMountedWeaponAnims");
                 char hasMount = Actor_IsHorse(rider);  // src: GUESS (low) mount check result
-                IAnimationGraphManagerHolder_SetGraphVariableInt(((Struct_14073d430_targetRefr_2*)targetRefr)->unk38, &intVarName, 2 - (unsigned)(hasMount != 0));
+                IAnimationGraphManagerHolder_SetGraphVariableInt(((Struct_14073d430_targetRefr_2*)targetRefr)->animationGraphHolder, &intVarName, 2 - (unsigned)(hasMount != 0));
                 BSFixedString_Release((clib::BSFixedString*)&intVarName);
             }
         }

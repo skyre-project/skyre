@@ -12,8 +12,8 @@
 namespace {
 // Struct_1415fa700_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415fa700_entry {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* child;                        // 00  src: GUESS (low)
+    unsigned int flags;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1415fa700_entry) == 0x10, "Struct_1415fa700_entry layout");
@@ -146,10 +146,10 @@ void Sizing__mpBoxSizer::UpdateChildren() {
         long long begin = (long long)this->unk58;  // src: GUESS (medium) vector begin
         for (unsigned long long idx = 0; idx < (unsigned long long)(((long long)this->unk60 - begin) >> 3); ++idx) {  // src: GUESS (medium) loop index
             Struct_1415fa700_entry* entry = (Struct_1415fa700_entry*)*(char**)(begin + 8 * idx);  // src: GUESS (medium) entry record pointer
-            if (entry->unk00) {
+            if (entry->child) {
                 // flags at entry+8; skip entries with bits 0xC00 set
-                if ((entry->unk08 & 0xC00u) == 0) {
-                    void* obj = entry->unk00;
+                if ((entry->flags & 0xC00u) == 0) {
+                    void* obj = entry->child;
                     (*(void (**)(void*))(*(char**)obj + 0x10))(obj);
                 }
             }

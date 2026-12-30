@@ -104,7 +104,7 @@ namespace {
 // Struct_1403f2bb0_taskCb: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403f2bb0_taskCb {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f2bb0_taskCb) == 0xC, "Struct_1403f2bb0_taskCb layout");
 }
@@ -153,7 +153,7 @@ namespace {
 // Struct_1403f2bb0_callbackRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f2bb0_callbackRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f2bb0_callbackRef) == 0xC, "Struct_1403f2bb0_callbackRef layout");
 }
@@ -339,9 +339,9 @@ extern "C" void EmptyFunction_f47e0(void*, void*) throw(...);  // 1403f47e0
 namespace {
 // Struct_1403f4a40_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403f4a40_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    void* unk10;                        // 10
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long linkedTopics;           // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f4a40_node) == 0x18, "Struct_1403f4a40_node layout");
 }
@@ -754,14 +754,14 @@ void TESTopicInfo::NotifyTopicInfoChanged(int mode /* src: GUESS (low) */, Opaqu
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             void** taskCb = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
             if (taskCb != 0) {
-                ((Struct_1403f2bb0_taskCb*)taskCb)->unk08 = 0;
+                ((Struct_1403f2bb0_taskCb*)taskCb)->refCount = 0;
                 *taskCb = vtbl_141863be8;
                 callbackRef = (Struct_1403f2bb0_callbackRef*)taskCb;
             }
-            if (callbackRef) _InterlockedExchangeAdd((long*)&callbackRef->unk08, 1);
+            if (callbackRef) _InterlockedExchangeAdd((long*)&callbackRef->refCount, 1);
             unsigned formId = this->formID;  // src: GUESS (low)
             s64 handler = (long long)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
-            if (callbackRef) _InterlockedExchangeAdd((long*)&callbackRef->unk08, 1);
+            if (callbackRef) _InterlockedExchangeAdd((long*)&callbackRef->refCount, 1);
             _InterlockedExchangeAdd((long*)&((TESObjectREFR*)topic)->_refCount, 1);
 
             struct {
@@ -1011,13 +1011,13 @@ TESTopicKeyEntry* TESTopicInfo::sub_1403f4a40() {
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)this);
     if (g_TESTopicInfo_KillSDM_ptr) {
         Struct_1403f4a40_node* node = &((Struct_1403f4a40_node*)g_TESTopicInfo_KillSDM_ptr)[(hash & (g_TESTopicInfo_KillSDM_qword - 1))];  // bucket node, 0x18 bytes each (src: GUESS (low))
-        if (node->unk10) {
-            while (node->unk00 != (unsigned long long)this) {
-                node = (Struct_1403f4a40_node*)node->unk10;  // follow chain link
+        if (node->next) {
+            while (node->key != (unsigned long long)this) {
+                node = (Struct_1403f4a40_node*)node->next;  // follow chain link
                 if (node == g_TESTopic_RebuildRandomizedChainList_pBucketEntry)
                     return nullptr;
             }
-            return (TESTopicKeyEntry*)node->unk08;
+            return (TESTopicKeyEntry*)node->linkedTopics;
         }
     }
     return result;
@@ -1035,12 +1035,12 @@ unsigned int TESTopicInfo::RemoveDataInfo(unsigned long long* key /* src: GUESS 
         // bucket count is stored at 0x0C; mask the hash into range
         unsigned long long bucketIndex = (unsigned long long)(((Struct_1403f5740_this*)this)->capacity - 1) & hash;  // src: GUESS (medium)
         Struct_1403f4a40_node* node = &((Struct_1403f4a40_node*)bucketArray)[bucketIndex];  // src: GUESS (medium)
-        if (node->unk10) {
+        if (node->next) {
             unsigned long long keyValue = *key;  // src: GUESS (medium)
             Struct_1403f4a40_node* prevNode = 0;  // src: GUESS (medium)
             for (;;) {
-                char** nextSlot = (char**)&node->unk10;  // src: GUESS (medium)
-                if (node->unk00 == keyValue)
+                char** nextSlot = (char**)&node->next;  // src: GUESS (medium)
+                if (node->key == keyValue)
                     break;
                 prevNode = node;
                 node = (Struct_1403f4a40_node*)*nextSlot;
@@ -1048,22 +1048,22 @@ unsigned int TESTopicInfo::RemoveDataInfo(unsigned long long* key /* src: GUESS 
                 if ((char*)node == *(char**)&this->inGameFormFlags)
                     return 0;
             }
-            char** nextSlot = (char**)&node->unk10;  // src: GUESS (medium)
+            char** nextSlot = (char**)&node->next;  // src: GUESS (medium)
             Struct_1403f5740_nextNode* nextNode = (Struct_1403f5740_nextNode*)*nextSlot;  // src: GUESS (medium)
             removed = 1;
             if ((char*)nextNode == *(char**)&this->inGameFormFlags) {
                 if (prevNode)
-                    prevNode->unk10 = *(char**)&this->inGameFormFlags;
+                    prevNode->next = *(char**)&this->inGameFormFlags;
                 *nextSlot = 0;
             } else {
                 *nextSlot = 0;
                 if (nextNode) {
                     _mm_storeu_ps((float*)node, _mm_loadu_ps((float*)nextNode));
-                    *(double*)&node->unk10 = nextNode->next;
+                    *(double*)&node->next = nextNode->next;
                 } else {
-                    node->unk00 = 0;
-                    node->unk08 = 0;
-                    node->unk10 = 0;
+                    node->key = 0;
+                    node->linkedTopics = 0;
+                    node->next = 0;
                     *_errno() = 0x16;
                     _invalid_parameter_noinfo();
                 }
@@ -1145,37 +1145,37 @@ void TESTopicInfo::SetWalkAwayTopic(unsigned long long value /* src: GUESS (medi
         return;
     Struct_1403f4a40_node* node = &((Struct_1403f4a40_node*)bucketTable)[((unsigned)(*(unsigned*)g_TESTopicInfo_int - 1) & (unsigned)slot)];  // src: GUESS (medium)
     char* endNode;  // src: GUESS (low) sentinel end-of-chain node
-    if (!node->unk10)
+    if (!node->next)
         return;
     endNode = *(char**)g_TESTopicInfo_InitItemImpl_ptr;
     Struct_1403f4a40_node* prevNode = 0;  // src: GUESS (medium)
-    while (node->unk00 != (unsigned long long)this) {
+    while (node->key != (unsigned long long)this) {
         prevNode = node;
-        node = (Struct_1403f4a40_node*)node->unk10;
+        node = (Struct_1403f4a40_node*)node->next;
         if ((char*)node == endNode)
             return;
     }
-    Struct_1403f4a40_node* nextNode = (Struct_1403f4a40_node*)node->unk10;  // src: GUESS (medium)
+    Struct_1403f4a40_node* nextNode = (Struct_1403f4a40_node*)node->next;  // src: GUESS (medium)
     if ((char*)nextNode == endNode) {
         if (prevNode)
-            prevNode->unk10 = endNode;
-        node->unk10 = 0;
+            prevNode->next = endNode;
+        node->next = 0;
         (*(int*)g_TESTopicInfo_count_2)++;
         return;
     }
-    node->unk10 = 0;
+    node->next = 0;
     if (nextNode) {
-        node->unk00 = nextNode->unk00;
-        node->unk08 = nextNode->unk08;
-        node->unk10 = nextNode->unk10;
-        nextNode->unk10 = 0;
+        node->key = nextNode->key;
+        node->linkedTopics = nextNode->linkedTopics;
+        node->next = nextNode->next;
+        nextNode->next = 0;
     } else {
-        node->unk00 = 0;
-        node->unk08 = 0;
-        node->unk10 = 0;
+        node->key = 0;
+        node->linkedTopics = 0;
+        node->next = 0;
         *_errno() = 0x16;
         _invalid_parameter_noinfo();
-        nextNode->unk10 = 0;  // retail: store through the null node pointer
+        nextNode->next = 0;  // retail: store through the null node pointer
     }
     (*(int*)g_TESTopicInfo_count_2)++;
 }

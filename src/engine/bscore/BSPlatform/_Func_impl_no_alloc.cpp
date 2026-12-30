@@ -8,7 +8,7 @@ namespace {
 // Struct_1405ac2f0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ac2f0_dst {
     void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char storage[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ac2f0_dst) == 0x10, "Struct_1405ac2f0_dst layout");
 }
@@ -56,7 +56,7 @@ char* _Func_impl_no_alloc::Construct_1405ac2f0(void* src__p) {
     Struct_1405ac2f0_src* src /* src: GUESS (medium) */ = (Struct_1405ac2f0_src*)src__p;
     // Vtable is written first; the functor move below works on the constructed object.
     dst->unk00 = std_BSPlatform_BSUserContent_Ref_vftable;
-    Struct_1405ac2f0_src* storage = (Struct_1405ac2f0_src*)&dst->unk08;  // src: GUESS (medium) functor storage inside dst
+    Struct_1405ac2f0_src* storage = (Struct_1405ac2f0_src*)&dst->storage;  // src: GUESS (medium) functor storage inside dst
     ((void**)dst)[8] = 0;
     void* srcFunctor = src->functor;  // src: GUESS (medium) functor pointer in source
     if (srcFunctor) {

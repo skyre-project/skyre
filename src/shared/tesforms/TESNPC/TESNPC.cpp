@@ -113,7 +113,7 @@ namespace {
 // Struct_1403c8d90_g_TESNPC_ptr_2_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1403c8d90_g_TESNPC_ptr_2_el {
     unsigned char unk00[0x10];          // 00
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 }
 
@@ -157,8 +157,8 @@ namespace {
 // Struct_1403c6330_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403c6330_node_2 {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A[0x1F6];         // 1A  src: SHAPE (embedded object: address only)
-    unsigned char unk210[0x8];          // 210  src: SHAPE (embedded object: address only)
+    unsigned char formType[0x1F6];         // 1A  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char nodeName[0x8];          // 210  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403c6330_node_2) == 0x218, "Struct_1403c6330_node_2 layout");
 }
@@ -240,7 +240,7 @@ namespace {
 // Struct_1403c5bd0_headPart: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403c5bd0_headPart {
     unsigned char _pad_0[0x6C];
-    unsigned int unk6C;  // 6C
+    unsigned int partType;  // 6C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403c5bd0_headPart) == 0x70, "Struct_1403c5bd0_headPart layout");
 }
@@ -249,7 +249,7 @@ namespace {
 // Struct_1403c6330_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403c6330_node {
     unsigned char _pad_0[0x19E];
-    unsigned char unk19E;  // 19E
+    unsigned char flags;  // 19E  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403c6330_node) == 0x19F, "Struct_1403c6330_node layout");
 }
@@ -273,7 +273,7 @@ namespace {
 // Struct_1403c8d90_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403c8d90_unk08 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int overlayCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403c8d90_unk08) == 0x14, "Struct_1403c8d90_unk08 layout");
 }
@@ -422,8 +422,8 @@ namespace {
 // Struct_1403c5bd0_match: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c5bd0_match {
     unsigned char _pad_0[0x6C];
-    unsigned int unk6C;                 // 6C
-    void* unk70;                        // 70
+    unsigned int partType;                 // 6C  src: GUESS (medium)
+    void* extraParts;                        // 70  src: GUESS (medium)
     unsigned char _pad_78[0x8];
     unsigned int childCount;  // 80  src: GUESS (low)
     unsigned char _pad_84[0x4];
@@ -435,7 +435,7 @@ namespace {
 // Struct_1403c6330_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c6330_entry {
     unsigned char _pad_0[0x8];
-    Struct_1403c6330_node* unk08;  // 08
+    Struct_1403c6330_node* boundObject;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403c6330_entry) == 0x10, "Struct_1403c6330_entry layout");
 }
@@ -482,8 +482,8 @@ static_assert(sizeof(Struct_1403c4440_e) == 0x10, "Struct_1403c4440_e layout");
 namespace {
 // Struct_1403c8d00_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403c8d00_node {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long key;                    // 00  src: GUESS (medium)
+    long long overlayData;                    // 08  src: GUESS (medium)
     Struct_1403c8d00_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403c8d00_node) == 0x18, "Struct_1403c8d00_node layout");
@@ -492,9 +492,9 @@ static_assert(sizeof(Struct_1403c8d00_node) == 0x18, "Struct_1403c8d00_node layo
 namespace {
 // Struct_1403c8d00_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403c8d00_record {
-    long long unk00;  // 00
+    long long overlays;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int overlayCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1403c8d00_record) == 0x18, "Struct_1403c8d00_record layout");
@@ -1452,8 +1452,8 @@ long long TESNPC::GetUniqueActor() {
             Struct_1403c8d00_node* entry = &((Struct_1403c8d00_node*)g_TESNPC_ptr_4)[(unsigned long long)((g_TESNPC_int_2 - 1u) & hash)];  // src: GUESS (medium) current chain node
             if (entry->next != 0) {
                 do {
-                    if (entry->unk00 == (long long)this) {
-                        result = (Character*)entry->unk08;
+                    if (entry->key == (long long)this) {
+                        result = (Character*)entry->overlayData;
                         break;
                     }
                     entry = entry->next;
@@ -2566,7 +2566,7 @@ void TESNPC::ChangeHeadPart(char* headPart /* src: GUESS (medium) */) {
     do {
         if (scan >= count) break;
         Struct_1403c5bd0_match* matchingPart = (Struct_1403c5bd0_match*)((char**)(*listSlot))[scan];
-        if (matchingPart && ((Struct_1403c5bd0_headPart*)headPart)->unk6C == matchingPart->unk6C) match = matchingPart;
+        if (matchingPart && ((Struct_1403c5bd0_headPart*)headPart)->partType == matchingPart->partType) match = matchingPart;
         scan = scan + 1;
     } while (!match);
 
@@ -2598,7 +2598,7 @@ void TESNPC::ChangeHeadPart(char* headPart /* src: GUESS (medium) */) {
                 if (childCount) {
                     while (matchIndex == 0xFFFFFFFFu) {
                         matchIndex = childIndex;
-                        if (((char**)match->unk70)[childIndex] != existingPart) matchIndex = 0xFFFFFFFFu;
+                        if (((char**)match->extraParts)[childIndex] != existingPart) matchIndex = 0xFFFFFFFFu;
                         childIndex = childIndex + 1;
                         if (childIndex >= childCount) {
                             if (matchIndex != 0xFFFFFFFFu) goto next;
@@ -2717,9 +2717,9 @@ void TESNPC::PruneUnmatchedFlaggedNodes(void* target__p) {
         for (i = 0; i < this->numContainerObjects; i = i + 1) {
             Struct_1403c6330_entry* entry = (Struct_1403c6330_entry*)((char**)this->containerObjects)[(unsigned long long)i];  // src: GUESS (medium)
             if (entry) {
-                Struct_1403c6330_node* node = entry->unk08;  // src: GUESS (medium)
-                if (*((char*)((Struct_1403c6330_node_2*)node)->unk1A) == 0x29 && (node->unk19E & 0x20) != 0) {
-                    if (!BSUtilities_GetObjectByName((NiAVObject*)target, ((Struct_1403c6330_node_2*)node)->unk210, true)) {
+                Struct_1403c6330_node* node = entry->boundObject;  // src: GUESS (medium)
+                if (*((char*)((Struct_1403c6330_node_2*)node)->formType) == 0x29 && (node->flags & 0x20) != 0) {
+                    if (!BSUtilities_GetObjectByName((NiAVObject*)target, ((Struct_1403c6330_node_2*)node)->nodeName, true)) {
                         unsigned count = this->numContainerObjects;  // src: GUESS (medium)
                         unsigned j = i;  // src: GUESS (medium)
                         if (i < count - 1) {
@@ -3007,11 +3007,11 @@ long long TESNPC::GetBaseOverlays() {
             Struct_1403c8d00_node* node = (Struct_1403c8d00_node*)(((char*)g_TESNPC_ptr_2) + bucket * 0x18);  // src: GUESS (medium) first entry in the bucket chain
             if (*(long long*)(((char*)g_TESNPC_ptr_2) + 0x10 + bucket * 0x18) != 0) {
                 do {
-                    if (node->unk00 == (long long)this) {
-                        Struct_1403c8d00_record* record = (Struct_1403c8d00_record*)node->unk08;  // src: GUESS (medium) mapped record pointer
+                    if (node->key == (long long)this) {
+                        Struct_1403c8d00_record* record = (Struct_1403c8d00_record*)node->overlayData;  // src: GUESS (medium) mapped record pointer
                         if (record == 0) return 0;
-                        if (record->unk10 == 0) return 0;  // count at +0x10 must be non-zero
-                        return record->unk00;  // src: GUESS (low)
+                        if (record->overlayCount == 0) return 0;  // count at +0x10 must be non-zero
+                        return record->overlays;  // src: GUESS (low)
                     }
                     node = node->next;  // next chain entry
                 } while ((long long*)node != (long long*)(*(char**)&g_TESNPC_ptr));
@@ -3031,11 +3031,11 @@ unsigned TESNPC::GetNumBaseOverlays() {
         if (g_TESNPC_ptr_2 != nullptr) {
             unsigned long long bucket = ((g_TESNPC_int)-1u) & hash;  // src: GUESS (medium) bucket index
             Struct_1403c8d00_node* node = (Struct_1403c8d00_node*)&((Struct_1403c8d90_g_TESNPC_ptr_2_el*)g_TESNPC_ptr_2)[bucket];  // src: GUESS (medium) chain node
-            if (((Struct_1403c8d90_g_TESNPC_ptr_2_el*)g_TESNPC_ptr_2)[bucket].unk10 != 0) {
+            if (((Struct_1403c8d90_g_TESNPC_ptr_2_el*)g_TESNPC_ptr_2)[bucket].next != 0) {
                 do {
-                    if (node->unk00 == (long long)this) {
-                        if (node->unk08 == 0) return 0;
-                        return ((Struct_1403c8d90_unk08*)node->unk08)->unk10;
+                    if (node->key == (long long)this) {
+                        if (node->overlayData == 0) return 0;
+                        return ((Struct_1403c8d90_unk08*)node->overlayData)->overlayCount;
                     }
                     node = node->next;
                 } while ((char*)node != PTR_DAT_14209c8d0);

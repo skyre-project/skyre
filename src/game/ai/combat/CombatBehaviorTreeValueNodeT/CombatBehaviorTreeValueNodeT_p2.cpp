@@ -23,11 +23,11 @@ namespace {
 // Struct_1408c3b10_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c3b10_this {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
-    int unk38;                          // 38
+    void* firstPredicate;                        // 30  src: GUESS (medium)
+    int firstOffset;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
-    void* unk40;                        // 40
-    int unk48;                          // 48
+    void* stateFunction;                        // 40  src: GUESS (medium)
+    int compareValue;                          // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_1408c3b10_this) == 0x50, "Struct_1408c3b10_this layout");
@@ -89,11 +89,11 @@ int CombatBehaviorTreeValueNodeT::EvaluateAttackerCondition() {
     char* attacker = (char*)CombatBehaviorController_GetCurrentAttacker();  // src: GUESS (medium) (CombatBehaviorController::GetCurrentAttacker result)
     typedef unsigned char (*F1)(char*);
     typedef int (*F2)(char*);
-    if (((F1)((Struct_1408c3b10_this*)this)->unk30)(attacker + ((Struct_1408c3b10_this*)this)->unk38))
+    if (((F1)((Struct_1408c3b10_this*)this)->firstPredicate)(attacker + ((Struct_1408c3b10_this*)this)->firstOffset))
         return true;
     Actor* currentAttacker = (Actor*)CombatBehaviorController_GetCurrentAttacker();  // src: GUESS (medium) (second GetCurrentAttacker call)
     ActorState* attackerRef = (ActorState*)(currentAttacker ? (char*)&static_cast<ActorState&>(*currentAttacker) : 0);  // src: GUESS (low) (offset +0xC0 into attacker)
-    if (((F2)((Struct_1408c3b10_this*)this)->unk40)((char*)attackerRef) == ((Struct_1408c3b10_this*)this)->unk48)
+    if (((F2)((Struct_1408c3b10_this*)this)->stateFunction)((char*)attackerRef) == ((Struct_1408c3b10_this*)this)->compareValue)
         return false;
     return true;
 }

@@ -6,9 +6,9 @@
 namespace {
 // Struct_140951920_keys: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140951920_keys {
-    unsigned long long unk00;  // 00
+    unsigned long long keys;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140951920_keys) == 0x18, "Struct_140951920_keys layout");
@@ -30,14 +30,14 @@ extern "C" void sub_140951920(Struct_140951920_keys* keys /* src: GUESS (medium)
     if (lo < hi) {
         i = lo;
         do {
-            data = (uint64_t*)keys->unk00;
+            data = (uint64_t*)keys->keys;
             left = i;
             right = hi;
             offset = 8LL * i;
             pivotSlot = (u64*)(offset + (int64_t)data);
             if (i < hi) {
                 for (;;) {
-                    data = (uint64_t*)keys->unk00;
+                    data = (uint64_t*)keys->keys;
                     pivot = *pivotSlot;
                     while (data[right] > pivot) {
                         if (left >= --right)
@@ -63,7 +63,7 @@ extern "C" void sub_140951920(Struct_140951920_keys* keys /* src: GUESS (medium)
             if (right)
                 sub_140951920(keys, ctx, i, right - 1);
             // Stop when the partition reaches the last element (count stored at +0x10).
-            if (right >= keys->unk10 - 1)
+            if (right >= keys->count - 1)
                 break;
             i = right + 1;
         } while (right + 1 < hi);

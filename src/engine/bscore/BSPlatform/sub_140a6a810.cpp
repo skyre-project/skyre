@@ -16,7 +16,7 @@ namespace {
 // Struct_140a6a810_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a6a810_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char contentCatalog[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
 };
@@ -49,7 +49,7 @@ extern "C" __int64* sub_140a6a810(Struct_140a6a810_self* self /* src: GUESS (low
 
     sub_140a769b0(&self->unk10);
     sub_140a769b0(&self->unk28);
-    catalogSlot = (void**)&self->unk08;
+    catalogSlot = (void**)&self->contentCatalog;
     if (!*catalogSlot) {
         newCatalog = 0;
         pathBuf.ptr = 0;

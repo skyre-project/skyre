@@ -12,7 +12,7 @@ namespace {
 // Struct_140dcb540_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dcb540_obj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dcb540_obj) == 0x28, "Struct_140dcb540_obj layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_140dcb540_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dcb540_target {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dcb540_target) == 0x28, "Struct_140dcb540_target layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140dcb540_str: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dcb540_str {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dcb540_str) == 0x14, "Struct_140dcb540_str layout");
 }
@@ -78,11 +78,11 @@ extern "C" void sub_140dcb540(GASFnCall* fnCall /* src: GUESS (high) */) {
     GASGlobalContext* strMgr = vm->StringContext_pContext;
     char* pool = (char*)(void*)strMgr->StringManager;
     Struct_140dcb540_str* str = (Struct_140dcb540_str*)GASStringManager_CreateConstStringNode(pool, "data", 4, 0);
-    ++str->unk10;
+    ++str->refCount;
 
-    ((void(__fastcall*)(char*, char*, unsigned long long**, char*))GASObjectInterface_GetMember)((char*)&obj->unk20, (char*)vm, (unsigned long long**)&str, val);
+    ((void(__fastcall*)(char*, char*, unsigned long long**, char*))GASObjectInterface_GetMember)((char*)&obj->objectInterface, (char*)vm, (unsigned long long**)&str, val);
 
-    if (--str->unk10 == 0) {
+    if (--str->refCount == 0) {
         GASStringNode_ReleaseNode((Obj*)str);
     }
 
@@ -93,7 +93,7 @@ extern "C" void sub_140dcb540(GASFnCall* fnCall /* src: GUESS (high) */) {
     vis.vm = vm;
     vis.count = 0;
 
-    char* t = (char*)&target->unk20;
+    char* t = (char*)&target->objectInterface;
     (*(void(__fastcall**)(char*, char*, Visitor*, uint64_t, uint64_t))(*(uint64_t*)t + 0x40))(
         t,
         (char*)&(Struct_140d67b60*)vm->StringContext_pContext,

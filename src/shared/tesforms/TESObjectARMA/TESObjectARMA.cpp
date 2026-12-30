@@ -20,7 +20,7 @@
 namespace {
 // Struct_14027cad0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14027cad0_data_el {
-    unsigned int unk00;  // 00
+    unsigned int race;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_14027cad0_data_el) == 0x8, "Struct_14027cad0_data_el layout");
@@ -627,7 +627,7 @@ void TESObjectARMA::InitItemImpl() {
         int prevIdx = 0;  // src: GUESS (medium) index of last processed entry
         do {
             prevIdx = idx;
-            unsigned int id = ((Struct_14027cad0_data_el*)this->additionalRaces.data)[idx].unk00;
+            unsigned int id = ((Struct_14027cad0_data_el*)this->additionalRaces.data)[idx].race;
             void* fileCtx = TESForm_GetFile(this, 0xffffffffu);  // src: GUESS (low) file context for id lookup
             TESForm_AddCompileIndex(&id, fileCtx);
             TESForm* raceForm = TESForm_GetFormByNumericID(id);  // src: GUESS (medium) resolved form, type byte at +0x1a
@@ -637,7 +637,7 @@ void TESObjectARMA::InitItemImpl() {
                 *raceCount = *raceCount - 1;
                 prevIdx = prevIdx - 1;
             } else {
-                *(char**)&((Struct_14027cad0_data_el*)this->additionalRaces.data)[idx].unk00 = (char*)raceForm;
+                *(char**)&((Struct_14027cad0_data_el*)this->additionalRaces.data)[idx].race = (char*)raceForm;
             }
             idx = (unsigned long long)(unsigned int)(prevIdx + 1);
         } while ((unsigned int)(prevIdx + 1) < *raceCount);

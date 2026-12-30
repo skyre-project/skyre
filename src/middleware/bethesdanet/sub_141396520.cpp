@@ -5,7 +5,7 @@ namespace {
 // Struct_141396520_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141396520_p {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* session;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141396520_p) == 0x20, "Struct_141396520_p layout");
 }
@@ -14,7 +14,7 @@ namespace {
 // Struct_141396520_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141396520_ctrl {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char useCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141396520_ctrl) == 0x10, "Struct_141396520_ctrl layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_141396520_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141396520_self {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* weakOwner;                        // 08  src: GUESS (low)
     Struct_141396520_ctrl* ctrl;       // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141396520_self) == 0x18, "Struct_141396520_self layout");
@@ -63,11 +63,11 @@ extern "C" void* sub_141396520(Struct_141396520_self* self, void* source /* src:
         L.cb = 0;
         Struct_141396520_ctrl* ctrl = self->ctrl;
         if (ctrl) {
-            int v = *(volatile int*)&ctrl->unk08;
+            int v = *(volatile int*)&ctrl->useCount;
             while (v) {
-                int o = _InterlockedCompareExchange((volatile long*)&ctrl->unk08, v + 1, v);
+                int o = _InterlockedCompareExchange((volatile long*)&ctrl->useCount, v + 1, v);
                 if (o == v) {
-                    L.p = self->unk08;
+                    L.p = self->weakOwner;
                     L.cb = (char*)ctrl;
                     break;
                 }
@@ -75,7 +75,7 @@ extern "C" void* sub_141396520(Struct_141396520_self* self, void* source /* src:
             }
         }
         if (L.p) {
-            sub_141397b40((void*)bnet_Session_GetNotifications(((Struct_141396520_p*)L.p)->unk18), copiedResponse);
+            sub_141397b40((void*)bnet_Session_GetNotifications(((Struct_141396520_p*)L.p)->session), copiedResponse);
         }
     }
     return bnet_Response_dtor(copiedResponse);

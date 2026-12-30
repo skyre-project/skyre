@@ -7,7 +7,7 @@
 namespace {
 // Struct_140572070_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140572070_base_el {
-    unsigned int unk00;                 // 00
+    unsigned int documentId;                 // 00  src: GUESS (medium)
     unsigned char _pad_4[0x3C];         // 04
 };
 }
@@ -16,9 +16,9 @@ namespace {
 // Struct_140572070_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140572070_a1 {
     unsigned char _pad_0[0xB0];
-    void* unkB0;  // B0
+    void* legalDocuments;  // B0  src: GUESS (medium)
     unsigned char _pad_B8[0x8];
-    unsigned int unkC0;  // C0
+    unsigned int legalDocumentCount;  // C0  src: GUESS (medium)
     unsigned char _pad_C4[0x4];
 };
 static_assert(sizeof(Struct_140572070_a1) == 0xC8, "Struct_140572070_a1 layout");
@@ -81,9 +81,9 @@ extern "C" void sub_140572070(Struct_140572070_a1* menu /* src: GUESS (medium) *
         src = (const char*)a2->payload;
     BSString_Set_0d710(&req.s0, src, 0);
     req.flag = a3;
-    for (unsigned int i = 0; i < menu->unkC0; ++i) {
-        char* base = (char*)menu->unkB0;
-        QuickAccountReq_AddLegalDocument(&req, ((Struct_140572070_base_el*)base)[(unsigned long long)i].unk00);
+    for (unsigned int i = 0; i < menu->legalDocumentCount; ++i) {
+        char* base = (char*)menu->legalDocuments;
+        QuickAccountReq_AddLegalDocument(&req, ((Struct_140572070_base_el*)base)[(unsigned long long)i].documentId);
     }
     if (sub_1405f6770(g_pRequester, 0x6A, (const char**)&req) == -1) {
         ContentMenu_OnLoginError((char*)menu, 0x1E);

@@ -10,7 +10,7 @@ namespace {
 // Struct_1408b03e0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b03e0_this {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int repeatFlags;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b03e0_this) == 0x2C, "Struct_1408b03e0_this layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1408b03e0_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b03e0_base_2 {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char minDuration[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b03e0_base_2) == 0x8, "Struct_1408b03e0_base_2 layout");
 }
@@ -27,9 +27,9 @@ static_assert(sizeof(Struct_1408b03e0_base_2) == 0x8, "Struct_1408b03e0_base_2 l
 namespace {
 // Struct_1408b03e0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b03e0_base {
-    unsigned int unk00;  // 00
+    unsigned int repeatFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];
-    unsigned int unk0C;  // 0C
+    unsigned int repeatCount;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b03e0_base) == 0x10, "Struct_1408b03e0_base layout");
 }
@@ -60,9 +60,9 @@ void CombatBehaviorTreeNodeObject1::Enter(char** apThread /* name src: FO4_PDB *
     ByteBuffer_ReserveAdvance(apThread, &alloc, 0x10);
     Struct_1408b03e0_base* base = (Struct_1408b03e0_base*)(*apThread + alloc.off);  // src: GUESS (medium)
     // 0x28 is beyond the members the shared header declares, so it stays a raw offset
-    base->unk00 = ((Struct_1408b03e0_this*)this)->unk28;
-    *(unsigned long long*)((Struct_1408b03e0_base_2*)base)->unk04 = 0x3a83126f;
-    base->unk0C = 0;
+    base->repeatFlags = ((Struct_1408b03e0_this*)this)->repeatFlags;
+    *(unsigned long long*)((Struct_1408b03e0_base_2*)base)->minDuration = 0x3a83126f;
+    base->repeatCount = 0;
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     CombatBehaviorThread_Descend(tls[g_tls_index]->unk6A0, 0);
 }

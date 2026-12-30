@@ -6,8 +6,8 @@ namespace {
 // Struct_1411c9b60_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c9b60_entry {
     unsigned char _pad_0[0x28];
-    long long unk28;                    // 28
-    long long unk30;                    // 30
+    long long prevLink;                    // 28  src: GUESS (medium)
+    long long next;                    // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c9b60_entry) == 0x38, "Struct_1411c9b60_entry layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_1411c9b60_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c9b60_next {
     unsigned char _pad_0[0x28];
-    long long unk28;  // 28
+    long long prevLink;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c9b60_next) == 0x30, "Struct_1411c9b60_next layout");
 }
@@ -38,14 +38,14 @@ extern "C" long long sub_1411c9b60(BSNavmeshInfoSearch* self /* src: GUESS (medi
         entry = (Struct_1411c9b60_entry*)*slot;
         long long replacement;  // src: GUESS (medium) (new slot head after unlinking)
         if (next) {
-            next->unk28 = (long long)slot;
+            next->prevLink = (long long)slot;
             replacement = *(long long*)(*slot + 0x30);
         } else {
             replacement = 0;
         }
         *slot = replacement;
-        entry->unk28 = 0;
-        entry->unk30 = 0;
+        entry->prevLink = 0;
+        entry->next = 0;
     }
 LABEL_9:
     self->lastSearchedNode = (long long)entry;

@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_141363e10_owner) == 0x300, "Struct_141363e10_owner l
 // Struct_141363e10_context: the object passed in; src: SHAPE (class not known)
 struct Struct_141363e10_context {
     unsigned char _pad_0[0x23028];
-    Struct_141363e10_owner* owner;  // 23028  // src: GUESS (confidence: low)
+    Struct_141363e10_owner* callback;  // 23028  // src: GUESS (confidence: low)
 };
 static_assert(sizeof(Struct_141363e10_context) == 0x23030, "Struct_141363e10_context layout");
 }
@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_141363e10_context) == 0x23030, "Struct_141363e10_con
 extern "C" void FixedString_Append_28a50(char* self, const char* text);  // 141328a50
 
 extern "C" void sub_141363e10(Struct_141363e10_context* context /* src: GUESS (high) */, const char* message /* src: GUESS (high) */) {
-    Struct_141363e10_owner* owner = context->owner;
+    Struct_141363e10_owner* owner = context->callback;
     if (owner->text.length != 0)
         return;
     Struct_141363e10_text* text = &owner->text;

@@ -10,8 +10,8 @@ namespace {
 // Struct_140c6a190_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c6a190_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x40];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char archive[0x40];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char stringPool[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c6a190_a1) == 0x50, "Struct_140c6a190_a1 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140c6a190_unk60: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c6a190_unk60 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* rootObject;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c6a190_unk60) == 0x10, "Struct_140c6a190_unk60 layout");
 }
@@ -63,8 +63,8 @@ extern "C" char* sub_140c6a190(Struct_140c68730* reader /* src: GUESS (medium) *
     } u1;
     unsigned int magic2;
 
-    hkIArchive_readArrayGeneric((char*)((Struct_140c6a190_a1*)reader)->unk08, (unsigned char*)&u1, 4, 1);
-    hkIArchive_readArrayGeneric((char*)((Struct_140c6a190_a1*)reader)->unk08, (unsigned char*)&magic2, 4, 1);
+    hkIArchive_readArrayGeneric((char*)((Struct_140c6a190_a1*)reader)->archive, (unsigned char*)&u1, 4, 1);
+    hkIArchive_readArrayGeneric((char*)((Struct_140c6a190_a1*)reader)->archive, (unsigned char*)&magic2, 4, 1);
     if (u1.magic1 != 0xCAB00D1Eu || magic2 != 0xD011FACEu) {
         hkErrStream_ctor(errStream, buf, 0x200);
         hkOstream_write_char_const((char*)errStream, "This does not look like a binary tagfile (magic number mismatch)");
@@ -93,7 +93,7 @@ extern "C" char* sub_140c6a190(Struct_140c68730* reader /* src: GUESS (medium) *
                 if (ReadPackedInt((char*)reader) != 1) {
                     goto DONE;
                 }
-                ArrData* arr48 = (ArrData*)((Struct_140c6a190_a1*)reader)->unk48;
+                ArrData* arr48 = (ArrData*)((Struct_140c6a190_a1*)reader)->stringPool;
                 arr48->size = 0;
                 if (arr48->size == (arr48->capAndFlags & 0x3FFFFFFF)) {
                     hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr48, 8);
@@ -140,7 +140,7 @@ extern "C" char* sub_140c6a190(Struct_140c68730* reader /* src: GUESS (medium) *
             hkRefPtr_Release(u1.refBuf);
             break;
         case 7:
-            res = ((Struct_140c6a190_unk60*)reader->dataObjects)->unk08;
+            res = ((Struct_140c6a190_unk60*)reader->dataObjects)->rootObject;
             goto DONE;
         default:
             goto DONE;

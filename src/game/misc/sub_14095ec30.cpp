@@ -22,13 +22,13 @@ namespace {
 // Struct_14095ec30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14095ec30_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* callback;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14095ec30_self) == 0x10, "Struct_14095ec30_self layout");
 }
 extern "C" __int64 sub_14095ec30(Struct_14095ec30_self* self /* src: GUESS (medium) */, Struct_14095ec30_ptrArg* ptrArg /* src: GUESS (low) */, Struct_14095ec30_flagArg* flagArg /* src: GUESS (low) */) {
     try {
-        return (((long long (*)(void*, unsigned int))self->unk08))(ptrArg->unk00, flagArg->unk00);
+        return (((long long (*)(void*, unsigned int))self->callback))(ptrArg->unk00, flagArg->unk00);
     } catch (...) {
         throw;
     }

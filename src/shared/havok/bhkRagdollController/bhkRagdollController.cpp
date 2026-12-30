@@ -207,11 +207,11 @@ struct Struct_14106c670_controller {
     void* ragdollInstance;                        // 50  a counted Havok object
     void* rigidBodyController;                        // 58
     void* unk60;                        // 60
-    unsigned char unk68[0x10];          // 68
+    unsigned char rootNode[0x10];          // 68  src: GUESS (low) (field of bhkRagdollController)
     void* animationPose;                        // 78
     unsigned char unk80[8];             // 80
     Array boneTransforms;                        // 88
-    Array* unk98;                       // 98
+    Array* transformArray;                       // 98  src: GUESS (low)
     clib::BSTArray<void> boneNodes;         // A0
     unsigned char unkB8[0x218];         // B8
     Array bones;                        // 2D0  // src: GUESS (confidence: low)
@@ -834,7 +834,7 @@ void bhkRagdollController::Destruct_14106c670() {
             havok::FreeArray<0x20>(*array);
             havok::ThreadRouter()->heap->blockFree(array, sizeof(ArrayWithRoom));
         }
-        DeleteArray<0x30>(self->unk98);
+        DeleteArray<0x30>(self->transformArray);
     }
     self->secondShared.~SharedPointer();
     BSFixedString_Release(&self->secondName);

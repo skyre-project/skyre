@@ -8,7 +8,7 @@ namespace {
 // Struct_140450ac0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140450ac0_tls {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_140450ac0_tls) == 0x2A10, "Struct_140450ac0_tls layout");
@@ -36,7 +36,7 @@ extern "C" Struct_1404524f0* sub_140450ac0(void) {
     unsigned idx = g_tls_index;  // src: GUESS (medium)
     Struct_140450ac0_tls* tls = (Struct_140450ac0_tls*)((char**)teb)[(unsigned long long)idx];  // src: GUESS (medium)
     // Fast path: table already initialised for this thread.
-    if (BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_guard <= tls->unk2A08)
+    if (BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_guard <= tls->initThreadEpoch)
         return (Struct_1404524f0*)g_BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_data;
     crt_Init_thread_header(&BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_guard);
     // Another thread finished initialisation while we waited for the lock.

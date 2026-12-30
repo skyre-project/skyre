@@ -15,9 +15,9 @@ static_assert(sizeof(Struct_1409996a0_unk08) == 0xC, "Struct_1409996a0_unk08 lay
 namespace {
 // Struct_1409996a0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409996a0_e {
-    unsigned int unk00;  // 00
+    unsigned int handleBits;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    Struct_1409996a0_unk08* unk08;  // 08
+    Struct_1409996a0_unk08* refObject;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409996a0_e) == 0x10, "Struct_1409996a0_e layout");
 }
@@ -35,7 +35,7 @@ extern "C" int sub_1409996a0(long long menu /* src: GUESS (medium) */, int* hand
     int savedVisibleTarget = visibleTarget;
     unsigned idx = (unsigned)savedVisibleTarget & 0xFFFFFu;
     Struct_1409996a0_e* e = &((Struct_1409996a0_e*)BSPointerHandleManager_5_HandleEntries)[(size_t)idx];
-    if ((e->unk00 & 0x4000000u) == 0 || (((unsigned)savedVisibleTarget ^ e->unk00) & 0x3F00000u) != 0 || (e->unk08->unk08 >> 11) != idx || savedVisibleTarget == hPlayer || !AreMarkersInSameWorld(markerRef)) {
+    if ((e->handleBits & 0x4000000u) == 0 || (((unsigned)savedVisibleTarget ^ e->handleBits) & 0x3F00000u) != 0 || (e->refObject->unk08 >> 11) != idx || savedVisibleTarget == hPlayer || !AreMarkersInSameWorld(markerRef)) {
         return -1;
     }
     targetHandle = savedVisibleTarget;

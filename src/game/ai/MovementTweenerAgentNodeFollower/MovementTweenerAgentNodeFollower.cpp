@@ -62,8 +62,8 @@ namespace {
 // Struct_1407ab700_self: a record only this function uses, as far as it is known; src: SHAPE (used as MovementTweenerAgentNodeFollower by the code it comes from or goes to, field names from there)
 struct Struct_1407ab700_self {
     unsigned char _pad_0[0x1C];
-    unsigned char unk1C[0x4];           // 1C  src: SHAPE (embedded object: address only)
-    void* unk20;                        // 20
+    unsigned char referenceHandle[0x4];           // 1C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* node;                        // 20  src: GUESS (medium)
     unsigned char registerInterface[0x8];           // 28  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1407ab700_self) == 0x30, "Struct_1407ab700_self layout");
@@ -264,14 +264,14 @@ void MovementTweenerAgentNodeFollower::Update(void* /*unused*/, float* out /* sr
     out[11] = 1.0f;
 
     RefGuard ref;
-    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&((Struct_1407ab700_self*)this)->unk1C, &ref.p);
-    if (ref.p && ((Struct_1407ab700_self*)this)->unk20) {
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&((Struct_1407ab700_self*)this)->referenceHandle, &ref.p);
+    if (ref.p && ((Struct_1407ab700_self*)this)->node) {
         RefTransform t;
         t.pos[0] = 0.0f;
         t.pos[1] = 0.0f;
         t.pos[2] = 0.0f;
         ((TESObjectREFR*)ref.p)->GetTransform(&t);
-        const float* node = (const float*)((Struct_1407ab700_self*)this)->unk20;
+        const float* node = (const float*)((Struct_1407ab700_self*)this)->node;
         float dx = node[0x28] - t.pos[0];
         float dy = node[0x29] - t.pos[1];
         float dz = node[0x2a] - t.pos[2];

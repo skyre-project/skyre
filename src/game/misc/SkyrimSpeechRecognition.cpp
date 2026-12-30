@@ -14,7 +14,7 @@ namespace {
 // Struct_140a66b80_DAT_1431a5690: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a66b80_DAT_1431a5690 {
     unsigned char _pad_0[0x120];
-    unsigned int unk120;  // 120
+    unsigned int enabledControls;  // 120  src: GUESS (low) (field of ControlMap)
 };
 static_assert(sizeof(Struct_140a66b80_DAT_1431a5690) == 0x124, "Struct_140a66b80_DAT_1431a5690 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 struct Struct_140a66b80_ctx {
     unsigned char _pad_0[0x18];
     void* foundForm;                        // 18  src: GUESS (low)
-    unsigned long long unk20;           // 20
+    unsigned long long previousShout;           // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a66b80_ctx) == 0x28, "Struct_140a66b80_ctx layout");
 }
@@ -193,7 +193,7 @@ BSEventNotifyControl SkyrimSpeechRecognition::ProcessEvent(Opaque_140a66b80_even
                         } while (!foundForm);
 
                         bool ok = false;  // src: GUESS (medium)
-                        if (foundForm && (((Struct_140a66b80_DAT_1431a5690*)ControlMap_pInstance)->unk120 & 0x840) == 0x840 && *(uint8_t*)&g_pMenuControls->beastForm == 0 && (*((uint8_t*)foundForm->variations[0].word + 0x12) & 1) != 0 && Actor_GetCurrentVoiceState(g_pPlayer) == 0) {
+                        if (foundForm && (((Struct_140a66b80_DAT_1431a5690*)ControlMap_pInstance)->enabledControls & 0x840) == 0x840 && *(uint8_t*)&g_pMenuControls->beastForm == 0 && (*((uint8_t*)foundForm->variations[0].word + 0x12) & 1) != 0 && Actor_GetCurrentVoiceState(g_pPlayer) == 0) {
                             ctx->foundForm = foundForm;
                             int level = -1;  // src: GUESS (medium)
                             if (power == 1)
@@ -207,9 +207,9 @@ BSEventNotifyControl SkyrimSpeechRecognition::ProcessEvent(Opaque_140a66b80_even
                                 level = TESShout_GetHighestUnlockedVariation(ctx->foundForm);
 
                             unsigned long long cachedVal = Actor_GetEquippedShout(g_pPlayer);  // src: GUESS (medium)
-                            ctx->unk20 = cachedVal;
+                            ctx->previousShout = cachedVal;
                             if (!cachedVal)
-                                ctx->unk20 = Actor_GetEquippedPower(g_pPlayer);
+                                ctx->previousShout = Actor_GetEquippedPower(g_pPlayer);
 
                             ActorEquipManager_EquipShout(ActorEquipManager_pInstance, g_pPlayer, ctx->foundForm);
                             Actor_Shout(g_pPlayer, (char*)ctx->foundForm, level, nullptr);

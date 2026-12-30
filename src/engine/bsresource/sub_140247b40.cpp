@@ -4,8 +4,8 @@
 namespace {
 // Struct_140247b40_bucketEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140247b40_bucketEntry {
-    long long unk00;                    // 00
-    unsigned int unk08;                 // 08
+    long long fileKey;                    // 00  src: GUESS (medium)
+    unsigned int directoryHash;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140247b40_bucketEntry) == 0x10, "Struct_140247b40_bucketEntry layout");
@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140247b40_bucketEntry) == 0x10, "Struct_140247b40_bu
 namespace {
 // Struct_140247b40_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140247b40_table {
-    long long unk00;                    // 00
+    long long buckets;                    // 00  src: GUESS (medium)
     long long probesLeft;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140247b40_table) == 0x10, "Struct_140247b40_table layout");
@@ -26,10 +26,10 @@ extern "C" long long sub_140247b40(Struct_140247b40_table* table /* src: GUESS (
     unsigned probeIndex = key[0];  // src: GUESS (medium) initial probe index
     do {
         probeIndex = probeIndex & mask;
-        Struct_140247b40_bucketEntry* bucketEntry = (Struct_140247b40_bucketEntry*)((long long**)table->unk00)[(unsigned long long)probeIndex];  // src: GUESS (medium) bucket entry
-        long long bucketAddr = table->unk00 + (unsigned long long)probeIndex * 8;  // src: GUESS (medium) address of bucket
+        Struct_140247b40_bucketEntry* bucketEntry = (Struct_140247b40_bucketEntry*)((long long**)table->buckets)[(unsigned long long)probeIndex];  // src: GUESS (medium) bucket entry
+        long long bucketAddr = table->buckets + (unsigned long long)probeIndex * 8;  // src: GUESS (medium) address of bucket
         if (bucketEntry != 0) {
-            if (bucketEntry->unk08 == key[2] && (unsigned long long)bucketEntry->unk00 == (((unsigned long long)key[1] << 32) | key[0])) {
+            if (bucketEntry->directoryHash == key[2] && (unsigned long long)bucketEntry->fileKey == (((unsigned long long)key[1] << 32) | key[0])) {
                 found = bucketAddr;
                 probesLeft = 1;
             } else if (found == 0 && (long long*)bucketEntry == target) {

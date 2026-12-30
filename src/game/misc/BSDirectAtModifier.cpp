@@ -101,11 +101,11 @@ namespace {
 // Struct_140bb66f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb66f0_self {
     unsigned char _pad_0[0x48];
-    unsigned char unk48;  // 48
+    unsigned char enable;  // 48  src: GUESS (low) (field of BSDirectAtModifier)
     unsigned char _pad_49[0x4B];
-    unsigned char unk94;  // 94
+    unsigned char isDirectingAtTarget;  // 94  src: GUESS (low)
     unsigned char _pad_95[0x3];
-    unsigned long long unk98;  // 98
+    unsigned long long currentHeadingOffset;  // 98  src: GUESS (low) (field of BSDirectAtModifier)
 };
 static_assert(sizeof(Struct_140bb66f0_self) == 0xA0, "Struct_140bb66f0_self layout");
 }
@@ -166,9 +166,9 @@ namespace {
 // Struct_140bb6a60_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb6a60_base {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x98];          // 38  src: SHAPE (embedded object: address only)
-    void* unkD0;                        // D0
-    unsigned int unkD8;                 // D8
+    unsigned char name[0x98];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSDirectAtModifier)
+    void* boneChainIndicesData;                        // D0  src: GUESS (low) (field of BSDirectAtModifier)
+    unsigned int boneChainIndicesSize;                 // D8  src: GUESS (low) (field of BSDirectAtModifier)
     unsigned int flags;                 // DC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bb6a60_base) == 0xE0, "Struct_140bb6a60_base layout");
@@ -333,8 +333,8 @@ BSDirectAtModifier* BSDirectAtModifier::DeletingDtor(unsigned int flagBits /* sr
 uint64_t BSDirectAtModifier::Activate_140bb66f0() {
     SKD_FN(140bb66f0);
     Struct_140bb66f0_self* self = (Struct_140bb66f0_self*)this;
-    self->unk94 = self->unk48;
-    self->unk98 = 0;
+    self->isDirectingAtTarget = self->enable;
+    self->currentHeadingOffset = 0;
     return 0;
 }
 
@@ -385,17 +385,17 @@ void BSDirectAtModifier::Destruct_140bb6a60() {
     Obj* self = (Obj*)this;
     Struct_140bb6a60_base* base = (Struct_140bb6a60_base*)self;  // src: GUESS (medium)
     unsigned int flags = base->flags;  // src: GUESS (medium)
-    base->unkD8 = 0;
+    base->boneChainIndicesSize = 0;
     // Top bit clear means the buffer is owned and must be released through the allocator vtable.
     if ((int)flags >= 0) {
         void** vtbl = *(void***)hkContainerHeapAllocator_s_alloc;  // src: GUESS (medium)
         // Low 30 bits hold the element count; the release size is count * 2 bytes.
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(base->unkD0, 2 * (flags & 0x3fffffff));
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(base->boneChainIndicesData, 2 * (flags & 0x3fffffff));
     }
-    base->unkD0 = 0;
+    base->boneChainIndicesData = 0;
     // 0x80000000 marks the buffer as empty and not owned.
     base->flags = 0x80000000;
-    hkStringPtr_dtor(&base->unk38);
+    hkStringPtr_dtor(&base->name);
     hkbNode_dtor_d1a70(self);
 }
 

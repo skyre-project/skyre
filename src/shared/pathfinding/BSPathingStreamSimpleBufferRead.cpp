@@ -10,7 +10,7 @@ namespace {
 // Struct_1411eb7e0_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411eb7e0_cursor {
     unsigned int recordLength;                 // 00  src: GUESS (low)
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
+    unsigned char chars[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411eb7e0_cursor) == 0x8, "Struct_1411eb7e0_cursor layout");
 }
@@ -132,14 +132,14 @@ unsigned int BSPathingStreamSimpleBufferRead::DoRead(char* out /* src: GUESS (me
     if ((uintptr_t)cursor >= bufferEnd - 4)
         return (unsigned int)(bool)(false);
     unsigned int recordLen = cursor->recordLength;  // src: GUESS (high) u32 length prefix
-    this->pointer = &cursor->unk04;  // advance cursor past the length prefix
+    this->pointer = &cursor->chars;  // advance cursor past the length prefix
     u64 recordLenWide = recordLen;  // src: GUESS (medium) widened length
     uintptr_t remaining = bufferEnd - recordLen;  // src: GUESS (medium) bytes left after the record
-    bool hasRoom = (uintptr_t)&cursor->unk04 < remaining;  // src: GUESS (medium) record fits in buffer
+    bool hasRoom = (uintptr_t)&cursor->chars < remaining;  // src: GUESS (medium) record fits in buffer
     if (hasRoom) {
         {
             TmpGuard g;
-            char** strResult = (char**)BSFixedString_ctor_b0f90(&g.slot, (char*)&cursor->unk04);  // src: GUESS (medium) BSFixedString ctor8 call
+            char** strResult = (char**)BSFixedString_ctor_b0f90(&g.slot, (char*)&cursor->chars);  // src: GUESS (medium) BSFixedString ctor8 call
             BSFixedString_MoveAssign(out, strResult);
         }
         *(uintptr_t*)&this->pointer += recordLenWide;

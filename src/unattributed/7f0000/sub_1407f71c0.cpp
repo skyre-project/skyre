@@ -10,11 +10,11 @@ namespace {
 // Struct_1407f71c0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f71c0_p {
     unsigned char _pad_0[0x40];
-    long long unk40;  // 40
+    long long projectileBase;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0xE0];
-    unsigned int unk128;  // 128
+    unsigned int shooterHandle;  // 128  src: GUESS (medium)
     unsigned char _pad_12C[0x3C];
-    int unk168;  // 168
+    int castingSource;  // 168  src: GUESS (medium)
     unsigned char _pad_16C[0x4];
 };
 static_assert(sizeof(Struct_1407f71c0_p) == 0x170, "Struct_1407f71c0_p layout");
@@ -44,12 +44,12 @@ extern "C" bool sub_1407f71c0(void*, Opaque_1407f71c0_src* src, Projectile__Laun
     RefPtr ref;  // src: GUESS (medium)
     Projectile_Manager_Find(src, &ref.p);
     if (ref.p) {
-        unsigned int handle = ((Struct_1407f71c0_p*)ref.p)->unk128;  // src: GUESS (medium)
+        unsigned int handle = ((Struct_1407f71c0_p*)ref.p)->shooterHandle;  // src: GUESS (medium)
         RefPtr target;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &target.p);
         // compare cell/world field, target handle, then type selector (4 = wildcard)
-        if (((Struct_1407f71c0_p*)ref.p)->unk40 == (long long)want->projectileBase && target.p == (char*)want->shooter &&
-            ((int)want->castingSource == 4 || ((Struct_1407f71c0_p*)ref.p)->unk168 == (int)want->castingSource))
+        if (((Struct_1407f71c0_p*)ref.p)->projectileBase == (long long)want->projectileBase && target.p == (char*)want->shooter &&
+            ((int)want->castingSource == 4 || ((Struct_1407f71c0_p*)ref.p)->castingSource == (int)want->castingSource))
             result = true;
     }
     return result;

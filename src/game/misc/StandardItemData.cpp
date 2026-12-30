@@ -44,12 +44,12 @@ namespace {
 // Struct_14093fd40_lookedUp: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14093fd40_lookedUp {
     unsigned char _pad_0[0xF8];
-    unsigned long long unkF8;  // F8
+    unsigned long long currentProcess;  // F8  src: GUESS (low) (field of Actor)
     unsigned char _pad_100[0xC8];
-    char* unk1C8;                       // 1C8
-    char* unk1D0;                       // 1D0
+    char* leftHandItem;                       // 1C8  src: GUESS (low)
+    char* rightHandItem;                       // 1D0  src: GUESS (low)
     unsigned char _pad_1D8[0x10];
-    char* unk1E8;  // 1E8
+    char* selectedPower;  // 1E8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_14093fd40_lookedUp) == 0x1F0, "Struct_14093fd40_lookedUp layout");
 }
@@ -245,18 +245,18 @@ unsigned int StandardItemData::GetEquipState() {
             TESBoundObject* form = (TESBoundObject*)(*(char**)holder);  // src: GUESS (medium) form whose type byte is switched on
             BaseExtraList* flagA = (BaseExtraList*)InventoryEntryData_GetWornExtra(holder, 1);  // src: GUESS (low) first query result
             BaseExtraList* flagB = (BaseExtraList*)InventoryEntryData_GetWornExtra(this->objDesc, 0);  // src: GUESS (low) second query result
-            if (lookedUp->unkF8) {
+            if (lookedUp->currentProcess) {
                 switch ((unsigned char)form->formType) {
                 case 0x16: {
-                    char* slot = lookedUp->unk1D0;  // src: GUESS (low) second candidate slot
-                    if (lookedUp->unk1C8 == (char*)form) {
+                    char* slot = lookedUp->rightHandItem;  // src: GUESS (low) second candidate slot
+                    if (lookedUp->leftHandItem == (char*)form) {
                         result = (slot == (char*)form) ? 4 : 2;
                     } else {
                         if (slot == (char*)form) {
                             result = 3;
                             break;
                         }
-                        result = (lookedUp->unk1E8 == (char*)form) ? 1 : 0;
+                        result = (lookedUp->selectedPower == (char*)form) ? 1 : 0;
                     }
                     break;
                 }

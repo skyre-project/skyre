@@ -20,11 +20,11 @@ static_assert(sizeof(Struct_140e080c0_a1) == 0x18, "Struct_140e080c0_a1 layout")
 namespace {
 // Struct_140e080c0_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e080c0_v4 {
-    void* unk00;  // 00
+    void* buffer;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];
-    int unk18;  // 18
+    int handleType;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    void* unk20;  // 20
+    void* resource;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e080c0_v4) == 0x28, "Struct_140e080c0_v4 layout");
 }
@@ -39,12 +39,12 @@ extern "C" long long sub_140e080c0(ScaleformByteBuffer* scaleformByteBuffer) {
         do {
             Struct_140e080c0_v4* object = (Struct_140e080c0_v4*)((void**)scaleformByteBuffer->data)[index];
             if (object) {
-                if (object->unk18 == 0) {
-                    Opaque_140e080c0_v5** unk20 = (Opaque_140e080c0_v5**)object->unk20;
+                if (object->handleType == 0) {
+                    Opaque_140e080c0_v5** unk20 = (Opaque_140e080c0_v5**)object->resource;
                     if (unk20)
                         GFxResource_Release_07fb0((void**)unk20);
                 }
-                GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object->unk00);
+                GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object->buffer);
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object);
             }
             ++index;

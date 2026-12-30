@@ -23,7 +23,7 @@ namespace {
 // Struct_14105e0a0_payload: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105e0a0_payload {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105e0a0_payload) == 0x28, "Struct_14105e0a0_payload layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_14105e0a0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14105e0a0_self {
     unsigned char _pad_0[0x220];
-    void* unk220;  // 220
+    void* phantom;  // 220  src: GUESS (low) (field of DecalCaster)
 };
 static_assert(sizeof(Struct_14105e0a0_self) == 0x228, "Struct_14105e0a0_self layout");
 }
@@ -225,7 +225,7 @@ extern "C" void hkpWorld_LinearCast(hkpWorld* self, void* collidable, void* cast
 void DecalCaster::GetPenetrations(bhkWorld* obj /* src: GUESS (low) */, float* vec /* src: GUESS (medium) */, hkpCdBodyPairCollector* ctx /* src: GUESS (low) */) {
     SKD_FN(14105e0a0);
     hkpAllCdPointCollector* self = (hkpAllCdPointCollector*)this;
-    if (((Struct_14105e0a0_self*)self)->unk220 != nullptr && obj != 0) {
+    if (((Struct_14105e0a0_self*)self)->phantom != nullptr && obj != 0) {
         hkpWorld* target = obj->GetWorld1();
         float scale = kFloat_0p0142875;  // src: GUESS (medium) scalar constant
         float scaled[4];  // src: GUESS (medium) scaled copy of vec
@@ -233,11 +233,11 @@ void DecalCaster::GetPenetrations(bhkWorld* obj /* src: GUESS (low) */, float* v
         scaled[1] = vec[1] * scale;
         scaled[2] = vec[2] * scale;
         scaled[3] = 0.0f;
-        bhkRefObject_SetPosition((((Struct_14105e0a0_self*)self)->unk220), scaled);
+        bhkRefObject_SetPosition((((Struct_14105e0a0_self*)self)->phantom), scaled);
         ctx->reset();
         TLock g((char*)target);
-        Struct_14105e0a0_payload* payload = (Struct_14105e0a0_payload*)*(char**)&((bhkRefObject*)(((Struct_14105e0a0_self*)self)->unk220))->referencedObject;  // src: GUESS (medium) handle payload
-        char* argPtr = (char*)&payload->unk20;  // src: GUESS (medium) payload argument slot
+        Struct_14105e0a0_payload* payload = (Struct_14105e0a0_payload*)*(char**)&((bhkRefObject*)(((Struct_14105e0a0_self*)self)->phantom))->referencedObject;  // src: GUESS (medium) handle payload
+        char* argPtr = (char*)&payload->collidable;  // src: GUESS (medium) payload argument slot
         if (payload == 0) argPtr = 0;
         hkpWorld_getPenetrations(target, argPtr, (long long)target->collisionInput, ctx);
     }

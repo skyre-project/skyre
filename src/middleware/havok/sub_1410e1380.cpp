@@ -7,7 +7,7 @@
 namespace {
 // Struct_1410e1380_self_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410e1380_self_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char freeList[0x10];  // 00  src: GUESS (medium)
 };
 }
 
@@ -15,8 +15,8 @@ namespace {
 // Struct_1410e1380_i: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410e1380_i {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    int unk20;                          // 20
+    void* head;                        // 18  src: GUESS (medium)
+    int numElements;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1410e1380_i) == 0x28, "Struct_1410e1380_i layout");
@@ -35,9 +35,9 @@ extern "C" void* sub_1410e1380(hkThreadMemory* self, int row) {
     Struct_1410e1380_i* i = (Struct_1410e1380_i*)&((Struct_1410e1380_self_el*)self)[(long long)row];
     for (long long k = 1; k < curMaxNumElemsOnFreeList; k++) {
         void* r = batchPtrs[k];
-        ++i->unk20;
-        *(void**)r = i->unk18;
-        i->unk18 = r;
+        ++i->numElements;
+        *(void**)r = i->head;
+        i->head = r;
     }
     return batchPtrs[0];
 }

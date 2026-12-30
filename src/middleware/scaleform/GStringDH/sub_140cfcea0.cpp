@@ -7,7 +7,7 @@ namespace {
 // Struct_140cfcea0_buffer_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cfcea0_buffer_b {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C;  // 0C
+    unsigned char chars;  // 0C  src: GUESS (medium)
 };
 }
 
@@ -15,8 +15,8 @@ namespace {
 // Struct_140cfcea0_buffer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfcea0_buffer {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    int refCount;                          // 08  src: GUESS (medium)
+    unsigned char chars[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cfcea0_buffer) == 0x10, "Struct_140cfcea0_buffer layout");
 }
@@ -31,15 +31,15 @@ extern "C" long long* sub_140cfcea0(GStringDH* buf_ref /* src: GUESS (medium) */
     if (payload_size) {
         // owner provides the allocator (vtable slot 0x50); header has a refcount at +8 and size at +0
         buffer = (Struct_140cfcea0_buffer*)(*(void* (**)(void*, size_t, unsigned int))(*(char**)owner + 0x50))(owner, payload_size + 0x10, 0);
-        ((Struct_140cfcea0_buffer_b*)((char*)buffer + payload_size))->unk0C = 0;
-        buffer->unk08 = 1;
+        ((Struct_140cfcea0_buffer_b*)((char*)buffer + payload_size))->chars = 0;
+        buffer->refCount = 1;
         *(size_t*)buffer = payload_size;
     } else {
         // empty payload shares a static buffer; bump its refcount
         _InterlockedExchangeAdd(&g_GString_data, 1);
         buffer = (Struct_140cfcea0_buffer*)Scaleform_String_NullData;
     }
-    crt_memcpy(&buffer->unk0C, payload, payload_size);
+    crt_memcpy(&buffer->chars, payload, payload_size);
     buf_ref->HeapTypeBits = (long long)buffer | 2;
     return (long long*)buf_ref;  // src: GUESS (low)
 }

@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1413c2fa0_holder) == 0x2C8, "Struct_1413c2fa0_holder
 // Struct_1413c2fa0_owner: the object passed as the first argument; src: SHAPE (a view, class not known)
 struct Struct_1413c2fa0_owner {
     unsigned char _pad_0[0x23028];
-    Struct_1413c2fa0_holder* unk23028;  // 23028
+    Struct_1413c2fa0_holder* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413c2fa0_owner) == 0x23030, "Struct_1413c2fa0_owner layout");
 }
@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_1413c2fa0_owner) == 0x23030, "Struct_1413c2fa0_owner
 extern "C" void FixedString_Append_28a50(char* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */);  // 141328a50
 
 extern "C" void sub_1413c2fa0(Struct_1413c2fa0_owner* owner /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_1413c2fa0_holder* holder = owner->unk23028;
+    Struct_1413c2fa0_holder* holder = owner->callback;
     if (holder->text.unk8 != 0)
         return;
     holder->text.unk8 = 0;

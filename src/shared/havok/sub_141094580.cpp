@@ -12,7 +12,7 @@
 namespace {
 // Struct_141094580_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141094580_arr {
-    void* unk00;                        // 00
+    void* elements;                        // 00  src: GUESS (medium)
     int count;                          // 08  src: GUESS (low)
     int allocFlags;                          // 0C  src: GUESS (low)
 };
@@ -48,9 +48,9 @@ extern "C" unsigned int sub_141094580(NiStream* self, Struct_141094580_arr* arr 
     int allocFlags = arr->allocFlags;  // src: GUESS (medium)
     if (allocFlags >= 0) {
         ((void (*)(void*, void*, unsigned int))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
-            hkContainerHeapAllocator_s_alloc, arr->unk00, ((unsigned int)allocFlags & 0x3fffffffu) << 4);
+            hkContainerHeapAllocator_s_alloc, arr->elements, ((unsigned int)allocFlags & 0x3fffffffu) << 4);
     }
-    arr->unk00 = 0;
+    arr->elements = 0;
     arr->allocFlags = 0x80000000u;
     int countBefore = count;  // src: GUESS (medium)
     int n = count;  // src: GUESS (medium)
@@ -67,9 +67,9 @@ extern "C" unsigned int sub_141094580(NiStream* self, Struct_141094580_arr* arr 
         do {
             NiBinaryStream* stream = self->iStr;  // src: GUESS (medium)
             s64 byteOff = 0x10LL * (long long)(int)i;  // src: GUESS (medium)
-            *(int*)&stream->_absoluteCurrentPos += ((StreamFn)stream->_readFn)(stream, (char*)arr->unk00 + byteOff, 16, nullptr, 0);
+            *(int*)&stream->_absoluteCurrentPos += ((StreamFn)stream->_readFn)(stream, (char*)arr->elements + byteOff, 16, nullptr, 0);
             if (self->sourceIsLittleEndian != 1) {
-                unsigned int* rec = (unsigned int*)((char*)arr->unk00 + byteOff);  // src: GUESS (medium)
+                unsigned int* rec = (unsigned int*)((char*)arr->elements + byteOff);  // src: GUESS (medium)
                 rec[0] = _byteswap_ulong(rec[0]);
                 rec[1] = _byteswap_ulong(rec[1]);
                 rec[2] = _byteswap_ulong(rec[2]);

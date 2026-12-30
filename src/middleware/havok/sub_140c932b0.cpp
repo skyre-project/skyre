@@ -9,9 +9,9 @@ struct Struct_140c932b0_a2 {
     unsigned char unk00;                // 00
     unsigned char unk01;                // 01
     unsigned char _pad_2[0x1E];
-    unsigned char unk20;                // 20
+    unsigned char faceCount;                // 20  src: GUESS (low)
     unsigned char count;                // 21  src: GUESS (low)
-    unsigned char unk22;                // 22
+    unsigned char isComplete;                // 22  src: GUESS (low)
     unsigned char _pad_23[0x5];
 };
 static_assert(sizeof(Struct_140c932b0_a2) == 0x28, "Struct_140c932b0_a2 layout");
@@ -35,8 +35,8 @@ inline int codeA(int b) {  // low nibble form
 extern "C" void sub_140c932b0(long long a1, Struct_140c932b0_a2* manifold /* src: GUESS (low) */, int featA /* src: GUESS (low) */, int featB /* src: GUESS (low) */) {
     unsigned char cnt = manifold->count;
     if (cnt < 3) return;
-    if (manifold->unk20 >= 4) {
-        manifold->unk22 = 1;
+    if (manifold->faceCount >= 4) {
+        manifold->isComplete = 1;
         return;
     }
     int h3 = featA >> 4;
@@ -75,5 +75,5 @@ extern "C" void sub_140c932b0(long long a1, Struct_140c932b0_a2* manifold /* src
         p += 4;
         --n;
     } while (n);
-    manifold->unk22 = ((m0 & 0x555555) == 0 && (m1 & 0x555555) == 0);
+    manifold->isComplete = ((m0 & 0x555555) == 0 && (m1 & 0x555555) == 0);
 }

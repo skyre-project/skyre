@@ -7,10 +7,10 @@ namespace {
 // Struct_140d759b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d759b0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    void* handlers;                        // 08  src: GUESS (medium)
+    unsigned long long handlerCount;           // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d759b0_self) == 0x28, "Struct_140d759b0_self layout");
 }
@@ -27,15 +27,15 @@ struct Ent {
 }
 
 extern "C" void sub_140d759b0(Struct_140d759b0_self* self) {
-    char* lk = (char*)&self->unk20;
+    char* lk = (char*)&self->lock;
     EnterCriticalSection(lk);
-    unsigned long long n = self->unk10;
+    unsigned long long n = self->handlerCount;
     if (n != 0) {
         if (n == 1) {
-            Ent* e = (Ent*)self->unk08;
+            Ent* e = (Ent*)self->handlers;
             e->fn(e->arg);
         } else {
-            long long src = (long long)self->unk08;
+            long long src = (long long)self->handlers;
             long long vec[3];
             Ent* d = 0;
             vec[0] = (long long)d;

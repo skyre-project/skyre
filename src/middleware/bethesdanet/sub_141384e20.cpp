@@ -9,7 +9,7 @@ namespace {
 // Struct_141384e20_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141384e20_a1 {
     unsigned char _pad_0[0x20];
-    unsigned short unk20;  // 20
+    unsigned short inlineBuffer;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141384e20_a1) == 0x22, "Struct_141384e20_a1 layout");
 }
@@ -57,8 +57,8 @@ __forceinline void logConvertFailure(NarrowStr& s) {
 
 extern "C" void sub_141384e20(Struct_141384e20_a1* dest /* src: GUESS (medium) */, long long text /* src: GUESS (medium) */, unsigned long long length /* src: GUESS (medium) */) {
     ((unsigned long long*)dest)[3] = 0;
-    wchar_t* inlineBuf = (wchar_t*)&dest->unk20;
-    dest->unk20 = 0;
+    wchar_t* inlineBuf = (wchar_t*)&dest->inlineBuffer;
+    dest->inlineBuffer = 0;
     ((unsigned long long*)dest)[1] = ((unsigned long long*)dest)[0];
     if (!length)
         return;
@@ -74,7 +74,7 @@ extern "C" void sub_141384e20(Struct_141384e20_a1* dest /* src: GUESS (medium) *
     } else if (n <= 0xFF) {
         unsigned long long cnt = ((unsigned long long*)dest)[3];
         if (n <= cnt)
-            *((unsigned short*)&dest->unk20 + n) = 0;
+            *((unsigned short*)&dest->inlineBuffer + n) = 0;
         else
             memset((char*)dest + 2 * cnt + 0x20, 0, 2 * (n - cnt) + 2);
     } else {

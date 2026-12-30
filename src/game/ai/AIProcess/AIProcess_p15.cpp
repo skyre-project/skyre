@@ -66,7 +66,7 @@ namespace {
 // Struct_14072c6b0_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14072c6b0_a2 {
     unsigned char _pad_0[0x24];
-    unsigned char unk24;                // 24
+    unsigned char packType;                // 24  src: GUESS (medium)
 };
 }
 struct AIProcess;
@@ -118,9 +118,9 @@ namespace {
 // Struct_1406e8920_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406e8920_p {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float positionX;                        // 54  src: GUESS (medium)
+    float positionY;                        // 58  src: GUESS (medium)
+    float positionZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406e8920_p) == 0x60, "Struct_1406e8920_p layout");
 }
@@ -186,7 +186,7 @@ namespace {
 // Struct_14072c6b0_v8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14072c6b0_v8 {
     unsigned char _pad_0[0x22];
-    unsigned char unk22;                // 22
+    unsigned char waitingFlags;                // 22  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14072c6b0_v8) == 0x23, "Struct_14072c6b0_v8 layout");
 }
@@ -195,7 +195,7 @@ namespace {
 // Struct_14072c6b0_v20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14072c6b0_v20 {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;                // 1A
+    unsigned char formType;                // 1A  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_14072c6b0_v20) == 0x1B, "Struct_14072c6b0_v20 layout");
 }
@@ -994,9 +994,9 @@ float* AIProcess::GetCurrentDestinationCoordinate(float* outPos /* src: GUESS (l
                 RefGuard targetRefGuard;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, &targetRefGuard.p);
                 if (targetRefGuard.p) {
-                    x = ((Struct_1406e8920_p*)targetRefGuard.p)->unk54;
-                    y = ((Struct_1406e8920_p*)targetRefGuard.p)->unk58;
-                    z = ((Struct_1406e8920_p*)targetRefGuard.p)->unk5C;
+                    x = ((Struct_1406e8920_p*)targetRefGuard.p)->positionX;
+                    y = ((Struct_1406e8920_p*)targetRefGuard.p)->positionY;
+                    z = ((Struct_1406e8920_p*)targetRefGuard.p)->positionZ;
                 } else {
                     x = subject->data.location.x;
                     y = subject->data.location.y;
@@ -1827,7 +1827,7 @@ void AIProcess::UpdateMiddleHigh(Actor* subjectActor /* src: GUESS (low) */, flo
         AIProcess_CheckforNewPackage(this, subjectActor, 1);
         TESPackage* activePackage = this->GetPackageThatIsRunning();
         AIProcess_ResetTarget(this, subjectActor);
-        if (activePackage && (int)activePackage->procedureType != -1 && (((Struct_14072c6b0_v8*)activePackage)->unk22 & 1) == 0 && AIProcess_CanProcessPackage(this, subjectActor, activePackage)) {
+        if (activePackage && (int)activePackage->procedureType != -1 && (((Struct_14072c6b0_v8*)activePackage)->waitingFlags & 1) == 0 && AIProcess_CanProcessPackage(this, subjectActor, activePackage)) {
             float flt = kFloat_Neg1;
             do {
                 int idx = activePackage->procedureType;
@@ -1851,7 +1851,7 @@ void AIProcess::UpdateMiddleHigh(Actor* subjectActor /* src: GUESS (low) */, flo
                     AIProcess_ProcessTravel(this, subjectActor, true, true, -1, false);
                     if ((subjectActor->actorState1.lifeState & 0x3C000) == 0
                         && ((char* (*)(char* a))Actor_GetCurrentPackage_a15c0)((char*)subjectActor)
-                        && ((Struct_14072c6b0_a2*)(((char* (*)(char* a))Actor_GetCurrentPackage_a15c0)((char*)subjectActor)))->unk24 != 6) {
+                        && ((Struct_14072c6b0_a2*)(((char* (*)(char* a))Actor_GetCurrentPackage_a15c0)((char*)subjectActor)))->packType != 6) {
                         TESPackage* exitPackage = (TESPackage*)((char* (*)(char* a))Actor_GetCurrentPackage_a15c0)((char*)subjectActor);
                         if (((bool (*)(char*, char*, void*, float, bool))(*(TESPackage_vtbl**)exitPackage)->IsActorAtLocation)((char*)exitPackage, (char*)subjectActor, nullptr, flt, false)
                             && (int)subjectActor->GetProcessLevel() == 1
@@ -1936,7 +1936,7 @@ void AIProcess::UpdateMiddleHigh(Actor* subjectActor /* src: GUESS (low) */, flo
                     if (!followTarget) {
                         this->AddToProcedureIndexRunning(subjectActor, 1);
                     } else {
-                        char* actorCast = (followTarget->unk1A == 0x3E) ? (char*)followTarget : nullptr;
+                        char* actorCast = (followTarget->formType == 0x3E) ? (char*)followTarget : nullptr;
                         if (actorCast && (char*)followTarget != g_pPlayer && activePackage->packData.packType == 2)
                             this->CreateFollowforEscort(subjectActor, this->currentPackage.package);
                     }

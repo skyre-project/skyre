@@ -24,7 +24,7 @@ namespace {
 // Struct_140a1bc70_valueBits: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140a1bc70_valueBits {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a1bc70_valueBits) == 0x10, "Struct_140a1bc70_valueBits layout");
 }
@@ -112,10 +112,10 @@ extern "C" unsigned long long* sub_140a1bc70(unsigned long long* out /* src: GUE
     void* policy = ((BSScript__IVirtualMachine*)vm)->GetObjectHandlePolicy1();  // src: GUESS (low) (bind policy from vm); class: RECORDED (receiver seen in the original game)
     void* typeInfo = (void*)((BSScript__IObjectHandlePolicy*)policy)->GetHandleForObject(0x3D, (void*)key);  // src: GUESS (low) (type lookup result); class: RECORDED (receiver seen in the original game)
 
-    bool found = ((BSScript__IVirtualMachine*)vm)->FindBoundObject((uint64_t)typeInfo, (const char*)(*(unsigned long long*)&((Struct_140a1bc70_valueBits*)valueBits)->unk08), (void*)&boundObj);  // class: RECORDED (receiver seen in the original game)
+    bool found = ((BSScript__IVirtualMachine*)vm)->FindBoundObject((uint64_t)typeInfo, (const char*)(*(unsigned long long*)&((Struct_140a1bc70_valueBits*)valueBits)->name), (void*)&boundObj);  // class: RECORDED (receiver seen in the original game)
 
     if (!found) {
-        if (!((BSScript__IVirtualMachine*)vm)->CreateObject2((void*)&((Struct_140a1bc70_valueBits*)valueBits)->unk08, (void*)&boundObj)) {  // class: RECORDED (receiver seen in the original game)
+        if (!((BSScript__IVirtualMachine*)vm)->CreateObject2((void*)&((Struct_140a1bc70_valueBits*)valueBits)->name, (void*)&boundObj)) {  // class: RECORDED (receiver seen in the original game)
             goto LABEL_26;
         }
         if (!boundObj) {

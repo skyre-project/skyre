@@ -6,7 +6,7 @@ namespace {
 // Struct_140603420_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140603420_data {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char innerList[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140603420_data) == 0x28, "Struct_140603420_data layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_140603420_entry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140603420_entry {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x24];
 };
 static_assert(sizeof(Struct_140603420_entry) == 0x38, "Struct_140603420_entry layout");
@@ -28,15 +28,15 @@ extern "C" void sub_140603420(clib::BSTArray<void>* container /* src: GUESS (med
     unsigned* countPtr = &container->size;  // src: GUESS (medium) entry count at +0x10
     if (container->data) {
         if (*countPtr) {
-            Struct_140603420_entry* entry = (Struct_140603420_entry*)((Struct_140603420_data*)container->data)->unk20;  // src: GUESS (medium) first entry at +0x20
+            Struct_140603420_entry* entry = (Struct_140603420_entry*)((Struct_140603420_data*)container->data)->innerList;  // src: GUESS (medium) first entry at +0x20
             unsigned remaining = *countPtr;  // src: GUESS (high) loop counter
             do {
                 if (*(void**)entry) {
                     // sub_140ce0ed0 is BSTArrayBase::FreeBuffer (known name, comment only)
                     BSTArrayHeapAllocator_Deallocate(entry);
-                    entry->unk10 = 0;
+                    entry->count = 0;
                 }
-                BSTArrayBase_dtor_e0ca0(&entry->unk10);
+                BSTArrayBase_dtor_e0ca0(&entry->count);
                 BSTArrayHeapAllocator_dtor(entry);
                 ++entry;
                 --remaining;

@@ -8,8 +8,8 @@ namespace {
 struct Struct_141392d20_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x20];
-    unsigned char unk28[0x38];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+    unsigned char operation[0x38];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char sharedOwner[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141392d20_a1) == 0x68, "Struct_141392d20_a1 layout");
 }
@@ -20,8 +20,8 @@ extern "C" char DAT_141afd3e0[];
 
 extern "C" void* sub_141392d20(Struct_141392d20_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
     try {
-        std_shared_ptr_dtor_84e80((void**)&self->unk60);
-        bnet_Operation_dtor_03f90((void**)&self->unk28);
+        std_shared_ptr_dtor_84e80((void**)&self->sharedOwner);
+        bnet_Operation_dtor_03f90((void**)&self->operation);
     } catch (...) {
         throw;
     }

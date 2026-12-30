@@ -13,7 +13,7 @@ namespace {
 // Struct_140b00220_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b00220_a3 {
     unsigned char _pad_0[0x42];
-    unsigned char unk42;  // 42
+    unsigned char cloneState;  // 42  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b00220_a3) == 0x43, "Struct_140b00220_a3 layout");
 }
@@ -24,7 +24,7 @@ struct Struct_140b00220_ent {
     unsigned char _pad_0[0x4D];
     unsigned char unk4D;  // 4D
     unsigned char _pad_4E[0x1A];
-    int unk68;  // 68
+    int redirectIndex;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x1D];
     unsigned char unk89;  // 89
     unsigned char _pad_8A[0x2];
@@ -42,13 +42,13 @@ extern "C" long long sub_140b00220(hkbTransitionEffect* effect /* src: GUESS (me
         mode = (signed char)result;
     } else {
         char* key = (char*)generatorTemplate;
-        if (generatorTemplate->unk42 == 2)
+        if (generatorTemplate->cloneState == 2)
             key = hkbBehaviorGraph_getNodeClone_ce660((char*)graph, (char*)generatorTemplate);
         int idx = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(graph->activeNodeTemplateToIndexMap.unk00, (unsigned long long)key, 0);
         char* base = *(char**)graph->activeNodes;
         Struct_140b00220_ent* ent = (Struct_140b00220_ent*)&((Struct_140acbb50_unk00_el*)base)[(long long)idx];
         if (ent->unk89)
-            ent = (Struct_140b00220_ent*)&((Struct_140acbb50_unk00_el*)base)[(long long)ent->unk68];
+            ent = (Struct_140b00220_ent*)&((Struct_140acbb50_unk00_el*)base)[(long long)ent->redirectIndex];
         mode = 3;
         result = 1;
         if (ent->unk4D)

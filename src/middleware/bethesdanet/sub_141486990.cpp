@@ -14,9 +14,9 @@ namespace {
 // Struct_141486990_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141486990_self {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long errorCode;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x1088];
-    Struct_141486990_unk1098* unk1098;  // 1098
+    Struct_141486990_unk1098* response;  // 1098  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141486990_self) == 0x10A0, "Struct_141486990_self layout");
 }
@@ -30,10 +30,10 @@ extern "C" void (*DAT_143356370)(void*);
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_141486990(Struct_141486990_self* self /* src: GUESS (medium) */, long long error /* src: GUESS (medium) */, long long text /* src: GUESS (medium) */) {
     void* textBuf[68];
-    if (self->unk08 == 0) {
-        if (self->unk1098 != 0) {
+    if (self->errorCode == 0) {
+        if (self->response != 0) {
             FixedString_ctor_90280(textBuf, text);
-            FixedString_assign_79d10((self->unk1098)->unk90, textBuf);
+            FixedString_assign_79d10((self->response)->unk90, textBuf);
             if (textBuf[0]) {
                 if (g_bnet_ModDetails_dtor_pItem) {
                     void (*f)(void*) = g_bnet_ModDetails_dtor_ptr;

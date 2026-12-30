@@ -38,7 +38,7 @@ namespace {
 // Struct_1407deaa0_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407deaa0_m {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char arrayBase[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407deaa0_m) == 0x18, "Struct_1407deaa0_m layout");
 }
@@ -47,9 +47,9 @@ namespace {
 // Struct_1407deaa0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407deaa0_self {
     unsigned char _pad_0[0x1E0];
-    unsigned int unk1E0;  // 1E0
+    unsigned int width;  // 1E0  src: GUESS (low) (field of BarrierProjectile)
     unsigned char _pad_1E4[0x4];
-    unsigned char unk1E8[0x8];  // 1E8  src: SHAPE (embedded object: address only)
+    unsigned char collisionData[0x8];  // 1E8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BarrierProjectile)
 };
 static_assert(sizeof(Struct_1407deaa0_self) == 0x1F0, "Struct_1407deaa0_self layout");
 }
@@ -432,13 +432,13 @@ Projectile* BarrierProjectile::Construct_1407deaa0() {
     (*(void**)((char*)(self) + 0x30)) = BarrierProjectile_vftable_BSTEventSink;
     (*(void**)((char*)(self) + 0x38)) = BarrierProjectile_vftable_IAnimationGraphManagerHolder;
     // +0x1e0 lies past the Projectile layout, so it is written by offset
-    ((Struct_1407deaa0_self*)self)->unk1E0 = 0;
-    Struct_1407deaa0_m* m = (Struct_1407deaa0_m*)((Struct_1407deaa0_self*)self)->unk1E8;  // src: GUESS (low)
+    ((Struct_1407deaa0_self*)self)->width = 0;
+    Struct_1407deaa0_m* m = (Struct_1407deaa0_m*)((Struct_1407deaa0_self*)self)->collisionData;  // src: GUESS (low)
     try {
         BSTArrayHeapAllocator_ctor((char*)m);
     } catch (...) { throw; }
     try {
-        BSTArrayBase_ctor((char*)&m->unk10);
+        BSTArrayBase_ctor((char*)&m->arrayBase);
     } catch (...) { throw; }
     self->formType = 0x45;
     return self;

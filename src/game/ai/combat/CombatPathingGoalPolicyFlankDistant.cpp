@@ -9,7 +9,7 @@ namespace {
 // Struct_14089d930_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14089d930_threadData {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_14089d930_threadData) == 0x2A10, "Struct_14089d930_threadData layout");
@@ -39,7 +39,7 @@ int CombatPathingGoalPolicyFlankDistant::GetClassType() {
         unsigned tlsSlot = g_tls_index;  // src: GUESS (medium) per-thread slot index
         ModuleTlsBlock** tlsBlocks = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS array base
         Struct_14089d930_threadData* threadData = (Struct_14089d930_threadData*)tlsBlocks[tlsSlot];  // src: GUESS (low) per-thread data block
-        if (CombatPathingGoalPolicyFlankDistant_GetClassType_guard <= threadData->unk2A08)
+        if (CombatPathingGoalPolicyFlankDistant_GetClassType_guard <= threadData->initThreadEpoch)
             return CombatPathingGoalPolicyFlankDistant_GetClassType_static_int;
         crt_Init_thread_header(&CombatPathingGoalPolicyFlankDistant_GetClassType_guard);
         if (CombatPathingGoalPolicyFlankDistant_GetClassType_guard != -1)

@@ -8,8 +8,8 @@ namespace {
 // Struct_140383e40_base_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140383e40_base_3 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    void* unk18;                        // 18
+    unsigned char name[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* heldRef;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140383e40_base_3) == 0x20, "Struct_140383e40_base_3 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140383e40_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140383e40_base_2 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* sharedRef;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140383e40_base_2) == 0x10, "Struct_140383e40_base_2 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140383e40_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140383e40_refObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140383e40_refObj) == 0x10, "Struct_140383e40_refObj layout");
@@ -37,7 +37,7 @@ namespace {
 // Struct_140383e40_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140383e40_base {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* sharedRef;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140383e40_base) == 0x10, "Struct_140383e40_base layout");
 }
@@ -49,10 +49,10 @@ extern "C" void BSScript_IForEachScriptObjectFunctor_dtor(void* self /* src: GUE
 
 extern "C" void sub_140383e40(Struct_140383e40_base* self /* src: GUESS (high) */) {
     Struct_140383e40_base_2* base = (Struct_140383e40_base_2*)self;  // src: GUESS (medium) byte view for field offsets
-    BSScript_Object_ReleaseHeld(&((Struct_140383e40_base_3*)base)->unk18);  // releases the sub-object at +0x18
-    BSFixedString_Release(((Struct_140383e40_base_3*)base)->unk10);  // BSFixedString::Release on +0x10
-    Struct_140383e40_refObj* refObj = (Struct_140383e40_refObj*)base->unk08;  // src: GUESS (low) refcounted object at +0x8
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)  // last reference: destroy
+    BSScript_Object_ReleaseHeld(&((Struct_140383e40_base_3*)base)->heldRef);  // releases the sub-object at +0x18
+    BSFixedString_Release(((Struct_140383e40_base_3*)base)->name);  // BSFixedString::Release on +0x10
+    Struct_140383e40_refObj* refObj = (Struct_140383e40_refObj*)base->sharedRef;  // src: GUESS (low) refcounted object at +0x8
+    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)  // last reference: destroy
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
     return BSScript_IForEachScriptObjectFunctor_dtor(self);  // tail-call base teardown
 }

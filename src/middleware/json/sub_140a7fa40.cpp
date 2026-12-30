@@ -5,10 +5,10 @@ namespace {
 // Struct_140a7fa40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a7fa40_self {
     unsigned char _pad_0[0x90];
-    void* unk90;                        // 90
-    unsigned long long unk98;           // 98
+    void* lastValue;                        // 90  src: GUESS (medium)
+    unsigned long long commentsBefore;           // 98  src: GUESS (medium)
     unsigned char _pad_A0[0x28];
-    char unkC8;  // C8
+    char collectComments;  // C8  src: GUESS (medium)
     unsigned char _pad_C9[0x7];
 };
 static_assert(sizeof(Struct_140a7fa40_self) == 0xD0, "Struct_140a7fa40_self layout");
@@ -50,22 +50,22 @@ struct JStr {
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" u64* sub_140a7fa40(Struct_140a7fa40_self* self, const char* begin /* src: GUESS (medium) */, u64 end /* src: GUESS (medium) */, int placement /* src: GUESS (medium) */) {
     JStr s;
-    if (!self->unkC8)
+    if (!self->collectComments)
         _wassert(L"collectComments_", L"e:\\skyrim10\\sdk10\\jsoncpp\\src\\lib_json\\jsoncpp.cpp", 0x5E3);
     Json_Reader_normalizeEOL(&s, begin, end);
     u64* result;
     if (placement == 1) {
-        if (!self->unk90)
+        if (!self->lastValue)
             _wassert(L"lastValue_ != 0", L"e:\\skyrim10\\sdk10\\jsoncpp\\src\\lib_json\\jsoncpp.cpp", 0x5E6);
         const char* text = (const char*)&s;
         if (s.cap >= 0x10)
             text = s.u.p;
-        result = Json_Value_setComment(self->unk90, text, s.size, 1);
+        result = Json_Value_setComment(self->lastValue, text, s.size, 1);
     } else {
         const char* commentText = (const char*)&s;
         if (s.cap >= 0x10)
             commentText = s.u.p;
-        result = std_string_append_14530(&self->unk98, commentText, s.size);
+        result = std_string_append_14530(&self->commentsBefore, commentText, s.size);
     }
     return result;
 }

@@ -21,8 +21,8 @@ namespace {
 // Struct_14035de50_effectBase: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14035de50_effectBase {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* artObject;                        // 20  src: GUESS (medium)
+    void* effectShader;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14035de50_effectBase) == 0x30, "Struct_14035de50_effectBase layout");
 }
@@ -31,9 +31,9 @@ namespace {
 // Struct_14035de50_effectRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14035de50_effectRef {
     unsigned char _pad_0[0x98];
-    void* unk98;  // 98
+    void* effectShader;  // 98  src: GUESS (medium)
     unsigned char _pad_A0[0x50];
-    void* unkF0;  // F0
+    void* artObject;  // F0  src: GUESS (medium)
     unsigned char _pad_F8[0x28];
     void* effectBase;  // 120  src: GUESS (low)
 };
@@ -60,8 +60,8 @@ extern "C" bool sub_14035de50(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
 
     TESObjectREFR* target = (TESObjectREFR*)(apRefObject ? ((char*)apRefObject) : g_pPlayer);  // src: GUESS (high)
     Struct_14035de50_effectBase* effectBase = (Struct_14035de50_effectBase*)peffect->effectBase;  // src: GUESS (medium)
-    BGSArtObject* effectA = (BGSArtObject*)(effectBase ? *(char**)&effectBase->unk20 : *(char**)&peffect->unkF0);  // src: GUESS (low)
-    Opaque_14035de50_effectB* effectB = (Opaque_14035de50_effectB*)(effectBase ? *(char**)&effectBase->unk28 : *(char**)&peffect->unk98);  // src: GUESS (low)
+    BGSArtObject* effectA = (BGSArtObject*)(effectBase ? *(char**)&effectBase->artObject : *(char**)&peffect->artObject);  // src: GUESS (low)
+    Opaque_14035de50_effectB* effectB = (Opaque_14035de50_effectB*)(effectBase ? *(char**)&effectBase->effectShader : *(char**)&peffect->effectShader);  // src: GUESS (low)
 
     // remove both effect slots when present
     if (effectA)

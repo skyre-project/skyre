@@ -7,7 +7,7 @@ namespace {
 struct Struct_140ffff40_slot {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ffff40_slot) == 0x10, "Struct_140ffff40_slot layout");
 }
@@ -17,7 +17,7 @@ namespace {
 struct Struct_140ffff40_src {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ffff40_src) == 0x10, "Struct_140ffff40_src layout");
 }
@@ -42,7 +42,7 @@ extern "C" bool sub_140ffff40(clib::BSTArray<void>* self /* src: GUESS (high) */
         // 16-byte element slot at the index just allocated; copy the header dword and the trailing pointer field
         Struct_140ffff40_slot* slot = (Struct_140ffff40_slot*)((char*)self->data + ((unsigned long long)idx << 4));  // src: GUESS (medium)
         slot->unk00 = src->unk00;
-        BSFixedString_ctor_b1040(&slot->unk08, &src->unk08);
+        BSFixedString_ctor_b1040(&slot->name, &src->name);
     }
     return inserted;  // src: GUESS (low)
 }

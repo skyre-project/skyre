@@ -36,8 +36,8 @@ namespace {
 // Struct_14063b950_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14063b950_self {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* staticHeap;                        // 20  src: GUESS (medium)
+    void* defaultHeap;                        // 28  src: GUESS (medium)
     void* unk30;                        // 30
     unsigned char _pad_38[0x310];
     void* unk348;  // 348
@@ -372,7 +372,7 @@ static_assert(sizeof(Struct_1415c21e0_DAT_14369ad58) == 0x10, "Struct_1415c21e0_
 namespace {
 // Struct_1415e34c0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e34c0_slot {
-    void* unk00;  // 00
+    void* holder;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e34c0_slot) == 0x8, "Struct_1415e34c0_slot layout");
 }
@@ -383,7 +383,7 @@ namespace {
 struct Struct_1415e34c0_obj {
     void* memBlock;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* texture;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e34c0_obj) == 0x18, "Struct_1415e34c0_obj layout");
 }
@@ -438,10 +438,10 @@ void* MemoryManager::SpecifyMemoryLayout() {
     *(void**)&self_->heaps = MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x18, 0, 0);
 
     SLOT(0) = new HeapA(0x80000000, 0x5500000, str_DefaultHeap);
-    ((Struct_14063b950_self*)self)->unk28 = SLOT(0);
+    ((Struct_14063b950_self*)self)->defaultHeap = SLOT(0);
 
     SLOT(1) = new HeapB(0x200000, str_StaticHeap);
-    ((Struct_14063b950_self*)self)->unk20 = SLOT(1);
+    ((Struct_14063b950_self*)self)->staticHeap = SLOT(1);
     ((Struct_14063b950_self*)self)->unk348 = SLOT(1);
     ((Struct_14063b950_self*)self)->unk30 = SLOT(1);
 
@@ -1179,17 +1179,17 @@ void MemoryManager::ShutdownGlobalObjects() {
     unsigned int n = (*(unsigned int*)&g_MemoryManager_Shutdown_bb9b0_count);  // src: GUESS (medium)
     for (unsigned int i = 0; i < n; ++i) {  // src: GUESS (high)
         Struct_1415e34c0_slot* slot = (Struct_1415e34c0_slot*)&slots[i];  // src: GUESS (medium)
-        Struct_1415e34c0_obj* obj = (Struct_1415e34c0_obj*)slot->unk00;  // src: GUESS (medium)
+        Struct_1415e34c0_obj* obj = (Struct_1415e34c0_obj*)slot->holder;  // src: GUESS (medium)
         if (obj) {
             Opaque_1415e34c0_memBlock* memBlock = (Opaque_1415e34c0_memBlock*)obj->memBlock;  // src: GUESS (low)
             if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
                 (*(MemoryManager*)&MemoryManager_Instance_cbuffer).OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
             (*(MemoryManager*)&MemoryManager_Instance_cbuffer).Deallocate(memBlock, false);  // Deallocate
-            ((void (*)(void* slot /* src: GUESS (medium) */))ReleaseMenuTexture)(&obj->unk10);
+            ((void (*)(void* slot /* src: GUESS (medium) */))ReleaseMenuTexture)(&obj->texture);
             ((void (*)(void* block, unsigned long long size))operator_delete_sized)(obj, 0x18);  // retail frees (p, size); this was sub_1415a743c() with no arguments
             n = (*(unsigned int*)&g_MemoryManager_Shutdown_bb9b0_count);
         }
-        slot->unk00 = 0;
+        slot->holder = 0;
     }
     (*(unsigned int*)&g_MemoryManager_Shutdown_bb9b0_count) = 0;
 }

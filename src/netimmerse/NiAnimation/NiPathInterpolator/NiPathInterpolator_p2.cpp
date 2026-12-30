@@ -28,7 +28,7 @@ namespace {
 // Struct_140f66f50_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f66f50_this {
     unsigned char _pad_0[0x298];
-    char* unk298;  // 298
+    char* inputStream;  // 298  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f66f50_this) == 0x2A0, "Struct_140f66f50_this layout");
 }
@@ -73,9 +73,9 @@ namespace {
 // Struct_140f66f50_subObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f66f50_subObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* readFn;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f66f50_subObj) == 0x18, "Struct_140f66f50_subObj layout");
 }
@@ -549,10 +549,10 @@ float NiPathInterpolator::PathSpeed(int firstKey /* src: GUESS (low) */, int sec
 // sub_140f66f50: call sub-object fn ptr at +0x10 (count 4, flag 1), accumulate result into +8, return/store out value
 unsigned int NiPathInterpolator::ReadUInt32FromStream(unsigned int* outValue /* src: GUESS (medium) */) {
     SKD_FN(140f66f50);
-    Struct_140f66f50_subObj* subObj = (Struct_140f66f50_subObj*)((Struct_140f66f50_this*)this)->unk298;  // src: GUESS (medium)
+    Struct_140f66f50_subObj* subObj = (Struct_140f66f50_subObj*)((Struct_140f66f50_this*)this)->inputStream;  // src: GUESS (medium)
     int count = 4;  // src: GUESS (medium)
     unsigned int value;  // src: GUESS (medium)
-    subObj->unk08 += (((int (*)(void*, unsigned int*, int, int*, int))subObj->unk10))(subObj, &value, 4, &count, 1);
+    subObj->position += (((int (*)(void*, unsigned int*, int, int*, int))subObj->readFn))(subObj, &value, 4, &count, 1);
     *outValue = value;
     return value;  // src: GUESS (low)
 }

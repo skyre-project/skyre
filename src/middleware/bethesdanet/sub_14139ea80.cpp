@@ -6,8 +6,8 @@ namespace {
 // Struct_14139ea80_rbx: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14139ea80_rbx {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* entriesEnd;                        // 08  src: GUESS (medium)
+    void* capacityEnd;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x70];
 };
 static_assert(sizeof(Struct_14139ea80_rbx) == 0x88, "Struct_14139ea80_rbx layout");
@@ -17,7 +17,7 @@ namespace {
 // Struct_14139ea80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14139ea80_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entriesBegin[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14139ea80_a1) == 0x10, "Struct_14139ea80_a1 layout");
 }
@@ -28,7 +28,7 @@ extern "C" void* sub_14139ea80(Struct_14139ea80_a1* self /* src: GUESS (medium) 
     if (self == end) return end;
     char* base = (char*)self;
     try {
-        Struct_14139ea80_rbx* rbx = (Struct_14139ea80_rbx*)&self->unk08;
+        Struct_14139ea80_rbx* rbx = (Struct_14139ea80_rbx*)&self->entriesBegin;
         do {
             base = (char*)rbx - 8;
             if (base != 0 && *(void**)rbx != 0) {
@@ -37,8 +37,8 @@ extern "C" void* sub_14139ea80(Struct_14139ea80_a1* self /* src: GUESS (medium) 
                         ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(*(void**)rbx);
                 }
                 *(void**)rbx = 0;
-                rbx->unk08 = 0;
-                rbx->unk10 = 0;
+                rbx->entriesEnd = 0;
+                rbx->capacityEnd = 0;
             }
             ++rbx;
             base = (char*)rbx - 8;

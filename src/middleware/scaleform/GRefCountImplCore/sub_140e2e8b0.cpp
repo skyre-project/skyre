@@ -20,9 +20,9 @@ static_assert(sizeof(Struct_140e2e8b0_p) == 0x20, "Struct_140e2e8b0_p layout");
 namespace {
 // Struct_140e2e8b0_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e2e8b0_r {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* entries;                        // 00  src: GUESS (low)
+    void* count;                        // 08  src: GUESS (low)
+    void* capacity;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e2e8b0_r) == 0x18, "Struct_140e2e8b0_r layout");
 }
@@ -39,9 +39,9 @@ extern "C" void* sub_140e2e8b0(GFxFontLib* fontLib /* src: GUESS (medium) */) {
     GMemoryHeap* mm = GMemory_pGlobalHeap;
     Struct_140e2e8b0_r* r = (Struct_140e2e8b0_r*)mm->vtbl->Alloc_A(mm, 0x18, 0);
     if (r) {
-        r->unk00 = 0;
-        r->unk08 = 0;
-        r->unk10 = 0;
+        r->entries = 0;
+        r->count = 0;
+        r->capacity = 0;
         p->pImpl = r;
     } else {
         p->pImpl = 0;

@@ -4,9 +4,9 @@
 namespace {
 // Struct_14053d070_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14053d070_slot {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14053d070_slot) == 0x18, "Struct_14053d070_slot layout");
@@ -20,11 +20,11 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" void* sub_14053d070(Struct_14053d070_slot* self /* src: GUESS (medium) */, char freeFlag /* src: GUESS (medium) */) {
     try {
         Struct_14053d070_slot* slot = self;  // src: GUESS (medium)
-        if (slot->unk00) {
+        if (slot->entries) {
             BSTArrayHeapAllocator_Deallocate(slot);
-            self->unk10 = 0;
+            self->count = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk10);
+        BSTArrayBase_dtor_e0ca0(&self->count);
         BSTArrayHeapAllocator_dtor(self);
         // Bit 1 of the flag requests freeing the 0x18-byte object.
         if ((freeFlag & 1) != 0)

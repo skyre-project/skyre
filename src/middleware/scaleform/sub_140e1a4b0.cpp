@@ -5,11 +5,11 @@ namespace {
 // Struct_140e1a4b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e1a4b0_a1 {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* glyphBytes;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x4];
-    int unk5C;  // 5C
+    int glyphTableOffset;  // 5C  src: GUESS (medium)
     unsigned char _pad_60[0x24];
-    unsigned int unk84;  // 84
+    unsigned int nominalSize;  // 84  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e1a4b0_a1) == 0x88, "Struct_140e1a4b0_a1 layout");
 }
@@ -28,9 +28,9 @@ extern "C" float sub_140e1a4b0(Struct_140e1a4b0_a1* self, int glyphIndex /* src:
     Struct_140e1a4b0_a1* fontData = self;
     if (glyphIndex == -1)
         return 1024.0f;
-    unsigned idx = fontData->unk5C + 8 * glyphIndex + 4;
+    unsigned idx = fontData->glyphTableOffset + 8 * glyphIndex + 4;
     Rd r;
-    r.p = fontData->unk50;
+    r.p = fontData->glyphBytes;
     unsigned char* d = *(unsigned char**)r.p;
     unsigned v = (((unsigned)d[idx + 3] << 8 | d[idx + 2]) << 8 | d[idx + 1]) << 8 | d[idx];
     GFxGlyphPathIterator_GArrayUnsafeLH_POD_ReadBounds(&r, v);
@@ -40,5 +40,5 @@ extern "C" float sub_140e1a4b0(Struct_140e1a4b0_a1* self, int glyphIndex /* src:
         minY = 0;
     }
     float num = (float)((int)maxY - (int)minY) * 1024.0f;
-    return num / (float)fontData->unk84;
+    return num / (float)fontData->nominalSize;
 }

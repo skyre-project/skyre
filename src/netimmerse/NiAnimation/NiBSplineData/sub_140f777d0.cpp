@@ -7,7 +7,7 @@ namespace {
 // Struct_140f777d0_target_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f777d0_target_2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char writeFn[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f777d0_target_2) == 0x20, "Struct_140f777d0_target_2 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_140f777d0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f777d0_self {
     unsigned char _pad_0[0x2A0];
-    char* unk2A0;  // 2A0
+    char* outputStream;  // 2A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f777d0_self) == 0x2A8, "Struct_140f777d0_self layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_140f777d0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f777d0_target {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f777d0_target) == 0xC, "Struct_140f777d0_target layout");
 }
@@ -34,9 +34,9 @@ static_assert(sizeof(Struct_140f777d0_target) == 0xC, "Struct_140f777d0_target l
 struct Opaque_140f777d0_data;
 
 extern "C" int sub_140f777d0(NiBSplineData* self /* src: GUESS (low) */, Opaque_140f777d0_data* data /* src: GUESS (low) */, int count /* src: GUESS (low) */) {
-    Struct_140f777d0_target* target = (Struct_140f777d0_target*)((Struct_140f777d0_self*)self)->unk2A0;  // src: GUESS (medium) forwarding object held at +0x2a0
+    Struct_140f777d0_target* target = (Struct_140f777d0_target*)((Struct_140f777d0_self*)self)->outputStream;  // src: GUESS (medium) forwarding object held at +0x2a0
     int flags = 2;  // src: GUESS (low) in/out flag passed by pointer
-    int result = (*(int (**)(char*, void*, unsigned, int*, int))((Struct_140f777d0_target_2*)target)->unk18)((char*)target, data, count + count, &flags, 1);  // src: GUESS (medium) result
-    target->unk08 += result;  // accumulate result into target's counter
+    int result = (*(int (**)(char*, void*, unsigned, int*, int))((Struct_140f777d0_target_2*)target)->writeFn)((char*)target, data, count + count, &flags, 1);  // src: GUESS (medium) result
+    target->position += result;  // accumulate result into target's counter
     return result;
 }

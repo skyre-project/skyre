@@ -7,7 +7,7 @@ namespace {
 // Struct_1404ec6b0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ec6b0_next {
     unsigned char _pad_0[0x40];
-    long long unk40;  // 40
+    long long prevLink;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ec6b0_next) == 0x48, "Struct_1404ec6b0_next layout");
 }
@@ -16,8 +16,8 @@ namespace {
 // Struct_1404ec6b0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ec6b0_node {
     unsigned char _pad_0[0x40];
-    long long unk40;                    // 40
-    long long unk48;                    // 48
+    long long prevLink;                    // 40  src: GUESS (medium)
+    long long next;                    // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ec6b0_node) == 0x50, "Struct_1404ec6b0_node layout");
 }
@@ -41,14 +41,14 @@ extern "C" long long sub_1404ec6b0(NavMeshSearchFitSphere* self /* src: GUESS (h
         long long newHead;  // src: GUESS (medium) (new bucket head after pop)
         node = (Struct_1404ec6b0_node*)*slot;
         if (next) {
-            next->unk40 = (long long)slot;
+            next->prevLink = (long long)slot;
             newHead = *(long long*)(*slot + 0x48);
         } else {
             newHead = 0;
         }
         *slot = newHead;
-        node->unk40 = 0;
-        node->unk48 = 0;
+        node->prevLink = 0;
+        node->next = 0;
     }
 LABEL_9:
     self->lastSearchedNode = (long long)node;

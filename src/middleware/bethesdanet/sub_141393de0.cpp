@@ -5,16 +5,16 @@ namespace {
 // Struct_141393de0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141393de0_a1 {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long entryCount;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x10];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141393de0_a1) == 0x38, "Struct_141393de0_a1 layout");
 }
 extern "C" void sub_141393de0(Struct_141393de0_a1* callbacks /* src: GUESS (low) */) {
     unsigned long long i = 0;
-    if (callbacks->unk18) {
-        char* p = (char*)&callbacks->unk30;
+    if (callbacks->entryCount) {
+        char* p = (char*)&callbacks->entries;
         do {
             void (*f)(void*) = *(void (**)(void*))(p + 8);
             if (f)
@@ -22,6 +22,6 @@ extern "C" void sub_141393de0(Struct_141393de0_a1* callbacks /* src: GUESS (low)
             *(void**)p = 0;
             ++i;
             p += 0x20;
-        } while (i < callbacks->unk18);
+        } while (i < callbacks->entryCount);
     }
 }

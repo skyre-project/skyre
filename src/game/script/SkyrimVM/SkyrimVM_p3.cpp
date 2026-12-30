@@ -77,7 +77,7 @@ namespace {
 // Struct_1409d8e40_lockPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409d8e40_lockPtr {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char lockCount[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409d8e40_lockPtr) == 0x8, "Struct_1409d8e40_lockPtr layout");
 }
@@ -114,7 +114,7 @@ namespace {
 // Struct_1409daf60_lockWord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409daf60_lockWord {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char lockCount[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409daf60_lockWord) == 0x8, "Struct_1409daf60_lockWord layout");
 }
@@ -1554,12 +1554,12 @@ __int64 SkyrimVM::WaitRealTime(float timeoutSeconds /* src: GUESS (medium) */, u
     if (lockPtr) {
         _mm_lfence();
         if (*(volatile long*)lockPtr == (long)GetCurrentThreadId()) {
-            if (*(volatile long*)&lockPtr->unk04 == 1) {
+            if (*(volatile long*)&lockPtr->lockCount == 1) {
                 *(volatile long*)lockPtr = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lockPtr->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&lockPtr->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockPtr->unk04);
+                _InterlockedDecrement((volatile long*)&lockPtr->lockCount);
             }
         }
     }
@@ -2046,13 +2046,13 @@ __int64 SkyrimVM::IsFrozen() {
     if (lockWord) {
         _mm_lfence();
         if (*(volatile long*)lockWord == (long)GetCurrentThreadId()) {
-            if (*(volatile long*)&lockWord->unk04 == 1) {
+            if (*(volatile long*)&lockWord->lockCount == 1) {
                 *(volatile long*)lockWord = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lockWord->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&lockWord->lockCount, 0, 1);
                 return savedByte;  // src: GUESS (low)
             }
-            _InterlockedDecrement((volatile long*)&lockWord->unk04);
+            _InterlockedDecrement((volatile long*)&lockWord->lockCount);
         }
     }
     return savedByte;  // src: GUESS (low)

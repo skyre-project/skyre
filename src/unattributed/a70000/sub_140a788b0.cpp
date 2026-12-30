@@ -5,9 +5,9 @@ namespace {
 // Struct_140a788b0_container: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a788b0_container {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* entries;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int count;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140a788b0_container) == 0x30, "Struct_140a788b0_container layout");
@@ -17,12 +17,12 @@ extern "C" __declspec(dllimport) int _stricmp(const char*, const char*);
 
 extern "C" void* sub_140a788b0(Struct_140a788b0_container* container /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */) {
     unsigned int index = 0;  // src: GUESS (high)
-    if (container->unk28 == 0)
+    if (container->count == 0)
         return 0;
     do {
-        if (_stricmp(*((const char***)container->unk18)[(size_t)index], name) == 0)
-            return ((void**)container->unk18)[(size_t)index];
+        if (_stricmp(*((const char***)container->entries)[(size_t)index], name) == 0)
+            return ((void**)container->entries)[(size_t)index];
         index = index + 1;
-    } while (index < container->unk28);
+    } while (index < container->count);
     return 0;
 }

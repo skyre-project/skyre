@@ -10,7 +10,7 @@ struct Struct_140d59660_self {
     unsigned char _pad_0[0x80];
     unsigned char unk80[0x18];          // 80  src: SHAPE (embedded object: address only)
     unsigned char unk98[0x18];          // 98  src: SHAPE (embedded object: address only)
-    void* unkB0;                        // B0
+    void* childArray;                        // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d59660_self) == 0xB8, "Struct_140d59660_self layout");
 }
@@ -23,12 +23,12 @@ extern "C" void sub_140d59660(Struct_140d59660_self* self, GRefCountCollector_32
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)self, pool);
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk80, (char*)pool);
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk98, (char*)pool);
-    char** v = (char**)self->unkB0;
+    char** v = (char**)self->childArray;
     if (v) {
         unsigned long long n = (unsigned long long)v[1];
         if (n) {
             for (unsigned long long i = 0; i < n; ++i) {
-                char** arr = *(char***)(self->unkB0);
+                char** arr = *(char***)(self->childArray);
                 Struct_140d595a0* e = (Struct_140d595a0*)arr[i];
                 if (e) {
                     unsigned* rc = &e->refCountAndFlags;

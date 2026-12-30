@@ -12,7 +12,7 @@ struct TESForm;
 namespace {
 // Struct_1409ef1f0_qtype: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ef1f0_qtype {
-    void* unk00;  // 00
+    void* typeName;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ef1f0_qtype) == 0x8, "Struct_1409ef1f0_qtype layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_1409ef1f0_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ef1f0_out {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long elements;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ef1f0_out) == 0x10, "Struct_1409ef1f0_out layout");
 }
@@ -63,15 +63,15 @@ extern "C" char sub_1409ef1f0(_A0x025735f6__SingleRefAliasFunctionArguments* sel
         BGSBaseAlias* matched = 0;  // src: GUESS (medium)
         if (alias) {
             Struct_1409ef1f0_qtype* qtype = (Struct_1409ef1f0_qtype*)alias->QType();  // src: GUESS (medium)
-            if (qtype->unk00 == g_strRef)
+            if (qtype->typeName == g_strRef)
                 matched = aliasPtr;
         }
         unsigned long long variantBuf[6];  // src: GUESS (medium)
         BSScript_Object_GetPropertyValue(variantBuf, matched, self->propertyName);
-        BSScript_Variable_Assign((unsigned long long*)out->unk08, variantBuf);
+        BSScript_Variable_Assign((unsigned long long*)out->elements, variantBuf);
         BSScript_Variable_Cleanup(variantBuf);
     } else {
-        unsigned long long* dst = (unsigned long long*)out->unk08;  // src: GUESS (medium)
+        unsigned long long* dst = (unsigned long long*)out->elements;  // src: GUESS (medium)
         Opaque_1409ef1f0_src* src = (Opaque_1409ef1f0_src*)BSScript_GetNoneVariable();  // src: GUESS (medium)
         BSScript_Variable_Assign(dst, src);
     }

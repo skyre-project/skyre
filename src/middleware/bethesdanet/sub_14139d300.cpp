@@ -9,8 +9,8 @@ namespace {
 // Struct_14139d300_c2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14139d300_c2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
+    unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14139d300_c2) == 0x10, "Struct_14139d300_c2 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_14139d300_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14139d300_ctrl {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int useCount;                          // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14139d300_ctrl) == 0xC, "Struct_14139d300_ctrl layout");
 }
@@ -92,7 +92,7 @@ extern "C" void* sub_14139d300(void** self /* src: GUESS (medium) */, void** pai
     void* sp[2] = {0, 0};
     Struct_14139d300_ctrl* ctrl = (Struct_14139d300_ctrl*)pair[1];
     if (ctrl) {
-        _InterlockedIncrement((volatile long*)&ctrl->unk08);
+        _InterlockedIncrement((volatile long*)&ctrl->useCount);
         ctrl = (Struct_14139d300_ctrl*)pair[1];
     }
     sp[0] = *pair;
@@ -101,9 +101,9 @@ extern "C" void* sub_14139d300(void** self /* src: GUESS (medium) */, void** pai
     EH(sub_1413d4070(self));
     Struct_14139d300_c2* c2 = (Struct_14139d300_c2*)pair[1];
     if (c2) {
-        if (_InterlockedExchangeAdd((volatile long*)&c2->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&c2->useCount, -1) == 1) {
             EH((**(void (***)(void*))c2)(c2));
-            if (_InterlockedExchangeAdd((volatile long*)&c2->unk0C, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&c2->weakCount, -1) == 1)
                 EH((*(void (**)(void*))(*(char**)c2 + 8))(c2));
         }
     }

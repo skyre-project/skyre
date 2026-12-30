@@ -12,7 +12,7 @@ namespace {
 // Struct_140d63a60_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d63a60_v16 {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d63a60_v16) == 0xA0, "Struct_140d63a60_v16 layout");
 }
@@ -21,9 +21,9 @@ namespace {
 // Struct_140d63a60_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d63a60_v14 {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* movieRoot;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x210];
-    void* unk330;  // 330
+    void* hitAreaHandle;  // 330  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d63a60_v14) == 0x338, "Struct_140d63a60_v14 layout");
 }
@@ -100,12 +100,12 @@ extern "C" __int64 sub_140d63a60(GFxSprite* self) {
         do {
             unsigned __int64 lastOffset = 8 * (unsigned __int64)result;
             Struct_140d63a60_v14* hitAreaSprite = (Struct_140d63a60_v14*)*(char**)(lastOffset + (char*)self->pRoot->SpritesWithHitArea);
-            char* unk330 = (char*)hitAreaSprite->unk330;
+            char* unk330 = (char*)hitAreaSprite->hitAreaHandle;
             char* hitAreaTarget = 0;
             if (unk330) {
-                Struct_140d63a60_v16* character = (Struct_140d63a60_v16*)GFxCharacterHandle_ResolveCharacter(unk330, (char*)hitAreaSprite->unk118);
+                Struct_140d63a60_v16* character = (Struct_140d63a60_v16*)GFxCharacterHandle_ResolveCharacter(unk330, (char*)hitAreaSprite->movieRoot);
                 if (character)
-                    hitAreaTarget = (char*)GASObjectInterface_ToSprite_14810((void**)&character->unk98);
+                    hitAreaTarget = (char*)GASObjectInterface_ToSprite_14810((void**)&character->objectInterface);
             }
             if ((char*)self == hitAreaTarget)
                 GFxSprite_SetHitArea(*(char**)(lastOffset + (char*)self->pRoot->SpritesWithHitArea), (char*)self);

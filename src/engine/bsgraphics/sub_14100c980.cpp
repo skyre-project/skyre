@@ -10,7 +10,7 @@ namespace {
 // Struct_14100c980_DAT_1420cff48: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14100c980_DAT_1420cff48 {
     unsigned char _pad_0[0x48];
-    unsigned long long unk48;  // 48
+    unsigned long long vertexDescMask;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100c980_DAT_1420cff48) == 0x50, "Struct_14100c980_DAT_1420cff48 layout");
 }
@@ -19,9 +19,9 @@ namespace {
 // Struct_14100c980_shaderBlob: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100c980_shaderBlob {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int byteCodeLength;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x54];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char byteCode[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100c980_shaderBlob) == 0x70, "Struct_14100c980_shaderBlob layout");
 }
@@ -35,7 +35,7 @@ struct Opaque_14100c980_vertexData;
 namespace {
 // Struct_14100c980_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14100c980_entry {
-    unsigned long long unk00;  // 00
+    unsigned long long key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -136,12 +136,12 @@ extern "C" void sub_14100c980(__int64 bufferAllocator /* src: GUESS (low) */, co
             BSGraphics_pDevice,
             desc,
             4,
-            &shaderBlob->unk68,
-            shaderBlob->unk10,
+            &shaderBlob->byteCode,
+            shaderBlob->byteCodeLength,
             &g_BSGraphics_Renderer_data_4);
     }
 
-    unsigned long long key = ((Struct_14100c980_DAT_1420cff48*)BSGraphics_pDefaultContext)->unk48 & g_BSGraphics_SetupRenderPass_qword;  // src: GUESS (medium) layout cache key
+    unsigned long long key = ((Struct_14100c980_DAT_1420cff48*)BSGraphics_pDefaultContext)->vertexDescMask & g_BSGraphics_SetupRenderPass_qword;  // src: GUESS (medium) layout cache key
     unsigned int hash;
     BSCRC32_CRC_8Bytes(&hash, key);
 
@@ -150,7 +150,7 @@ extern "C" void sub_14100c980(__int64 bufferAllocator /* src: GUESS (low) */, co
         Struct_14100c980_entry* entry = &((Struct_14100c980_entry*)table)[(hash & (g_BSGraphics_Renderer_int_5 - 1))];  // src: GUESS (medium) bucket entry
         if (entry->next) {
             Opaque_14100c980_sentinel* sentinel = (Opaque_14100c980_sentinel*)g_BSGraphics_Renderer_pScatterEntry;  // src: GUESS (medium) end-of-chain marker
-            while (entry->unk00 != key) {
+            while (entry->key != key) {
                 entry = (Struct_14100c980_entry*)entry->next;
                 if ((void*)entry == sentinel)
                     goto insert_entry;

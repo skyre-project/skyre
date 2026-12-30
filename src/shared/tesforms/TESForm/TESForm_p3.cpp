@@ -35,8 +35,8 @@ namespace {
 // Struct_1401e3350_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401e3350_entries {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // +08
-    long long unk10;  // 10
+    unsigned char payload[0x8];  // +08  src: GUESS (low)
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401e3350_entries) == 0x18, "Struct_1401e3350_entries layout");
 }
@@ -448,9 +448,9 @@ void* TESForm::Destruct() {
                     if (count != 0) {
                         do {
                             --count;
-                            if (entries->unk10 != 0) {
-                                BSTScatterTableKernel_NoOpFunctor_e7cd0(entries, (void*)&entries->unk08[0]);
-                                entries->unk10 = 0;
+                            if (entries->next != 0) {
+                                BSTScatterTableKernel_NoOpFunctor_e7cd0(entries, (void*)&entries->payload[0]);
+                                entries->next = 0;
                                 BSFixedString_Release(entries);
                             }
                             ++entries;

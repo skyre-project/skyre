@@ -17,9 +17,9 @@ namespace {
 // Struct_1409af970_loader: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409af970_loader {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char handlePolicy[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char lock[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char callbackTable[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409af970_loader) == 0x28, "Struct_1409af970_loader layout");
 }
@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_1409af970_loader) == 0x28, "Struct_1409af970_loader 
 namespace {
 // Struct_1409af970_okOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409af970_okOut {
-    unsigned char unk00;  // 00
+    unsigned char isLoaded;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_1409af970_okOut) == 0x8, "Struct_1409af970_okOut layout");
@@ -118,7 +118,7 @@ struct SmartPtr {
 }  // namespace
 
 extern "C" uint8_t sub_1409af970(Struct_1409af970_loader* loader /* src: GUESS (medium) */, BSScript__IHandleReaderWriter* ctx /* src: GUESS (low) */, BSMemStorage* stream /* src: GUESS (medium) */, Struct_1409af970_okOut* okOut /* src: GUESS (medium) */) {
-    LockGuard guard(reinterpret_cast<volatile unsigned long*>((char*)&loader->unk10));
+    LockGuard guard(reinterpret_cast<volatile unsigned long*>((char*)&loader->lock));
     uint32_t idx = 0;  // src: GUESS (high)
     volatile uint32_t count = 0;  // src: GUESS (medium)
     uint32_t rawCount = 0;  // src: GUESS (medium)
@@ -137,7 +137,7 @@ extern "C" uint8_t sub_1409af970(Struct_1409af970_loader* loader /* src: GUESS (
             if (!ok)
                 break;
             unsigned char flag = 0;  // src: GUESS (low)
-            AnimCallbackObj* obj = new AnimCallbackObj((*(uint64_t*)&loader->unk08));  // src: GUESS (medium)
+            AnimCallbackObj* obj = new AnimCallbackObj((*(uint64_t*)&loader->handlePolicy));  // src: GUESS (medium)
             if (obj != cur) {
                 AnimCallbackObj* old = cur;  // src: GUESS (medium)
                 if (obj)
@@ -159,10 +159,10 @@ extern "C" uint8_t sub_1409af970(Struct_1409af970_loader* loader /* src: GUESS (
                 } else {
                     unsigned int key = cur->field18;  // src: GUESS (medium)
                     char outBuf[8];
-                    BSTHashMap_InsertOrUpdate_b0700(&loader->unk20, &key, &sp.p, outBuf);
+                    BSTHashMap_InsertOrUpdate_b0700(&loader->callbackTable, &key, &sp.p, outBuf);
                 }
             } else {
-                okOut->unk00 = 0;
+                okOut->isLoaded = 0;
             }
             ++idx;
         } while (idx < count);

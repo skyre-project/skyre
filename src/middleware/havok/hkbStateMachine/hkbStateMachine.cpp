@@ -52,7 +52,7 @@ namespace {
 // Struct_140af9070_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af9070_i {
     unsigned char _pad_0[0x6C];
-    float unk6C;  // 6C
+    float probability;  // 6C  src: GUESS (medium)
 };
 }
 
@@ -160,7 +160,7 @@ namespace {
 // Struct_140af9070_a4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af9070_a4 {
     unsigned char _pad_0[0x78];
-    Struct_140af9070_v32* unk78;  // 78
+    Struct_140af9070_v32* randomGenerator;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af9070_a4) == 0x80, "Struct_140af9070_a4 layout");
 }
@@ -178,7 +178,7 @@ namespace {
 // Struct_140af9070_v32: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af9070_v32 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int seed;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af9070_v32) == 0x8, "Struct_140af9070_v32 layout");
 }
@@ -860,13 +860,13 @@ int hkbStateMachine::getRandomState(int* candidates /* src: GUESS (medium) */, i
     unsigned int result = 0;
     float* buf = (float*)current;
     for (long long i = 0; i < copy; ++i) {
-        float w = ((Struct_140af9070_i*)(((long long*)this->states.data)[candidates[i]]))->unk6C;
+        float w = ((Struct_140af9070_i*)(((long long*)this->states.data)[candidates[i]]))->probability;
         buf[i] = w;
         probabilitySum = probabilitySum + w;
     }
-    Struct_140af9070_v32* unk78 = ((Struct_140af9070_a4*)rng)->unk78;
-    unsigned int unk04 = 0x19660D * unk78->unk04 + 0x3C6EF35F;
-    unk78->unk04 = unk04;
+    Struct_140af9070_v32* unk78 = ((Struct_140af9070_a4*)rng)->randomGenerator;
+    unsigned int unk04 = 0x19660D * unk78->seed + 0x3C6EF35F;
+    unk78->seed = unk04;
     float randomFraction = (float)unk04 * 2.3283064e-10f;
     long long index = 0;
     if ((int)copy - 1 <= 0) {

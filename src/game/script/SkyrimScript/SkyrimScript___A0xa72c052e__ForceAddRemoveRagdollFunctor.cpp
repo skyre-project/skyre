@@ -18,7 +18,7 @@ namespace {
 // Struct_140a43770_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a43770_refPtr {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char animationGraphHolder[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a43770_refPtr) == 0x40, "Struct_140a43770_refPtr layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_140a43770_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a43770_p {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* parentCell;  // 60  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140a43770_p) == 0x68, "Struct_140a43770_p layout");
 }
@@ -166,7 +166,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::su
     SKD_FN(140a43770);
     RefGuard ref((unsigned*)&this->refHandle[0]);  // src: GUESS (medium) (object reference guard)
     if (ref.p) {
-        TESObjectCELL* cell = (TESObjectCELL*)((Struct_140a43770_p*)ref.p)->unk60;  // src: GUESS (medium) (parent cell)
+        TESObjectCELL* cell = (TESObjectCELL*)((Struct_140a43770_p*)ref.p)->parentCell;  // src: GUESS (medium) (parent cell)
         bhkWorld* world = cell ? cell->GetbhkWorld() : nullptr;  // src: GUESS (high) (cell's bhkWorld)
         if (this->add && world) {
             RagdollAddCtx addCtx;  // src: GUESS (medium) (add-ragdoll visitor context)
@@ -176,14 +176,14 @@ unsigned long long* SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::su
             Struct_140a43770_refPtr* refPtr = (Struct_140a43770_refPtr*)ref.p;  // src: GUESS (medium) (object reference pointer)
             {
                 GraphMgrPtr mgr;
-                void* holder = &refPtr->unk38;  // src: GUESS (medium) (graph manager holder)
+                void* holder = &refPtr->animationGraphHolder;  // src: GUESS (medium) (graph manager holder)
                 if ((*(bool (**)(void*, char**))(*(char**)holder + 0x10))(holder, &mgr.p)) {
                     VisitGraphs(mgr.p, RagdollSystemUtils_SetPhysicsWorldFunctor_call, (long long*)&addCtx);
                 }
             }
             {
                 GraphMgrPtr mgr;
-                void* holder = &refPtr->unk38;  // src: GUESS (medium) (graph manager holder)
+                void* holder = &refPtr->animationGraphHolder;  // src: GUESS (medium) (graph manager holder)
                 if ((*(bool (**)(void*, char**))(*(char**)holder + 0x10))(holder, &mgr.p)) {
                     VisitGraphs(mgr.p, RagdollSystemUtils_AddRagdollToWorldFunctor_operator, &driverFlag);
                 }

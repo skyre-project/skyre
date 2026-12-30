@@ -8,9 +8,9 @@
 namespace {
 // Struct_140abecc0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140abecc0_node {
-    void* unk00;                        // 00
+    void* allocAddress;                        // 00  src: GUESS (medium)
     void* allocInfo;                        // 08  src: GUESS (low)
-    unsigned long long unk10;           // 10
+    unsigned long long typeKey;           // 10  src: GUESS (low)
     int allocFlags;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
@@ -27,7 +27,7 @@ extern "C" hkDefaultMemoryTracker__ClassAlloc* sub_140abecc0(hkDefaultMemoryTrac
     node = (Struct_140abecc0_node*)self->classAllocFreeList.free;
     if (node) {
         --*(long long*)&self->classAllocFreeList.numFreeElements;
-        *(void**)&self->classAllocFreeList.free = node->unk00;
+        *(void**)&self->classAllocFreeList.free = node->allocAddress;
     } else {
         node = (Struct_140abecc0_node*)self->classAllocFreeList.top;
         if ((unsigned long long)node < (unsigned long long)self->classAllocFreeList.blockEnd) {
@@ -38,9 +38,9 @@ extern "C" hkDefaultMemoryTracker__ClassAlloc* sub_140abecc0(hkDefaultMemoryTrac
         }
     }
     node->allocFlags = allocFlags;
-    node->unk00 = allocAddr;
+    node->allocAddress = allocAddr;
     node->allocInfo = allocInfo;
-    node->unk10 = key;
+    node->typeKey = key;
     hkMapBase_insert_a6a60(&self->classAllocMap, hkDefaultMemoryTrackerAllocator_s_allocator, key, (unsigned long long)node);
     if (self->trackingEnabled)
         hkMapBase_insert_a6a60(&self->createdMap, hkDefaultMemoryTrackerAllocator_s_allocator, key, (unsigned long long)node);

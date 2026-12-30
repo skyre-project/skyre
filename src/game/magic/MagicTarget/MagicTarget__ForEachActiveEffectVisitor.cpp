@@ -24,10 +24,10 @@ namespace {
 // Struct_1405be3a0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405be3a0_this {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    long long unk10;                    // 10
+    unsigned char entries[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    long long storage;                    // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    int unk20;  // 20
+    int count;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1405be3a0_this) == 0x28, "Struct_1405be3a0_this layout");
@@ -105,9 +105,9 @@ void* MagicTarget__ForEachActiveEffectVisitor::Destruct_140384a70(char flags /* 
 char* MagicTarget__ForEachActiveEffectVisitor::Destruct_1405be3a0() {
     SKD_FN(1405be3a0);
     try {
-        if (((Struct_1405be3a0_this*)this)->unk10) {
-            BSScrapArrayAllocator_Deallocate((ScrapArray*)((Struct_1405be3a0_this*)this)->unk08);
-            ((Struct_1405be3a0_this*)this)->unk20 = 0;
+        if (((Struct_1405be3a0_this*)this)->storage) {
+            BSScrapArrayAllocator_Deallocate((ScrapArray*)((Struct_1405be3a0_this*)this)->entries);
+            ((Struct_1405be3a0_this*)this)->count = 0;
         }
         BSTArrayBase_dtor_e0ca0();
         *(char**)this = MagicTarget_ForEachActiveEffectVisitor_vftable;

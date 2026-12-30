@@ -13,9 +13,9 @@ struct TESObjectREFR;
 namespace {
 // Struct_1408c8a30_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c8a30_self {
-    void* unk00;                        // 00
+    void* aimController;                        // 00  src: GUESS (medium)
     unsigned int formId;                 // 08  src: GUESS (low)
-    float unk0C;                        // 0C
+    float timer;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c8a30_self) == 0x10, "Struct_1408c8a30_self layout");
 }
@@ -32,16 +32,16 @@ extern "C" unsigned int DAT_14219e55c;
 extern "C" unsigned int sub_1408c8a30(Struct_1408c8a30_self* holder /* src: GUESS (medium) */, BGSLoadGameBuffer* src /* src: GUESS (medium) */) {
     Struct_1408c8a30_self* self = holder;
     CombatProjectileAimController* newPtr = ReadTaggedObject_55090(src);  // src: GUESS (medium) new refcounted ptr from stream
-    NiRefObject* oldPtr = (NiRefObject*)self->unk00;  // src: GUESS (medium) previously held ptr
-    if (self->unk00 != (void*)newPtr) {
+    NiRefObject* oldPtr = (NiRefObject*)self->aimController;  // src: GUESS (medium) previously held ptr
+    if (self->aimController != (void*)newPtr) {
         if (newPtr)
             _InterlockedIncrement((volatile long*)(&newPtr->_refCount));
-        self->unk00 = newPtr;
+        self->aimController = newPtr;
         // release the old ref; the last owner destroys it via vtable slot 1
         if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, -1) == 1)
             oldPtr->DeleteThis();
     }
-    AITimer_LoadGame(&self->unk0C, src);
+    AITimer_LoadGame(&self->timer, src);
     unsigned key = 0;  // src: GUESS (low) form key read from src
     src->ReadTag3((int*)&key);
     TESForm* form = TESForm_GetFormByNumericID(key);  // src: GUESS (medium) lookup by key

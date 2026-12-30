@@ -7,12 +7,12 @@ namespace {
 // Struct_14100fdd0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100fdd0_record {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char shader[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int dataSize;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x34];
     void* tagPtr;  // 48  src: GUESS (low)
     unsigned char _pad_50[0x18];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char bytecode[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100fdd0_record) == 0x70, "Struct_14100fdd0_record layout");
 }
@@ -39,11 +39,11 @@ extern "C" void* sub_14100fdd0(void* unusedArg0 /* src: GUESS (low) */, const Op
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_14100fdd0_record* record = (Struct_14100fdd0_record*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, dataSize + 0x68, 0, false);  // src: GUESS (medium)
-    crt_memcpy_s_0c240(&record->unk68, dataSize, srcData, dataSize);  // src: GUESS (low)
+    crt_memcpy_s_0c240(&record->bytecode, dataSize, srcData, dataSize);  // src: GUESS (low)
     record->tagPtr = tagPtr;
     record->dataSize = dataSize;
     // notify the registered hook object of the new block
     ((void (*)(void*, void*, unsigned, unsigned, void*))(*(ID3D11Device_vtbl**)BSGraphics_pDevice)->CreateVertexShader)(
-        BSGraphics_pDevice, &record->unk68, dataSize, 0, &record->unk08);
+        BSGraphics_pDevice, &record->bytecode, dataSize, 0, &record->shader);
     return record;  // src: GUESS (low)
 }

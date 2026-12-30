@@ -110,8 +110,8 @@ namespace {
 // Struct_1403a8320_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403a8320_refObj {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    char* handleRefObject;                        // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403a8320_refObj) == 0x30, "Struct_1403a8320_refObj layout");
 }
@@ -564,7 +564,7 @@ namespace {
 struct Struct_1403a9e40_file {
     Struct_1403a9e40_unk00* unk00;  // 00
     unsigned char _pad_8[0xC];
-    char unk14;  // 14
+    char flags;  // 14  src: GUESS (low)
     unsigned char _pad_15[0x3];
 };
 static_assert(sizeof(Struct_1403a9e40_file) == 0x18, "Struct_1403a9e40_file layout");
@@ -615,9 +615,9 @@ namespace {
 // Struct_1403a7c30_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403a7c30_entry {
     Struct_1403a7c30_unk00* unk00;      // 00
-    unsigned int unk08;                 // 08
+    unsigned int actorID;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x8];
-    char unk14;  // 14
+    char actionFlags;  // 14  src: GUESS (low)
     unsigned char _pad_15[0x3];
 };
 static_assert(sizeof(Struct_1403a7c30_entry) == 0x18, "Struct_1403a7c30_entry layout");
@@ -1453,9 +1453,9 @@ long long BGSScene::ForceSceneStart() {
             }
         }
         if (refObj) {
-            int prevCount = _InterlockedExchangeAdd((volatile long*)&refObj->unk28, -1);  // src: GUESS (high)
+            int prevCount = _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);  // src: GUESS (high)
             if (((prevCount - 1) & 0x3ff) == 0)
-                ((NiRefObject*)&refObj->unk20)->DeleteThis();
+                ((NiRefObject*)&refObj->handleRefObject)->DeleteThis();
         }
     }
     if (!self->isPlaying) {
@@ -1978,7 +1978,7 @@ bool BGSScene::LoadFromFile(void* file__p) {
     Struct_1403a9e40_file* file /* src: GUESS (low) */ = (Struct_1403a9e40_file*)file__p;
     typedef unsigned char (*VFn)(void*, void*, void*, void*);
     // Only consult the file's virtual handler when the file's flag bit 0x14 is set.
-    if (file && (file->unk14 & 1) != 0)
+    if (file && (file->flags & 1) != 0)
         *(unsigned char*)&self->formFlags = (*(VFn*)(file->unk00)->unk40)(file, *(void**)self, self->sourceFiles.array, *(void**)&self->inGameFormFlags);
     return *(unsigned char*)&self->formFlags == 0;
 }
@@ -2118,9 +2118,9 @@ unsigned char BGSScene::AllowFaceTarget(char* match /* src: GUESS (low) */) {
         char** end = it + count;  // src: GUESS (high) array end
         for (; it != end; ++it) {
             Struct_1403a7c30_entry* entry = (Struct_1403a7c30_entry*)*it;  // src: GUESS (medium) array element
-            if (entry && (entry->unk14 & 1)) {
+            if (entry && (entry->actionFlags & 1)) {
                 unsigned long long tmpHandle;  // src: GUESS (medium) out buffer for handle lookup
-                unsigned* handle = ((unsigned int* (*)(TESQuest* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, unsigned int key /* src: GUESS (medium) */))TESQuest_GetAliasedRef)((TESQuest*)self->parentQuest, &tmpHandle, entry->unk08);  // src: GUESS (medium) handle
+                unsigned* handle = ((unsigned int* (*)(TESQuest* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, unsigned int key /* src: GUESS (medium) */))TESQuest_GetAliasedRef)((TESQuest*)self->parentQuest, &tmpHandle, entry->actorID);  // src: GUESS (medium) handle
                 char* smartPtr = 0;  // src: GUESS (medium) resolved smart pointer
                 ((bool (*)(void* handle /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(handle, &smartPtr);
                 HandleRel g;

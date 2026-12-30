@@ -52,9 +52,9 @@ namespace {
 // Struct_140f8f8c0_pairA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f8f8c0_pairA {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float rotation;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0xC];
-    float unk14;  // 14
+    float controlPoint;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f8f8c0_pairA) == 0x18, "Struct_140f8f8c0_pairA layout");
 }
@@ -62,9 +62,9 @@ namespace {
 // Struct_140f8f8c0_pairB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f8f8c0_pairB {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float rotation;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0xC];
-    float unk14;  // 14
+    float controlPoint;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f8f8c0_pairB) == 0x18, "Struct_140f8f8c0_pairB layout");
 }
@@ -249,7 +249,7 @@ void NiBezRotKey::Interpolate(float t /* src: GUESS (medium) */, void* pairA__p,
     Struct_140f8f8c0_pairA* pairA /* src: GUESS (low) */ = (Struct_140f8f8c0_pairA*)pairA__p;
     Struct_140f8f8c0_pairB* pairB /* src: GUESS (low) */ = (Struct_140f8f8c0_pairB*)pairB__p;
     Opaque_140f8f8c0_out* out /* src: GUESS (medium) */ = (Opaque_140f8f8c0_out*)out__p;
-    NiQuaternion_Squad(out, t, &pairA->unk04, &pairA->unk14, &pairB->unk14, &pairB->unk04);
+    NiQuaternion_Squad(out, t, &pairA->rotation, &pairA->controlPoint, &pairB->controlPoint, &pairB->rotation);
 }
 
 // sub_140f8f900  name: NiBezRotKey::Equal  // src: FO4_PDB (?Equal@NiBezRotKey@@KA_NAEBVNiAnimationKey@@0@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 7.9 above the next one)

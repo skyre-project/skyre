@@ -6,9 +6,9 @@ namespace {
 // Struct_141140480_triangle: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141140480_triangle {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    char* unk18;                        // 18
-    char* unk20;                        // 20
+    char* vertexA;                        // 10  src: GUESS (medium)
+    char* vertexB;                        // 18  src: GUESS (medium)
+    char* vertexC;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141140480_triangle) == 0x28, "Struct_141140480_triangle layout");
 }
@@ -19,9 +19,9 @@ extern "C" char hkgpMesh_setPlane_401f0(void* self, void* a, void* b, void* c, v
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_141140480(hkgpMesh* mesh /* src: GUESS (medium) */, __m128* triangle /* name src: FO4_PDB */) {
     __m128 v;
-    char* vertCObj = ((Struct_141140480_triangle*)triangle)->unk20 + 0x20;
-    char* vertBObj = ((Struct_141140480_triangle*)triangle)->unk18 + 0x20;
-    char* pd = ((Struct_141140480_triangle*)triangle)->unk10 + 0x20;
+    char* vertCObj = ((Struct_141140480_triangle*)triangle)->vertexC + 0x20;
+    char* vertBObj = ((Struct_141140480_triangle*)triangle)->vertexB + 0x20;
+    char* pd = ((Struct_141140480_triangle*)triangle)->vertexA + 0x20;
     if (!hkgpMesh_setPlane_401f0(mesh, pd, vertBObj, vertCObj, &v, true))
         return 0;
     triangle[4] = v;

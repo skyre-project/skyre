@@ -11,7 +11,7 @@
 namespace {
 // Struct_140d7c4f0_unk1A0_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d7c4f0_unk1A0_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char frame[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140d7c4f0_unk1A0_el) == 0x10, "Struct_140d7c4f0_unk1A0_el layout");
@@ -21,7 +21,7 @@ namespace {
 // Struct_140d7c4f0_v10x: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7c4f0_v10x {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7c4f0_v10x) == 0xC, "Struct_140d7c4f0_v10x layout");
 }
@@ -55,7 +55,7 @@ extern "C" void sub_140d7c4f0(void** loadTaskData /* src: GUESS (medium) */) {
     if (self->Playlist_Size) {
         unsigned long long frameIndex = 0;
         do {
-            GFxTimelineDef_Frame_DestroyTags(((Struct_140d7c4f0_unk1A0_el*)(*(void**)self->Playlist))[frameIndex].unk00);
+            GFxTimelineDef_Frame_DestroyTags(((Struct_140d7c4f0_unk1A0_el*)(*(void**)self->Playlist))[frameIndex].frame);
             frameIndex = ++index;
         } while ((unsigned long long)index < (unsigned long long)self->Playlist_Size);
     }
@@ -63,7 +63,7 @@ extern "C" void sub_140d7c4f0(void** loadTaskData /* src: GUESS (medium) */) {
     if (self->InitActionList_Size) {
         unsigned long long actionIndex = 0;
         do {
-            GFxTimelineDef_Frame_DestroyTags(((Struct_140d7c4f0_unk1A0_el*)(*(uint64_t*)self->InitActionList))[actionIndex].unk00);
+            GFxTimelineDef_Frame_DestroyTags(((Struct_140d7c4f0_unk1A0_el*)(*(uint64_t*)self->InitActionList))[actionIndex].frame);
             actionIndex = ++innerIndex;
         } while ((unsigned long long)innerIndex < (unsigned long long)self->InitActionList_Size);
     }
@@ -92,7 +92,7 @@ extern "C" void sub_140d7c4f0(void** loadTaskData /* src: GUESS (medium) */) {
         RefCountImpl_Release(frameUpdate);
     GFxExporterInfoImpl_dtor(&self->Header_ExporterInfo_SI_Format);
     Struct_140d7c4f0_v10x* urlData = (Struct_140d7c4f0_v10x*)(((uintptr_t)self->FileURL & ~(uintptr_t)3));
-    if (_InterlockedExchangeAdd((volatile long*)&urlData->unk08, -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&urlData->refCount, -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)self->FileURL & ~(uintptr_t)3));
     void* imageHeap = (void*)(*(uint64_t*)&self->pImageHeap);
     if (imageHeap)

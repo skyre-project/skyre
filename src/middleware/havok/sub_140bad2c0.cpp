@@ -17,7 +17,7 @@ namespace {
 struct Struct_140bad2c0_self {
     Struct_140bad2c0_unk00* unk00;  // 00
     unsigned char _pad_8[0xC8];
-    unsigned long long unkD0;  // D0
+    unsigned long long motor;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bad2c0_self) == 0xD8, "Struct_140bad2c0_self layout");
 }
@@ -33,7 +33,7 @@ extern "C" void* DAT_14325a898;
 extern "C" long long sub_140bad2c0(Struct_140bad2c0_self* self, unsigned long long* motor0 /* name src: FO4_PDB */, unsigned long long* motor1 /* name src: FO4_PDB */, unsigned long long* motor2 /* name src: FO4_PDB */) {
     int v = (*(int (**)(void*))(self->unk00)->unk58)(self);
     if (v == 2) {
-        *motor0 = self->unkD0;
+        *motor0 = self->motor;
         *motor1 = 0;
         *motor2 = 0;
         return 0;

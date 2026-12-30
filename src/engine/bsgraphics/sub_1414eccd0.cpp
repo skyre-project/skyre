@@ -10,9 +10,9 @@ namespace {
 // Struct_1414eccd0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414eccd0_entry {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    unsigned char unk0C[0x8];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned int unk14;                 // 14
+    unsigned int blue;                 // 08  src: GUESS (medium)
+    unsigned char secondColor[0x8];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int secondBlue;                 // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414eccd0_entry) == 0x18, "Struct_1414eccd0_entry layout");
 }
@@ -95,9 +95,9 @@ extern "C" __int64 sub_1414eccd0(ptrdiff_t passthrough /* src: GUESS (high) retu
     int cnt = 3;
     do {
         *(unsigned long long*)entry = fillQword;
-        *(unsigned long long*)entry->unk0C = fillQword;
-        entry->unk08 = fillDword;
-        entry->unk14 = fillDword;
+        *(unsigned long long*)entry->secondColor = fillQword;
+        entry->blue = fillDword;
+        entry->secondBlue = fillDword;
         ++entry;
         --cnt;
     } while (cnt);

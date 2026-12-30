@@ -46,7 +46,7 @@ namespace {
 // Struct_14046ef90_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14046ef90_unk08 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int handleRefCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14046ef90_unk08) == 0xC, "Struct_14046ef90_unk08 layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_14046ead0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14046ead0_p {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int handleRefCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14046ead0_p) == 0x2C, "Struct_14046ead0_p layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_14046ef90_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14046ef90_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* reference;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14046ef90_entry) == 0x10, "Struct_14046ef90_entry layout");
 }
@@ -79,7 +79,7 @@ namespace {
 // Struct_14046ead0_flagSrc3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14046ead0_flagSrc3 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char boolFlags;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_14046ead0_flagSrc3) == 0x10, "Struct_14046ead0_flagSrc3 layout");
@@ -305,7 +305,7 @@ void BGSProcedureFollow::InitExecState(void*** req /* src: GUESS (low) */) {
                 ref.reset(obj);
                 unsigned int entryFlags = entry->flags;  // src: GUESS (medium) cached slot flags
                 if (_bittest((const long*)&entryFlags, 26) && (entryFlags & 0x3F00000) == seq &&
-                    (((Struct_14046ead0_p*)ref.p)->unk28 >> 11) == idx) {
+                    (((Struct_14046ead0_p*)ref.p)->handleRefCount >> 11) == idx) {
                     goto found;
                 }
                 ref.clear();
@@ -330,11 +330,11 @@ found:
 
     Struct_14046ead0_flagSrc3* flagSrc3 = (Struct_14046ead0_flagSrc3*)BGSProcedureBase_ParameterArray_GetParam(searchBase, 3, (Struct_14044bcd0*)req[0][2]);  // src: GUESS (low) lookup result for kind 3
     if (flagSrc3) {
-        stateBlock->accompany[0] = (flagSrc3->unk08 >> 1) & 1;
+        stateBlock->accompany[0] = (flagSrc3->boolFlags >> 1) & 1;
     }
     Struct_14046ead0_flagSrc3* flagSrc5 = (Struct_14046ead0_flagSrc3*)BGSProcedureBase_ParameterArray_GetParam(searchBase, 5, (Struct_14044bcd0*)req[0][2]);  // src: GUESS (low) lookup result for kind 5
     if (flagSrc5) {
-        stateBlock->needLOS[0] = (flagSrc5->unk08 >> 1) & 1;
+        stateBlock->needLOS[0] = (flagSrc5->boolFlags >> 1) & 1;
     }
 }
 
@@ -345,7 +345,7 @@ char BGSProcedureFollow::InitActorAnimPose(void** arContext /* name src: FO4_PDB
     // entry: result of the keyed lookup; its flag byte at +8 bit1 gates the follow action
     Struct_14046ead0_flagSrc3* entry = (Struct_14046ead0_flagSrc3*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 4u, (Struct_14044bcd0*)(((long long*)(*arContext)))[2]);  // src: GUESS (medium)
     if (entry) {
-        if ((entry->unk08 >> 1) & 1) {
+        if ((entry->boolFlags >> 1) & 1) {
             Actor* target = (Actor*)(*(long long*)(*arContext));  // src: GUESS (low)
             if (Actor_CanUseMount(target))
                 return Actor_FindHorsetoRideOnLoad(target);
@@ -408,7 +408,7 @@ unsigned* BGSProcedureFollow::GetFollowTarget(unsigned* outDword /* src: GUESS (
     Struct_14046ef90_rec* rec = (Struct_14046ef90_rec*)ref->unk08;  // src: GUESS (low) record pointer stored at +8
     unsigned value = rec->outDword;  // src: GUESS (medium) dword read from record +8
     Struct_14046ef90_entry* entry = (Struct_14046ef90_entry*)((unsigned*)BSPointerHandleManager_5_HandleEntries + 4 * (value & 0xFFFFF));  // src: GUESS (medium) table entry chosen by low 20 bits
-    if ((((unsigned*)entry)[0] & 0x4000000) != 0 && ((((unsigned*)entry)[0] ^ value) & 0x3F00000) == 0 && (((Struct_14046ef90_unk08*)entry->unk08)->unk08 >> 11) == (rec->outDword & 0xFFFFF)) {
+    if ((((unsigned*)entry)[0] & 0x4000000) != 0 && ((((unsigned*)entry)[0] ^ value) & 0x3F00000) == 0 && (((Struct_14046ef90_unk08*)entry->reference)->handleRefCount >> 11) == (rec->outDword & 0xFFFFF)) {
         *outDword = value;
     } else {
         // Entry is stale: refresh through the vtable slot, then re-read the record.

@@ -29,7 +29,7 @@ namespace {
 // Struct_1415f37d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415f37d0_self {
     unsigned char _pad_0[0x68];
-    Struct_1415f37d0_image3* unk68;  // 68
+    Struct_1415f37d0_image3* image;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f37d0_self) == 0x70, "Struct_1415f37d0_self layout");
 }
@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_1415f37d0_self) == 0x70, "Struct_1415f37d0_self layo
 extern "C" char vtbl_141b59880[];
 
 extern "C" void sub_1415f37d0(Struct_1415f37d0_self* self /* src: GUESS (medium) */, bool state /* src: GUESS (medium) */) {
-    Struct_1415f37d0_image3* image3 = self->unk68;  // src: GUESS (medium) UI_image3 pointer at +0x68
+    Struct_1415f37d0_image3* image3 = self->image;  // src: GUESS (medium) UI_image3 pointer at +0x68
     Struct_1415f37d0_vtbl* vtbl = (Struct_1415f37d0_vtbl*)image3->unk00;  // src: GUESS (high) object vtable pointer
     if (vtbl == (void*)vtbl_141b59880) {
         image3->state = state;  // direct state byte store when vtable matches

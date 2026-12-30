@@ -6,9 +6,9 @@ namespace {
 // Struct_14025d580_array: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14025d580_array {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long buffer;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14025d580_array) == 0x20, "Struct_14025d580_array layout");
@@ -18,7 +18,7 @@ namespace {
 // Struct_14025d580_elems: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14025d580_elems {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14025d580_elems) == 0x10, "Struct_14025d580_elems layout");
 }
@@ -29,11 +29,11 @@ extern "C" long long BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
 
 extern "C" long long sub_14025d580(Struct_14025d580_array* array /* src: GUESS (medium) */) {
     int storageFlags = ((int*)array)[0];  // src: GUESS (low) sign bit selects heap vs inline storage
-    Struct_14025d580_elems* elems = (Struct_14025d580_elems*)&array->unk08;  // src: GUESS (medium) 16-byte record array
-    long long dataStart = (long long)(&array->unk08);  // src: GUESS (low) inline buffer address
+    Struct_14025d580_elems* elems = (Struct_14025d580_elems*)&array->buffer;  // src: GUESS (medium) 16-byte record array
+    long long dataStart = (long long)(&array->buffer);  // src: GUESS (low) inline buffer address
     if (storageFlags >= 0)
         dataStart = *(long long*)elems;
-    unsigned int* count = &array->unk18;  // src: GUESS (medium) element count
+    unsigned int* count = &array->count;  // src: GUESS (medium) element count
     try {
         if (dataStart) {
             if (storageFlags >= 0)
@@ -41,7 +41,7 @@ extern "C" long long sub_14025d580(Struct_14025d580_array* array /* src: GUESS (
             if (*count) {
                 unsigned long long remaining = *count;  // src: GUESS (medium) loop counter
                 do {
-                    BSFixedString_Release(elems->unk08);
+                    BSFixedString_Release(elems->name);
                     NiPointer_Release_9adc0(elems);
                     ++elems;
                     --remaining;

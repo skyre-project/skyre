@@ -78,8 +78,8 @@ struct Opaque_140257960_mem;
 namespace {
 // Struct_140257590_link: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140257590_link {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* childObject;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140257590_link) == 0x10, "Struct_140257590_link layout");
 }
@@ -185,16 +185,16 @@ extern "C" void TESRegionObject_AddToSaveArray(Struct_1402573b0_node* node, Stru
 namespace {
 // Struct_140257ca0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140257ca0_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* childObject;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140257ca0_node) == 0x10, "Struct_140257ca0_node layout");
 }
 namespace {
 // Struct_140257d50_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140257d50_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* childObject;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140257d50_node) == 0x10, "Struct_140257d50_node layout");
 }
@@ -384,10 +384,10 @@ TESRegionObject* TESRegionObject::Construct_140257590(TESRegionObject* parent /*
         if (this->data.maxSlopeDegrees > parentFlagB)
             this->data.maxSlopeDegrees = parentFlagB;
     }
-    for (; link; link = (Struct_140257590_link*)link->unk08) {
-        if (!link->unk00)
+    for (; link; link = (Struct_140257590_link*)link->next) {
+        if (!link->childObject)
             break;
-        TESRegionObject_ConstrainData(link->unk00);
+        TESRegionObject_ConstrainData(link->childObject);
     }
     return this;  // src: GUESS (low)
 }
@@ -475,10 +475,10 @@ L16:
         if (this->data.maxSlopeDegrees > parentMin)
             this->data.maxSlopeDegrees = parentMin;
     }
-    for (; cur; cur = (Struct_140257590_link*)cur->unk08) {
-        if (!cur->unk00)
+    for (; cur; cur = (Struct_140257590_link*)cur->next) {
+        if (!cur->childObject)
             break;
-        TESRegionObject_ConstrainData(cur->unk00);
+        TESRegionObject_ConstrainData(cur->childObject);
     }
     return this;  // src: GUESS (low)
 }
@@ -550,10 +550,10 @@ TESRegionObject* TESRegionObject::Construct_140257960(char* parentRegion /* src:
     }
 
     // Walk the child list until a null entry.
-    for (; walk; walk = (Struct_140257590_link*)walk->unk08) {
-        if (!walk->unk00)
+    for (; walk; walk = (Struct_140257590_link*)walk->next) {
+        if (!walk->childObject)
             break;
-        TESRegionObject_ConstrainData(walk->unk00);
+        TESRegionObject_ConstrainData(walk->childObject);
     }
     return this;  // src: GUESS (low)
 }
@@ -698,10 +698,10 @@ char TESRegionObject::SetMinSlopeDegrees(unsigned char acMinSlopeDegrees /* name
             this->data.maxSlopeDegrees = parentMax;
     }
     // walk the child list, notifying each linked node
-    for (; node; node = (Struct_140257ca0_node*)node->unk08) {
-        if (!node->unk00)
+    for (; node; node = (Struct_140257ca0_node*)node->next) {
+        if (!node->childObject)
             break;
-        TESRegionObject_ConstrainData(node->unk00);  // src: GUESS (low)
+        TESRegionObject_ConstrainData(node->childObject);  // src: GUESS (low)
     }
     return 1;
 }
@@ -736,10 +736,10 @@ char TESRegionObject::SetMaxSlopeDegrees(unsigned char acMaxSlopeDegrees /* name
             newLevel = parentCap;
         this->data.maxSlopeDegrees = newLevel;
     }
-    for (; node; node = (Struct_140257d50_node*)node->unk08) {
-        if (!node->unk00)
+    for (; node; node = (Struct_140257d50_node*)node->next) {
+        if (!node->childObject)
             break;
-        TESRegionObject_ConstrainData(node->unk00);
+        TESRegionObject_ConstrainData(node->childObject);
     }
     return 1;
 }

@@ -12,10 +12,10 @@ namespace {
 // Struct_140765b90_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140765b90_table {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int capacity;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    long long unk48;                    // 48
-    unsigned int unk50;                 // 50
+    long long graphs;                    // 48  src: GUESS (medium)
+    unsigned int graphCount;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140765b90_table) == 0x58, "Struct_140765b90_table layout");
@@ -86,10 +86,10 @@ extern "C" char sub_140765b90(s64* owner /* src: GUESS (medium) */, unsigned ind
         *tlsTag = 0x3A;
         {
             LockGuard guard((long long)table + 0xA0);  // src: GUESS (medium) (RAII lock over table+0xA0 for this scope)
-            for (unsigned i = 0; i < table->unk50; ++i) {  // src: GUESS (medium)
-                long long base = (long long)&table->unk48;  // src: GUESS (medium)
-                if (table->unk40 >= 0)
-                    base = table->unk48;
+            for (unsigned i = 0; i < table->graphCount; ++i) {  // src: GUESS (medium)
+                long long base = (long long)&table->graphs;  // src: GUESS (medium)
+                if (table->capacity >= 0)
+                    base = table->graphs;
                 long long entry = ((long long*)base)[i];  // src: GUESS (medium)
                 if (entry) {
                     unsigned idx;  // src: GUESS (medium)

@@ -15,7 +15,7 @@ namespace {
 // Struct_140a611a0_resolved: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a611a0_resolved {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a611a0_resolved) == 0x10, "Struct_140a611a0_resolved layout");
 }
@@ -23,9 +23,9 @@ static_assert(sizeof(Struct_140a611a0_resolved) == 0x10, "Struct_140a611a0_resol
 namespace {
 // Struct_140a611a0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a611a0_held {
-    long unk00;  // 00
+    long _refCount;  // 00  src: GUESS (low) (field of BSScript__ObjectTypeInfo)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSScript__ObjectTypeInfo)
 };
 static_assert(sizeof(Struct_140a611a0_held) == 0x10, "Struct_140a611a0_held layout");
 }
@@ -100,7 +100,7 @@ extern "C" unsigned long long* sub_140a611a0(unsigned long long* out /* src: GUE
     ScriptBoundObjectRef* rec = 0;  // src: GUESS (medium) receives the wrapped record
     void* iface = (*(void* (**)(void*))((char*)*owner + 0x168))(owner);  // src: GUESS (low)
     void* key = (*(void* (**)(void*, unsigned int, void*))(*(char**)iface + 0x20))(iface, 0x8B, propName);  // src: GUESS (low)
-    if (!((BSScript__IVirtualMachine*)owner)->FindBoundObject((uint64_t)key, (const char*)(((Struct_140a611a0_resolved*)resolved)->unk08), &rec) &&
+    if (!((BSScript__IVirtualMachine*)owner)->FindBoundObject((uint64_t)key, (const char*)(((Struct_140a611a0_resolved*)resolved)->name), &rec) &&
         (*(bool (**)(void*, uintptr_t, long long*))((char*)*owner + 0xA8))(owner, resolved + 8, (long long*)&rec)) {
         if (rec) {
             void** iface2 = (void**)(*(void* (**)(void*))((char*)*owner + 0x168))(owner);  // src: GUESS (low)
@@ -113,7 +113,7 @@ extern "C" unsigned long long* sub_140a611a0(unsigned long long* out /* src: GUE
                 _InterlockedIncrement(inner);
                 heldBase = inner;
             }
-            if ((*(bool (**)(void*, void*, unsigned int*))((char*)*owner + 0x68))(owner, (char*)&held->unk08, &slotId)) {
+            if ((*(bool (**)(void*, void*, unsigned int*))((char*)*owner + 0x68))(owner, (char*)&held->name, &slotId)) {
                 void* key2 = (*(void* (**)(void*, unsigned int, void*))((char*)*iface2 + 0x20))(iface2, 0x8B, propName);  // src: GUESS (low)
                 if ((*(bool (**)(void*, unsigned int, void*))((char*)*iface2 + 0x8))(iface2, slotId, key2) ||
                     key2 == (*(void* (**)(void*))((char*)*iface2 + 0x18))(iface2)) {
@@ -121,7 +121,7 @@ extern "C" unsigned long long* sub_140a611a0(unsigned long long* out /* src: GUE
                     wrapper->BindObject(&rec, key2);
                 }
             }
-            if (held && _InterlockedExchangeAdd(&held->unk00, -1) == 1) {
+            if (held && _InterlockedExchangeAdd(&held->_refCount, -1) == 1) {
                 BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)heldBase);
                 operator_delete_sized((void*)heldBase, 0x38);
             }

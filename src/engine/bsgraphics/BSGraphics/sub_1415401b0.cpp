@@ -9,7 +9,7 @@ namespace {
 // Struct_1415401b0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415401b0_self {
     unsigned char _pad_0[0x68];
-    void* unk68;  // 68
+    void* maskTextureMap;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415401b0_self) == 0x70, "Struct_1415401b0_self layout");
 }
@@ -48,9 +48,9 @@ extern "C" char sub_1415401b0(Struct_1415401b0* self /* src: GUESS (medium) */) 
         if (oldTex && (_InterlockedExchangeAdd((volatile long*)&oldTex->_refCount, -1) - 1) == 0)  // release old
             oldTex->DeleteThis();
     }
-    sub_141555120(&((Struct_1415401b0_self*)self)->unk68, 1);
-    sub_141555130(&((Struct_1415401b0_self*)self)->unk68, 0);
-    BSTSmartPointer_Assign_54fe0(&((Struct_1415401b0_self*)self)->unk68, (NiSourceTexture*)self->maskTexture);
+    sub_141555120(&((Struct_1415401b0_self*)self)->maskTextureMap, 1);
+    sub_141555130(&((Struct_1415401b0_self*)self)->maskTextureMap, 0);
+    BSTSmartPointer_Assign_54fe0(&((Struct_1415401b0_self*)self)->maskTextureMap, (NiSourceTexture*)self->maskTexture);
 
     char bothLoaded = 0;  // src: GUESS (high) return value is flag at +0x31
     if (self->rampTexture && self->maskTexture)

@@ -26,7 +26,7 @@ namespace {
 // Struct_14132bcb0_holder: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14132bcb0_holder {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* impl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132bcb0_holder) == 0x40, "Struct_14132bcb0_holder layout");
 }
@@ -788,16 +788,16 @@ long long BSPlatform__BSUserContentSearcherAgent::sub_14132bcb0(char* holder /* 
             cbResult_t& cbResult = *reinterpret_cast<cbResult_t*>(frameBuf + 0x38);  // src: GUESS (low)
             volatile char* frameAlias = outBuf;  // src: GUESS (low)
             cbResult = 0;
-            char* cb = ((Struct_14132bcb0_holder*)holder)->unk38;  // src: GUESS (medium)
+            char* cb = ((Struct_14132bcb0_holder*)holder)->impl;  // src: GUESS (medium)
             if (cb)
                 cbResult = (*(long long (**)(char*, char*))(*(char**)cb))(cb, outBuf);
             result = BSPlatform_BSBethesdaPlatform_RequestCuratedList((char*)this->bethesdaPlatform, g.v, outBuf);
         }
     }
-    char* cbOuter = ((Struct_14132bcb0_holder*)holder)->unk38;  // src: GUESS (medium)
+    char* cbOuter = ((Struct_14132bcb0_holder*)holder)->impl;  // src: GUESS (medium)
     if (cbOuter) {
         (*(void (**)(char*, bool))(*(char**)cbOuter + 0x20))(cbOuter, cbOuter != holder);
-        ((Struct_14132bcb0_holder*)holder)->unk38 = nullptr;
+        ((Struct_14132bcb0_holder*)holder)->impl = nullptr;
     }
     return result;
 }
@@ -1047,11 +1047,11 @@ long long BSPlatform__BSUserContentSearcherAgent::GetContent(char* urlSrc /* src
         }
     }
     BSPlatform_ContentId_dtor(urlSrc);
-    char* holder = ((Struct_14132bcb0_holder*)ctx)->unk38;  // src: GUESS (medium) (callback holder at ctx+0x38)
+    char* holder = ((Struct_14132bcb0_holder*)ctx)->impl;  // src: GUESS (medium) (callback holder at ctx+0x38)
     if (holder) {
         void (*f)(char*, bool) = *(void (**)(char*, bool))(*(char**)holder + 0x20);
         f(holder, holder != ctx);
-        ((Struct_14132bcb0_holder*)ctx)->unk38 = 0;
+        ((Struct_14132bcb0_holder*)ctx)->impl = 0;
     }
     return pending;  // src: GUESS (low)
 }
@@ -1111,11 +1111,11 @@ long long BSPlatform__BSUserContentSearcherAgent::GetContent_14132d840(char* req
         }
     }
     BSPlatform_ContentId_dtor(req);
-    char* pendingObj = ((Struct_14132bcb0_holder*)owner)->unk38;  // src: GUESS (medium) (owner's pending slot)
+    char* pendingObj = ((Struct_14132bcb0_holder*)owner)->impl;  // src: GUESS (medium) (owner's pending slot)
     if (pendingObj) {
         void (*releaseFn)(char*, bool) = *(void (**)(char*, bool))(*(char**)pendingObj + 0x20);  // src: GUESS (low) (vtbl slot 4)
         releaseFn(pendingObj, pendingObj != owner);
-        ((Struct_14132bcb0_holder*)owner)->unk38 = 0;
+        ((Struct_14132bcb0_holder*)owner)->impl = 0;
     }
     return ret;  // src: GUESS (low)
 }

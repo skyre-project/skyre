@@ -19,7 +19,7 @@ namespace {
 // Struct_1403c2ae0_t: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403c2ae0_t {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int flags;  // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403c2ae0_t) == 0x28, "Struct_1403c2ae0_t layout");
 }
@@ -130,7 +130,7 @@ void TESNPC::InitParts(TESObjectREFR* ref /* src: GUESS (high) */, Opaque_1403c2
                 Struct_1403c2ae0_proc* proc = (Struct_1403c2ae0_proc*)actor->proc;  // src: GUESS (low) actor process
                 if (proc) {
                     char* t = proc->unk20 ? (char*)&proc->unk18 : 0;  // src: GUESS (low) process sub-object
-                    if (t && ((((Struct_1403c2ae0_t*)t)->unk24 >> 21) & def)) def = false;
+                    if (t && ((((Struct_1403c2ae0_t*)t)->flags >> 21) & def)) def = false;
                 }
             }
             TESNPC_InitDefaultWorn(this, ref, true, def, false, false);

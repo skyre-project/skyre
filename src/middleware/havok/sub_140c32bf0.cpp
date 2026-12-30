@@ -20,7 +20,7 @@ namespace {
 // Struct_140c32bf0_buf1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c32bf0_buf1 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int shapeKeys;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x3FF8];
     unsigned char unk4000[0x8];  // 4000  src: SHAPE (embedded object: address only)
 };
@@ -147,7 +147,7 @@ extern "C" int32_t* sub_140c32bf0(hkpCollectionCollectionAgent3* agent /* src: G
         }
 
         if ((int)count64 >= 0) {
-            const uint32_t* src = &buf1->unk04;
+            const uint32_t* src = &buf1->shapeKeys;
             for (int64_t i = 0; i <= count64; ++i) {
                 uint32_t val = *src;
                 src += 2;

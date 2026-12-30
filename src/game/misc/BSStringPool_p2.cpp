@@ -10,11 +10,11 @@ namespace {
 // Struct_140eb28a0_buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb28a0_buf {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int flagsAndRefCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char stringChars[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb28a0_buf) == 0x20, "Struct_140eb28a0_buf layout");
 }
@@ -29,7 +29,7 @@ void BSStringPool::CreateEntry_140eb28a0(s64* out /* src: GUESS (medium) */, voi
     unsigned sz = len + 0x18;  // src: GUESS (medium) -- total allocation size
     Struct_140eb28a0_buf* buf = (Struct_140eb28a0_buf*)MMAlloc(sz);  // src: GUESS (medium) -- object with 0x18-byte header
     buf->unk10 = b;
-    crt_memcpy_s_0c240(&buf->unk18, len, src, len);
-    buf->unk08 = ((a * 2 | f) << 15) | 1;
+    crt_memcpy_s_0c240(&buf->stringChars, len, src, len);
+    buf->flagsAndRefCount = ((a * 2 | f) << 15) | 1;
     *out = (long long)buf;
 }

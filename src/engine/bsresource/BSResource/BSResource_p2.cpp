@@ -109,7 +109,7 @@ struct Struct_140514e00_unk1F8 {
 namespace {
 // Struct_14051e180_entry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14051e180_entry {
-    char* unk00;  // 00
+    char* heldEntry;  // 00  src: GUESS (medium)
 };
 }
 
@@ -863,7 +863,7 @@ namespace {
 // Struct_140509980_owner_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140509980_owner_2 {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x8];  // 1F8  src: SHAPE (embedded object: address only)
+    unsigned char releaseQueue[0x8];  // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140509980_owner_2) == 0x200, "Struct_140509980_owner_2 layout");
 }
@@ -871,7 +871,7 @@ namespace {
 // Struct_140509980_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140509980_owner {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x8];  // 1F8  src: SHAPE (embedded object: address only)
+    unsigned char releaseQueue[0x8];  // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140509980_owner) == 0x200, "Struct_140509980_owner layout");
 }
@@ -909,7 +909,7 @@ namespace {
 // Struct_14050e830_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14050e830_owner {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* entry;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14050e830_owner) == 0x28, "Struct_14050e830_owner layout");
 }
@@ -1044,7 +1044,7 @@ namespace {
 struct Struct_14050f110_bucket {
     int unk00;  // 00
     unsigned char _pad_4[0xC];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14050f110_bucket) == 0x18, "Struct_14050f110_bucket layout");
 }
@@ -1183,7 +1183,7 @@ namespace {
 // Struct_1405148a0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405148a0_cur {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405148a0_cur) == 0x14, "Struct_1405148a0_cur layout");
 }
@@ -1263,7 +1263,7 @@ namespace {
 // Struct_14051e180_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051e180_entries {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14051e180_entries) == 0x18, "Struct_14051e180_entries layout");
 }
@@ -1405,10 +1405,10 @@ struct BSSystemFileStorage;
 namespace {
 // Struct_140647fd0_outArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140647fd0_outArray {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* elements;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x1];  // 10 only its address is used: extent unknown
+    unsigned char count[0x1];  // 10 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140647fd0_outArray) == 0x18, "Struct_140647fd0_outArray layout");
 }
@@ -1522,7 +1522,7 @@ namespace {
 // Struct_140eb62b0_lastSlash: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb62b0_lastSlash {
     unsigned char _pad_0[0x1];
-    unsigned char unk01[0x102];         // 01  src: SHAPE (embedded object: address only)
+    unsigned char fileName[0x102];         // 01  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk103[0x5];          // 103  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140eb62b0_lastSlash) == 0x108, "Struct_140eb62b0_lastSlash layout");
@@ -1531,9 +1531,9 @@ namespace {
 // Struct_140eb62b0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eb62b0_p {
     unsigned char _pad_0[0x1B8];
-    void* unk1B8;  // 1B8
+    void* directoryEntries;  // 1B8  src: GUESS (low) (field of Archive)
     unsigned char _pad_1C0[0x48];
-    unsigned char unk208;  // 208
+    unsigned char archiveFlags;  // 208  src: GUESS (low) (field of Archive)
     unsigned char _pad_209[0x7];
 };
 static_assert(sizeof(Struct_140eb62b0_p) == 0x210, "Struct_140eb62b0_p layout");
@@ -2739,7 +2739,7 @@ void BSResource::ReleaseEntry(Struct_14051b2f0* entry /* src: GUESS (high) (entr
                 state = old;
                 continue;
             }
-            BSResource_EntryQueue_Push(&owner->unk1F8, entry, ((Struct_140509980_unk1F8*)(((Struct_140509980_owner_2*)owner)->unk1F8))->unk30 + 1);
+            BSResource_EntryQueue_Push(&owner->releaseQueue, entry, ((Struct_140509980_unk1F8*)(((Struct_140509980_owner_2*)owner)->releaseQueue))->unk30 + 1);
             return;
         }
         long old = _InterlockedCompareExchange(refcount, state - 1, state);  // src: GUESS (low) (value returned by compare-exchange)
@@ -2804,9 +2804,9 @@ unsigned int BSResource::GetOrLoadEntry(void* unusedCtx /* src: GUESS (low) */, 
     unsigned int status = 1;  // src: GUESS (medium)
     Ptr_14050e830 expected;  // src: GUESS (medium)
     Ptr_14050e830 created;  // src: GUESS (medium)
-    Ptr_14050e830 cur((RefObj_14050e830*)owner->unk20);  // src: GUESS (medium)
+    Ptr_14050e830 cur((RefObj_14050e830*)owner->entry);  // src: GUESS (medium)
 
-    while (!((bool (*)(void* slot, void* newv, void* expected))BSTSmartPointer_CompareExchange_51e20)(&owner->unk20, &cur.p, &expected.p) || !cur.p) {
+    while (!((bool (*)(void* slot, void* newv, void* expected))BSTSmartPointer_CompareExchange_51e20)(&owner->entry, &cur.p, &expected.p) || !cur.p) {
         if (expected.p) {
             expected.CopyTo(outRef);
             status = 0;
@@ -2850,9 +2850,9 @@ void BSResource::PushDeferredRelease(char* buckets /* src: GUESS (medium) */, vo
         Struct_14050f110_bucket* bucket = ARRAY_ELEMENT(Struct_14050f110_bucket, buckets, (idx & 1));  // src: GUESS (medium) two buckets, 0x18 bytes each
         BucketLock((volatile long*)bucket);
         _mm_mfence();
-        Struct_14050f110_tail* tail = (Struct_14050f110_tail*)*(void***)&bucket->unk10;  // src: GUESS (medium) current tail slot
+        Struct_14050f110_tail* tail = (Struct_14050f110_tail*)*(void***)&bucket->next;  // src: GUESS (medium) current tail slot
         tail->unk00 = node;
-        bucket->unk10 = node->next;
+        bucket->next = node->next;
         *(volatile long*)&bucket->unk00 = 0;  // release lock
         _mm_mfence();
     }
@@ -3023,20 +3023,20 @@ unsigned int BSResource::AcquireAndProcessHeldObject(Struct_1405137e0* ctx /* sr
             obj = (long long)cur;
             // bump the refcount (+0x1000 step) of the held object before the slot swap
             if (cur) {
-                long old = cur->unk10, prev;  // src: GUESS (medium) refcount word
+                long old = cur->refCount, prev;  // src: GUESS (medium) refcount word
                 do {
                     prev = old;
-                    old = _InterlockedCompareExchange((volatile long*)&cur->unk10, old + 0x1000, old);
+                    old = _InterlockedCompareExchange((volatile long*)&cur->refCount, old + 0x1000, old);
                 } while (old != prev);
             }
             ((bool (*)(void* slot, void* newv, void* expected))BSTSmartPointer_CompareExchange_51e20)(&holder->stream, &obj, &resultObj);
             // drop the bump; release the object when the count reaches zero
             if (cur) {
-                long old2 = cur->unk10, prev2, next2;  // src: GUESS (medium) refcount word
+                long old2 = cur->refCount, prev2, next2;  // src: GUESS (medium) refcount word
                 do {
                     prev2 = old2;
                     next2 = old2 - 0x1000;
-                    old2 = _InterlockedCompareExchange((volatile long*)&cur->unk10, next2, old2);
+                    old2 = _InterlockedCompareExchange((volatile long*)&cur->refCount, next2, old2);
                 } while (old2 != prev2);
                 if ((next2 & 0xFFFFF000) == 0)
                     ((PolymorphicObject*)obj)->DeletingDtor(1);
@@ -3162,11 +3162,11 @@ void BSResource::ClearEntryArray_14051e180(Struct_14051e180* self /* src: GUESS 
         if (entries) {
             count = base->capacity;
             if (count) {
-                char* entry = (char*)&entries->unk10;  // src: GUESS (medium) first entry's pointer field
+                char* entry = (char*)&entries->next;  // src: GUESS (medium) first entry's pointer field
                 do {
                     --count;
                     if (*(unsigned long long*)entry) {
-                        Opaque_14051e180_obj* obj = (Opaque_14051e180_obj*)((Struct_14051e180_entry*)entry)[-1].unk00;  // src: GUESS (medium) 0x38-byte object
+                        Opaque_14051e180_obj* obj = (Opaque_14051e180_obj*)((Struct_14051e180_entry*)entry)[-1].heldEntry;  // src: GUESS (medium) 0x38-byte object
                         if (obj) {
                             sub_14051e230(obj);
                             ((void (*)(void* p, unsigned long long size))operator_delete_sized)(obj, 0x38);
@@ -3426,9 +3426,9 @@ unsigned BSResource::EnumerateLooseFileNames(Struct_14060a920* path /* src: GUES
                     Functor f;
                     f.vt = vtbl_1417e16e8;
                     f.arr = outArray;
-                    unsigned idx = BSTArrayBase_AddUninitialized(&outArray->unk10, &f, outArray->unk08, 8);  // src: GUESS (low)
+                    unsigned idx = BSTArrayBase_AddUninitialized(&outArray->count, &f, outArray->capacity, 8);  // src: GUESS (low)
                     f.vt = vtbl_1417e1408;
-                    BSFixedString_ctor_b1090(&((unsigned long long*)outArray->unk00)[idx], r);
+                    BSFixedString_ctor_b1090(&((unsigned long long*)outArray->elements)[idx], r);
                 }
             }
         }
@@ -3602,7 +3602,7 @@ uint8_t BSResource::GetRandomFileInDirectory(char* path /* src: GUESS (medium) *
                                 ReleaseArchive(prevCached);
                             }
                             foundArchive.reset(*it);
-                            foundEntry = (ArchiveDirEntry*)((Struct_140eb62b0_p*)foundArchive.p)->unk1B8 + dirIndex;
+                            foundEntry = (ArchiveDirEntry*)((Struct_140eb62b0_p*)foundArchive.p)->directoryEntries + dirIndex;
                             break;
                         }
                     } while (span >= 2);
@@ -3622,7 +3622,7 @@ check_found:
         if (!fileCount) {
             goto fail;
         }
-        uint8_t noLock = ((Struct_140eb62b0_p*)foundArchive.p)->unk208 & 0x20;  // src: GUESS (medium)
+        uint8_t noLock = ((Struct_140eb62b0_p*)foundArchive.p)->archiveFlags & 0x20;  // src: GUESS (medium)
         if (!noLock) {
             EnterCriticalSection((LPCRITICAL_SECTION)(foundArchive.p + 0x1E0));
             fileCount = foundEntry->count;
@@ -3642,7 +3642,7 @@ check_found:
         if (!lastSlash) {
             goto fail;
         }
-        strcpy_s((char*)&lastSlash->unk01, outPath - (char*)lastSlash + 0x103, fileName);
+        strcpy_s((char*)&lastSlash->fileName, outPath - (char*)lastSlash + 0x103, fileName);
         if (!noLock) {
             LeaveCriticalSection((LPCRITICAL_SECTION)(foundArchive.p + 0x1E0));
         }

@@ -5,7 +5,7 @@
 namespace {
 // Struct_141032aa0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141032aa0_result {
-    void* unk00;  // 00
+    void* bitmap;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141032aa0_result) == 0x8, "Struct_141032aa0_result layout");
 }
@@ -13,8 +13,8 @@ static_assert(sizeof(Struct_141032aa0_result) == 0x8, "Struct_141032aa0_result l
 namespace {
 // Struct_141032aa0_iid: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141032aa0_iid {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long guidLow;           // 00  src: GUESS (medium)
+    unsigned long long guidHigh;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141032aa0_iid) == 0x10, "Struct_141032aa0_iid layout");
 }
@@ -36,14 +36,14 @@ extern "C" int sub_141032aa0(void* owner /* src: GUESS (medium) */, void* source
     if (!source) return 0x80004003;
     Struct_141032aa0_result* resultPtr = result;  // src: GUESS (medium) alias of the out-pointer
     if (!result) return 0x80004003;
-    result->unk00 = 0;
+    result->bitmap = 0;
     unsigned long long ids[3];  // src: GUESS (low) scratch buffer filled by source query
     int hr = (*(int (**)(void*, unsigned long long*))(*(char**)source + 0x20))(source, ids);  // src: GUESS (medium)
     if (hr >= 0) {
         // Source already matches the requested id: hand it back directly.
-        if (ids[0] == iid->unk00 && ids[1] == iid->unk08) {
+        if (ids[0] == iid->guidLow && ids[1] == iid->guidHigh) {
             (*(void (**)(void*))(*(char**)source + 8))(source);
-            resultPtr->unk00 = source;
+            resultPtr->bitmap = source;
             return hr;  // src: GUESS (low)
         }
         Hold hold;  // src: GUESS (medium) scoped reference, released on every exit path

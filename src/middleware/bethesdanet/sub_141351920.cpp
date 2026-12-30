@@ -26,17 +26,17 @@ static_assert(offsetof(Struct_141351920_messages, text) == 0x2B0, "Struct_141351
 // Struct_141351920_owner: the part of the owner this function uses; src: SHAPE (unk<offset>)
 struct Struct_141351920_owner {
     unsigned char _pad_0[0x23028];
-    Struct_141351920_messages* unk23028;  // 23028  // src: GUESS (confidence: low) (sub-object holding the message state)
+    Struct_141351920_messages* callback;  // 23028  // src: GUESS (confidence: low) (sub-object holding the message state); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141351920_owner) == 0x23030, "Struct_141351920_owner size");
-static_assert(offsetof(Struct_141351920_owner, unk23028) == 0x23028, "Struct_141351920_owner layout");
+static_assert(offsetof(Struct_141351920_owner, callback) == 0x23028, "Struct_141351920_owner layout");
 }
 
 // FixedString::Append, up to the zero; src: GUESS (confidence: high) (the messages name the class FixedString; adds a text up to its terminator)
 extern "C" void FixedString_Append_28a50(void* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */);  // 141328a50
 
 extern "C" void sub_141351920(Struct_141351920_owner* owner /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_141351920_messages* messages = owner->unk23028;
+    Struct_141351920_messages* messages = owner->callback;
     if (messages->text.unk8 != 0)
         return;
     messages->text.unk8 = 0;

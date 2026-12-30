@@ -25,17 +25,17 @@ static_assert(offsetof(Struct_14135bbe0_state, text) == 0x2B0, "text offset");
 // Struct_14135bbe0_owner: the object this function is given; src: SHAPE (unk<offset>, no class identity)
 struct Struct_14135bbe0_owner {
     unsigned char _pad_0[0x23028];
-    Struct_14135bbe0_state* state;  // 23028  // src: GUESS (confidence: medium) (state object the text is kept in)
+    Struct_14135bbe0_state* callback;  // 23028  // src: GUESS (confidence: medium) (state object the text is kept in)
 };
 static_assert(sizeof(Struct_14135bbe0_owner) == 0x23030, "Struct_14135bbe0_owner layout");
-static_assert(offsetof(Struct_14135bbe0_owner, state) == 0x23028, "state offset");
+static_assert(offsetof(Struct_14135bbe0_owner, callback) == 0x23028, "state offset");
 }
 
 // sub_141328a50: appends a text up to its terminator to a FixedString; src: GUESS (confidence: high) (the messages name the class FixedString)
 extern "C" void FixedString_Append_28a50(Struct_14135bbe0_text* self, const char* text);  // 141328a50
 
 extern "C" void sub_14135bbe0(Struct_14135bbe0_owner* owner /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_14135bbe0_state* state = owner->state;
+    Struct_14135bbe0_state* state = owner->callback;
     if (state->text.length != 0)
         return;
     // retail clears the buffer again even though it is known empty; keep both stores

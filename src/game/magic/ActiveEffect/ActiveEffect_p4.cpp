@@ -80,8 +80,8 @@ struct LNode {
 namespace {
 // Struct_1405bca00_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405bca00_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* item;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405bca00_node) == 0x10, "Struct_1405bca00_node layout");
 }
@@ -328,13 +328,13 @@ void* ActiveEffect::ForEachHitEffect(void* visitor) {
     if (node) {
         void** nextSlot;  // src: GUESS (medium)
         do {
-            nextSlot = &node->unk08;
+            nextSlot = &node->next;
             // end of list: no item and no next node
-            if (!node->unk08 && !node->unk00)
+            if (!node->next && !node->item)
                 break;
             if (visitResult != 1)
                 break;
-            visitResult = (*(int (**)(void*, void*))(*(char**)visitor + 8))(visitor, node->unk00);
+            visitResult = (*(int (**)(void*, void*))(*(char**)visitor + 8))(visitor, node->item);
             node = (Struct_1405bca00_node*)*nextSlot;
         } while (*nextSlot);
     }

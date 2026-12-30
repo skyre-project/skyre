@@ -12,7 +12,7 @@ struct Struct_140bd6c20_node;
 namespace {
 // Struct_140bd6c20_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd6c20_node {
-    long long unk00;                    // 00
+    long long key;                    // 00  src: GUESS (medium)
     int dataIndex;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     Struct_140bd6c20_node* next;  // 10  src: GUESS (medium)
@@ -24,9 +24,9 @@ namespace {
 // Struct_140bd6c20_nodeMap: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd6c20_nodeMap {
     unsigned char _pad_0[0x7C];
-    unsigned int unk7C;  // 7C
+    unsigned int bucketCount;  // 7C  src: GUESS (medium)
     unsigned char _pad_80[0x8];
-    void* unk88;  // 88
+    void* sentinel;  // 88  src: GUESS (medium)
     unsigned char _pad_90[0x8];
     void* buckets;  // 98  src: GUESS (low)
 };
@@ -56,11 +56,11 @@ extern "C" bool sub_140bd6c20(Struct_140bd6c20_self* self /* src: GUESS (high) (
         BSCRC32_CRC_8Bytes(&hash, *key);
         char* buckets = (char*)nodeMap->buckets;  // src: GUESS (medium) (bucket array)
         if (buckets != nullptr) {
-            unsigned long long bucketIdx = (unsigned long long)(nodeMap->unk7C - 1u) & hash;  // src: GUESS (medium) (mask index)
+            unsigned long long bucketIdx = (unsigned long long)(nodeMap->bucketCount - 1u) & hash;  // src: GUESS (medium) (mask index)
             Struct_140bd6c20_node* node = (Struct_140bd6c20_node*)(buckets + bucketIdx * 0x18);  // src: GUESS (high) (first node in bucket)
             if (*(long long*)(buckets + bucketIdx * 0x18 + 0x10) != 0) {
                 do {
-                    if (node->unk00 == *key) {
+                    if (node->key == *key) {
                         int dataIdx = node->dataIndex;  // src: GUESS (medium) (index into graph data)
                         if (dataIdx >= 0 && dataIdx < graph->count) {
                             ((unsigned*)graph->data)[(long long)dataIdx] = val;
@@ -69,7 +69,7 @@ extern "C" bool sub_140bd6c20(Struct_140bd6c20_self* self /* src: GUESS (high) (
                         break;
                     }
                     node = node->next;
-                } while ((char*)node != (char*)nodeMap->unk88);
+                } while ((char*)node != (char*)nodeMap->sentinel);
             }
         }
     }

@@ -5,13 +5,13 @@ namespace {
 // Struct_14020dfb0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020dfb0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x3F4];         // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk3FC;                // 3FC
+    unsigned char strings[0x3F4];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int stringCount;                // 3FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020dfb0_self) == 0x400, "Struct_14020dfb0_self layout");
 // Struct_14020dfb0_slot: a record only this function uses (one 0x10-byte slot of the array at self+8); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_14020dfb0_slot {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_14020dfb0_slot) == 0x10, "Struct_14020dfb0_slot layout");
@@ -20,15 +20,15 @@ static_assert(sizeof(Struct_14020dfb0_slot) == 0x10, "Struct_14020dfb0_slot layo
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" void sub_14020dfb0(Struct_14020dfb0_self* self) {
     // low 31 bits of +0x3fc hold the slot count; the top bit is cleared on read
-    u64 remaining = self->unk3FC & 0x7fffffffu;  // src: GUESS (medium)
+    u64 remaining = self->stringCount & 0x7fffffffu;  // src: GUESS (medium)
     if (remaining != 0) {
-        Struct_14020dfb0_slot* slot = (Struct_14020dfb0_slot*)self->unk08;  // src: GUESS (medium)
+        Struct_14020dfb0_slot* slot = (Struct_14020dfb0_slot*)self->strings;  // src: GUESS (medium)
         do {
-            BSFixedString_Release(slot->unk00);
+            BSFixedString_Release(slot->text);
             ++slot;
             remaining--;
         } while (remaining != 0);
     }
     // mark the count as consumed by setting the top bit
-    self->unk3FC = 0x80000000u;
+    self->stringCount = 0x80000000u;
 }

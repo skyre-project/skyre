@@ -24,6 +24,7 @@ struct Struct_141620590_content {
 static_assert(sizeof(Struct_141620590_content) == 0x170, "Struct_141620590_content layout");
 
 // Struct_141620590_row: LoadOrderEntry with the members this function sets; src: SHAPE (unk<offset>)
+// field names: those of LoadOrderEntry at the same offsets
 struct Struct_141620590_row {
     const void* vtbl;  // 00
     unsigned char _pad_8[0x4];
@@ -40,14 +41,14 @@ struct Struct_141620590_row {
     UI_Text3* descriptionText;                    // 70  the description  src: GUESS (medium)
     UI_image* icon;                    // 78  the icon  src: GUESS (low)
     unsigned char _pad_80[0x8];
-    void* unk88;                        // 88
+    void* statusIcon;                        // 88  src: GUESS (medium)
     UI_image* highlight;                    // 90  the highlight frame  src: GUESS (low)
     bool isHighlighted;                         // 98  src: GUESS (low)
     unsigned char _pad_99[0x7];
     Struct_141620590_content* content;    // A0  src: GUESS (medium)
     bool hasBuiltinIcon;                         // A8  src: GUESS (low)
     unsigned char _pad_A9[0x7];
-    void* unkB0;                        // B0
+    void* highlightTexture;                        // B0  src: GUESS (medium)
     void* unkB8;                        // B8
     void* unkC0;                        // C0
     void* unkC8;                        // C8
@@ -100,13 +101,13 @@ void* LoadOrderEntry_CC::Construct_141620590(void* box /* src: GUESS (high) */) 
     Struct_141620590_row* row /* src: GUESS (high) */ = (Struct_141620590_row*)this;
     const float rect[4] = {0.0f, 0.0f, 1.0f, 1.0f};
     UI_element_ctor_e7a50((UI_element*)row, (UI_element*)box, 0, rect);
-    row->unkB0 = nullptr;
+    row->highlightTexture = nullptr;
     row->unkB8 = nullptr;
     row->unkC0 = nullptr;
     row->unkC8 = nullptr;
     row->unkD0 = nullptr;
     row->kind = kKind_3;
-    row->unk88 = nullptr;
+    row->statusIcon = nullptr;
     row->isHighlighted = false;
     row->unkD8 = false;
     row->content = nullptr;

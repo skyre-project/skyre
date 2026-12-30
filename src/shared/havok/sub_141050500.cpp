@@ -9,8 +9,8 @@ namespace {
 // Struct_141050500_group: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141050500_group {
     unsigned char _pad_0[0x60];
-    void* unk60;                        // 60
-    int unk68;                          // 68
+    void* entities;                        // 60  src: GUESS (medium)
+    int entityCount;                          // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_141050500_group) == 0x70, "Struct_141050500_group layout");
@@ -33,17 +33,17 @@ extern "C" char* sub_141050500(char* self /* src: GUESS (medium) */, clib::BSTAr
         do {
             int entryIdx = 0;  // src: GUESS (medium)
             Struct_141050500_group* group = (Struct_141050500_group*)*(char**)((char*)list->data + groupOffset);  // src: GUESS (medium)
-            if (group->unk68 > 0) {
+            if (group->entityCount > 0) {
                 s64 entryOffset = 0;  // src: GUESS (medium)
                 do {
-                    hkpEntity* entry = (hkpEntity*)*(char**)((char*)group->unk60 + entryOffset);  // src: GUESS (medium)
+                    hkpEntity* entry = (hkpEntity*)*(char**)((char*)group->entities + entryOffset);  // src: GUESS (medium)
                     // Drain pending items before processing this entry.
                     while (entry->collidable.collisionEntries.size > 0)
                         hkpWorldAgentUtil_removeAgentAndItsToiEvents(*(char**)(entry->collidable.collisionEntries.data));
                     hkpWorld_updateCollisionFilterOnEntity((hkpWorld*)target, entry, 0, 1);
                     ++entryIdx;
                     entryOffset += 8;
-                } while (entryIdx < group->unk68);
+                } while (entryIdx < group->entityCount);
             }
             ++groupIdx;
             groupOffset += 8;

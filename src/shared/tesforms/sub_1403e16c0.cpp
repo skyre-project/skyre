@@ -13,7 +13,7 @@ namespace {
 // Struct_1403e16c0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e16c0_owner {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char targets[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403e16c0_owner) == 0x10, "Struct_1403e16c0_owner layout");
 }
@@ -25,7 +25,7 @@ struct Struct_1403e16c0_node {
     unsigned int nodeKey;  // 08  src: GUESS (low)
     unsigned char _pad_C[0xC];
     char* context;                        // 18  src: GUESS (low)
-    char* unk20;                        // 20
+    char* owner;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e16c0_node) == 0x28, "Struct_1403e16c0_node layout");
 }
@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_1403e16c0_node) == 0x28, "Struct_1403e16c0_node layo
 namespace {
 // Struct_1403e16c0_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403e16c0_cursor {
-    void* unk00;                        // 00
+    void* target;                        // 00  src: GUESS (low)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e16c0_cursor) == 0x10, "Struct_1403e16c0_cursor layout");
@@ -48,15 +48,15 @@ extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420de418[];
 
 extern "C" void sub_1403e16c0(Struct_1403e16c0_owner* owner /* src: GUESS (medium) */, TESQuest* ctx /* src: GUESS (medium) */) {
-    Struct_1403e16c0_cursor* cursor = (Struct_1403e16c0_cursor*)&owner->unk08;  // src: GUESS (medium) list head at owner+8
+    Struct_1403e16c0_cursor* cursor = (Struct_1403e16c0_cursor*)&owner->targets;  // src: GUESS (medium) list head at owner+8
     if (cursor) {
         do {
-            Struct_1403e16c0_node* node = (Struct_1403e16c0_node*)cursor->unk00;  // src: GUESS (medium) list node
+            Struct_1403e16c0_node* node = (Struct_1403e16c0_node*)cursor->target;  // src: GUESS (medium) list node
             if (node) {
                 TESCondition_InitItem(node, ctx);
                 uint32_t nodeKey = node->nodeKey;  // src: GUESS (medium) key stored at node+8
                 node->context = (char*)ctx;
-                node->unk20 = (char*)owner;
+                node->owner = (char*)owner;
                 if (nodeKey) {
                     TESFile* ctxObj = TESForm_GetFile(ctx, -1);  // src: GUESS (low)
                     TESForm_AddCompileIndex((TESForm*)&nodeKey, ctxObj);

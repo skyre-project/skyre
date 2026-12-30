@@ -6,9 +6,9 @@ namespace {
 // Struct_140be08c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140be08c0_self {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* buckets;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
-    void* unk50;  // 50
+    void* tail;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be08c0_self) == 0x58, "Struct_140be08c0_self layout");
 }
@@ -21,7 +21,7 @@ extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 1
 extern "C" char sub_140be08c0(Struct_140be08c0_self* self, unsigned long long key) {
     unsigned hash;
     BSCRC32_CRC_8Bytes(&hash, key);
-    void** slot = ARRAY_ELEMENT(void*, self->unk40, (hash & 0x1FF));
+    void** slot = ARRAY_ELEMENT(void*, self->buckets, (hash & 0x1FF));
     Struct_140be07d0* n = (Struct_140be07d0*)*slot;
     if (n) {
         while ((long long)n->key != (long long)key) {
@@ -34,9 +34,9 @@ insert: {
     Struct_140be07d0* node = (Struct_140be07d0*)BSTScrapBlockPool_Record0x18_Allocate((char*)self);
     node->next = (long long)(*slot);
     node->key = key;
-    *(long long**)self->unk50 = (long long*)node;
+    *(long long**)self->tail = (long long*)node;
     *slot = node;
-    self->unk50 = node;
+    self->tail = node;
     return 1;
 }
 }

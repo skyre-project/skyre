@@ -8,7 +8,7 @@ namespace {
 // Struct_141555ca0_lastNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141555ca0_lastNode {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* next;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141555ca0_lastNode) == 0x30, "Struct_141555ca0_lastNode layout");
 }
@@ -21,7 +21,7 @@ struct Struct_141555ca0_item {
     unsigned char _pad_1C[0x1];
     unsigned char unk1D;  // 1D
     unsigned char _pad_1E[0xA];
-    void* unk28;  // 28
+    void* next;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x10];
     unsigned int slotIndex;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
@@ -91,11 +91,11 @@ extern "C" void* sub_141555ca0() {
         // Append item to the tail of the slot list.
         lastNode = (Struct_141555ca0_lastNode*)slot->last;
         if (lastNode)
-            lastNode->unk28 = item;
+            lastNode->next = item;
         else
             slot->first = item;
         slot->last = item;
-        item->unk28 = 0;
+        item->next = 0;
         BSLockFreeQueue_Push_55e30(g_LockFreeRingQueue_InitAndProduce_lock_2, node);
         _mm_lfence();
         // Release: drop the lock count, or free the slot when this is the last holder.

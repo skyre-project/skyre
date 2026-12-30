@@ -103,7 +103,7 @@ namespace {
 // Struct_1411d3920_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411d3920_self_2 {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int agentCount;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411d3920_self_2) == 0x24, "Struct_1411d3920_self_2 layout");
 }
@@ -121,7 +121,7 @@ namespace {
 // Struct_1411d3920_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d3920_newRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411d3920_newRef) == 0xC, "Struct_1411d3920_newRef layout");
 }
@@ -130,7 +130,7 @@ namespace {
 // Struct_1411d3920_oldRef2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d3920_oldRef2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411d3920_oldRef2) == 0xC, "Struct_1411d3920_oldRef2 layout");
 }
@@ -741,9 +741,9 @@ struct Pin {
 namespace {
 // Struct_1411d5690_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d5690_p {
-    unsigned int unk00;  // 00
+    unsigned int capacity;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x14];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411d5690_p) == 0x20, "Struct_1411d5690_p layout");
 }
@@ -751,7 +751,7 @@ namespace {
 // Struct_1411d5690_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411d5690_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char agents[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411d5690_a1) == 0x10, "Struct_1411d5690_a1 layout");
 }
@@ -969,9 +969,9 @@ LABEL_17: {
     Struct_1411d3920_oldRef2* oldRef2 = (Struct_1411d3920_oldRef2*)(*(void**)&self->agentsA.size);  // src: GUESS (medium)
     if ((char*)newRef != (char*)oldRef2) {
         if (newRef)
-            _InterlockedIncrement((volatile long*)&newRef->unk08);
+            _InterlockedIncrement((volatile long*)&newRef->refCount);
         (*(void**)&self->agentsA.size) = newRef;
-        if (oldRef2 && _InterlockedExchangeAdd((volatile long*)&oldRef2->unk08, -1) == 1)
+        if (oldRef2 && _InterlockedExchangeAdd((volatile long*)&oldRef2->refCount, -1) == 1)
             ((PolymorphicObject*)oldRef2)->DeletingDtor(1);  // retail mov edx,ebp (= xadd result 1); was -1
     }
 }
@@ -979,12 +979,12 @@ LABEL_17: {
         Struct_1411d3920_cur* curRef = (Struct_1411d3920_cur*)(*(void**)&self->agentsA.size);  // src: GUESS (medium)
         unsigned int flags = curRef->flags;  // src: GUESS (medium)
         unsigned int flagShift = flags >> 9;  // src: GUESS (low)
-        if ((flags & 0x200) == 0 && (((Struct_1411d3920_self_2*)self)->unk20)) {
+        if ((flags & 0x200) == 0 && (((Struct_1411d3920_self_2*)self)->agentCount)) {
             do {
                 char* entry = ((char**)self->movementState)[i];  // src: GUESS (medium)
                 ((IMovementPathManagerAgent*)entry)->AddRestrictionsForRepath(&(*(void**)&self->agentsA.size));
                 ++i;
-            } while (i < (((Struct_1411d3920_self_2*)self)->unk20));
+            } while (i < (((Struct_1411d3920_self_2*)self)->agentCount));
         }
         self->agentsA.capacity = 1;
         Struct_1411f2e50* mgr = (Struct_1411f2e50*)BSPathManager_GetSingleton();  // src: GUESS (low)
@@ -1525,9 +1525,9 @@ char* MovementPathManagerArbiter::Construct_1411d5690() {
     SKD_FN(1411d5690);
     Struct_140528cd0* list = (Struct_140528cd0*)this;  // src: GUESS (confidence: low) (read off the code: member Struct_140528cd0)
     *(unsigned*)list = 0;
-    Struct_1411d5690_p* p = (Struct_1411d5690_p*)((Struct_1411d5690_a1*)list)->unk08;
-    p->unk00 = 0x80000000u;
-    ((char* (*)(void* a))BSTArrayBase_ctor)(&p->unk18);
+    Struct_1411d5690_p* p = (Struct_1411d5690_p*)((Struct_1411d5690_a1*)list)->agents;
+    p->capacity = 0x80000000u;
+    ((char* (*)(void* a))BSTArrayBase_ctor)(&p->count);
     list->unk28 = 0;
     return (char*)list;
 }

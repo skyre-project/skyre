@@ -36,11 +36,11 @@ namespace {
 // Struct_1409392b0_args: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409392b0_args {
     unsigned char _pad_0[0x48];
-    long long unk48;  // 48
+    long long healthMeter;  // 48  src: GUESS (medium)
     unsigned char _pad_50[0x40];
-    long long unk90;  // 90
+    long long nameFrame;  // 90  src: GUESS (medium)
     unsigned char _pad_98[0x10];
-    long long unkA8;  // A8
+    long long nameText;  // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409392b0_args) == 0xB0, "Struct_1409392b0_args layout");
 }
@@ -402,9 +402,9 @@ long long* EnemyHealth::RegisterHUDComponent_1409392b0(FxDelegateArgs* owner__p 
     FxDelegateArgs* owner = owner__p;
     SKD_FN(1409392b0);
     GFxValue_assign((long long*)&this->root, (long long*)owner->_args);
-    GFxValue_assign((long long*)&this->healthMeter, &((Struct_1409392b0_args*)owner->_args)->unk48);
-    GFxValue_assign((long long*)&this->nameFrame, &((Struct_1409392b0_args*)owner->_args)->unk90);
-    return GFxValue_assign((long long*)&this->nameText, &((Struct_1409392b0_args*)owner->_args)->unkA8);
+    GFxValue_assign((long long*)&this->healthMeter, &((Struct_1409392b0_args*)owner->_args)->healthMeter);
+    GFxValue_assign((long long*)&this->nameFrame, &((Struct_1409392b0_args*)owner->_args)->nameFrame);
+    return GFxValue_assign((long long*)&this->nameText, &((Struct_1409392b0_args*)owner->_args)->nameText);
 }
 
 // sub_14093bce0  name: EnemyHealth::`scalar deleting destructor'  // src: LE_MAP (??_GEnemyHealth@@UAEPAXI@Z, matched by vtable slot 0x0 of EnemyHealth)

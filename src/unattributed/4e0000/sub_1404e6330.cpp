@@ -9,7 +9,7 @@ namespace {
 // Struct_1404e6330_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e6330_self {
     unsigned char _pad_0[0x78];
-    long long unk78;  // 78
+    long long openNodeBuckets;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e6330_self) == 0x80, "Struct_1404e6330_self layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1404e6330_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e6330_next {
     unsigned char _pad_0[0x48];
-    long long unk48;  // 48
+    long long prevSlot;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e6330_next) == 0x50, "Struct_1404e6330_next layout");
 }
@@ -27,8 +27,8 @@ namespace {
 // Struct_1404e6330_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e6330_node {
     unsigned char _pad_0[0x48];
-    long long unk48;                    // 48
-    long long unk50;                    // 50
+    long long prevSlot;                    // 48  src: GUESS (medium)
+    long long next;                    // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e6330_node) == 0x58, "Struct_1404e6330_node layout");
 }
@@ -40,7 +40,7 @@ extern "C" long long sub_1404e6330(TeleportDoorSearch* taskPool /* src: GUESS (m
     Struct_1404e6330_self* self = (Struct_1404e6330_self*)taskPool;
     Struct_1404e6330_node* node = 0;  // src: GUESS (medium)
     unsigned int slotIndex = 0;  // src: GUESS (medium)
-    long long* slot = &self->unk78;  // src: GUESS (medium)
+    long long* slot = &self->openNodeBuckets;  // src: GUESS (medium)
     Struct_1404e6330_next* next;  // src: GUESS (medium)
     long long newHead;  // src: GUESS (medium)
     int pollCount;  // src: GUESS (medium)
@@ -55,14 +55,14 @@ extern "C" long long sub_1404e6330(TeleportDoorSearch* taskPool /* src: GUESS (m
     next = (Struct_1404e6330_next*)*(long long*)(*slot + 0x50);
     node = (Struct_1404e6330_node*)*slot;
     if (next) {
-        next->unk48 = (long long)slot;
+        next->prevSlot = (long long)slot;
         newHead = *(long long*)(*slot + 0x50);
     } else {
         newHead = 0;
     }
     *slot = newHead;
-    node->unk48 = 0;
-    node->unk50 = 0;
+    node->prevSlot = 0;
+    node->next = 0;
 LABEL_9:
     self_->lastSearchedNode = (long long)node;
     pollCount = 0;

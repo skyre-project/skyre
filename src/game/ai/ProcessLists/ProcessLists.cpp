@@ -53,9 +53,9 @@ struct Struct_Assign_np {
 namespace {
 // Struct_140783130_entries: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140783130_entries {
-    unsigned int unk00;                 // 00
-    float unk04;                        // 04
-    bool unk08;                         // 08
+    unsigned int actorHandle;                 // 00  src: GUESS (medium)
+    float deltaTime;                        // 04  src: GUESS (low)
+    bool isForced;                         // 08  src: GUESS (low)
 };
 }
 
@@ -114,9 +114,9 @@ struct Struct_140784cc0_child {
     unsigned char _pad_0[0x18];
     long long unk18;  // 18
     unsigned char _pad_20[0x10];
-    char* unk30;  // 30
+    char* effectData;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x50];
-    char* unk88;  // 88
+    char* owner;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140784cc0_child) == 0x90, "Struct_140784cc0_child layout");
 }
@@ -179,7 +179,7 @@ namespace {
 // Struct_140784cc0_obj30: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140784cc0_obj30 {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140784cc0_obj30) == 0xF8, "Struct_140784cc0_obj30 layout");
 }
@@ -1644,9 +1644,9 @@ void ProcessLists::UpdateHighActors_83130(float value /* src: GUESS (low) */, bo
                         }
                         size_t entryOffset /* src: GUESS (low) */ = 3ULL * slot;
                         char* entries /* src: GUESS (low) */ = g_ProcessLists_UpdateHandleArrayState_pRec12;
-                        ((Struct_140783130_entries*)(&((unsigned int*)entries)[entryOffset]))->unk00 = handle;
-                        ((Struct_140783130_entries*)(&((unsigned int*)entries)[entryOffset]))->unk04 = value;
-                        ((Struct_140783130_entries*)(&((unsigned int*)entries)[entryOffset]))->unk08 = force;
+                        ((Struct_140783130_entries*)(&((unsigned int*)entries)[entryOffset]))->actorHandle = handle;
+                        ((Struct_140783130_entries*)(&((unsigned int*)entries)[entryOffset]))->deltaTime = value;
+                        ((Struct_140783130_entries*)(&((unsigned int*)entries)[entryOffset]))->isForced = force;
                         BSJobs_JobList_AddJob((char**)queue, (void*)&sub_1407894d0, (void*)(uintptr_t)slot);
                     }
                     ++index;
@@ -1762,9 +1762,9 @@ void ProcessLists::RemoveStateEntriesForOwner(char* owner /* src: GUESS (medium)
             char** end = count ? (char**)children->handleBase + count : 0;  // src: GUESS (medium)
             if (end == cursor) break;
             Struct_140784cc0_child* child = (Struct_140784cc0_child*)*cursor;  // src: GUESS (medium)
-            if ((*(unsigned (**)(char*))(*(char**)child + 0x160))((char*)child) == 4 && child && child->unk88 == owner) {
-                Struct_140784cc0_obj30* obj30 = (Struct_140784cc0_obj30*)child->unk30;  // src: GUESS (medium)
-                if (obj30) obj30->unkF4 |= 1u;
+            if ((*(unsigned (**)(char*))(*(char**)child + 0x160))((char*)child) == 4 && child && child->owner == owner) {
+                Struct_140784cc0_obj30* obj30 = (Struct_140784cc0_obj30*)child->effectData;  // src: GUESS (medium)
+                if (obj30) obj30->flags |= 1u;
                 child->unk18 = 0;
                 Ref r(((char*)child));  // src: GUESS (medium)
                 unsigned index = ((char*)cursor - (char*)children->handleBase) >> 3;  // src: GUESS (medium)

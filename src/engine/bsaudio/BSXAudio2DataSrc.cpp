@@ -27,7 +27,7 @@ namespace {
 // Struct_140cdb780_tableCur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cdb780_tableCur {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int extension;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cdb780_tableCur) == 0x8, "Struct_140cdb780_tableCur layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_140cdb780_dataPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cdb780_dataPtr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int headerSize;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cdb780_dataPtr) == 0xC, "Struct_140cdb780_dataPtr layout");
 }
@@ -45,9 +45,9 @@ namespace {
 // Struct_140cdbff0_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cdbff0_src {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int fileSize;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* fileBuffer;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cdbff0_src) == 0x18, "Struct_140cdbff0_src layout");
 }
@@ -65,7 +65,7 @@ namespace {
 // Struct_140cdb780_cfg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cdb780_cfg {
     unsigned char _pad_0[0x12C];
-    unsigned int unk12C;  // 12C
+    unsigned int bufferSizeThreshold;  // 12C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cdb780_cfg) == 0x130, "Struct_140cdb780_cfg layout");
 }
@@ -303,7 +303,7 @@ bool BSXAudio2DataSrc::DoQueuedSyncOpen(uint32_t* reqIn) {
         }
         char* tableEnd = (char*)&((Struct_g_BSXAudio2DataSrc_DoQueuedSyncOpen_data_el*)tableBase)[entryCount];  // src: GUESS (medium)
         if ((char*)tableCur != tableEnd) {
-            uint32_t* iter = &tableCur->unk04;  // src: GUESS (medium)
+            uint32_t* iter = &tableCur->extension;  // src: GUESS (medium)
             int err = 0;  // src: GUESS (medium)
             uint32_t matchedDir = savedTag;  // src: GUESS (low)
             while (true) {
@@ -336,7 +336,7 @@ bool BSXAudio2DataSrc::DoQueuedSyncOpen(uint32_t* reqIn) {
                     uint32_t readSize = stream.p->size;  // src: GUESS (medium)
                     if (matchedDir == g_BSXAudio2DataSrc_int_2) {
                         Struct_140cdb780_cfg* cfg = (Struct_140cdb780_cfg*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium) (BSAudioManager::GetSingleton)
-                        if (readSize > cfg->unk12C && matchedDir != g_BSXAudio2DataSrc_int) {
+                        if (readSize > cfg->bufferSizeThreshold && matchedDir != g_BSXAudio2DataSrc_int) {
                             uint32_t capped = readSize / 0x9C4u + 0x20080u;  // src: GUESS (low)
                             if (capped < readSize)
                                 readSize = capped;
@@ -372,7 +372,7 @@ bool BSXAudio2DataSrc::DoQueuedSyncOpen(uint32_t* reqIn) {
                             Struct_140cdb780_dataPtr* dataPtr = (Struct_140cdb780_dataPtr*)scrap.ptr;  // src: GUESS (medium)
                             uint32_t magic = *(uint32_t*)dataPtr;  // src: GUESS (medium)
                             if (magic == 0x455A5546u || magic == 0x46555A45u) {
-                                uint32_t skip = dataPtr->unk08 + 0xCu;  // src: GUESS (medium)
+                                uint32_t skip = dataPtr->headerSize + 0xCu;  // src: GUESS (medium)
                                 dataPtr = (Struct_140cdb780_dataPtr*)((char*)dataPtr + skip);
                                 readSize -= skip;
                             }
@@ -426,13 +426,13 @@ char BSXAudio2DataSrc::InitWithExternalData(char* src) {
     *(char**)&this->extPayload = src;
     if (!src)
         return 0;
-    Opaque_140cdbff0_dataBase* srcData = (Opaque_140cdbff0_dataBase*)((Struct_140cdbff0_src*)src)->unk10;  // src: GUESS (low) (pointer loaded from src+0x10)
+    Opaque_140cdbff0_dataBase* srcData = (Opaque_140cdbff0_dataBase*)((Struct_140cdbff0_src*)src)->fileBuffer;  // src: GUESS (low) (pointer loaded from src+0x10)
     if (!srcData)
         return 0;
-    BSWaveFile_ParseHeader((unsigned*)srcData, ((Struct_140cdbff0_src*)src)->unk04, (char*)&this->riffDataFormatData);
+    BSWaveFile_ParseHeader((unsigned*)srcData, ((Struct_140cdbff0_src*)src)->fileSize, (char*)&this->riffDataFormatData);
     if (!(this->headerFlags & 1))
         return 0;
-    char* dataBase = ((Struct_140cdbff0_src*)src)->unk10;  // src: GUESS (medium) (same pointer as srcData, reused as table base)
+    char* dataBase = ((Struct_140cdbff0_src*)src)->fileBuffer;  // src: GUESS (medium) (same pointer as srcData, reused as table base)
     if (this->format.unk00 != 0x161)
         goto LABEL_9;
     {

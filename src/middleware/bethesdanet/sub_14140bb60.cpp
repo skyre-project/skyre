@@ -7,8 +7,8 @@
 namespace {
 // Struct_14140bb60_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14140bb60_a1 {
-    long long unk00;                    // 00
-    int unk08;                          // 08
+    long long timings;                    // 00  src: GUESS (medium)
+    int timingKind;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     long long unk10;  // 10
 };
@@ -27,8 +27,8 @@ __forceinline long long perf_ns() {
 }
 
 extern "C" long long sub_14140bb60(Struct_14140bb60_a1* self, long long* out /* src: GUESS (medium) */, int kind /* src: GUESS (medium) */) {
-    self->unk00 = (long long)out;
-    self->unk08 = kind;
+    self->timings = (long long)out;
+    self->timingKind = kind;
     self->unk10 = 0;
     if (kind) {
         int fromFirstKind = kind - 1;

@@ -5,8 +5,8 @@ namespace {
 // Struct_1413876a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413876a0_self {
     unsigned char _pad_0[0xE0];
-    unsigned char unkE0[0xD8];          // E0  src: SHAPE (embedded object: address only)
-    unsigned char unk1B8[0x28];         // 1B8  src: SHAPE (embedded object: address only)
+    unsigned char lock[0xD8];          // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char operationProxy[0x28];         // 1B8  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk1E0[0x8];          // 1E0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1413876a0_self) == 0x1E8, "Struct_1413876a0_self layout");
@@ -30,7 +30,7 @@ struct LockGuard {
 
 extern "C" void sub_1413876a0(Struct_1413876a0_self* self) throw(...) {
     bnet_AsyncOperationProxy_Cancel(&self->unk1E0);
-    bnet_AsyncOperationProxy_Cancel(&self->unk1B8);
-    LockGuard g((char*)&self->unkE0);
+    bnet_AsyncOperationProxy_Cancel(&self->operationProxy);
+    LockGuard g((char*)&self->lock);
     bnet_TaskList_CancelAll(self);
 }

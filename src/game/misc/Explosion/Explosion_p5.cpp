@@ -46,7 +46,7 @@ namespace {
 // Struct_1407e42b0_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407e42b0_p {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20
+    unsigned char handleRefObject[0x8];  // 20  src: GUESS (medium)
 };
 }
 
@@ -165,7 +165,7 @@ namespace {
 // Struct_1407e42b0_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407e42b0_base {
     unsigned char _pad_0[0xDC];
-    unsigned int unkDC;  // DC
+    unsigned int flags;  // DC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e42b0_base) == 0xE0, "Struct_1407e42b0_base layout");
 }
@@ -187,7 +187,7 @@ namespace {
 // Struct_1407e42b0_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e42b0_resolved {
     unsigned char _pad_0[0x128];
-    unsigned int unk128;  // 128
+    unsigned int actorHandle;  // 128  src: GUESS (medium)
     unsigned char _pad_12C[0x4];
 };
 static_assert(sizeof(Struct_1407e42b0_resolved) == 0x130, "Struct_1407e42b0_resolved layout");
@@ -244,9 +244,9 @@ namespace {
 struct Struct_1407e8570_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x38];
-    Struct_1407e8570_self_unk40* unk40;  // 40
+    Struct_1407e8570_self_unk40* baseObject;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0xA8];
-    void* unkF0;  // F0
+    void* light;  // F0  src: GUESS (low) (field of Explosion)
 };
 static_assert(sizeof(Struct_1407e8570_self) == 0xF8, "Struct_1407e8570_self layout");
 }
@@ -411,10 +411,10 @@ Struct_1401d36e0* Explosion::SpawnExplosion(void* d__p) {
         if (shooter.p) {
             Struct_1407e42b0_resolved* resolved = (Struct_1407e42b0_resolved*)CallSlot<char*>(&TESObjectREFR_vtbl::AsProjectile, shooter.p);  // src: GUESS (low) (vfunc 0x478 result); class: GUESS (confidence: medium) (read, not recorded)
             if (resolved) {
-                unsigned h = resolved->unk128;  // src: GUESS (low) (handle at +0x128)
+                unsigned h = resolved->actorHandle;  // src: GUESS (low) (handle at +0x128)
                 LookupPtr r(&h);  // src: GUESS (low) (object resolved from handle)
                 if (r.p && shooter.p != r.p) {
-                    _InterlockedIncrement(&((HRef*)&((Struct_1407e42b0_p*)r.p)->unk20[0])->rc);
+                    _InterlockedIncrement(&((HRef*)&((Struct_1407e42b0_p*)r.p)->handleRefObject[0])->rc);
                     Opaque_1407e42b0_old* old = (Opaque_1407e42b0_old*)shooter.p;  // src: GUESS (medium) (previous shooter kept for release)
                     shooter.p = r.p;
                     ReleaseRef((char*)old);
@@ -426,7 +426,7 @@ Struct_1401d36e0* Explosion::SpawnExplosion(void* d__p) {
             g_pConcreteExplosionFactory[1] = 0;
             g_ConcreteExplosionFactory_Explosion_0_delete_flag = 1;
         }
-        Struct_1407e42b0_fac* fac = (Struct_1407e42b0_fac*)g_pConcreteExplosionFactory[(((Struct_1407e42b0_base*)d->base)->unkDC >> 7) & 1];  // src: GUESS (medium) (static factory picked by bit 7)
+        Struct_1407e42b0_fac* fac = (Struct_1407e42b0_fac*)g_pConcreteExplosionFactory[(((Struct_1407e42b0_base*)d->base)->flags >> 7) & 1];  // src: GUESS (medium) (static factory picked by bit 7)
         if (fac) launched = (Struct_1401d36e0*)((char* (*)(void*, void*))(*(const ConcreteExplosionFactory_vtbl**)fac)->Create)(fac, d);
         HandleTmp tmp(((char*)launched));  // src: GUESS (low)
     }
@@ -464,16 +464,16 @@ void Explosion::AttachLight() {
     Struct_1407e8570_self* self = ref;
     if (*(float*)appTimer_2 < *(float*)fHitEffectThresholdMod_Combat) {
         if (((TESObjectREFR*)self)->Get3D2()) {
-            TESObjectLIGH* anchorObj = (TESObjectLIGH*)self->unk40->unk98;  // src: GUESS (low)
+            TESObjectLIGH* anchorObj = (TESObjectLIGH*)self->baseObject->unk98;  // src: GUESS (low)
             if (anchorObj) {
                 long long anchorRef = (long long)((TESObjectREFR*)self)->Get3D2();  // src: GUESS (low)
                 NiPointLight* dynLight = (NiPointLight*)anchorObj->GenDynamic((long long*)self, (long long*)anchorRef, 0, 1, 0);  // src: GUESS (medium)
-                NiRefObject* oldLight = (NiRefObject*)self->unkF0;  // src: GUESS (medium)
+                NiRefObject* oldLight = (NiRefObject*)self->light;  // src: GUESS (medium)
                 if ((void*)oldLight != (void*)dynLight) {
                     // Take a reference on the new light before swapping it in.
                     if (dynLight)
                         _InterlockedIncrement((volatile long*)&dynLight->_refCount);
-                    self->unkF0 = dynLight;
+                    self->light = dynLight;
                     if (oldLight) {
                         // Release the previous light; destroy it when this was the last reference.
                         if (_InterlockedExchangeAdd((volatile long*)&oldLight->_refCount, -1) == 1)

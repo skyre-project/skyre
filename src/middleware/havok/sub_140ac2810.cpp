@@ -6,7 +6,7 @@ namespace {
 // Struct_140ac2810_desc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ac2810_desc {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
+    char* members;                        // 18  src: GUESS (medium)
     int count;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_140ac2810_desc) == 0x28, "Struct_140ac2810_desc layo
 namespace {
 // Struct_140ac2810_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ac2810_entry {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* typeNode;                        // 00  src: GUESS (medium)
+    unsigned short offset;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_140ac2810_entry) == 0x10, "Struct_140ac2810_entry layout");
@@ -47,12 +47,12 @@ extern "C" void sub_140ac2810(char* calc /* src: GUESS (medium) */, unsigned int
                         if (count > 0) {
                             uint64_t off = 0;
                             do {
-                                Struct_140ac2810_entry* entry = (Struct_140ac2810_entry*)(desc->unk18 + off);
+                                Struct_140ac2810_entry* entry = (Struct_140ac2810_entry*)(desc->members + off);
                                 sub_140ac2810(
                                     calc,
-                                    (unsigned int*)entry->unk00,
+                                    (unsigned int*)entry->typeNode,
                                     snapshot,
-                                    offset + entry->unk08,
+                                    offset + entry->offset,
                                     a5);
                                 ++i;
                                 off += 0x20;

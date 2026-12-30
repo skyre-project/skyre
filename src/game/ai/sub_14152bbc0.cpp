@@ -6,9 +6,9 @@
 namespace {
 // Struct_14152bbc0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14152bbc0_self {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* cullingProcess;                        // 00  src: GUESS (low)
+    void* objects;                        // 08  src: GUESS (medium)
+    unsigned int objectCount;                 // 10  src: GUESS (medium)
     unsigned int lastResult;                 // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14152bbc0_self) == 0x18, "Struct_14152bbc0_self layout");
@@ -20,12 +20,12 @@ extern "C" unsigned int sub_14152bbc0(Struct_14152bbc0_self* self /* src: GUESS 
     // Per-thread slot indexed by DAT_14369a278; holds the value from self+0x14 during the loop.
     unsigned int* tlsSlot = (unsigned int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x9F4);  // src: GUESS (medium)
     *tlsSlot = lastResult;
-    if (self->unk10) {
+    if (self->objectCount) {
         unsigned int index = 0;  // src: GUESS (high)
         do {
-            lastResult = BSCullingProcess_ProcessNonRecurse(((void**)*(void**)self->unk08)[index], self->unk00);  // src: GUESS (low)
+            lastResult = BSCullingProcess_ProcessNonRecurse(((void**)*(void**)self->objects)[index], self->cullingProcess);  // src: GUESS (low)
             index++;
-        } while (index < self->unk10);
+        } while (index < self->objectCount);
         *tlsSlot = 0;
     } else {
         *tlsSlot = 0;

@@ -20,7 +20,7 @@ namespace {
 // Struct_14068ddc0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14068ddc0_this {
     unsigned char _pad_0[0xEB];
-    unsigned char unkEB;  // EB
+    unsigned char voiceFlags;  // EB  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14068ddc0_this) == 0xEC, "Struct_14068ddc0_this layout");
 }
@@ -29,8 +29,8 @@ namespace {
 // Struct_14068ddc0_descPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14068ddc0_descPtr {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28;                // 28
+    unsigned char outputModel[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char outputFlags;                // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14068ddc0_descPtr) == 0x29, "Struct_14068ddc0_descPtr layout");
 }
@@ -133,8 +133,8 @@ void Actor::VoiceSoundFunctionEx(int* soundHandle /* src: GUESS (medium) */, TES
             char* soundFile = (char*)voiceInfo->voicePath;  // src: GUESS (medium)
             BSAudioManager* mgr = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium)
             BSAudioManager_GetSoundHandleByFile(mgr, soundHandle, &sh, 0x10, 0x80, soundFile);
-            BSSoundHandle_SetOutputModel(soundHandle, descPtr ? (char*)&descPtr->unk20 : 0);
-            if ((descPtr->unk28 & 1) != 0) {
+            BSSoundHandle_SetOutputModel(soundHandle, descPtr ? (char*)&descPtr->outputModel : 0);
+            if ((descPtr->outputFlags & 1) != 0) {
                 BSSoundHandle_SetPosition_c99c0(soundHandle, this->data.location.x, this->data.location.y, this->data.location.z);
                 NiNode* node = (NiNode*)(this->Get3D2());  // src: GUESS (medium)
                 BSSoundHandle_SetObjectToFollow(soundHandle, node);
@@ -145,7 +145,7 @@ void Actor::VoiceSoundFunctionEx(int* soundHandle /* src: GUESS (medium) */, TES
             AIProcess_SetSoundHandle(processPtr, 0, soundHandle);
             int dur = (int)(intptr_t)BSSoundHandle_GetDuration(soundHandle);  // src: GUESS (medium)
             float fdur = (float)dur * kFloat_0p001;  // src: GUESS (medium)
-            bool zf = (((Struct_14068ddc0_this*)this)->unkEB & 1) == 0;  // src: GUESS (low)
+            bool zf = (((Struct_14068ddc0_this*)this)->voiceFlags & 1) == 0;  // src: GUESS (low)
             this->voiceTimer = fdur;
             if (zf) {
                 this->voiceTimer = fdur + fGameplayVoiceFilePadding;

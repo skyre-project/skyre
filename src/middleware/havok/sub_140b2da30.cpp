@@ -13,7 +13,7 @@
 namespace {
 // Struct_140b2da30_tail_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b2da30_tail_el {
-    int unk00;                          // 00
+    int itemCount;                          // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];          // 04
 };
 }
@@ -309,7 +309,7 @@ extern "C" char* sub_140b2da30(
                     numItems = items.size;
                 } while (i < numItems);
             }
-            ((Struct_140b2da30_tail_el*)tail)[(long long)numItems].unk00 = numItems;
+            ((Struct_140b2da30_tail_el*)tail)[(long long)numItems].itemCount = numItems;
         } else {
             *(int*)tail = 0;
         }

@@ -11,7 +11,7 @@ namespace {
 // Struct_140850670_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140850670_tlsBlock {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_140850670_tlsBlock) == 0x2A10, "Struct_140850670_tlsBlock layout");
@@ -41,7 +41,7 @@ unsigned CombatInventoryItemScroll::GetClassType_140850670() {
     try {
         ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
         Struct_140850670_tlsBlock* tlsBlock = (Struct_140850670_tlsBlock*)tlsSlots[g_tls_index];  // src: GUESS (medium)
-        if (CombatInventoryItemScroll_GetClassType_guard <= tlsBlock->unk2A08)
+        if (CombatInventoryItemScroll_GetClassType_guard <= tlsBlock->initThreadEpoch)
             return CombatInventoryItemScroll_GetClassType_static_int;
         // double-checked one-time init guarded by DAT_143254660
         crt_Init_thread_header(&CombatInventoryItemScroll_GetClassType_guard);

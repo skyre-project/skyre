@@ -7,18 +7,18 @@ namespace {
 // Struct_140d35960_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d35960_self {
     unsigned char _pad_0[0x30];
-    void* unk30;  // +30
+    void* parent;  // +30  src: GUESS (medium)
     unsigned char _pad_38[0x20];
-    unsigned int unk58;  // 58
+    unsigned int matrix;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d35960_self) == 0x60, "Struct_140d35960_self layout");
 }
 extern "C" void GMatrix2D_Prepend(unsigned*, unsigned*);  // 140d039e0
 
 extern "C" void sub_140d35960(Struct_140d35960_self* self, unsigned* out) {
-    unsigned* v = &self->unk58;
-    if (self->unk30) {
-        sub_140d35960((Struct_140d35960_self*)((char*)self->unk30), out);
+    unsigned* v = &self->matrix;
+    if (self->parent) {
+        sub_140d35960((Struct_140d35960_self*)((char*)self->parent), out);
         GMatrix2D_Prepend(out, v);
         return;
     }

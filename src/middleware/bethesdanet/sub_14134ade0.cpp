@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_14134ade0_sub) == 0x2C0, "Struct_14134ade0_sub layou
 // Struct_14134ade0_root: the object the function is given; src: SHAPE (a view, class not known)
 struct Struct_14134ade0_root {
     unsigned char _pad_0[0x23028];
-    Struct_14134ade0_sub* sub;  // 23028
+    Struct_14134ade0_sub* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14134ade0_root) == 0x23030, "Struct_14134ade0_root layout");
 
@@ -36,7 +36,7 @@ static __forceinline void ClearText(Struct_14134ade0_text* text) {
 extern "C" void FixedString_Append_28a50(char* self, const char* text);  // 141328a50
 
 extern "C" void sub_14134ade0(Struct_14134ade0_root* root /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_14134ade0_sub* sub = root->sub;
+    Struct_14134ade0_sub* sub = root->callback;
     if (sub->text.length != 0)
         return;
     Struct_14134ade0_text* held = &sub->text;

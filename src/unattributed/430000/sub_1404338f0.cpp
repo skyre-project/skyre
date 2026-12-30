@@ -8,7 +8,7 @@ namespace {
 // Struct_1404338f0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404338f0_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404338f0_p) == 0x10, "Struct_1404338f0_p layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1404338f0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404338f0_ctx {
     unsigned char _pad_0[0x78];
-    Struct_1404338f0_rec* unk78;  // 78
+    Struct_1404338f0_rec* textureHolder;  // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404338f0_ctx) == 0x80, "Struct_1404338f0_ctx layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_1404338f0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404338f0_rec {
     unsigned char _pad_0[0xA8];
-    void* unkA8;  // A8
+    void* texture;  // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404338f0_rec) == 0xB0, "Struct_1404338f0_rec layout");
 }
@@ -66,12 +66,12 @@ extern "C" long long sub_1404338f0(Opaque_1404338f0_unused* unused /* src: GUESS
     Opaque_1404338f0_resolved* resolved = (Opaque_1404338f0_resolved*)(*(void* (**)(void*, int))(*(char**)obj + 0x128))(obj, 3);  // src: GUESS (medium)
     TES_CreateTextureImage(g_tes, resolved, &g.p, (void*)1, 0);
     if (g.p) {
-        Struct_1404338f0_rec* rec = ctx->unk78;  // src: GUESS (medium)
-        NiRefObject* old = (NiRefObject*)rec->unkA8;  // src: GUESS (medium)
+        Struct_1404338f0_rec* rec = ctx->textureHolder;  // src: GUESS (medium)
+        NiRefObject* old = (NiRefObject*)rec->texture;  // src: GUESS (medium)
         if (old != g.p) {
             // take a reference on the new value before publishing it
-            _InterlockedIncrement((volatile long*)((Struct_1404338f0_p*)g.p)->unk08);
-            rec->unkA8 = g.p;
+            _InterlockedIncrement((volatile long*)((Struct_1404338f0_p*)g.p)->refCount);
+            rec->texture = g.p;
             if (old) {
                 released = _InterlockedExchangeAdd((volatile long*)&old->_refCount, -1);
                 if (released == 1)

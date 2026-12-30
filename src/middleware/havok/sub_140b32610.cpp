@@ -12,7 +12,7 @@ namespace {
 // Struct_140b32610_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b32610_data {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_140b32610_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b32610_v9 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char memberAccessor[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b32610_v9) == 0x18, "Struct_140b32610_v9 layout");
 }
@@ -80,17 +80,17 @@ extern "C" long long sub_140b32610(hkResourceHandle* self, void*** map) {
         position = 0x20LL * (int)result;
         do {
             data = arr.data;
-            result = ((long long (*)(void***, unsigned long long, unsigned long long*))(**map))(map, ((Struct_140b32610_data*)((char*)data + position))->unk08, &expectedClass);
+            result = ((long long (*)(void***, unsigned long long, unsigned long long*))(**map))(map, ((Struct_140b32610_data*)((char*)data + position))->name, &expectedClass);
             curResult = result;
             if (result) {
                 externalLink = (Struct_140b32610_v9*)(data + position);
-                memberPtr = (unsigned long long*)hkClassMemberAccessor_getClassMember((char*)&externalLink->unk10);
+                memberPtr = (unsigned long long*)hkClassMemberAccessor_getClassMember((char*)&externalLink->memberAccessor);
                 memberClass = hkClassMember_getClass((char*)memberPtr);
                 if (*hkClass_isSuperClass((char*)memberClass, &isSubclass, (char*)expectedClass) || expectedClass == memberClass) {
                     result = (long long)self->getObject();
                     if (curResult == (unsigned long long)result)
                         break;
-                    *(unsigned long long*)hkClassMemberAccessor_asPointer((char*)&externalLink->unk10, nullptr) = curResult;
+                    *(unsigned long long*)hkClassMemberAccessor_asPointer((char*)&externalLink->memberAccessor, nullptr) = curResult;
                     result = ((long long (*)(char*, unsigned long long))(*(hkResourceHandle_vtbl**)self)->removeExternalLink)((char*)self, *memberPtr);
                 } else {
                     hkErrStream_ctor(errorStorage, assertBuf, 0x200);

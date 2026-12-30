@@ -41,7 +41,7 @@ namespace {
 // Struct_14150d240_it: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14150d240_it {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* light;  // 40  src: GUESS (low)
 };
 }
 
@@ -75,9 +75,9 @@ namespace {
 // Struct_14150f3d0_lightObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14150f3d0_lightObj {
     unsigned char _pad_0[0x110];
-    double unk110;                      // 110
+    double ambientColor;                      // 110  src: GUESS (low)
     unsigned int unk118;                // 118
-    unsigned char unk11C[0x8];          // 11C  src: SHAPE (embedded object: address only)
+    unsigned char diffuse[0x8];          // 11C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiDirectionalLight)
     unsigned int unk124;                // 124
 };
 static_assert(sizeof(Struct_14150f3d0_lightObj) == 0x128, "Struct_14150f3d0_lightObj layout");
@@ -87,9 +87,9 @@ namespace {
 // Struct_14150f580_allocNiLight: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14150f580_allocNiLight {
     unsigned char _pad_0[0x110];
-    double unk110;                      // 110
+    double ambientColor;                      // 110  src: GUESS (low)
     int unk118;                         // 118
-    unsigned char unk11C[0x8];          // 11C  src: SHAPE (embedded object: address only)
+    unsigned char diffuse[0x8];          // 11C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiDirectionalLight)
     int unk124;                         // 124
 };
 static_assert(sizeof(Struct_14150f580_allocNiLight) == 0x128, "Struct_14150f580_allocNiLight layout");
@@ -165,7 +165,7 @@ namespace {
 // Struct_14150d240_nodeList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14150d240_nodeList {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int endCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -269,7 +269,7 @@ extern "C" char DAT_14331c660[];
 namespace {
 // Struct_1415121a0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415121a0_list {
-    void* unk00;  // 00
+    void* lights;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -499,15 +499,15 @@ long long ShadowSceneNode::RemoveQueuedLight(long long* objRef /* src: GUESS (me
     if (nodeList) {
         long long it = 0;  // src: GUESS (medium)
         if (nodeList->endCount)
-            it = nodeList->unk08;
+            it = nodeList->entries;
         while (true) {
             long long endCount = nodeList->endCount;  // src: GUESS (medium)
-            retval = (unsigned int)endCount ? nodeList->unk08 + 8 * endCount : 0LL;
+            retval = (unsigned int)endCount ? nodeList->entries + 8 * endCount : 0LL;
             if (it == retval)
                 break;
-            BSShadowParabolicLight* refCounter = *(BSShadowParabolicLight**)&((Struct_14150d240_it*)(*(long long*)it))->unk40;  // src: GUESS (medium) [retyped vcall BSShadowParabolicLight: GUESS (confidence: medium), read off the code]
+            BSShadowParabolicLight* refCounter = *(BSShadowParabolicLight**)&((Struct_14150d240_it*)(*(long long*)it))->light;  // src: GUESS (medium) [retyped vcall BSShadowParabolicLight: GUESS (confidence: medium), read off the code]
             if (refCounter) {
-                *(long long*)&((Struct_14150d240_it*)(*(long long*)it))->unk40 = 0;
+                *(long long*)&((Struct_14150d240_it*)(*(long long*)it))->light = 0;
                 if (_InterlockedExchangeAdd((volatile long*)refCounter + 2, -1) == 1)
                     refCounter->DeleteThis();
             }
@@ -721,9 +721,9 @@ long long ShadowSceneNode::SetSunLight(char* lightObj /* src: GUESS (medium) */)
             lightObj = (char*)NiDirectionalLight_Ctor((NiDirectionalLight*)dirLightMem);
         else
             lightObj = 0;
-        ((Struct_14150f3d0_lightObj*)lightObj)->unk110 = *(double*)NiColor_BLACK;
+        ((Struct_14150f3d0_lightObj*)lightObj)->ambientColor = *(double*)NiColor_BLACK;
         ((Struct_14150f3d0_lightObj*)lightObj)->unk118 = *(unsigned*)g_TESObjectLIGH_GenDynamic_float;
-        *(double*)((Struct_14150f3d0_lightObj*)lightObj)->unk11C = *(double*)NiColor_BLACK;
+        *(double*)((Struct_14150f3d0_lightObj*)lightObj)->diffuse = *(double*)NiColor_BLACK;
         ((Struct_14150f3d0_lightObj*)lightObj)->unk124 = *(unsigned*)g_TESObjectLIGH_GenDynamic_float;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -775,9 +775,9 @@ __int64 ShadowSceneNode::SetCloudLight(__int64 allocNiLight /* src: GUESS (mediu
         else
             allocNiLight = 0;
         // float init of the NiDirectionalLight fields (values from DAT_ constants)
-        ((Struct_14150f580_allocNiLight*)allocNiLight)->unk110 = (*(double*)&NiColor_BLACK);
+        ((Struct_14150f580_allocNiLight*)allocNiLight)->ambientColor = (*(double*)&NiColor_BLACK);
         ((Struct_14150f580_allocNiLight*)allocNiLight)->unk118 = (*(int*)&g_TESObjectLIGH_GenDynamic_float);
-        *(double*)((Struct_14150f580_allocNiLight*)allocNiLight)->unk11C = (*(double*)&NiColor_BLACK);
+        *(double*)((Struct_14150f580_allocNiLight*)allocNiLight)->diffuse = (*(double*)&NiColor_BLACK);
         ((Struct_14150f580_allocNiLight*)allocNiLight)->unk124 = (*(int*)&g_TESObjectLIGH_GenDynamic_float);
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
@@ -1059,12 +1059,12 @@ char* ShadowSceneNode::UpdateLightList(void* list__p, NiCullingProcess* vol /* s
     char** cur;  // src: GUESS (medium)
     char* end;  // src: GUESS (medium)
     if (list->count)
-        cur = (char**)list->unk00;
+        cur = (char**)list->lights;
     else
         cur = 0;
     for (;;) {
         unsigned count = list->count;  // src: GUESS (medium)
-        end = count ? (char*)list->unk00 + 8 * (unsigned long long)count : 0;
+        end = count ? (char*)list->lights + 8 * (unsigned long long)count : 0;
         if (cur == (char**)end)
             break;
         BSLight* bsLight = (BSLight*)(*cur);  // src: GUESS (medium)
@@ -1077,10 +1077,10 @@ char* ShadowSceneNode::UpdateLightList(void* list__p, NiCullingProcess* vol /* s
             // light is dead or unused: detach it from the list and re-derive the cursor
             if (bsLight->portalGraph == this->portalGraph)
                 BSLight_RemoveFromPortalGraph(bsLight);
-            long long slot = ((char*)cur - (char*)list->unk00) >> 3;  // src: GUESS (medium)
+            long long slot = ((char*)cur - (char*)list->lights) >> 3;  // src: GUESS (medium)
             ((void (*)(long long* arr, unsigned idx, unsigned count))BSTArray_RemoveRange_14530)((long long*)list, slot, 1);
             if (list->count)
-                cur = (char**)((char*)list->unk00 + 8 * (unsigned)slot);
+                cur = (char**)((char*)list->lights + 8 * (unsigned)slot);
             else
                 cur = 0;
         } else {

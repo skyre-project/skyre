@@ -13,7 +13,7 @@ struct Opaque_14078bb90_obj;
 namespace {
 // Struct_14078bb90_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14078bb90_newRef {
-    void* unk00;  // 00
+    void* reference;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14078bb90_newRef) == 0x8, "Struct_14078bb90_newRef layout");
 }
@@ -39,11 +39,11 @@ extern "C" unsigned sub_14078bb90(clib::BSScrapArray<void>* self /* src: GUESS (
                                                            self->capacity, 8);  // src: GUESS (medium)
         if (slotIndex != 0xFFFFFFFFu) {
             Struct_14078bb90_newRef* slot = &((Struct_14078bb90_newRef*)self->data)[(size_t)slotIndex];  // src: GUESS (medium)
-            slot->unk00 = newRef->unk00;
-            Opaque_14078bb90_obj* obj = (Opaque_14078bb90_obj*)newRef->unk00;  // src: GUESS (medium)
+            slot->reference = newRef->reference;
+            Opaque_14078bb90_obj* obj = (Opaque_14078bb90_obj*)newRef->reference;  // src: GUESS (medium)
             if (obj)
                 _InterlockedIncrement((volatile long*)&((TESObjectREFR*)obj)->_refCount);  // AddRef on the stored object
-            slot->unk00 = obj;
+            slot->reference = obj;
         }
         return slotIndex;  // src: GUESS (low)
     } catch (...) {

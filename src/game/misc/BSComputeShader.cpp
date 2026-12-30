@@ -33,9 +33,9 @@ namespace {
 struct Struct_14158a180_self {
     unsigned char _pad_0[0x10];
     void* unk10;  // +10
-    void* unk18;  // +18
+    void* name;  // +18  src: GUESS (low) (field of BSComputeShader)
     unsigned char _pad_20[0x8];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char shaderData[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14158a180_self) == 0x30, "Struct_14158a180_self layout");
 }
@@ -147,9 +147,9 @@ BSComputeShader* BSComputeShader::DeletingDtor(unsigned int freeMemory /* src: G
         // self[0] holds the vtable pointer; it is rewritten to the base-class vtable during teardown
         self[0] = BSComputeShader_vftable;
         ((Struct_14158a180_self*)self)->unk10 = BSComputeShader_vftable_BSReloadShaderI;
-        if (((Struct_14158a180_self*)self)->unk18)
-            BSShaderManager_UnregisterShaderLoader(((Struct_14158a180_self*)self)->unk18);
-        sub_14158a0b0(((Struct_14158a180_self*)self)->unk28);
+        if (((Struct_14158a180_self*)self)->name)
+            BSShaderManager_UnregisterShaderLoader(((Struct_14158a180_self*)self)->name);
+        sub_14158a0b0(((Struct_14158a180_self*)self)->shaderData);
         self[0] = NiRefObject_vftable;
         _InterlockedDecrement(&NiRefObject_ms_uiObjects);
         // bit 0 of the argument selects the delete path (sized free of 0x50 bytes)

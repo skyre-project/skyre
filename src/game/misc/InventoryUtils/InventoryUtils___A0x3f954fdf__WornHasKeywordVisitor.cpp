@@ -10,7 +10,7 @@
 namespace {
 // Struct_140242480_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140242480_node {
-    void* unk00;                        // 00
+    void* extraList;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140242480_node) == 0x10, "Struct_140242480_node layout");
@@ -37,8 +37,8 @@ unsigned int InventoryUtils___A0x3f954fdf__WornHasKeywordVisitor::ApplyToMatchin
     InventoryUtils___A0x3f954fdf__ornHasKeywordVisitor* self /* src: GUESS (high) */ = (InventoryUtils___A0x3f954fdf__ornHasKeywordVisitor*)this;
     Struct_140242480_node* node = (Struct_140242480_node*)args->unk08;  // src: GUESS (medium) list head taken from args[1]
     if (node) {
-        while (node->unk00) {
-            if (ExtraDataList_IsWorn((char*)node->unk00, 1, 0)) {
+        while (node->extraList) {
+            if (ExtraDataList_IsWorn((char*)node->extraList, 1, 0)) {
                 BGSKeywordForm* target = (BGSKeywordForm*)TESForm_GetDescription(args->unk00);  // src: GUESS (low) resolved from args[0]
                 if (target)
                     self->hasKeyword = (char)target->HasKeyword((BGSKeyword*)self->unk08);

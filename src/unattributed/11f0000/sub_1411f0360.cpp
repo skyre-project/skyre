@@ -12,8 +12,8 @@ struct Struct_1411f0360_head;
 namespace {
 // Struct_1411f0360_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f0360_head {
-    Struct_1411f0360_head* unk00;       // 00
-    Struct_1411f0360_head* unk08;       // 08
+    Struct_1411f0360_head* next;       // 00  src: GUESS (medium)
+    Struct_1411f0360_head* prev;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f0360_head) == 0x10, "Struct_1411f0360_head layout");
 }
@@ -25,7 +25,7 @@ extern "C" int DAT_14369ac98;
 extern "C" void** sub_1411f0360(void*** listHead /* src: GUESS (medium) */) {
     Struct_1411f0360_head* head = (Struct_1411f0360_head*)*listHead;  // src: GUESS (medium)
     if (head) {
-        void** cur = (void**)head->unk00;  // src: GUESS (medium)
+        void** cur = (void**)head->next;  // src: GUESS (medium)
         void** next;  // src: GUESS (medium)
         if (cur != (void**)head) {
             do {
@@ -39,9 +39,9 @@ extern "C" void** sub_1411f0360(void*** listHead /* src: GUESS (medium) */) {
             } while (next != *listHead);
         }
         // Head becomes an empty self-linked sentinel once all nodes are released.
-        head->unk08 = head;
+        head->prev = head;
         head = (Struct_1411f0360_head*)*listHead;
-        head->unk00 = head;
+        head->next = head;
     }
     return (void**)head;  // src: GUESS (low)
 }

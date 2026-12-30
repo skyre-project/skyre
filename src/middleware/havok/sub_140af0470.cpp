@@ -9,9 +9,9 @@ namespace {
 // Struct_140af0470_remap: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af0470_remap {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* idRemap;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char idMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af0470_remap) == 0x28, "Struct_140af0470_remap layout");
 }
@@ -20,9 +20,9 @@ namespace {
 // Struct_140af0470_remap2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af0470_remap2 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* idRemap;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char idMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af0470_remap2) == 0x28, "Struct_140af0470_remap2 layout");
 }
@@ -128,12 +128,12 @@ extern "C" void sub_140af0470(RingBuf* ring /* src: GUESS (medium) */) {
                 if (!ring->flag20) {
                     id = e.id;
                     if (id >= 0) {
-                        id = ((int*)remap->unk10)[(int64_t)id];
+                        id = ((int*)remap->idRemap)[(int64_t)id];
                     }
                 } else {
                     id = e.id;
                     if (id >= 0) {
-                        id = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&remap->unk20, id + 1, -1);
+                        id = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&remap->idMap, id + 1, -1);
                     }
                 }
             } else {
@@ -179,9 +179,9 @@ extern "C" void sub_140af0470(RingBuf* ring /* src: GUESS (medium) */) {
                     outE.extra = e.extra;
                     if (remap2) {
                         if (ring->flag20) {
-                            id = ((int*)remap2->unk10)[id64];
+                            id = ((int*)remap2->idRemap)[id64];
                         } else {
-                            id = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&remap2->unk20, id + 1, -1);
+                            id = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&remap2->idMap, id + 1, -1);
                         }
                     }
                     outE.id = id;

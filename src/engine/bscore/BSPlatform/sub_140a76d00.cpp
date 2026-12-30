@@ -22,7 +22,7 @@ namespace {
 struct Struct_140a76d00_key {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a76d00_key) == 0x10, "Struct_140a76d00_key layout");
 }
@@ -39,9 +39,9 @@ extern "C" Struct_140a68fd0* sub_140a76d00(Struct_140a76d00_key* key /* src: GUE
             Struct_140a76d00_entry* entry = (Struct_140a76d00_entry*)((long long*)entries->data)[(unsigned long long)idx];  // src: GUESS (medium) (current entry pointer)
             if (entry->entryName)
                 entryName = (const char*)entry->entryName;
-            long long keyNamePtr = (long long)key->unk08;  // src: GUESS (medium) (key name pointer)
+            long long keyNamePtr = (long long)key->name;  // src: GUESS (medium) (key name pointer)
             if (keyNamePtr)
-                keyName = (const char*)key->unk08;
+                keyName = (const char*)key->name;
             bool namesMatch = entryName ? (_stricmp(keyName, entryName) == 0) : (keyNamePtr == 0);  // src: GUESS (medium) (case-insensitive name compare)
             if (namesMatch && key->unk00 == entry->unk48)
                 break;

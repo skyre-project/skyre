@@ -11,7 +11,7 @@ namespace {
 // Struct_140283890_GetExtraLock: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140283890_GetExtraLock {
     unsigned char _pad_0[0x10];
-    unsigned char* unk10;  // 10
+    unsigned char* lock;  // 10  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_140283890_lockRec: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_140283890_lockRec {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* levelName;  // 08  src: GUESS (medium)
 };
 }
 struct Actor;
@@ -64,7 +64,7 @@ char TESObjectDOOR::GetActivateText(TESObjectREFR* activator /* src: COMMONLIB (
     void* nameSrc = TESObjectREFR_GetTeleport(activator);  // src: GUESS (low)
     REFR_LOCK* lock;  // src: GUESS (medium)
     if (activator->GetExtraLock())
-        lock = (REFR_LOCK*)((Struct_140283890_GetExtraLock*)(activator->GetExtraLock()))->unk10;
+        lock = (REFR_LOCK*)((Struct_140283890_GetExtraLock*)(activator->GetExtraLock()))->lock;
     else
         lock = (REFR_LOCK*)activator->GetLock();
     bool needsKey = lock && (lock->flags & 1) && !TESObjectDOOR_CanActorIgnoreLock_844d0(activator, (Actor*)g_pPlayer, 1, 1);  // src: GUESS (medium)
@@ -77,7 +77,7 @@ char TESObjectDOOR::GetActivateText(TESObjectREFR* activator /* src: COMMONLIB (
         }
         if (needsKey) {
             void** lockRec = (void**)((void**)Setting_pLockLevelNames)[lockLevel];  // src: GUESS (medium)
-            const char* keyName = (const char*)((Struct_140283890_lockRec*)lockRec)->unk08;  // src: GUESS (medium)
+            const char* keyName = (const char*)((Struct_140283890_lockRec*)lockRec)->levelName;  // src: GUESS (medium)
             const char* ownerText = g_pInterfaceStrings->diamondMarker.data;  // src: GUESS (low)
             const char* fmtKeyed = sUnlock;  // src: GUESS (low)
             const char* subject = SkipIDTagPrefix(s.d);  // src: GUESS (low)
@@ -92,7 +92,7 @@ char TESObjectDOOR::GetActivateText(TESObjectREFR* activator /* src: COMMONLIB (
         unsigned int openState = BGSOpenCloseForm_GetOpenState(activator);  // src: GUESS (medium)
         if (needsKey) {
             void** lockRec = (void**)((void**)Setting_pLockLevelNames)[lockLevel];  // src: GUESS (medium)
-            const char* keyName = (const char*)((Struct_140283890_lockRec*)lockRec)->unk08;  // src: GUESS (medium)
+            const char* keyName = (const char*)((Struct_140283890_lockRec*)lockRec)->levelName;  // src: GUESS (medium)
             const char* ownerText = g_pInterfaceStrings->diamondMarker.data;  // src: GUESS (low)
             const char* fmtKeyed = sUnlock;  // src: GUESS (low)
             void* subject = (void*)activator->GetDisplayFullName();  // src: GUESS (low)

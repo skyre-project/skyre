@@ -26,10 +26,10 @@ namespace {
 // Struct_1401665f0_base: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1401665f0_base {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x182];
-    unsigned char unk19D;               // 19D
-    unsigned char unk19E;               // 19E
+    unsigned char weaponType;               // 19D  src: GUESS (low)
+    unsigned char weaponFlags;               // 19E  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401665f0_base) == 0x19F, "Struct_1401665f0_base layout");
 }
@@ -279,7 +279,7 @@ namespace {
 // Struct_1401665f0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401665f0_p {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* baseObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401665f0_p) == 0x48, "Struct_1401665f0_p layout");
 }
@@ -493,8 +493,8 @@ void BaseExtraList::GetDroppedItemRef(void* out__p) {
             RefrPtr ref;  // src: GUESS (medium) -- handle resolved from n
             ((bool (*)(const HNode* handle, RefrPtr* out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(n, &ref);
             if (ref.p) {
-                Struct_1401665f0_base* base = (Struct_1401665f0_base*)((Struct_1401665f0_p*)ref.p)->unk40;  // src: GUESS (medium) -- base object of the ref
-                if (base && base->unk1A == 0x29 && base->unk19D != 8 && !((base->unk19E >> 7) & 1))
+                Struct_1401665f0_base* base = (Struct_1401665f0_base*)((Struct_1401665f0_p*)ref.p)->baseObject;  // src: GUESS (medium) -- base object of the ref
+                if (base && base->formType == 0x29 && base->weaponType != 8 && !((base->weaponFlags >> 7) & 1))
                     result = ref;
                 n = n->next;
             } else {

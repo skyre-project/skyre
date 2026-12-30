@@ -31,8 +31,8 @@ namespace {
 // Struct_140344770_entry: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140344770_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    int unk18;                          // 18
+    void* form;                        // 10  src: GUESS (medium)
+    int variableID;                          // 18  src: GUESS (low)
 };
 }
 
@@ -40,7 +40,7 @@ namespace {
 // Struct_140344770_quest: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140344770_quest {
     unsigned char _pad_0[0xD8];
-    float unkD8;  // D8
+    float questDelayTime;  // D8  src: GUESS (medium)
 };
 }
 
@@ -160,9 +160,9 @@ namespace {
 struct Struct_140344430_entry {
     int auiID;  // 00  src: GUESS (low)
     unsigned char _pad_4[0xC];
-    char unk10;  // 10
+    char isInteger;  // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
-    void* unk18;  // 18
+    void* name;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140344430_entry) == 0x20, "Struct_140344430_entry layout");
 }
@@ -399,12 +399,12 @@ char Script::FindVariable(const char* varName /* name src: FO4_PDB */, int* auiI
             Struct_140344430_entry* entry = (Struct_140344430_entry*)listNode->node;  // src: GUESS (medium)
             if (!entry)
                 break;
-            const char* entryName = (&entry->unk18) ? (const char*)entry->unk18 : 0;  // src: GUESS (medium)
+            const char* entryName = (&entry->name) ? (const char*)entry->name : 0;  // src: GUESS (medium)
             entryName = entryName ? entryName : (const char*)str_Empty_19;
             listNode = listNode->next;
             if (!_stricmp(entryName, varName)) {
                 *auiID = entry->auiID;
-                return entry->unk10 ? 0x73 : 0x66;
+                return entry->isInteger ? 0x73 : 0x66;
             }
         } while (listNode);
     }
@@ -437,15 +437,15 @@ void Script::InitItem(Script* other) {
     TESFile* ctx = (TESFile*)TESForm_GetFile(other, -1);
     while (cur && (cur->next || cur->item)) {
         Opaque_140344770_entry* entry = (Opaque_140344770_entry*)cur->item;  // src: GUESS (medium)
-        unsigned handle = *(unsigned*)&((Struct_140344770_entry*)entry)->unk10;  // src: GUESS (medium)
+        unsigned handle = *(unsigned*)&((Struct_140344770_entry*)entry)->form;  // src: GUESS (medium)
         bool gone;
         if (handle != 0) {
             TESForm_AddCompileIndex(&handle, (long long)ctx);
             TESForm* obj = TESForm_GetFormByNumericID(handle);  // src: GUESS (medium)
-            ((Struct_140344770_entry*)entry)->unk10 = obj;
+            ((Struct_140344770_entry*)entry)->form = obj;
             gone = (obj == 0);
         } else {
-            gone = ((Struct_140344770_entry*)entry)->unk18 == 0;
+            gone = ((Struct_140344770_entry*)entry)->variableID == 0;
         }
         if (!gone) {
             prev = cur;
@@ -519,7 +519,7 @@ void Script::InitItem(Script* other) {
         }
         int mask = Script_InitItem_iquestScriptCount & 0xff;
         Opaque_140344770_quest* quest = (Opaque_140344770_quest*)*(char**)&this->parentQuest;  // src: GUESS (medium)
-        if (quest && ((Struct_140344770_quest*)quest)->unkD8 > 0.0f) {
+        if (quest && ((Struct_140344770_quest*)quest)->questDelayTime > 0.0f) {
             this->questScriptDelay = 0.0f;
         } else if ((char)Script_InitItem_iquestScriptCount == 0) {
             this->questScriptDelay = fQuestScriptDelayTime_MAIN;

@@ -48,11 +48,11 @@ namespace {
 // Struct_1408e5a10_apRequest: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408e5a10_apRequest {
     unsigned char _pad_0[0x100];
-    int unk100;                         // 100
-    int unk104;                         // 104
-    int unk108;                         // 108
+    int actorHandle;                         // 100  src: GUESS (low) (field of CombatPathingRequestMultiGoal)
+    int flags;                         // 104  src: GUESS (low) (field of CombatPathingRequestMultiGoal)
+    int searchRadius;                         // 108  src: GUESS (low) (field of CombatPathingRequestMultiGoal)
     unsigned char _pad_10C[0x4];
-    void* unk110;  // 110
+    void* updatingPath;  // 110  src: GUESS (low) (field of CombatPathingRequestMultiGoal)
 };
 static_assert(sizeof(Struct_1408e5a10_apRequest) == 0x118, "Struct_1408e5a10_apRequest layout");
 }
@@ -508,10 +508,10 @@ struct SharedPathRef1408e5a10 {
 long long CombatPathingRequestMultiGoal::CopyTo(long long apRequest /* name src: FO4_PDB */) {
     SKD_FN(1408e5a10);
     this->BSPathingRequest::CopyTo((BSPathingRequest*)apRequest);
-    ((Struct_1408e5a10_apRequest*)apRequest)->unk100 = this->actorHandle;
-    ((Struct_1408e5a10_apRequest*)apRequest)->unk104 = this->flags;
-    ((Struct_1408e5a10_apRequest*)apRequest)->unk108 = this->searchRadius;
-    *(SharedPathRef1408e5a10*)&((Struct_1408e5a10_apRequest*)apRequest)->unk110 = *(const SharedPathRef1408e5a10*)&this->updatingPath;
+    ((Struct_1408e5a10_apRequest*)apRequest)->actorHandle = this->actorHandle;
+    ((Struct_1408e5a10_apRequest*)apRequest)->flags = this->flags;
+    ((Struct_1408e5a10_apRequest*)apRequest)->searchRadius = this->searchRadius;
+    *(SharedPathRef1408e5a10*)&((Struct_1408e5a10_apRequest*)apRequest)->updatingPath = *(const SharedPathRef1408e5a10*)&this->updatingPath;
     return CopyRecordArray((long long)this + 0x118, apRequest + 0x118);  // CopyRecordArray
 }
 

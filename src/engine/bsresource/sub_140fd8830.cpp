@@ -11,7 +11,7 @@ namespace {
 // Struct_140fd8830_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd8830_self {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char cacheTable[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd8830_self) == 0x48, "Struct_140fd8830_self layout");
 }
@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140fd8830_self) == 0x48, "Struct_140fd8830_self layo
 namespace {
 // Struct_140fd8830_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd8830_slot {
-    void* unk00;  // 00
+    void* entry;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd8830_slot) == 0x8, "Struct_140fd8830_slot layout");
 }
@@ -32,12 +32,12 @@ extern "C" void sub_140fd80b0(void* self, void* node);
 extern "C" void BSResource_EntryDB_HandleLoads(void* self);  // 140fd8120
 
 extern "C" unsigned sub_140fd8830(Struct_140fd8830_self* self /* src: GUESS (medium) */, Struct_140ec9c20* key /* src: GUESS (low) */, volatile signed __int32** newRef /* src: GUESS (medium) */, Struct_140fd8830_slot* slot /* src: GUESS (medium) */) {
-    Struct_140fd6a60* resolved = (Struct_140fd6a60*)BSResource_ConcurrentCache_GetOrCreate(&self->unk40, key);  // src: GUESS (medium)
-    NiRefObject* prevNode = (NiRefObject*)(slot->unk00);  // src: GUESS (medium)
+    Struct_140fd6a60* resolved = (Struct_140fd6a60*)BSResource_ConcurrentCache_GetOrCreate(&self->cacheTable, key);  // src: GUESS (medium)
+    NiRefObject* prevNode = (NiRefObject*)(slot->entry);  // src: GUESS (medium)
     Struct_140fd6a60* node = resolved;  // src: GUESS (medium)
     // Replace the cached node in the slot and release the previous one.
     if ((char*)node != (char*)prevNode) {
-        slot->unk00 = node;
+        slot->entry = node;
         ReleasePooledNodeRef(prevNode);
     }
     if (!node)

@@ -5,8 +5,8 @@ namespace {
 // Struct_141462140_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141462140_a1 {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    void* resource;                        // 20  src: GUESS (medium)
+    unsigned char deleter[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141462140_a1) == 0x30, "Struct_141462140_a1 layout");
 }
@@ -26,9 +26,9 @@ extern "C" long long sub_141462140(void* self) {
     }
     if (out[1])
         ((void (*)(void*))bnet_CriticalSection_Unlock)((char*)out[1] + 0x10);
-    void (*fn)(void*) = *(void (**)(void*))(&state->unk28);
+    void (*fn)(void*) = *(void (**)(void*))(&state->deleter);
     if (fn)
-        fn(state->unk20);
-    state->unk20 = nullptr;
+        fn(state->resource);
+    state->resource = nullptr;
     return sub_14146c010(self);
 }

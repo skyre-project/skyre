@@ -13,7 +13,7 @@ namespace {
 // Struct_1404a6070_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404a6070_a3 {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x55];
     void* quest;  // 70  src: GUESS (low)
 };
@@ -152,7 +152,7 @@ extern "C" void sub_1404a6070(PackageTarget* descriptor /* src: GUESS (low) */, 
         break;
     case 4: {
         const char* aliasName = "<error! non-quest pkg>";
-        if (package && package->unk1A == 0x4f) {
+        if (package && package->formType == 0x4f) {
             TESQuest* quest = (TESQuest*)package->quest;
             if (quest) {
                 BGSBaseAlias* alias = quest->GetAliasByID(descriptor->interruptTarg);

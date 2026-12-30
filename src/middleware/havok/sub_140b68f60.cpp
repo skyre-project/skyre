@@ -7,9 +7,9 @@ namespace {
 // Struct_140b68f60_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b68f60_a2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0xC0];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unkE0[0x10];          // E0  src: SHAPE (embedded object: address only)
-    unsigned char unkF0[0x8];           // F0  src: SHAPE (embedded object: address only)
+    unsigned char motionState[0xC0];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char linearVelocity[0x10];          // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char angularVelocity[0x8];           // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b68f60_a2) == 0xF8, "Struct_140b68f60_a2 layout");
 }
@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_140b68f60_a2) == 0xF8, "Struct_140b68f60_a2 layout")
 extern "C" __int64 hkpPrismaticConstraintData_ctor_4f6a0(void* dst, void* src);  // 140b4f6a0
 
 extern "C" __int64 sub_140b68f60(hkpFixedRigidMotion* self, Struct_140b68f60_a2* motionOut /* src: GUESS (medium) */) {
-    __int64 result = hkpPrismaticConstraintData_ctor_4f6a0((char*)&motionOut->unk20, (char*)&self->motionState);
-    (*(__m128*)&motionOut->unkE0) = _mm_setzero_ps();
-    *(__m128*)&motionOut->unkF0 = _mm_setzero_ps();
+    __int64 result = hkpPrismaticConstraintData_ctor_4f6a0((char*)&motionOut->motionState, (char*)&self->motionState);
+    (*(__m128*)&motionOut->linearVelocity) = _mm_setzero_ps();
+    *(__m128*)&motionOut->angularVelocity = _mm_setzero_ps();
     return result;
 }

@@ -92,7 +92,7 @@ struct IAllocatorFunctor_14061f980;
 namespace {
 // Struct_14061fef0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14061fef0_a1 {
-    unsigned long long unk00;           // 00
+    unsigned long long entries;           // 00  src: GUESS (medium)
     unsigned int index;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned int stamp;  // 10  src: GUESS (low)
@@ -310,10 +310,10 @@ void BGSSaveLoadHistory::SwapEntries(void* a2__p) {
     entryB->index = entryA->index;
     entryA->index = savedIndex;
 
-    uint64_t t00_a1 = entryA->unk00;
-    uint64_t t00_a2 = entryB->unk00;
-    entryB->unk00 = t00_a1;
-    entryA->unk00 = t00_a2;
+    uint64_t t00_a1 = entryA->entries;
+    uint64_t t00_a2 = entryB->entries;
+    entryB->entries = t00_a1;
+    entryA->entries = t00_a2;
 }
 
 // sub_140620040  name: BGSSaveLoadHistory::~BGSSaveLoadHistory  // src: FO4_PDB (??1BGSSaveLoadHistory@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: low: score 7.6, 2.2 above the next one)

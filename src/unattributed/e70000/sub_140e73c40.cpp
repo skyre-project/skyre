@@ -14,10 +14,10 @@ namespace {
 // Struct_140e73c40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e73c40_self {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* firstRef;                        // 10  src: GUESS (low)
+    void* secondRef;                        // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* thirdRef;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e73c40_self) == 0x30, "Struct_140e73c40_self layout");
 }
@@ -30,13 +30,13 @@ extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void* sub_140e73c40(Struct_140e73c40_self* self /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
-    Opaque_140e73c40_sub28* sub28 = (Opaque_140e73c40_sub28*)self->unk28;  // src: GUESS (medium) sub-object at +0x28
+    Opaque_140e73c40_sub28* sub28 = (Opaque_140e73c40_sub28*)self->thirdRef;  // src: GUESS (medium) sub-object at +0x28
     if (sub28)
         GRefCountNTSImpl_Release(sub28);
-    Opaque_140e73c40_sub18* sub18 = (Opaque_140e73c40_sub18*)self->unk18;  // src: GUESS (medium) sub-object at +0x18
+    Opaque_140e73c40_sub18* sub18 = (Opaque_140e73c40_sub18*)self->secondRef;  // src: GUESS (medium) sub-object at +0x18
     if (sub18)
         RefCountImpl_Release(sub18);
-    Opaque_140e73c40_sub10* sub10 = (Opaque_140e73c40_sub10*)self->unk10;  // src: GUESS (medium) sub-object at +0x10
+    Opaque_140e73c40_sub10* sub10 = (Opaque_140e73c40_sub10*)self->firstRef;  // src: GUESS (medium) sub-object at +0x10
     if (sub10)
         RefCountImpl_Release(sub10);
     GRefCountImplCore_dtor_f3100(self);  // src: GUESS (low)

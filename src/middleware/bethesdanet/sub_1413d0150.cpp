@@ -28,16 +28,16 @@ static_assert(offsetof(Struct_1413d0150_buffer, message) == 0x2B0, "Struct_1413d
 // Struct_1413d0150_owner: the part of the owning object this function reads; src: SHAPE (unk<offset>)
 struct Struct_1413d0150_owner {
     unsigned char _pad_0[0x23028];
-    Struct_1413d0150_buffer* unk23028;  // 23028  // src: GUESS (confidence: low) (message buffer object)
+    Struct_1413d0150_buffer* callback;  // 23028  // src: GUESS (confidence: low) (message buffer object); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413d0150_owner) == 0x23030, "Struct_1413d0150_owner layout");
-static_assert(offsetof(Struct_1413d0150_owner, unk23028) == 0x23028, "Struct_1413d0150_owner::unk23028 offset");
+static_assert(offsetof(Struct_1413d0150_owner, callback) == 0x23028, "Struct_1413d0150_owner::unk23028 offset");
 }
 
 extern "C" void FixedString_Append_28a50(String* self, const char* text);  // 141328a50
 
 extern "C" void sub_1413d0150(Struct_1413d0150_owner* owner /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_1413d0150_buffer* buffer = owner->unk23028;
+    Struct_1413d0150_buffer* buffer = owner->callback;
     if (buffer->message.length)
         return;
     Struct_1413d0150_string* message = &buffer->message;

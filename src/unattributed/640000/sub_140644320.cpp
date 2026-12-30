@@ -23,7 +23,7 @@ namespace {
 // Struct_140644320_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140644320_node {
     Struct_140644320_unk00* next;      // 00  src: GUESS (low)
-    void* unk08;                        // 08
+    void* prevLink;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140644320_node) == 0x10, "Struct_140644320_node layout");
 }
@@ -35,9 +35,9 @@ extern "C" void** sub_140644320(Opaque_140644320_ctx* ctx /* src: GUESS (low) */
     Struct_140644320_node* node = (Struct_140644320_node*)*nodeRef;  // src: GUESS (medium)
     Opaque_140644320_next* next = (Opaque_140644320_next*)node->next;  // src: GUESS (medium)
     // Unlink: patch neighbours around node, then clear its links before freeing.
-    *(void**)(node->unk08) = next;
-    node->next->unk08 = node->unk08;
-    node->unk08 = 0;
+    *(void**)(node->prevLink) = next;
+    node->next->unk08 = node->prevLink;
+    node->prevLink = 0;
     node->next = 0;
     // Init-once gate for the memory manager (state 2 means already initialised).
     if (MemoryManager_Instance_uiinitFence != 2)

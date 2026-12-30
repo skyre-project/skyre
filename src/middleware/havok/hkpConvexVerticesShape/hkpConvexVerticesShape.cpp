@@ -17,7 +17,7 @@ namespace {
 // Struct_140c3aca0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c3aca0_a2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int planeCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c3aca0_a2) == 0xC, "Struct_140c3aca0_a2 layout");
 }
@@ -172,15 +172,15 @@ long long hkpConvexVerticesShape::getOriginalVertices(char* verticesOut) {
 // sub_140c3aca0: grow/realloc 16-byte element buffer at a1+0x78 if needed, copy a2's data into it, call optional callback a1+0x88.
 long long hkpConvexVerticesShape::setPlaneEquations(char* object /* src: GUESS (low) */) {
     SKD_FN(140c3aca0);
-    if ((this->planeEquations.capacityAndFlags & 0x3FFFFFFF) < ((Struct_140c3aca0_a2*)object)->unk08) {
+    if ((this->planeEquations.capacityAndFlags & 0x3FFFFFFF) < ((Struct_140c3aca0_a2*)object)->planeCount) {
         if (this->planeEquations.capacityAndFlags >= 0)
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(this->planeEquations.data, (unsigned)(0x10 * this->planeEquations.capacityAndFlags));
-        int allocBytes = 0x10 * ((Struct_140c3aca0_a2*)object)->unk08;
+        int allocBytes = 0x10 * ((Struct_140c3aca0_a2*)object)->planeCount;
         this->planeEquations.data = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&allocBytes);
         this->planeEquations.capacityAndFlags = allocBytes / 0x10;
     }
     char* result = (char*)this->planeEquations.data;
-    long long unk08 = ((Struct_140c3aca0_a2*)object)->unk08;
+    long long unk08 = ((Struct_140c3aca0_a2*)object)->planeCount;
     this->planeEquations.size = (int)unk08;
     long long srcOffset = *(long long*)object;
     if ((int)unk08 > 0) {

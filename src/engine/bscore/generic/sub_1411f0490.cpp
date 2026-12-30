@@ -9,8 +9,8 @@ namespace {
 // Struct_1411f0490_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411f0490_list {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* elements;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -40,7 +40,7 @@ extern "C" __int64 sub_1411f0490(_A0x39d57269__FindPreferredConnectedNavmeshInfo
                 // Reject if the pointer is already present in the array.
                 if (foundIdx != 0xFFFFFFFF) goto ret0;
                 foundIdx = i;
-                if (((float**)list->unk08)[i] != pos) foundIdx = 0xFFFFFFFF;
+                if (((float**)list->elements)[i] != pos) foundIdx = 0xFFFFFFFF;
                 i++;
             } while (i < count);
             if (foundIdx != 0xFFFFFFFF) goto ret0;
@@ -56,8 +56,8 @@ extern "C" __int64 sub_1411f0490(_A0x39d57269__FindPreferredConnectedNavmeshInfo
                 allocArgs[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                 allocArgs[1] = list;
                 unsigned newIdx = BSTArrayBase_AddUninitialized(&list->count, allocArgs,  // src: GUESS (low)
-                                                                list->unk10, 8u);  // src: GUESS (medium) grow and return new slot
-                ((float**)list->unk08)[(uint64_t)newIdx] = pos;
+                                                                list->capacity, 8u);  // src: GUESS (medium) grow and return new slot
+                ((float**)list->elements)[(uint64_t)newIdx] = pos;
                 return 1;
             }
         }

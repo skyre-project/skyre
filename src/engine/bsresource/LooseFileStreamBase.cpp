@@ -10,11 +10,11 @@ struct Struct_140ed5900_cacheBlock {
     unsigned char _pad_0[0x8];
     void* state;                        // 08  src: GUESS (low)
     unsigned long long rangeStart;           // 10  src: GUESS (low)
-    unsigned long long unk18;           // 18
+    unsigned long long rangeLimit;           // 18  src: GUESS (low)
     unsigned long long rangeEnd;           // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    void* unk30;                        // 30
-    unsigned char unk38;                // 38
+    void* buffer;                        // 30  src: GUESS (medium)
+    unsigned char flags;                // 38  src: GUESS (medium)
     unsigned char _pad_39[0x7];
 };
 static_assert(sizeof(Struct_140ed5900_cacheBlock) == 0x40, "Struct_140ed5900_cacheBlock layout");
@@ -49,13 +49,13 @@ void LooseFileStreamBase::Destruct_140ed5900() {
     if (self->streamBuffer) {
         TagScope ts(0xA);
         Struct_140ed5900_cacheBlock* cache = (Struct_140ed5900_cacheBlock*)self->streamBuffer;  // src: GUESS (medium) write-cache block object
-        if (cache->unk38 & 2) {
+        if (cache->flags & 2) {
             unsigned long long rangeStart = cache->rangeStart;  // src: GUESS (medium) dirty range begin
             unsigned long long rangeEnd = cache->rangeEnd;  // src: GUESS (medium) dirty range end
-            if (rangeStart < rangeEnd && rangeEnd <= cache->unk18) {
+            if (rangeStart < rangeEnd && rangeEnd <= cache->rangeLimit) {
                 u64 doneBytes = 0;  // src: GUESS (low) out-param of the flush call
                 unsigned* state = (unsigned int*)cache->state;  // src: GUESS (medium) status word
-                int status = BSSystemFile_DoWrite(state, cache->unk30, rangeEnd - rangeStart, &doneBytes);  // src: GUESS (medium) flush result
+                int status = BSSystemFile_DoWrite(state, cache->buffer, rangeEnd - rangeStart, &doneBytes);  // src: GUESS (medium) flush result
                 *state &= 0xA0000000;
                 *state |= status;
             }

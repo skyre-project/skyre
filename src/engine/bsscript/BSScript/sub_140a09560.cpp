@@ -14,7 +14,7 @@ namespace {
 // Struct_140a09560_tag: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a09560_tag {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a09560_tag) == 0x10, "Struct_140a09560_tag layout");
 }
@@ -22,9 +22,9 @@ static_assert(sizeof(Struct_140a09560_tag) == 0x10, "Struct_140a09560_tag layout
 namespace {
 // Struct_140a09560_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a09560_obj {
-    long unk00;  // 00
+    long _refCount;  // 00  src: GUESS (low) (field of BSScript__ObjectTypeInfo)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSScript__ObjectTypeInfo)
 };
 static_assert(sizeof(Struct_140a09560_obj) == 0x10, "Struct_140a09560_obj layout");
 }
@@ -80,7 +80,7 @@ extern "C" unsigned long long* sub_140a09560(unsigned long long* out /* src: GUE
     ScriptBoundObjectRef* result = 0;  // src: GUESS (medium)
     char* typeInfo = (*(char* (**)(char*))(*(char**)ctx + 0x168))(ctx);  // src: GUESS (low)
     char* propHandle = (*(char* (**)(char*, int, char*))(*(char**)typeInfo + 0x20))(typeInfo, 0x3e, key);  // src: GUESS (low)
-    if (!(*(char (**)(char*, char*, void*, char**))(*(char**)ctx + 0xe0))(ctx, propHandle, ((Struct_140a09560_tag*)tag)->unk08, (char**)&result) &&
+    if (!(*(char (**)(char*, char*, void*, char**))(*(char**)ctx + 0xe0))(ctx, propHandle, ((Struct_140a09560_tag*)tag)->name, (char**)&result) &&
         (*(char (**)(char*, unsigned long long, char**))(*(char**)ctx + 0xa8))(ctx, tag + 8, (char**)&result)) {
         if (result) {
             char* ctxAlt = (*(char* (**)(char*))(*(char**)ctx + 0x168))(ctx);  // src: GUESS (low)
@@ -91,7 +91,7 @@ extern "C" unsigned long long* sub_140a09560(unsigned long long* out /* src: GUE
                 obj = (Struct_140a09560_obj*)inner;
                 _InterlockedIncrement(inner);
             }
-            if ((*(char (**)(char*, void*, unsigned*))(*(char**)ctx + 0x68))(ctx, (char*)&obj->unk08, &slotIndex)) {
+            if ((*(char (**)(char*, void*, unsigned*))(*(char**)ctx + 0x68))(ctx, (char*)&obj->name, &slotIndex)) {
                 char* propKey = (*(char* (**)(char*, int, char*))(*(char**)ctxAlt + 0x20))(ctxAlt, 0x3e, key);  // src: GUESS (low)
                 if ((*(char (**)(char*, unsigned, char*))(*(char**)ctxAlt + 8))(ctxAlt, slotIndex, propKey) ||
                     propKey == (*(char* (**)(char*))(*(char**)ctxAlt + 0x18))(ctxAlt)) {
@@ -100,7 +100,7 @@ extern "C" unsigned long long* sub_140a09560(unsigned long long* out /* src: GUE
                 }
             }
             // drop the extra reference taken on inner
-            if (obj && _InterlockedExchangeAdd(&obj->unk00, -1) == 1) {
+            if (obj && _InterlockedExchangeAdd(&obj->_refCount, -1) == 1) {
                 BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)inner);
                 operator_delete_sized((void*)inner, 0x38);
             }

@@ -6,7 +6,7 @@ namespace {
 // Struct_140f1aa30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f1aa30_self {
     unsigned char _pad_0[0x3080];
-    unsigned char unk3080[0x8];  // 3080  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 3080  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f1aa30_self) == 0x3088, "Struct_140f1aa30_self layout");
 }
@@ -30,7 +30,7 @@ extern "C" unsigned int ComputeStringHashMod513(void* a1, const char* text, unsi
 
 extern "C" void* sub_140f1aa30(Struct_140f1aa30_self* self /* src: GUESS (medium) */, char* name /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */) {
     unsigned int bucketIndex = ComputeStringHashMod513(self, name, key);  // src: GUESS (medium)
-    EnterCriticalSection((LPCRITICAL_SECTION)&self->unk3080);
+    EnterCriticalSection((LPCRITICAL_SECTION)&self->lock);
     Struct_140f1aa30_bucket* bucket = (Struct_140f1aa30_bucket*)(&((unsigned long long*)self)[((unsigned long long)bucketIndex * 3)]);  // src: GUESS (medium)
     unsigned int count = bucket->count;  // src: GUESS (medium)
     unsigned int i = 0;  // src: GUESS (high)
@@ -60,9 +60,9 @@ extern "C" void* sub_140f1aa30(Struct_140f1aa30_self* self /* src: GUESS (medium
                 break;
         }
     }
-    LeaveCriticalSection((LPCRITICAL_SECTION)&self->unk3080);
+    LeaveCriticalSection((LPCRITICAL_SECTION)&self->lock);
     return 0;
 found:
-    LeaveCriticalSection((LPCRITICAL_SECTION)&self->unk3080);
+    LeaveCriticalSection((LPCRITICAL_SECTION)&self->lock);
     return entry;  // src: GUESS (low)
 }

@@ -37,7 +37,7 @@ struct Struct_1410ca620_this_h {
 namespace {
 // Struct_1410c9fb0_altBasis_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410c9fb0_altBasis_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char basisVector[0x10];  // 00  src: GUESS (low)
 };
 }
 
@@ -77,7 +77,7 @@ static_assert(sizeof(Struct_1410ca590_this) == 0x58, "Struct_1410ca590_this layo
 namespace {
 // Struct_1410c9fb0_this_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410c9fb0_this_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char castPoint[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1410c9fb0_this_el) == 0x10, "Struct_1410c9fb0_this_el layout");
@@ -129,7 +129,7 @@ namespace {
 // Struct_1410c9fb0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410c9fb0_this {
     unsigned char _pad_0[0x18];
-    float unk18;  // 18
+    float castPointZ;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410c9fb0_this) == 0x1C, "Struct_1410c9fb0_this layout");
 }
@@ -400,7 +400,7 @@ unsigned long long bhkQuadOrientationController::AddToClosestSupportImpl(void* q
 __int64 bhkQuadOrientationController::AdjustCastBasedOnSupportImpl(bhkCharacterController* charCtrl /* src: GUESS (medium) */, char* altBasis /* src: GUESS (low) */, void* point__p, void* outVec /* src: GUESS (medium) */) {
     SKD_FN(1410c9fb0);
     __m128* point /* src: GUESS (medium) */ = (__m128*)point__p;
-    float* rowPtr /* src: GUESS (medium) */ = &((Struct_1410c9fb0_this*)this)->unk18;
+    float* rowPtr /* src: GUESS (medium) */ = &((Struct_1410c9fb0_this*)this)->castPointZ;
     unsigned int selected /* src: GUESS (medium) */ = 0;
     unsigned int idx /* src: GUESS (high) */ = 0;
     __m128 basisVec /* src: GUESS (medium) */;
@@ -418,7 +418,7 @@ __int64 bhkQuadOrientationController::AdjustCastBasedOnSupportImpl(bhkCharacterC
                 basisVec.m128_f32[1] = basisVec.m128_f32[1] * -1.0f;
         }
         charCtrl->GetTransformImpl(xform);
-        hkVector4_setTransformedPos_a71c0((__m128*)((Struct_1410c9fb0_this_el*)this)[(unsigned __int64)(++idx)].unk00, xform, &basisVec);
+        hkVector4_setTransformedPos_a71c0((__m128*)((Struct_1410c9fb0_this_el*)this)[(unsigned __int64)(++idx)].castPoint, xform, &basisVec);
         *rowPtr = *rowPtr + charCtrl->stepHeight;
         diff[idx - 1] = _mm_sub_ps(_mm_loadu_ps((float*)point), _mm_loadu_ps(rowPtr - 2));
         rowPtr += 4;
@@ -426,7 +426,7 @@ __int64 bhkQuadOrientationController::AdjustCastBasedOnSupportImpl(bhkCharacterC
     __m128 diffSqA /* src: GUESS (medium) */ = _mm_mul_ps(diff[0], diff[0]);
     __m128 diffSqB /* src: GUESS (medium) */ = _mm_mul_ps(diff[1], diff[1]);
     selected = !((float)(_mm_shuffle_ps(diffSqB, diffSqB, 0xAA).m128_f32[0] + (float)(_mm_shuffle_ps(diffSqB, diffSqB, 0x55).m128_f32[0] + diffSqB.m128_f32[0])) > (float)(_mm_shuffle_ps(diffSqA, diffSqA, 0xAA).m128_f32[0] + (float)(_mm_shuffle_ps(diffSqA, diffSqA, 0x55).m128_f32[0] + diffSqA.m128_f32[0])));  // setbe: NaN -> 1
-    _mm_storeu_ps((float*)outVec, _mm_loadu_ps((float*)((Struct_1410c9fb0_this_el*)this)[((unsigned __int64)selected + 1)].unk00));
+    _mm_storeu_ps((float*)outVec, _mm_loadu_ps((float*)((Struct_1410c9fb0_this_el*)this)[((unsigned __int64)selected + 1)].castPoint));
     return selected;  // src: GUESS (low)
 }
 

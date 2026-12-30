@@ -23,7 +23,7 @@ struct Struct_1405ad450_entry {
     unsigned char _pad_10[0x8];
     void* description;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
+    unsigned long long contentIndex;           // 28  src: GUESS (medium)
     void* label;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405ad450_entry) == 0x38, "Struct_1405ad450_entry layout");
@@ -116,7 +116,7 @@ extern "C" void sub_1405ad450(Opaque_1405ad450_a1* a1, int mode /* src: GUESS (m
             const char* label = str_Empty_19;  // src: GUESS (low)
             if (entry->label)
                 label = (const char*)entry->label;
-            sub_141275e80(table, &rec, entry->unk28, label);
+            sub_141275e80(table, &rec, entry->contentIndex, label);
         }
         sub_1405f5e20(g_pRequester, 0xdb, table);
     } else {

@@ -19,7 +19,7 @@ namespace {
 // Struct_140bddf80_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bddf80_tbl {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bddf80_tbl) == 0x18, "Struct_140bddf80_tbl layout");
 }
@@ -28,15 +28,15 @@ namespace {
 // Struct_140bddf80_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bddf80_p {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // +10
-    unsigned long long unk18;  // 18
+    unsigned long long next;  // +10  src: GUESS (medium)
+    unsigned long long nextSlot;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bddf80_p) == 0x20, "Struct_140bddf80_p layout");
 }
 namespace {
 // Struct_140bddf80_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bddf80_slot {
-    long long unk00;  // 00
+    long long key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long sentinel;  // 10  src: GUESS (medium)
 };
@@ -72,10 +72,10 @@ extern "C" void sub_140bddf80(clib::BSTScatterTableBody* t /* src: GUESS (medium
     t->free = ncap;  // src: GUESS (low) free-slot counter reset to capacity
     t->good = ncap;  // src: GUESS (low) free-scan index reset to capacity
     if (tbl != 0 && ncap != 0) {
-        Struct_140bddf80_p* p = (Struct_140bddf80_p*)&tbl->unk10;  // src: GUESS (high) cursor clearing chain links
+        Struct_140bddf80_p* p = (Struct_140bddf80_p*)&tbl->next;  // src: GUESS (high) cursor clearing chain links
         do {
             *(unsigned long long*)p = 0;
-            p = (Struct_140bddf80_p*)&p->unk18;
+            p = (Struct_140bddf80_p*)&p->nextSlot;
             nc = (unsigned)((int)nc - 1);
         } while ((unsigned)nc != 0);
     }
@@ -109,7 +109,7 @@ extern "C" void sub_140bddf80(clib::BSTScatterTableBody* t /* src: GUESS (medium
                         t->free = t->free - 1;
                     }
                     unsigned occupantHash[2];  // src: GUESS (low) hash output of the occupying key
-                    BSCRC32_CRC_8Bytes(occupantHash, slot->unk00);
+                    BSCRC32_CRC_8Bytes(occupantHash, slot->key);
                     char* home = (char*)&((Struct_Holder_cap_el*)base)[(unsigned long long)((t->capacity - 1u) & occupantHash[0])];  // src: GUESS (medium) home slot of occupant
                     if ((char*)slot == home) {
                         if (fr == 0) {

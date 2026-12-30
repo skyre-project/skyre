@@ -16,8 +16,8 @@ namespace {
 // Struct_140ff9930_record: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140ff9930_record {
     unsigned char _pad_0[0x60];
-    unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
+    unsigned int activeMask;                 // 60  src: GUESS (medium)
+    unsigned int planeMask;                 // 64  src: GUESS (low)
     unsigned char _pad_68[0x8];
 };
 static_assert(sizeof(Struct_140ff9930_record) == 0x70, "Struct_140ff9930_record layout");
@@ -33,8 +33,8 @@ extern "C" void sub_140ff9930(BSCompoundFrustum* self /* src: GUESS (medium) */,
             NiPlane_ctor_f7430(entry);
             entry += 0x10;
         }
-        record->unk60 = 0x3f;
-        record->unk64 = 0x3f;
+        record->activeMask = 0x3f;
+        record->planeMask = 0x3f;
         ++record;
         --n;
     } while (n != 0);

@@ -7,7 +7,7 @@ namespace {
 // Struct_141134cf0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141134cf0_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char nodes[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141134cf0_a1) == 0x28, "Struct_141134cf0_a1 layout");
 }
@@ -16,9 +16,9 @@ namespace {
 // Struct_141134cf0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141134cf0_cur {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int leftIndex;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    int unk28;                          // 28
+    int leafMarker;                          // 28  src: GUESS (low)
     unsigned int rightIndex;                 // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141134cf0_cur) == 0x30, "Struct_141134cf0_cur layout");
@@ -52,16 +52,16 @@ extern "C" void sub_141134cf0(Struct_141134cf0_a1* nodeManager /* src: GUESS (lo
     for (;;) {
         for (;;) {
             arr.size = size;
-            if (cur->unk28 < 0)
+            if (cur->leafMarker < 0)
                 break;
 
-            cur = (Struct_141134cf0_cur*)hkAabbTreeNodeManager_getNode(&nodeManager->unk20, (char*)(uintptr_t)cur->unk20);
+            cur = (Struct_141134cf0_cur*)hkAabbTreeNodeManager_getNode(&nodeManager->nodes, (char*)(uintptr_t)cur->leftIndex);
             unsigned int rightIdx = cur->rightIndex;
             void* rightNode;
             if (rightIdx == 0x7fffffffu) {
                 rightNode = nullptr;
             } else {
-                rightNode = (void*)hkAabbTreeNodeManager_getNode(&nodeManager->unk20, (char*)(uintptr_t)rightIdx);
+                rightNode = (void*)hkAabbTreeNodeManager_getNode(&nodeManager->nodes, (char*)(uintptr_t)rightIdx);
             }
 
             if (size == (int)(cap & 0x3fffffffu)) {

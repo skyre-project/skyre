@@ -4,9 +4,9 @@
 namespace {
 // Struct_140767370_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140767370_obj {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140767370_obj) == 0x18, "Struct_140767370_obj layout");
@@ -19,12 +19,12 @@ extern "C" long long sub_140767370(Struct_140767370_obj* self) {
     try {
         Struct_140767370_obj* obj = self;  // src: GUESS (medium)
         // Release the holder at offset 0 only when it is non-null; the counter at +0x10 is reset in both paths.
-        if (obj->unk00) {
+        if (obj->entries) {
             BSTArrayHeapAllocator_Deallocate(obj);
-            obj->unk10 = 0;
-            BSTArrayBase_dtor_e0ca0(&obj->unk10);
+            obj->count = 0;
+            BSTArrayBase_dtor_e0ca0(&obj->count);
         } else {
-            BSTArrayBase_dtor_e0ca0(&obj->unk10);
+            BSTArrayBase_dtor_e0ca0(&obj->count);
         }
         return ((long long (*)(void*))BSTArrayHeapAllocator_dtor)(obj);
     } catch (...) {

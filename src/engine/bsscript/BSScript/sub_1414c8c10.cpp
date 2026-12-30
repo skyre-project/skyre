@@ -10,7 +10,7 @@ namespace {
 struct Struct_1414c8c10_secondRef {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c8c10_secondRef) == 0xC, "Struct_1414c8c10_secondRef layout");
 }
@@ -54,6 +54,6 @@ extern "C" unsigned sub_1414c8c10(clib::BSTArray<void>* array /* src: GUESS (med
     // copy the second refcounted pointer and take a reference on its counter at +8
     volatile Struct_1414c8c10_secondRef* secondRef = (Struct_1414c8c10_secondRef*)srcElem->secondRef;  // src: GUESS (medium)
     if (secondRef)
-        _InterlockedIncrement((volatile long*)&secondRef->unk08);
+        _InterlockedIncrement((volatile long*)&secondRef->refCount);
     return newIndex;  // src: GUESS (low)
 }

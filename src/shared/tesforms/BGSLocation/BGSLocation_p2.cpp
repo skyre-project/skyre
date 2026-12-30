@@ -28,7 +28,7 @@ namespace {
 // Struct_140298250_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140298250_subObj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char overrideMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140298250_subObj) == 0x28, "Struct_140298250_subObj layout");
 }
@@ -36,9 +36,9 @@ static_assert(sizeof(Struct_140298250_subObj) == 0x28, "Struct_140298250_subObj 
 namespace {
 // Struct_140298250_arr88: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140298250_arr88 {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140298250_arr88) == 0x18, "Struct_140298250_arr88 layout");
@@ -105,14 +105,14 @@ void* BGSLocation::Destruct() {
         }
 
         Struct_140298250_arr88* arr88 = (Struct_140298250_arr88*)&this->uniqueNPCs;  // src: GUESS (medium)
-        if (arr88->unk00) {
+        if (arr88->entries) {
             BSTArrayHeapAllocator_Deallocate(arr88);
-            arr88->unk10 = 0;
+            arr88->count = 0;
         }
 
         Struct_140298250_subObj* subObj = (Struct_140298250_subObj*)this->overrideData;  // src: GUESS (medium)
         if (subObj) {
-            BSTHashMap_dtor_9c8f0(&subObj->unk20);
+            BSTHashMap_dtor_9c8f0(&subObj->overrideMap);
             DestroyArray((char*)subObj);
             operator_delete_sized(subObj, 0x48);
         }

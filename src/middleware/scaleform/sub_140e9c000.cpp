@@ -8,7 +8,7 @@ namespace {
 // Struct_140e9c000_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e9c000_o {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140e9c000_o) == 0x10, "Struct_140e9c000_o layout");
@@ -26,7 +26,7 @@ extern "C" char sub_140e9c000(GSysFile* sysFile /* src: GUESS (medium) */) {
     if (o) {
         o->unk00 = GRefCountImplCore_vftable;
         o->unk00 = GUnopenedFile_vftable;
-        o->unk08 = 1;
+        o->refCount = 1;
     } else {
         o = 0;
     }

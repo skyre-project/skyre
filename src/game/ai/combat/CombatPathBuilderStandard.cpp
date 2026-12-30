@@ -74,10 +74,10 @@ struct Struct_1408e0760_arrBase_el {
 namespace {
 // Struct_1408e0a50_arrView_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1408e0a50_arrView_el {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* navmeshInfo;                        // 00  src: GUESS (low)
+    unsigned short triangleIndex;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0xE];          // 0A
-    unsigned char unk18[0x10];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char location[0x10];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 
@@ -1094,7 +1094,7 @@ char CombatPathBuilderStandard::ValidateStartAndGoal() {
                         if (thr <= 0.0f)
                             thr = owner->goal.goalRadius;
                         if (((bool (*)(const void* a, const void* b, float c, float d))CombatUtils_IsWithinCylinder)(((unsigned char*)&((CombatPathBuilderStandard*)self)->goalRadiusLocation),
-                                                                                                                     (char*)ARRAY_ELEMENT(Struct_1408e0a50_arrView_el, (*(char**)&arrView.hi), idx)->unk18,
+                                                                                                                     (char*)ARRAY_ELEMENT(Struct_1408e0a50_arrView_el, (*(char**)&arrView.hi), idx)->location,
                                                                                                                      owner->actorAttributes.height,
                                                                                                                      thr))
                             break;
@@ -1105,9 +1105,9 @@ char CombatPathBuilderStandard::ValidateStartAndGoal() {
                     {
                         Tmp tmp;  // src: GUESS (medium) (scoped copy buffer, destructor releases it)
                         Struct_1411b6900* rec = (Struct_1411b6900*)((char* (*)(void* out, void* a, void* b, unsigned short c))BSPathingLocation_ctor_b6900)(&tmp,  // src: GUESS (low)
-                                                                                                                                                            (char*)ARRAY_ELEMENT(Struct_1408e0a50_arrView_el, (*(char**)&arrView.hi), idx)->unk18,
-                                                                                                                                                            ARRAY_ELEMENT(Struct_1408e0a50_arrView_el, (*(char**)&arrView.hi), idx)->unk00,
-                                                                                                                                                            ARRAY_ELEMENT(Struct_1408e0a50_arrView_el, (*(char**)&arrView.hi), idx)->unk08);
+                                                                                                                                                            (char*)ARRAY_ELEMENT(Struct_1408e0a50_arrView_el, (*(char**)&arrView.hi), idx)->location,
+                                                                                                                                                            ARRAY_ELEMENT(Struct_1408e0a50_arrView_el, (*(char**)&arrView.hi), idx)->navmeshInfo,
+                                                                                                                                                            ARRAY_ELEMENT(Struct_1408e0a50_arrView_el, (*(char**)&arrView.hi), idx)->triangleIndex);
                         BSPathingLocation_assign(((unsigned char*)&((CombatPathBuilderStandard*)self)->goalLocation), rec);  // src: GUESS (low)
                     }
                 } else {

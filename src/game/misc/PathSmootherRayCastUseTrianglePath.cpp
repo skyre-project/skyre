@@ -29,7 +29,7 @@ namespace {
 // Struct_14120ae00_query: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14120ae00_query {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short triangleIndex;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14120ae00_query) == 0xA, "Struct_14120ae00_query layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_14120ae00_triangle: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14120ae00_triangle {
     unsigned char _pad_0[0x28];
-    long long unk28;  // 28
+    long long triangles;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14120ae00_triangle) == 0x30, "Struct_14120ae00_triangle layout");
 }
@@ -72,7 +72,7 @@ namespace {
 // Struct_14120ae00_srcBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14120ae00_srcBase {
     unsigned char _pad_0[0x28];
-    long long unk28;  // 28
+    long long triangles;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14120ae00_srcBase) == 0x30, "Struct_14120ae00_srcBase layout");
 }
@@ -215,7 +215,7 @@ unsigned int PathSmootherRayCastUseTrianglePath::CheckSegmentAgainstNavMesh(floa
     t.v34 = this->canSwim;
     char walkAllowed = this->canWalk;
     f.p17[1] = queryAux;
-    unsigned long long sampleIndex = ((Struct_14120ae00_query*)query)->unk08;  // src: GUESS (low) (16-bit index, scaled by 16 below)
+    unsigned long long sampleIndex = ((Struct_14120ae00_query*)query)->triangleIndex;  // src: GUESS (low) (16-bit index, scaled by 16 below)
     t.v35 = walkAllowed;
     Struct_14120ae00_srcBase* srcBase = (Struct_14120ae00_srcBase*)*(char**)query;  // src: GUESS (medium)
     f.p17[0] = query;
@@ -233,14 +233,14 @@ unsigned int PathSmootherRayCastUseTrianglePath::CheckSegmentAgainstNavMesh(floa
     f.v30 = pathWeight;
     f.v20 = (unsigned long long)srcBase;
     f.v29 = 0.0f;
-    Opaque_14120ae00_sample* sample = (Opaque_14120ae00_sample*)(srcBase->unk28 + (long long)(sampleIndex << 4));  // src: GUESS (medium)
+    Opaque_14120ae00_sample* sample = (Opaque_14120ae00_sample*)(srcBase->triangles + (long long)(sampleIndex << 4));  // src: GUESS (medium)
     if (sample)
         f.v31 = sub_14120de60(f.p18, &f.v20, sample);
     else
         f.v31 = 0;
     unsigned char hit = CombatNavmeshSearchT_RaycastNavmesh_0c1d0(f.p17, t.v32, f.p25, segment);  // src: GUESS (medium)
     if (hit) {
-        if (((Struct_14120ae00_triangle*)segment->triangle)->unk28 + ((long long)segment->triangleIndex << 4)) {
+        if (((Struct_14120ae00_triangle*)segment->triangle)->triangles + ((long long)segment->triangleIndex << 4)) {
             float dx = segment->pos.x - f.v26;
             float dy = segment->pos.y - f.v27;
             float dz = segment->pos.z - f.v28;

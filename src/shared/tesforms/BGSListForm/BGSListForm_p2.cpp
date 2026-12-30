@@ -12,10 +12,10 @@ namespace {
 // Struct_140a29730_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a29730_dst {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a29730_dst) == 0x20, "Struct_140a29730_dst layout");
 }
@@ -55,9 +55,9 @@ __int64 BGSListForm::AppendFilteredForms(Struct_140a29730* destHolder /* src: GU
                 unsigned allocIndex;  // src: GUESS (low) index returned by the scrap allocator
                 {
                     ScrapFunctor f((void*)dst);
-                    allocIndex = BSTArrayBase_AddUninitialized(&dst->unk18, &f, dst->unk10, 8);
+                    allocIndex = BSTArrayBase_AddUninitialized(&dst->count, &f, dst->capacity, 8);
                 }
-                ((void**)(dst->unk08))[allocIndex] = form;
+                ((void**)(dst->entries))[allocIndex] = form;
             }
         }
         ++formIt;

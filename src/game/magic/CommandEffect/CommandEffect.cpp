@@ -30,8 +30,8 @@ namespace {
 // Struct_1405c4bb0_commandedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c4bb0_commandedRef {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    char* handleRefObject;                        // 20  src: GUESS (low)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405c4bb0_commandedRef) == 0x30, "Struct_1405c4bb0_commandedRef layout");
 }
@@ -43,8 +43,8 @@ namespace {
 // Struct_1405c4bb0_casterPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c4bb0_casterPtr {
     unsigned char _pad_0[0x20];
-    Struct_1405c4bb0_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1405c4bb0_unk20* handleRefObject;      // 20  src: GUESS (low)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405c4bb0_casterPtr) == 0x30, "Struct_1405c4bb0_casterPtr layout");
 }
@@ -281,13 +281,13 @@ unsigned long long CommandEffect::FinishLoadGame(BGSLoadGameBuffer* buf /* src: 
         int newRefCount = _InterlockedExchangeAdd((volatile long*)((long long)casterRef + 0x28), -1) - 1;  // src: GUESS (medium)
         loadResult = (unsigned int)newRefCount;
         if ((newRefCount & 0x3FF) == 0)
-            ((NiRefObject*)&casterRef->unk20)->DeleteThis();
+            ((NiRefObject*)&casterRef->handleRefObject)->DeleteThis();
         commandedRef = (Struct_1405c4bb0_commandedRef*)commandedPtr;
     }
     if (commandedRef) {
-        if ((_InterlockedExchangeAdd((volatile long*)&commandedRef->unk28, -1) - 1) & 0x3FF) {
+        if ((_InterlockedExchangeAdd((volatile long*)&commandedRef->refCount, -1) - 1) & 0x3FF) {
         } else {
-            ((NiRefObject*)&commandedRef->unk20)->DeleteThis();
+            ((NiRefObject*)&commandedRef->handleRefObject)->DeleteThis();
         }
     }
     return loadResult;  // src: GUESS (low)
@@ -316,10 +316,10 @@ char CommandEffect::Start_1405c4c90() {
         }
         if (casterSaved) {
             // drop our ref; release the object when the low 10 bits of the count reach zero
-            long refCountAfter = _InterlockedDecrement((volatile long*)&casterSaved->unk28);  // src: GUESS (medium) refcount after release
+            long refCountAfter = _InterlockedDecrement((volatile long*)&casterSaved->refCount);  // src: GUESS (medium) refcount after release
             result = refCountAfter;
             if ((refCountAfter & 0x3FF) == 0)
-                ((NiRefObject*)&casterSaved->unk20)->DeleteThis();
+                ((NiRefObject*)&casterSaved->handleRefObject)->DeleteThis();
             commandedSaved = (TESObjectREFR*)commandedRef;
         }
         if (commandedSaved && (_InterlockedDecrement((volatile long*)&commandedSaved->_refCount) & 0x3FF) == 0)

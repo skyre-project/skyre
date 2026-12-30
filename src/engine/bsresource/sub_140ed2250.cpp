@@ -8,7 +8,7 @@
 namespace {
 // Struct_140ed2250_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ed2250_out {
-    void* unk00;  // 00
+    void* database;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ed2250_out) == 0x8, "Struct_140ed2250_out layout");
 }
@@ -16,9 +16,9 @@ static_assert(sizeof(Struct_140ed2250_out) == 0x8, "Struct_140ed2250_out layout"
 namespace {
 // Struct_140ed2250_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ed2250_entry {
-    unsigned int unk00;  // 00
+    unsigned int extension;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* database;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ed2250_entry) == 0x18, "Struct_140ed2250_entry layout");
@@ -45,8 +45,8 @@ extern "C" bool sub_140ed2250(Struct_140ece880* self /* src: GUESS (high) */, un
         // bucket index = key & (count - 1); count is a power of two
         Struct_140ed2250_entry* entry = (Struct_140ed2250_entry*)(buckets + 0x18 * (size_t)(key & (self->unk1C - 1)));  // src: GUESS (medium)
         for (bool atEnd = entry->next == nullptr; !atEnd; atEnd = ((char*)entry == (char*)self->endMarker)) {
-            if (entry->unk00 == key) {
-                out->unk00 = entry->unk08;
+            if (entry->extension == key) {
+                out->database = entry->database;
                 found = true;
                 break;
             }

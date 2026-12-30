@@ -28,7 +28,7 @@ namespace {
 // Struct_1411b8ac0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b8ac0_found {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b8ac0_found) == 0xC, "Struct_1411b8ac0_found layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_1411b8ac0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b8ac0_held {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411b8ac0_held) == 0x10, "Struct_1411b8ac0_held layout");
@@ -47,7 +47,7 @@ namespace {
 // Struct_1411b8ac0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b8ac0_prev {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411b8ac0_prev) == 0x10, "Struct_1411b8ac0_prev layout");
@@ -66,7 +66,7 @@ static_assert(sizeof(Struct_1411eb1f0_elem) == 0x10, "Struct_1411eb1f0_elem layo
 namespace {
 // Struct_1411b8ac0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b8ac0_entry {
-    int unk00;  // 00
+    int typeKey;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* foundObj;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
@@ -232,7 +232,7 @@ char BSPathingStreamRead::Read_b8ac0(void** slot /* src: GUESS (medium) */) {
             unsigned long long bucket = (unsigned)(BSTPathingFactoryManager_BSPathingCell_BSTSmartPointerIntrusiveRefCount_64_Read_static_qword - 1) & (unsigned long long)hash;  // src: GUESS (medium) (masked hash index)
             entry = &((Struct_1411b8ac0_entry*)BSTPathingFactoryManager_BSPathingCell_BSTSmartPointerIntrusiveRefCount_64_Read_static_ptr_2)[bucket];
             if (entry->next) {
-                while (entry->unk00 != key) {
+                while (entry->typeKey != key) {
                     entry = (Struct_1411b8ac0_entry*)entry->next;
                     if ((char*)entry == BSTPathingFactoryManager_BSPathingCell_BSTSmartPointerIntrusiveRefCount_64_Read_static_ptr)
                         goto LABEL_10;
@@ -247,10 +247,10 @@ char BSPathingStreamRead::Read_b8ac0(void** slot /* src: GUESS (medium) */) {
         prev = (Struct_1411b8ac0_prev*)*slot;
         if ((char*)found != (char*)prev) {
             if (found)
-                _InterlockedIncrement((volatile long*)&found->unk08);
+                _InterlockedIncrement((volatile long*)&found->refCount);
             *slot = found;
             if (prev) {
-                if (_InterlockedExchangeAdd((volatile long*)&prev->unk08, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&prev->refCount, -1) == 1)
                     ((PolymorphicObject*)prev)->DeletingDtor(1);
             }
         }
@@ -261,7 +261,7 @@ char BSPathingStreamRead::Read_b8ac0(void** slot /* src: GUESS (medium) */) {
         held = (Struct_1411b8ac0_held*)*slot;
         if (held) {
             *slot = 0;
-            if (!_InterlockedDecrement((volatile long*)&held->unk08))
+            if (!_InterlockedDecrement((volatile long*)&held->refCount))
                 ((PolymorphicObject*)held)->DeletingDtor(1);
         }
         return 1;

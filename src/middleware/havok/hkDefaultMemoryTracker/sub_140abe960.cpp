@@ -7,8 +7,8 @@ namespace {
 // Struct_140abe960_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140abe960_self {
     unsigned char _pad_0[0xB0];
-    unsigned char unkB0[0x20];          // B0  src: SHAPE (embedded object: address only)
-    unsigned char unkD0[0x8];           // D0  src: SHAPE (embedded object: address only)
+    unsigned char typeDefinitions[0x20];          // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140abe960_self) == 0xD8, "Struct_140abe960_self layout");
 }
@@ -17,8 +17,8 @@ extern "C" void hkCachedHashMap_insert_bf570(void*, long long, long long*);  // 
 
 extern "C" void sub_140abe960(hkDefaultMemoryTracker* tracker /* src: GUESS (high) */, long long* defIn /* name src: FO4_PDB */) {
     Struct_140abe960_self* self = (Struct_140abe960_self*)tracker;
-    EnterCriticalSection((LPCRITICAL_SECTION)&self->unkD0);
+    EnterCriticalSection((LPCRITICAL_SECTION)&self->lock);
     if (!tracker->findTypeDefinition((const char*)(*defIn)))
-        hkCachedHashMap_insert_bf570(&self->unkB0, *defIn, defIn);
-    LeaveCriticalSection((LPCRITICAL_SECTION)&self->unkD0);
+        hkCachedHashMap_insert_bf570(&self->typeDefinitions, *defIn, defIn);
+    LeaveCriticalSection((LPCRITICAL_SECTION)&self->lock);
 }

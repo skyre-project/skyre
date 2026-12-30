@@ -87,7 +87,7 @@ namespace {
 // Struct_141222350_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141222350_tlsBlock {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_141222350_tlsBlock) == 0x2A10, "Struct_141222350_tlsBlock layout");
@@ -362,7 +362,7 @@ char** MovementTweenerAgentFixedDelta::QClassAgentType() {
         unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium) (TLS slot index for this module)
         Struct_141222350_tlsBlock* tlsBlock = (Struct_141222350_tlsBlock*)((char**)tlsBase)[(unsigned long long)tlsIndex];  // src: GUESS (medium) (per-module TLS block)
         // Guard already initialised for this thread's block: return the cached string.
-        if (MovementTweenerAgentFixedDelta_QClassAgentType_guard <= tlsBlock->unk2A08)
+        if (MovementTweenerAgentFixedDelta_QClassAgentType_guard <= tlsBlock->initThreadEpoch)
             return (char**)MovementTweenerAgentFixedDelta_QClassAgentType_static_data;
         crt_Init_thread_header(&MovementTweenerAgentFixedDelta_QClassAgentType_guard);
         if (MovementTweenerAgentFixedDelta_QClassAgentType_guard != -1)

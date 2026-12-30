@@ -9,7 +9,7 @@ struct Struct_14116ccd0_self {
     unsigned char _pad_0[0x330];
     unsigned int count;  // 330  src: GUESS (low)
     unsigned char _pad_334[0x4];
-    unsigned int unk338;  // 338
+    unsigned int readIndex;  // 338  src: GUESS (medium)
     unsigned char _pad_33C[0x4];
 };
 static_assert(sizeof(Struct_14116ccd0_self) == 0x340, "Struct_14116ccd0_self layout");
@@ -19,7 +19,7 @@ namespace {
 // Struct_14116ccd0_self_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_14116ccd0_self_a {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10[1];  // 10
+    unsigned long long entries[1];  // 10  src: GUESS (medium)
 };
 }
 
@@ -29,10 +29,10 @@ extern "C" unsigned int sub_14116ccd0(Struct_14116ccd0_self* self /* src: GUESS 
     uint32_t count = self->count;  // src: GUESS (high) item count at +0x330
     bool hasItem = count != 0;  // src: GUESS (high) pop only when non-empty
     if (count) {
-        *out = *(uint64_t*)&((Struct_14116ccd0_self_a*)self)->unk10[self->unk338];
-        uint32_t next = self->unk338 + 1;  // src: GUESS (medium) advanced head index
+        *out = *(uint64_t*)&((Struct_14116ccd0_self_a*)self)->entries[self->readIndex];
+        uint32_t next = self->readIndex + 1;  // src: GUESS (medium) advanced head index
         --self->count;
-        self->unk338 = next % 100u;  // ring buffer wraps at 100 slots
+        self->readIndex = next % 100u;  // ring buffer wraps at 100 slots
     }
     return (unsigned int)(bool)(hasItem);
 }

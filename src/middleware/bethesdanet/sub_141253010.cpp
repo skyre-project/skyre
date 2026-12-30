@@ -7,7 +7,7 @@ namespace {
 // Struct_141253010_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141253010_a4 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141253010_a4) == 0x40, "Struct_141253010_a4 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_141253010_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141253010_a1 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* accountService;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141253010_a1) == 0x40, "Struct_141253010_a1 layout");
 }
@@ -40,14 +40,14 @@ extern "C" __int64 sub_141253010(Struct_141253010_a1* self /* src: GUESS (medium
     RelGuard g = {(char*)callback};
     __int64 result = -1;
     if (((char*)self)[9]) {
-        void* unk38 = self->unk38;
+        void* unk38 = self->accountService;
         if (unk38) {
             char buffer[56];
             void* volatile copy = 0;
-            void* obj = callback->unk38;
+            void* obj = callback->callbackImpl;
             if (obj) {
                 copy = (*(void* (**)(void*, void*))(*(char**)obj))(obj, buffer);
-                unk38 = self->unk38;
+                unk38 = self->accountService;
             }
             result = bnet_Account_CredentialsAuthenticate(unk38, userName, password, buffer);
         }

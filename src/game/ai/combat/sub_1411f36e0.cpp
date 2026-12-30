@@ -22,7 +22,7 @@ namespace {
 // Struct_1411f36e0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f36e0_found {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f36e0_found) == 0x2C, "Struct_1411f36e0_found layout");
 }
@@ -33,8 +33,8 @@ struct Opaque_1411f36e0_table;
 namespace {
 // Struct_1411f36e0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411f36e0_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long taskData;           // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f36e0_node) == 0x18, "Struct_1411f36e0_node layout");
@@ -88,11 +88,11 @@ extern "C" unsigned int sub_1411f36e0(Struct_1411f2e50* ownerHandle /* src: GUES
         unsigned long long bucket = keyHash & (unsigned)(self->requestMapCapacity - 1);  // src: GUESS (medium) bucket index, power-of-two mask
         Struct_1411f36e0_node* node = &((Struct_1411f36e0_node*)table)[bucket];  // src: GUESS (medium) current chain node
         for (bool atEnd = node->next == 0; !atEnd; atEnd = ((unsigned long long*)node == (unsigned long long*)self->requestMapSentinel)) {  // src: GUESS (medium) end-of-chain flag
-            if (node->unk00 == key) {
-                Struct_1411f36e0_found* found = (Struct_1411f36e0_found*)node->unk08;  // src: GUESS (medium) entry object for matching key
+            if (node->key == key) {
+                Struct_1411f36e0_found* found = (Struct_1411f36e0_found*)node->taskData;  // src: GUESS (medium) entry object for matching key
                 if (found) {
                     entry = (PathingTaskData*)found;
-                    _InterlockedIncrement((volatile long*)&found->unk28);  // take a reference, released by ref
+                    _InterlockedIncrement((volatile long*)&found->refCount);  // take a reference, released by ref
                     ref.p = (char*)found;
                 }
                 result = PathingTaskData_GetRayCastPathToNavmesh(entry, (void*)rayOrigin, rayDirection, rayResult, rayFlag);

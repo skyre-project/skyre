@@ -9,7 +9,7 @@ namespace {
 // Struct_1405ddca0_newObj: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405ddca0_newObj {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCountHandle[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -17,14 +17,14 @@ namespace {
 // Struct_1405ddca0_outPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405ddca0_outPtr {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int refCountHandle;  // 28  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1405ddca0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ddca0_entry {
-    unsigned int unk00;  // 00
+    unsigned int handleFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     long long entryObj;  // 08  src: GUESS (low)
 };
@@ -59,14 +59,14 @@ extern "C" bool sub_1405ddca0(int* handle /* src: GUESS (high) */, s64* outPtr /
     long long curObj = *outPtr;  // src: GUESS (medium)
     if (curObj != newObj) {
         if (newObj)
-            _InterlockedIncrement((volatile long*)&((Struct_1405ddca0_newObj*)newObj)->unk28[0]);
+            _InterlockedIncrement((volatile long*)&((Struct_1405ddca0_newObj*)newObj)->refCountHandle[0]);
         *outPtr = newObj;
         if (curObj)
             rel_ref(curObj);
     }
     // Stale handle: entry flags or generation no longer match, so clear the handle and drop the ref.
-    if ((entry->unk00 & 0x4000000) == 0 || (entry->unk00 & 0x3F00000) != flagBits ||
-        (((Struct_1405ddca0_outPtr*)(*outPtr))->unk28 >> 0xB) != entryIndex) {
+    if ((entry->handleFlags & 0x4000000) == 0 || (entry->handleFlags & 0x3F00000) != flagBits ||
+        (((Struct_1405ddca0_outPtr*)(*outPtr))->refCountHandle >> 0xB) != entryIndex) {
         *(unsigned*)handle = 0;
         long long staleRef = *outPtr;  // src: GUESS (medium)
         if (staleRef) {

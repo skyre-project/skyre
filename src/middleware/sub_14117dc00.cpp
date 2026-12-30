@@ -7,9 +7,9 @@ namespace {
 // field names: those of GMemoryHeapPT at the same offsets
 struct Struct_14117dc00_a1 {
     unsigned char _pad_0[0x60];
-    unsigned long long unk60;  // 60
+    unsigned long long limit;  // 60  src: GUESS (medium)
     unsigned char _pad_68[0x30];
-    unsigned char unk98[0x30];          // 98  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x30];          // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* pEngine;                        // C8
 };
 static_assert(sizeof(Struct_14117dc00_a1) == 0xD0, "Struct_14117dc00_a1 layout");
@@ -19,9 +19,9 @@ extern "C" unsigned long long GHeapPT_AllocEngine_GetFootprint(char* a);  // 141
 extern "C" unsigned long long GHeapAllocEngine_SetLimit(char* a, unsigned long long b);  // 141194450
 
 extern "C" void sub_14117dc00(Struct_14117dc00_a1* heap /* src: GUESS (medium) */, unsigned long long limit /* src: GUESS (medium) */) {
-    EnterCriticalSection((LPCRITICAL_SECTION)&heap->unk98);
-    if (limit < heap->unk60 && limit < GHeapPT_AllocEngine_GetFootprint((char*)heap->pEngine))
+    EnterCriticalSection((LPCRITICAL_SECTION)&heap->lock);
+    if (limit < heap->limit && limit < GHeapPT_AllocEngine_GetFootprint((char*)heap->pEngine))
         limit = GHeapPT_AllocEngine_GetFootprint((char*)heap->pEngine);
-    heap->unk60 = GHeapAllocEngine_SetLimit((char*)heap->pEngine, limit);
-    LeaveCriticalSection((LPCRITICAL_SECTION)&heap->unk98);
+    heap->limit = GHeapAllocEngine_SetLimit((char*)heap->pEngine, limit);
+    LeaveCriticalSection((LPCRITICAL_SECTION)&heap->lock);
 }

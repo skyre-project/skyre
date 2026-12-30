@@ -7,9 +7,9 @@ struct Opaque_140e5fbb0_arg;
 namespace {
 // Struct_140e5fbb0_vec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e5fbb0_vec {
-    void* unk00;                        // 00
+    void* entries;                        // 00  src: GUESS (medium)
     unsigned long long size;           // 08  src: GUESS (medium)
-    unsigned long long unk10;           // 10
+    unsigned long long capacity;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e5fbb0_vec) == 0x18, "Struct_140e5fbb0_vec layout");
 }
@@ -18,7 +18,7 @@ extern "C" void GArrayDataBase_Reserve_8_5f5c0(void*, void*, unsigned long long)
 extern "C" void sub_140e5fbb0(Struct_140e5fbb0_vec* vec /* src: GUESS (medium) */, Opaque_140e5fbb0_arg* arg /* src: GUESS (low) */, unsigned long long newSize /* src: GUESS (medium) */) {
     unsigned long long size = vec->size;  // src: GUESS (medium) (+8 = element count)
     if (newSize < size) {
-        void** tail = (void**)(&((unsigned long long*)vec->unk00)[size - 1]);  // src: GUESS (medium) (last element slot)
+        void** tail = (void**)(&((unsigned long long*)vec->entries)[size - 1]);  // src: GUESS (medium) (last element slot)
         unsigned long long remaining = size - newSize;  // src: GUESS (medium)
         if (size != newSize) {
             do {
@@ -30,9 +30,9 @@ extern "C" void sub_140e5fbb0(Struct_140e5fbb0_vec* vec /* src: GUESS (medium) *
             } while (remaining);
         }
         // shrink storage when the new size is well under capacity (+0x10 = capacity)
-        if (newSize < (vec->unk10) >> 1)
+        if (newSize < (vec->capacity) >> 1)
             GArrayDataBase_Reserve_8_5f5c0(vec, arg, newSize);
-    } else if (newSize >= vec->unk10) {
+    } else if (newSize >= vec->capacity) {
         // grow storage with a 25% margin
         GArrayDataBase_Reserve_8_5f5c0(vec, arg, newSize + (newSize >> 2));
     }

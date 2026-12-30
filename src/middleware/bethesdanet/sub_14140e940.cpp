@@ -9,7 +9,7 @@ namespace {
 struct Struct_14140e940_rec {
     unsigned char _pad_0[0x30];
     unsigned long long count;           // 30  src: GUESS (low)
-    unsigned long long unk38;           // 38
+    unsigned long long entries;           // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14140e940_rec) == 0x40, "Struct_14140e940_rec layout");
 }
@@ -41,7 +41,7 @@ extern "C" int sub_14140e940(char* root /* src: GUESS (medium) */, char* path /*
     if (res == 0) {
         Struct_14140e940_rec* rec = (Struct_14140e940_rec*)lookup;
         long long first = outVec[0];
-        unsigned long long cur = rec->unk38;
+        unsigned long long cur = rec->entries;
         unsigned long long count = rec->count;
         if (first != outVec[1])
             cap = (outVec[2] - first) >> 3;
@@ -54,7 +54,7 @@ extern "C" int sub_14140e940(char* root /* src: GUESS (medium) */, char* path /*
             }
         }
 
-        unsigned long long end = rec->unk38 + rec->count * 0x48ULL;
+        unsigned long long end = rec->entries + rec->count * 0x48ULL;
         if (cur != end) {
             do {
                 unsigned long long* last = (unsigned long long*)outVec[1];
@@ -125,7 +125,7 @@ extern "C" int sub_14140e940(char* root /* src: GUESS (medium) */, char* path /*
             next_iter:
                 rec = (Struct_14140e940_rec*)lookup;
                 cur += 0x48;
-            } while (cur != rec->unk38 + rec->count * 0x48ULL);
+            } while (cur != rec->entries + rec->count * 0x48ULL);
         }
     }
     return res;

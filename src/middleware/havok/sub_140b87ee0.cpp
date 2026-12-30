@@ -9,7 +9,7 @@ namespace {
 // Struct_140b87ee0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b87ee0_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char atoms[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkpStiffSpringConstraintData)
 };
 static_assert(sizeof(Struct_140b87ee0_a1) == 0x28, "Struct_140b87ee0_a1 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140b87ee0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b87ee0_v4 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char atoms[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkpStiffSpringConstraintData)
 };
 static_assert(sizeof(Struct_140b87ee0_v4) == 0x28, "Struct_140b87ee0_v4 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140b87ee0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b87ee0_v3 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSizeAndFlags;  // 08  src: GUESS (low) (field of hkpStiffSpringConstraintData)
 };
 static_assert(sizeof(Struct_140b87ee0_v3) == 0xA, "Struct_140b87ee0_v3 layout");
 }
@@ -41,8 +41,8 @@ extern "C" char* sub_140b87ee0(Struct_140b87ee0_a1* src /* src: GUESS (high) */)
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     Struct_140b87ee0_v3* springData = (Struct_140b87ee0_v3*)(char*)obj->blockAlloc(0x60);
-    springData->unk08 = 0x60;
+    springData->memSizeAndFlags = 0x60;
     Struct_140b87ee0_v4* springRec = (Struct_140b87ee0_v4*)hkpStiffSpringConstraintData_ctor((char*)springData);
-    hkString_memCpy((char*)&springRec->unk20, (char*)&src->unk20, (char*)0x38);
+    hkString_memCpy((char*)&springRec->atoms, (char*)&src->atoms, (char*)0x38);
     return (char*)springRec;
 }

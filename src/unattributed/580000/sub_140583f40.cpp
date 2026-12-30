@@ -7,8 +7,8 @@ namespace {
 // Struct_140583f40_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140583f40_container {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* first;                        // 18  src: GUESS (medium)
+    void* last;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140583f40_container) == 0x28, "Struct_140583f40_container layout");
 }
@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_140583f40_container) == 0x28, "Struct_140583f40_cont
 extern "C" char DAT_141b58020[];
 
 extern "C" const char** sub_140583f40(Struct_140583f40_container* container /* src: GUESS (low) */, const char* name /* src: GUESS (medium) */) {
-    const char*** entry = (const char***)container->unk18;  // src: GUESS (medium)
-    if (entry == (const char***)container->unk20)
+    const char*** entry = (const char***)container->first;  // src: GUESS (medium)
+    if (entry == (const char***)container->last)
         return nullptr;
     for (;;) {
         const char** entryData = *entry;  // src: GUESS (low) unused in logic, kept for identical codegen
@@ -28,7 +28,7 @@ extern "C" const char** sub_140583f40(Struct_140583f40_container* container /* s
         // a null search name only matches an entry with a null name
         if (name ? _stricmp(entryName, name) == 0 : entryNamePtr == nullptr)
             break;
-        if (++entry == (const char***)container->unk20)
+        if (++entry == (const char***)container->last)
             return nullptr;
     }
     return *entry;  // src: GUESS (low)

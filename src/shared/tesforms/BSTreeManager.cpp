@@ -640,10 +640,10 @@ namespace {
 // Struct_14043f9e0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14043f9e0_child {
     unsigned char _pad_0[0x122];
-    unsigned short unk122;              // 122
+    unsigned short childCount;              // 122  src: GUESS (low)
     unsigned short maxIndex;              // 124  src: GUESS (low)
     unsigned char _pad_126[0x6];
-    int unk12C;  // 12C
+    int activeIndex;  // 12C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14043f9e0_child) == 0x130, "Struct_14043f9e0_child layout");
 }
@@ -651,7 +651,7 @@ namespace {
 // Struct_14043f9e0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14043f9e0_a1 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* trees;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
     unsigned int count;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
@@ -1201,15 +1201,15 @@ void BSTreeManager::SetChildrenActiveIndex(uint32_t activeIndex /* src: GUESS (h
     Struct_14043f9e0_a1* manager = (Struct_14043f9e0_a1*)this;
     uint32_t count = manager->count;
     for (uint32_t i = 0; i < count; ++i) {
-        char** arr = (char**)manager->unk20;
+        char** arr = (char**)manager->trees;
         Struct_14043f9e0_child* child = (Struct_14043f9e0_child*)*(char**)(arr[i] + 0x180);
         if (child) {
             uint32_t maxIdx = child->maxIndex;
             if (maxIdx != 0) {
                 uint32_t limit = maxIdx - 1;
                 int32_t val = limit < activeIndex ? limit : activeIndex;
-                if (val >= -1 && val < (int32_t)child->unk122) {
-                    child->unk12C = val;
+                if (val >= -1 && val < (int32_t)child->childCount) {
+                    child->activeIndex = val;
                 }
             }
         }

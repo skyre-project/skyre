@@ -92,10 +92,10 @@ namespace {
 // Struct_140be3d20_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140be3d20_holder {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned unk18;  // 18
+    unsigned count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be3d20_holder) == 0x20, "Struct_140be3d20_holder layout");
 }
@@ -253,9 +253,9 @@ char BShkbUtils__ProspectiveEventClipAddingFunctor::AppendClipRecord(void* unuse
     Functor_140be3d20 functor;  // src: GUESS (medium)
     functor.vtbl = vtbl_1417efb40;
     functor.arr = holder;
-    unsigned newIndex = BSTArrayBase_AddUninitialized(&holder->unk18, &functor, holder->unk10, 0x20);  // src: GUESS (low)
+    unsigned newIndex = BSTArrayBase_AddUninitialized(&holder->count, &functor, holder->capacity, 0x20);  // src: GUESS (low)
     functor.vtbl = vtbl_1417e1408;
-    Struct_140be3d20_record* record = &((Struct_140be3d20_record*)holder->unk08)[(unsigned long long)newIndex];  // src: GUESS (medium)
+    Struct_140be3d20_record* record = &((Struct_140be3d20_record*)holder->entries)[(unsigned long long)newIndex];  // src: GUESS (medium)
     BSFixedString_ctor_b1040((void**)record, (void* const*)&fixedName);
     record->playbackSpeed = playbackSpeed;
     record->paramFirst = paramFirst;

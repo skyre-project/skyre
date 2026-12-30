@@ -5,8 +5,8 @@
 namespace {
 // Struct_1406d05b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406d05b0_self {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* firstRef;                        // 00  src: GUESS (medium)
+    void* secondRef;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406d05b0_self) == 0x10, "Struct_1406d05b0_self layout");
 }
@@ -22,10 +22,10 @@ struct RefRelease {
 }
 // Releases the two ref-counted pointers held at self+0 and self+8.
 extern "C" void sub_1406d05b0(Struct_1406d05b0_self* self /* src: GUESS (high) */) {
-    if (self->unk08) {
-        RefRelease guard{*(char**)&self->unk08};  // src: GUESS (medium)
+    if (self->secondRef) {
+        RefRelease guard{*(char**)&self->secondRef};  // src: GUESS (medium)
     }
-    if (self->unk00) {
-        RefRelease guard{*(char**)&self->unk00};  // src: GUESS (medium)
+    if (self->firstRef) {
+        RefRelease guard{*(char**)&self->firstRef};  // src: GUESS (medium)
     }
 }

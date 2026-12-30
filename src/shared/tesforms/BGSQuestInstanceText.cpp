@@ -52,21 +52,21 @@ namespace {
 // Struct_140399800_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140399800_head {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char actorData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140399800_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140399800_node {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char actorData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140399800_next: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140399800_next {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESForm)
 };
 }
 extern "C" long long DAT_1431e0290;
@@ -239,9 +239,9 @@ namespace {
 // Struct_140399680_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140399680_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140399680_arr) == 0x18, "Struct_140399680_arr layout");
 }
@@ -347,15 +347,15 @@ unsigned int BGSQuestInstanceText::GetFullNameFormIDForAlias(BGSBaseAlias* self,
                 head = (Struct_140399800_head*)ExtraDataList_GetLevCreaOriginalBase(&ref->extraList);
                 node = (Struct_140399800_node*)head;
                 if (!head) goto out;
-                if (TESActorBaseData_GetTemplateUseFlag(&head->unk30, 7))
+                if (TESActorBaseData_GetTemplateUseFlag(&head->actorData, 7))
                     node = (Struct_140399800_node*)ExtraDataList_GetLevCreaTemplate(&ref->extraList);
             }
             if (!node) goto out;
             // walk the 0x2b-tagged chain until a node without the flag bit is reached
-            while (TESActorBaseData_GetTemplateUseFlag(&node->unk30, 7)) {
-                next = (Struct_140399800_next*)TESActorBaseData_QBaseTemplateForm((char*)&node->unk30);
+            while (TESActorBaseData_GetTemplateUseFlag(&node->actorData, 7)) {
+                next = (Struct_140399800_next*)TESActorBaseData_QBaseTemplateForm((char*)&node->actorData);
                 node = (Struct_140399800_node*)next;
-                if (!next || next->unk1A != 0x2b) goto out;
+                if (!next || next->formType != 0x2b) goto out;
             }
             if (!node) goto out;
         }
@@ -614,7 +614,7 @@ unsigned long long BGSQuestInstanceText::AddAlias(BGSBaseAlias* entry /* src: GU
         Functor f;  // src: GUESS (medium)
         f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         f.owner = arr;
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (medium)
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->count, &f, arr->capacity, 8);  // src: GUESS (medium)
         result = idx;
         if (idx != 0xffffffffu) {
             unsigned long long v = ((unsigned long long)hi << 32) | lo;  // src: GUESS (medium)

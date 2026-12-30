@@ -7,7 +7,7 @@ namespace {
 // Struct_140dd9510_v5_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dd9510_v5_h {
     unsigned char _pad_0[0x2694];
-    unsigned char unk2694[0x8];  // 2694
+    unsigned char focusGroups[0x8];  // 2694  src: GUESS (medium)
 };
 }
 
@@ -15,14 +15,14 @@ namespace {
 // Struct_140dd9510_v5_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dd9510_v5_b {
     unsigned char _pad_0[0x2B4C];
-    unsigned char unk2B4C;  // 2B4C
+    unsigned char focusGroupIndex;  // 2B4C  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140dd9510_v5_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dd9510_v5_el {
-    signed char unk00;                  // 00
+    signed char isFocusRectShown;                  // 00  src: GUESS (low)
     unsigned char _pad_1[0x4F];         // 01
 };
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140dd9510_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd9510_v5 {
     unsigned char _pad_0[0x25E0];
-    unsigned int unk25E0;  // 25E0
+    unsigned int flags;  // 25E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd9510_v5) == 0x25E4, "Struct_140dd9510_v5 layout");
 }
@@ -44,9 +44,9 @@ extern "C" char sub_140dd9510(GFxButtonCharacter* self, GFxASCharacter* a2, unsi
     };
     (void)(void*)a2;
     Struct_140dd9510_v5* movieRoot = (Struct_140dd9510_v5*)((void* (*)(void*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
-    unsigned char idx = ((Struct_140dd9510_v5_b*)((char*)movieRoot + (unsigned long long)childOffset))->unk2B4C;
-    if (*(char*)&((Struct_140dd9510_v5_el*)((Struct_140dd9510_v5_h*)movieRoot)->unk2694)[(unsigned long long)idx].unk00) {
-        int focusMode = (movieRoot->unk25E0 >> 0x1c) & 3;
+    unsigned char idx = ((Struct_140dd9510_v5_b*)((char*)movieRoot + (unsigned long long)childOffset))->focusGroupIndex;
+    if (*(char*)&((Struct_140dd9510_v5_el*)((Struct_140dd9510_v5_h*)movieRoot)->focusGroups)[(unsigned long long)idx].isFocusRectShown) {
+        int focusMode = (movieRoot->flags >> 0x1c) & 3;
         if (focusMode == 3)
             focusMode = -1;
         if (focusMode != 1) {

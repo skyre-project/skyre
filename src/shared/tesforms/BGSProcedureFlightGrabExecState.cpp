@@ -35,7 +35,7 @@ namespace {
 // Struct_14046e340_refHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14046e340_refHandle {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14046e340_refHandle) == 0x10, "Struct_14046e340_refHandle layout");
@@ -45,7 +45,7 @@ namespace {
 // Struct_14046e460_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14046e460_newObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14046e460_newObj) == 0xC, "Struct_14046e460_newObj layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_14046e460_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14046e460_oldObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14046e460_oldObj) == 0x10, "Struct_14046e460_oldObj layout");
@@ -64,7 +64,7 @@ namespace {
 // Struct_14046e460_tmpObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14046e460_tmpObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14046e460_tmpObj) == 0x10, "Struct_14046e460_tmpObj layout");
@@ -93,8 +93,8 @@ namespace {
 // Struct_14046e340_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14046e340_refObj {
     unsigned char _pad_0[0x20];
-    Struct_14046e340_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_14046e340_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14046e340_refObj) == 0x30, "Struct_14046e340_refObj layout");
 }
@@ -170,17 +170,17 @@ void BGSProcedureFlightGrabExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GU
     BSPointerHandleManagerInterface_GetSmartPointer(&handle, (char**)&resultObj);
     Struct_14046e340_refObj* refObj /* src: GUESS (medium) */ = resultObj;
     BGSSaveGameBuffer_SaveFormID_39b00(buf, (unsigned long long)resultObj, 0u);
-    if (refObj && ((_InterlockedExchangeAdd((volatile long*)&refObj->unk28, -1) - 1) & 0x3FF) == 0)
-        ((NiRefObject*)&refObj->unk20)->DeleteThis();
+    if (refObj && ((_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) - 1) & 0x3FF) == 0)
+        ((NiRefObject*)&refObj->handleRefObject)->DeleteThis();
     Obj9 guard /* src: GUESS (medium) */ ((char*)buf);
     Struct_14046e340_refHandle* refHandle /* src: GUESS (low) */ = (Struct_14046e340_refHandle*)this->pathRequest;
     if (refHandle)
-        _InterlockedIncrement((volatile long*)&refHandle->unk08);
+        _InterlockedIncrement((volatile long*)&refHandle->refCount);
     (*(void (**)(void*, void*))(*(char**)&guard + 0x60))(&guard, &refHandle);
     BGSSaveGameBuffer_SaveDataEndian(buf, &this->initInFlight, 1, 1, 0);
     BGSSaveGameBuffer_SaveDataEndian(buf, &this->grabStarted, 1, 1, 0);
     if (refHandle) {
-        long prevCount /* src: GUESS (high) */ = _InterlockedExchangeAdd((volatile long*)&refHandle->unk08, -1);
+        long prevCount /* src: GUESS (high) */ = _InterlockedExchangeAdd((volatile long*)&refHandle->refCount, -1);
         if (prevCount == 1)
             ((PolymorphicObject*)refHandle)->DeletingDtor(prevCount);
     }
@@ -215,16 +215,16 @@ void BGSProcedureFlightGrabExecState::LoadGame(BGSLoadGameBuffer* src /* src: GU
     if ((char*)newObj != (char*)oldObj) {
         // Ref-counted swap: take a reference on the new object, release the old one
         if (newObj)
-            _InterlockedIncrement((volatile long*)&newObj->unk08);
+            _InterlockedIncrement((volatile long*)&newObj->refCount);
         this->pathRequest = newObj;
-        if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->unk08, -1) == 1)
+        if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->refCount, -1) == 1)
             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
     }
     // BGSLoadGameBuffer::LoadDataEndian reads the two flag bytes
     src->LoadDataEndian(&this->initInFlight, 1);
     src->LoadDataEndian(&this->grabStarted, 1);
     Struct_14046e460_tmpObj* tmpObj = (Struct_14046e460_tmpObj*)cachedObj[0];  // src: GUESS (low)
-    if (tmpObj && _InterlockedExchangeAdd((volatile long*)&tmpObj->unk08, -1) == 1)
+    if (tmpObj && _InterlockedExchangeAdd((volatile long*)&tmpObj->refCount, -1) == 1)
         ((PolymorphicObject*)tmpObj)->DeletingDtor(1);
 }
 

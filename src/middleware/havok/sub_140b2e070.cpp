@@ -7,8 +7,8 @@
 namespace {
 // Struct_140b2e070_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b2e070_p {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long typeInfo;                    // 00  src: GUESS (medium)
+    long long instance;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b2e070_p) == 0x10, "Struct_140b2e070_p layout");
 }
@@ -29,8 +29,8 @@ extern "C" long long sub_140b2e070(char* text /* src: GUESS (medium) */) {
         if (pointerCount > 0) {
             do {
                 Struct_140b2e070_p* p = (Struct_140b2e070_p*)entryAddress;
-                if (p->unk00)
-                    sub_140c01330((char*)p->unk00, (char*)p->unk08);
+                if (p->typeInfo)
+                    sub_140c01330((char*)p->typeInfo, (char*)p->instance);
                 entryAddress += 16;
                 --remaining;
             } while (remaining);

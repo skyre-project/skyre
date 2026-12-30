@@ -48,7 +48,7 @@ namespace {
 // Struct_1404e1950_oldRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404e1950_oldRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -56,7 +56,7 @@ namespace {
 // Struct_1404e1950_smartRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404e1950_smartRef {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -64,7 +64,7 @@ namespace {
 // Struct_1404e1950_handles: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404e1950_handles {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -633,7 +633,7 @@ long long PathingDoor::GetOtherSideDoor(long long* aspOutMatchingDoor /* name sr
             if (door)
                 _InterlockedIncrement((volatile long*)&door->_refCount);
             *aspOutMatchingDoor = (long long)door;
-            if (oldRef && _InterlockedExchangeAdd((volatile long*)&((Struct_1404e1950_oldRef*)oldRef)->unk08[0], -1) == 1)
+            if (oldRef && _InterlockedExchangeAdd((volatile long*)&((Struct_1404e1950_oldRef*)oldRef)->refCount[0], -1) == 1)
                 ((PolymorphicObject*)oldRef)->DeletingDtor(1);
             result = 1;
             if (door && _InterlockedExchangeAdd((volatile long*)&door->_refCount, -1) == 1)
@@ -641,13 +641,13 @@ long long PathingDoor::GetOtherSideDoor(long long* aspOutMatchingDoor /* name sr
         }
         if (smartRef) {
             long long ctrlBlk = smartRef + 0x20;  // src: GUESS (low) refcount control block
-            if ((_InterlockedDecrement((volatile long*)&((Struct_1404e1950_smartRef*)smartRef)->unk28[0]) & 0x3FF) == 0)
+            if ((_InterlockedDecrement((volatile long*)&((Struct_1404e1950_smartRef*)smartRef)->refCount[0]) & 0x3FF) == 0)
                 ((NiRefObject*)ctrlBlk)->DeleteThis();
         }
     }
     if (handles[0]) {
         long long ctrlBlk2 = handles[0] + 0x20;  // src: GUESS (low) refcount control block
-        if ((_InterlockedDecrement((volatile long*)&((Struct_1404e1950_handles*)handles[0])->unk28[0]) & 0x3FF) == 0)
+        if ((_InterlockedDecrement((volatile long*)&((Struct_1404e1950_handles*)handles[0])->refCount[0]) & 0x3FF) == 0)
             ((NiRefObject*)ctrlBlk2)->DeleteThis();
     }
     return result;

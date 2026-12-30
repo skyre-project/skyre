@@ -5,9 +5,9 @@ namespace {
 // Struct_141302d60_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141302d60_r {
     unsigned char _pad_0[0x18];
-    unsigned short unk18;  // 18
+    unsigned short nodeFlags;  // 18  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
-    unsigned long long unk20;           // 20
+    unsigned long long key;           // 20  src: GUESS (medium)
     unsigned long long unk28;           // 28
     unsigned long long unk30;           // 30
 };
@@ -18,8 +18,8 @@ extern "C" void* std_Tree_Buynode_0x38(void*);  // 141306fa0
 extern "C" void* sub_141302d60(void* object /* src: GUESS (low) */, void* unusedArg1 /* src: GUESS (low) */, unsigned long long** key /* src: GUESS (low) */, void* unusedArg3 /* src: GUESS (low) */) {
     try {
         Struct_141302d60_r* r = (Struct_141302d60_r*)std_Tree_Buynode_0x38(object);
-        r->unk18 = 0;
-        r->unk20 = **key;
+        r->nodeFlags = 0;
+        r->key = **key;
         r->unk28 = 0;
         r->unk30 = 0;
         return r;

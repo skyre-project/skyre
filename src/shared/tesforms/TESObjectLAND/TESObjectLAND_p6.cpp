@@ -64,8 +64,8 @@ namespace {
 // Struct_1402b2960_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402b2960_out {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    unsigned int unk08;                 // 08
+    float y;                        // 04  src: GUESS (medium)
+    unsigned int z;                 // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402b2960_out) == 0xC, "Struct_1402b2960_out layout");
 }
@@ -684,7 +684,7 @@ char* TESObjectLAND::GetWorldOffsetForBlock(char* out /* src: GUESS (medium) */)
     int cellX;  // src: GUESS (medium)
     // zero the 12-byte result record (x, y, z floats)
     *(unsigned long long*)out = 0;
-    ((Struct_1402b2960_out*)out)->unk08 = 0;
+    ((Struct_1402b2960_out*)out)->z = 0;
     if (landData) {
         cellX = landData->cellX;
     } else {
@@ -710,8 +710,8 @@ char* TESObjectLAND::GetWorldOffsetForBlock(char* out /* src: GUESS (medium) */)
             landData = 0;
         }
     }
-    ((Struct_1402b2960_out*)out)->unk04 = (float)(cellY << 12) + 2048.0f;
-    *(float*)&((Struct_1402b2960_out*)out)->unk08 = landData ? landData->baseHeight : 0.0f;
+    ((Struct_1402b2960_out*)out)->y = (float)(cellY << 12) + 2048.0f;
+    *(float*)&((Struct_1402b2960_out*)out)->z = landData ? landData->baseHeight : 0.0f;
     return out;  // src: GUESS (low)
 }
 

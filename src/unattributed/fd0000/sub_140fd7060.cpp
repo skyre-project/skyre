@@ -6,7 +6,7 @@
 namespace {
 // Struct_140fd7060_entry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fd7060_entry {
-    char* unk00;  // 00
+    char* payload;  // 00  src: GUESS (medium)
 };
 }
 
@@ -14,7 +14,7 @@ namespace {
 // Struct_140fd7060_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd7060_entries {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd7060_entries) == 0x18, "Struct_140fd7060_entries layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140fd7060_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fd7060_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entryArray[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fd7060_self) == 0x10, "Struct_140fd7060_self layout");
 }
@@ -41,11 +41,11 @@ extern "C" long long sub_140fd7060(clib::BSTScatterTable* self /* src: GUESS (me
         if (entries) {
             count = self->capacity;
             if (count) {
-                char* entry = (char*)&entries->unk10;  // src: GUESS (medium) 0x18-byte entry stride
+                char* entry = (char*)&entries->next;  // src: GUESS (medium) 0x18-byte entry stride
                 do {
                     --count;
                     if (*(long long*)entry) {
-                        Opaque_140fd7060_payload* payload = (Opaque_140fd7060_payload*)((Struct_140fd7060_entry*)entry)[-1].unk00;  // src: GUESS (medium) 0x38-byte payload
+                        Opaque_140fd7060_payload* payload = (Opaque_140fd7060_payload*)((Struct_140fd7060_entry*)entry)[-1].payload;  // src: GUESS (medium) 0x38-byte payload
                         if (payload) {
                             sub_140fd7110((char*)payload);
                             operator_delete_sized(payload, 0x38);
@@ -65,5 +65,5 @@ extern "C" long long sub_140fd7060(clib::BSTScatterTable* self /* src: GUESS (me
     } catch (...) {
         throw;
     }
-    return ClearEntryArray_d6fd0((char*)((Struct_140fd7060_self*)self)->unk08);
+    return ClearEntryArray_d6fd0((char*)((Struct_140fd7060_self*)self)->entryArray);
 }

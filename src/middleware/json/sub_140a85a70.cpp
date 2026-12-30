@@ -7,10 +7,10 @@
 namespace {
 // Struct_140a85a70_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a85a70_a2 {
-    char unk00;  // 00
+    char firstChar;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0xF];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long length;                    // 10  src: GUESS (medium)
+    long long capacity;                    // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a85a70_a2) == 0x20, "Struct_140a85a70_a2 layout");
 }
@@ -47,9 +47,9 @@ extern "C" long long* sub_140a85a70(Struct_140a848d0* self /* src: GUESS (medium
     }
     unsigned col = (unsigned)location - (unsigned)(unsigned long long)ls + 1u;
     crt_sprintf_s_95650(Buffer, 0x33u, "Line %d, Column %d", index + 1, (int)col);
-    out->unk10 = 0;
-    out->unk18 = 0xF;
-    out->unk00 = 0;
+    out->length = 0;
+    out->capacity = 0xF;
+    out->firstChar = 0;
     unsigned long long n = -1;
     do
         ++n;

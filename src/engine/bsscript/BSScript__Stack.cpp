@@ -41,8 +41,8 @@ struct Struct_14149e860_base_el {
 namespace {
 // Struct_1414a04e0_unk20_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_1414a04e0_unk20_el {
-    unsigned int* unk00;                // 00
-    unsigned int unk08;                 // 08
+    unsigned int* page;                // 00  src: GUESS (medium)
+    unsigned int usedSize;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];          // 0C
 };
 }
@@ -382,9 +382,9 @@ namespace {
 // Struct_14149f7c0_stack_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14149f7c0_stack_2 {
     unsigned char _pad_0[0x6C];
-    unsigned int unk6C;  // 6C
+    unsigned int freezeState;  // 6C  src: GUESS (low) (field of BSScript__Stack)
     unsigned char _pad_70[0x28];
-    void* unk98;  // 98
+    void* nextStack;  // 98  src: GUESS (low) (field of BSScript__Stack)
 };
 static_assert(sizeof(Struct_14149f7c0_stack_2) == 0xA0, "Struct_14149f7c0_stack_2 layout");
 }
@@ -1162,13 +1162,13 @@ after_header:
         } else {
             ok = false;
         }
-        bool res = vm->GetStackByID(id, &(((Struct_14149f7c0_stack_2*)stack)->unk98));
+        bool res = vm->GetStackByID(id, &(((Struct_14149f7c0_stack_2*)stack)->nextStack));
         *pFlag = res && *pFlag;
     } else {
         SmartPtr empty;
-        Struct_14149c7d0* old = (Struct_14149c7d0*)(((Struct_14149f7c0_stack_2*)stack)->unk98);
+        Struct_14149c7d0* old = (Struct_14149c7d0*)(((Struct_14149f7c0_stack_2*)stack)->nextStack);
         if (old) {
-            (((Struct_14149f7c0_stack_2*)stack)->unk98) = nullptr;
+            (((Struct_14149f7c0_stack_2*)stack)->nextStack) = nullptr;
             BSScript_Stack_DecRefAndFree(old);
         }
     }
@@ -1453,7 +1453,7 @@ __int64 BSScript__Stack::CalculateVariablePosition(unsigned __int64 addr /* src:
     bool found;  // src: GUESS (medium)
     unsigned int next;  // src: GUESS (medium)
     if (pageIdx < pageCount) {
-        page = ((Struct_1414a04e0_unk20_el*)(arr_base((Struct_1414a04e0*)self)))[(unsigned __int64)pageIdx].unk00;
+        page = ((Struct_1414a04e0_unk20_el*)(arr_base((Struct_1414a04e0*)self)))[(unsigned __int64)pageIdx].page;
         if (!(addr < (unsigned __int64)(page + 1) || addr >= (unsigned __int64)page + *page + 4))
             goto LABEL_done;
     }
@@ -1462,7 +1462,7 @@ __int64 BSScript__Stack::CalculateVariablePosition(unsigned __int64 addr /* src:
     if (pageCount) {
         do {
             if (found) break;
-            unsigned int* candidate = ((Struct_1414a04e0_unk20_el*)(arr_base((Struct_1414a04e0*)self)))[(unsigned __int64)pageIdx].unk00;  // src: GUESS (medium)
+            unsigned int* candidate = ((Struct_1414a04e0_unk20_el*)(arr_base((Struct_1414a04e0*)self)))[(unsigned __int64)pageIdx].page;  // src: GUESS (medium)
             found = addr >= (unsigned __int64)(candidate + 1) && addr < (unsigned __int64)candidate + *candidate + 4;
             next = pageIdx + 1;
             if (found) next = pageIdx;
@@ -1478,10 +1478,10 @@ LABEL_done:
         char* base = arr_base((Struct_1414a04e0*)self);  // src: GUESS (medium)
         unsigned __int64 cur = *offsetOut;  // src: GUESS (medium)
         u64 result = cur + 0x10;  // src: GUESS (medium)
-        unsigned int* entry = ((Struct_1414a04e0_unk20_el*)base)[(unsigned __int64)idx].unk00;  // src: GUESS (medium)
+        unsigned int* entry = ((Struct_1414a04e0_unk20_el*)base)[(unsigned __int64)idx].page;  // src: GUESS (medium)
         if (result <= *entry)
             return result;
-        *offsetOut = cur + ((Struct_1414a04e0_unk20_el*)base)[(unsigned __int64)idx].unk08 - *entry;
+        *offsetOut = cur + ((Struct_1414a04e0_unk20_el*)base)[(unsigned __int64)idx].usedSize - *entry;
         ++*pageIdxOut;
     }
 }

@@ -7,10 +7,10 @@ namespace {
 // Struct_141361870_owner: the part of the owning object this function uses; src: SHAPE (unk<offset>)
 struct Struct_141361870_owner {
     unsigned char _pad_0[0x23028];
-    void* unk23028;  // 23028  // src: SHAPE (pointer to the text state)
+    void* callback;  // 23028  // src: SHAPE (pointer to the text state); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141361870_owner) == 0x23030, "Struct_141361870_owner layout");
-static_assert(offsetof(Struct_141361870_owner, unk23028) == 0x23028, "Struct_141361870_owner unk23028");
+static_assert(offsetof(Struct_141361870_owner, callback) == 0x23028, "Struct_141361870_owner unk23028");
 
 // Struct_141361870_state: the text state at the owner's +0x23028; src: SHAPE (unk<offset>)
 struct Struct_141361870_state {
@@ -29,7 +29,7 @@ static_assert(offsetof(Struct_141361870_state, inlineText) == 0x2C0, "Struct_141
 extern "C" void FixedString_Append_28a50(char* self, const char* text);  // 141328a50
 
 extern "C" void sub_141361870(Struct_141361870_owner* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_141361870_state* state = (Struct_141361870_state*)self->unk23028;
+    Struct_141361870_state* state = (Struct_141361870_state*)self->callback;
     if (state->length)
         return;
     state->length = nullptr;

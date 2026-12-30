@@ -21,7 +21,7 @@ namespace {
 // Struct_1402103b0_DAT_1421a3e90: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402103b0_DAT_1421a3e90 {
     unsigned char _pad_0[0x1C];
-    int unk1C;  // 1C
+    int treeDepth;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402103b0_DAT_1421a3e90) == 0x20, "Struct_1402103b0_DAT_1421a3e90 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_1402103b0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402103b0_entry {
     unsigned char _pad_0[0x3FC];
-    unsigned int unk3FC;  // 3FC
+    unsigned int keyCount;  // 3FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402103b0_entry) == 0x400, "Struct_1402103b0_entry layout");
 }
@@ -70,12 +70,12 @@ extern "C" bool sub_1402103b0(unsigned hi /* src: GUESS (medium) */, unsigned lo
         bool hit = DirTree_Search(g_RegisterGroupPairRecords_ptr_2, s.arr, &key);  // src: GUESS (medium)
         int depth = s.n;  // src: GUESS (medium)
         if (hit) {
-            int lastDepth = ((Struct_1402103b0_DAT_1421a3e90*)g_RegisterGroupPairRecords_ptr_2)->unk1C;  // src: GUESS (low)
+            int lastDepth = ((Struct_1402103b0_DAT_1421a3e90*)g_RegisterGroupPairRecords_ptr_2)->treeDepth;  // src: GUESS (low)
             if (depth == lastDepth) {
                 unsigned top = lastDepth - 1;  // src: GUESS (low)
                 Struct_1402103b0_entry* entry = (Struct_1402103b0_entry*)s.arr[2 * top];  // src: GUESS (low)
                 unsigned index = s.idx[top];  // src: GUESS (low)
-                if (index < (entry->unk3FC & 0x7fffffffu)) {
+                if (index < (entry->keyCount & 0x7fffffffu)) {
                     *out = ARRAY_ELEMENT(Struct_1402103b0_entry_el, entry, index)->unk08;
                     found = true;
                 }

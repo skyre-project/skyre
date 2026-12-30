@@ -8,7 +8,7 @@ namespace {
 // Struct_1411d6fd0_tlsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d6fd0_tlsData {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_1411d6fd0_tlsData) == 0x2A10, "Struct_1411d6fd0_tlsData layout");
@@ -28,7 +28,7 @@ void*** NullMovementState::DoGetDefaultMovementParameters_1411d6fd0() {
     SKD_FN(1411d6fd0);
     // Per-thread data block from the TLS slot index
     Struct_1411d6fd0_tlsData* tlsData = (Struct_1411d6fd0_tlsData*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
-    if (NullMovementState_DoGetDefaultMovementParameters_guard <= tlsData->unk2A08)
+    if (NullMovementState_DoGetDefaultMovementParameters_guard <= tlsData->initThreadEpoch)
         return (void***)g_MovementParameters;
     // Slow path: lock the init guard, then run the one-time initializer
     crt_Init_thread_header(&NullMovementState_DoGetDefaultMovementParameters_guard);

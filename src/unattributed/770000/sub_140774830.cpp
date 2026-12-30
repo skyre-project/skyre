@@ -7,13 +7,13 @@
 #include <intrin.h>
 
 namespace {
-// Struct_140774830_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140774830_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of ListenerSet, field names from there)
 struct Struct_140774830_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    char unk50;                         // 50
+    unsigned char pendingAdd[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pendingRemove[0x18];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char isNotifying;                         // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140774830_self) == 0x51, "Struct_140774830_self layout");
 }
@@ -72,15 +72,15 @@ __forceinline void EraseOne(Arr* c /* src: GUESS (high) */, unsigned idx /* src:
 }
 extern "C" void sub_140774830(Struct_140774830_self* self /* src: GUESS (high) */, Opaque_14073e660_a1* p /* src: GUESS (high) */) {
     if (!p) return;
-    LockGuard g((char*)&self->unk48);  // src: GUESS (high) -- RAII guard for the recursive lock
-    if (self->unk50) {
-        Arr* q = (Arr*)&self->unk30;  // src: GUESS (medium) -- pending-remove list
+    LockGuard g((char*)&self->lock);  // src: GUESS (high) -- RAII guard for the recursive lock
+    if (self->isNotifying) {
+        Arr* q = (Arr*)&self->pendingRemove;  // src: GUESS (medium) -- pending-remove list
         if (Find(q, p) == 0xFFFFFFFFu) BSTArray_Push_69cc0(q, &p);
     } else {
         unsigned idx = Find((Arr*)self, p);  // src: GUESS (high)
         if (idx != 0xFFFFFFFFu) ListenerSet_RemoveRange_72860(self, idx, 1);
     }
-    Arr* c = (Arr*)&self->unk18;  // src: GUESS (medium) -- pending-add list
+    Arr* c = (Arr*)&self->pendingAdd;  // src: GUESS (medium) -- pending-add list
     unsigned idx = Find(c, p);
     if (idx != 0xFFFFFFFFu) EraseOne(c, idx);
 }

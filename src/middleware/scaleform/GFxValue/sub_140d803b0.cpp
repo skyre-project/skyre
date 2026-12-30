@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140d803b0_outer) == 0x48, "Struct_140d803b0_outer la
 // Struct_140d803b0_middle: the object at outer+0x38; only the pointer at +0x18 is used; src: SHAPE (class not known)
 struct Struct_140d803b0_middle {
     unsigned char _pad_0[0x18];
-    struct Struct_140d803b0_holder* unk18;  // 18
+    struct Struct_140d803b0_holder* dataDef;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x18];
 };
 static_assert(sizeof(Struct_140d803b0_middle) == 0x38, "Struct_140d803b0_middle layout");
@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_140d803b0_middle) == 0x38, "Struct_140d803b0_middle 
 // Struct_140d803b0_holder: the object at middle+0x18; only the pointer at +0x40 is used; src: SHAPE (class not known)
 struct Struct_140d803b0_holder {
     unsigned char _pad_0[0x40];
-    struct Struct_140d803b0_vectorOwner* unk40;  // 40
+    struct Struct_140d803b0_vectorOwner* loadData;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x8];
 };
 static_assert(sizeof(Struct_140d803b0_holder) == 0x50, "Struct_140d803b0_holder layout");
@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140d803b0_holder) == 0x50, "Struct_140d803b0_holder 
 // Struct_140d803b0_vectorOwner: the object at holder+0x40; its four-float vector is at +0x58; src: SHAPE (class not known)
 struct Struct_140d803b0_vectorOwner {
     unsigned char _pad_0[0x58];
-    float unk58[4];  // 58  four floats, read unaligned
+    float frameRect[4];  // 58  four floats, read unaligned  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d803b0_vectorOwner) == 0x68, "Struct_140d803b0_vectorOwner layout");
 }
@@ -43,9 +43,9 @@ extern "C" float DAT_141a2b270[4];
 
 extern "C" __m128* sub_140d803b0(GFxMovieDefImpl* self /* src: GUESS (high) */, __m128* out /* src: GUESS (high) */) {
     Struct_140d803b0_middle* middle = (struct Struct_140d803b0_middle*)self->pBindData;
-    Struct_140d803b0_holder* holder = middle->unk18;
-    Struct_140d803b0_vectorOwner* owner = holder->unk40;
-    const __m128 value = _mm_loadu_ps(owner->unk58);
+    Struct_140d803b0_holder* holder = middle->dataDef;
+    Struct_140d803b0_vectorOwner* owner = holder->loadData;
+    const __m128 value = _mm_loadu_ps(owner->frameRect);
     const __m128 divisor = _mm_load_ps(kVec4_20);
     _mm_storeu_ps((float*)out, _mm_div_ps(value, divisor));
     return out;

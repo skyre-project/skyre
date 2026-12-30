@@ -18,7 +18,7 @@ namespace {
 // Struct_140fc7380_unk08: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140fc7380_unk08 {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58
+    unsigned char semaphore[0x8];  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc7380_unk08) == 0x60, "Struct_140fc7380_unk08 layout");
 }
@@ -275,11 +275,11 @@ long long IOManager::AppendPointer(long long value /* src: GUESS (medium) */) {
 unsigned int IOManager::ReleaseAndWaitSemaphore() {
     SKD_FN(140fc7380);
     unsigned int waitResult;  // src: GUESS (high) (return value of WaitForSingleObject)
-    ReleaseSemaphore(*(HANDLE*)((Struct_140fc7380_unk08*)this->unk08)->unk58, 1, nullptr);
-    waitResult = WaitForSingleObject(*(HANDLE*)((Struct_140fc7380_unk08*)this->unk08)->unk58, 0);
+    ReleaseSemaphore(*(HANDLE*)((Struct_140fc7380_unk08*)this->unk08)->semaphore, 1, nullptr);
+    waitResult = WaitForSingleObject(*(HANDLE*)((Struct_140fc7380_unk08*)this->unk08)->semaphore, 0);
     if (waitResult == 0x102) {
         BSResource_IEntryDB_bPrimaryLoadingThreadActive = 0;
-        waitResult = WaitForSingleObject(*(HANDLE*)((Struct_140fc7380_unk08*)this->unk08)->unk58, 0xFFFFFFFF);
+        waitResult = WaitForSingleObject(*(HANDLE*)((Struct_140fc7380_unk08*)this->unk08)->semaphore, 0xFFFFFFFF);
         BSResource_IEntryDB_bPrimaryLoadingThreadActive = 1;
     }
     return waitResult;  // src: GUESS (low)

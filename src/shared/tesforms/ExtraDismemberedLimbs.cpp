@@ -11,9 +11,9 @@
 namespace {
 // Struct_1401805a0_limb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401805a0_limb {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int entryCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1401805a0_limb) == 0x18, "Struct_1401805a0_limb layout");
@@ -175,12 +175,12 @@ void** ExtraDismemberedLimbs::Destruct_1401805a0() {
         Struct_1401805a0_limb* limb = (Struct_1401805a0_limb*)*(char**)(limbArray + 8 * index);  // src: GUESS (medium)
         if (limb) {
             char* limbData;  // src: GUESS (medium)
-            if (limb->unk00) {
+            if (limb->entries) {
                 BSTArrayHeapAllocator_Deallocate((void**)limb);
-                limbData = (char*)&limb->unk10;
-                limb->unk10 = 0;
+                limbData = (char*)&limb->entryCount;
+                limb->entryCount = 0;
             } else {
-                limbData = (char*)&limb->unk10;
+                limbData = (char*)&limb->entryCount;
             }
             ((FnP1)BSTArrayBase_dtor_e0ca0)(limbData);
             BSTArrayHeapAllocator_dtor(limb);

@@ -8,7 +8,7 @@ namespace {
 // Struct_1409acc00_args: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409acc00_args {
     unsigned char _pad_0[0x10];
-    double unk10;  // 10
+    double number;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409acc00_args) == 0x18, "Struct_1409acc00_args layout");
 }
@@ -17,8 +17,8 @@ namespace {
 // Struct_1409acc00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409acc00_self {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
-    unsigned int unk30;                 // 30
+    void* args;                        // 28  src: GUESS (medium)
+    unsigned int argCount;                 // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1409acc00_self) == 0x38, "Struct_1409acc00_self layout");
@@ -27,8 +27,8 @@ extern "C" char DAT_143258ec0[];
 
 extern "C" void sub_1409acc00(Struct_1409acc00_self* self /* src: GUESS (low) */) {
     // Only read the first argument when the argument count is non-zero.
-    if (self->unk30 != 0) {
-        Struct_1409acc00_args* args = (Struct_1409acc00_args*)self->unk28;  // src: GUESS (medium)
-        *(int*)g_JournalMenu_ProcessMessage_int = (int)(long long)args->unk10;
+    if (self->argCount != 0) {
+        Struct_1409acc00_args* args = (Struct_1409acc00_args*)self->args;  // src: GUESS (medium)
+        *(int*)g_JournalMenu_ProcessMessage_int = (int)(long long)args->number;
     }
 }

@@ -15,9 +15,9 @@ struct Struct_14063a790_payloadHeader;
 namespace {
 // Struct_14063a790_payloadHeader: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14063a790_payloadHeader {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02[0x6];           // 02  src: SHAPE (embedded object: address only)
+    unsigned char flags;                // 00  src: GUESS (medium)
+    unsigned char version;                // 01  src: GUESS (low)
+    unsigned char payload[0x6];           // 02  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14063a790_payloadHeader) == 0x8, "Struct_14063a790_payloadHeader layout");
 }
@@ -162,14 +162,14 @@ void BGSUnloadedFormBuffer::Save(void* stream__p, unsigned int numericId /* src:
     recordHeader.f0 = 0;
     recordHeader.f2 = 0;
     recordHeader.f3 = 0;
-    unsigned char* readPtr = (unsigned char*)&payloadHeader->unk02;  // src: GUESS (medium)
+    unsigned char* readPtr = (unsigned char*)&payloadHeader->payload;  // src: GUESS (medium)
     // Clear the two trailing header bytes (f7, f8) in one 16-bit store.
     *(uint16_t*)&recordHeader.f7 = 0;
 
     BGSNumericIDIndex_SetNumericID(&recordHeader, numericId);
     recordHeader.f3 = extraValue;
-    recordHeader.f7 = payloadHeader->unk00;
-    recordHeader.f8 = payloadHeader->unk01;
+    recordHeader.f7 = payloadHeader->flags;
+    recordHeader.f8 = payloadHeader->version;
 
     int itemCount = 1;  // src: GUESS (low)
     stream->totalWritten += stream->write(stream, &recordHeader, 9, &itemCount, 1);

@@ -39,7 +39,7 @@ namespace {
 // Struct_140477d50_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140477d50_oldRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140477d50_oldRef) == 0x10, "Struct_140477d50_oldRef layout");
@@ -49,7 +49,7 @@ namespace {
 // Struct_140477cd0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140477cd0_a2 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* execState;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140477cd0_a2) == 0x10, "Struct_140477cd0_a2 layout");
 }
@@ -58,7 +58,7 @@ namespace {
 // Struct_140477cd0_outer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140477cd0_outer {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* location;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140477cd0_outer) == 0x10, "Struct_140477cd0_outer layout");
 }
@@ -76,7 +76,7 @@ namespace {
 // Struct_140477d50_ctxRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140477d50_ctxRef {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long packageData;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140477d50_ctxRef) == 0x18, "Struct_140477d50_ctxRef layout");
 }
@@ -97,7 +97,7 @@ struct Struct_140477d50_pathData {
     unsigned char _pad_0[0x8];
     long long pathRef;                    // 08  src: GUESS (low)
     long long ref;                    // 10  src: GUESS (low)
-    char unk18;                         // 18
+    char shouldStartFlight;                         // 18  src: GUESS (low)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_140477d50_pathData) == 0x20, "Struct_140477d50_pathData layout");
@@ -412,12 +412,12 @@ struct Vec3 {
 // sub_140477cd0: virtual-check dispatch on context->[8]->[8]; falls back to sub_14045c070 then sub_140496600
 char BGSProcedureOrbit::InitExecState(char* context /* src: GUESS (low) */) {
     SKD_FN(140477cd0);
-    Struct_140477cd0_outer* outer = (Struct_140477cd0_outer*)((Struct_140477cd0_a2*)context)->unk08;  // src: GUESS (medium) (first hop from context)
-    char* child = outer->unk08;  // src: GUESS (medium) (second hop, virtual-checked)
+    Struct_140477cd0_outer* outer = (Struct_140477cd0_outer*)((Struct_140477cd0_a2*)context)->execState;  // src: GUESS (medium) (first hop from context)
+    char* child = outer->location;  // src: GUESS (medium) (second hop, virtual-checked)
     char flag = 0;  // src: GUESS (medium) (return value of the virtual check)
     if (!child || !(flag = ((IAIWorldLocation*)child)->IsValid())) {
-        this->AllocateLocation((Struct_1404696e0*)context, 0, (s64*)&outer->unk08);
-        IAIWorldLocation* retry = (IAIWorldLocation*)outer->unk08;  // src: GUESS (medium) (re-read after the call) [retyped retry -> BGSAIWorldLocationPointRadius: GUESS (confidence: medium), read off the code]
+        this->AllocateLocation((Struct_1404696e0*)context, 0, (s64*)&outer->location);
+        IAIWorldLocation* retry = (IAIWorldLocation*)outer->location;  // src: GUESS (medium) (re-read after the call) [retyped retry -> BGSAIWorldLocationPointRadius: GUESS (confidence: medium), read off the code]
         if (!retry) {
             BGSProcessContext_SetNodeFailed(context);
             return flag;  // src: GUESS (low)
@@ -455,7 +455,7 @@ void BGSProcedureOrbit::InitActorLocation(Struct_140477d50* arContext /* name sr
         float z = pos[2];  // src: GUESS (low)
         Struct_140477d50_ctxRef* ctxRef = (Struct_140477d50_ctxRef*)arContext->params;  // src: GUESS (low)
         point[2] = z;
-        Struct_140477d50_found* found = (Struct_140477d50_found*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 3u, ctxRef->unk10);  // src: GUESS (low)
+        Struct_140477d50_found* found = (Struct_140477d50_found*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 3u, ctxRef->packageData);  // src: GUESS (low)
         float offset;  // src: GUESS (low)
         if (found)
             offset = found->offset;
@@ -475,13 +475,13 @@ void BGSProcedureOrbit::InitActorLocation(Struct_140477d50* arContext /* name sr
         if ((*(const Actor_vtbl**)(actor))->Get3D2(actor))
             actor->StartFlight(2);
         else
-            pathData->unk18 = 1;
+            pathData->shouldStartFlight = 1;
         actor->MoveRefToNewSpace((long long*)moveFrom, (long long*)moveTo);
         // drop the held reference in pathData[2] (refcount release)
         Struct_140477d50_oldRef* oldRef = (Struct_140477d50_oldRef*)pathData->ref;  // src: GUESS (medium)
         if (oldRef) {
             pathData->ref = 0;
-            if (_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
                 ((PolymorphicObject*)oldRef)->DeletingDtor(1);
         }
     }

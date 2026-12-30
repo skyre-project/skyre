@@ -18,9 +18,9 @@ namespace {
 // Struct_1409b9000_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409b9000_self {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* firstChild;                        // 08  src: GUESS (medium)
+    void* secondChild;                        // 10  src: GUESS (medium)
+    void* thirdChild;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b9000_self) == 0x20, "Struct_1409b9000_self layout");
 }
@@ -40,9 +40,9 @@ __forceinline void releaseChild(volatile long* child /* src: GUESS (high) */) {
 
 extern "C" void sub_1409b9000(volatile Struct_1409b9000_self* self /* src: GUESS (high) */) {
     if (self && _InterlockedExchangeAdd((volatile long*)self, -1) == 1) {
-        releaseChild(*(volatile long**)&self->unk18);
-        releaseChild(*(volatile long**)&self->unk10);
-        releaseChild(*(volatile long**)&self->unk08);
+        releaseChild(*(volatile long**)&self->thirdChild);
+        releaseChild(*(volatile long**)&self->secondChild);
+        releaseChild(*(volatile long**)&self->firstChild);
         operator_delete_sized((void*)self, 0x20);
     }
 }

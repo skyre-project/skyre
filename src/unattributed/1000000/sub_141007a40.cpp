@@ -18,7 +18,7 @@ namespace {
 // Struct_141007a40_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141007a40_subObj {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* target;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141007a40_subObj) == 0x28, "Struct_141007a40_subObj layout");
 }
@@ -50,7 +50,7 @@ extern "C" unsigned int sub_141007a40(NiObject* self, Struct_141007a40_a2* conte
     }
 
     if (subObj)
-        subObj->unk20 = (char*)self;
+        subObj->target = (char*)self;
 
     NiNode* node = self->AsNode();
     if (!node)

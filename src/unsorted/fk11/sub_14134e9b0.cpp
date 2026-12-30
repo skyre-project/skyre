@@ -8,7 +8,7 @@ namespace {
 // Struct_14134e9b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14134e9b0_a1 {
     unsigned char _pad_0[0x21FB8];
-    unsigned char unk21FB8[0x8];  // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned char jsonWriter[0x8];  // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14134e9b0_a1) == 0x21FC0, "Struct_14134e9b0_a1 layout");
 }
@@ -120,7 +120,7 @@ __forceinline const char* get_str(void* p) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14134e9b0(Struct_14134e9b0_a1* writer /* src: GUESS (medium) */, Struct_14134e9b0_a2* manifest /* src: GUESS (medium) */) {
-    char* unk21FB8 = (char*)&writer->unk21FB8;
+    char* unk21FB8 = (char*)&writer->jsonWriter;
     JsonWriter_BeginObject(unk21FB8);
     JsonWriter_WriteTextMember(unk21FB8, "product", &manifest->product);
 

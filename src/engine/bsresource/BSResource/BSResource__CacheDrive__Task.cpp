@@ -22,8 +22,8 @@ namespace {
 // Struct_140ed8530_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ed8530_entry {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* primaryProvider;                        // 20  src: GUESS (medium)
+    void* fallbackProvider;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ed8530_entry) == 0x30, "Struct_140ed8530_entry layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140ed8530_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSResource::CacheDrive::Task at the same offsets
 struct Struct_140ed8530_self {
-    Struct_140ed8530_unk00* unk00;  // 00
+    Struct_140ed8530_unk00* _refCount;  // 00  src: GUESS (low) (field of BSResource__CacheDrive__Task)
     unsigned char _pad_8[0x8];
     void* ops;  // 10
     unsigned char _pad_18[0x8];
@@ -299,9 +299,9 @@ __int64 BSResource__CacheDrive__Task::AccumulateTotals(u64* totalSize /* src: GU
             break;
 
         Struct_140ed8530_entry* entry = (Struct_140ed8530_entry*)*it;  // src: GUESS (medium)
-        void* provider = entry->unk20;  // src: GUESS (medium)
+        void* provider = entry->primaryProvider;  // src: GUESS (medium)
         if (!provider)
-            provider = entry->unk28;  // fallback slot when the primary is null
+            provider = entry->fallbackProvider;  // fallback slot when the primary is null
 
         if (provider) {
             int status = (*(int (**)(void*, SizeInfo*))(*(char**)provider + 0x20))(provider, &info);  // src: GUESS (medium)
@@ -314,7 +314,7 @@ __int64 BSResource__CacheDrive__Task::AccumulateTotals(u64* totalSize /* src: GU
         ++it;
     }
 
-    return (*(__int64 (**)(void*))(self->unk00)->unk10)(self);
+    return (*(__int64 (**)(void*))(self->_refCount)->unk10)(self);
 }
 
 // sub_140ed8610  name: BSResource::CacheDrive::Task::CleanFilesFromDrive  // src: FO4_PDB (BSResource::CacheDrive::Task::CleanFilesFromDrive, exact hash of the masked bytes, unique on both sides)

@@ -11,9 +11,9 @@ namespace {
 // Struct_140c60ed0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c60ed0_cur {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;  // 28
+    unsigned long long parent;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x18];
-    unsigned int unk48;  // 48
+    unsigned int memberCount;  // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_140c60ed0_cur) == 0x50, "Struct_140c60ed0_cur layout");
@@ -50,8 +50,8 @@ namespace {
 // Struct_140c62960_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c62960_item {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    int entryCount;                          // 10  src: GUESS (medium)
     int itemCapacity;                          // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c62960_item) == 0x18, "Struct_140c62960_item layout");
@@ -85,11 +85,11 @@ extern "C" unsigned int DAT_14325a844;
 uint32_t hkDataClassDict::getNumMembers_140c60ed0() {
     SKD_FN(140c60ed0);
     const Struct_140c60ed0_cur* self = (const Struct_140c60ed0_cur*)this;
-    const Struct_140c60ed0_cur* cur = (Struct_140c60ed0_cur*)self->unk28;
-    uint32_t sum = self->unk48;
+    const Struct_140c60ed0_cur* cur = (Struct_140c60ed0_cur*)self->parent;
+    uint32_t sum = self->memberCount;
     while (cur) {
-        sum += (const uint32_t)cur->unk48;
-        cur = (Struct_140c60ed0_cur*)cur->unk28;
+        sum += (const uint32_t)cur->memberCount;
+        cur = (Struct_140c60ed0_cur*)cur->parent;
     }
     return sum;
 }
@@ -128,10 +128,10 @@ void hkDataClassDict::selfDestruct() {
         do {
             Struct_140c62960_item* item = (Struct_140c62960_item*)*(char**)((char*)self->enums + offset);  // src: GUESS (medium)
             int itemCapacity = item->itemCapacity;  // src: GUESS (medium)
-            item->unk10 = 0;
+            item->entryCount = 0;
             if (itemCapacity >= 0)
-                ((void (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)allocator)->bufFree)(allocator, item->unk08, 0x10u * ((unsigned int)itemCapacity & 0x3fffffffu));
-            item->unk08 = 0;
+                ((void (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)allocator)->bufFree)(allocator, item->entries, 0x10u * ((unsigned int)itemCapacity & 0x3fffffffu));
+            item->entries = 0;
             item->itemCapacity = 0x80000000;
             if (item) {
                 hkPooledAllocator* memAllocator = *(hkPooledAllocator**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium) [retyped memAllocator -> hkPooledAllocator: GUESS (confidence: medium), read off the code]

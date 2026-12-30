@@ -8,7 +8,7 @@ namespace {
 // Struct_1403f7d70_oldPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403f7d70_oldPtr {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f7d70_oldPtr) == 0x10, "Struct_1403f7d70_oldPtr layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1403f7d70_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f7d70_candidate {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f7d70_candidate) == 0xC, "Struct_1403f7d70_candidate layout");
 }
@@ -38,8 +38,8 @@ static_assert(sizeof(Struct_1403f7d70_dstRef) == 0x30, "Struct_1403f7d70_dstRef 
 namespace {
 // Struct_1403f7d70_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f7d70_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* key;                        // 00  src: GUESS (medium)
+    void* clone;                        // 08  src: GUESS (medium)
     Struct_1403f7d70_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f7d70_node) == 0x18, "Struct_1403f7d70_node layout");
@@ -71,25 +71,25 @@ extern "C" long long sub_1403f7d70(Struct_1403f7d70_dstRef* srcRef /* src: GUESS
             node = (Struct_1403f7d70_node*)(bucketBase + 0x18ULL * bucketIdx);
             result = (long long)node;
             if (node->next) {
-                while ((char*)node->unk00 != srcPtr) {
+                while ((char*)node->key != srcPtr) {
                     node = node->next;
                     result = (long long)node;
                     if ((char*)node == (char*)table->sentinel)
                         return result;
                 }
                 srcPtrReload = (char*)srcRef->ptrReload;
-                candidate = (Struct_1403f7d70_candidate*)node->unk08;
+                candidate = (Struct_1403f7d70_candidate*)node->clone;
                 candidateValue = (*(long long (**)(void*))(*(char**)candidate + 0x10))(candidate);
                 result = (*(long long (**)(void*))(*(char**)srcPtrReload + 0x10))(srcPtrReload);
                 if (result == candidateValue) {
                     oldPtr = dstRef->ptrReload;
                     if (oldPtr != candidate) {
                         // Take a new reference on the candidate before publishing it into dstRef.
-                        _InterlockedIncrement((volatile long*)&candidate->unk08);
+                        _InterlockedIncrement((volatile long*)&candidate->refCount);
                         dstRef->ptrReload = candidate;
                         if (oldPtr) {
                             // Release the old ref; destroy it when the count hits zero.
-                            result = (unsigned int)_InterlockedExchangeAdd((volatile long*)((Struct_1403f7d70_oldPtr*)oldPtr)->unk08, 0xFFFFFFFF);
+                            result = (unsigned int)_InterlockedExchangeAdd((volatile long*)((Struct_1403f7d70_oldPtr*)oldPtr)->refCount, 0xFFFFFFFF);
                             if ((int)result == 1)
                                 return ((long long (*)(void*))(*(const NiRefObject_vtbl**)oldPtr)->DeleteThis)(oldPtr);
                         }

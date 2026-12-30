@@ -23,7 +23,7 @@ namespace {
 // Struct_140e24b00_position: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e24b00_position {
     unsigned char _pad_0[0x1];
-    unsigned char unk01;  // 01
+    unsigned char highByte;  // 01  src: GUESS (medium)
 };
 }
 
@@ -31,7 +31,7 @@ namespace {
 // Struct_140e24b00_unk18: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e24b00_unk18 {
     unsigned char _pad_0[0x1];
-    unsigned char unk01;  // 01
+    unsigned char highByte;  // 01  src: GUESS (medium)
 };
 }
 
@@ -40,9 +40,9 @@ namespace {
 struct Struct_140e24b00_a1_2 {
     unsigned char _pad_0[0x2C];
     unsigned char unk2C[0x28];          // 2C  src: SHAPE (embedded object: address only)
-    int unk54;                          // 54
+    int lineStyleCount;                          // 54  src: GUESS (medium)
     unsigned char _pad_58[0x4];
-    unsigned int unk5C;  // 5C
+    unsigned int lineBitCount;  // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e24b00_a1_2) == 0x60, "Struct_140e24b00_a1_2 layout");
 }
@@ -138,7 +138,7 @@ extern "C" char* sub_140e24b00(GFxSwfPathData__PathsIterator* self, GFxShapeBase
         if (self->PathFlags & 1) {
             long long unk08 = (long long)self->Stream_pData;
             self->Stream_CurBitIndex = 0;
-            int highByte = ((Struct_140e24b00_position*)((char*)position + unk08))->unk01;
+            int highByte = ((Struct_140e24b00_position*)((char*)position + unk08))->highByte;
             int lowByte = *(unsigned char*)(position + unk08);
             self->Stream_CurByteIndex = position + 2;
             fillStyleCount = lowByte | (highByte << 8);
@@ -152,20 +152,20 @@ extern "C" char* sub_140e24b00(GFxSwfPathData__PathsIterator* self, GFxShapeBase
             long long unk18 = self->Stream_CurByteIndex;
             long long unk08 = (long long)self->Stream_pData;
             self->Stream_CurBitIndex = 0;
-            int lineHighByte = ((Struct_140e24b00_unk18*)((char*)unk18 + unk08))->unk01;
+            int lineHighByte = ((Struct_140e24b00_unk18*)((char*)unk18 + unk08))->highByte;
             int lineLowByte = *(unsigned char*)(unk18 + unk08);
             self->Stream_CurByteIndex = unk18 + 2;
             unk54 = lineLowByte | (lineHighByte << 8);
         } else {
             unk54 = 0;
         }
-        ((Struct_140e24b00_a1_2*)self)->unk54 = unk54;
+        ((Struct_140e24b00_a1_2*)self)->lineStyleCount = unk54;
         self->FillBase = 0;
         unsigned n0 = nibble((char*)self);
         *(unsigned int*)&self->NumFillBits = n0;
         unsigned n1 = nibble((char*)self);
         bool isEmptyPath = self->Record == 1;
-        ((Struct_140e24b00_a1_2*)self)->unk5C = n1;
+        ((Struct_140e24b00_a1_2*)self)->lineBitCount = n1;
         *(unsigned long long*)&self->MoveX = 0;
         self->CurEdgesCount = 0;
         *(unsigned long long*)&self->Fill1 = 0;

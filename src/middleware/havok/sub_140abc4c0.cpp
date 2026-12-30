@@ -8,8 +8,8 @@ namespace {
 struct Struct_140abc4c0_v6 {
     unsigned long long next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long start;           // 10  src: GUESS (medium)
+    unsigned long long elementCount;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140abc4c0_v6) == 0x20, "Struct_140abc4c0_v6 layout");
 }
@@ -29,8 +29,8 @@ extern "C" char* sub_140abc4c0(Struct_140abc190* self, char* out /* src: GUESS (
             if (!unk18)
                 break;
             for (;;) {
-                unk10 = unk18->unk10;
-                if (unk00 >= unk10 && unk00 < unk10 + self->elementSize * unk18->unk18)
+                unk10 = unk18->start;
+                if (unk00 >= unk10 && unk00 < unk10 + self->elementSize * unk18->elementCount)
                     break;
                 unk18 = (Struct_140abc4c0_v6*)unk18->next;
                 if (!unk18)

@@ -153,10 +153,10 @@ namespace {
 // Struct_1401b6a70_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401b6a70_bucket {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    unsigned int unk18;                 // 18
+    long long formArray;                    // 10  src: GUESS (medium)
+    unsigned int formCapacity;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char formCount[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401b6a70_bucket) == 0x28, "Struct_1401b6a70_bucket layout");
 }
@@ -574,8 +574,8 @@ static_assert(sizeof(Struct_1401beaf0_self) == 0xD68, "Struct_1401beaf0_self lay
 namespace {
 // Struct_1401beaf0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401beaf0_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* file;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401beaf0_node) == 0x10, "Struct_1401beaf0_node layout");
 }
@@ -659,7 +659,7 @@ namespace {
 // Struct_1401c3030_val: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401c3030_val {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int flags;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401c3030_val) == 0x14, "Struct_1401c3030_val layout");
 }
@@ -667,7 +667,7 @@ namespace {
 // Struct_1401c3030_curVal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401c3030_curVal {
     unsigned char _pad_0[0x10];
-    unsigned char unk10;  // 10
+    unsigned char flags;  // 10  src: GUESS (low) (field of BSResource__StreamBase)
 };
 static_assert(sizeof(Struct_1401c3030_curVal) == 0x11, "Struct_1401c3030_curVal layout");
 }
@@ -1424,10 +1424,10 @@ char TESDataHandler::AddFormToDataHandler(BGSExplosion* form /* src: GUESS (high
     }
     default: {
         Struct_1401b6a70_bucket* bucket = (Struct_1401b6a70_bucket*)&((Struct_g_TESDataHandler_el*)this)[(unsigned long long)type];  // src: GUESS (medium)
-        HeapFunctor f = {vtbl_1417e16e8, (char*)&bucket->unk10};
-        unsigned i = BSTArrayBase_AddUninitialized((unsigned*)&bucket->unk20, (IAllocatorFunctor*)&f, bucket->unk18, 8);
+        HeapFunctor f = {vtbl_1417e16e8, (char*)&bucket->formArray};
+        unsigned i = BSTArrayBase_AddUninitialized((unsigned*)&bucket->formCount, (IAllocatorFunctor*)&f, bucket->formCapacity, 8);
         if (i != 0xffffffff)
-            ((char**)bucket->unk10)[(unsigned long long)i] = (char*)form;
+            ((char**)bucket->formArray)[(unsigned long long)i] = (char*)form;
     }
     }
     return 1;
@@ -2616,10 +2616,10 @@ void* TESDataHandler::CreateThreadSafeFiles() {
     // Tag scope restored on return via destructor.
     TagScope_1401beaf0 guard(0x64);
     Struct_1401beaf0_node* node;  // src: GUESS (medium) list cursor; node[0] = entry, node[1] = next
-    for (node = (Struct_1401beaf0_node*)&self->listFiles; node; node = (Struct_1401beaf0_node*)node->unk08) {
-        if (!node->unk08 && !node->unk00)
+    for (node = (Struct_1401beaf0_node*)&self->listFiles; node; node = (Struct_1401beaf0_node*)node->next) {
+        if (!node->next && !node->file)
             break;
-        TESFile* entry = (TESFile*)(node->unk00);  // src: GUESS (medium) list element
+        TESFile* entry = (TESFile*)(node->file);  // src: GUESS (medium) list element
         if (TESFile_GetChecked(entry))
             entry->GetThreadSafeFile(0x4000);
     }
@@ -2703,7 +2703,7 @@ void TESDataHandler::CloseAllRegisteredArchives() {
                 char* prevVal = (char*)curVal;  // src: GUESS (medium) previously held value
                 curVal = (Struct_1401c3030_curVal*)val;
                 if (val) {
-                    volatile long* rc = (volatile long*)&val->unk10;
+                    volatile long* rc = (volatile long*)&val->flags;
                     long old = *rc;
                     long prev;
                     do {
@@ -2719,9 +2719,9 @@ void TESDataHandler::CloseAllRegisteredArchives() {
             }
         }
 
-        if ((curVal->unk10 & 8) != 0) {
-            _m_prefetchw(&curVal->unk10);
-            volatile long* rc = (volatile long*)&curVal->unk10;
+        if ((curVal->flags & 8) != 0) {
+            _m_prefetchw(&curVal->flags);
+            volatile long* rc = (volatile long*)&curVal->flags;
             long old;
             do {
                 old = *rc;

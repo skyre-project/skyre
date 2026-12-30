@@ -145,10 +145,10 @@ namespace {
 // Struct_141621100_child: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141621100_child {
     unsigned char _pad_0[0xC];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float left;                        // 0C  src: GUESS (low) (field of UI_image3)
+    float top;                        // 10  src: GUESS (low) (field of UI_image3)
+    float right;                        // 14  src: GUESS (low) (field of UI_image3)
+    float bottom;                        // 18  src: GUESS (low) (field of UI_image3)
 };
 static_assert(sizeof(Struct_141621100_child) == 0x1C, "Struct_141621100_child layout");
 }
@@ -225,10 +225,10 @@ void UI_tag::SetRect(void* rectInput /* src: GUESS (medium) */) {
     tmp.z = zCopy;
     tmp.w = wCopy;
     if (*(char**)child == vtbl_141b59880) {
-        ((Struct_141621100_child*)child)->unk0C = xCopy;
-        ((Struct_141621100_child*)child)->unk10 = yCopy;
-        ((Struct_141621100_child*)child)->unk14 = zCopy;
-        ((Struct_141621100_child*)child)->unk18 = wCopy;
+        ((Struct_141621100_child*)child)->left = xCopy;
+        ((Struct_141621100_child*)child)->top = yCopy;
+        ((Struct_141621100_child*)child)->right = zCopy;
+        ((Struct_141621100_child*)child)->bottom = wCopy;
         return;
     }
     child->set(&tmp);

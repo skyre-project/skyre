@@ -26,12 +26,12 @@ struct Struct_Holder_p {
 namespace {
 // Struct_1411b6fc0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b6fc0_out {
-    long long unk00;                    // 00
+    long long navMesh;                    // 00  src: GUESS (medium)
     unsigned short triangle;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int locationX;                 // 10  src: GUESS (low)
+    unsigned int locationY;                 // 14  src: GUESS (low)
+    unsigned int locationZ;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1411b6fc0_out) == 0x20, "Struct_1411b6fc0_out layout");
@@ -196,11 +196,11 @@ bool BSPathingLocation::GetFastNavMeshTriLocation(void* out__p) {
         Holder holder;  // src: GUESS (low) (refcounted source holder)
         success = BSNavmeshInfo_GetNavMesh(self->navMesh, &holder.p) != 0;  // src: GUESS (low)
         if (success) {
-            out->unk00 = (long long)holder.p;
+            out->navMesh = (long long)holder.p;
             out->triangle = self->triangle;
-            out->unk10 = (*(unsigned int*)&self->location.x);
-            out->unk14 = (*(unsigned int*)&self->location.y);
-            out->unk18 = (*(unsigned int*)&self->location.z);
+            out->locationX = (*(unsigned int*)&self->location.x);
+            out->locationY = (*(unsigned int*)&self->location.y);
+            out->locationZ = (*(unsigned int*)&self->location.z);
         }
     }
     return success;  // src: GUESS (low)

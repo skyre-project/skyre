@@ -7,10 +7,10 @@ namespace {
 struct Struct_14139f230_s {
     char* unk00;  // 00
     unsigned char _pad_8[0x21FB0];
-    unsigned char unk21FB8[0x1070];     // 21FB8  src: SHAPE (embedded object: address only)
-    unsigned long long unk23028;        // 23028
-    unsigned long long unk23030;        // 23030
-    unsigned long long unk23038;        // 23038
+    unsigned char jsonWriter[0x1070];     // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long callback;        // 23028  src: GUESS (medium)
+    unsigned long long callbackDeleter;        // 23030  src: GUESS (medium)
+    unsigned long long error;        // 23038  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14139f230_s) == 0x23040, "Struct_14139f230_s layout");
 }
@@ -26,12 +26,12 @@ extern "C" void* sub_14139f230(void* self, int requestId /* src: GUESS (medium) 
     Struct_14139f230_s* s = (Struct_14139f230_s*)self;
     bnet_Request_ctor_d39a0(self, requestId, a3, a4, a6, a7);
     s->unk00 = bnet_Wallet_ListWalletsRequest_Base_vftable;
-    JsonWriter_ctor_ffec0(&s->unk21FB8);
-    s->unk23028 = source[0];
-    s->unk23030 = source[1];
+    JsonWriter_ctor_ffec0(&s->jsonWriter);
+    s->callback = source[0];
+    s->callbackDeleter = source[1];
     source[0] = 0;
     source[1] = 0;
-    s->unk23038 = 0;
+    s->error = 0;
     bnet_Request_AddAgentHeader_9fa10(s);
     void* src = wstr_ApplicationJson;
     bnet_Request_AddHeader_49740((char*)s, wstr_Accept, &src);

@@ -10,9 +10,9 @@ namespace {
 // Struct_14073bda0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14073bda0_self_2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char pendingAdd[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pendingRemove[0x18];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14073bda0_self_2) == 0x50, "Struct_14073bda0_self_2 layout");
 }
@@ -80,15 +80,15 @@ __forceinline void EraseOne(Arr* c, unsigned idx) {
 }
 extern "C" void sub_14073bda0(Struct_14073bda0_self* self, Opaque_14073afb0_self* listener /* src: GUESS (medium) */) {
     if (!listener) return;
-    LockGuard g((char*)((Struct_14073bda0_self_2*)self)->unk48);
+    LockGuard g((char*)((Struct_14073bda0_self_2*)self)->lock);
     if (self->notifying) {
-        Arr* pendingRemove = (Arr*)((Struct_14073bda0_self_2*)self)->unk30;  // src: GUESS (high) pending-remove list
+        Arr* pendingRemove = (Arr*)((Struct_14073bda0_self_2*)self)->pendingRemove;  // src: GUESS (high) pending-remove list
         if (Find(pendingRemove, listener) == 0xFFFFFFFFu) BSTArray_PushBack_3b220(pendingRemove, &listener);
     } else {
         unsigned idx = Find((Arr*)self, listener);
         if (idx != 0xFFFFFFFFu) BSTArrayBase_EraseRange_3bce0(self, idx, 1);
     }
-    Arr* pendingAdd = (Arr*)((Struct_14073bda0_self_2*)self)->unk18;  // src: GUESS (high) pending-add list
+    Arr* pendingAdd = (Arr*)((Struct_14073bda0_self_2*)self)->pendingAdd;  // src: GUESS (high) pending-add list
     unsigned idx = Find(pendingAdd, listener);
     if (idx != 0xFFFFFFFFu) EraseOne(pendingAdd, idx);
 }

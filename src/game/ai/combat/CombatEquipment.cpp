@@ -41,10 +41,10 @@ struct Struct_1408235b0_self {
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
-    float unk20;                        // 20
-    float unk24;                        // 24
-    unsigned int unk28;                 // 28
+    void* slotMask;                        // 18  src: GUESS (low) (field of CombatEquipment)
+    float equipmentMaxRange;                        // 20  src: GUESS (low) (field of CombatEquipment)
+    float equipmentOptimalRange;                        // 24  src: GUESS (low) (field of CombatEquipment)
+    unsigned int equipmentMinimumRange;                 // 28  src: GUESS (low) (field of CombatEquipment)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1408235b0_self) == 0x30, "Struct_1408235b0_self layout");
@@ -150,10 +150,10 @@ void CombatEquipment::Clear() {
         }
         self->count = 0;
     }
-    self->unk18 = 0;
-    self->unk20 = fCombatMaximumRange;
-    self->unk24 = fCombatMaximumRange;
-    self->unk28 = 0;
+    self->slotMask = 0;
+    self->equipmentMaxRange = fCombatMaximumRange;
+    self->equipmentOptimalRange = fCombatMaximumRange;
+    self->equipmentMinimumRange = 0;
 }
 
 // sub_140823720  name: CombatEquipment::SaveGame  // src: LE_MAP (?SaveGame@CombatEquipment@@QBEXPAVBGSSaveGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

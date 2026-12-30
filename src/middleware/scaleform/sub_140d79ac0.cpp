@@ -6,7 +6,7 @@ namespace {
 // Struct_140d79ac0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d79ac0_a1 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int bitPosition;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d79ac0_a1) == 0x1C, "Struct_140d79ac0_a1 layout");
 }
@@ -14,7 +14,7 @@ extern "C" unsigned char DAT_141a2db40[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140d79ac0(Struct_140d79ac0_a1* bitReader /* src: GUESS (medium) */, unsigned int bitCount /* src: GUESS (medium) */) {
-    int bp = bitReader->unk18;
+    int bp = bitReader->bitPosition;
     unsigned int n = bp + bitCount;
     int mask = (1 << (8 - bp)) - 1;
     unsigned int t = DAT_141a2db40[bitCount];
@@ -67,7 +67,7 @@ extern "C" unsigned int sub_140d79ac0(Struct_140d79ac0_a1* bitReader /* src: GUE
         if (n > 32) {
             unsigned int d = n - 32;
             ((long long*)bitReader)[2] = ((long long*)bitReader)[2] + 4;
-            bitReader->unk18 = d;
+            bitReader->bitPosition = d;
             unsigned int highBits = p[4];
             return (extractedBits << d) | (highBits >> (8 - d));
         }
@@ -82,10 +82,10 @@ extern "C" unsigned int sub_140d79ac0(Struct_140d79ac0_a1* bitReader /* src: GUE
     }
     unsigned int shift = total - n;
     if (shift) {
-        bitReader->unk18 = 8 - shift;
+        bitReader->bitPosition = 8 - shift;
         return extractedBits >> shift;
     }
     ((long long*)bitReader)[2]++;
-    bitReader->unk18 = 0;
+    bitReader->bitPosition = 0;
     return extractedBits;
 }

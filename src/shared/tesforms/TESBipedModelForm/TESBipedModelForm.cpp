@@ -133,7 +133,7 @@ extern "C" long long TESModelTextureSwap_InitItem(void* a, void* b);  // 1401ed1
 namespace {
 // Struct_1401df680_bipedForm_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401df680_bipedForm_el {
-    void* unk00;  // 00
+    void* icon;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];
 };
 }
@@ -141,7 +141,7 @@ namespace {
 // Struct_1401df680_bipedForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401df680_bipedForm {
     unsigned char _pad_0[0xA8];
-    void* unkA8;  // A8
+    void* messageIcon;  // A8  src: GUESS (low)
 };
 }
 extern "C" char DAT_1420db9f8[];
@@ -296,14 +296,14 @@ TESBipedModelForm* TESBipedModelForm::GetMessageIcon(TESForm* self, TESObjectREF
     if (!bipedForm)
         return (TESBipedModelForm*)bipedForm;
     if (!refr)
-        return (TESBipedModelForm*)(bipedForm->unkA8);
+        return (TESBipedModelForm*)(bipedForm->messageIcon);
     TESForm* owner = refr->GetOwner();  // src: GUESS (medium)
     int slot = 0;  // src: GUESS (low)
     if (owner && owner->formType == FormType::kNPC)
         slot = TESActorBase_GetSex((char*)owner);
-    if (!(int)((long long (*)(char* const* self))BSFixedString_length)((char* const*)(&((Struct_1401df680_bipedForm_el*)bipedForm)[((long long)slot + 7)].unk00)) && slot == 1)
+    if (!(int)((long long (*)(char* const* self))BSFixedString_length)((char* const*)(&((Struct_1401df680_bipedForm_el*)bipedForm)[((long long)slot + 7)].icon)) && slot == 1)
         slot = 0;
-    return (TESBipedModelForm*)(((Struct_1401df680_bipedForm_el*)bipedForm)[((long long)slot + 7)].unk00);
+    return (TESBipedModelForm*)(((Struct_1401df680_bipedForm_el*)bipedForm)[((long long)slot + 7)].icon);
 }
 
 // sub_1401df5b0  name: TESBipedModelForm::GetIcon  // src: FO4_PDB (?GetIcon@TESBipedModelForm@@SAPEBDPEAVTESForm@@PEAVTESObjectREFR@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.4, gap 6.7)

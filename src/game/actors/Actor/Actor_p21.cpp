@@ -19,13 +19,13 @@ namespace {
 // Struct_1406c7cb0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406c7cb0_owner {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int capacityFlags;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
     void* entryBase;                        // 48  src: GUESS (low)
-    unsigned int unk50;                 // 50
+    unsigned int count;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
     unsigned char _pad_58[0x48];
-    unsigned char unkA0[0x1];  // A0 only its address is used: extent unknown
+    unsigned char updateLock[0x1];  // A0 only its address is used: extent unknown  src: GUESS (low) (field of BSAnimationGraphManager)
 };
 static_assert(sizeof(Struct_1406c7cb0_owner) == 0xA8, "Struct_1406c7cb0_owner layout");
 }
@@ -114,13 +114,13 @@ unsigned long long Actor::ProcessEntryIndices(unsigned idx) {
             Struct_1406c7cb0_owner* owner = (Struct_1406c7cb0_owner*)ref.p;  // src: GUESS (medium) (object fetched from the this+0x38 holder)
             TagScope tag(0x3a);
             SpinG lockGuard;  // src: GUESS (medium) (scoped spin lock on owner+0xa0)
-            BSAutoLock_BSSpinLock_ctor(&lockGuard.l, &owner->unkA0);
+            BSAutoLock_BSSpinLock_ctor(&lockGuard.l, &owner->updateLock);
             int visitOk = 1;  // src: GUESS (low) (visitor return; loop stops on 0)
             char* entryBase;  // src: GUESS (medium) (base of owner's entry array)
-            for (unsigned i = 0; i < owner->unk50; visitOk = RagdollSystemUtils_HasRagdollFunctor_call(&visitFlag, (char*)&((Struct_1406b7c40_a1_el*)entryBase)[i++])) {
+            for (unsigned i = 0; i < owner->count; visitOk = RagdollSystemUtils_HasRagdollFunctor_call(&visitFlag, (char*)&((Struct_1406b7c40_a1_el*)entryBase)[i++])) {
                 if (!visitOk) break;
                 entryBase = (char*)&owner->entryBase;
-                if (owner->unk40 >= 0) entryBase = (char*)owner->entryBase;
+                if (owner->capacityFlags >= 0) entryBase = (char*)owner->entryBase;
             }
         }
     }

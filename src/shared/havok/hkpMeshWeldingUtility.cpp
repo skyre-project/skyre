@@ -22,9 +22,9 @@ namespace {
 // Struct_140b37940_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b37940_rec {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char rotationColumnY[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char rotationColumnZ[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char translation[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
     long long form;                    // 40  src: GUESS (low)
 };
 }
@@ -88,9 +88,9 @@ long long hkpMeshWeldingUtility::computeWeldingInfo(hkpTriSampledHeightFieldColl
     Struct_140b37940_rec* rec = (Struct_140b37940_rec*)&((Struct_hkLifoAllocator_cur_el_2*)bump)[idx];  // self: GUESS (medium) (new 0x50-byte record)
     if (rec) {
         *(__m128*)rec = vec0;
-        (*(__m128*)&rec->unk10) = vec1;
-        (*(__m128*)&rec->unk20) = vec2;
-        (*(__m128*)&rec->unk30) = vec3;
+        (*(__m128*)&rec->rotationColumnY) = vec1;
+        (*(__m128*)&rec->rotationColumnZ) = vec2;
+        (*(__m128*)&rec->translation) = vec3;
         rec->form = (long long)form;
         idx = fr.count;
     }

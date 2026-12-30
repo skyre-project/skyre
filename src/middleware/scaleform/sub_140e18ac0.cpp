@@ -20,8 +20,8 @@ struct Struct_140e18ac0_self {
     void* pFont;                        // 18
     void* pTGData;                        // 20
     unsigned char _pad_28[0x8];
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    void* keyInterface;                        // 30  src: GUESS (medium)
+    void* hashKeyData;                        // 38  src: GUESS (medium)
     char HandlerArrayFlag;                         // 40
     unsigned char _pad_41[0x7];
     Struct_140e18ac0_self_unk48* pHandler;  // 48
@@ -54,9 +54,9 @@ extern "C" void* sub_140e18ac0(Struct_140e18ac0_self* fontResource /* src: GUESS
             } while ((unsigned long long)i < self->pHandler->unk08);
         }
     }
-    void* p = self->unk30;
+    void* p = self->keyInterface;
     if (p)
-        (*(void (**)(void*, void*))(*(char**)p + 0x10))(p, self->unk38);
+        (*(void (**)(void*, void*))(*(char**)p + 0x10))(p, self->hashKeyData);
     void* q = self->pTGData;
     if (q)
         GRefCountNTSImpl_Release(q);

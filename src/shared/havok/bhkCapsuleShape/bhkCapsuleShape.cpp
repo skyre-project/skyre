@@ -23,10 +23,10 @@ namespace {
 // Struct_1410885f0_a1: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 4 accesses, class not known)
 struct Struct_1410885f0_a1 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
+    unsigned long long startXy;           // 10  src: GUESS (low)
+    unsigned long long startZw;           // 18  src: GUESS (low)
+    unsigned long long endXy;           // 20  src: GUESS (low)
+    unsigned long long endZw;           // 28  src: GUESS (low)
 };
 }
 
@@ -167,10 +167,10 @@ bhkSerializable* bhkCapsuleShape::GetOrCreateSerializable(bool* out) {
         unsigned long long* block = heap->Allocate(0x30, 0x10);  // src: GUESS (medium) (0x30-byte new block)
         *(unsigned int*)block = 0;
         *((unsigned int*)block + 1) = g_bhkConvexVerticesShape_Create_af070_float;
-        ((Struct_1410885f0_a1*)block)->unk10 = 0;
-        ((Struct_1410885f0_a1*)block)->unk18 = 0;
-        ((Struct_1410885f0_a1*)block)->unk20 = 0x3f800000;
-        ((Struct_1410885f0_a1*)block)->unk28 = 0;
+        ((Struct_1410885f0_a1*)block)->startXy = 0;
+        ((Struct_1410885f0_a1*)block)->startZw = 0;
+        ((Struct_1410885f0_a1*)block)->endXy = 0x3f800000;
+        ((Struct_1410885f0_a1*)block)->endZw = 0;
         this->serializable = (bhkSerializable*)block;
         if (this->referencedObject)
             bhkCapsuleShape_GetCapsuleData(this, block);

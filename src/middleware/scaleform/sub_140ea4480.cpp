@@ -5,7 +5,7 @@ namespace {
 // Struct_140ea4480_p: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140ea4480_p {
     unsigned char _pad_0[0x2];
-    unsigned char unk02[0x6];  // 02  src: SHAPE (embedded object: address only)
+    unsigned char blue[0x6];  // 02  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x23B0];
 };
 static_assert(sizeof(Struct_140ea4480_p) == 0x23B8, "Struct_140ea4480_p layout");
@@ -25,19 +25,19 @@ extern "C" long long sub_140ea4480() {
             switch (mode) {
             case 1:
                 *(unsigned short*)p = 0;
-                *((unsigned char*)p->unk02) = 0x40;
+                *((unsigned char*)p->blue) = 0x40;
                 break;
             case 2:
                 *(unsigned short*)p = 0x40;
-                *((unsigned char*)p->unk02) = 0;
+                *((unsigned char*)p->blue) = 0;
                 break;
             case 3:
                 *(unsigned short*)p = 0x4000;
-                *((unsigned char*)p->unk02) = 0;
+                *((unsigned char*)p->blue) = 0;
                 break;
             case 4:
                 *(unsigned short*)p = 0x20;
-                *((unsigned char*)p->unk02) = 0x20;
+                *((unsigned char*)p->blue) = 0x20;
                 break;
             default:
                 break;

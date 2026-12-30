@@ -26,7 +26,7 @@ namespace {
 // Struct_1402c3470_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402c3470_obj {
     unsigned char _pad_0[0x40];
-    Struct_1402c3470_obj_unk40* unk40;  // 40
+    Struct_1402c3470_obj_unk40* baseObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c3470_obj) == 0x48, "Struct_1402c3470_obj layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_1402c3470_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402c3470_self {
     unsigned char _pad_0[0x94];
-    unsigned int unk94;  // 94
+    unsigned int capacity;  // 94  src: GUESS (medium)
     unsigned char _pad_98[0x18];
     void* table;  // B0  src: GUESS (low)
 };
@@ -78,7 +78,7 @@ extern "C" void sub_1402c3470(Struct_1402c3470_self* self /* src: GUESS (medium)
         char** tableEnd = 0;  // src: GUESS (low) -- end of table for the main walk
         char* table = (char*)self->table;  // src: GUESS (medium) -- entry table base
         if (table) {
-            scanLimit = table + 0x10 * self->unk94;
+            scanLimit = table + 0x10 * self->capacity;
             unsigned char found = 0;  // src: GUESS (low) -- set once a live slot is found
             entry = (char**)table;
             do {
@@ -89,12 +89,12 @@ extern "C" void sub_1402c3470(Struct_1402c3470_self* self /* src: GUESS (medium)
                 else
                     entry += 2;
             } while (!found);
-            tableEnd = (char**)(table + 0x10 * self->unk94);
+            tableEnd = (char**)(table + 0x10 * self->capacity);
         }
         while (entry != tableEnd) {
             Struct_1402c3470_obj* obj = (Struct_1402c3470_obj*)*entry;  // src: GUESS (medium) -- object in the slot
             if (obj) {
-                if (obj->unk40->unk1A == 0x1D) {
+                if (obj->baseObject->unk1A == 0x1D) {
                     Opaque_1402c3470_owner* owner = (Opaque_1402c3470_owner*)((void* (*)(char*))TESObjectREFR_GetTeleport)((char*)obj);  // src: GUESS (low) -- result of sub_140301090
                     if (owner) {
                         TESForm* refData = DoorTeleportData_GetTeleportCell(owner);  // src: GUESS (low) -- resolved reference data (ObjectHandle::GetBaseObject)

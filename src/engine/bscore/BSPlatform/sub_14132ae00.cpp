@@ -16,7 +16,7 @@ namespace {
 // Struct_14132ae00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132ae00_self {
     unsigned char _pad_0[0x23028];
-    char* unk23028;  // 23028
+    char* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132ae00_self) == 0x23030, "Struct_14132ae00_self layout");
 }
@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_14132ae00_slot) == 0x18, "Struct_14132ae00_slot layo
 extern "C" void FixedString_Append_28a50(void* slot /* src: GUESS (medium) */, const char* text /* src: GUESS (low) */);  // 141328a50
 
 extern "C" void sub_14132ae00(Struct_14132ae00_self* self, const char* text /* src: GUESS (low) */) {
-    Struct_14132ae00_service* service = (Struct_14132ae00_service*)self->unk23028;  // src: GUESS (medium)
+    Struct_14132ae00_service* service = (Struct_14132ae00_service*)self->callback;  // src: GUESS (medium)
     if (service->messageChars) return;  // slot already holds a value, keep it
     Struct_14132ae00_slot* slot = (Struct_14132ae00_slot*)((Struct_14132ae00_service_2*)service)->message;  // src: GUESS (medium)
     slot->chars = nullptr;

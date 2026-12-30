@@ -7,7 +7,7 @@ namespace {
 struct Struct_141612ac0_self {
     unsigned char _pad_0[0x58];
     long long arrayBegin;                    // 58  src: GUESS (low)
-    long long unk60;                    // 60
+    long long arrayEnd;                    // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141612ac0_self) == 0x68, "Struct_141612ac0_self layout");
 }
@@ -17,7 +17,7 @@ extern "C" void sub_141612ac0(Struct_141612ac0_self* self /* src: GUESS (medium)
     if (index < 0)
         return;
     long long arrayBegin = self->arrayBegin;  // src: GUESS (medium)
-    long long byteSize = self->unk60 - arrayBegin;  // src: GUESS (medium)
+    long long byteSize = self->arrayEnd - arrayBegin;  // src: GUESS (medium)
     if ((unsigned long long)(long long)index < (unsigned long long)(byteSize >> 3)) {
         long long byteOffset = 8LL * index;  // src: GUESS (high)
         // virtual notify on the element being removed
@@ -31,7 +31,7 @@ extern "C" void sub_141612ac0(Struct_141612ac0_self* self /* src: GUESS (medium)
         curBegin = self->arrayBegin;
         char* dst = (char*)(byteOffset + curBegin);  // src: GUESS (medium)
         // shift the tail down by one slot
-        crt_memmove(dst, dst + 8, (unsigned long long)self->unk60 - (unsigned long long)(dst + 8));
-        self->unk60 -= 8;
+        crt_memmove(dst, dst + 8, (unsigned long long)self->arrayEnd - (unsigned long long)(dst + 8));
+        self->arrayEnd -= 8;
     }
 }

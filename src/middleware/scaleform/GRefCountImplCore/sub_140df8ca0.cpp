@@ -8,7 +8,7 @@ namespace {
 // Struct_140df8ca0_g_tls_index: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140df8ca0_g_tls_index {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
 };
 }
 
@@ -31,7 +31,7 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 
 extern "C" void* sub_140df8ca0(GFxImageFileResourceCreator* resourceCreator /* src: GUESS (medium) */, GFxImageFileInfo* imageInfo /* src: GUESS (medium) */) {
     char** tls = (char**)__readgsqword(0x58);
-    if (GFxImageFileResourceCreator_CreateResourceData_guard > ((Struct_140df8ca0_g_tls_index*)tls[g_tls_index])->unk2A08) {
+    if (GFxImageFileResourceCreator_CreateResourceData_guard > ((Struct_140df8ca0_g_tls_index*)tls[g_tls_index])->initThreadEpoch) {
         crt_Init_thread_header(&GFxImageFileResourceCreator_CreateResourceData_guard);
         if (GFxImageFileResourceCreator_CreateResourceData_guard == -1) {
             crt_atexit(dtor_1417b1680);

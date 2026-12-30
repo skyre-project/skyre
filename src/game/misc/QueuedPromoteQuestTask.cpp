@@ -40,9 +40,9 @@ namespace {
 // Struct_1403e0a50_locationReferencesArray: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1403e0a50_locationReferencesArray {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* formIDs;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int formIDCount;  // 18  src: GUESS (medium)
 };
 }
 
@@ -367,12 +367,12 @@ int* QueuedPromoteQuestTask::Run_1403e0a50() {
             Arr arr;  // src: GUESS (medium) (location entries)
             form->LoadPersistentRefChunk((clib::BSTArray<void>*)&arr);
             unsigned n = arr.size;  // src: GUESS (medium) (entry count)
-            unsigned cnt = *(unsigned*)&((Struct_1403e0a50_locationReferencesArray*)((char*)(*(void**)&((QueuedPromoteQuestTask*)self)->locationReferencesArray) + off))->unk18;  // src: GUESS (medium) (key count)
+            unsigned cnt = *(unsigned*)&((Struct_1403e0a50_locationReferencesArray*)((char*)(*(void**)&((QueuedPromoteQuestTask*)self)->locationReferencesArray) + off))->formIDCount;  // src: GUESS (medium) (key count)
             if (cnt) {
                 unsigned long long k = 0;  // src: GUESS (medium) (key byte offset)
                 unsigned long long left = cnt;  // src: GUESS (medium) (keys remaining)
                 do {
-                    char* keys = ((Struct_1403e0a50_locationReferencesArray*)((char*)(*(void**)&((QueuedPromoteQuestTask*)self)->locationReferencesArray) + off))->unk08;  // src: GUESS (medium) (key list)
+                    char* keys = ((Struct_1403e0a50_locationReferencesArray*)((char*)(*(void**)&((QueuedPromoteQuestTask*)self)->locationReferencesArray) + off))->formIDs;  // src: GUESS (medium) (key list)
                     unsigned key = *(unsigned*)(keys + k);  // src: GUESS (medium) (current key)
                     unsigned j = 0;  // src: GUESS (medium) (entry index)
                     if (n) {

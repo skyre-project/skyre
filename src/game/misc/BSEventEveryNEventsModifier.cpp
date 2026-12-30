@@ -60,9 +60,9 @@ namespace {
 // Struct_140bb72f0_rng_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb72f0_rng_block {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int seed;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x70];
-    void* unk78;  // 78
+    void* randomState;  // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bb72f0_rng_block) == 0x80, "Struct_140bb72f0_rng_block layout");
 }
@@ -233,11 +233,11 @@ unsigned long long BSEventEveryNEventsModifier::ChooseNewRandomNumber(void** own
     SKD_FN(140bb72f0);
     Struct_140bb71f0_tlsBlock* base = (Struct_140bb71f0_tlsBlock*)*owner;  // src: GUESS (medium)
     Struct_140bb72f0_rng_block* rng_block = (Struct_140bb72f0_rng_block*)base->unk58;  // src: GUESS (medium)
-    if (rng_block) rng_block = (Struct_140bb72f0_rng_block*)rng_block->unk78;
+    if (rng_block) rng_block = (Struct_140bb72f0_rng_block*)rng_block->randomState;
     if (!rng_block) return (unsigned long long)base;
     unsigned span = (unsigned)((signed char)this->numberOfEventsBeforeSend - (signed char)this->minimumNumberOfEventsBeforeSend) + 1;  // src: GUESS (medium)
-    unsigned next_state = rng_block->unk04 * 0x19660d + 0x3c6ef35f;  // src: GUESS (medium)
-    rng_block->unk04 = next_state;
+    unsigned next_state = rng_block->seed * 0x19660d + 0x3c6ef35f;  // src: GUESS (medium)
+    rng_block->seed = next_state;
     unsigned bits = next_state >> 13;  // src: GUESS (medium)
     this->calculatedNumberOfEventsBeforeSend = (char)((signed char)this->minimumNumberOfEventsBeforeSend + bits % span);
     return bits / span;

@@ -48,9 +48,9 @@ namespace {
 // Struct_1405da5b0_actorRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405da5b0_actorRef {
     unsigned char _pad_0[0x20];
-    Struct_1405da5b0_unk20* unk20;      // 20
-    unsigned char unk28[0xA0];          // 28  src: SHAPE (embedded object: address only)
-    unsigned int unkC8;                 // C8
+    Struct_1405da5b0_unk20* handleRefObject;      // 20  src: GUESS (low)
+    unsigned char refCount[0xA0];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int stateFlags;                 // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
 };
 static_assert(sizeof(Struct_1405da5b0_actorRef) == 0xD0, "Struct_1405da5b0_actorRef layout");
@@ -180,7 +180,7 @@ void ReanimateEffect::Update(float delta /* src: GUESS (medium) */) {
     char result = BSPointerHandleManagerInterface_GetSmartPointer_676c0(&commandedHandle, (char**)&actorRef);
     Struct_1405da5b0_actorRef* heldRef = actorRef;  // src: GUESS (medium) kept for the release at the end
     if (actorRef) {
-        char flagNew = (this->gettingUp != 0) && ((actorRef->unkC8 & 0x1E00000) != 0x800000);  // src: GUESS (medium)
+        char flagNew = (this->gettingUp != 0) && ((actorRef->stateFlags & 0x1E00000) != 0x800000);  // src: GUESS (medium)
         this->gettingUp = flagNew;
         result = flagNew;
         if (!flagNew)
@@ -188,11 +188,11 @@ void ReanimateEffect::Update(float delta /* src: GUESS (medium) */) {
     }
     if (heldRef) {
         // release the reference taken by the handle lookup
-        long prevRefCount = _InterlockedExchangeAdd((volatile long*)&heldRef->unk28, -1);  // src: GUESS (high)
+        long prevRefCount = _InterlockedExchangeAdd((volatile long*)&heldRef->refCount, -1);  // src: GUESS (high)
         int newRefCount = (int)prevRefCount - 1;  // src: GUESS (high)
         result = newRefCount;
         if ((newRefCount & 0x3ff) == 0)
-            result = ((char (*)(void*))(*(const NiRefObject_vtbl**)&heldRef->unk20)->DeleteThis)(&heldRef->unk20);
+            result = ((char (*)(void*))(*(const NiRefObject_vtbl**)&heldRef->handleRefObject)->DeleteThis)(&heldRef->handleRefObject);
     }
     return;
 }

@@ -182,11 +182,11 @@ static_assert(sizeof(Struct_140613400_self) == 0x38, "Struct_140613400_self layo
 namespace {
 // Struct_140613400_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140613400_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned int unk08;  // 08
+    unsigned int changeFlags;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140613400_node) == 0x20, "Struct_140613400_node layout");
 }
@@ -432,13 +432,13 @@ bool BGSSaveLoadChangesMap::CheckChangeFlags(unsigned key /* src: GUESS (medium)
             unsigned long long index = self->capacity - 1;  // src: GUESS (low)
             index &= (unsigned long long)hash;
             Struct_140613400_node* node = &((Struct_140613400_node*)buckets)[index];  // src: GUESS (low)
-            for (bool atEnd = node->unk18 == 0; !atEnd;  // src: GUESS (low)
+            for (bool atEnd = node->next == 0; !atEnd;  // src: GUESS (low)
                  atEnd = (char*)node == (char*)self->sentinel) {
-                if (node->unk00 == key) {
-                    found = (node->unk08 & (unsigned)flagMask) != 0;
+                if (node->key == key) {
+                    found = (node->changeFlags & (unsigned)flagMask) != 0;
                     break;
                 }
-                node = (Struct_140613400_node*)node->unk18;
+                node = (Struct_140613400_node*)node->next;
             }
         }
     }

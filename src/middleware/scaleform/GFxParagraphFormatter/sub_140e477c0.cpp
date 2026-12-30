@@ -23,7 +23,7 @@ struct Struct_140e477c0_self {
     unsigned char entryTable[0x30];         // 130  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk160[0x110];        // 160  src: SHAPE (embedded object: address only)
     unsigned char unk270[0x110];        // 270  src: SHAPE (embedded object: address only)
-    unsigned char unk380[0x8];          // 380  src: SHAPE (embedded object: address only)
+    unsigned char savedCursor[0x8];          // 380  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxParagraphFormatter)
 };
 static_assert(sizeof(Struct_140e477c0_self) == 0x388, "Struct_140e477c0_self layout");
 }

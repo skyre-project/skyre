@@ -5,9 +5,9 @@ namespace {
 // Struct_1403cd960_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403cd960_self {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int capacity;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    int unk18;  // 18
+    int count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403cd960_self) == 0x1C, "Struct_1403cd960_self layout");
 }
@@ -19,12 +19,12 @@ extern "C" bool BSScrapArrayAllocator_Reallocate(void* a /* src: GUESS (high) */
 extern "C" bool sub_1403cd960(ScrapArr* self /* src: GUESS (high) */, int newCount /* src: GUESS (high) */) {
     bool result = true;  // src: GUESS (medium) status of the grow call, returned as-is
     if (newCount != 0) {
-        int oldCount = ((Struct_1403cd960_self*)self)->unk18;  // src: GUESS (high) count stored at +0x18
+        int oldCount = ((Struct_1403cd960_self*)self)->count;  // src: GUESS (high) count stored at +0x18
         if (newCount == oldCount) {
-            ((Struct_1403cd960_self*)self)->unk18 = newCount;
+            ((Struct_1403cd960_self*)self)->count = newCount;
             return result;
         }
-        unsigned capacity = ((Struct_1403cd960_self*)self)->unk10;  // src: GUESS (medium) cap stored at +0x10
+        unsigned capacity = ((Struct_1403cd960_self*)self)->capacity;  // src: GUESS (medium) cap stored at +0x10
         if ((unsigned)newCount > capacity) {
             if (capacity)
                 result = BSScrapArrayAllocator_Reallocate(self, newCount, oldCount, 0, 0, 8);
@@ -34,6 +34,6 @@ extern "C" bool sub_1403cd960(ScrapArr* self /* src: GUESS (high) */, int newCou
                 return result;
         }
     }
-    ((Struct_1403cd960_self*)self)->unk18 = newCount;
+    ((Struct_1403cd960_self*)self)->count = newCount;
     return result;
 }

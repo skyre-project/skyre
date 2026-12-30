@@ -7,9 +7,9 @@
 namespace {
 // Struct_140376650_a: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140376650_a {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140376650_a) == 0xC, "Struct_140376650_a layout");
 }
@@ -26,9 +26,9 @@ extern "C" char sub_140376650() {
     if (g_pPlayer->parentCell) {
         NiAVObject* p = g_pPlayer->Get3D2();
         Struct_140376650_a* a = (Struct_140376650_a*)&p->world.translate.x;
-        cameraPos[0] = a->unk00;
-        cameraPos[1] = a->unk04;
-        cameraPos[2] = a->unk08;
+        cameraPos[0] = a->x;
+        cameraPos[1] = a->y;
+        cameraPos[2] = a->z;
         TESObjectCELL_RenderTestCell(g_pPlayer->parentCell, nullptr, cameraPos);
         ConsoleLog_PrintLine(g_pConsoleLog, str_RenderTestCellCompleteCheckWarningsFileFor);
     } else {

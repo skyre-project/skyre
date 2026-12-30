@@ -7,7 +7,7 @@ namespace {
 // Struct_140300390_parent: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140300390_parent {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0xC5];
     int thresholdValue;  // E0  src: GUESS (low)
 };
@@ -18,9 +18,9 @@ namespace {
 // Struct_140300390_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140300390_self {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* baseObject;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x28];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140300390_self) == 0x78, "Struct_140300390_self layout");
 }
@@ -29,11 +29,11 @@ extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* self, unsigned long l
 extern "C" void ExtraDataList_RemoveExtra(void* self, void* a, bool b);  // 14017fa30
 
 extern "C" void sub_140300390(Struct_140300390_self* self /* src: GUESS (high) */, float value /* src: GUESS (medium) */) {
-    Struct_140300390_parent* parent = (Struct_140300390_parent*)self->unk40;  // src: GUESS (medium) parent object at +0x40
-    if (parent->unk1A != 0x1f)
+    Struct_140300390_parent* parent = (Struct_140300390_parent*)self->baseObject;  // src: GUESS (medium) parent object at +0x40
+    if (parent->formType != 0x1f)
         parent = 0;
     if (parent) {
-        char* subObject = (char*)&self->unk70;  // src: GUESS (medium) sub-object at +0x70
+        char* subObject = (char*)&self->extraList;  // src: GUESS (medium) sub-object at +0x70
         ExtraTimeLeft* extra = (ExtraTimeLeft*)BaseExtraList_GetExtraByType(subObject, 0x27);  // src: GUESS (low)
         float thresholdValue = parent->thresholdValue;  // src: GUESS (medium) parent value compared against new value
         if (extra) {

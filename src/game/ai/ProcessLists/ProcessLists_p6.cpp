@@ -329,10 +329,10 @@ namespace {
 // Struct_1406b8570_outArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b8570_outArr {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* handles;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b8570_outArr) == 0x20, "Struct_1406b8570_outArr layout");
 }
@@ -760,9 +760,9 @@ void ProcessLists::AlertWitnesses(void* ctx__p) {
                     Functor allocFunctor;  // src: GUESS (medium) array allocator functor
                     allocFunctor.vtbl = vtbl_1417efb40;
                     allocFunctor.arr = outArr;
-                    slot = BSTArrayBase_AddUninitialized(&outArr->unk18, &allocFunctor, outArr->unk10, 4);
+                    slot = BSTArrayBase_AddUninitialized(&outArr->count, &allocFunctor, outArr->capacity, 4);
                 }
-                if (slot != 0xffffffff) ((unsigned*)outArr->unk08)[slot] = *handle;
+                if (slot != 0xffffffff) ((unsigned*)outArr->handles)[slot] = *handle;
             }
         }
     next:;

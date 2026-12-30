@@ -13,7 +13,7 @@ namespace {
 // Struct_140da9060_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da9060_v4 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da9060_v4) == 0x14, "Struct_140da9060_v4 layout");
 }
@@ -39,7 +39,7 @@ extern "C" void sub_140da9060(GASFnCall* fnCall) {
         if (!thisObject)
             rectangleObject = 0;
         if (rectangleObject)
-            rectangleObject->unk10 = (rectangleObject->unk10 + 1) & 0x8FFFFFFF;
+            rectangleObject->refCount = (rectangleObject->refCount + 1) & 0x8FFFFFFF;
     } else {
         char* heap = *(char**)&fnCall->Env->StringContext_pContext->pHeap;
         char* heapMemory = (*(char* (**)(char*, int))(*(char**)heap + 0x50))(heap, 0x68);
@@ -79,9 +79,9 @@ extern "C" void sub_140da9060(GASFnCall* fnCall) {
         } while (n);
     }
     if (rectangleObject) {
-        unsigned unk10 = rectangleObject->unk10;
+        unsigned unk10 = rectangleObject->refCount;
         if (unk10 & 0x3FFFFFF) {
-            rectangleObject->unk10 = unk10 - 1;
+            rectangleObject->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)rectangleObject);
         }
     }

@@ -49,7 +49,7 @@ namespace {
 struct Struct_1403a9330_entry {
     void* unk00;  // 00
     unsigned char _pad_8[0xC];
-    unsigned char unk14;  // 14
+    unsigned char runStateFlags;  // 14  src: GUESS (low) (field of BGSSceneAction)
     unsigned char _pad_15[0x3];
 };
 static_assert(sizeof(Struct_1403a9330_entry) == 0x18, "Struct_1403a9330_entry layout");
@@ -187,10 +187,10 @@ void BGSScene::ProcessActions_1403a9330() {
         Struct_1403a9330_entry* entry = (Struct_1403a9330_entry*)*cursor;  // src: GUESS (medium)
         Struct_1403a9330_vtbl* vtbl = (Struct_1403a9330_vtbl*)entry->unk00;  // src: GUESS (medium)
         // flag bit 0 = needs processing
-        if (entry->unk14 & 1) {
+        if (entry->runStateFlags & 1) {
             char ok = ((BGSSceneAction*)entry)->Loops();  // src: GUESS (medium)
             // bit 1 records a failed check
-            if (ok == 0) entry->unk14 |= 2;
+            if (ok == 0) entry->runStateFlags |= 2;
             ((void (*)(void*, void*))((const BGSSceneAction_vtbl*)vtbl)->EndAction)(entry, this);
         }
         ((void (*)(void*, void*))((const BGSSceneAction_vtbl*)vtbl)->ResetActionData)(entry, this);

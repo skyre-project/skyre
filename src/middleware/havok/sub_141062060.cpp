@@ -27,9 +27,9 @@ namespace {
 // Struct_141062060_pFrac: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141062060_pFrac {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* rootCollidable;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x18];
-    unsigned char unk60[0x8];  // 60  src: SHAPE (embedded object: address only)
+    unsigned char nextHit[0x8];  // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141062060_pFrac) == 0x68, "Struct_141062060_pFrac layout");
 }
@@ -38,9 +38,9 @@ namespace {
 // Struct_141062060_coll: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141062060_coll {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
-    unsigned char unk28;  // 28
+    unsigned char ownerType;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141062060_coll) == 0x29, "Struct_141062060_coll layout");
 }
@@ -158,9 +158,9 @@ extern "C" unsigned char sub_141062060(hkpWorldObject* self, __m128* input /* sr
         do {
             if (result)
                 break;
-            const Struct_141062060_coll* coll = (Struct_141062060_coll*)*(const char**)&pFrac->unk40;
-            if ((const unsigned char)coll->unk28 == 1) {
-                const Struct_141062060_owner* owner = (Struct_141062060_owner*)((const char*)coll + (const signed char)coll->unk20);
+            const Struct_141062060_coll* coll = (Struct_141062060_coll*)*(const char**)&pFrac->rootCollidable;
+            if ((const unsigned char)coll->ownerType == 1) {
+                const Struct_141062060_owner* owner = (Struct_141062060_owner*)((const char*)coll + (const signed char)coll->ownerOffset);
                 if (owner) {
                     unsigned int info = owner->info;
                     unsigned int high = info >> 16;
@@ -178,7 +178,7 @@ extern "C" unsigned char sub_141062060(hkpWorldObject* self, __m128* input /* sr
                 }
             }
             ++i;
-            pFrac = (Struct_141062060_pFrac*)pFrac->unk60;
+            pFrac = (Struct_141062060_pFrac*)pFrac->nextHit;
         } while (i < count);
     }
 

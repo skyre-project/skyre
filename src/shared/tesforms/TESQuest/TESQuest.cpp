@@ -81,7 +81,7 @@ namespace {
 // Struct_1403da3d0_j: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403da3d0_j {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (medium)
 };
 }
 
@@ -89,7 +89,7 @@ namespace {
 // Struct_1403da3d0_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403da3d0_i {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (medium)
 };
 }
 namespace {
@@ -180,7 +180,7 @@ namespace {
 // Struct_140399350_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140399350_p {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float globalValue;  // 34  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140399350_p) == 0x38, "Struct_140399350_p layout");
 }
@@ -272,7 +272,7 @@ namespace {
 // Struct_1403da3d0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403da3d0_unk00 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403da3d0_unk00) == 0x18, "Struct_1403da3d0_unk00 layout");
 }
@@ -309,9 +309,9 @@ namespace {
 // Struct_140399350_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140399350_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140399350_arr) == 0x18, "Struct_140399350_arr layout");
 }
@@ -1056,12 +1056,12 @@ char* TESQuest::BuildCollector(int mode /* src: GUESS (medium) */) {
                 core1_tlsAllocTag = 0x6f;
                 Entry e;  // src: GUESS (medium) {p, float} entry
                 e.p = p;
-                e.f = p->unk34;
+                e.f = p->globalValue;
                 Struct_140399350_arr* arr = (Struct_140399350_arr*)(obj + 0x20);  // src: GUESS (medium) entry array at obj+0x20
                 Functor f;  // src: GUESS (medium) heap functor
                 f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                 f.owner = arr;
-                unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, &f, arr->unk08, 0x10);  // src: GUESS (medium)
+                unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->count, &f, arr->capacity, 0x10);  // src: GUESS (medium)
                 if (idx != 0xffffffffu)
                     ((Entry*)(*(char**)arr))[(unsigned long long)idx] = e;
                 core1_tlsAllocTag = old;
@@ -2660,10 +2660,10 @@ void TESQuest::UpdateSortedItemEffects() {
                 Struct_1403ce450_base* pivotHead = (Struct_1403ce450_base*)d;  // src: GUESS (medium)
                 char cmpDummy;  // src: GUESS (low)
             partition_loop:
-                unsigned int pivot = ((Struct_1403da3d0_unk00*)pivotHead->unk00)->unk14;  // src: GUESS (medium)
+                unsigned int pivot = ((Struct_1403da3d0_unk00*)pivotHead->unk00)->formID;  // src: GUESS (medium)
                 do {
-                    if (((Struct_1403da3d0_j*)d[j])->unk14 <= pivot) {
-                        while (((Struct_1403da3d0_i*)d[i])->unk14 <= pivot) {
+                    if (((Struct_1403da3d0_j*)d[j])->formID <= pivot) {
+                        while (((Struct_1403da3d0_i*)d[i])->formID <= pivot) {
                             ++i;
                             if (i >= j)
                                 goto partition_done;

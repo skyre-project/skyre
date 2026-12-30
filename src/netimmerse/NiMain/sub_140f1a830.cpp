@@ -7,8 +7,8 @@ namespace {
 // Struct_140f1a830_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f1a830_block {
     unsigned char _pad_0[0x16];
-    unsigned char unk16[0x306A];        // 16  src: SHAPE (embedded object: address only)
-    unsigned char unk3080[0x8];         // 3080  src: SHAPE (embedded object: address only)
+    unsigned char firstGrowthSize[0x306A];        // 16  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char lock[0x8];         // 3080  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f1a830_block) == 0x3088, "Struct_140f1a830_block layout");
 }
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140f1a830_block) == 0x3088, "Struct_140f1a830_block 
 namespace {
 // Struct_140f1a830_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f1a830_entry {
-    short unk00;  // 00
+    short growthSize;  // 00  src: GUESS (low)
     unsigned char _pad_2[0x16];
     unsigned short unk18;  // 18
 };
@@ -46,11 +46,11 @@ extern "C" unsigned short* sub_140f1a830() {
         remaining = 0x201;
         // 0x201 elements of 0x18 bytes each, constructed via the ctor/dtor pair
         EHVectorConstructorIterator(entry, 0x18, 0x201, NiTPrimitiveArray_char_ctor, sub_140f1aee0);  // src: GUESS (low)
-        InitializeCriticalSection(&block->unk3080);
-        entry = (Struct_140f1a830_entry*)&block->unk16;
+        InitializeCriticalSection(&block->lock);
+        entry = (Struct_140f1a830_entry*)&block->firstGrowthSize;
         // set the +0x16 field of each 0x18-byte element to 0xA
         do {
-            entry->unk00 = 0xA;
+            entry->growthSize = 0xA;
             entry = (Struct_140f1a830_entry*)&entry->unk18;
             --remaining;
         } while (remaining);

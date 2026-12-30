@@ -13,8 +13,8 @@ namespace {
 // Struct_1413d45f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413d45f0_a1 {
     unsigned char _pad_0[0x21BA0];
-    unsigned char unk21BA0[0x28];       // 21BA0  src: SHAPE (embedded object: address only)
-    unsigned long long unk21BC8;        // 21BC8
+    unsigned char maskedResponseKeys[0x28];       // 21BA0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned long long maskedResponseCount;        // 21BC8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413d45f0_a1) == 0x21BD0, "Struct_1413d45f0_a1 layout");
 }
@@ -83,12 +83,12 @@ extern "C" void sub_1413d45f0(Struct_1413d45f0_a1* self /* src: GUESS (medium) *
     text.len = 0;
     text.buf[0] = 0;
     FixedString_Assign_OrWarn_d4bc0(&text, sso);
-    logIndex = self->unk21BC8 + 1;
+    logIndex = self->maskedResponseCount + 1;
     if (logIndex <= 0xA) {
-        Struct_1413d45f0_slot* slot = (Struct_1413d45f0_slot*)((char*)&self->unk21BA0 + 0x30 * logIndex);
+        Struct_1413d45f0_slot* slot = (Struct_1413d45f0_slot*)((char*)&self->maskedResponseKeys + 0x30 * logIndex);
         slot->length = 0;
         slot->inlineText = 0;
         FixedString_Append_79590((char*)slot, text.buf, text.len);
-        ++self->unk21BC8;
+        ++self->maskedResponseCount;
     }
 }

@@ -10,7 +10,7 @@ namespace {
 // Struct_140b87c40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b87c40_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char atoms[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkpLimitedHingeConstraintData)
 };
 static_assert(sizeof(Struct_140b87c40_a1) == 0x28, "Struct_140b87c40_a1 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140b87c40_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b87c40_r {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSizeAndFlags;  // 08  src: GUESS (low) (field of hkpLimitedHingeConstraintData)
 };
 static_assert(sizeof(Struct_140b87c40_r) == 0xA, "Struct_140b87c40_r layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140b87c40_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b87c40_v4 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char atoms[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkpLimitedHingeConstraintData)
 };
 static_assert(sizeof(Struct_140b87c40_v4) == 0x28, "Struct_140b87c40_v4 layout");
 }
@@ -42,8 +42,8 @@ extern "C" void* sub_140b87c40(Struct_140b87c40_a1* src /* src: GUESS (high) */)
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
     Struct_140b87c40_r* r = (Struct_140b87c40_r*)obj->blockAlloc(0x110u);
-    r->unk08 = 0x110;
+    r->memSizeAndFlags = 0x110;
     Struct_140b87c40_v4* limitedRec = (Struct_140b87c40_v4*)hkpLimitedHingeConstraintData_ctor(r);
-    hkString_memCpy((char*)&limitedRec->unk20, (char*)&src->unk20, (char*)(uintptr_t)0xE8u);
+    hkString_memCpy((char*)&limitedRec->atoms, (char*)&src->atoms, (char*)(uintptr_t)0xE8u);
     return limitedRec;
 }

@@ -5,7 +5,7 @@ namespace {
 // Struct_1412bdc00_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412bdc00_a2 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412bdc00_a2) == 0x40, "Struct_1412bdc00_a2 layout");
 }
@@ -14,7 +14,7 @@ namespace {
 // Struct_1412bdc00_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412bdc00_p {
     unsigned char _pad_0[0x58];
-    unsigned long long unk58;  // 58
+    unsigned long long requestId;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412bdc00_p) == 0x60, "Struct_1412bdc00_p layout");
 }
@@ -31,7 +31,7 @@ extern "C" unsigned long long sub_1412bdc00(void* owner /* src: GUESS (medium) *
         typedef long long v12_ff_t;
         v12_ff_t& copy = *reinterpret_cast<v12_ff_t*>(v11_ff + 0x38);
         copy = 0;
-        void** callbackFn = (void**)((Struct_1412bdc00_a2*)callbackOwner)->unk38;
+        void** callbackFn = (void**)((Struct_1412bdc00_a2*)callbackOwner)->callbackImpl;
         if (callbackFn)
             copy = (*(long long (**)(void*, void*))(*(char**)callbackFn + 0))(callbackFn, callback);
         struct {
@@ -39,7 +39,7 @@ extern "C" unsigned long long sub_1412bdc00(void* owner /* src: GUESS (medium) *
             volatile long* q;
         } out;
         sub_1412c0450(owner, &out.p, callback);
-        rbp = out.p->unk58;
+        rbp = out.p->requestId;
         volatile long* ctrlBlock = out.q;
         if (ctrlBlock) {
             if (_InterlockedExchangeAdd(ctrlBlock + 2, -1) == 1) {
@@ -49,10 +49,10 @@ extern "C" unsigned long long sub_1412bdc00(void* owner /* src: GUESS (medium) *
             }
         }
     }
-    void** tailFn = (void**)((Struct_1412bdc00_a2*)callbackOwner)->unk38;
+    void** tailFn = (void**)((Struct_1412bdc00_a2*)callbackOwner)->callbackImpl;
     if (tailFn) {
         (*(void (**)(void*, bool))(*(char**)tailFn + 0x20))(tailFn, tailFn != callbackOwner);
-        ((Struct_1412bdc00_a2*)callbackOwner)->unk38 = 0;
+        ((Struct_1412bdc00_a2*)callbackOwner)->callbackImpl = 0;
     }
     return rbp;
 }

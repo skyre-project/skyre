@@ -6,9 +6,9 @@
 namespace {
 // Struct_1409ca870_oldVal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ca870_oldVal {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ca870_oldVal) == 0x18, "Struct_1409ca870_oldVal layout");
 }
@@ -66,13 +66,13 @@ extern "C" bool sub_1409ca870(Table* table /* src: GUESS (high) */, const unsign
                     // key already present: swap the value in place
                     volatile long* newVal = *valueRef;  // src: GUESS (medium)
                     volatile Struct_1409ca870_oldVal* oldVal = (Struct_1409ca870_oldVal*)cur->val;
-                    if (newVal != &oldVal->unk00) {
+                    if (newVal != &oldVal->refCount) {
                         if (newVal)
                             _InterlockedIncrement(newVal);
                         cur->val = newVal;
-                        if (oldVal && _InterlockedExchangeAdd(&oldVal->unk00, -1) == 1) {
+                        if (oldVal && _InterlockedExchangeAdd(&oldVal->refCount, -1) == 1) {
                             // last reference dropped: destroy and free the object
-                            ScatterTable_Clear_cae60((char*)&oldVal->unk10);
+                            ScatterTable_Clear_cae60((char*)&oldVal->entries);
                             operator_delete_sized((void*)oldVal, 0x38);
                         }
                     }

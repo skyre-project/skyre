@@ -22,7 +22,7 @@ namespace {
 // Struct_14109ab10_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109ab10_v16 {
     unsigned char _pad_0[0x170];
-    unsigned char unk170[0x8];  // 170  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x8];  // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14109ab10_v16) == 0x178, "Struct_14109ab10_v16 layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_14109ab10_v19: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14109ab10_v19 {
     unsigned char _pad_0[0x1A0];
-    unsigned char unk1A0[0x8];  // 1A0  src: SHAPE (embedded object: address only)
+    unsigned char position[0x8];  // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14109ab10_v19) == 0x1A8, "Struct_14109ab10_v19 layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_14109ab10_v9: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14109ab10_v9 {
     unsigned char _pad_0[0x1C0];
-    unsigned char unk1C0[0x8];  // 1C0  src: SHAPE (embedded object: address only)
+    unsigned char centerOfMass[0x8];  // 1C0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14109ab10_v9) == 0x1C8, "Struct_14109ab10_v9 layout");
 }
@@ -105,7 +105,7 @@ namespace {
 struct Struct_14109ab10_rcx_340 {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* referencedObject;  // 10  src: GUESS (low) (field of bhkCharacterRigidBody)
 };
 static_assert(sizeof(Struct_14109ab10_rcx_340) == 0x18, "Struct_14109ab10_rcx_340 layout");
 }
@@ -243,7 +243,7 @@ void bhkCharRigidBodyController::SetPositionImpl(void* pos__p, bool applyCenterO
     if (applyCenterOffset) {
         ahkpCharacterRigidBody* p = this->charRigidBodyCharRigidObject;
         Struct_14109ab10_v16* rotationBody = (Struct_14109ab10_v16*)(p ? (char*)hkpCharacterRigidBody_getRigidBody((char*)p) : nullptr);
-        hkVector4_setRotatedDir(&rotatedOffset, &rotationBody->unk170, this->direction);
+        hkVector4_setRotatedDir(&rotatedOffset, &rotationBody->rotation, this->direction);
         centerOffset = rotatedOffset;
         zeroVec = kVec4_Zero_copy2;
     }
@@ -255,7 +255,7 @@ void bhkCharRigidBodyController::SetPositionImpl(void* pos__p, bool applyCenterO
     ahkpCharacterRigidBody* positionObj = this->charRigidBodyCharRigidObject;
     Struct_14109ab10_v19* positionBody = (Struct_14109ab10_v19*)(positionObj ? (char*)hkpCharacterRigidBody_getRigidBody((char*)positionObj) : nullptr);
 
-    __m128 diff = _mm_sub_ps(targetPosition, *(__m128*)positionBody->unk1A0);
+    __m128 diff = _mm_sub_ps(targetPosition, *(__m128*)positionBody->position);
     __m128 abs_diff = _mm_and_ps(diff, kMask_AllA_copy2);
     __m128 cmp = _mm_cmple_ps(abs_diff, kVec4_1em6);
 
@@ -303,10 +303,10 @@ void bhkCharRigidBodyController::SetPositionImpl(void* pos__p, bool applyCenterO
 
             __m128 inv_dt = _mm_set_ss(kFloat_1_copy10 / warpDistance);
             inv_dt = _mm_shuffle_ps(inv_dt, inv_dt, 0x00);
-            newVel = _mm_mul_ps(_mm_sub_ps(predictedPos, *(__m128*)warpBody->unk1C0), inv_dt);
+            newVel = _mm_mul_ps(_mm_sub_ps(predictedPos, *(__m128*)warpBody->centerOfMass), inv_dt);
         } else {
             Struct_14109ab10_rcx_340* rcx_340 = (Struct_14109ab10_rcx_340*)&this->charRigidBody;
-            Opaque_14109ab10_v33* unk10 = (Opaque_14109ab10_v33*)rcx_340->unk10;
+            Opaque_14109ab10_v33* unk10 = (Opaque_14109ab10_v33*)rcx_340->referencedObject;
             if (unk10) {
                 Struct_14109ab10_v34* warpWorld = (Struct_14109ab10_v34*)(char*)((bhkCharacterRigidBody*)rcx_340)->GetWorld1();  // class: RECORDED (receiver seen in the original game)
                 char* warpWorldPtr = warpWorld ? (char*)warpWorld->hkRbNode : nullptr;

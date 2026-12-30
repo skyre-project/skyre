@@ -16,9 +16,9 @@ struct Opaque_14100ecc0_tempA;
 namespace {
 // Struct_14100ecc0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14100ecc0_record {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    int unk10;                          // 10
+    long long width;                    // 00  src: GUESS (medium)
+    long long height;                    // 08  src: GUESS (medium)
+    int format;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14100ecc0_record) == 0x18, "Struct_14100ecc0_record layout");
@@ -70,12 +70,12 @@ extern "C" void sub_14100ecc0(Opaque_14100ecc0_context* context /* src: GUESS (l
         Desc d;  // src: GUESS (low)
         d.f = 0;
         d.n = 3;
-        d.a = record->unk00;
-        d.b = record->unk08;
+        d.a = record->width;
+        d.b = record->height;
         d.c = 1;
         d.d = 1;
         d.e = 1;
-        d.g = record->unk10;
+        d.g = record->format;
         DirectX_SaveToDDSFile(record, mode - 3, &d, 0, wideName);
     }
 }

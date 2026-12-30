@@ -15,8 +15,8 @@ namespace {
 // Struct_14092fa10_inner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14092fa10_inner {
     unsigned char _pad_0[0x48];
-    void* unk48;                        // 48
-    void* unk50;                        // 50
+    void* itemList;                        // 48  src: GUESS (low) (field of GiftMenu)
+    void* itemCard;                        // 50  src: GUESS (low) (field of GiftMenu)
 };
 static_assert(sizeof(Struct_14092fa10_inner) == 0x58, "Struct_14092fa10_inner layout");
 }
@@ -50,12 +50,12 @@ void GiftMenu::RequestItemCardInfo() {
         EHVectorConstructorIterator(slots, 0x18, 2, GFxValue_ctor_75550, GFxValue_Release);
         ArrGuard guard = {slots};  // src: GUESS (high)
         unsigned int index = 1;  // src: GUESS (medium)
-        InventoryEntryData* handle = ItemList_GetSelectedEntry((ItemList*)inner->unk48);  // src: GUESS (low)
+        InventoryEntryData* handle = ItemList_GetSelectedEntry((ItemList*)inner->itemList);  // src: GUESS (low)
         if (handle) {
-            ItemCard_SetItem(inner->unk50, handle, 0);
+            ItemCard_SetItem(inner->itemCard, handle, 0);
             if (index <= 1) {
                 Opaque_14092fa10_slot* slot = (Opaque_14092fa10_slot*)&slots[3 * index++];  // src: GUESS (medium)
-                GFxValue_assign(slot, inner->unk50);
+                GFxValue_assign(slot, inner->itemCard);
             }
             FxDelegateArgs_Respond(self, &vtblPtr);
         }

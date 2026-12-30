@@ -13,8 +13,8 @@ namespace {
 // Struct_14024ecf0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14024ecf0_node {
     void* next;                        // 00  src: GUESS (medium)
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* key;                        // 08  src: GUESS (medium)
+    void* setting;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14024ecf0_node) == 0x18, "Struct_14024ecf0_node layout");
 }
@@ -72,13 +72,13 @@ unsigned int GameSettingCollection::ReadSetting(void* file /* src: GUESS (medium
     unsigned int bucket = ((unsigned int (*)(void*, void*))(*(const NiTStringTemplateMap_vtbl**)&this->settingsMap)->KeyToHashIndex)(&this->settingsMap, name);  // src: GUESS (medium)
     Struct_14024ecf0_node* node = (Struct_14024ecf0_node*)((void***)this->settingsMapBuckets)[(unsigned long long)bucket];  // src: GUESS (medium)
     if (node) {
-        while (!((NiTStringTemplateMap*)&this->settingsMap)->IsKeysEqual((const char*)name, (const char*)node->unk08)) {
+        while (!((NiTStringTemplateMap*)&this->settingsMap)->IsKeysEqual((const char*)name, (const char*)node->key)) {
             node = (Struct_14024ecf0_node*)node->next;
             if (!node)
                 goto LABEL_7;
         }
-        if (node->unk10)
-            read_ok = this->ReadSetting(node->unk10);  // ReadSetting(this, setting)
+        if (node->setting)
+            read_ok = this->ReadSetting(node->setting);  // ReadSetting(this, setting)
     }
 LABEL_7:
     this->CloseHandle();

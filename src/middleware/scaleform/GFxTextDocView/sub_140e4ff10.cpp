@@ -25,7 +25,7 @@ namespace {
 // Struct_140e4ff10_fields: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e4ff10_fields {
     unsigned char _pad_0[0x2C];
-    int unk2C;                          // 2C
+    int underlineColor;                          // 2C  src: GUESS (low)
     unsigned short unk30;               // 30
     unsigned char _pad_32[0x6];
     unsigned char flags;  // 38  src: GUESS (low)
@@ -43,7 +43,7 @@ extern "C" void* sub_140e4ff10(GFxTextDocView* task /* src: GUESS (medium) */, i
     unsigned char flags = fields->flags;  // src: GUESS (medium)
     int curValue;  // src: GUESS (medium)
     if ((flags & 8) != 0) {
-        curValue = fields->unk2C;
+        curValue = fields->underlineColor;
     } else {
         // The flag bit is clear, so the stored value is read as a 3-byte field, zeroing the rest.
         unsigned int valueBits;  // src: GUESS (low)
@@ -55,7 +55,7 @@ extern "C" void* sub_140e4ff10(GFxTextDocView* task /* src: GUESS (medium) */, i
     }
     if (curValue != newValue) {
         fields->flags = flags | 8;
-        fields->unk2C = newValue;
+        fields->underlineColor = newValue;
         subObject = (Struct_140e4ff10_subObject*)(task->pHighlight);
         subObject->unk30 = 0;
     }

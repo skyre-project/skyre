@@ -6,7 +6,7 @@ namespace {
 // Struct_14146c0b0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14146c0b0_obj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14146c0b0_obj) == 0x10, "Struct_14146c0b0_obj layout");
@@ -16,7 +16,7 @@ namespace {
 // Struct_14146c0b0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14146c0b0_p {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14146c0b0_p) == 0x18, "Struct_14146c0b0_p layout");
 }
@@ -29,7 +29,7 @@ extern "C" void* DAT_143356370;
 extern "C" void sub_14146c0b0(void** self /* src: GUESS (high) */) {
     Struct_14146c0b0_p* p = (Struct_14146c0b0_p*)self[1];
     if (p) {
-        void* cs = &p->unk10;
+        void* cs = &p->lock;
         ((void (*)(void*))bnet_CriticalSection_Lock)(cs);
         if (self[0]) {
             void* o = self[0];
@@ -38,7 +38,7 @@ extern "C" void sub_14146c0b0(void** self /* src: GUESS (high) */) {
         self[0] = 0;
         ((void (*)(void*))bnet_CriticalSection_Unlock)(cs);
         Struct_14146c0b0_obj* obj = (Struct_14146c0b0_obj*)self[1];
-        long old = _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1);
+        long old = _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1);
         if (old - 1 <= 0) {
             if (obj) {
                 (*(void (**)(void*, int))(obj->unk00))(obj, 0);

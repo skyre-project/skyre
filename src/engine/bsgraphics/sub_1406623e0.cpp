@@ -7,9 +7,9 @@
 namespace {
 // Struct_1406623e0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406623e0_slot {
-    float unk00;  // 00
+    float releaseDelay;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* heldRef;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406623e0_slot) == 0x10, "Struct_1406623e0_slot layout");
 }
@@ -43,11 +43,11 @@ extern "C" long long sub_1406623e0(NiRefObject* self, float value /* src: GUESS 
         volatile long* refCount = (volatile long*)&self->_refCount;  // src: GUESS (high) (offset of _refCount)
         if (self)
             _InterlockedIncrement(refCount);
-        slot->unk00 = value;
-        slot->unk08 = self;
+        slot->releaseDelay = value;
+        slot->heldRef = self;
         if (self)
             _InterlockedIncrement(refCount);
-        slot->unk08 = self;
+        slot->heldRef = self;
         if (self) {
             ret = (unsigned)_InterlockedExchangeAdd(refCount, -1);
             if ((unsigned)ret == 1)

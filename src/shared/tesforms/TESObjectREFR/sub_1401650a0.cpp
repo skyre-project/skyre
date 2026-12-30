@@ -9,8 +9,8 @@ struct BSExtraData;
 namespace {
 // Struct_1401650a0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401650a0_entry {
-    unsigned long long unk00;           // 00
-    unsigned char unk08;                // 08
+    unsigned long long packageKey;           // 00  src: GUESS (medium)
+    unsigned char status;                // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_1401650a0_entry) == 0x10, "Struct_1401650a0_entry layout");
@@ -50,8 +50,8 @@ extern "C" unsigned char sub_1401650a0(long long holder /* src: GUESS (medium) (
             Struct_1401650a0_entry* entry = (Struct_1401650a0_entry*)node->item;  // src: GUESS (medium) (list entry payload)
             if (!entry)
                 break;
-            if (entry->unk00 == wantedKey) {
-                result = entry->unk08;
+            if (entry->packageKey == wantedKey) {
+                result = entry->status;
                 goto done;
             }
             node = node->unk08;

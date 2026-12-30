@@ -13,9 +13,9 @@ namespace {
 // Struct_14078f680_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14078f680_ref {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
-    unsigned char unk28[0x98];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unkC0[0x8];           // C0  src: SHAPE (embedded object: address only)
+    char* handleRefObject;                        // 20  src: GUESS (low)
+    unsigned char refCount[0x98];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char movementState[0x8];           // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14078f680_ref) == 0xC8, "Struct_14078f680_ref layout");
 }
@@ -116,12 +116,12 @@ float MovementParametersFixed::GetSpeedMultiplier() {
     BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)&this->actorHandle[0], &resolved);
     Struct_14078f680_ref* ref = (Struct_14078f680_ref*)resolved;  // src: GUESS (medium)
     if (ref)
-        result = IMovementState_NormalizeAcceleration(&ref->unkC0, this->deceleration);
+        result = IMovementState_NormalizeAcceleration(&ref->movementState, this->deceleration);
     if (ref) {
         // release the ref; free via vtable slot 1 when the count drops to zero
-        long old = _InterlockedExchangeAdd((volatile long*)&ref->unk28, -1);  // src: GUESS (low)
+        long old = _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1);  // src: GUESS (low)
         if (((old - 1) & 0x3FF) == 0)
-            ((NiRefObject*)&ref->unk20)->DeleteThis();
+            ((NiRefObject*)&ref->handleRefObject)->DeleteThis();
     }
     return result;
 }

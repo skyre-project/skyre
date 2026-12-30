@@ -8,8 +8,8 @@
 namespace {
 // Struct_1411516b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411516b0_a1 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
     int capWord;                          // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411516b0_a1) == 0x10, "Struct_1411516b0_a1 layout");
@@ -22,11 +22,11 @@ extern "C" DWORD DAT_14325a844;
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1411516b0(Struct_1411516b0_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
     int capWord = self->capWord;
-    self->unk08 = 0;
+    self->count = 0;
     if (capWord >= 0) {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->unk00, (unsigned)((capWord & 0x3fffffff) << 6));
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->entries, (unsigned)((capWord & 0x3fffffff) << 6));
     }
-    self->unk00 = 0;
+    self->entries = 0;
     self->capWord = 0x80000000u;
     if ((flags & 1) != 0) {
         if ((flags & 4) == 0) {

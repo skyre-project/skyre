@@ -23,8 +23,8 @@ static_assert(sizeof(Struct_140e74190_src) == 0x10, "Struct_140e74190_src layout
 namespace {
 // Struct_140e74190_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e74190_dst {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long entryCount;           // 00  src: GUESS (medium)
+    unsigned long long sizeMask;           // 08  src: GUESS (medium)
     unsigned long long name;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
     unsigned int unk20;                 // 20
@@ -52,8 +52,8 @@ extern "C" unsigned long long GStringLH_CopyConstructHelper(unsigned long long* 
 
 extern "C" char* sub_140e74190(Struct_140e74190_dst* dst /* src: GUESS (high) */, Struct_140e73fa0* src /* src: GUESS (high) */) {
     Struct_140e74190_srcTail* srcTail = (Struct_140e74190_srcTail*)((Struct_140e74190_src_2*)src)->unk10;  // src: GUESS (medium) (second half of the source record)
-    dst->unk00 = src->entryCount;
-    dst->unk08 = src->sizeMask;
+    dst->entryCount = src->entryCount;
+    dst->sizeMask = src->sizeMask;
     GStringLH_CopyConstructHelper(&dst->name, (unsigned long long*)srcTail);  // src: GUESS (low)
     GString_ctor_fc640(&dst->unk18, &srcTail->unk08);  // src: GUESS (low)
     dst->unk20 = srcTail->unk10;

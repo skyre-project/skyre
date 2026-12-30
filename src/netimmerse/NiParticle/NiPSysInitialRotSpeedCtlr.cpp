@@ -35,7 +35,7 @@ namespace {
 // Struct_140fb2620_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fb2620_owner {
     unsigned char _pad_0[0x168];
-    Struct_140fb2620_entry* unk168;  // 168
+    Struct_140fb2620_entry* modifierListHead;  // 168  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb2620_owner) == 0x170, "Struct_140fb2620_owner layout");
 }
@@ -137,7 +137,7 @@ bool NiPSysInitialRotSpeedCtlr::InterpTargetIsCorrectType(NiObjectNET* owner__p 
     Struct_140fb2620_result* result;  // src: GUESS (medium)
     if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)owner))
         goto fail;
-    node = owner->unk168;
+    node = owner->modifierListHead;
     if (!node)
         goto fail;
     // find the list entry whose key matches this->unk50

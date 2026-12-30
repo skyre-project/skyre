@@ -6,7 +6,7 @@ namespace {
 // Struct_140fca080_leftHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fca080_leftHead {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* leftPayload;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fca080_leftHead) == 0x28, "Struct_140fca080_leftHead layout");
@@ -16,7 +16,7 @@ namespace {
 // Struct_140fca080_rightHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fca080_rightHead {
     unsigned char _pad_0[0x18];
-    long long unk18;                    // 18
+    long long next;                    // 18  src: GUESS (medium)
     void* rightPayload;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fca080_rightHead) == 0x28, "Struct_140fca080_rightHead layout");
@@ -62,7 +62,7 @@ extern "C" void sub_140fca080(void* unusedPrimary /* src: GUESS (medium) */, s64
         rightHead = (Struct_140fca080_rightHead*)leftHead;
         stepsLeft = runLength;
         do {
-            rightHead = (Struct_140fca080_rightHead*)rightHead->unk18;
+            rightHead = (Struct_140fca080_rightHead*)rightHead->next;
             leftRemaining = leftRemaining + 1;
             stepsLeft = stepsLeft - 1;
             rightRemaining = runLength;
@@ -79,7 +79,7 @@ extern "C" void sub_140fca080(void* unusedPrimary /* src: GUESS (medium) */, s64
                     rightKey = 0;
                     if (rightPayload != 0) rightKey = (unsigned long long)((BSResource__StreamBase*)rightPayload)->DoGetKey();
                     if (rightKey <= leftKey) {
-                        nextField = &rightHead->unk18;
+                        nextField = &rightHead->next;
                         savedNext = *nextField;
                         rightRemaining = rightRemaining - 1;
                         *linkSlot = (long long)rightHead;
@@ -88,7 +88,7 @@ extern "C" void sub_140fca080(void* unusedPrimary /* src: GUESS (medium) */, s64
                         continue;
                     }
                 }
-                nextField = (long long*)&leftHead->unk18;
+                nextField = (long long*)&leftHead->next;
                 savedNext = *nextField;
                 leftRemaining = leftRemaining - 1;
                 *linkSlot = (long long)leftHead;
@@ -97,7 +97,7 @@ extern "C" void sub_140fca080(void* unusedPrimary /* src: GUESS (medium) */, s64
                 continue;
             }
             if (rightRemaining == 0 || rightHead == 0) break;
-            nextField = &rightHead->unk18;
+            nextField = &rightHead->next;
             savedNext = *nextField;
             rightRemaining = rightRemaining - 1;
             *linkSlot = (long long)rightHead;

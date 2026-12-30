@@ -17,7 +17,7 @@ namespace {
 // Struct_1403f9c70_body: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403f9c70_body {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* world;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f9c70_body) == 0x18, "Struct_1403f9c70_body layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_1403f9c70_body2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403f9c70_body2 {
     unsigned char _pad_0[0x216];
-    unsigned short unk216;  // 216
+    unsigned short angularDamping;  // 216  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f9c70_body2) == 0x218, "Struct_1403f9c70_body2 layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_1403f9c70_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403f9c70_b {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* world;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f9c70_b) == 0x18, "Struct_1403f9c70_b layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_1403f9c70_worldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f9c70_worldObj {
     unsigned char _pad_0[0x430];
-    char* unk430;  // 430
+    char* userData;  // 430  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f9c70_worldObj) == 0x438, "Struct_1403f9c70_worldObj layout");
 }
@@ -241,7 +241,7 @@ extern "C" void sub_1403f9c70(Obj* owner /* src: GUESS (low) */) {
                     bhkRefObject* rb = (bhkRefObject*)(matched ? wrapper : nullptr);  // src: GUESS (medium) matched ref object
                     if (rb) {
                         Struct_1403f9c70_body* body = (Struct_1403f9c70_body*)*(char**)&rb->referencedObject;  // src: GUESS (medium) rigid body
-                        char* w = body->unk10;  // src: GUESS (low) world pointer of body
+                        char* w = body->world;  // src: GUESS (low) world pointer of body
                         {
                             WorldLock tempLock(w, 1);  // src: GUESS (low) temporary world lock
                             if (outerLock.world != tempLock.world) {
@@ -255,7 +255,7 @@ extern "C" void sub_1403f9c70(Obj* owner /* src: GUESS (low) */) {
                         sub_140b4d550((char*)rb->referencedObject, fFriction_Cart);
                         Struct_1403f9c70_body2* body2 = (Struct_1403f9c70_body2*)*(char**)&rb->referencedObject;  // src: GUESS (low) rigid body after tuning
                         float fval = fWheelAngDamp_Cart;  // src: GUESS (low) float whose high half is stored
-                        body2->unk216 = *(int32_t*)&fval >> 16;
+                        body2->angularDamping = *(int32_t*)&fval >> 16;
                         *(uint16_t*)((char*)rb->referencedObject + 0x214) = flagWord214;
                         *(uint32_t*)((char*)rb->referencedObject + 0x88) = 0x3e99999a;
 
@@ -263,10 +263,10 @@ extern "C" void sub_1403f9c70(Obj* owner /* src: GUESS (low) */) {
                         bhkRigidBody_AddLinkedObject((char*)rb, (char*)act);
 
                         Struct_1403f9c70_worldObj* worldObj = (Struct_1403f9c70_worldObj*)((bhkSerializable*)rb)->GetWorld1();  // src: GUESS (low) owning world
-                        bhkWorld* hkpWorld = (bhkWorld*)(worldObj ? worldObj->unk430 : nullptr);  // src: GUESS (medium) hkpWorld
+                        bhkWorld* hkpWorld = (bhkWorld*)(worldObj ? worldObj->userData : nullptr);  // src: GUESS (medium) hkpWorld
                         if (hkpWorld) {
                             Struct_1403f9c70_b* b = (Struct_1403f9c70_b*)*(char**)&rb->referencedObject;  // src: GUESS (low) body for the world add
-                            if (b && b->unk10) {
+                            if (b && b->world) {
                                 bhkRigidBody_AddActConToWorld(rb, hkpWorld);
                             }
                         }

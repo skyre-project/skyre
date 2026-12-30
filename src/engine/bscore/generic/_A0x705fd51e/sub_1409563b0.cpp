@@ -34,7 +34,7 @@ namespace {
 struct Struct_1409563b0_power {
     Struct_1409563b0_unk00* unk00;  // 00
     unsigned char _pad_8[0xA];
-    unsigned char unk12;  // 12
+    unsigned char unlockFlags;  // 12  src: GUESS (medium)
     unsigned char _pad_13[0x5];
 };
 static_assert(sizeof(Struct_1409563b0_power) == 0x18, "Struct_1409563b0_power layout");
@@ -102,7 +102,7 @@ extern "C" long long sub_1409563b0(SpendSoulCallback* self /* src: GUESS (medium
                                 bool t = (*(bool (**)(void*))(power->unk00)->unkB8)(power);
                                 result = t;
                                 if (t) {
-                                    if ((power->unk12 & 1) == 0)
+                                    if ((power->unlockFlags & 1) == 0)
                                         break;
                                 }
                                 ++unlocked;

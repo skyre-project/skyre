@@ -8,7 +8,7 @@
 namespace {
 // Struct_140c57280_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c57280_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char subpart[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x58];
 };
 static_assert(sizeof(Struct_140c57280_data_el) == 0x60, "Struct_140c57280_data_el layout");
@@ -41,7 +41,7 @@ extern "C" void** sub_140c57280(hkpExtendedMeshShape* self) {
 
     int remaining = self->shapesSubparts.size - 1;
     if (remaining >= 0) {
-        char* unk00 = (char*)((Struct_140c57280_data_el*)self->shapesSubparts.data)[remaining].unk00;
+        char* unk00 = (char*)((Struct_140c57280_data_el*)self->shapesSubparts.data)[remaining].subpart;
         do {
             hkpExtendedMeshShape_ShapesSubpart_dtor(unk00);
             unk00 -= 0x60;

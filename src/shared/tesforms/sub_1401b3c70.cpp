@@ -9,7 +9,7 @@ namespace {
 // Struct_1401b3c70_form_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401b3c70_form_el {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -17,8 +17,8 @@ namespace {
 // Struct_1401b3c70_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401b3c70_owner {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    unsigned int unk10;                 // 10
+    long long entries;                    // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1401b3c70_owner) == 0x18, "Struct_1401b3c70_owner layout");
@@ -43,13 +43,13 @@ extern "C" long long sub_1401b3c70(s64* holder /* src: GUESS (low) */, void** fo
     allocFunctor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     allocFunctor.obj = owner;
     unsigned index = BSTArrayBase_AddUninitialized((unsigned*)((long long)owner + 0x18), &allocFunctor,  // src: GUESS (low)
-                                                   owner->unk10, 8);  // src: GUESS (medium) (returned slot index)
+                                                   owner->capacity, 8);  // src: GUESS (medium) (returned slot index)
     if (index != 0xFFFFFFFFu) {
-        u64* slot = &((u64*)owner->unk08)[index];  // src: GUESS (high) (element address in array)
+        u64* slot = &((u64*)owner->entries)[index];  // src: GUESS (high) (element address in array)
         *slot = (unsigned long long)(*form);
         unsigned long long ref = (unsigned long long)(*form);  // src: GUESS (medium) (object being addref'd)
         if (ref)
-            _InterlockedIncrement((volatile long*)&((Struct_1401b3c70_form_el*)ref)->unk28[0]);  // addref
+            _InterlockedIncrement((volatile long*)&((Struct_1401b3c70_form_el*)ref)->refCount[0]);  // addref
         *slot = ref;
     }
     return 1;

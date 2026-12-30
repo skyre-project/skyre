@@ -10,7 +10,7 @@ namespace {
 // Struct_1414236a0_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414236a0_v18 {
     unsigned char _pad_0[0x120];
-    unsigned char unk120[0x8];  // 120  src: SHAPE (embedded object: address only)
+    unsigned char asyncOperation[0x8];  // 120  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414236a0_v18) == 0x128, "Struct_1414236a0_v18 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1414236a0_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414236a0_v19 {
     unsigned char _pad_0[0x78];
-    void* unk78;  // 78
+    void* pendingOperation;  // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414236a0_v19) == 0x80, "Struct_1414236a0_v19 layout");
 }
@@ -246,8 +246,8 @@ extern "C" void* sub_1414236a0(uint64_t* chunk /* src: GUESS (low) */, void* cal
     Struct_1414236a0_v18* streamRequest = (Struct_1414236a0_v18*)((Fn141374f40)&bnet_StreamRequest_ctor)(streamMemory, &res22, bufferData, 0xC800, &outFlags);
 
     Struct_1414236a0_v19* newMessage = (Struct_1414236a0_v19*)chunk[0x126];
-    void* subobj = &streamRequest->unk120;
-    newMessage->unk78 = (*(void* (**)(void*))(*(uint64_t*)subobj + 0x10))(subobj);
+    void* subobj = &streamRequest->asyncOperation;
+    newMessage->pendingOperation = (*(void* (**)(void*))(*(uint64_t*)subobj + 0x10))(subobj);
 
     return streamRequest;
 }

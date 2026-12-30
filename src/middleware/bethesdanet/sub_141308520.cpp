@@ -9,7 +9,7 @@ namespace {
 // Struct_141308520_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141308520_c {
     unsigned char _pad_0[0x1A70];
-    long long unk1A70;  // 1A70
+    long long network;  // 1A70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141308520_c) == 0x1A78, "Struct_141308520_c layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_141308520_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141308520_v2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int useCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141308520_v2) == 0xC, "Struct_141308520_v2 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_141308520_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141308520_v6 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141308520_v6) == 0x18, "Struct_141308520_v6 layout");
 }
@@ -66,20 +66,20 @@ extern "C" void** sub_141308520(void** object /* src: GUESS (low) */, void* a2) 
     copy[1] = 0;
     Struct_141308520_v2* controlBlock = (Struct_141308520_v2*)object[1];
     if (controlBlock) {
-        _InterlockedIncrement((volatile long*)&controlBlock->unk08);
+        _InterlockedIncrement((volatile long*)&controlBlock->useCount);
         controlBlock = (Struct_141308520_v2*)object[1];
     }
     copy[0] = (unsigned long long)object[0];
     copy[1] = (unsigned long long)controlBlock;
     Struct_141308520_c* c = (Struct_141308520_c*)bnet_GetGlobalContext();
     Holder h;
-    Holder* holder = (Holder*)sub_1412fae90(c->unk1A70, (long long)&h, (void**)copy);
+    Holder* holder = (Holder*)sub_1412fae90(c->network, (long long)&h, (void**)copy);
     void** sessionSlot = (void**)((char*)object[0] + 0x48);
     sub_141309010(sessionSlot);
     Struct_141308520_v6* ctrl = (Struct_141308520_v6*)holder->ctrl;
     void* reloadedCtrl = ctrl;
     if (ctrl) {
-        bnet_CriticalSection_Lock(&ctrl->unk10);
+        bnet_CriticalSection_Lock(&ctrl->lock);
         reloadedCtrl = holder->ctrl;
     }
     sessionSlot[1] = reloadedCtrl;
@@ -92,6 +92,6 @@ extern "C" void** sub_141308520(void** object /* src: GUESS (low) */, void* a2) 
     holder->a = 0;
     holder->ctrl = 0;
     if (ctrl)
-        bnet_CriticalSection_Unlock(&ctrl->unk10);
+        bnet_CriticalSection_Unlock(&ctrl->lock);
     return object;
 }

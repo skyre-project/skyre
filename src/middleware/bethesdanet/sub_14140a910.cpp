@@ -8,7 +8,7 @@ namespace {
 // Struct_14140a910_a5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14140a910_a5 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14140a910_a5) == 0x18, "Struct_14140a910_a5 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_14140a910_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14140a910_ptr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int valueType;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14140a910_ptr) == 0xC, "Struct_14140a910_ptr layout");
 }
@@ -88,10 +88,10 @@ extern "C" void sub_14140a910(void* root /* src: GUESS (medium) */, void* member
         *error = 0x1000000010002ULL;
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
-                bnet_Log_BDK_Internal((void*)1, "JSON response error in CustomDataConverter: %s", (char*)&request->unk10);
+                bnet_Log_BDK_Internal((void*)1, "JSON response error in CustomDataConverter: %s", (char*)&request->text);
             }
             if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
-                bnet_ReportLog_bdk_internal((void*)1, "JSON response error in CustomDataConverter: %s", (char*)&request->unk10);
+                bnet_ReportLog_bdk_internal((void*)1, "JSON response error in CustomDataConverter: %s", (char*)&request->text);
             }
         }
         return;
@@ -122,7 +122,7 @@ extern "C" void sub_14140a910(void* root /* src: GUESS (medium) */, void* member
             break;
         }
 
-        int actual_type = ((Struct_14140a910_ptr*)val.ptr)->unk08;
+        int actual_type = ((Struct_14140a910_ptr*)val.ptr)->valueType;
         if ((*(int (**)(void*))(*(uintptr_t*)converter + 0x48))(converter) == actual_type) {
             (*(void (**)(void*, UniqueVal*))(*(uintptr_t*)converter + 0x58))(converter, &val);
         } else {

@@ -19,7 +19,7 @@ struct Struct_140f6ae40_rec {
     unsigned char _pad_0[0x4];
     unsigned char unk04[0x20];          // 04  src: SHAPE (embedded object: address only)
     unsigned char unk24[0x20];          // 24  src: SHAPE (embedded object: address only)
-    float unk44;                        // 44
+    float rotationMatrix;                        // 44  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f6ae40_rec) == 0x48, "Struct_140f6ae40_rec layout");
 }
@@ -398,7 +398,7 @@ long long NiBlendAccumTransformInterpolator::Init(NiStream* owner /* src: GUESS 
         rec = (Struct_140f6ae40_rec*)((Struct_140f6ac50_accumArray_el*)this->accumArray)[(unsigned)recIndex].unk00;
         NiQuatTransform_SaveBinary((char*)&rec->unk04, owner);
         NiQuatTransform_SaveBinary((char*)&rec->unk24, owner);
-        NiMatrix3_SaveBinary(&rec->unk44, owner);
+        NiMatrix3_SaveBinary(&rec->rotationMatrix, owner);
     }
     return NiQuatTransform_SaveBinary((char*)&this->accumulatedTransformValueTranslate, owner);
 }

@@ -22,7 +22,7 @@ namespace {
 // Struct_1402e2230_ent: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402e2230_ent {
     unsigned char _pad_0[0x160];
-    unsigned char unk160;  // 160
+    unsigned char motionType;  // 160  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e2230_ent) == 0x161, "Struct_1402e2230_ent layout");
 }
@@ -32,9 +32,9 @@ struct Opaque_1402e2230_rtti;
 namespace {
 // Struct_1402e2230_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402e2230_ctx {
-    char unk00;  // 00
+    char saveFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x1F];
-    void* unk20;                        // 20
+    void* excludedObject;                        // 20  src: GUESS (medium)
     void* buffer;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402e2230_ctx) == 0x30, "Struct_1402e2230_ctx layout");
@@ -90,7 +90,7 @@ void bhkNiCollisionObject::SaveGame(Struct_1402e2230* saveCtx /* src: GUESS (low
     char tmp[16];  // src: GUESS (low) (scratch for vtable call)
     float scratch;  // src: GUESS (low) (scratch float)
 
-    if (((char*)this) != (char*)ctx->unk20) {
+    if (((char*)this) != (char*)ctx->excludedObject) {
         if (useBodyTransform) {
             const float* p = (const float*)((bhkRigidBody*)body)->GetPosition(tmp);  // src: GUESS (medium) (translation array)
             scratch = p[0];
@@ -125,12 +125,12 @@ void bhkNiCollisionObject::SaveGame(Struct_1402e2230* saveCtx /* src: GUESS (low
         hasVelocity = (*res != 0);
     }
 
-    if ((ctx->unk00 & 4) != 0) {
+    if ((ctx->saveFlags & 4) != 0) {
         if (hasVelocity) {
             stateFlags |= 1;
         }
         Struct_1402e2230_ent* ent = (Struct_1402e2230_ent*)body->referencedObject;  // src: GUESS (medium) (havok entity)
-        if (ent && ent->unk160 == 4 && (((*(uint16_t*)&body->world) >> 9) & 1) == 0) {
+        if (ent && ent->motionType == 4 && (((*(uint16_t*)&body->world) >> 9) & 1) == 0) {
             stateFlags |= 2;
         }
         if (!useBodyTransform) {

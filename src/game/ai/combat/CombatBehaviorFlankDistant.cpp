@@ -114,7 +114,7 @@ static_assert(sizeof(Struct_140898fb0_handle_unk00) == 0x18, "Struct_140898fb0_h
 namespace {
 // Struct_140898fb0_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140898fb0_handle {
-    Struct_140898fb0_handle_unk00* unk00;  // 00
+    Struct_140898fb0_handle_unk00* path;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140898fb0_handle) == 0x8, "Struct_140898fb0_handle layout");
 }
@@ -169,8 +169,8 @@ void CombatBehaviorFlankDistant::Enter() {
 void CombatBehaviorFlankDistant::Update() {
     SKD_FN(140898fb0);
     Struct_140898fb0_handle* handle /* src: GUESS (medium) */ = (Struct_140898fb0_handle*)this;
-    CombatPath_Update(handle->unk00);
-    int state = handle->unk00->unk14;  // src: GUESS (medium) state at +0x14
+    CombatPath_Update(handle->path);
+    int state = handle->path->unk14;  // src: GUESS (medium) state at +0x14
     if (state == 5) {
         Opaque_140898fb0_thread* thread = (Opaque_140898fb0_thread*)tls6a0();  // src: GUESS (medium) per-thread combat thread
         ((void (*)(void* a, void* b))CombatBehaviorThread_SetStatus)(thread, (char*)1);

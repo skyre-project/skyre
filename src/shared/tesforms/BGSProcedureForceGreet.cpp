@@ -28,7 +28,7 @@ namespace {
 // Struct_140472cd0_request_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140472cd0_request_b {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* packageData;  // 10  src: GUESS (low)
 };
 }
 
@@ -36,7 +36,7 @@ namespace {
 // Struct_140472e20_ptr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140472e20_ptr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int handleRefCount;  // 08  src: GUESS (medium)
 };
 }
 
@@ -44,7 +44,7 @@ namespace {
 // Struct_140472e20_ptr_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140472e20_ptr_b {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int handleRefCount;  // 08  src: GUESS (medium)
 };
 }
 
@@ -52,7 +52,7 @@ namespace {
 // Struct_140472cd0_setupObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140472cd0_setupObj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char topicData[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140472cd0_setupObj) == 0x18, "Struct_140472cd0_setupObj layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_140472cd0_request: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140472cd0_request {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* execState;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140472cd0_request) == 0x10, "Struct_140472cd0_request layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_140472e20_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140472e20_unk00 {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140472e20_unk00) == 0x100, "Struct_140472e20_unk00 layout");
 }
@@ -166,7 +166,7 @@ void* BGSProcedureForceGreet::InitExecState(void* request /* src: GUESS (low) */
     void* resultObj = *(void**)request;  // src: GUESS (medium)
     Actor* resultVtbl = (Actor*)*(char**)resultObj;  // src: GUESS (medium)
     if (resultVtbl->currentProcess != nullptr) {
-        BGSProcedureDialogueActivateExecState* child = (BGSProcedureDialogueActivateExecState*)((Struct_140472cd0_request*)request)->unk08;  // src: GUESS (medium)
+        BGSProcedureDialogueActivateExecState* child = (BGSProcedureDialogueActivateExecState*)((Struct_140472cd0_request*)request)->execState;  // src: GUESS (medium)
         char* handleOut = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&child->actorToSpeakToHandle, &handleOut);
         char* guardPtr = handleOut;  // src: GUESS (medium)
@@ -180,8 +180,8 @@ void* BGSProcedureForceGreet::InitExecState(void* request /* src: GUESS (low) */
             this->AllocateLocation((Struct_1404696e0*)request, 1, (s64*)&child->waitLocation);
             this->AllocateLocation((Struct_1404696e0*)request, 2, (s64*)&child->targetTriggerLocation);
             child->headTrackTarget = 1;
-            Struct_140472cd0_setupObj* setupObj = (Struct_140472cd0_setupObj*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 0, ((Struct_140472cd0_request_b*)(*(char**)request))->unk10);  // src: GUESS (medium)
-            __m128i copied = _mm_loadu_si128((__m128i*)&setupObj->unk10);  // src: GUESS (low)
+            Struct_140472cd0_setupObj* setupObj = (Struct_140472cd0_setupObj*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 0, ((Struct_140472cd0_request_b*)(*(char**)request))->packageData);  // src: GUESS (medium)
+            __m128i copied = _mm_loadu_si128((__m128i*)&setupObj->topicData);  // src: GUESS (low)
             _mm_storeu_si128((__m128i*)&child->topicSelection[0], copied);
             resultObj = setupObj;
         }
@@ -211,20 +211,20 @@ void BGSProcedureForceGreet::Process(char*** arContext /* name src: FO4_PDB */ /
     SKD_FN(140472e20);
     Struct_140463800* target = (Struct_140463800*)*arContext;  // src: GUESS (low)
     // Bail out when the target's vtable slot 0xF8 is empty.
-    if (((Struct_140472e20_unk00*)target->actor)->unkF8 == nullptr) {
+    if (((Struct_140472e20_unk00*)target->actor)->currentProcess == nullptr) {
         return;
     }
     BGSProcedureDialogueActivateExecState* refr = (BGSProcedureDialogueActivateExecState*)arContext[1];  // src: GUESS (low)
     uint32_t handle = refr->actorToSpeakToHandle;  // src: GUESS (medium)
     uint32_t handleIndex = handle & 0xFFFFF;  // src: GUESS (medium)
     uint32_t slotFlags = BSPointerHandleManager_5_HandleEntries[handleIndex].flags;  // src: GUESS (medium)
-    if ((slotFlags & 0x4000000) == 0 || ((slotFlags ^ handle) & 0x3F00000) != 0 || (((Struct_140472e20_ptr*)BSPointerHandleManager_5_HandleEntries[handleIndex].ptr)->unk08 >> 11) != handleIndex) {
+    if ((slotFlags & 0x4000000) == 0 || ((slotFlags ^ handle) & 0x3F00000) != 0 || (((Struct_140472e20_ptr*)BSPointerHandleManager_5_HandleEntries[handleIndex].ptr)->handleRefCount >> 11) != handleIndex) {
         // Handle failed validation: let the virtual hook refresh it, then re-check.
         ((void (*)(char*, char***))(*(const BGSProcedureForceGreet_vtbl**)this)->InitExecState)((char*)this, arContext);
         uint32_t handle2 = refr->actorToSpeakToHandle;  // src: GUESS (medium)
         uint32_t handleIndex2 = handle2 & 0xFFFFF;  // src: GUESS (medium)
         uint32_t slotFlags2 = BSPointerHandleManager_5_HandleEntries[handleIndex2].flags;  // src: GUESS (medium)
-        if ((slotFlags2 & 0x4000000) == 0 || ((slotFlags2 ^ handle2) & 0x3F00000) != 0 || (((Struct_140472e20_ptr_b*)BSPointerHandleManager_5_HandleEntries[handleIndex2].ptr)->unk08 >> 11) != handleIndex2) {
+        if ((slotFlags2 & 0x4000000) == 0 || ((slotFlags2 ^ handle2) & 0x3F00000) != 0 || (((Struct_140472e20_ptr_b*)BSPointerHandleManager_5_HandleEntries[handleIndex2].ptr)->handleRefCount >> 11) != handleIndex2) {
             return;
         }
     }

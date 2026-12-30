@@ -204,7 +204,7 @@ namespace {
 // Struct_14088ead0_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14088ead0_actor {
     unsigned char _pad_0[0x158];
-    Struct_14088ead0_unk158* unk158;  // 158
+    Struct_14088ead0_unk158* controller;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14088ead0_actor) == 0x160, "Struct_14088ead0_actor layout");
 }
@@ -397,7 +397,7 @@ void CombatBehaviorFindAllyAttackLocation::Update() {
         float now = AITimer_fTimer;  // src: GUESS (low)
         if ((AITimer_fTimer - timer[2]) > timer[3]) {
             Struct_14088ead0_actor* actor = (Struct_14088ead0_actor*)*(char**)(tlsCur() + 0x6A0);  // src: GUESS (low)
-            char* ctx = ((Struct_14088ead0_unk20*)actor->unk158->unk20)->unk08;  // src: GUESS (low)
+            char* ctx = ((Struct_14088ead0_unk20*)actor->controller->unk20)->unk08;  // src: GUESS (low)
             if (*(ctx + 9)) {
                 ((void (*)(void* a /* src: GUESS (low) */))CombatBehaviorThread_Ascend)(actor);
                 now = AITimer_fTimer;

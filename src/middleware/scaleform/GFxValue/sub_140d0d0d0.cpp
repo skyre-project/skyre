@@ -12,7 +12,7 @@ namespace {
 // Struct_140d0d0d0_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0d0d0_v17 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d0d0d0_v17) == 0x18, "Struct_140d0d0d0_v17 layout");
@@ -22,7 +22,7 @@ namespace {
 // Struct_140d0d0d0_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0d0d0_v18 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d0d0d0_v18) == 0x18, "Struct_140d0d0d0_v18 layout");
@@ -122,12 +122,12 @@ extern "C" unsigned char sub_140d0d0d0(GASValue* self, GASEnvironment* environme
             GASValue_ToStringImpl(object, &otherText, (long long)environment, -1, 0);
             Struct_140d0d0d0_v17* unk08 = (Struct_140d0d0d0_v17*)(long long)self->payload;
             Struct_140d0d0d0_v18* otherNode = (Struct_140d0d0d0_v18*)otherText;
-            int unk10 = unk08->unk10;
+            int unk10 = unk08->refCount;
             bool result = (char*)unk08 == (char*)otherNode;
-            unk08->unk10 = unk10;
+            unk08->refCount = unk10;
             if (!unk10)
                 GASStringNode_ReleaseNode(unk08);
-            if (--otherNode->unk10 == 0)
+            if (--otherNode->refCount == 0)
                 GASStringNode_ReleaseNode(otherNode);
             return result;
         }

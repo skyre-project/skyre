@@ -85,7 +85,7 @@ namespace {
 // Struct_14055f460_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14055f460_out {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int offset;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14055f460_out) == 0xC, "Struct_14055f460_out layout");
 }
@@ -249,7 +249,7 @@ namespace {
 struct Struct_1408b0450_target {
     unsigned char _pad_0[0x4];
     unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int childIndex;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408b0450_target) == 0x10, "Struct_1408b0450_target layout");
@@ -656,7 +656,7 @@ void* CombatBehaviorTreeNodeObject::Enter_CombatBehaviorRangedAttack(void** buf 
     void* out[2];  // src: GUESS (medium) reserve result: offset at +8, base at buf[0]
     // reserve 12 bytes in the buffer; the entry lands at base + returned offset
     ByteBuffer_ReserveAdvance(buf, (Struct_14055f110*)out, 12u);
-    Struct_14055f460_slot* slot = (Struct_14055f460_slot*)(*(char**)buf + ((Struct_14055f460_out*)out)->unk08);  // src: GUESS (medium)
+    Struct_14055f460_slot* slot = (Struct_14055f460_slot*)(*(char**)buf + ((Struct_14055f460_out*)out)->offset);  // src: GUESS (medium)
     slot->unk00 = 0ULL;
     slot->unk08 = 0xff7fffffu;  // float -FLT_MAX-like sentinel
     return CombatBehaviorThread_TryExecuteCombatAnimation(*(char**)buf + ((Struct_14055f420_apThread*)buf)->unk120);
@@ -901,7 +901,7 @@ __int64 CombatBehaviorTreeNodeObject::Enter_CombatBehaviorDodgeThreat(__int64 ap
     unsigned char record[0x30];  // src: GUESS (medium) 0x30-byte buffer filled by sub_14055f110
     Struct_14055ebd0* self = (Struct_14055ebd0*)apThread;
     ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)record, 0x30);
-    unsigned int recOffset = ((Struct_14055f460_out*)record)->unk08;  // src: GUESS (medium) offset read from record+8
+    unsigned int recOffset = ((Struct_14055f460_out*)record)->offset;  // src: GUESS (medium) offset read from record+8
     Struct_14087f330_dst* dst = (Struct_14087f330_dst*)((char*)self->buffer + recOffset);  // src: GUESS (medium) target record inside the base block
     dst->unk00 = 0;
     dst->unk08 = 0;
@@ -958,7 +958,7 @@ void* CombatBehaviorTreeNodeObject::Enter_CombatBehaviorBlock(CombatBehaviorTree
     SKD_FN(140881750);
     unsigned char record[0x18];  // src: GUESS (medium) 0x18-byte record filled by sub_14055f110
     ByteBuffer_ReserveAdvance((void**)apThread, (Struct_14055f110*)record, 0x18);
-    unsigned offset = ((Struct_14055f460_out*)record)->unk08;  // src: GUESS (medium) offset field of the record
+    unsigned offset = ((Struct_14055f460_out*)record)->offset;  // src: GUESS (medium) offset field of the record
     Struct_140881750_block* block = (Struct_140881750_block*)((char*)(*(void**)(apThread)) + offset);  // src: GUESS (medium) block inside obj's base
     block->unk00 = 0;
     block->unk08 = 0;
@@ -973,7 +973,7 @@ void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorBlockAttack(char* apThrea
     {
         unsigned char out[16];  // src: GUESS (medium) // 16-byte scratch filled by ReserveAdvance
         ByteBuffer_ReserveAdvance((void**)apThread, (Struct_14055f110*)out, 16);
-        Struct_1408817a0_slot* slot = (Struct_1408817a0_slot*)(*(char**)apThread + ((Struct_14055f460_out*)out)->unk08);  // src: GUESS (medium)
+        Struct_1408817a0_slot* slot = (Struct_1408817a0_slot*)(*(char**)apThread + ((Struct_14055f460_out*)out)->offset);  // src: GUESS (medium)
         slot->unk00 = 0;
         slot->unk08 = 0;
     }
@@ -1131,7 +1131,7 @@ long long CombatBehaviorTreeNodeObject::Enter_CombatBehaviorAdvance(void** apThr
     unsigned char hdr[0x20];  // src: GUESS (medium) header copied out of owner
     ByteBuffer_ReserveAdvance(apThread, (Struct_14055f110*)hdr, 0x20);
     // Zero a 32-byte slot at the offset stored in hdr+8.
-    Struct_1408894d0_slot* slot = (Struct_1408894d0_slot*)((char*)*apThread + ((Struct_14055f460_out*)hdr)->unk08);  // src: GUESS (medium)
+    Struct_1408894d0_slot* slot = (Struct_1408894d0_slot*)((char*)*apThread + ((Struct_14055f460_out*)hdr)->offset);  // src: GUESS (medium)
     slot->unk00 = 0;
     slot->unk08 = 0;
     slot->unk10 = 0;
@@ -1220,7 +1220,7 @@ long long CombatBehaviorTreeNodeObject::Enter_CombatBehaviorReposition(char* apT
     SKD_FN(140889670);
     char buf[0x20];  // src: GUESS (high) 32-byte scratch filled by ByteBuffer::ReserveAdvance
     ByteBuffer_ReserveAdvance((void**)apThread, (Struct_14055f110*)buf, 0x20);
-    unsigned off = ((Struct_14055f460_out*)buf)->unk08;  // src: GUESS (medium) offset returned in the scratch block
+    unsigned off = ((Struct_14055f460_out*)buf)->offset;  // src: GUESS (medium) offset returned in the scratch block
     Struct_1408894d0_slot* slot = (Struct_1408894d0_slot*)(*(char**)apThread + off);  // src: GUESS (medium) zeroed block inside *self
     slot->unk00 = 0;
     slot->unk08 = 0;
@@ -1355,7 +1355,7 @@ long long CombatBehaviorTreeNodeObject::Enter_CombatBehaviorChase(void** apThrea
     SKD_FN(14089cfe0);
     unsigned char outBuf[0x20];  // src: GUESS (medium) scratch filled by sub_14055f110
     ByteBuffer_ReserveAdvance(apThread, (Struct_14055f110*)outBuf, 0x20);
-    unsigned offset = ((Struct_14055f460_out*)outBuf)->unk08;  // src: GUESS (medium) offset read from the filled buffer
+    unsigned offset = ((Struct_14055f460_out*)outBuf)->offset;  // src: GUESS (medium) offset read from the filled buffer
     Struct_14089cfe0_slots* slots = (Struct_14089cfe0_slots*)((char*)*apThread + offset);  // src: GUESS (medium) zero-filled block of four qwords
     slots->unk00 = 0;
     slots->unk08 = 0;
@@ -1490,7 +1490,7 @@ long long CombatBehaviorTreeNodeObject::Enter_CombatBehaviorFlee(void* apThread 
     SKD_FN(1408a72d0);
     unsigned char record[16];  // src: GUESS (medium)
     ByteBuffer_ReserveAdvance((void**)apThread, (Struct_14055f110*)record, 0x10);
-    unsigned int recordOffset = ((Struct_14055f460_out*)record)->unk08;  // src: GUESS (medium)
+    unsigned int recordOffset = ((Struct_14055f460_out*)record)->offset;  // src: GUESS (medium)
     Struct_14055f460_slot* slot = (Struct_14055f460_slot*)(*(char**)apThread + recordOffset);  // src: GUESS (medium)
     slot->unk00 = 0;
     slot->unk08 = 0x7F7FFFFF;  // FLT_MAX bit pattern
@@ -1616,7 +1616,7 @@ long long CombatBehaviorTreeNodeObject::Enter_CombatBehaviorTrackTarget(void** a
     unsigned char buffer[16];  // src: GUESS (medium)
     (void)((char*)this);
     ByteBuffer_ReserveAdvance(apThread, (Struct_14055f110*)buffer, 8);
-    unsigned int offset = ((Struct_14055f460_out*)buffer)->unk08;  // src: GUESS (medium)
+    unsigned int offset = ((Struct_14055f460_out*)buffer)->offset;  // src: GUESS (medium)
     return CombatBehaviorTrackTarget_ctor(*(unsigned long long*)apThread + offset, kFloat_Max, 0);
 }
 
@@ -1730,10 +1730,10 @@ void CombatBehaviorTreeNodeObject::Enter_WeightedRandomChildSelector(void** apTh
     (void)((long long)this);
     unsigned char out[12];  // src: GUESS (medium) query result buffer
     ByteBuffer_ReserveAdvance(apThread, (Struct_14055f110*)out, 12);
-    unsigned offset = ((Struct_14055f460_out*)out)->unk08;  // src: GUESS (medium) offset from query result
+    unsigned offset = ((Struct_14055f460_out*)out)->offset;  // src: GUESS (medium) offset from query result
     Struct_1408b0450_target* target = (Struct_1408b0450_target*)((char*)*apThread + offset);  // src: GUESS (medium) record inside self
     target->unk04 = 0;
-    target->unk08 = 0xFFFFFFFFu;
+    target->childIndex = 0xFFFFFFFFu;
     CombatBehaviorFallbackSelector_Enter((char*)*apThread + ((Struct_14055f420_apThread*)apThread)->unk120);
 }
 
@@ -1774,7 +1774,7 @@ void* CombatBehaviorTreeNodeObject::Enter_CombatBehaviorGroundAttack(void** apTh
     SKD_FN(1408b0550);
     void* slotBuf[3];  // src: GUESS (medium) receives the 0x18-byte allocation
     ByteBuffer_ReserveAdvance(apThread, (Struct_14055f110*)slotBuf, 0x18);
-    unsigned slotOffset = ((Struct_14055f460_out*)slotBuf)->unk08;  // src: GUESS (medium) offset of new slot within pool
+    unsigned slotOffset = ((Struct_14055f460_out*)slotBuf)->offset;  // src: GUESS (medium) offset of new slot within pool
     Struct_1408b0550_slot* slot = (Struct_1408b0550_slot*)((char*)*apThread + slotOffset);  // src: GUESS (medium) newly allocated slot
     ++unsigned_CombatBehaviorGroundAttack_uiActiveCount;
     slot->unk00 = 0;
@@ -1790,7 +1790,7 @@ long long CombatBehaviorTreeNodeObject::Enter_CombatBehaviorHover(void** apThrea
     void* scratch[3];  // src: GUESS (medium) (filled by sub_14055f110 with 0x18 bytes)
     // sub_14055f110 = ByteBuffer::ReserveAdvance: reserves the 0x18-byte slot into scratch
     ByteBuffer_ReserveAdvance(apThread, (Struct_14055f110*)scratch, 0x18);
-    unsigned recordOff = ((Struct_14055f460_out*)scratch)->unk08;  // src: GUESS (medium) (offset field of scratch)
+    unsigned recordOff = ((Struct_14055f460_out*)scratch)->offset;  // src: GUESS (medium) (offset field of scratch)
     Struct_140881750_block* record = (Struct_140881750_block*)((char*)*apThread + recordOff);  // src: GUESS (medium)
     ++unsigned_int_CombatBehaviorTrackedFlightAction_CombatBehaviorHover_uiActiveCount;
     record->unk00 = 0;
@@ -1869,7 +1869,7 @@ long long CombatBehaviorTreeNodeObject::Enter_CombatBehaviorPerchAttack(void** a
     SKD_FN(1408b06c0);
     unsigned char scratch[0x10];  // src: GUESS (medium) scratch record filled by sub_14055f110
     ByteBuffer_ReserveAdvance(apThread, (Struct_14055f110*)scratch, 0x20);
-    unsigned scratchOffset = ((Struct_14055f460_out*)scratch)->unk08;  // src: GUESS (medium) offset into a2's base
+    unsigned scratchOffset = ((Struct_14055f460_out*)scratch)->offset;  // src: GUESS (medium) offset into a2's base
     Struct_14089cfe0_slots* record = (Struct_14089cfe0_slots*)(*(char**)apThread + scratchOffset);  // src: GUESS (medium) 32-byte record
     record->unk00 = 0;
     record->unk10 = 0;
@@ -1994,7 +1994,7 @@ char CombatBehaviorTreeNodeObject::Enter_CombatBehaviorCastConcentrationSpell(ch
     unsigned char buf[16];  // src: GUESS (medium)
     ByteBuffer_ReserveAdvance((void**)apThread, (Struct_14055f110*)buf, 0xC);
     // buf+8 holds the reserved offset; the 9-byte record is zeroed there
-    Struct_1408b6da0_slot* slot = (Struct_1408b6da0_slot*)(*(char**)apThread + ((Struct_14055f460_out*)buf)->unk08);  // src: GUESS (medium)
+    Struct_1408b6da0_slot* slot = (Struct_1408b6da0_slot*)(*(char**)apThread + ((Struct_14055f460_out*)buf)->offset);  // src: GUESS (medium)
     slot->unk00 = 0;
     slot->unk08 = 0;
     return CombatBehaviorCastConcentrationSpell_Enter(*(char**)apThread + ((Struct_14055f420_apThread*)apThread)->unk120);
@@ -2103,7 +2103,7 @@ unsigned long long* CombatBehaviorTreeNodeObject::Enter(unsigned long long* apTh
     SKD_FN(1408c1bf0);
     unsigned char buf[16];  // src: GUESS (medium)
     ByteBuffer_ReserveAdvance((void**)apThread, (Struct_14055f110*)buf, 0x10);
-    unsigned long long offset = ((Struct_14055f460_out*)buf)->unk08;  // src: GUESS (medium)
+    unsigned long long offset = ((Struct_14055f460_out*)buf)->offset;  // src: GUESS (medium)
     Struct_1408817a0_slot* slot = (Struct_1408817a0_slot*)(offset + *apThread);  // src: GUESS (medium)
     slot->unk00 = 0;
     slot->unk08 = 0;
@@ -2238,7 +2238,7 @@ void* CombatBehaviorTreeNodeObject::Enter_CombatBehaviorSearchInvestigateDoor(vo
     void* record[3];  // src: GUESS (medium)
     ByteBuffer_ReserveAdvance((void**)apThread, (Struct_14055f110*)record, 0x18);
     // offset of the new entry, returned through record+8
-    unsigned slotOffset = ((Struct_14055f460_out*)record)->unk08;  // src: GUESS (medium)
+    unsigned slotOffset = ((Struct_14055f460_out*)record)->offset;  // src: GUESS (medium)
     Struct_1408cf3c0_entry* entry = (Struct_1408cf3c0_entry*)((char*)*(void**)apThread + slotOffset);  // src: GUESS (medium)
     entry->unk00 = 0;
     entry->unk08 = 0;
@@ -2302,7 +2302,7 @@ void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorAttackFromCover(void** ap
     (void)((void*)this);
     char outRecord[0x18];  // src: GUESS (medium) filled by sub_14055f110
     ByteBuffer_ReserveAdvance(apThread, (Struct_14055f110*)outRecord, 0x18);
-    unsigned slotOffset = ((Struct_14055f460_out*)outRecord)->unk08;  // src: GUESS (medium) offset read from out-record
+    unsigned slotOffset = ((Struct_14055f460_out*)outRecord)->offset;  // src: GUESS (medium) offset read from out-record
     Struct_1408b0550_slot* slot = (Struct_1408b0550_slot*)((char*)*apThread + slotOffset);  // src: GUESS (medium) 3-qword slot
     slot->unk00 = 0;
     slot->unk08 = 0;
@@ -2331,7 +2331,7 @@ void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorWaitBehindCover(void* apT
     Struct_14055ebd0* self = (Struct_14055ebd0*)apThread;
     unsigned char outBuf[0x18];  // src: GUESS (medium) scratch buffer filled by ReserveAdvance
     ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)outBuf, 0x18);
-    unsigned bufOffset = ((Struct_14055f460_out*)outBuf)->unk08;  // src: GUESS (medium) offset read from out struct at +8
+    unsigned bufOffset = ((Struct_14055f460_out*)outBuf)->offset;  // src: GUESS (medium) offset read from out struct at +8
     Struct_140881750_block* zeroBlock = (Struct_140881750_block*)((char*)self->buffer + bufOffset);  // src: GUESS (medium) target block to clear
     zeroBlock->unk00 = 0;
     zeroBlock->unk08 = 0;

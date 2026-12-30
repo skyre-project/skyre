@@ -6,7 +6,7 @@ namespace {
 // Struct_1412d8540_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412d8540_p {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int useCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412d8540_p) == 0xC, "Struct_1412d8540_p layout");
 }
@@ -14,8 +14,8 @@ static_assert(sizeof(Struct_1412d8540_p) == 0xC, "Struct_1412d8540_p layout");
 namespace {
 // Struct_1412d8540_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412d8540_a1 {
-    long long unk00;                    // 00
-    char* unk08;                        // 08
+    long long target;                    // 00  src: GUESS (medium)
+    char* controlBlock;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412d8540_a1) == 0x10, "Struct_1412d8540_a1 layout");
 }
@@ -28,13 +28,13 @@ extern "C" long long sub_1412d8540(Struct_1412d8540_a1* self /* src: GUESS (medi
     long long v[2];
     v[0] = 0;
     v[1] = 0;
-    Struct_1412d8540_p* p = (Struct_1412d8540_p*)self->unk08;
+    Struct_1412d8540_p* p = (Struct_1412d8540_p*)self->controlBlock;
     if (p) {
-        _InterlockedIncrement((volatile long*)&p->unk08);
-        p = (Struct_1412d8540_p*)self->unk08;
+        _InterlockedIncrement((volatile long*)&p->useCount);
+        p = (Struct_1412d8540_p*)self->controlBlock;
     }
     long long k = *contentIdPtr;
-    v[0] = self->unk00;
+    v[0] = self->target;
     v[1] = (long long)p;
     return bnet_Mods_CreateReleaseNotesRequest_ctor(h, v, k, releaseNotes, callback);
 }

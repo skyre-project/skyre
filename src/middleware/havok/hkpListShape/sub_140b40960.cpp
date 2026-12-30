@@ -7,7 +7,7 @@ namespace {
 // Struct_140b40960_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b40960_base {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int shapeSize;  // 0C  src: GUESS (medium)
 };
 }
 
@@ -15,8 +15,8 @@ namespace {
 // Struct_140b40960_data: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b40960_data {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int shapeSize;                          // 0C  src: GUESS (medium)
+    int childCount;                          // 10  src: GUESS (medium)
 };
 }
 
@@ -35,9 +35,9 @@ extern "C" int sub_140b40960(hkpListShape* self /* src: GUESS (medium) */, unsig
             char* base = (char*)self->childInfo.data;
             void* obj = *(void**)(base + offset);
             int res = (*(int(__fastcall**)(void*, unsigned char*, int))(*(char**)obj + 0x30))(obj, flags, 0x100);
-            ((Struct_140b40960_base*)((char*)base + offset))->unk0C = res;
-            ((Struct_140b40960_data*)((char*)self->childInfo.data + offset))->unk10 = self->childInfo.size;
-            if (((Struct_140b40960_data*)((char*)self->childInfo.data + offset))->unk0C == -1) {
+            ((Struct_140b40960_base*)((char*)base + offset))->shapeSize = res;
+            ((Struct_140b40960_data*)((char*)self->childInfo.data + offset))->childCount = self->childInfo.size;
+            if (((Struct_140b40960_data*)((char*)self->childInfo.data + offset))->shapeSize == -1) {
                 return -1;
             }
             ++i;

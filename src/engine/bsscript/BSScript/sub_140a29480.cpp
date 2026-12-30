@@ -25,7 +25,7 @@ namespace {
 // Struct_140a29480_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a29480_p {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a29480_p) == 0x10, "Struct_140a29480_p layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_140a29480_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a29480_handle {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a29480_handle) == 0x10, "Struct_140a29480_handle layout");
 }
@@ -131,15 +131,15 @@ extern "C" unsigned long long* sub_140a29480(unsigned long long* out /* src: GUE
     RecHolder rec;  // src: GUESS (medium)
     BSScript__IObjectHandlePolicy* store = (BSScript__IObjectHandlePolicy*)((BSScript__IVirtualMachine*)iface)->GetObjectHandlePolicy1();  // src: GUESS (low)
     void* formKey = (void*)store->GetHandleForObject(0x3D, key);  // src: GUESS (low)
-    if (!((BSScript__IVirtualMachine*)iface)->FindBoundObject((uint64_t)formKey, (const char*)(handle->unk08), &rec.p)) {
-        if (((BSScript__IVirtualMachine*)iface)->CreateObject2(&handle->unk08, &rec.p)) {
+    if (!((BSScript__IVirtualMachine*)iface)->FindBoundObject((uint64_t)formKey, (const char*)(handle->name), &rec.p)) {
+        if (((BSScript__IVirtualMachine*)iface)->CreateObject2(&handle->name, &rec.p)) {
             if (!rec.p)
                 return out;  // src: GUESS (low)
             BSScript__IObjectHandlePolicy* store2 = (BSScript__IObjectHandlePolicy*)((BSScript__IVirtualMachine*)iface)->GetObjectHandlePolicy1();  // src: GUESS (low)
             unsigned int flags = 0;  // src: GUESS (low)
             {
                 RefPtr refHolder2;  // src: GUESS (low)
-                RefObj* refOld = (RefObj*)((Struct_140a29480_p*)rec.p)->unk08;  // src: GUESS (low)
+                RefObj* refOld = (RefObj*)((Struct_140a29480_p*)rec.p)->typeInfo;  // src: GUESS (low)
                 RefObj* refNew = nullptr;  // src: GUESS (low)
                 if (refOld) {
                     refNew = refOld;

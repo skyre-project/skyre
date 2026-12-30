@@ -9,7 +9,7 @@ namespace {
 // Struct_14080db00_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14080db00_tlsBlock {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_14080db00_tlsBlock) == 0x2A10, "Struct_14080db00_tlsBlock layout");
@@ -31,7 +31,7 @@ unsigned CombatMeleeAimController::GetObjectType_14080db00() {
         // Per-thread block for this TLS slot; holds the thread's cached init state.
         Struct_14080db00_tlsBlock* tlsBlock = (Struct_14080db00_tlsBlock*)*(char**)(tlsBase + (unsigned __int64)g_tls_index * 8);  // src: GUESS (medium)
         // Fast path: the per-thread counter has already reached the shared guard value, so the cached id is valid.
-        if (CombatMeleeAimController_GetObjectType_0db00_guard <= tlsBlock->unk2A08)
+        if (CombatMeleeAimController_GetObjectType_0db00_guard <= tlsBlock->initThreadEpoch)
             return CombatMeleeAimController_GetObjectType_0db00_static_int;
         crt_Init_thread_header(&CombatMeleeAimController_GetObjectType_0db00_guard);
         if (CombatMeleeAimController_GetObjectType_0db00_guard != -1)

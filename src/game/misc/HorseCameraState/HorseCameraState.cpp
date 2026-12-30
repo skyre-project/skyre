@@ -31,7 +31,7 @@ namespace {
 // Struct_1408f7010_refObjCopy: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408f7010_refObjCopy {
     unsigned char _pad_0[0x1F8];
-    char* unk1F8;  // 1F8
+    char* horseCameraInfo;  // 1F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408f7010_refObjCopy) == 0x200, "Struct_1408f7010_refObjCopy layout");
 }
@@ -46,9 +46,9 @@ namespace {
 // Struct_1408f7010_refProcess: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408f7010_refProcess {
     unsigned char _pad_0[0x180];
-    unsigned int unk180;                // 180
-    unsigned int unk184;                // 184
-    unsigned int unk188;                // 188
+    unsigned int cameraOffsetX;                // 180  src: GUESS (medium)
+    unsigned int cameraOffsetY;                // 184  src: GUESS (medium)
+    unsigned int cameraOffsetZ;                // 188  src: GUESS (medium)
     unsigned char _pad_18C[0x4];
 };
 static_assert(sizeof(Struct_1408f7010_refProcess) == 0x190, "Struct_1408f7010_refProcess layout");
@@ -58,9 +58,9 @@ namespace {
 // Struct_1408f7110_horseData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408f7110_horseData {
     unsigned char _pad_0[0x180];
-    int unk180;                         // 180
-    int unk184;                         // 184
-    int unk188;                         // 188
+    int cameraOffsetX;                         // 180  src: GUESS (medium)
+    int cameraOffsetY;                         // 184  src: GUESS (medium)
+    int cameraOffsetZ;                         // 188  src: GUESS (medium)
     unsigned char _pad_18C[0x4];
 };
 static_assert(sizeof(Struct_1408f7110_horseData) == 0x190, "Struct_1408f7110_horseData layout");
@@ -322,11 +322,11 @@ void HorseCameraState::ProcessWeaponDrawnChange(bool drawn /* src: COMMONLIB (vt
     Struct_1408f7010_refObjCopy* refObjCopy = (Struct_1408f7010_refObjCopy*)refObj;  // src: GUESS (medium)
     Struct_1408f7010_refProcess* refProcess = 0;  // src: GUESS (low)
     if (refObjCopy)
-        refProcess = (Struct_1408f7010_refProcess*)refObjCopy->unk1F8;
+        refProcess = (Struct_1408f7010_refProcess*)refObjCopy->horseCameraInfo;
     if (refObjCopy && refProcess) {
-        *(unsigned int*)&this->posOffsetExpected.x = refProcess->unk180;
-        *(unsigned int*)&this->posOffsetExpected.y = refProcess->unk184;
-        *(unsigned int*)&this->posOffsetExpected.z = refProcess->unk188;
+        *(unsigned int*)&this->posOffsetExpected.x = refProcess->cameraOffsetX;
+        *(unsigned int*)&this->posOffsetExpected.y = refProcess->cameraOffsetY;
+        *(unsigned int*)&this->posOffsetExpected.z = refProcess->cameraOffsetZ;
     } else {
         this->posOffsetExpected.x = fOverShoulderHorsePosX_Camera;
         this->posOffsetExpected.y = fOverShoulderHorseAddY_Camera;
@@ -342,12 +342,12 @@ unsigned long long HorseCameraState::Init() {
         BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->horseRefHandle, (char**)&smartPtr);
         Struct_1408f7010_refObjCopy* horseRef = (Struct_1408f7010_refObjCopy*)smartPtr;  // src: GUESS (medium) resolved horse reference
         if (horseRef) {
-            Struct_1408f7110_horseData* horseData = (Struct_1408f7110_horseData*)horseRef->unk1F8;  // src: GUESS (low) horse reference data block
+            Struct_1408f7110_horseData* horseData = (Struct_1408f7110_horseData*)horseRef->horseCameraInfo;  // src: GUESS (low) horse reference data block
             if (horseData) {
                 // copy the horse's position block into the actual offset
-                *(int*)&this->posOffsetActual.x = horseData->unk180;
-                *(int*)&this->posOffsetActual.y = horseData->unk184;
-                *(int*)&this->posOffsetActual.z = horseData->unk188;
+                *(int*)&this->posOffsetActual.x = horseData->cameraOffsetX;
+                *(int*)&this->posOffsetActual.y = horseData->cameraOffsetY;
+                *(int*)&this->posOffsetActual.z = horseData->cameraOffsetZ;
                 goto join;
             }
         }

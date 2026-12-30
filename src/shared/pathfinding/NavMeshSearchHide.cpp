@@ -16,8 +16,8 @@ namespace {
 // Struct_1404ee290_tri: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ee290_tri {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x2];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned char unk0E;                // 0E
+    unsigned char flags[0x2];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char coverFlags;                // 0E  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404ee290_tri) == 0xF, "Struct_1404ee290_tri layout");
 }
@@ -31,7 +31,7 @@ struct Struct_1404ee290_ctx {
     unsigned char _pad_0[0x98];
     void* plane;  // 98  src: GUESS (low)
     unsigned char _pad_A0[0x90];
-    float unk130;  // 130
+    float minDistance;  // 130  src: GUESS (medium)
     unsigned char _pad_134[0x4];
 };
 static_assert(sizeof(Struct_1404ee290_ctx) == 0x138, "Struct_1404ee290_ctx layout");
@@ -231,7 +231,7 @@ bool NavMeshSearchHide::IsGoalNode(char* apNode /* name src: FO4_PDB */) {
     BSNavmesh* mesh = node->target;  // src: GUESS (medium) mesh the entry points into
     Struct_1404ee290_tri* tri = (Struct_1404ee290_tri*)((char*)mesh->triangles.data + ((uintptr_t)node->navTriangleIndex << 4));  // src: GUESS (medium) triangle record
 
-    if ((*(uint32_t*)tri->unk0C & 0x0FBE0000U) == 0)
+    if ((*(uint32_t*)tri->flags & 0x0FBE0000U) == 0)
         return false;
 
     float pos[4];  // src: GUESS (medium) query point copy for plane test
@@ -248,7 +248,7 @@ bool NavMeshSearchHide::IsGoalNode(char* apNode /* name src: FO4_PDB */) {
 
     float dist2 = dy * dy + dx * dx;  // src: GUESS (medium) squared 2D distance
     float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dist2)));  // src: GUESS (medium) 2D distance to reference point
-    if (dist < ctx->unk130)
+    if (dist < ctx->minDistance)
         return false;
 
     uint16_t cornerB = ((uint16_t*)tri)[1];  // src: GUESS (medium) second triangle vertex index
@@ -263,8 +263,8 @@ bool NavMeshSearchHide::IsGoalNode(char* apNode /* name src: FO4_PDB */) {
     BSNavmeshMath_Get2DBaryCentricCoord_f8c70(verts + 12ULL * cornerA, verts + 12ULL * cornerB, verts + 12ULL * cornerC, ref_pt, &out);
 
     float ox = *(float*)&out.xy;  // src: GUESS (medium) x component of projection
-    if (ox >= 0.0f || (((*(uint32_t*)tri->unk0C >> 22) & 0xFU) == 0)) {
-        if (out.z >= 0.0f || ((tri->unk0E & 0xFU) == 0))
+    if (ox >= 0.0f || (((*(uint32_t*)tri->flags >> 22) & 0xFU) == 0)) {
+        if (out.z >= 0.0f || ((tri->coverFlags & 0xFU) == 0))
             return false;
     }
 

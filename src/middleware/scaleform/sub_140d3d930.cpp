@@ -20,8 +20,8 @@ struct Struct_140d3d930_a1 {
     unsigned char _pad_14[0x8];
     unsigned int color2;  // 1C
     unsigned char _pad_20[0x8];
-    unsigned int unk28;                 // 28
-    unsigned char unk2C[0x4];           // 2C  src: SHAPE (embedded object: address only)
+    unsigned int strength;                 // 28  src: GUESS (low)
+    unsigned char colorTransform[0x4];           // 2C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3d930_a1) == 0x30, "Struct_140d3d930_a1 layout");
 }
@@ -33,7 +33,7 @@ extern "C" char* sub_140d3d930(Struct_140d3d930_a1* colorXform /* src: GUESS (me
     colorXform->offsetX = 0x40A00000u;
     *(unsigned long long*)((Struct_140d3d930_a1_2*)colorXform)->unk14 = 1ULL;
     colorXform->color2 = 0;
-    colorXform->unk28 = 0x3F800000u;
-    GRenderer_Cxform_ctor((char*)&colorXform->unk2C);
+    colorXform->strength = 0x3F800000u;
+    GRenderer_Cxform_ctor((char*)&colorXform->colorTransform);
     return (char*)colorXform;
 }

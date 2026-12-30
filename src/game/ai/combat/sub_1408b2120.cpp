@@ -7,10 +7,10 @@ namespace {
 // Struct_1408b2120_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b2120_self {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long thread;                    // 08  src: GUESS (low)
     unsigned char unk10[0x4];           // 10  src: SHAPE (embedded object: address only)
     unsigned char unk14[0x4];           // 14  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char timer[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b2120_self) == 0x20, "Struct_1408b2120_self layout");
 }
@@ -21,6 +21,6 @@ extern "C" long long sub_1408b2120(Struct_1408b2120_self* self /* src: GUESS (me
     // Reads two u32 fields, then the sub-object at +0x18, then tail-calls with the qword at +0x8.
     stream->SaveDataEndian(&self->unk10, 4u);
     stream->SaveDataEndian(&self->unk14, 4u);
-    AITimer_SaveGame(&self->unk18, stream);
-    return CombatBehaviorThread_Save(stream, self->unk08);
+    AITimer_SaveGame(&self->timer, stream);
+    return CombatBehaviorThread_Save(stream, self->thread);
 }

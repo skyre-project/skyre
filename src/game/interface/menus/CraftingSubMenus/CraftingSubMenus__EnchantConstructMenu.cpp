@@ -61,7 +61,7 @@ namespace {
 // Struct_14091d550_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14091d550_self {
     unsigned char _pad_0[0x1B8];
-    unsigned char unk1B8[0x8];  // 1B8  src: SHAPE (embedded object: address only)
+    unsigned char effectItems[0x8];  // 1B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14091d550_self) == 0x1C0, "Struct_14091d550_self layout");
 }
@@ -70,9 +70,9 @@ namespace {
 // Struct_140923350_msgBox: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140923350_msgBox {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int warningType;  // 38  src: GUESS (low) (field of MessageBoxData)
     unsigned char _pad_3C[0xC];
-    unsigned int unk48;  // 48
+    unsigned int menuDepth;  // 48  src: GUESS (low) (field of MessageBoxData)
 };
 static_assert(sizeof(Struct_140923350_msgBox) == 0x4C, "Struct_140923350_msgBox layout");
 }
@@ -90,7 +90,7 @@ namespace {
 // Struct_140928890_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140928890_this {
     unsigned char _pad_0[0x1E0];
-    void* unk1E0;  // 1E0
+    void* previewForm;  // 1E0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140928890_this) == 0x1E8, "Struct_140928890_this layout");
 }
@@ -99,7 +99,7 @@ namespace {
 // Struct_14091d550_held170: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14091d550_held170 {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14091d550_held170) == 0x10, "Struct_14091d550_held170 layout");
@@ -109,7 +109,7 @@ namespace {
 // Struct_14091d550_held178: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14091d550_held178 {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14091d550_held178) == 0x10, "Struct_14091d550_held178 layout");
@@ -136,7 +136,7 @@ namespace {
 // Struct_140928890_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140928890_entry {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C;  // 0C
+    unsigned char flags;  // 0C  src: GUESS (medium)
     unsigned char _pad_D[0x3];
 };
 static_assert(sizeof(Struct_140928890_entry) == 0x10, "Struct_140928890_entry layout");
@@ -534,19 +534,19 @@ void* CraftingSubMenus__EnchantConstructMenu::Destruct_14091d550(char flags /* s
     CraftingSubMenus_EnchantConstructMenu_SetItemPreview(menu, 0);  // src: GUESS (low)
     *(void**)&self->createEffectFunctor = CraftingSubMenus_EnchantConstructMenu_CreateEffectFunctor_vftable;
     CraftingSubMenus_EnchantConstructMenu_CreateEffectFunctor_Reset(&self->createEffectFunctor);
-    BSTArray_EffectItem_BSTArrayHeapAllocator_dtor(((Struct_14091d550_self*)self)->unk1B8);
+    BSTArray_EffectItem_BSTArrayHeapAllocator_dtor(((Struct_14091d550_self*)self)->effectItems);
     *(void**)&self->createEffectFunctor = MagicItemTraversalFunctor_vftable;
     ReleaseRefCountedArray_1ba70(&self->selected.effects);
     {
         // refcounted member at +0x178: release on last reference
         Struct_14091d550_held178* held178 = (Struct_14091d550_held178*)self->selected.soulGem;  // src: GUESS (low)
-        if (held178 && _InterlockedExchangeAdd((volatile long*)&held178->unk08, -1) == 1)
+        if (held178 && _InterlockedExchangeAdd((volatile long*)&held178->refCount, -1) == 1)
             ((PolymorphicObject*)held178)->DeletingDtor(1);
     }
     {
         // refcounted member at +0x170: release on last reference
         Struct_14091d550_held170* held170 = (Struct_14091d550_held170*)self->selected.item;  // src: GUESS (low)
-        if (held170 && _InterlockedExchangeAdd((volatile long*)&held170->unk08, -1) == 1)
+        if (held170 && _InterlockedExchangeAdd((volatile long*)&held170->refCount, -1) == 1)
             ((PolymorphicObject*)held170)->DeletingDtor(1);
     }
     if ((unsigned char)(self->inventoryLists.type >> 6) & 1) {
@@ -615,8 +615,8 @@ bool CraftingSubMenus__EnchantConstructMenu::ProcessUserEvent(void* userEvent__p
         BSTArray_AppendStringSlot(&(*(long long*)&((MessageBoxData*)msgBox)->buttonText.data), sNo);
         ExitCallback* exitCb = new ExitCallback((char*)this);  // src: GUESS (medium)
         BSTSmartPointer_IMessageBoxCallback_assign(&(*(void**)&((MessageBoxData*)msgBox)->callback), exitCb);
-        msgBox->unk38 = 0x19;
-        msgBox->unk48 = 4;
+        msgBox->warningType = 0x19;
+        msgBox->menuDepth = 4;
         MessageBoxMenu_QueueMessage((long long)msgBox);
         this->exiting = true;
         return true;
@@ -631,8 +631,8 @@ bool CraftingSubMenus__EnchantConstructMenu::ProcessUserEvent(void* userEvent__p
             BSTArray_AppendStringSlot(&(*(long long*)&((MessageBoxData*)msgBox)->buttonText.data), sNo);
             CraftCallback* craftCb = new CraftCallback((char*)this);  // src: GUESS (medium)
             BSTSmartPointer_IMessageBoxCallback_assign(&(*(void**)&((MessageBoxData*)msgBox)->callback), craftCb);
-            msgBox->unk38 = 0x19;
-            msgBox->unk48 = 4;
+            msgBox->warningType = 0x19;
+            msgBox->menuDepth = 4;
             MessageBoxMenu_QueueMessage((long long)msgBox);
             return true;
         }
@@ -791,8 +791,8 @@ unsigned char CraftingSubMenus__EnchantConstructMenu::UpdateInterface() {
         unsigned index = this->highlightIndex;  // src: GUESS (medium)
         if (index < this->listEntries.size &&
             *(char*)(((char**)this->listEntries.data)[(size_t)index] + 0x10) &&
-            ((Struct_140928890_this*)this)->unk1E0) {
-            CraftingSubMenu_SetItemInfo_Form(this, ((Struct_140928890_this*)this)->unk1E0);
+            ((Struct_140928890_this*)this)->previewForm) {
+            CraftingSubMenu_SetItemInfo_Form(this, ((Struct_140928890_this*)this)->previewForm);
             goto L18;
         }
     }
@@ -818,7 +818,7 @@ L18:
         } else {
             Struct_140928890_entry* entry = (Struct_140928890_entry*)((void**)this->listEntries.data)[(size_t)index3];  // src: GUESS (low)
             iconA = sLearn;
-            if ((entry->unk0C & 0xA) == 0)
+            if ((entry->flags & 0xA) == 0)
                 iconA = sSelect;
         }
         {

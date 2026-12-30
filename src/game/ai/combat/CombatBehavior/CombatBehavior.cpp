@@ -134,7 +134,7 @@ namespace {
 // Struct_14086d870_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086d870_v6 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* children;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14086d870_v6) == 0x20, "Struct_14086d870_v6 layout");
 }
@@ -142,7 +142,7 @@ namespace {
 // Struct_14086d870_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086d870_threadBlock {
     unsigned char _pad_0[0x6A0];
-    Struct_14086d870_unk6A0* unk6A0;  // 6A0
+    Struct_14086d870_unk6A0* currentThread;  // 6A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14086d870_threadBlock) == 0x6A8, "Struct_14086d870_threadBlock layout");
 }
@@ -204,10 +204,10 @@ long long CombatBehavior::StartChildThread(Struct_14086d870* context /* src: GUE
     (void)unused;
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     Struct_14086d870_threadBlock* threadBlock = (Struct_14086d870_threadBlock*)tls[g_tls_index];  // src: GUESS (medium)
-    Struct_14086d870_v6* oldNode = (threadBlock->unk6A0)->unk138;  // src: GUESS (low)
+    Struct_14086d870_v6* oldNode = (threadBlock->currentThread)->unk138;  // src: GUESS (low)
     // Clear the context's counter before wiring it to the shared table.
     context->status = 0;
-    CombatBehaviorThread_SetCurrentNode(context, ((char**)oldNode->unk18)[index]);
+    CombatBehaviorThread_SetCurrentNode(context, ((char**)oldNode->children)[index]);
     *(char**)&context->previousNode = (char*)oldNode;
     // Tail step: InsertNodeAfterCurrent (sub_14086def0) on the child stored at +0x158.
     if (flag)

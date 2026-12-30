@@ -18,8 +18,8 @@ namespace {
 struct Struct_1402ef9e0_actorLink {
     void* unk00;  // 00
     unsigned char _pad_8[0xB8];
-    unsigned char unkC0[0x38];          // C0
-    void* unkF8;                        // F8
+    unsigned char actorState[0x38];          // C0  src: GUESS (medium)
+    void* currentProcess;                        // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_1402ef9e0_actorLink) == 0x100, "Struct_1402ef9e0_actorLink layout");
 }
@@ -88,7 +88,7 @@ void TESObjectREFR::AttachTorch(TESObjectLIGH* arg /* src: GUESS (low) */, unsig
     // actorLink is this when the form type is 0x3e (re-link case)
     Struct_1402ef9e0_actorLink* actorLink = 0;  // src: GUESS (medium)
     if (this->formType == 0x3e) actorLink = (Struct_1402ef9e0_actorLink*)this;
-    if (!(actorLink && ActorState_DoGetMoveModeBits(&actorLink->unkC0, 0x400))) {
+    if (!(actorLink && ActorState_DoGetMoveModeBits(&actorLink->actorState, 0x400))) {
         if (((char*)this) == TESObjectREFR_pPlayerRefr) {
             // player: refresh holder via vfunc 0x3f0 before and after the first update
             volatile long** holder = (volatile long**)this->GetBiped1(true);  // src: GUESS (medium)
@@ -108,7 +108,7 @@ void TESObjectREFR::AttachTorch(TESObjectLIGH* arg /* src: GUESS (low) */, unsig
         }
         if (h.p) BipedAnim_AttachBipedTorch((void*)h.p, arg, flag);
         if (actorLink) {
-            AIProcess_StartTorchSound(actorLink->unkF8, actorLink);
+            AIProcess_StartTorchSound(actorLink->currentProcess, actorLink);
             BSFadeNode* refRoot = 0;  // src: GUESS (medium)
             if (((char*)this) == bsa44_tls5f8) {
                 refRoot = (BSFadeNode*)bsa44_tls5f0;

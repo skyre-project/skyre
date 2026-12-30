@@ -14,7 +14,7 @@ namespace {
 // Struct_1409d1ed0_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409d1ed0_handle {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeName;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409d1ed0_handle) == 0x10, "Struct_1409d1ed0_handle layout");
 }
@@ -116,8 +116,8 @@ extern "C" unsigned long long* sub_1409d1ed0(unsigned long long* result /* src: 
 
     void* resolver = context->GetObjectHandlePolicy1();  // src: GUESS (low)
     void* keyObj = (*(void* (**)(void*, unsigned, long long))(*(char**)resolver + 0x20))(resolver, 0x68, key);  // src: GUESS (low)
-    if (!context->FindBoundObject((uint64_t)keyObj, (const char*)(handle->unk08), &rec) &&
-        context->CreateObject2(&handle->unk08, &rec)) {
+    if (!context->FindBoundObject((uint64_t)keyObj, (const char*)(handle->typeName), &rec) &&
+        context->CreateObject2(&handle->typeName, &rec)) {
         if (rec) {
             void** subCtx = (void**)context->GetObjectHandlePolicy1();  // src: GUESS (low)
             unsigned flags = 0;  // src: GUESS (low)

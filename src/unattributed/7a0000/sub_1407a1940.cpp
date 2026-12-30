@@ -7,8 +7,8 @@ namespace {
 // Struct_1407a1940_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a1940_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
-    int unk20;                          // 20
+    unsigned char entries[0x18];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int count;                          // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a1940_self) == 0x24, "Struct_1407a1940_self layout");
 }
@@ -19,11 +19,11 @@ extern "C" void* sub_1407a1940(int* rec /* src: GUESS (medium) */) {
     try {
         int header = *rec;  // src: GUESS (low)  sign bit selects inline vs heap storage
         Struct_1407a1940_self* self = (Struct_1407a1940_self*)rec;
-        void** elems = (void**)&self->unk08;  // src: GUESS (medium)
-        void* base = &self->unk08;  // src: GUESS (medium)
+        void** elems = (void**)&self->entries;  // src: GUESS (medium)
+        void* base = &self->entries;  // src: GUESS (medium)
         if (header >= 0)
             base = *(void**)elems;
-        int* count = &self->unk20;  // src: GUESS (medium)
+        int* count = &self->count;  // src: GUESS (medium)
         if (base) {
             if (header >= 0)
                 elems = (void**)*elems;

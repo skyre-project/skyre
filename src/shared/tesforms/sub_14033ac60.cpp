@@ -11,9 +11,9 @@ namespace {
 // Struct_14033ac60_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14033ac60_threadData {
     unsigned char _pad_0[0x600];
-    char unk600;  // 600
+    char isLogEnabled;  // 600  src: GUESS (medium)
     unsigned char _pad_601[0x1F];
-    void* unk620;  // 620
+    void* conditionQuest;  // 620  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14033ac60_threadData) == 0x628, "Struct_14033ac60_threadData layout");
 }
@@ -32,12 +32,12 @@ extern "C" char sub_14033ac60(TESObjectREFR* self /* src: GUESS (high) unused */
     Struct_14033ac60_threadData* threadData = (Struct_14033ac60_threadData*)tlsBlocks[tlsSlot];  // src: GUESS (medium)
     BGSLocation* calleeResult = 0;  // src: GUESS (medium)
     *((unsigned long long*)outBits) = 0;
-    if (threadData->unk620)
-        calleeResult = TESQuest_GetAliasedLoc((TESQuest*)threadData->unk620, key);
+    if (threadData->conditionQuest)
+        calleeResult = TESQuest_GetAliasedLoc((TESQuest*)threadData->conditionQuest, key);
     if (calleeResult == expected)
         *((unsigned long long*)outBits) = 0x3FF0000000000000ULL;  // IEEE-754 bit pattern of 1.0
     // trace log is gated by a flag in the thread data
-    if (threadData->unk600)
+    if (threadData->isLogEnabled)
         ConsoleLog_PrintLine(g_pConsoleLog, str_LocAliasIsLocationF, *(double*)outBits);
     return 1;
 }

@@ -8,8 +8,8 @@ namespace {
 // Struct_140e81210_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e81210_a1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long pageCount;           // 08  src: GUESS (medium)
+    unsigned long long pageCapacity;           // 10  src: GUESS (medium)
     unsigned long long buffer;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e81210_a1) == 0x20, "Struct_140e81210_a1 layout");
@@ -18,7 +18,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140e81210(Struct_140e81210_a1* self, unsigned long long page /* src: GUESS (low) */) {
-    unsigned long long unk10 = self->unk10;
+    unsigned long long unk10 = self->pageCapacity;
     int statId;
     void* unk18;
     if (page >= unk10) {
@@ -30,11 +30,11 @@ extern "C" void* sub_140e81210(Struct_140e81210_a1* self, unsigned long long pag
             unk18 = GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x200, &statId);
         }
         self->buffer = (unsigned long long)unk18;
-        self->unk10 += 0x40;
+        self->pageCapacity += 0x40;
     }
     statId = 0x105;
     void* result = GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x200, &statId);
     ((void**)self->buffer)[page] = result;
-    ++self->unk08;
+    ++self->pageCount;
     return result;
 }

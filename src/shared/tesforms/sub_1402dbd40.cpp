@@ -8,7 +8,7 @@ namespace {
 // Struct_1402dbd40_baseForm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402dbd40_baseForm {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402dbd40_baseForm) == 0x1B, "Struct_1402dbd40_baseForm layout");
 }
@@ -17,9 +17,9 @@ namespace {
 // Struct_1402dbd40_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402dbd40_refObj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0x14];
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* baseForm;                        // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402dbd40_refObj) == 0x48, "Struct_1402dbd40_refObj layout");
@@ -112,12 +112,12 @@ extern "C" int sub_1402dbd40(Table* table /* src: GUESS (medium) */, Visitor** v
             if (refObj) {
                 Struct_1402dbd40_baseForm* baseForm = (Struct_1402dbd40_baseForm*)refObj->baseForm;  // src: GUESS (medium) (base form of the object)
                 if (baseForm) {
-                    if (!*visitor->checkFlag || ((refObj->unk10 >> 5) & 1) == 0) {
-                        if (baseForm->unk1A == *visitor->formType) {
+                    if (!*visitor->checkFlag || ((refObj->formFlags >> 5) & 1) == 0) {
+                        if (baseForm->formType == *visitor->formType) {
                             Struct_1402dbd40_outPtr* outPtr = (Struct_1402dbd40_outPtr*)visitor->outPtr;  // src: GUESS (medium) (destination slot)
                             char* oldRef = (char*)outPtr->ref;  // src: GUESS (medium) (previously stored ref)
                             if (oldRef != (char*)refObj) {
-                                _InterlockedIncrement((volatile long*)&refObj->unk28);
+                                _InterlockedIncrement((volatile long*)&refObj->refCount);
                                 *(char**)&outPtr->ref = (char*)refObj;
                                 if (oldRef) {
                                     ReleaseRef(oldRef);

@@ -17,7 +17,7 @@ struct Opaque_1406dd900_elemPtr;
 namespace {
 // Struct_1406dd900_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406dd900_container {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -35,13 +35,13 @@ extern "C" long long sub_1406dd900(Struct_1406dd900_container* arr /* src: GUESS
     Struct_1406dd900_cur* cur;  // src: GUESS (high) — iterator over 0x18-byte elements
     unsigned count;  // src: GUESS (high) — element count at container+0x10
     if (container->count)
-        cur = (Struct_1406dd900_cur*)arr->unk00;
+        cur = (Struct_1406dd900_cur*)arr->entries;
     else
         cur = 0;
     char* data;  // src: GUESS (medium) — array base pointer
     for (;;) {
         count = container->count;
-        data = (char*)arr->unk00;
+        data = (char*)arr->entries;
         char* endElem = count ? data + 0x18 * count : 0;  // src: GUESS (high) — one past the last element
         if ((char*)cur == endElem)
             break;
@@ -56,7 +56,7 @@ extern "C" long long sub_1406dd900(Struct_1406dd900_container* arr /* src: GUESS
         BSTArrayHeapAllocator_Deallocate(arr);
         container->count = 0;
     }
-    data = (char*)arr->unk00;
+    data = (char*)arr->entries;
     if (data) {
         BSTArrayHeapAllocator_Deallocate(arr);
         container->count = 0;

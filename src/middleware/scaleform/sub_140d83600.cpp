@@ -7,8 +7,8 @@ namespace {
 // Struct_140d83600_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d83600_v1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x28];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char mutex[0x28];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char waitCondition[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d83600_v1) == 0x40, "Struct_140d83600_v1 layout");
 }
@@ -20,10 +20,10 @@ extern "C" void sub_140d83600(GFxMovieDataDef__LoadTaskData* self) {
     typedef void (*Fn3)(char*, char*, int);
     if (*(int32_t*)&self->LoadState <= 1) {
         Struct_140d83600_v1* frameUpdate = (Struct_140d83600_v1*)(*(void**)&self->pFrameUpdate);
-        GMutex_Lock((char*)&frameUpdate->unk10);
+        GMutex_Lock((char*)&frameUpdate->mutex);
         while (!((char*)frameUpdate)[0x40]) {
-            ((Fn3)GWaitCondition_Wait)((char*)&frameUpdate->unk38, (char*)&frameUpdate->unk10, -1);
+            ((Fn3)GWaitCondition_Wait)((char*)&frameUpdate->waitCondition, (char*)&frameUpdate->mutex, -1);
         }
-        GMutex_Unlock((char*)&frameUpdate->unk10);
+        GMutex_Unlock((char*)&frameUpdate->mutex);
     }
 }

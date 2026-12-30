@@ -9,7 +9,7 @@ namespace {
 struct Struct_141437410_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x21FB0];
-    unsigned char unk21FB8[0x8];  // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned char jsonWriter[0x8];  // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141437410_a1) == 0x21FC0, "Struct_141437410_a1 layout");
 }
@@ -50,12 +50,12 @@ extern "C" void* sub_141437410(Struct_141437410_a1* self, void** session /* src:
     sub_1413d70d0((char*)self, (unsigned long long)externalKey);
     void* sessionKey = bnet_UserRegistry_FindKey(*session);
     sub_1413d70c0((char*)self, (unsigned long long)sessionKey);
-    JsonWriter_BeginObject((char*)&self->unk21FB8);
+    JsonWriter_BeginObject((char*)&self->jsonWriter);
     void* text = bnet_User_GetText_Locked_05590(*gameSession);
-    JsonWriter_WriteTextMember(&self->unk21FB8, "selected_token", text);
+    JsonWriter_WriteTextMember(&self->jsonWriter, "selected_token", text);
     void* rejectedToken = bnet_User_GetText_Locked_05590(*otherSession);
-    JsonWriter_WriteTextMember(&self->unk21FB8, "rejected_token", rejectedToken);
-    JsonWriter_EndObject((Q*)&self->unk21FB8);
+    JsonWriter_WriteTextMember(&self->jsonWriter, "rejected_token", rejectedToken);
+    JsonWriter_EndObject((Q*)&self->jsonWriter);
     release_ref(session);
     release_ref(gameSession);
     release_ref(otherSession);

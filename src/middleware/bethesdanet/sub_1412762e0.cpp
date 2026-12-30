@@ -7,7 +7,7 @@ namespace {
 // Struct_1412762e0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412762e0_holder {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int entryCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412762e0_holder) == 0x14, "Struct_1412762e0_holder layout");
 }
@@ -16,8 +16,8 @@ namespace {
 // Struct_1412762e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412762e0_self {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x10];         // 150  src: SHAPE (embedded object: address only)
-    unsigned int unk160;                // 160
+    unsigned char contentEntries[0x10];         // 150  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int entryCount;                // 160  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412762e0_self) == 0x164, "Struct_1412762e0_self layout");
 }
@@ -27,10 +27,10 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 
 extern "C" void sub_1412762e0(Struct_1412762e0_self* self) {
-    Struct_1412762e0_holder* holder = (Struct_1412762e0_holder*)&self->unk150;
+    Struct_1412762e0_holder* holder = (Struct_1412762e0_holder*)&self->contentEntries;
     char* arr = (char*)*(void**)holder;
     if (arr) {
-        size_t n = self->unk160;
+        size_t n = self->entryCount;
         if (n) {
             do {
                 FreeBlockAndNull((void**)(arr + 0x30));
@@ -40,6 +40,6 @@ extern "C" void sub_1412762e0(Struct_1412762e0_self* self) {
             } while (n);
         }
         BSTArrayHeapAllocator_Deallocate((void**)holder);
-        holder->unk10 = 0;
+        holder->entryCount = 0;
     }
 }

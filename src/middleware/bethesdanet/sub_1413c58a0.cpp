@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1413c58a0_messages) == 0x2C8, "Struct_1413c58a0_mess
 // Struct_1413c58a0_owner: the object passed in; src: SHAPE (a view, class not known)
 struct Struct_1413c58a0_owner {
     unsigned char _pad_0[0x23028];
-    Struct_1413c58a0_messages* unk23028;  // 23028
+    Struct_1413c58a0_messages* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413c58a0_owner) == 0x23030, "Struct_1413c58a0_owner layout");
 }
@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_1413c58a0_owner) == 0x23030, "Struct_1413c58a0_owner
 extern "C" void FixedString_Append_28a50(Struct_1413c58a0_string* self, const char* text);  // 141328a50
 
 extern "C" void sub_1413c58a0(Struct_1413c58a0_owner* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_1413c58a0_string* str = &self->unk23028->unk2B0;
+    Struct_1413c58a0_string* str = &self->callback->unk2B0;
     if (str->length != 0)
         return;
     // Retail writes the length again although it is already zero; keep both writes.

@@ -20,7 +20,7 @@ namespace {
 // Struct_140bfe6a0_binding: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bfe6a0_binding {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long animation;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bfe6a0_binding) == 0x20, "Struct_140bfe6a0_binding layout");
 }
@@ -29,9 +29,9 @@ namespace {
 // Struct_140bfe6a0_skeleton: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bfe6a0_skeleton {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int boneCount;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x2C];
-    int unk60;  // 60
+    int floatCount;  // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bfe6a0_skeleton) == 0x64, "Struct_140bfe6a0_skeleton layout");
 }
@@ -77,8 +77,8 @@ namespace {
 // Struct_140c4bb00_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c4bb00_a1 {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;               // 02
-    unsigned short unk04;               // 04
+    unsigned short boneCount;               // 02  src: GUESS (medium)
+    unsigned short floatCount;               // 04  src: GUESS (medium)
     unsigned char _pad_6[0x2];
 };
 static_assert(sizeof(Struct_140c4bb00_a1) == 0x8, "Struct_140c4bb00_a1 layout");
@@ -108,13 +108,13 @@ char* hkaQuantizedAnimation::ctor(char* binding /* name src: FO4_PDB */, char* s
     Q16* quantTemplate = (Q16*)a4__p;
     long long secondBuf = 0;
     int sz;
-    hkaAnimation_ctor((char*)this, ((Struct_140bfe6a0_binding*)binding)->unk18, skeleton);
+    hkaAnimation_ctor((char*)this, ((Struct_140bfe6a0_binding*)binding)->animation, skeleton);
     *(void**)this = hkaQuantizedAnimation_vftable;
     this->data.data = nullptr;
     this->data.size = 0;
     *(unsigned int*)&this->data.capacityAndFlags = 0x80000000;
 
-    int n1 = ((Struct_140bfe6a0_skeleton*)skeleton)->unk30;
+    int n1 = ((Struct_140bfe6a0_skeleton*)skeleton)->boneCount;
     long long firstCount = n1;
     int firstCap = n1;
     char* frameBuf;
@@ -140,7 +140,7 @@ char* hkaQuantizedAnimation::ctor(char* binding /* name src: FO4_PDB */, char* s
         } while (c);
     }
 
-    int n2 = ((Struct_140bfe6a0_skeleton*)skeleton)->unk60;
+    int n2 = ((Struct_140bfe6a0_skeleton*)skeleton)->floatCount;
     long long secondCount = n2;
     int secondCap = n2;
     if (n2) {
@@ -235,7 +235,7 @@ void hkaQuantizedAnimation::sampleFullPose(void* a1__p, void* a2__p, __int64 flo
     Opaque_140c4bb00_a2* bonesOut = (Opaque_140c4bb00_a2*)a2__p;
     HkAlloc* mem = (HkAlloc*)&hkContainerTempAllocator_s_alloc;
 
-    int n1 = (anim->unk02 + 3) & ~3;
+    int n1 = (anim->boneCount + 3) & ~3;
     __int64 poseBuf;
     if (n1) {
         int bytes1 = n1 * 0x30;
@@ -246,7 +246,7 @@ void hkaQuantizedAnimation::sampleFullPose(void* a1__p, void* a2__p, __int64 flo
     }
     int cap1 = n1 ? n1 : (int)0x80000000;
 
-    int n2 = (anim->unk02 + 3) & ~3;
+    int n2 = (anim->boneCount + 3) & ~3;
     __int64 weightBuf;
     if (n2) {
         int bytes2 = n2 * 0x30;
@@ -257,7 +257,7 @@ void hkaQuantizedAnimation::sampleFullPose(void* a1__p, void* a2__p, __int64 flo
     }
     int cap2 = n2 ? n2 : (int)0x80000000;
 
-    int n3 = (anim->unk04 + 3) & ~3;
+    int n3 = (anim->floatCount + 3) & ~3;
     __int64 floatBuf;
     if (n3) {
         int bytes3 = n3 * 4;
@@ -268,7 +268,7 @@ void hkaQuantizedAnimation::sampleFullPose(void* a1__p, void* a2__p, __int64 flo
     }
     int cap3 = n3 ? n3 : (int)0x80000000;
 
-    int n4 = (anim->unk04 + 3) & ~3;
+    int n4 = (anim->floatCount + 3) & ~3;
     __int64 floatWeightBuf = 0;
     if (n4) {
         int bytes4 = n4 * 4;

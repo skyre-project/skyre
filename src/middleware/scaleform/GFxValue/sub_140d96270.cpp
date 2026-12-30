@@ -8,7 +8,7 @@ namespace {
 // Struct_140d96270_unk110: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d96270_unk110 {
     unsigned char _pad_0[0x70];
-    unsigned short unk70;  // 70
+    unsigned short flags;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d96270_unk110) == 0x72, "Struct_140d96270_unk110 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140d96270_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d96270_v4 {
     unsigned char _pad_0[0x88];
-    unsigned short unk88;  // 88
+    unsigned short flags;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d96270_v4) == 0x8A, "Struct_140d96270_v4 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140d96270_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d96270_v7 {
     unsigned char _pad_0[0x25E0];
-    unsigned int unk25E0;  // 25E0
+    unsigned int flags;  // 25E0  src: GUESS (medium)
     unsigned char _pad_25E4[0x4];
 };
 static_assert(sizeof(Struct_140d96270_v7) == 0x25E8, "Struct_140d96270_v7 layout");
@@ -42,9 +42,9 @@ extern "C" char sub_140d96270(GFxEditTextCharacter* self, int scrollDelta /* src
     Struct_140d96270* unk118 = (Struct_140d96270*)self->textDocView;
     Struct_140d96270_v4* unk180 = (Struct_140d96270_v4*)unk118->editor;
     if (unk180)
-        unk180 = (Struct_140d96270_v4*)(unk180->unk88 >> 1);
+        unk180 = (Struct_140d96270_v4*)(unk180->flags >> 1);
     else
-        unk180 = (Struct_140d96270_v4*)(((Struct_140d96270_unk110*)self->textDefinition)->unk70 >> 5);
+        unk180 = (Struct_140d96270_v4*)(((Struct_140d96270_unk110*)self->textDefinition)->flags >> 5);
     if (!((unsigned long long)unk180 & 1))
         return 0;
     int newOffset = GFxTextDocView_GetVScrollOffset((char*)unk118) - scrollDelta;
@@ -56,6 +56,6 @@ extern "C" char sub_140d96270(GFxEditTextCharacter* self, int scrollDelta /* src
     GFxTextDocView_SetVScrollOffset((char*)self->textDocView, maxVScroll);
     Struct_140d96270_v7* movieRoot = (Struct_140d96270_v7*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
     if (movieRoot)
-        movieRoot->unk25E0 |= 0x400u;
+        movieRoot->flags |= 0x400u;
     return 1;
 }

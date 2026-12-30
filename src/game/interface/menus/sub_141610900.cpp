@@ -11,8 +11,8 @@ namespace {
 struct Struct_141610900_self {
     void* strPtr;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;           // 18
-    float unk20;                        // 20
+    unsigned long long capacity;           // 18  src: GUESS (medium)
+    float posX;                        // 20  src: GUESS (medium)
     float lineTop;                        // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141610900_self) == 0x28, "Struct_141610900_self layout");
@@ -132,16 +132,16 @@ extern "C" void sub_141610900(Struct_141610900_self* self /* src: GUESS (medium)
     }
 
     char* strPtr = (char*)self;  // src: GUESS (medium) (inline or heap string buffer)
-    if (self->unk18 >= 0x10) {
+    if (self->capacity >= 0x10) {
         strPtr = (char*)self->strPtr;
     }
 
     float textSize[2];  // src: GUESS (low) (measured text extents)
-    DrawMenuText(textSize, &self->unk20, strPtr, (unsigned int)textX, 0x3C, 0);
+    DrawMenuText(textSize, &self->posX, strPtr, (unsigned int)textX, 0x3C, 0);
 
     float lineTop = self->lineTop;
     float lineBottom = lineTop + 78.0f;
-    float base_x = self->unk20;  // src: GUESS (low) (label origin x)
+    float base_x = self->posX;  // src: GUESS (low) (label origin x)
     float cursorLeft = (float)UI_textField_CursorX(self) + base_x;
     float cursorRight = cursorLeft + 3.0f;
 

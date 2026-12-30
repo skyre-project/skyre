@@ -14,7 +14,7 @@ namespace {
 // Struct_1405ae7b0_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405ae7b0_e {
     unsigned char _pad_0[0x80];
-    char unk80;  // 80
+    char isEnabled;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ae7b0_e) == 0x81, "Struct_1405ae7b0_e layout");
 }
@@ -27,8 +27,8 @@ namespace {
 struct Struct_1405ae7b0_dst {
     unsigned char _pad_0[0x28];
     long long index;                    // 28  src: GUESS (medium)
-    unsigned long long unk30;           // 30
-    int unk38;                          // 38
+    unsigned long long name;           // 30  src: GUESS (medium)
+    int nameLength;                          // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_1405ae7b0_dst) == 0x40, "Struct_1405ae7b0_dst layout");
@@ -111,7 +111,7 @@ extern "C" void sub_1405ae7b0(clib::BSTArray<void>* outList /* src: GUESS (mediu
     GetInstalledContentList(g_Main_Init_ptr, &arr);
     for (unsigned i = 0; i < arr.count; ++i) {  // src: GUESS (high) loop index
         Struct_1405869a0* e = (Struct_1405869a0*)(arr.data + 0x88ull * i);  // src: GUESS (high) current record
-        if (!(((Struct_1405ae7b0_e*)e)->unk80)) continue;
+        if (!(((Struct_1405ae7b0_e*)e)->isEnabled)) continue;
         Key28 k;  // src: GUESS (medium) filter key copied from record
         k.a = e->contentKind;
         k.b = e->hasInnerFolder;
@@ -138,9 +138,9 @@ extern "C" void sub_1405ae7b0(clib::BSTArray<void>* outList /* src: GUESS (mediu
                 Struct_1405ae7b0_dst* dst = (Struct_1405ae7b0_dst*)(*(char**)outList + ((unsigned long long)at << 6));  // src: GUESS (medium) new entry slot
                 BSPlatform_ContentId_ContentId_Copy(dst, r.key);
                 dst->index = r.idx;
-                dst->unk30 = 0;
-                dst->unk38 = 0;
-                BSString_Set_0d710(&dst->unk30, orDefault(r.name), 0);
+                dst->name = 0;
+                dst->nameLength = 0;
+                BSString_Set_0d710(&dst->name, orDefault(r.name), 0);
             }
             FreeBlockAndNull(&r.name);
             BSPlatform_ContentId_dtor(r.key);

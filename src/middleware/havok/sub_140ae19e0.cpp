@@ -11,9 +11,9 @@ struct Struct_140ae19e0_self {
     unsigned char _pad_0[0x8];
     unsigned short memSize;  // 08  src: GUESS (low)
     unsigned char _pad_A[0x2E];
-    unsigned char unk38[0x18];          // 38  src: SHAPE (embedded object: address only)
-    void* unk50;                        // 50
-    unsigned int unk58;                 // 58
+    unsigned char name[0x18];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* entries;                        // 50  src: GUESS (medium)
+    unsigned int count;                 // 58  src: GUESS (medium)
     unsigned int capacity;                 // 5C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ae19e0_self) == 0x60, "Struct_140ae19e0_self layout");
@@ -30,15 +30,15 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" Obj* sub_140ae19e0(Obj* node /* src: GUESS (high) */, unsigned int deleteFlags /* src: GUESS (high) */) {
     Struct_140ae19e0_self* self = (Struct_140ae19e0_self*)node;
     unsigned int capacity = self->capacity;
-    self->unk58 = 0;
+    self->count = 0;
     if ((int)capacity >= 0) {
-        void* p = self->unk50;
+        void* p = self->entries;
         unsigned int sz = (capacity & 0x3fffffff) << 3;
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(p, sz);
     }
-    self->unk50 = 0;
+    self->entries = 0;
     self->capacity = 0x80000000;
-    hkStringPtr_dtor(&self->unk38);
+    hkStringPtr_dtor(&self->name);
     hkbNode_dtor_d1a70(node);
     if ((deleteFlags & 1) == 0)
         return node;

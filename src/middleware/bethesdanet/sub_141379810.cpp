@@ -28,9 +28,9 @@ namespace {
 // Struct_141379810_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141379810_a1 {
     unsigned char _pad_0[0x23028];
-    char* unk23028;  // 23028
+    char* callback;  // 23028  src: GUESS (medium)
     unsigned char _pad_23030[0x10];
-    long long unk23040;  // 23040
+    long long answer;  // 23040  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141379810_a1) == 0x23048, "Struct_141379810_a1 layout");
 }
@@ -101,7 +101,7 @@ extern "C" long long* sub_141379810(Struct_141379810_a1* self /* src: GUESS (med
     *(char*)&escapedMessage->chars = 0;
     escapedLength = 0;
     escapedFirstChar = 0;
-    bnet_HttpResponseInfo_ctor(self->unk23028 + 0x98, statusPair);
+    bnet_HttpResponseInfo_ctor(self->callback + 0x98, statusPair);
     long long* vt = (long long*)*(long long*)self;
     long long unusedCheck = (*(char**)vt + 0x28)
                                 ? 0
@@ -118,17 +118,17 @@ extern "C" long long* sub_141379810(Struct_141379810_a1* self /* src: GUESS (med
         resultPair[0] = 0;
         errorLength = 0;
         errorText[0] = 0;
-        long long unk23040 = self->unk23040;
+        long long unk23040 = self->answer;
         char* json = bnet_HttpResponse_GetJson((char*)object);
         bnet_CustomDataConverter_Convert_0abb0(json, (void*)unk23040, resultPair, request);
         if (resultPair[0]) {
             (*(void (**)(void*, char*))(*(char**)self + 0x30))(self, errorText);
             (*(void (**)(void*, long long*, long long))(*(char**)self + 0x20))(self, out, resultPair[0]);
         } else {
-            ((Struct_141379810_unk23028*)self->unk23028)->error = 0;
-            bnet_Callback_SetAnswer_763c0(self->unk23028, &self->unk23040);
-            long long unk23028 = (long long)self->unk23028;
-            self->unk23028 = 0;
+            ((Struct_141379810_unk23028*)self->callback)->error = 0;
+            bnet_Callback_SetAnswer_763c0(self->callback, &self->answer);
+            long long unk23028 = (long long)self->callback;
+            self->callback = 0;
             *out = unk23028;
             out[1] = (long long)bnet_DeleteObject_09e30;
         }

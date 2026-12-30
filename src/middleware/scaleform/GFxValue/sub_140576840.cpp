@@ -8,8 +8,8 @@
 namespace {
 // Struct_140576840_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140576840_p {
-    unsigned long long unk00;           // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned long long elementCount;           // 00  src: GUESS (medium)
+    unsigned char elements[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140576840_p) == 0x10, "Struct_140576840_p layout");
 }
@@ -20,7 +20,7 @@ struct Struct_140576840_self {
     unsigned int count;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* elements;                        // 08  src: GUESS (low)
-    void* unk10;                        // 10
+    void* owner;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140576840_self) == 0x18, "Struct_140576840_self layout");
 }
@@ -36,7 +36,7 @@ extern "C" void BSScaleformExternalTexture_ReleaseRefs_Thunk(void*);  // 1405763
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140576840(Struct_140576840_self* self, unsigned int count, void* a3) {
     if (self->elements) {
-        self->unk10 = a3;
+        self->owner = a3;
         return;
     }
     self->count = count;
@@ -52,12 +52,12 @@ extern "C" void sub_140576840(Struct_140576840_self* self, unsigned int count, v
     Struct_140576840_p* p = (Struct_140576840_p*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, allocSize, 0, 0);
     char* elements;
     if (p) {
-        p->unk00 = rbp;
-        elements = (char*)&p->unk08;
+        p->elementCount = rbp;
+        elements = (char*)&p->elements;
         EHVectorConstructorIterator(elements, 0x28, rbp, sub_1405763a0, BSScaleformExternalTexture_ReleaseRefs_Thunk);
     } else {
         elements = 0;
     }
     self->elements = elements;
-    self->unk10 = a3;
+    self->owner = a3;
 }

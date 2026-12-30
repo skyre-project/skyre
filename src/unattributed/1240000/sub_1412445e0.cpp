@@ -9,11 +9,11 @@ namespace {
 // Struct_1412445e0_query: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412445e0_query {
     int queryType;                          // 00  src: GUESS (low)
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float pointX;                        // 04  src: GUESS (medium)
+    float pointY;                        // 08  src: GUESS (medium)
+    float pointZ;                        // 0C  src: GUESS (medium)
     float targetZ;                        // 10  src: GUESS (low)
-    float unk14;                        // 14
+    float angleTolerance;                        // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412445e0_query) == 0x18, "Struct_1412445e0_query layout");
 }
@@ -47,9 +47,9 @@ extern "C" bool sub_1412445e0(Struct_1412445e0_query* query /* src: GUESS (mediu
         targetZ = query->targetZ;
     } else if ((unsigned int)(queryType - 2) <= 1) {
         NiPoint3 diff;  // src: GUESS (medium)
-        float dx = query->unk04 - pos.x;  // src: GUESS (low)
-        float dy = query->unk08 - pos.y;  // src: GUESS (low)
-        float dz = query->unk0C - (pos.z + height);  // src: GUESS (low)
+        float dx = query->pointX - pos.x;  // src: GUESS (low)
+        float dy = query->pointY - pos.y;  // src: GUESS (low)
+        float dz = query->pointZ - (pos.z + height);  // src: GUESS (low)
         diff.x = dx;
         diff.y = dy;
         diff.z = dz;
@@ -88,5 +88,5 @@ extern "C" bool sub_1412445e0(Struct_1412445e0_query* query /* src: GUESS (mediu
         delta = fmodf(delta - -3.1415927f, 6.2831855f) + 3.1415927f;
     }
 
-    return !(fabsf(delta) > query->unk14);
+    return !(fabsf(delta) > query->angleTolerance);
 }

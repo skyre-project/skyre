@@ -231,13 +231,13 @@ namespace {
 // Struct_140200010_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140200010_child {
     unsigned char _pad_0[0x8];
-    long unk08;  // 08
+    long refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x11C];
-    void* unk128;  // 128
+    void* decals;  // 128  src: GUESS (medium)
     unsigned char _pad_130[0x8];
     unsigned int count;  // 138  src: GUESS (low)
     unsigned char _pad_13C[0x4];
-    char unk140;  // 140
+    char isExcludedFromSave;  // 140  src: GUESS (low)
     unsigned char _pad_141[0x7];
 };
 static_assert(sizeof(Struct_140200010_child) == 0x148, "Struct_140200010_child layout");
@@ -805,12 +805,12 @@ void BGSDecalManager::SaveAllDecals(BGSSaveGameBuffer* target /* src: GUESS (med
     while (it != rend) {
         Struct_140200010_child* child = (Struct_140200010_child*)*it;  // src: GUESS (medium)
         if (child)
-            _InterlockedIncrement(&child->unk08);
+            _InterlockedIncrement(&child->refCount);
         RefHold hold(((char*)child));  // src: GUESS (low)
-        if (child && !child->unk140) {
+        if (child && !child->isExcludedFromSave) {
             unsigned cnt = child->count;  // src: GUESS (medium)
-            char** entry = cnt ? (char**)child->unk128 : 0;  // src: GUESS (medium)
-            char** entryEnd = cnt ? ((char**)child->unk128) + cnt : 0;  // src: GUESS (medium)
+            char** entry = cnt ? (char**)child->decals : 0;  // src: GUESS (medium)
+            char** entryEnd = cnt ? ((char**)child->decals) + cnt : 0;  // src: GUESS (medium)
             for (; entry != entryEnd; ++entry) {
                 if (*entry) {
                     if ((*(char* (**)(char*))(*(char**)*entry + 0x10))(*entry) == (char*)BSTempEffectSimpleDecal_ms_RTTI) {

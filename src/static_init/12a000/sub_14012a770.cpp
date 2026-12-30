@@ -5,7 +5,7 @@ namespace {
 // Struct_14012a770_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14012a770_self {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
+    void* impl;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14012a770_self) == 0x40, "Struct_14012a770_self layout");
 }
@@ -14,16 +14,16 @@ namespace {
 // Struct_14012a770_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14012a770_src {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
+    void* impl;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14012a770_src) == 0x40, "Struct_14012a770_src layout");
 }
 extern "C" void* sub_14012a770(Struct_14012a770_self* self, Struct_14012a770_src* src) {
-    self->unk38 = 0;
-    void* v = src->unk38;
+    self->impl = 0;
+    void* v = src->impl;
     if (v) {
         try {
-            self->unk38 =
+            self->impl =
                 (*(void* (**)(void*, void*))(*(char**)v))(v, self);
         } catch (...) {
             throw;

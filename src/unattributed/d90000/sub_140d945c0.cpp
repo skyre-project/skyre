@@ -7,18 +7,18 @@ namespace {
 struct Struct_140d945c0_self {
     unsigned char _pad_0[0x44];
     unsigned int unk44;                 // 44
-    unsigned int unk48;                 // 48
+    unsigned int color;                 // 48  src: GUESS (low)
     unsigned char _pad_4C[0x24];
-    unsigned short unk70;  // 70
+    unsigned short flags;  // 70  src: GUESS (medium)
     unsigned char _pad_72[0x6];
 };
 static_assert(sizeof(Struct_140d945c0_self) == 0x78, "Struct_140d945c0_self layout");
 }
 
 extern "C" int sub_140d945c0(Struct_140d945c0_self* self /* src: GUESS (low) */) {
-    self->unk70 |= 0x800;
-    self->unk48 = 0xFF000000u;
-    self->unk70 |= 0x528;
+    self->flags |= 0x800;
+    self->color = 0xFF000000u;
+    self->flags |= 0x528;
     self->unk44 = 0x43700000u;
     return 0x528;
 }

@@ -14,8 +14,8 @@ namespace {
 // Struct_140d85180_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d85180_v6 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned long long hashMask;           // 08  src: GUESS (medium)
+    unsigned char entries[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d85180_v6) == 0x18, "Struct_140d85180_v6 layout");
 }
@@ -29,9 +29,9 @@ extern "C" u64 sub_140d85180(long long* table /* src: GUESS (medium) */, u64* ke
         return 0xFFFFFFFFFFFFFFFFull;
     u64 h = GString_BernsteinHashFunctionCIS((*keyRef & ~3ull) + 0xC, *(u64*)(*keyRef & ~3ull) & 0x7FFFFFFFFFFFFFFFull, 0x1505);
     Struct_140d85180_v6* bucketTable = (Struct_140d85180_v6*)(*table);
-    u64 bucketIndex = h & (u64)bucketTable->unk08;
+    u64 bucketIndex = h & (u64)bucketTable->hashMask;
     u64 nextIndex = bucketIndex;
-    long long* bucketSlot = (long long*)&((Struct_140d85180_unk10_el*)(&bucketTable->unk10))[bucketIndex];
+    long long* bucketSlot = (long long*)&((Struct_140d85180_unk10_el*)(&bucketTable->entries))[bucketIndex];
     if (*bucketSlot == (long long)0xFFFFFFFFFFFFFFFEull || (u64)bucketSlot[1] != bucketIndex)
         return 0xFFFFFFFFFFFFFFFFull;
     while (1) {
@@ -53,7 +53,7 @@ extern "C" u64 sub_140d85180(long long* table /* src: GUESS (medium) */, u64* ke
         nextIndex = *bucketSlot;
         if (nextIndex == 0xFFFFFFFFFFFFFFFFull)
             return 0xFFFFFFFFFFFFFFFFull;
-        bucketSlot = (long long*)&((Struct_140d85180_unk10_el*)(&bucketTable->unk10))[nextIndex];
+        bucketSlot = (long long*)&((Struct_140d85180_unk10_el*)(&bucketTable->entries))[nextIndex];
     }
     return nextIndex;
 }

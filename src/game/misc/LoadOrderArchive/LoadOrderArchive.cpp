@@ -118,8 +118,8 @@ static_assert(sizeof(Struct_141617230_node) == 0x20, "Struct_141617230_node layo
 namespace {
 // Struct_141616f70_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141616f70_list {
-    void* unk00;                        // 00
-    long long unk08;                    // 08
+    void* begin;                        // 00  src: GUESS (medium)
+    long long end;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141616f70_list) == 0x10, "Struct_141616f70_list layout");
 }
@@ -282,10 +282,10 @@ void LoadOrderArchive::HandleMenuFocusInput(char* menu /* src: GUESS (low) */) {
     menu[0x178] = 0;
     if (flag178) {
         Struct_141616f70_list* list = (Struct_141616f70_list*)this->unk60;  // src: GUESS (medium)
-        long long count = (list->unk08 - (long long)list->unk00) >> 2;  // src: GUESS (medium)
+        long long count = (list->end - (long long)list->begin) >> 2;  // src: GUESS (medium)
         int lastValue = 0;  // src: GUESS (low)
         if (count > 1)
-            lastValue = *(int*)((char*)list->unk00 + 4 * count - 8);
+            lastValue = *(int*)((char*)list->begin + 4 * count - 8);
         Opaque_141616f70_r8Arg* r8Arg = nullptr;  // src: GUESS (low)
         UIPageManager_NavigateToPage_ee420(list, lastValue, r8Arg, true);
         void* r9Arg;  // src: GUESS (low)

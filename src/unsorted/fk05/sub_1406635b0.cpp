@@ -8,7 +8,7 @@ namespace {
 // Struct_1406635b0_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406635b0_a1_3 {
     unsigned char _pad_0[0x50];
-    unsigned char unk50;  // 50
+    unsigned char isNotifying;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406635b0_a1_3) == 0x51, "Struct_1406635b0_a1_3 layout");
 }
@@ -17,9 +17,9 @@ namespace {
 // Struct_1406635b0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406635b0_a1_2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char pendingAdd[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pendingRemove[0x18];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406635b0_a1_2) == 0x50, "Struct_1406635b0_a1_2 layout");
 }
@@ -93,10 +93,10 @@ extern "C" void sub_1406635b0(Struct_1406635b0_a1_2* listOwner /* src: GUESS (me
     if (!item)
         return;
 
-    SpinLockGuard guard((volatile unsigned long*)listOwner->unk48);
+    SpinLockGuard guard((volatile unsigned long*)listOwner->lock);
 
-    if ((((Struct_1406635b0_a1_3*)listOwner)->unk50)) {
-        PtrArray* arr = (PtrArray*)listOwner->unk18;
+    if ((((Struct_1406635b0_a1_3*)listOwner)->isNotifying)) {
+        PtrArray* arr = (PtrArray*)listOwner->pendingAdd;
         if (FindInArray(arr, &item) == 0xFFFFFFFF)
             BSTArray_PushBack_qword(arr, &item);
     } else {
@@ -105,7 +105,7 @@ extern "C" void sub_1406635b0(Struct_1406635b0_a1_2* listOwner /* src: GUESS (me
             BSTArray_PushBack_qword(arr, &item);
     }
 
-    PtrArray* rem = (PtrArray*)listOwner->unk30;
+    PtrArray* rem = (PtrArray*)listOwner->pendingRemove;
     unsigned int idx = 0xFFFFFFFF;
     unsigned int n = rem->size;
     unsigned int i = 0;

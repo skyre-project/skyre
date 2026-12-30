@@ -83,9 +83,9 @@ namespace {
 // Struct_14108bbd0_buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108bbd0_buf {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float radius;  // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char scale[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14108bbd0_buf) == 0x28, "Struct_14108bbd0_buf layout");
 }
@@ -272,14 +272,14 @@ void bhkPackedNiTriStripsShape::LoadBinary(NiStream* stream /* src: GUESS (high)
     // iStr sits at 0x298 in NiStream; the binary stream vtable is called through it
     NiBinaryStream* binStream = stream->iStr;  // src: GUESS (low)
     int bytes1 = 4;  // src: GUESS (low)
-    *(int*)&binStream->_absoluteCurrentPos += (*(int (**)(char*, char*, int, int*, int))(&binStream->_readFn))((char*)binStream, (char*)&buf->unk10, 4, &bytes1, 1);
+    *(int*)&binStream->_absoluteCurrentPos += (*(int (**)(char*, char*, int, int*, int))(&binStream->_readFn))((char*)binStream, (char*)&buf->radius, 4, &bytes1, 1);
     NiBinaryStream* binStream2 = stream->iStr;  // src: GUESS (low)
     int bytes2 = 4;  // src: GUESS (low)
-    *(int*)&binStream2->_absoluteCurrentPos += (*(int (**)(char*, char*, int, int*, int))(&binStream2->_readFn))((char*)binStream2, (char*)&buf->unk20, 0x10, &bytes2, 1);
+    *(int*)&binStream2->_absoluteCurrentPos += (*(int (**)(char*, char*, int, int*, int))(&binStream2->_readFn))((char*)binStream2, (char*)&buf->scale, 0x10, &bytes2, 1);
     NiStream_ReadLinkID((char*)stream);
     if (stream->header.version < 0x31u) {
         unsigned int bits = 0x3BA3D70Au;  // float bit pattern (0.005f) (src: GUESS (low))
-        buf->unk10 = *(float*)&bits;
+        buf->radius = *(float*)&bits;
     }
 }
 

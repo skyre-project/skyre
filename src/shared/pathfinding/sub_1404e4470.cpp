@@ -7,7 +7,7 @@ namespace {
 // Struct_1404e4470_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404e4470_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* writeCursor;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e4470_self) == 0x18, "Struct_1404e4470_self layout");
 }
@@ -21,15 +21,15 @@ extern "C" char sub_1404e4470(Struct_1404e4470_self* self /* src: GUESS (medium)
     if (g_BinaryWriter_flag)
         outValue = _byteswap_uint64(value);
     // self+0x10 holds a write cursor that advances by one 8-byte slot per call
-    u64* dst = (u64*)self->unk10;  // src: GUESS (medium)
+    u64* dst = (u64*)self->writeCursor;  // src: GUESS (medium)
     if (dst) {
         *dst = outValue;
-        *(unsigned long long*)&self->unk10 += 8;
+        *(unsigned long long*)&self->writeCursor += 8;
         return 1;
     } else {
         *_errno() = 0x16;
         _invalid_parameter_noinfo();
-        *(unsigned long long*)&self->unk10 += 8;
+        *(unsigned long long*)&self->writeCursor += 8;
         return 1;
     }
 }

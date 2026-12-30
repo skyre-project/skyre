@@ -156,7 +156,7 @@ namespace {
 // Struct_140976a50_x10: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140976a50_x10 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* userEvent;  // 18  src: GUESS (medium)
 };
 }
 
@@ -218,8 +218,8 @@ namespace {
 // Struct_140976a50_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140976a50_data {
     unsigned char _pad_0[0x10];
-    char* unk10;  // +10
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    char* name;  // +10  src: GUESS (medium)
+    unsigned char eventTarget[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140976a50_data) == 0x20, "Struct_140976a50_data layout");
 }
@@ -1564,7 +1564,7 @@ namespace {
 // Struct_1409790a0_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409790a0_candidate {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char perkConditions[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSPerk)
 };
 static_assert(sizeof(Struct_1409790a0_candidate) == 0x60, "Struct_1409790a0_candidate layout");
 }
@@ -1583,7 +1583,7 @@ namespace {
 // Struct_1409790a0_menuBase: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409790a0_menuBase {
     unsigned char _pad_0[0x31F];
-    unsigned char unk31F;  // 31F
+    unsigned char canPurchasePerks;  // 31F  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409790a0_menuBase) == 0x320, "Struct_1409790a0_menuBase layout");
 }
@@ -1591,7 +1591,7 @@ namespace {
 // Struct_1409790a0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409790a0_node {
     unsigned char _pad_0[0x78];
-    Struct_1409790a0_node* unk78;  // 78
+    Struct_1409790a0_node* nextPerk;  // 78  src: GUESS (low) (field of BGSPerk)
 };
 static_assert(sizeof(Struct_1409790a0_node) == 0x80, "Struct_1409790a0_node layout");
 }
@@ -1897,17 +1897,17 @@ unsigned StatsMenu::ProcessMessage_140976a50(UIMessage* msg) {
     case 6:
         return onScaleformEvent((char*)this, (char*)msg);
     case 7:
-        if (((Struct_140976a50_x10*)(((UIMessage*)msg)->data))->unk18 == g_pUserEvents->quickStats.data)
+        if (((Struct_140976a50_x10*)(((UIMessage*)msg)->data))->userEvent == g_pUserEvents->quickStats.data)
             requestClose((char*)this);
         return 0;
     case 0xc: {
         Struct_140976a50_data* data = (Struct_140976a50_data*)*(char**)&msg->data;
         if (!data)
             return 0;
-        char* key = data->unk10;
+        char* key = data->name;
         for (int i = 0; i < 18; ++i) {
             if (key == *kTrees[i].key) {
-                StatsMenu_SelectSkill((char*)this, kTrees[i].rec, i, &data->unk18);
+                StatsMenu_SelectSkill((char*)this, kTrees[i].rec, i, &data->eventTarget);
                 return 0;
             }
         }
@@ -2951,11 +2951,11 @@ void StatsMenu::SelectPerk() {
                     }
                     candidate = (Struct_1409790a0_candidate*)node;
                 }
-                node = node->unk78;
+                node = node->nextPerk;
                 ++nodeCount;
             } while (node);
 
-            if (candidate && TESCondition_IsTrue_a6e20(&candidate->unk58, (*(char**)&g_pPlayer), nullptr) && matchCount < nodeCount) {
+            if (candidate && TESCondition_IsTrue_a6e20(&candidate->perkConditions, (*(char**)&g_pPlayer), nullptr) && matchCount < nodeCount) {
                 (*(void(__fastcall**)(char*, char*, bool))(*(char**)(*(char**)&g_pPlayer) + 0x7D8))(
                     (*(char**)&g_pPlayer), (char*)candidate, true);
 
@@ -2994,7 +2994,7 @@ void StatsMenu::SelectPerk() {
 
                 unsigned int remaining = self->GetAvailablePerkCount();  // src: GUESS (medium)
                 if (remaining == 0) {
-                    ((Struct_1409790a0_menuBase*)this)->unk31F = 0;
+                    ((Struct_1409790a0_menuBase*)this)->canPurchasePerks = 0;
                     GFxValue_1409790a0 tmp;
                     tmp.obj = nullptr;
                     tmp.type = 2;

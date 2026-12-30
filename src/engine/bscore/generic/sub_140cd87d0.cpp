@@ -5,7 +5,7 @@ namespace {
 // Struct_140cd87d0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cd87d0_self {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int channelCount;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd87d0_self) == 0x34, "Struct_140cd87d0_self layout");
 }
@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_140cd87d0_srcArr_unk00) == 0x4, "Struct_140cd87d0_sr
 namespace {
 // Struct_140cd87d0_srcArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd87d0_srcArr {
-    Struct_140cd87d0_srcArr_unk00* unk00;  // 00
+    Struct_140cd87d0_srcArr_unk00* format;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd87d0_srcArr) == 0x8, "Struct_140cd87d0_srcArr layout");
 }
@@ -37,8 +37,8 @@ extern "C" int CXAPOBase_LockForProcess(void* self /* src: GUESS (medium) */, un
 // body: MUDCRAB (bsaudio/MonitorAPO_cd87d0.cpp)
 extern "C" int sub_140cd87d0(MixOwner* self /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */, Struct_140cd87d0_srcArr* srcArr /* src: GUESS (medium) */, unsigned int numOutputs, Opaque_140cd87d0_dstArr* dstArr /* src: GUESS (medium) */) {
     if (count)
-        ((Struct_140cd87d0_self*)self)->unk30 = srcArr->unk00->unk02;
+        ((Struct_140cd87d0_self*)self)->channelCount = srcArr->format->unk02;
     else
-        ((Struct_140cd87d0_self*)self)->unk30 = 0;
+        ((Struct_140cd87d0_self*)self)->channelCount = 0;
     return CXAPOBase_LockForProcess(self, count, srcArr, numOutputs, dstArr);
 }

@@ -9,7 +9,7 @@ struct Opaque_140bd94b0_data;
 namespace {
 // Struct_140bd94b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd94b0_self {
-    void* unk00;                        // 00
+    void* entries;                        // 00  src: GUESS (medium)
     int count;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0xC];
     long long unk18;                    // 18
@@ -27,7 +27,7 @@ extern "C" void sub_140bd94b0(Struct_140bd94b0_self* self /* src: GUESS (medium)
         self->unk20 = 0;
         int count = self->count;  // src: GUESS (medium)
         if (count) {
-            Opaque_140bd94b0_data* data = (Opaque_140bd94b0_data*)self->unk00;  // src: GUESS (low)
+            Opaque_140bd94b0_data* data = (Opaque_140bd94b0_data*)self->entries;  // src: GUESS (low)
             // TLS slot holds the per-thread context; its +0x58 field is the dispatch target
             void* handler = *(void**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low)
             (*(void (**)(void*, void*, unsigned int))(*(char**)handler + 0x10))(handler, data, 0x18 * count);

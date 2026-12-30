@@ -10,7 +10,7 @@ namespace {
 // Struct_140c6c9d0_id: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c6c9d0_id {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long high;  // 08  src: GUESS (low)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_140c6c9d0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c6c9d0_a1 {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char objectIndexMap[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c6c9d0_a1) == 0x60, "Struct_140c6c9d0_a1 layout");
 }
@@ -107,13 +107,13 @@ extern "C" void sub_140c6c9d0(Struct_140c6b6c0* writer /* src: GUESS (medium) */
         stackArr.size = popIdx;
 
         uint64_t low = _mm_cvtsi128_si64(item.id);
-        uint64_t high = *(uint64_t*)&((Struct_140c6c9d0_id*)(&item.id))->unk08;
+        uint64_t high = *(uint64_t*)&((Struct_140c6c9d0_id*)(&item.id))->high;
         if (low != 0 || high != 0) {
             (*(void (**)(void*, void**, WorkItem*))(*(char**)world + 0x50))(world, &curObj, &item);
             sub_140c6b8f0((char*)&writer->listener, (char*)&objRef, (char*)&curObj);
             if (!hkDataObject_isNull(&objRef)) {
                 handleKey = *hkDataObject_getHandle(&objRef, &lookupHandle);
-                if (hkMapBase_getWithDefault_6bf10((char*)((Struct_140c6c9d0_a1*)writer)->unk58, (long long*)&handleKey, 0xFFFFFFFFu) == 0xFFFFFFFFu) {
+                if (hkMapBase_getWithDefault_6bf10((char*)((Struct_140c6c9d0_a1*)writer)->objectIndexMap, (long long*)&handleKey, 0xFFFFFFFFu) == 0xFFFFFFFFu) {
                     hkDataObject_getClass((char**)&objRef, (char*)&dataClass);
                     Writer_writeClass((char*)writer, &dataClass);
                     int cnt = hkDataClass_getNumMembers((char*)&dataClass);
@@ -130,7 +130,7 @@ extern "C" void sub_140c6c9d0(Struct_140c6b6c0* writer /* src: GUESS (medium) */
                     }
                     unsigned int objIndex = writer->unk60 & 0x7FFFFFFFu;
                     handleKey = *hkDataObject_getHandle(&objRef, &insertHandle);
-                    hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert((char*)((Struct_140c6c9d0_a1*)writer)->unk58, &hkContainerHeapAllocator_s_alloc, &handleKey, objIndex);
+                    hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert((char*)((Struct_140c6c9d0_a1*)writer)->objectIndexMap, &hkContainerHeapAllocator_s_alloc, &handleKey, objIndex);
 
                     ArrData* outArr = (ArrData*)&writer->objectDetails;
                     if (outArr->size == (outArr->capAndFlags & 0x3FFFFFFF)) {

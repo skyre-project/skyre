@@ -11,7 +11,7 @@ namespace {
 // Struct_140dc06b0_unkF0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dc06b0_unkF0 {
     unsigned char _pad_0[0x520];
-    char* unk520;  // 520
+    char* heap;  // 520  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_140dc06b0_movieRoot_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dc06b0_movieRoot_h {
     unsigned char _pad_0[0x9C8];
-    unsigned char unk9C8[0x8];  // 9C8
+    unsigned char mouseStates[0x8];  // 9C8  src: GUESS (medium)
 };
 }
 
@@ -33,8 +33,8 @@ struct Struct_140dc06b0_movieRoot_el {
 namespace {
 // Struct_140dc06b0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc06b0_p {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc06b0_p) == 0x8, "Struct_140dc06b0_p layout");
 }
@@ -66,10 +66,10 @@ extern "C" void sub_140dc06b0(GASFnCall* object /* src: GUESS (low) */) {
     unsigned n = (*(unsigned (**)(void*))(*(char**)movieRoot + 0x1c8))(movieRoot);
     if (mouseIndex < n) {
         unsigned idx = mouseIndex < 4 ? mouseIndex : 0x20;
-        Struct_140dc06b0_p* p = (Struct_140dc06b0_p*)&((Struct_140dc06b0_movieRoot_el*)((Struct_140dc06b0_movieRoot_h*)movieRoot)->unk9C8)[(size_t)idx];
-        float unk00 = p->unk00;
-        float unk04 = p->unk04;
-        char* heapOwner = ((Struct_140dc06b0_unkF0*)((Struct_140d192f0*)object->Env)->stringContext)->unk520;
+        Struct_140dc06b0_p* p = (Struct_140dc06b0_p*)&((Struct_140dc06b0_movieRoot_el*)((Struct_140dc06b0_movieRoot_h*)movieRoot)->mouseStates)[(size_t)idx];
+        float unk00 = p->x;
+        float unk04 = p->y;
+        char* heapOwner = ((Struct_140dc06b0_unkF0*)((Struct_140d192f0*)object->Env)->stringContext)->heap;
         char* pointBlock = (char*)(*(void* (**)(void*, int))(*(char**)heapOwner + 0x50))(heapOwner, 0x68);
         if (pointBlock)
             pointObject = (GVClass_141a327d8*)GASPointObject_ctor_ae910(pointBlock, (char*)(Struct_140d192f0*)object->Env);

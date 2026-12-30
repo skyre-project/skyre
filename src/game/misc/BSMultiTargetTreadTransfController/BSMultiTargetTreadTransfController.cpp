@@ -29,7 +29,7 @@ namespace {
 // Struct_140f5ed30_pose: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f5ed30_pose {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float rotationA;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f5ed30_pose) == 0x10, "Struct_140f5ed30_pose layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_140f5ed30_pose_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f5ed30_pose_2 {
     unsigned char _pad_0[0x2C];
-    float unk2C;  // 2C
+    float rotationB;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f5ed30_pose_2) == 0x30, "Struct_140f5ed30_pose_2 layout");
 }
@@ -65,7 +65,7 @@ namespace {
 // Struct_140f5ed30_linkNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f5ed30_linkNode {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (low) (field of NiAVObject)
 };
 static_assert(sizeof(Struct_140f5ed30_linkNode) == 0xF8, "Struct_140f5ed30_linkNode layout");
 }
@@ -334,10 +334,10 @@ void BSMultiTargetTreadTransfController::Update(void* time__p /* src: GUESS (med
                     TargetEntry* link = linkEntries[linkIndex];  // src: GUESS (medium)
                     if (interpIndex == link->index) {
                         Struct_140f5ed30_linkNode* linkNode = link->node;  // src: GUESS (medium)
-                        if (linkNode && ((linkNode->unkF4 >> 1) & 1) != 0) {
+                        if (linkNode && ((linkNode->flags >> 1) & 1) != 0) {
                             float* pose = link->pose;
-                            __m128 quatA = _mm_loadu_ps(&((Struct_140f5ed30_pose*)pose)->unk0C);  // src: GUESS (low)
-                            __m128 quatB = _mm_loadu_ps(&((Struct_140f5ed30_pose_2*)link->pose)->unk2C);  // src: GUESS (low)
+                            __m128 quatA = _mm_loadu_ps(&((Struct_140f5ed30_pose*)pose)->rotationA);  // src: GUESS (low)
+                            __m128 quatB = _mm_loadu_ps(&((Struct_140f5ed30_pose_2*)link->pose)->rotationB);  // src: GUESS (low)
                             float invWeight = one - blendWeight;  // src: GUESS (medium)
                             float tx = invWeight * pose[0] + blendWeight * pose[8];
                             float ty = invWeight * pose[1] + blendWeight * pose[9];

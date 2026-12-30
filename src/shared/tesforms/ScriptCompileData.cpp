@@ -17,7 +17,7 @@ extern "C" PlayerCharacter* DAT_143230778;
 namespace {
 // Struct_1403476d0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403476d0_node {
-    long long unk00;                    // 00
+    long long refObjectEntry;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403476d0_node) == 0x10, "Struct_1403476d0_node layout");
@@ -27,8 +27,8 @@ namespace {
 struct Struct_1403476d0_entry {
     void* entryName;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    long long unk10;                    // 10
-    int unk18;                          // 18
+    long long form;                    // 10  src: GUESS (low)
+    int variableID;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1403476d0_entry) == 0x20, "Struct_1403476d0_entry layout");
@@ -176,11 +176,11 @@ char ScriptCompileData::VerifyReferencedObjectList() {
     do {
         if (!node)
             return 1;
-        entry = (Struct_1403476d0_entry*)node->unk00;
+        entry = (Struct_1403476d0_entry*)node->refObjectEntry;
         if (!entry)
             return 1;
         node = (Struct_1403476d0_node*)node->next;
-    } while (entry->unk10 || entry->unk18);
+    } while (entry->form || entry->variableID);
     // entry is unresolved: fall back to a default name if it has none
     const char* entryName = str_Empty_19;  // src: GUESS (low) default name string
     if (entry->entryName)

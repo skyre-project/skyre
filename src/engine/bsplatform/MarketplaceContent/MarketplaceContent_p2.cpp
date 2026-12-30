@@ -13,8 +13,8 @@ namespace {
 // Struct_14058a580_arrBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14058a580_arrBase {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char capacity[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14058a580_arrBase) == 0x18, "Struct_14058a580_arrBase layout");
 }
@@ -26,8 +26,8 @@ namespace {
 // Struct_1405897a0_ctxBuf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405897a0_ctxBuf {
     unsigned char _pad_0[0x128];
-    Struct_1405897a0_entry* unk128;     // 128
-    char* unk130;                       // 130
+    Struct_1405897a0_entry* entriesBegin;     // 128  src: GUESS (medium)
+    char* entriesEnd;                       // 130  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405897a0_ctxBuf) == 0x138, "Struct_1405897a0_ctxBuf layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_1405897a0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405897a0_entry {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long nameCapacity;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405897a0_entry) == 0x20, "Struct_1405897a0_entry layout");
 }
@@ -315,22 +315,22 @@ unsigned char MarketplaceContent::HasAnyMatchingEntry(clib::BSTArray<void>* list
     MarketplaceContent_ctor_bde20(ctxBuf, (long long*)&keyStore, 0, 0);
     unsigned char found = 0;  // src: GUESS (high) match result
     if (MarketplaceContent_RefreshFromLookup(ctxBuf) && list->size) {
-        char* tableEnd = ((Struct_1405897a0_ctxBuf*)ctxBuf)->unk130;  // src: GUESS (medium) end of entry array
+        char* tableEnd = ((Struct_1405897a0_ctxBuf*)ctxBuf)->entriesEnd;  // src: GUESS (medium) end of entry array
         for (;;) {
             const char* needle = str_Empty_19;  // src: GUESS (medium) string to search for
             const char* str = *(const char**)((char*)list->data + ((size_t)index << 4));  // src: GUESS (low)
             if (str) needle = str;
-            Struct_1405897a0_entry* entry = ((Struct_1405897a0_ctxBuf*)ctxBuf)->unk128;  // src: GUESS (medium) current entry
+            Struct_1405897a0_entry* entry = ((Struct_1405897a0_ctxBuf*)ctxBuf)->entriesBegin;  // src: GUESS (medium) current entry
             if ((char*)entry == tableEnd) goto next;
             for (;;) {
                 const char* entryName = (char*)entry;  // src: GUESS (medium) inline or heap name of entry
-                if (entry->unk18 >= 0x10) entryName = *(const char**)entry;
+                if (entry->nameCapacity >= 0x10) entryName = *(const char**)entry;
                 if (_stricmp(entryName, needle) == 0) {
                     found = 1;
                     goto end;
                 }
                 ++entry;
-                tableEnd = ((Struct_1405897a0_ctxBuf*)ctxBuf)->unk130;
+                tableEnd = ((Struct_1405897a0_ctxBuf*)ctxBuf)->entriesEnd;
                 if ((char*)entry == tableEnd) break;
             }
         next:
@@ -503,9 +503,9 @@ void MarketplaceContent::CopyFrom_14058a580(char* source /* src: GUESS (medium) 
                 {
                     IAllocatorFunctor_14058a580 alloc(((char*)arrBase));
                     idx = BSTArrayBase_AddUninitialized(
-                        reinterpret_cast<unsigned int*>((char*)&arrBase->unk10),
+                        reinterpret_cast<unsigned int*>((char*)&arrBase->count),
                         (IAllocatorFunctor*)&alloc,
-                        *(unsigned int*)&arrBase->unk08,
+                        *(unsigned int*)&arrBase->capacity,
                         0x10);
                 }
                 uint64_t* dst = reinterpret_cast<uint64_t*>(

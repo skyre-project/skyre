@@ -10,7 +10,7 @@ namespace {
 // Struct_141124570_entity: the part of an entity this job stamps; src: SHAPE (class not known)
 struct Struct_141124570_entity {
     unsigned char _pad_0[0x2C];
-    unsigned short unk2C;  // 2C  // src: GUESS (confidence: low) (index of the entity in the island list)
+    unsigned short entityCount;  // 2C  // src: GUESS (confidence: low) (index of the entity in the island list); name src: GUESS (medium)
     unsigned char _pad_2E[0x2];
 };
 static_assert(sizeof(Struct_141124570_entity) == 0x30, "Struct_141124570_entity layout");
@@ -68,7 +68,7 @@ typedef void (*HeapFreeFn)(void* allocator, void* block, unsigned int bytes);  /
 
 // Appends one entity to the island list, stamping its index; grows the array when it is full. src: GUESS (confidence: low) (name)
 __forceinline void AppendEntity(Struct_141124570_islandList* list, Struct_141124570_entity* entity) {
-    entity->unk2C = list->entityCount;
+    entity->entityCount = list->entityCount;
     if (list->entityCount == (list->entityCapacityAndFlags & 0x3FFFFFFF))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, &list->entities, 8);
     list->entities[list->entityCount] = entity;

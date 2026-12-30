@@ -7,8 +7,8 @@ namespace {
 // Struct_1407a1780_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407a1780_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x400];         // 08  src: SHAPE (embedded object: address only)
-    int unk408;                         // 408
+    unsigned char entries[0x400];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int count;                         // 408  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a1780_self) == 0x40C, "Struct_1407a1780_self layout");
 }
@@ -20,11 +20,11 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" long long sub_1407a1780(Struct_1407a1780_self* self /* src: GUESS (medium) */) {
     try {
         int storageFlags = *(int*)self;  // src: GUESS (low) (sign bit selects inline vs. heap table)
-        char* pairCursor = (char*)self->unk08;  // src: GUESS (medium) (walks 0x20-byte pairs)
-        char* pairTable = (char*)self->unk08;  // src: GUESS (medium) (pair table base or inline table)
+        char* pairCursor = (char*)self->entries;  // src: GUESS (medium) (walks 0x20-byte pairs)
+        char* pairTable = (char*)self->entries;  // src: GUESS (medium) (pair table base or inline table)
         if (storageFlags >= 0)
             pairTable = *(char**)pairCursor;
-        int* pairCount = &self->unk408;  // src: GUESS (medium) (pair count, zeroed below)
+        int* pairCount = &self->count;  // src: GUESS (medium) (pair count, zeroed below)
         if (pairTable) {
             if (storageFlags >= 0)
                 pairCursor = *(char**)pairCursor;

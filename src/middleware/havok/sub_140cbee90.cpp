@@ -4,9 +4,9 @@
 namespace {
 // Struct_140cbee90_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cbee90_a1 {
-    long long unk00;                    // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    long long entries;                    // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
+    int hashMask;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cbee90_a1) == 0x10, "Struct_140cbee90_a1 layout");
 }
@@ -14,9 +14,9 @@ extern "C" void HashTable_ResizeToPowerOfTwo(void* self, void* tbl, int n);  // 
 extern "C" char DAT_1420bce08[];
 
 extern "C" void* sub_140cbee90(Struct_140cbee90_a1* table /* src: GUESS (high) */, int numElements /* src: GUESS (medium) */) {
-    table->unk0C = -1;
-    table->unk00 = 0;
-    table->unk08 = 0;
+    table->hashMask = -1;
+    table->entries = 0;
+    table->count = 0;
     if (numElements)
         HashTable_ResizeToPowerOfTwo(table, hkContainerHeapAllocator_s_alloc, numElements);
     return table;

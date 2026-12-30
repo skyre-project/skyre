@@ -11,8 +11,8 @@ struct BSRenderPass;
 namespace {
 // Struct_1415614a0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415614a0_list {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long head;                    // 00  src: GUESS (medium)
+    long long tail;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415614a0_list) == 0x10, "Struct_1415614a0_list layout");
 }
@@ -39,13 +39,13 @@ extern "C" long long BSBatchRenderer_RenderPassImmediately(BSRenderPass* obj, un
 
 extern "C" __int64 sub_1415614a0(Struct_1415614a0_list* list /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (medium) */) {
     __int64 result = 0;  // src: GUESS (medium)
-    if (list->unk00) {
+    if (list->head) {
         if (g_pBSImagespaceShader)
             result = ((long long (*)(void*, unsigned int))(*(const BSShader_vtbl**)g_pBSImagespaceShader)->RestoreTechnique)(g_pBSImagespaceShader, g_BSBatchRenderer_GeometryGroup_Render_int);
         g_pBSImagespaceShader = 0;
         g_BSBatchRenderer_GeometryGroup_Render_int = 0;
         g_BSBatchRenderer_GeometryGroup_Render_ptr = 0;
-        BSRenderPass* node = (BSRenderPass*)list->unk00;  // src: GUESS (medium)
+        BSRenderPass* node = (BSRenderPass*)list->head;  // src: GUESS (medium)
         if (node) {
             for (;;) {
                 unsigned int nodeValue = node->passEnum;  // src: GUESS (low)
@@ -81,8 +81,8 @@ extern "C" __int64 sub_1415614a0(Struct_1415614a0_list* list /* src: GUESS (medi
             g_BSGraphics_RenderLocalMap_pStateCache |= 0x20;
             g_BSGraphics_Renderer_Init_07b70_int_2 = 1;
         }
-        list->unk00 = 0;
-        list->unk08 = 0;
+        list->head = 0;
+        list->tail = 0;
         if (g_pBSImagespaceShader)
             result = ((long long (*)(void*, unsigned int))(*(const BSShader_vtbl**)g_pBSImagespaceShader)->RestoreTechnique)(g_pBSImagespaceShader, g_BSBatchRenderer_GeometryGroup_Render_int);
         g_pBSImagespaceShader = 0;

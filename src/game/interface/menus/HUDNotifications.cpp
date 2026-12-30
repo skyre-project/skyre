@@ -26,9 +26,9 @@ namespace {
 // Struct_140936a80_root_40: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140936a80_root_40 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int valueType;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* rootObject;  // 10  src: GUESS (low)
 };
 }
 
@@ -36,7 +36,7 @@ namespace {
 // Struct_140936a80_objectives: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140936a80_objectives {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* arrayValue;  // 10  src: GUESS (low)
 };
 }
 
@@ -467,11 +467,11 @@ void HUDNotifications::RegisterHUDComponent(FxDelegateArgs* params /* src: GUESS
     Struct_140936a80_o* o = (Struct_140936a80_o*)params;  // src: GUESS (medium) FxDelegateArgs base
     GFxValue_assign((long long*)&this->root, (long long*)o->_args);
     GFxValue_assign((long long*)&this->root_40, &o->_args->unk30);
-    unsigned int flagsWord = ((Struct_140936a80_root_40*)(&this->root_40))->unk08;  // src: GUESS (medium) flags word at 0x48
+    unsigned int flagsWord = ((Struct_140936a80_root_40*)(&this->root_40))->valueType;  // src: GUESS (medium) flags word at 0x48
     bool flag = ((unsigned char)flagsWord & 0x8f) == 8;  // src: GUESS (low) state bit test on flags
-    GFxValue_ObjectInterface_GetMember((Struct_140cf5a40*)(*(void***)&this->root_40), *(VObj**)&((Struct_140936a80_root_40*)(&this->root_40))->unk10, str_ObjectivesA,
+    GFxValue_ObjectInterface_GetMember((Struct_140cf5a40*)(*(void***)&this->root_40), *(VObj**)&((Struct_140936a80_root_40*)(&this->root_40))->rootObject, str_ObjectivesA,
                                        (char*)&this->objectives, flag);
-    GFxValue_ObjectInterface_SetArraySize(*(void**)&this->objectives, ((Struct_140936a80_objectives*)(&this->objectives))->unk10, 0x28);
+    GFxValue_ObjectInterface_SetArraySize(*(void**)&this->objectives, ((Struct_140936a80_objectives*)(&this->objectives))->arrayValue, 0x28);
 }
 
 // sub_140936b10  name: HUDNotifications::CleanUp  // src: COMMONLIB (vtable slot 0x4: void CleanUp() override)

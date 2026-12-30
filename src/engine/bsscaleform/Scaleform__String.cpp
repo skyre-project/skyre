@@ -13,16 +13,16 @@ namespace {
 // Struct_140cfd780_dstStr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cfd780_dstStr {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long heap;  // 08  src: GUESS (medium)
 };
 }
 struct GString;
 namespace {
 // Struct_140cfd780_dstHeader: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfd780_dstHeader {
-    unsigned long long unk00;  // 00
+    unsigned long long sizeAndFlag;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char chars[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cfd780_dstHeader) == 0x10, "Struct_140cfd780_dstHeader layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140cfd780_srcHeader: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfd780_srcHeader {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char chars[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cfd780_srcHeader) == 0x10, "Struct_140cfd780_srcHeader layout");
 }
@@ -66,7 +66,7 @@ u64* Scaleform__String::sub_140cfd780(u64* dstStr /* src: GUESS (medium) */, u64
     u64 dstTagged = *dstStr;  // src: GUESS (medium)
     Struct_140cfd780_dstHeader* dstHeader = (Struct_140cfd780_dstHeader*)(dstTagged & ~3ull);  // src: GUESS (medium)
     u64 srcWord = *(u64*)(srcTagged & ~3ull);  // src: GUESS (medium)
-    u64 dstWord = dstHeader->unk00;  // src: GUESS (medium)
+    u64 dstWord = dstHeader->sizeAndFlag;  // src: GUESS (medium)
     u64 srcLen = srcWord & 0x7fffffffffffffffull;  // src: GUESS (medium)
     u64 flag = srcWord & dstWord & 0x8000000000000000ull;  // src: GUESS (medium)
     u64 dstLen = dstWord & 0x7fffffffffffffffull;  // src: GUESS (medium)
@@ -78,11 +78,11 @@ u64* Scaleform__String::sub_140cfd780(u64* dstStr /* src: GUESS (medium) */, u64
             alloc = ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->GetAllocHeap((GMemoryHeap*)GMemory_pGlobalHeap, (void*)dstStr);
         } else {
             alloc = 0;
-            if (tag == 2) alloc = (void*)((Struct_140cfd780_dstStr*)dstStr)->unk08;
+            if (tag == 2) alloc = (void*)((Struct_140cfd780_dstStr*)dstStr)->heap;
         }
     }
     Struct_140cfd780_srcHeader* srcHeader = (Struct_140cfd780_srcHeader*)(srcTagged & ~3ull);  // src: GUESS (medium)
-    u64 mergedData = GString_AllocDataCopy2(dstStr, alloc, srcLen + dstLen, flag, &dstHeader->unk0C, dstLen, &srcHeader->unk0C, srcLen);  // src: GUESS (medium)
+    u64 mergedData = GString_AllocDataCopy2(dstStr, alloc, srcLen + dstLen, flag, &dstHeader->chars, dstLen, &srcHeader->chars, srcLen);  // src: GUESS (medium)
     *dstStr = ((unsigned)*dstStr & 3) | mergedData;
     // Release the old header; the last reference frees it through the allocator's vtable.
     if (_InterlockedExchangeAdd((volatile long*)((u64*)dstHeader + 1), -1) == 1)

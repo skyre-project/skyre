@@ -535,8 +535,8 @@ namespace {
 // Struct_14078ca60_actorForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14078ca60_actorForm {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int actorHandle;                 // 10  src: GUESS (low)
+    unsigned int targetHandle;                 // 14  src: GUESS (low)
 };
 }
 namespace {
@@ -546,7 +546,7 @@ namespace {
 // Struct_14078ca60_form: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14078ca60_form {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int actorHandle;  // 10  src: GUESS (low)
 };
 }
 namespace {
@@ -2339,7 +2339,7 @@ namespace {
 // Struct_14078c850_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of RefrInteraction at the same offsets
 struct Struct_14078c850_self {
-    Struct_14078c850_unk00* unk00;  // 00
+    Struct_14078c850_unk00* _refCount;  // 00  src: GUESS (low) (field of RefrInteraction)
     unsigned char _pad_8[0x10];
     char synced;  // 18
     unsigned char _pad_19[0x7];
@@ -2370,9 +2370,9 @@ bool RefrInteraction::BeginInteraction(Actor* self, char** formRef /* src: GUESS
     bool matched = false;  // src: GUESS (medium)
     {
         RefGuard_14078ca60 flagsRef;
-        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&actorForm->unk10, &flagsRef.p);
+        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&actorForm->actorHandle, &flagsRef.p);
         RefGuard_14078ca60 idRef;
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&actorForm->unk14, &idRef.p);
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&actorForm->targetHandle, &idRef.p);
         Opaque_14078ca60_refFromFlags* refFromFlags = (Opaque_14078ca60_refFromFlags*)flagsRef.p;  // src: GUESS (low)
         char* refFromId = idRef.p;  // src: GUESS (low)
         if (refFromId && refFromFlags && refFromId == (char*)self) {
@@ -2388,7 +2388,7 @@ bool RefrInteraction::BeginInteraction(Actor* self, char** formRef /* src: GUESS
         return false;
 
     Struct_14078ca60_form* form = (Struct_14078ca60_form*)*formRef;  // src: GUESS (medium)
-    unsigned int flags32 = form->unk10;  // src: GUESS (low)
+    unsigned int flags32 = form->actorHandle;  // src: GUESS (low)
     unsigned int dataA = (*(unsigned int (**)(char*))(*(char**)form + 0x28))((char*)form);  // src: GUESS (low)
     unsigned int dataB = (*(unsigned int (**)(char*))(*(char**)form + 0x68))((char*)form);  // src: GUESS (low)
     SitSleepIdleHandlerHelper_SetActorSitSleepState(actionCtx, self, dataB, &flags32, dataA);
@@ -2488,9 +2488,9 @@ long long RefrInteraction::SaveGame(BGSSaveGameBuffer* saveBuffer /* src: GUESS 
 long long RefrInteraction::FinishLoadGame() {
     SKD_FN(14078c850);
     Struct_14078c850_self* self /* src: GUESS (medium) */ = (Struct_14078c850_self*)this;
-    long long result = (*(long long (**)(void*))(self->unk00)->unk60)(self);  // src: GUESS (medium)
+    long long result = (*(long long (**)(void*))(self->_refCount)->unk60)(self);  // src: GUESS (medium)
     if (self->synced)
-        return (*(long long (**)(void*))(self->unk00)->unk40)(self);
+        return (*(long long (**)(void*))(self->_refCount)->unk40)(self);
     return result;
 }
 

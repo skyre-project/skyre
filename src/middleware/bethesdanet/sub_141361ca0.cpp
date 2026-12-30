@@ -18,10 +18,10 @@ namespace {
 // Struct_141361ca0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141361ca0_a1 {
     unsigned char _pad_0[0x21FB8];
-    unsigned char unk21FB8[0x1070];     // 21FB8  src: SHAPE (embedded object: address only)
-    unsigned long long unk23028;        // 23028
-    unsigned long long unk23030;        // 23030
-    unsigned long long unk23038;        // 23038
+    unsigned char jsonWriter[0x1070];     // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long callback;        // 23028  src: GUESS (medium)
+    unsigned long long callbackDeleter;        // 23030  src: GUESS (medium)
+    unsigned long long error;        // 23038  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141361ca0_a1) == 0x23040, "Struct_141361ca0_a1 layout");
 }
@@ -146,13 +146,13 @@ extern "C" void* sub_141361ca0(Struct_141361ca0_a1* self /* src: GUESS (medium) 
 
     bnet_Request_ctor_d39a0(self, 10, arg, 0, 0, 0);
     *(uint64_t*)self = (uint64_t)vtbl_141af5fe0;
-    JsonWriter_ctor_ffec0(&self->unk21FB8);
+    JsonWriter_ctor_ffec0(&self->jsonWriter);
 
-    self->unk23028 = callback[0];
-    self->unk23030 = callback[1];
+    self->callback = callback[0];
+    self->callbackDeleter = callback[1];
     callback[0] = 0;
     callback[1] = 0;
-    self->unk23038 = 0;
+    self->error = 0;
 
     bnet_Request_AddAgentHeader_5e8a0((char*)self);
     void* acceptVal = L"application/json";

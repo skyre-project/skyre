@@ -14,7 +14,7 @@
 namespace {
 // Struct_14091c9f0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14091c9f0_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char effect[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x20];
 };
 static_assert(sizeof(Struct_14091c9f0_data_el) == 0x28, "Struct_14091c9f0_data_el layout");
@@ -29,7 +29,7 @@ struct Struct_14091c9f0_paramsLater {
     unsigned char _pad_0[0xC];
     int paramType;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    void* unk18;                        // 18
+    void* enchantment;                        // 18  src: GUESS (low)
     float minValue;                        // 20  src: GUESS (low)
     float rounded;                        // 24  src: GUESS (low)
 };
@@ -92,7 +92,7 @@ int CraftingSubMenus__EnchantConstructMenu__CreateEffectFunctor::Visit(Effect* e
         value = scaled;
     }
     Struct_14091c9f0_paramsLater* params = (Struct_14091c9f0_paramsLater*)this->enchantmentParams;  // src: GUESS (medium)
-    Opaque_14091c9f0_paramsField18* paramsField18 = (Opaque_14091c9f0_paramsField18*)params->unk18;  // src: GUESS (low)
+    Opaque_14091c9f0_paramsField18* paramsField18 = (Opaque_14091c9f0_paramsField18*)params->enchantment;  // src: GUESS (low)
     TESForm* baseForm = this->baseObject;  // src: GUESS (low)
     BGSEntryPoint_HandleEntryPoint(0x4d, (Obj*)g_pPlayer, (void*)paramsField18, baseForm, &value);
     float rounded = value;  // src: GUESS (medium)
@@ -134,8 +134,8 @@ LABEL_20: {
         durationOut = (int)(float)((int)clampedValue + (frac >= 0.5f));
     }
 }
-    Effect_SetMagnitude(((Struct_14091c9f0_data_el*)this->createdEffects.data)[(size_t)newIndex].unk00, magnitude);
-    Effect_SetDuration(((Struct_14091c9f0_data_el*)this->createdEffects.data)[(size_t)newIndex].unk00, durationOut);
+    Effect_SetMagnitude(((Struct_14091c9f0_data_el*)this->createdEffects.data)[(size_t)newIndex].effect, magnitude);
+    Effect_SetDuration(((Struct_14091c9f0_data_el*)this->createdEffects.data)[(size_t)newIndex].effect, durationOut);
     return 1;
 }
 

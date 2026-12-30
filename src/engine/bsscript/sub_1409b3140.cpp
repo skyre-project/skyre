@@ -8,9 +8,9 @@ namespace {
 // Struct_1409b3140_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b3140_self {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x28];          // 40  src: SHAPE (embedded object: address only)
-    unsigned int unk68;                 // 68
+    unsigned char entryMap[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char entryTable[0x28];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int lock;                 // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b3140_self) == 0x6C, "Struct_1409b3140_self layout");
 }
@@ -91,11 +91,11 @@ extern "C" void sub_1409b3140(Struct_1409b3140_self* self /* src: GUESS (medium)
                               clib::BSFixedString* nameA /* src: GUESS (low) */,
                               clib::BSFixedString* nameB /* src: GUESS (low) */) {
     TagScope tag(0x18);
-    SpinLockGuard guard((unsigned*)&self->unk68);
+    SpinLockGuard guard((unsigned*)&self->lock);
 
     // Null ref, or both names match the globals: just drop the key from the first table.
     if (!*newRef || (nameA->data == *(char**)GetEmptyUserEvent() && nameB->data == *(char**)GetEmptyUserEvent())) {
-        BSTScrapHashMap_Erase(&self->unk38, &key);
+        BSTScrapHashMap_Erase(&self->entryMap, &key);
     } else {
         Entry entry;  // src: GUESS (medium)
         volatile signed __int32* newPtr = *newRef;  // src: GUESS (medium)
@@ -110,6 +110,6 @@ extern "C" void sub_1409b3140(Struct_1409b3140_self* self /* src: GUESS (medium)
         BSFixedString_assign_b11e0(&entry.s1.p, nameA);
         BSFixedString_assign_b11e0(&entry.s2.p, nameB);
         char unused;  // src: GUESS (low)
-        BSTHashMap_uint32_t_RefPair_InsertOrUpdate(&self->unk40, &key, &entry.ptr, &unused);
+        BSTHashMap_uint32_t_RefPair_InsertOrUpdate(&self->entryTable, &key, &entry.ptr, &unused);
     }
 }

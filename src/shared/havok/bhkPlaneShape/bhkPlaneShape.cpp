@@ -22,7 +22,7 @@ namespace {
 // Struct_1410b13d0_scaleSource: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b13d0_scaleSource {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float scale;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b13d0_scaleSource) == 0x6C, "Struct_1410b13d0_scaleSource layout");
 }
@@ -201,10 +201,10 @@ long long bhkPlaneShape::ApplyScale(bhkShape* ctx /* src: GUESS (low) */, void* 
     char outFlag;  // src: GUESS (low)
     // slot 0x2F returns a pointer to the matrix block; outFlag is an out-parameter
     __m128* matrix = (__m128*)this->CreateCinfo((bool*)&outFlag);  // src: GUESS (medium)
-    __m128 scale = _mm_shuffle_ps(_mm_load_ss(&((Struct_1410b13d0_scaleSource*)scaleSource)->unk68),  // src: GUESS (low)
-                                  _mm_load_ss(&((Struct_1410b13d0_scaleSource*)scaleSource)->unk68), 0);  // src: GUESS (medium)
+    __m128 scale = _mm_shuffle_ps(_mm_load_ss(&((Struct_1410b13d0_scaleSource*)scaleSource)->scale),  // src: GUESS (low)
+                                  _mm_load_ss(&((Struct_1410b13d0_scaleSource*)scaleSource)->scale), 0);  // src: GUESS (medium)
     // scale only when the factor at +0x68 is not identity
-    if (((Struct_1410b13d0_scaleSource*)scaleSource)->unk68 != 1.0f) {
+    if (((Struct_1410b13d0_scaleSource*)scaleSource)->scale != 1.0f) {
         matrix[2] = _mm_mul_ps(scale, matrix[2]);
         matrix[3] = _mm_mul_ps(scale, matrix[3]);
     }

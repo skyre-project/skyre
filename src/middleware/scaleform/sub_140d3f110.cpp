@@ -7,8 +7,8 @@
 namespace {
 // Struct_140d3f110_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d3f110_a1 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long entries;                    // 00  src: GUESS (medium)
+    long long count;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3f110_a1) == 0x10, "Struct_140d3f110_a1 layout");
 }
@@ -16,17 +16,17 @@ extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140d3f110(Struct_140d3f110_a1* self) {
-    long long unk08 = self->unk08;
-    long long unk00 = self->unk00;
+    long long unk08 = self->count;
+    long long unk00 = self->entries;
     if (unk08) {
-        long long* cursor = (long long*)(unk00 + 0x10 * self->unk08 - 8);
+        long long* cursor = (long long*)(unk00 + 0x10 * self->count - 8);
         do {
             if (*cursor)
                 GRefCountNTSImpl_Release((void*)*cursor);
             cursor -= 2;
             --unk08;
         } while (unk08);
-        unk00 = self->unk00;
+        unk00 = self->entries;
     }
     return ((long long (*)(void*, long long))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, unk00);
 }

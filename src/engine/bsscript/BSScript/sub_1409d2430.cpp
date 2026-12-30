@@ -13,7 +13,7 @@ namespace {
 // Struct_1409d2430_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409d2430_p {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409d2430_p) == 0x10, "Struct_1409d2430_p layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_1409d2430_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409d2430_key {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409d2430_key) == 0x10, "Struct_1409d2430_key layout");
 }
@@ -117,9 +117,9 @@ extern "C" unsigned long long* sub_1409d2430(unsigned long long* out /* src: GUE
     RecGuard rec;  // src: GUESS (medium) (holds found record, released on scope exit)
     void* lookup = (*(void* (**)(void*))((char*)*ctx + 0x168))(ctx);  // src: GUESS (low)
     void* form = (*(void* (**)(void*, unsigned int, void*))(*(char**)lookup + 0x20))(lookup, 0x3D, ref);  // src: GUESS (low)
-    if (!((BSScript__IVirtualMachine*)ctx)->FindBoundObject((uint64_t)form, (const char*)(*(uintptr_t*)&key->unk08), &rec.p) &&
+    if (!((BSScript__IVirtualMachine*)ctx)->FindBoundObject((uint64_t)form, (const char*)(*(uintptr_t*)&key->name), &rec.p) &&
         (*(bool (**)(void*, uintptr_t, long long*))((char*)*ctx + 0xA8))(
-            ctx, (uintptr_t)&key->unk08, &rec.p)) {
+            ctx, (uintptr_t)&key->name, &rec.p)) {
         if (!rec.p)
             return out;  // src: GUESS (low)
 
@@ -127,7 +127,7 @@ extern "C" unsigned long long* sub_1409d2430(unsigned long long* out /* src: GUE
         unsigned int flags = 0;  // src: GUESS (low) (out-param of a lookup)
         {
             RefPtr holder;  // src: GUESS (medium) (owning ref to record's object)
-            RefObj* obj = (RefObj*)((Struct_1409d2430_p*)rec.p)->unk08;  // src: GUESS (medium)
+            RefObj* obj = (RefObj*)((Struct_1409d2430_p*)rec.p)->typeInfo;  // src: GUESS (medium)
             RefObj* held = nullptr;  // src: GUESS (medium)
             if (obj) {
                 held = obj;

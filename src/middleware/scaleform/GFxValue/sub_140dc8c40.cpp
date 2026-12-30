@@ -21,9 +21,9 @@ namespace {
 // Struct_140dc8c40_tfObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc8c40_tfObj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc8c40_tfObj) == 0x28, "Struct_140dc8c40_tfObj layout");
 }
@@ -83,7 +83,7 @@ extern "C" void sub_140dc8c40(GASFnCall* fnCall /* src: GUESS (high) */) {
         char* p = (char*)fnCall->ThisPtr;
         tfObj = (Struct_140dc8c40_tfObj*)(p ? (p - 0x20) : nullptr);
         if (tfObj) {
-            tfObj->unk10 = (tfObj->unk10 + 1) & 0x8FFFFFFFu;
+            tfObj->refCount = (tfObj->refCount + 1) & 0x8FFFFFFFu;
         }
     } else {
         GASEnvironment* env = fnCall->Env;
@@ -143,9 +143,9 @@ extern "C" void sub_140dc8c40(GASFnCall* fnCall /* src: GUESS (high) */) {
 
     GASValue_SetAsObject((char*)fnCall->Result, (char*)tfObj);
     if (tfObj) {
-        unsigned int rc = tfObj->unk10;
+        unsigned int rc = tfObj->refCount;
         if ((rc & 0x3FFFFFFu) != 0) {
-            tfObj->unk10 = rc - 1;
+            tfObj->refCount = rc - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)tfObj);
         }
     }

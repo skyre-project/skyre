@@ -6,14 +6,14 @@ namespace {
 // Struct_140b35b10_a1_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b35b10_a1_h {
     unsigned char _pad_0[0xAC0];
-    unsigned char unkAC0[0x8];  // AC0
+    unsigned char agentFuncTable[0x8];  // AC0  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140b35b10_a1_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b35b10_a1_el {
-    unsigned char unk00[0x28];  // 00
+    unsigned char getPenetrations[0x28];  // 00  src: GUESS (medium)
 };
 }
 
@@ -21,7 +21,7 @@ namespace {
 // Struct_140b35b10_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b35b10_a2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char shapeType[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b35b10_a2) == 0x20, "Struct_140b35b10_a2 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140b35b10_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b35b10_a4 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char shapeType[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b35b10_a4) == 0x20, "Struct_140b35b10_a4 layout");
 }
@@ -154,11 +154,11 @@ extern "C" char* sub_140b35b10(char* a1, Struct_140b35b10_a2* shapeA /* src: GUE
     bodyB.ForceCollideOntoPpu = reinterpret_cast<char*>(&bodyB) - reinterpret_cast<char*>(&bodyB.handleId);
     bodyB.handleFlags = 0;
 
-    int64_t typeB = *(int32_t*)&shapeB->unk18;
-    int64_t typeA = *(int32_t*)&shapeA->unk18;
+    int64_t typeB = *(int32_t*)&shapeB->shapeType;
+    int64_t typeA = *(int32_t*)&shapeA->shapeType;
     uint8_t agentIdx = *reinterpret_cast<uint8_t*>(a1 + (typeA << 5) + typeB + 0x2B0);
     typedef void(__fastcall * GetPenetrationsFn)(CollidableTemp*, CollidableTemp*, ProcessCollisionInput*, void*);
-    GetPenetrationsFn fn = *(GetPenetrationsFn*)&((Struct_140b35b10_a1_el*)((Struct_140b35b10_a1_h*)a1)->unkAC0)[agentIdx].unk00[0];
+    GetPenetrationsFn fn = *(GetPenetrationsFn*)&((Struct_140b35b10_a1_el*)((Struct_140b35b10_a1_h*)a1)->agentFuncTable)[agentIdx].getPenetrations[0];
     fn(&bodyA, &bodyB, &input, penOut);
 
     clf.vftable = vtbl_141820b98;

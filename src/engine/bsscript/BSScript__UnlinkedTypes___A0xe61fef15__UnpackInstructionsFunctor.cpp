@@ -25,9 +25,9 @@ namespace {
 // Struct_1414dbe90_map: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414dbe90_map {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     void* buckets;  // 28  src: GUESS (low)
 };
@@ -37,8 +37,8 @@ static_assert(sizeof(Struct_1414dbe90_map) == 0x30, "Struct_1414dbe90_map layout
 namespace {
 // Struct_1414dbe90_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414dbe90_entry {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int key;                 // 00  src: GUESS (medium)
+    int targetIndex;                          // 04  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414dbe90_entry) == 0x10, "Struct_1414dbe90_entry layout");
@@ -144,11 +144,11 @@ long long BSScript__UnlinkedTypes___A0xe61fef15__UnpackInstructionsFunctor::sub_
             BSCRC32_CRC_4Bytes(&hash, key);
             Opaque_1414dbe90_buckets* buckets = (Opaque_1414dbe90_buckets*)map->buckets;  // src: GUESS (medium)
             if (buckets) {
-                Struct_1414dbe90_entry* entry = &((Struct_1414dbe90_entry*)buckets)[((unsigned long long)(map->unk0C - 1) & (unsigned long long)hash)];  // src: GUESS (medium)
+                Struct_1414dbe90_entry* entry = &((Struct_1414dbe90_entry*)buckets)[((unsigned long long)(map->capacity - 1) & (unsigned long long)hash)];  // src: GUESS (medium)
                 bool atEnd = entry->next == nullptr;  // src: GUESS (medium)
-                for (; !atEnd; atEnd = (char*)entry == (char*)map->unk18) {
-                    if (entry->unk00 == formKey) {
-                        value = entry->unk04;
+                for (; !atEnd; atEnd = (char*)entry == (char*)map->sentinel) {
+                    if (entry->key == formKey) {
+                        value = entry->targetIndex;
                         goto LABEL_11;
                     }
                     entry = (Struct_1414dbe90_entry*)entry->next;

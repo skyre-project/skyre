@@ -25,16 +25,16 @@ static_assert(offsetof(Struct_141353510_session, unk2B0) == 0x2B0, "unk2B0 offse
 // Struct_141353510_owner: the object whose session pointer is at +0x23028; src: SHAPE (unk<offset>)
 struct Struct_141353510_owner {
     unsigned char _pad_0[0x23028];
-    Struct_141353510_session* unk23028;  // 23028  // src: GUESS (confidence: medium) (session object)
+    Struct_141353510_session* callback;  // 23028  // src: GUESS (confidence: medium) (session object); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141353510_owner) == 0x23030, "Struct_141353510_owner layout");
-static_assert(offsetof(Struct_141353510_owner, unk23028) == 0x23028, "unk23028 offset");
+static_assert(offsetof(Struct_141353510_owner, callback) == 0x23028, "unk23028 offset");
 }
 
 extern "C" void FixedString_Append_28a50(Struct_141353510_string* self, const char* text);  // 141328a50
 
 extern "C" void sub_141353510(Struct_141353510_owner* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_141353510_string* string = &self->unk23028->unk2B0;
+    Struct_141353510_string* string = &self->callback->unk2B0;
     if (string->length != 0)
         return;
     // retail stores both even though the length is known to be zero here

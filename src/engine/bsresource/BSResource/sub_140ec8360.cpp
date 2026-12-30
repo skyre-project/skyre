@@ -13,7 +13,7 @@ struct Struct_140ec8360_record {
     unsigned int size;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char stream[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec8360_record) == 0x28, "Struct_140ec8360_record layout");
 }
@@ -33,9 +33,9 @@ extern "C" void sub_140ec8360(Struct_140ec8360_owner* owner /* src: GUESS (low) 
     int flags = record->flags;  // src: GUESS (medium)
     if (flags < 0) {
         unsigned rawSize = record->size;  // src: GUESS (medium)
-        sub_140ec8080(owner, key, &record->unk20, rawSize & 0x7fffffffu, flags & 0x3fffffff,
+        sub_140ec8080(owner, key, &record->stream, rawSize & 0x7fffffffu, flags & 0x3fffffff,
                       &record->unk18, (flags & 0x40000000) != 0, (int)rawSize < 0);
         return;
     }
-    BSResource_Table_FindOrCreateRecord(owner, key, &record->unk20);
+    BSResource_Table_FindOrCreateRecord(owner, key, &record->stream);
 }

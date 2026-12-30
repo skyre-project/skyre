@@ -14,7 +14,7 @@ namespace {
 // Struct_140a0a2d0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a0a2d0_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a0a2d0_p) == 0x10, "Struct_140a0a2d0_p layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140a0a2d0_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a0a2d0_value {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a0a2d0_value) == 0x10, "Struct_140a0a2d0_value layout");
 }
@@ -151,11 +151,11 @@ extern "C" unsigned long long* sub_140a0a2d0(unsigned long long* out /* src: GUE
     void* key = (*(void* (**)(void*, unsigned int, void*))(*(char**)resolver + 0x20))(resolver, 0x3D, owner);  // src: GUESS (low) lookup key
 
     bool found = (*(bool (**)(void*, void*, unsigned long long, ScriptBoundObjectRef**))((char*)*self + 0xE0))(  // src: GUESS (low)
-        self, key, value->unk08, &boundObj);
+        self, key, value->name, &boundObj);
 
     if (!found) {
         bool retry = (*(bool (**)(void*, unsigned long long, ScriptBoundObjectRef**))((char*)*self + 0xA8))(  // src: GUESS (low)
-            self, (unsigned long long)&value->unk08, &boundObj);
+            self, (unsigned long long)&value->name, &boundObj);
         if (!retry) {
             goto LABEL_26;
         }
@@ -165,7 +165,7 @@ extern "C" unsigned long long* sub_140a0a2d0(unsigned long long* out /* src: GUE
             {
                 Ptr56 objRef((RefObj*)boundObj->object);  // src: GUESS (low)
                 if ((*(bool (**)(void*, char*, unsigned int*))((char*)*self + 0x68))(
-                        self, (char*)((Struct_140a0a2d0_p*)objRef.p)->unk08, &slotIndex)) {
+                        self, (char*)((Struct_140a0a2d0_p*)objRef.p)->name, &slotIndex)) {
                     void* target = (*(void* (**)(void*, unsigned int, void*))((char*)*helper + 0x20))(helper, 0x3D, owner);  // src: GUESS (low) bind target
                     if ((*(bool (**)(void*, unsigned int, void*))((char*)*helper + 0x8))(helper, slotIndex, target) ||
                         target == (*(void* (**)(void*))((char*)*helper + 0x18))(helper)) {

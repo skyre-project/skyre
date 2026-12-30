@@ -10,7 +10,7 @@ namespace {
 // Struct_1413d17c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413d17c0_a1 {
     unsigned char _pad_0[0x23028];
-    char* unk23028;  // 23028
+    char* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413d17c0_a1) == 0x23030, "Struct_1413d17c0_a1 layout");
 }
@@ -173,9 +173,9 @@ extern "C" uint64_t* sub_1413d17c0(Struct_1413d17c0_a1* client /* src: GUESS (me
                 (*(void(__fastcall**)(uint64_t*, char*))(*(uint64_t*)client + 0x30))((uint64_t*)client, err_buf.msg);
                 (*(void(__fastcall**)(uint64_t*, uint64_t*, long long))(*(uint64_t*)client + 0x20))((uint64_t*)client, out, err_code);
             } else {
-                Struct_1413d17c0_ptr* ptr = (Struct_1413d17c0_ptr*)client->unk23028;
+                Struct_1413d17c0_ptr* ptr = (Struct_1413d17c0_ptr*)client->callback;
                 ptr->resultCode = status;
-                Struct_1413d17c0_v8* consumeResult = (Struct_1413d17c0_v8*)client->unk23028;
+                Struct_1413d17c0_v8* consumeResult = (Struct_1413d17c0_v8*)client->callback;
                 consumeResult->unk80 = data.f0;
                 assign_d10c0((char*)&consumeResult->unk88, data.f8);
                 assign_d11b0((char*)&consumeResult->unkF0, data.f70);
@@ -196,8 +196,8 @@ extern "C" uint64_t* sub_1413d17c0(Struct_1413d17c0_a1* client /* src: GUESS (me
                 FixedString_assign_d0f00((char*)&consumeResult->unk7E8, (char*)&data.f760 + 8);
                 bnet_FixedString_assign_4b6e0((char*)&consumeResult->unk830, (char*)&data.f7B0);
                 consumeResult->hasResult = 1;
-                uint64_t v9 = (uint64_t)client->unk23028;
-                client->unk23028 = 0;
+                uint64_t v9 = (uint64_t)client->callback;
+                client->callback = 0;
                 out[0] = v9;
                 out[1] = (uint64_t)&bnet_DeleteObject_09e30;
             }

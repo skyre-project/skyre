@@ -6,7 +6,7 @@ namespace {
 // Struct_141305530_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141305530_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* session;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141305530_a1) == 0x10, "Struct_141305530_a1 layout");
 }
@@ -15,8 +15,8 @@ namespace {
 // Struct_141305530_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141305530_v1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x144];         // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk14C;                // 14C
+    unsigned char lock[0x144];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int language;                // 14C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141305530_v1) == 0x150, "Struct_141305530_v1 layout");
 }
@@ -37,10 +37,10 @@ struct SRWSharedGuard {
 }
 
 extern "C" unsigned int sub_141305530(Struct_141305530_a1* self /* src: GUESS (medium) */) {
-    Struct_141305530_v1* unk08 = (Struct_141305530_v1*)self->unk08;
+    Struct_141305530_v1* unk08 = (Struct_141305530_v1*)self->session;
     if (!unk08)
         return 0x11;
-    SRWSharedGuard g((char*)&unk08->unk08);
-    unsigned int unk14C = unk08->unk14C;
+    SRWSharedGuard g((char*)&unk08->lock);
+    unsigned int unk14C = unk08->language;
     return unk14C;
 }

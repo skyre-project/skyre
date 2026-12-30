@@ -18,8 +18,8 @@ namespace {
 // Struct_1410a8fb0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410a8fb0_self {
     unsigned char _pad_0[0xD0];
-    Struct_1410a8fb0_unkD0* unkD0;      // D0
-    int unkD8;                          // D8
+    Struct_1410a8fb0_unkD0* destination;      // D0  src: GUESS (low)
+    int entryCount;                          // D8  src: GUESS (medium)
     unsigned char _pad_DC[0x4];
 };
 static_assert(sizeof(Struct_1410a8fb0_self) == 0xE0, "Struct_1410a8fb0_self layout");
@@ -39,15 +39,15 @@ extern "C" void sub_1410a8fb0(Struct_1410a8fb0_self* self /* src: GUESS (medium)
     if (!src)
         return;
     int entryIndex = 0;  // src: GUESS (medium) loop index over entries
-    if (self->unkD8 > 0) {
+    if (self->entryCount > 0) {
         s64 entryOffset = 0;  // src: GUESS (medium) byte offset of source entry, stride 0x60
         do {
             char* srcEntryArray = (char*)src->entryArray;  // src: GUESS (medium) source entry array
             unsigned int srcCount = *(unsigned int*)(srcEntryArray + entryOffset + 0x48);  // src: GUESS (medium) count passed as a3
             Opaque_1410a8fb0_srcPtr* srcPtr = (Opaque_1410a8fb0_srcPtr*)*(char**)(srcEntryArray + entryOffset + 0x40);  // src: GUESS (medium) pointer passed as a2
-            hkArray_AssignUInt16Copy((char*)(self->unkD0)->unk40 + (long long)entryIndex * 0x60, srcPtr, srcCount);
+            hkArray_AssignUInt16Copy((char*)(self->destination)->unk40 + (long long)entryIndex * 0x60, srcPtr, srcCount);
             entryIndex++;
             entryOffset += 0x60;
-        } while (entryIndex < self->unkD8);
+        } while (entryIndex < self->entryCount);
     }
 }

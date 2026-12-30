@@ -20,9 +20,9 @@ namespace {
 // Struct_140355e60_v17: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140355e60_v17 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0x6];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_1B[0x1];
 };
 static_assert(sizeof(Struct_140355e60_v17) == 0x1C, "Struct_140355e60_v17 layout");
@@ -32,7 +32,7 @@ namespace {
 // Struct_140355e60_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140355e60_handle {
     unsigned char _pad_0[0x24];
-    unsigned char unk24;  // 24
+    unsigned char packageType;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140355e60_handle) == 0x25, "Struct_140355e60_handle layout");
 }
@@ -76,7 +76,7 @@ extern "C" char sub_140355e60(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
     bool result = Script_ParseParameters((char*)self, (char*)data, (unsigned*)outOffset, form, (long long)secondRef, scriptObj, (long long)locals, &targetRef, &v20, &firstLocRef, &secondLocRef, &flag, &byte0);
     if (!result)
         return result;
-    if (!form || !targetRef || (form->formFlags & 0x800) || (((Struct_140355e60_v17*)targetRef)->unk10 & 0x800))
+    if (!form || !targetRef || (form->formFlags & 0x800) || (((Struct_140355e60_v17*)targetRef)->formFlags & 0x800))
         return 1;
     PackageLocation* slotA /* src: GUESS (medium) */ = 0;
     PackageLocation* slotB /* src: GUESS (medium) */ = 0;
@@ -94,7 +94,7 @@ extern "C" char sub_140355e60(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
     if (form->formType == FormType::kActorCharacter)
         actor = (Actor*)form;
     Actor* targetObj /* src: GUESS (medium) */ = 0;
-    if (targetRef && ((Struct_140355e60_v17*)targetRef)->unk1A == 0x3e)
+    if (targetRef && ((Struct_140355e60_v17*)targetRef)->formType == 0x3e)
         targetObj = (Actor*)targetRef;
     // Bail out to the activate path when either side is unusable or already flagged.
     if (!actor || !targetObj || (actor->formFlags & 0x800) || (targetObj->formFlags & 0x800) || (actor->actorState1.lifeState & 0x3c000) == 0x1c000) {
@@ -102,7 +102,7 @@ extern "C" char sub_140355e60(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
     } else if (actor != (Actor*)g_pPlayer) {
         actor->InitiateDialogue(targetObj, slotA, slotB);
         Struct_140355e60_handle* handle /* src: GUESS (low) */ = (Struct_140355e60_handle*)Actor_GetCurrentPackage_a15c0(actor);
-        if (handle && handle->unk24 == 0x1c)
+        if (handle && handle->packageType == 0x1c)
             (*(char**)&g_pPlayer->aiConversationRunning) = (char*)handle;
     } else {
         targetObj->ActivateRef((char*)g_pPlayer, 0, 0, 1, 0);

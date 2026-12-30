@@ -8,7 +8,7 @@ namespace {
 // Struct_1408ad160_newObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ad160_newObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ad160_newObj) == 0x10, "Struct_1408ad160_newObj layout");
 }
@@ -18,7 +18,7 @@ namespace {
 struct Struct_1408ad160_oldObj {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ad160_oldObj) == 0xC, "Struct_1408ad160_oldObj layout");
 }
@@ -28,11 +28,11 @@ extern "C" long long sub_1408ad160(volatile long** smartPtr /* src: GUESS (mediu
     volatile Struct_1408ad160_oldObj* oldObj = (Struct_1408ad160_oldObj*)*smartPtr;  // src: GUESS (medium)
     if (*smartPtr != (volatile long*)newObj) {
         if (newObj)
-            _InterlockedIncrement((volatile long*)((Struct_1408ad160_newObj*)newObj)->unk08);
+            _InterlockedIncrement((volatile long*)((Struct_1408ad160_newObj*)newObj)->refCount);
         *smartPtr = (volatile long*)newObj;
         if (oldObj) {
             // Release the previous referent; the destructor runs when the count drops to zero.
-            newObj = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldObj->unk08, -1);
+            newObj = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldObj->refCount, -1);
             if ((int)newObj == 1)
                 return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)&oldObj->unk00)->DeleteThis)(&oldObj->unk00);
         }

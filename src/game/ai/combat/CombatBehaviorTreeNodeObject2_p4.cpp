@@ -16,7 +16,7 @@ namespace {
 // Struct_14087c930_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14087c930_record {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int offset;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14087c930_record) == 0xC, "Struct_14087c930_record layout");
 }
@@ -25,8 +25,8 @@ namespace {
 // Struct_14087c930_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14087c930_this {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    unsigned int unk30;                 // 30
+    unsigned char resourceName[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int priority;                 // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14087c930_this) == 0x34, "Struct_14087c930_this layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_14087c930_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14087c930_src {
     unsigned char _pad_0[0x120];
-    unsigned int unk120;  // 120
+    unsigned int stackPos;  // 120  src: GUESS (low) (field of CombatBehaviorThread)
 };
 static_assert(sizeof(Struct_14087c930_src) == 0x124, "Struct_14087c930_src layout");
 }
@@ -63,9 +63,9 @@ char CombatBehaviorTreeNodeObject2::Enter(char* src /* src: GUESS (medium) */) {
     unsigned char record[0x18];  // src: GUESS (high)
     // ByteBuffer::ReserveAdvance: reads the 0x18-byte header from src
     ByteBuffer_ReserveAdvance(src, record, 0x18);
-    unsigned offset = ((Struct_14087c930_record*)record)->unk08;  // src: GUESS (medium)
+    unsigned offset = ((Struct_14087c930_record*)record)->offset;  // src: GUESS (medium)
     // CombatBehaviorTreeNodeObjectBase::InitResourceRequest on this's +0x28 block
-    CombatBehaviorAcquireResource_ctor_71f40(*(char**)src + offset, ((Struct_14087c930_this*)this)->unk28, ((Struct_14087c930_this*)this)->unk30, 0);
+    CombatBehaviorAcquireResource_ctor_71f40(*(char**)src + offset, ((Struct_14087c930_this*)this)->resourceName, ((Struct_14087c930_this*)this)->priority, 0);
     // CombatBehaviorTreeNodeObjectBase::SubmitNodeRequest with the +0x120 offset from src
-    return CombatBehaviorAcquireResource_Enter(*(char**)src + ((Struct_14087c930_src*)src)->unk120);
+    return CombatBehaviorAcquireResource_Enter(*(char**)src + ((Struct_14087c930_src*)src)->stackPos);
 }

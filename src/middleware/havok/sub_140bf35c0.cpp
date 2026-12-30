@@ -11,7 +11,7 @@ namespace {
 // Struct_140bf35c0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bf35c0_src {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bf35c0_src) == 0xC, "Struct_140bf35c0_src layout");
 }
@@ -35,15 +35,15 @@ extern "C" hkaRagdollInstance* sub_140bf35c0(hkaRagdollInstance* self, Opaque_14
     self->skeleton = 0;
     hkaRagdollInstance_commonInit(self, a, b, c);
     unsigned cap = self->boneToRigidBodyMap.capacityAndFlags;
-    if ((int)(cap & 0x3fffffff) < src->unk08) {
+    if ((int)(cap & 0x3fffffff) < src->count) {
         if ((int)cap >= 0)
             (*(void (**)(void*, void*, unsigned))(hkContainerHeapAllocator_s_alloc + 0x20))(&hkContainerHeapAllocator_s_alloc, self->boneToRigidBodyMap.data, (cap & 0x3fffffff) * 4);
-        int sz = src->unk08 << 2;
+        int sz = src->count << 2;
         void* p = (*(void* (**)(void*, int*))(hkContainerHeapAllocator_s_alloc + 0x18))(&hkContainerHeapAllocator_s_alloc, &sz);
         self->boneToRigidBodyMap.data = p;
         self->boneToRigidBodyMap.capacityAndFlags = (sz + ((sz >> 31) & 3)) >> 2;
     }
-    int n = src->unk08;
+    int n = src->count;
     long long cnt = n;
     unsigned* dst = (unsigned int*)self->boneToRigidBodyMap.data;
     self->boneToRigidBodyMap.size = n;

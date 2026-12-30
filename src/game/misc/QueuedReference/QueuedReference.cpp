@@ -33,7 +33,7 @@
 namespace {
 // Struct_140194180_data_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140194180_data_el_b {
-    long long unk00;                    // 00
+    long long entry;                    // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -65,7 +65,7 @@ struct Struct_QueuedReference_unk60_el {
 namespace {
 // Struct_140194180_data_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140194180_data_el {
-    long long unk00;                    // 00
+    long long entry;                    // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -74,7 +74,7 @@ namespace {
 // Struct_140194180_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140194180_data {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* modelNode;  // 28  src: GUESS (medium)
 };
 }
 
@@ -82,7 +82,7 @@ namespace {
 // Struct_140194180_spref: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140194180_spref {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -188,9 +188,9 @@ namespace {
 // Struct_140193680_smartPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140193680_smartPtr {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int formID;  // 14  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_18[0x28];
-    Struct_140193680_unk40* unk40;  // 40
+    Struct_140193680_unk40* baseObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140193680_smartPtr) == 0x48, "Struct_140193680_smartPtr layout");
 }
@@ -259,7 +259,7 @@ struct Struct_1401938b0_entry {
     unsigned char _pad_0[0xC];
     unsigned int flags;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x18];
-    void* unk28;  // 28
+    void* modelNode;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401938b0_entry) == 0x30, "Struct_1401938b0_entry layout");
 }
@@ -267,7 +267,7 @@ static_assert(sizeof(Struct_1401938b0_entry) == 0x30, "Struct_1401938b0_entry la
 namespace {
 // Struct_1401938b0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401938b0_slot {
-    Struct_1401938b0_entry* unk00;  // 00
+    Struct_1401938b0_entry* entry;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401938b0_slot) == 0x8, "Struct_1401938b0_slot layout");
 }
@@ -580,8 +580,8 @@ long long QueuedReference::GetDebugString(char* dst /* src: GUESS (medium) */, u
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &smartPtr);
         RefGuard_140193680 g = {(char*)smartPtr};  // src: GUESS (low) (scope guard that releases the ref on exit)
         if (smartPtr) {
-            const char* name = *(const char**)(g_pszNONE + (unsigned long long)(smartPtr->unk40)->unk1A * 24);  // src: GUESS (low)
-            int id = smartPtr->unk14;  // src: GUESS (low)
+            const char* name = *(const char**)(g_pszNONE + (unsigned long long)(smartPtr->baseObject)->unk1A * 24);  // src: GUESS (low)
+            int id = smartPtr->formID;  // src: GUESS (low)
             const char* desc = (*(const char* (**)(void*))(*(char**)smartPtr + 0x190))(smartPtr);  // src: GUESS (medium)
             crt_sprintf_s_18990(dst, cap, str_QueuedRefSXOfTypeS, desc, id, name);
             result = 1;
@@ -655,12 +655,12 @@ void QueuedReference::DoRequestHandles_1401938b0() {
                 base = (char*)this->entryData;
             }
             Struct_1401938b0_slot* slot = (Struct_1401938b0_slot*)&((Struct_QueuedReference_unk60_el*)base)[(unsigned long long)idx];  // src: GUESS (medium) (16-byte entry slot)
-            Struct_1401938b0_entry* entry = slot->unk00;  // src: GUESS (medium) (entry record pointer)
+            Struct_1401938b0_entry* entry = slot->entry;  // src: GUESS (medium) (entry record pointer)
             if (entry) {
                 unsigned flags = entry->flags;  // src: GUESS (medium) (entry flag word)
                 obj = (TESObjectREFR*)out;
                 if ((((flags & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0) {
-                    this->PopulateProjectToLoadArray((long long*)obj, (BSFadeNode*)slot->unk00->unk28);
+                    this->PopulateProjectToLoadArray((long long*)obj, (BSFadeNode*)slot->entry->modelNode);
                 }
             }
         }
@@ -840,10 +840,10 @@ void QueuedReference::DoOnCollectionFinished(Opaque_140194180_arg2* arg2 /* src:
             long long data = (-1 < this->entryCapacity)
                                  ? (long long)this->entryData
                                  : ((long long)this + 0x60);  // src: GUESS (low) -- slot table base
-            Struct_1401938b0_entry* slot = (Struct_1401938b0_entry*)((Struct_140194180_data_el*)data)[(unsigned long long)idx].unk00;  // src: GUESS (medium) -- active slot entry
+            Struct_1401938b0_entry* slot = (Struct_1401938b0_entry*)((Struct_140194180_data_el*)data)[(unsigned long long)idx].entry;  // src: GUESS (medium) -- active slot entry
             if (slot != 0 &&
                 ((slot->flags & 0x70000000) + 0xd0000000 & 0xefffffff) == 0 &&
-                (char)this->QueuedReference::PopulateProjectToLoadArray((long long*)spref, (BSFadeNode*)((Struct_140194180_data*)(((Struct_140194180_data_el_b*)data)[(unsigned long long)idx].unk00))->unk28) != 0 &&
+                (char)this->QueuedReference::PopulateProjectToLoadArray((long long*)spref, (BSFadeNode*)((Struct_140194180_data*)(((Struct_140194180_data_el_b*)data)[(unsigned long long)idx].entry))->modelNode) != 0 &&
                 this->queuedAnimations == 0) {
                 unsigned long long len;  // src: GUESS (medium) -- length of the name at +0x198
                 if (this->animationProjectPathLength == 0xffff) {
@@ -863,7 +863,7 @@ void QueuedReference::DoOnCollectionFinished(Opaque_140194180_arg2* arg2 /* src:
     }
 
     if (spref != 0) {
-        long prev = _InterlockedExchangeAdd((long*)&((Struct_140194180_spref*)spref)->unk28[0], -1);  // src: GUESS (medium) -- refcount value before decrement
+        long prev = _InterlockedExchangeAdd((long*)&((Struct_140194180_spref*)spref)->refCount[0], -1);  // src: GUESS (medium) -- refcount value before decrement
         if (((prev - 1) & 0x3ff) == 0) {
             long long base = spref + 0x20;  // src: GUESS (medium) -- object whose vtable slot 1 is the release call
             ((NiRefObject*)base)->DeleteThis();

@@ -9,7 +9,7 @@ namespace {
 // Struct_14100cc20_DAT_1420cff48: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14100cc20_DAT_1420cff48 {
     unsigned char _pad_0[0x48];
-    unsigned long long unk48;  // 48
+    unsigned long long vertexDescMask;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100cc20_DAT_1420cff48) == 0x50, "Struct_14100cc20_DAT_1420cff48 layout");
 }
@@ -18,9 +18,9 @@ namespace {
 // Struct_14100cc20_shader: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100cc20_shader {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int byteCodeLength;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x54];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char byteCode[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100cc20_shader) == 0x70, "Struct_14100cc20_shader layout");
 }
@@ -136,8 +136,8 @@ extern "C" void sub_14100cc20(__int64 bufferPool /* src: GUESS (medium) */, cons
             dev,
             desc,
             4,
-            &shader->unk68,
-            shader->unk10,
+            &shader->byteCode,
+            shader->byteCodeLength,
             &g_BSGraphics_Renderer_data_5);
         layout = g_BSGraphics_Renderer_data_5;
     }
@@ -145,7 +145,7 @@ extern "C" void sub_14100cc20(__int64 bufferPool /* src: GUESS (medium) */, cons
     ctx = BSGraphics_pContext;
     ((void(__fastcall*)(void*, unsigned long long))(*(const ID3D11DeviceContext_vtbl**)ctx)->IASetInputLayout)(ctx, layout);  // class: GUESS (confidence: medium) (read, not recorded)
 
-    unsigned long long key = ((Struct_14100cc20_DAT_1420cff48*)BSGraphics_pDefaultContext)->unk48 & g_BSGraphics_SetupRenderPass_qword;  // src: GUESS (medium) layout hash key
+    unsigned long long key = ((Struct_14100cc20_DAT_1420cff48*)BSGraphics_pDefaultContext)->vertexDescMask & g_BSGraphics_SetupRenderPass_qword;  // src: GUESS (medium) layout hash key
     BSCRC32_CRC_8Bytes(&numIndices, key);  // CRC32Calculator::SizeOf64 (known name)
 
     ScatterEntry* table = (ScatterEntry*)g_BSGraphics_Renderer_pScatterEntry_2;  // src: GUESS (medium) hash bucket table

@@ -9,7 +9,7 @@ namespace {
 // Struct_1413627d0_A3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413627d0_A3 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413627d0_A3) == 0x30, "Struct_1413627d0_A3 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1413627d0_R15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413627d0_R15 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413627d0_R15) == 0x28, "Struct_1413627d0_R15 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1413627d0_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413627d0_rc {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int useCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413627d0_rc) == 0xC, "Struct_1413627d0_rc layout");
 }
@@ -67,7 +67,7 @@ extern "C" void* sub_1413627d0(void* self, void* sharedSession /* src: GUESS (me
     Struct_1413627d0_R15* R15 = (Struct_1413627d0_R15*)r15;
     void* r8 = ((void**)R15)[0];
     if (((void**)R15)[2] == ((void**)R15)[0])
-        r8 = &R15->unk20;
+        r8 = &R15->inlineBuffer;
     bnet_Mods_SetOrderRequest_SetOrderRequest_Base(self, 10, r8, 2, src, false, false);
     if (urlBuffer[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
@@ -82,7 +82,7 @@ extern "C" void* sub_1413627d0(void* self, void* sharedSession /* src: GUESS (me
     copy[1] = 0;
     Struct_1413627d0_rc* rc = (Struct_1413627d0_rc*)A2[1];
     if (rc) {
-        _InterlockedIncrement((volatile long*)&rc->unk08);
+        _InterlockedIncrement((volatile long*)&rc->useCount);
         rc = (Struct_1413627d0_rc*)A2[1];
     }
     copy[0] = (unsigned long long)A2[0];
@@ -91,7 +91,7 @@ extern "C" void* sub_1413627d0(void* self, void* sharedSession /* src: GUESS (me
     void* pathEnd = ((void**)A3)[4];
     void* mediaBegin = ((void**)A3)[1];
     if (mediaBegin == ((void**)A3)[2])
-        mediaBegin = &A3->unk28;
+        mediaBegin = &A3->inlineBuffer;
     urlStorage[0] = mediaBegin;
     urlStorage[1] = pathEnd;
     bnet_SetMediaOrderRequest_WriteBody(self, urlStorage);

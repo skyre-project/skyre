@@ -8,7 +8,7 @@ namespace {
 // Struct_141135390_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141135390_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char nodeManager[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141135390_a1) == 0x28, "Struct_141135390_a1 layout");
 }
@@ -17,10 +17,10 @@ namespace {
 // Struct_141135390_n: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141135390_n {
     unsigned char _pad_0[0x20];
-    unsigned short unk20;               // 20
-    unsigned short unk22;               // 22
+    unsigned short leftChild;               // 20  src: GUESS (medium)
+    unsigned short rightChild;               // 22  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    unsigned short unk28;  // 28
+    unsigned short flags;  // 28  src: GUESS (medium)
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_141135390_n) == 0x30, "Struct_141135390_n layout");
@@ -51,9 +51,9 @@ extern "C" unsigned long long sub_141135390(Struct_141135390_a1* self /* src: GU
                 int oldCount = count--;
                 unsigned short innerIndex = arr.data[oldCount - 1];
                 arr.count = count;
-                result = hkAabbTreeNodeManager_getNode_Size48((char*)&self->unk20, (char*)(unsigned long long)innerIndex);
+                result = hkAabbTreeNodeManager_getNode_Size48((char*)&self->nodeManager, (char*)(unsigned long long)innerIndex);
                 Struct_141135390_n* n = (Struct_141135390_n*)result;
-                if (n->unk28 & 0x8000) {
+                if (n->flags & 0x8000) {
                     if (leafOut) {
                         if (leafOut->count == (int)(leafOut->cap & 0x3FFFFFFF))
                             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, leafOut, 2);
@@ -64,7 +64,7 @@ extern "C" unsigned long long sub_141135390(Struct_141135390_a1* self /* src: GU
                         count = arr.count;
                     }
                 } else {
-                    unsigned short unk20 = n->unk20;
+                    unsigned short unk20 = n->leftChild;
                     if (count == (int)(arr.cap & 0x3FFFFFFF)) {
                         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &arr, 2);
                         count = arr.count;
@@ -72,7 +72,7 @@ extern "C" unsigned long long sub_141135390(Struct_141135390_a1* self /* src: GU
                     arr.data[count] = unk20;
                     int reloadedCount = arr.count + 1;
                     arr.count = reloadedCount;
-                    unsigned short unk22 = n->unk22;
+                    unsigned short unk22 = n->rightChild;
                     if (reloadedCount == (int)(arr.cap & 0x3FFFFFFF)) {
                         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &arr, 2);
                         reloadedCount = arr.count;

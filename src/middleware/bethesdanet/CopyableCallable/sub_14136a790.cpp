@@ -15,14 +15,14 @@ namespace {
 // Struct_14136a790_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14136a790_self {
     unsigned char _pad_0[0x23028];
-    char* unk23028;  // 23028
+    char* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14136a790_self) == 0x23030, "Struct_14136a790_self layout");
 }
 extern "C" void* bnet_Request_GetDefaultErrorMessage();  // 1413d67b0
 
 extern "C" void* sub_14136a790(Struct_14136a790_self* self) {
-    Struct_14136a790_o* o = (Struct_14136a790_o*)self->unk23028;
+    Struct_14136a790_o* o = (Struct_14136a790_o*)self->callback;
     if (!o) return bnet_Request_GetDefaultErrorMessage();
     return &o->unk2C0;
 }

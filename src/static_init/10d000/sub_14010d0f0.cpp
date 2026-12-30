@@ -6,16 +6,16 @@
 namespace {
 // Struct_14010d0f0_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14010d0f0_p {
-    char* unk00;                        // 00
+    char* rawBlock;                        // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14010d0f0_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14010d0f0_s {
-    char* unk00;                        // 00
+    char* buffer;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
+    unsigned long long length;           // 10  src: GUESS (medium)
     unsigned long long capacity;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14010d0f0_s) == 0x20, "Struct_14010d0f0_s layout");
@@ -25,17 +25,17 @@ extern "C" __declspec(dllimport) __declspec(noreturn) void __cdecl _invalid_para
 extern "C" void sub_14010d0f0(Struct_14010d0f0_s* s) {
   unsigned long long cap = s->capacity;
   if (cap >= 0x10) {
-    char* p = s->unk00;
+    char* p = s->buffer;
     unsigned long long n = cap + 1;
     if (n >= 0x1000) {
-      char* raw = ((Struct_14010d0f0_p*)p)[-1].unk00;
+      char* raw = ((Struct_14010d0f0_p*)p)[-1].rawBlock;
       n += 0x27;
       if ((unsigned long long)(p - raw) - 8 > 0x1f) _invalid_parameter_noinfo_noreturn();
       p = raw;
     }
     operator_delete_sized(p, n);
   }
-  s->unk10 = 0;
+  s->length = 0;
   s->capacity = 0xf;
   *(char*)s = 0;
 }

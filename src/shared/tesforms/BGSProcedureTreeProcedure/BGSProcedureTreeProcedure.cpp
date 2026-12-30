@@ -28,7 +28,7 @@ namespace {
 // Struct_14048a500_slf_v9: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14048a500_slf_v9 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* buffer;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14048a500_slf_v9) == 0x10, "Struct_14048a500_slf_v9 layout");
 }
@@ -148,16 +148,16 @@ __int64 BGSProcedureTreeProcedure::Load(TESFile* file /* src: GUESS (high) */) {
         visitorArgs[1] = slf_v9;
         BSTArrayBase_InitialReserve(scrapSizeBlock, (void***)visitorArgs, chunkSize, 1);
         visitorArgs[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-        TESFile_GetChunkData((char*)file, ((Struct_14048a500_slf_v9*)slf_v9)->unk08);
+        TESFile_GetChunkData((char*)file, ((Struct_14048a500_slf_v9*)slf_v9)->buffer);
         file->NextChunk();
-        BSFixedString_ctor_b0f90(&fixedName, ((Struct_14048a500_slf_v9*)slf_v9)->unk08);
+        BSFixedString_ctor_b0f90(&fixedName, ((Struct_14048a500_slf_v9*)slf_v9)->buffer);
         BGSProcedureBase* visitedObj = (BGSProcedureBase*)BSTCreateFactoryManager_BSFixedString_IProcedure_256_Create((unsigned long long*)&fixedName);  // src: GUESS (medium) (object from name lookup)
         visited = visitedObj;
         if (visitedObj) {
             ((void (*)(char*, char*))(*(BGSProcedureBase_vtbl**)visitedObj)->Load)((char*)visitedObj, (char*)file);
         }
         BSFixedString_Release((clib::BSFixedString*)&fixedName);
-        if (((Struct_14048a500_slf_v9*)slf_v9)->unk08) {
+        if (((Struct_14048a500_slf_v9*)slf_v9)->buffer) {
             BSScrapArrayAllocator_Deallocate((ScrapArray*)slf_v9);
             scrapSizeBlock[0] = 0;
         }

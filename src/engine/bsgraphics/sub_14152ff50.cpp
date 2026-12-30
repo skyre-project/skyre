@@ -9,7 +9,7 @@ namespace {
 // Struct_14152ff50_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14152ff50_child {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char sprite[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14152ff50_child) == 0x18, "Struct_14152ff50_child layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_14152ff50_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14152ff50_list {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* elements;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -49,10 +49,10 @@ extern "C" char sub_14152ff50(NiCamera* other /* src: GUESS (low) */, Struct_141
     if ((char)result) {
         Struct_14152ff50_list* list = (Struct_14152ff50_list*)(state ? *(char**)&state->unk138 : g_pArrayObj);  // src: GUESS (medium) (container with count at +0x18)
         if (list) {
-            char** cur = list->count ? (char**)list->unk08 : (char**)0;  // src: GUESS (medium) (iterator)
+            char** cur = list->count ? (char**)list->elements : (char**)0;  // src: GUESS (medium) (iterator)
             for (;;) {
                 unsigned long long count = (unsigned int)list->count;  // src: GUESS (medium) (element count)
-                result = count ? (long long)list->unk08 + 8 * (long long)count : 0;
+                result = count ? (long long)list->elements + 8 * (long long)count : 0;
                 if (cur == (char**)result)
                     break;
                 volatile long* refCounted = *(volatile long**)((*cur) + 0x40);  // src: GUESS (medium) (refcount object)
@@ -69,7 +69,7 @@ extern "C" char sub_14152ff50(NiCamera* other /* src: GUESS (low) */, Struct_141
                     _InterlockedIncrement(refCounted + 2);
                     Struct_14152ff50_child* child = (Struct_14152ff50_child*)*cur;  // src: GUESS (medium) (child object)
                     refHolder = refCounted;
-                    BSLensFlare_SetupSprite(self, &child->unk10, &refHolder, (char*)list == g_pArrayObj, ctxA, ctxB);
+                    BSLensFlare_SetupSprite(self, &child->sprite, &refHolder, (char*)list == g_pArrayObj, ctxA, ctxB);
                     (*(void (**)(void*, void*, void*))((Struct_14152ff50_unk90*)self->unk90)->unk08)(&self->unk90, g_BSImagespaceShaderLensFlare_InitLensFlare_pNiRefObject, &self->unk1A8[0]);
                 }
                 ++cur;

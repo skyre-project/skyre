@@ -7,7 +7,7 @@ namespace {
 // Struct_141150b20_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141150b20_v3 {
     unsigned char _pad_0[0x1010];
-    void* unk1010;  // 1010
+    void* next;  // 1010  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141150b20_v3) == 0x1018, "Struct_141150b20_v3 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_141150b20_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141150b20_v5 {
     unsigned char _pad_0[0x1008];
-    void* unk1008;  // 1008
+    void* prev;  // 1008  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141150b20_v5) == 0x1010, "Struct_141150b20_v5 layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_141150b20_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141150b20_v2 {
     unsigned char _pad_0[0x1008];
-    void* unk1008;                      // 1008
+    void* prev;                      // 1008  src: GUESS (medium)
     void* nextBlock;                      // 1010  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141150b20_v2) == 0x1018, "Struct_141150b20_v2 layout");
@@ -35,15 +35,15 @@ extern "C" char DAT_1420bce08[];
 extern "C" void sub_141150b20(void** self) {
     while (*self) {
         Struct_141150b20_v2* object = (Struct_141150b20_v2*)*self;
-        Struct_141150b20_v3* unk1008 = (Struct_141150b20_v3*)object->unk1008;
+        Struct_141150b20_v3* unk1008 = (Struct_141150b20_v3*)object->prev;
         void* unk1010 = object->nextBlock;
         if (unk1008)
-            unk1008->unk1010 = unk1010;
+            unk1008->next = unk1010;
         else
             *self = unk1010;
         Struct_141150b20_v5* nextBlock = (Struct_141150b20_v5*)object->nextBlock;
         if (nextBlock)
-            nextBlock->unk1008 = object->unk1008;
+            nextBlock->prev = object->prev;
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->blockFree(object, 0x1020);
     }
 }

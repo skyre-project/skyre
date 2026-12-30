@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_14081a8e0_unk08_el) == 0xA8, "Struct_14081a8e0_unk08
 namespace {
 // Struct_14081a8e0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081a8e0_entry {
-    unsigned int unk00;  // 00
+    unsigned int actorHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x88];
     float unk8C;  // 8C
 };
@@ -25,7 +25,7 @@ namespace {
 // Struct_14081a8e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081a8e0_self {
     unsigned char _pad_0[0x8];
-    Struct_14081a8e0_unk08_el* unk08;  // 08
+    Struct_14081a8e0_unk08_el* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -42,8 +42,8 @@ extern "C" float* sub_14081a8e0(Struct_14081a8e0_self* self /* src: GUESS (mediu
     if (!count)
         goto notfound;
     for (;;) {
-        entry = (Struct_14081a8e0_entry*)(self->unk08)[(size_t)index].unk00;
-        if (entry->unk00 == *key)
+        entry = (Struct_14081a8e0_entry*)(self->entries)[(size_t)index].unk00;
+        if (entry->actorHandle == *key)
             break;
         if (++index >= count)
             goto notfound;

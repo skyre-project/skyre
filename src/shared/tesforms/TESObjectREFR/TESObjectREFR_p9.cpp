@@ -128,15 +128,15 @@ struct Struct_140182cc0_next;
 namespace {
 // Struct_140182cc0_next_140182cc0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140182cc0_next_140182cc0 {
-    void* unk00;                             // 00
-    Struct_140182cc0_next_140182cc0* unk08;  // 08
+    void* entry;                             // 00  src: GUESS (medium)
+    Struct_140182cc0_next_140182cc0* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140182cc0_next_140182cc0) == 0x10, "Struct_140182cc0_next layout");
 }
 namespace {
 // Struct_140182cc0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140182cc0_node {
-    void* unk00;                        // 00
+    void* entry;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140182cc0_node) == 0x10, "Struct_140182cc0_node layout");
@@ -147,15 +147,15 @@ struct Struct_14018d2b0_next;
 namespace {
 // Struct_14018d2b0_next_14018d2b0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14018d2b0_next_14018d2b0 {
-    void* unk00;                             // 00
-    Struct_14018d2b0_next_14018d2b0* unk08;  // 08
+    void* entry;                             // 00  src: GUESS (medium)
+    Struct_14018d2b0_next_14018d2b0* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14018d2b0_next_14018d2b0) == 0x10, "Struct_14018d2b0_next layout");
 }
 namespace {
 // Struct_14018d2b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14018d2b0_node {
-    void* unk00;                        // 00
+    void* entry;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14018d2b0_node) == 0x10, "Struct_14018d2b0_node layout");
@@ -365,7 +365,7 @@ namespace {
 // Struct_1401d5c60_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d5c60_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* explosion;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d5c60_entry) == 0x10, "Struct_1401d5c60_entry layout");
 }
@@ -373,9 +373,9 @@ namespace {
 // Struct_1401d5c60_entryList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401d5c60_entryList {
     unsigned char _pad_0[0x4];
-    unsigned char unk04;  // 04
+    unsigned char entryCount;  // 04  src: GUESS (medium)
     unsigned char _pad_5[0x3];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d5c60_entryList) == 0x10, "Struct_1401d5c60_entryList layout");
 }
@@ -840,7 +840,7 @@ namespace {
 // Struct_1403000e0_output: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403000e0_output {
     unsigned char _pad_0[0x24];
-    float unk24;  // 24
+    float radius;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403000e0_output) == 0x28, "Struct_1403000e0_output layout");
 }
@@ -1094,10 +1094,10 @@ unsigned* TESObjectREFR::FindNodeByStringHash(void* node__p) {
             Struct_140182cc0_next_140182cc0* next;  // src: GUESS (medium)
             do {
                 next = (Struct_140182cc0_next_140182cc0*)node->next;
-                if (!next && !node->unk00)
+                if (!next && !node->entry)
                     break;
-                if (*(unsigned*)node->unk00 == key)
-                    return (unsigned*)node->unk00;
+                if (*(unsigned*)node->entry == key)
+                    return (unsigned*)node->entry;
                 node = (Struct_140182cc0_node*)node->next;
             } while (next);
         }
@@ -1117,10 +1117,10 @@ unsigned* TESObjectREFR::FindNodeByStringHash_14018d2b0(void* node__p) {
             do {
                 next = (Struct_14018d2b0_next_14018d2b0*)node->next;
                 // list end: no next link and no payload
-                if (!next && !node->unk00)
+                if (!next && !node->entry)
                     break;
-                if (*(unsigned*)node->unk00 == key)
-                    return (unsigned*)node->unk00;
+                if (*(unsigned*)node->entry == key)
+                    return (unsigned*)node->entry;
                 node = (Struct_14018d2b0_node*)next;
             } while (next);
         }
@@ -1168,18 +1168,18 @@ char TESObjectREFR::HasQualifyingListEntry() {
     if (!entryList)
         return 0;
     size_t index = 0;  // src: GUESS (high) (loop counter)
-    if (!entryList->unk04)
+    if (!entryList->entryCount)
         return 0;
     for (;;) {
-        Struct_1401d5c60_entry* entry = (Struct_1401d5c60_entry*)((char**)entryList->unk08)[index];  // src: GUESS (medium) (list element)
-        BGSExplosion* object = (BGSExplosion*)entry->unk08;  // src: GUESS (medium) (object held by the entry)
+        Struct_1401d5c60_entry* entry = (Struct_1401d5c60_entry*)((char**)entryList->entries)[index];  // src: GUESS (medium) (list element)
+        BGSExplosion* object = (BGSExplosion*)entry->explosion;  // src: GUESS (medium) (object held by the entry)
         if (object) {
             float minValue = *(float*)fDangerousObjectExplosionRadius;  // src: GUESS (low) (lower bound for first test)
             if (BGSExplosion_GetOuterRadius(object) >= minValue && *(float*)fDangerousObjectExplosionDamage <= object->data.damage)
                 return 1;
         }
         index = (unsigned int)(index + 1);
-        if ((unsigned int)index >= entryList->unk04)
+        if ((unsigned int)index >= entryList->entryCount)
             return 0;
     }
 }
@@ -2139,7 +2139,7 @@ float TESObjectREFR::GetMagnitude() {
         return value;  // src: GUESS (low)
     Struct_1403000e0_output* target = (Struct_1403000e0_output*)self->loadedData;  // src: GUESS (medium) output holder
     if (target) {
-        value = target->unk24;
+        value = target->radius;
         if (!(value < 0.0f))
             return value;  // src: GUESS (low)
     }
@@ -2174,7 +2174,7 @@ float TESObjectREFR::GetMagnitude() {
     }
     Struct_1403000e0_output* output = (Struct_1403000e0_output*)self->loadedData;  // src: GUESS (medium) output holder
     if (output)
-        output->unk24 = result;
+        output->radius = result;
     return result;
 }
 

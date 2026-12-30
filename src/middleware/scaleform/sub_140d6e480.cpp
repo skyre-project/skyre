@@ -17,7 +17,7 @@ namespace {
 struct Struct_140d6e480_cur {
     Struct_140d6e480_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6e480_cur) == 0x18, "Struct_140d6e480_cur layout");
 }
@@ -31,7 +31,7 @@ extern "C" void sub_140d6e480(GRenderer* s) {
         sent = 0;
     while (node != sent) {
         Struct_140d6e480_cur* cur = (Struct_140d6e480_cur*)node;
-        node = (char*)cur->unk10;
+        node = (char*)cur->next;
         (*(void (**)(void*, void*, unsigned int))(cur->unk00)->unk08)(cur, s, 0);
     }
 }

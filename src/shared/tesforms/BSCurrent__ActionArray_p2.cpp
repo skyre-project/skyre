@@ -28,9 +28,9 @@ struct Struct_140fcc700_unk00_el {
 namespace {
 // Struct_140fcc5a0_a0_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140fcc5a0_a0_el {
-    unsigned char unk00[0x10];          // 00
-    unsigned char unk10[0x10];          // 10
-    unsigned char unk20[0x8];           // 20
+    unsigned char startPoint[0x10];          // 00  src: GUESS (low)
+    unsigned char endPoint[0x10];          // 10  src: GUESS (low)
+    unsigned char velocity[0x8];           // 20  src: GUESS (low)
 };
 }
 namespace {
@@ -175,11 +175,11 @@ char* BSCurrent__ActionArray::Add(void* vecA__p, void* vecB__p) {
     if (!rec)
         return 0;
     memcpy(rec, vecA, 16);
-    memcpy((char*)&((Struct_140fcc5a0_a0_el*)rec)->unk10[0], vecB, 16);
+    memcpy((char*)&((Struct_140fcc5a0_a0_el*)rec)->endPoint[0], vecB, 16);
     float tailVec[4];  // src: GUESS (medium)
     memcpy(tailVec, kVec4_Zero_copy3, 16);
     tailVec[3] = 0.0f;  // w component forced to zero
-    memcpy((char*)&((Struct_140fcc5a0_a0_el*)rec)->unk20[0], tailVec, 16);
+    memcpy((char*)&((Struct_140fcc5a0_a0_el*)rec)->velocity[0], tailVec, 16);
     return rec;  // src: GUESS (low)
 }
 

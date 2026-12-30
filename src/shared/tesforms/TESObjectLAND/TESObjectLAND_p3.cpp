@@ -51,7 +51,7 @@ namespace {
 // Struct_1402b5d50_table_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402b5d50_table_h {
     unsigned char _pad_0[0x48B0];
-    unsigned char unk48B0[0x8];  // 48B0
+    unsigned char quadTextures[0x8];  // 48B0  src: GUESS (medium)
 };
 }
 
@@ -59,7 +59,7 @@ namespace {
 // Struct_1402b5d50_table_hh: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402b5d50_table_hh {
     unsigned char _pad_0[0x48D8];
-    unsigned char unk48D8[0x8];  // 48D8
+    unsigned char lastTextures[0x8];  // 48D8  src: GUESS (low)
 };
 }
 
@@ -101,7 +101,7 @@ struct Struct_1402b2a80_d {
 namespace {
 // Struct_1402b5d50_table_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402b5d50_table_el {
-    unsigned long long unk00;           // 00
+    unsigned long long texture;           // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];         // 08
 };
 }
@@ -305,10 +305,10 @@ struct Struct_1402b09e0_coordinates {
     int quad;  // 18
     unsigned char unk1C[0x14];
     clib::NiPoint3 unk30 = {0.0f, 0.0f, 0.0f};  // 30
-    int unk3C;                                  // 3C
+    int nearestVertex;                                  // 3C  src: GUESS (medium)
     int corners[3];                             // 40
-    bool unk4C;                                 // 4C
-    bool unk4D;                                 // 4D
+    bool isFlippedDiagonal;                                 // 4C  src: GUESS (medium)
+    bool isSecondTriangle;                                 // 4D  src: GUESS (medium)
 
     __forceinline Struct_1402b09e0_coordinates() {}
 };
@@ -1281,11 +1281,11 @@ bool TESObjectLAND::GetLandColor(const clib::NiPoint3* position /* src: GUESS (h
     const clib::NiColorA first = CornerColor(this, place, 0);  // src: GUESS (high)
     const clib::NiColorA second = CornerColor(this, place, 1);  // src: GUESS (high)
     const clib::NiColorA third = CornerColor(this, place, 2);  // src: GUESS (high)
-    if (place.unk4C && place.unk4D)
+    if (place.isFlippedDiagonal && place.isSecondTriangle)
         *result = (first * x + third * (1.0f - x)) * y + second * (1.0f - y);
-    else if (place.unk4C)
+    else if (place.isFlippedDiagonal)
         *result = (second * x + first * (1.0f - x)) * (1.0f - y) + third * y;
-    else if (place.unk4D)
+    else if (place.isSecondTriangle)
         *result = (third * x + first * (1.0f - x)) * y + second * (1.0f - y);
     else
         *result = (first * x + second * (1.0f - x)) * (1.0f - y) + third * y;
@@ -1562,11 +1562,11 @@ void TESObjectLAND::RemoveTextureFromArrays(unsigned char group /* src: GUESS (l
     SKD_FN(1402b5d50);
     if (group < 4u && slot < 5u && table) {
         u64 entry = slot + 6ull * group;  // src: GUESS (medium)
-        __movsq(&((unsigned long long*)((Struct_1402b5d50_table_h*)table)->unk48B0)[entry],
+        __movsq(&((unsigned long long*)((Struct_1402b5d50_table_h*)table)->quadTextures)[entry],
                 &((const unsigned long long*)table)[(entry + 0x917)],
                 5 - slot);
         // Zero the slot's trailing qword after the block move.
-        ((Struct_1402b5d50_table_el*)((Struct_1402b5d50_table_hh*)table)->unk48D8)[group].unk00 = 0;
+        ((Struct_1402b5d50_table_el*)((Struct_1402b5d50_table_hh*)table)->lastTextures)[group].texture = 0;
         u64 passes = 0x121;  // src: GUESS (low)
         u64 rowOffset = 0x6C6ull * group + 0x1230;  // src: GUESS (low)
         do {

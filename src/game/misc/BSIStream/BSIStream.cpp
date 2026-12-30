@@ -15,7 +15,7 @@ namespace {
 // Struct_140fe47a0_obj_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fe47a0_obj_b {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long flags;  // 10  src: GUESS (low) (field of BSResource__Stream)
 };
 }
 
@@ -23,7 +23,7 @@ namespace {
 // Struct_140fe47a0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fe47a0_obj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int flags;  // 10  src: GUESS (low) (field of BSResource__Stream)
 };
 static_assert(sizeof(Struct_140fe47a0_obj) == 0x14, "Struct_140fe47a0_obj layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_140fe4e10_owned: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe4e10_owned {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe4e10_owned) == 0x18, "Struct_140fe4e10_owned layout");
 }
@@ -122,7 +122,7 @@ BSIStream* BSIStream::Construct_140fe47a0(void** objRef /* src: GUESS (medium) *
     long long& h = rec.h;  // src: GUESS (medium)
     obj = (long long*)(*objRef);
     if (obj != 0) {
-        int cur = ((Struct_140fe47a0_obj_b*)obj)->unk10;  // src: GUESS (medium)
+        int cur = ((Struct_140fe47a0_obj_b*)obj)->flags;  // src: GUESS (medium)
         int prev;  // src: GUESS (medium)
         do {
             prev = _InterlockedCompareExchange((volatile long*)&((BSResource__Stream*)obj)->flags, cur + 0x1000, cur);
@@ -131,10 +131,10 @@ BSIStream* BSIStream::Construct_140fe47a0(void** objRef /* src: GUESS (medium) *
             if (!again) break;
         } while (true);
     }
-    if (obj != 0 && (*(unsigned char*)&((Struct_140fe47a0_obj*)obj)->unk10 & 1) == 0) {
+    if (obj != 0 && (*(unsigned char*)&((Struct_140fe47a0_obj*)obj)->flags & 1) == 0) {
         unsigned u;  // src: GUESS (medium)
         for (;;) {
-            u = ((Struct_140fe47a0_obj*)obj)->unk10;
+            u = ((Struct_140fe47a0_obj*)obj)->flags;
             if (_InterlockedCompareExchange((volatile long*)&((BSResource__Stream*)obj)->flags, u | 10, u) == (long)u) break;
         }
         // retail: rax = vtable; call [rax+8] with rcx = obj (was one deref too many -- vtable[0]+8 -- and no `this`)
@@ -149,7 +149,7 @@ L1:
     ((TIStream*)this)->Construct((char*)&rec);
     BSFixedString_Release((clib::BSFixedString*)&h);
     if (obj != 0) {
-        unsigned u = ((Struct_140fe47a0_obj*)obj)->unk10;  // src: GUESS (medium)
+        unsigned u = ((Struct_140fe47a0_obj*)obj)->flags;  // src: GUESS (medium)
         unsigned nu;  // src: GUESS (medium)
         for (;;) {
             nu = u - 0x1000;
@@ -191,12 +191,12 @@ BSIStream* BSIStream::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium
     // Member at +8 is a refcounted object; drop our reference before the base dtor runs.
     Struct_140fe4e10_owned* owned = (Struct_140fe4e10_owned*)this->resourceStream;  // src: GUESS (medium) refcounted member at +8
     if (owned) {
-        _mm_prefetch((const char*)&owned->unk10, _MM_HINT_T0);
+        _mm_prefetch((const char*)&owned->refCount, _MM_HINT_T0);
         long expected;  // src: GUESS (medium) current refcount value for CAS loop
         // Lock-free update of the refcount field at +0x10 (clears low bits of the count).
         do {
-            expected = *(volatile long*)&owned->unk10;
-        } while (expected != _InterlockedCompareExchange((volatile long*)&owned->unk10, expected & 0xFFFFFFF1, expected));
+            expected = *(volatile long*)&owned->refCount;
+        } while (expected != _InterlockedCompareExchange((volatile long*)&owned->refCount, expected & 0xFFFFFFF1, expected));
         (*(void (**)(void*))(*(char**)owned + 0x10))(owned);
     }
     BSTIOStream_TIStream_BSIOStreamTraits_dtor(this);

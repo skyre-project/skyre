@@ -331,7 +331,7 @@ struct Struct_1411cf510_follower {
     unsigned char _pad_0[0xD0];
     float pathParameter;  // D0  src: GUESS (medium)
     unsigned char _pad_D4[0x4];
-    void* unkD8;  // D8
+    void* goalReachedParameter;  // D8  src: GUESS (low) (field of MovementAgentPathFollowerStandard)
     unsigned char _pad_E0[0x8];
     unsigned int state;  // E8  src: GUESS (medium)
     unsigned char _pad_EC[0x4];
@@ -515,9 +515,9 @@ static_assert(sizeof(Struct_1411cf510_pathEntry) == 0x30, "Struct_1411cf510_path
 namespace {
 // Struct_1411dbca0_pt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411dbca0_pt {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411dbca0_pt) == 0x10, "Struct_1411dbca0_pt layout");
@@ -536,12 +536,12 @@ namespace {
 // Struct_1411ceb40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411ceb40_self {
     unsigned char _pad_0[0xD8];
-    float unkD8;  // D8
+    float currentParameter;  // D8  src: GUESS (low)
     unsigned char _pad_DC[0xC];
-    unsigned char unkE8[0x8];           // E8
+    unsigned char lock[0x8];           // E8  src: GUESS (medium)
     int state;                          // F0  src: GUESS (low)
     unsigned char _pad_F4[0xC];
-    Struct_1411ceb40_self_unk100* unk100;  // 100
+    Struct_1411ceb40_self_unk100* path;  // 100  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411ceb40_self) == 0x108, "Struct_1411ceb40_self layout");
 }
@@ -1732,16 +1732,16 @@ unsigned int MovementAgentPathFollowerStandard::FindPointOnPath(float dt /* src:
     SKD_FN(1411ceb40);
     Struct_1411ceb40_self* follower /* src: GUESS (medium) */ = (Struct_1411ceb40_self*)this;
     Struct_1411ceb40_self* self = follower;
-    void* lock = &self->unkE8;  // BSReadWriteLock guarding the state below
+    void* lock = &self->lock;  // BSReadWriteLock guarding the state below
     BSReadWriteLock_LockForRead((unsigned*)lock);
     LockGuard_1411ceb40 g(lock);
     unsigned char result = 0;
     int state = self->state;  // src: GUESS (medium)
     if ((unsigned)(state - 1) <= 7 || state == 0xd) {
-        MovementAgentPathFollowerStandard* target = (MovementAgentPathFollowerStandard*)self->unk100;  // src: GUESS (low)
+        MovementAgentPathFollowerStandard* target = (MovementAgentPathFollowerStandard*)self->path;  // src: GUESS (low)
         if (target && target->unkA0) {
             float negOne = -1.0f;  // src: GUESS (low)
-            result = BSPathingSolution_FindPointOnPath(target, self->unkD8, dt, true, &negOne, extra, 1.0f);
+            result = BSPathingSolution_FindPointOnPath(target, self->currentParameter, dt, true, &negOne, extra, 1.0f);
         }
     }
     return (unsigned int)(unsigned char)(result);
@@ -2009,7 +2009,7 @@ unsigned int MovementAgentPathFollowerStandard::StopMoving(int checkOnly /* src:
                     MovementAgentPathFollowerStandard_FlushStoredIdle(agent);
                 } else {
                     alignas(16) char request[0x60];  // src: GUESS (medium)
-                    PathFollowerStateUpdateData_ctor(request, &follower->lastMovementEulerZ, &follower->lastPointOnPathY, *(void**)&((Struct_1411cf510_follower_b*)follower)[-1].owner, ((Struct_1411cf510_follower*)follower)->unkD8,
+                    PathFollowerStateUpdateData_ctor(request, &follower->lastMovementEulerZ, &follower->lastPointOnPathY, *(void**)&((Struct_1411cf510_follower_b*)follower)[-1].owner, ((Struct_1411cf510_follower*)follower)->goalReachedParameter,
                                                      ((Struct_1411cf510_follower_2*)follower)->unkC4, ((Struct_1411cf510_follower*)follower)->pathParameter, 0.0f);
                     float speed = MovementAgentPathFollowerStandard_GetCurrentNormalizedSpeedAtGoal(agent);  // src: GUESS (low)
                     PathFollower_SetTargetLocation((char*)&agent->unkA0, request, (char*)&agent->lastMovementEulerX, speed, (unsigned long long)&agent->stoppedMovingFunctor);
@@ -2260,9 +2260,9 @@ char MovementAgentPathFollowerStandard::AdvanceAlongPathByDistance(float* state 
                 // step crosses a control point: sample exactly on it
                 unsigned idx = (unsigned)(long long)tn;
                 Struct_1411dbca0_pt* pt = (Struct_1411dbca0_pt*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)(*(void**)&this->pathNodes))[idx];
-                float nx = pt->unk00;
-                float ny = pt->unk04;
-                float nz = pt->unk08;
+                float nx = pt->x;
+                float ny = pt->y;
+                float nz = pt->z;
                 float dz = pz - nz;
                 float dx = px - nx;
                 float dy = py - ny;
@@ -2371,9 +2371,9 @@ char MovementAgentPathFollowerStandard::GetMinTurningRadius(float* minRadius /* 
             if ((int)(long long)pathT + 1 == (int)(long long)tn) {
                 unsigned idx = (unsigned)(long long)tn;
                 Struct_1411dbca0_pt* pt = (Struct_1411dbca0_pt*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)(*(void**)&this->pathNodes))[idx];
-                float nx = pt->unk00;
-                float ny = pt->unk04;
-                float nz = pt->unk08;
+                float nx = pt->x;
+                float ny = pt->y;
+                float nz = pt->z;
                 float dz = pz - nz;
                 float dx = px - nx;
                 float dy = py - ny;

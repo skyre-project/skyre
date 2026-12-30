@@ -150,7 +150,7 @@ namespace {
 // Struct_140524080_soundRecord: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140524080_soundRecord {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char descriptor[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140524080_soundRecord) == 0x28, "Struct_140524080_soundRecord layout");
 }
@@ -159,7 +159,7 @@ namespace {
 struct Struct_140524080_guard {
     unsigned char _pad_0[0x30];
     unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk38;                // 38
+    unsigned char flags;                // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140524080_guard) == 0x39, "Struct_140524080_guard layout");
 }
@@ -297,7 +297,7 @@ __int64 BGSWaterAudio::SetUnderWater(char begin /* src: GUESS (high) */) {
         if (soundRecord) {
             if (!BSSoundHandle_IsValid(hUnderwaterSound)) {
                 BSAudioManager* audioMgr = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // BSAudioManager::GetSingleton  // src: GUESS (medium)
-                audioMgr->GetSoundHandle((int*)hUnderwaterSound, ((Struct_140524080_soundRecord*)soundRecord)->unk20, 0x10);
+                audioMgr->GetSoundHandle((int*)hUnderwaterSound, ((Struct_140524080_soundRecord*)soundRecord)->descriptor, 0x10);
             }
             BSSoundHandle_Play(hUnderwaterSound);
         }
@@ -316,7 +316,7 @@ __int64 BGSWaterAudio::SetUnderWater(char begin /* src: GUESS (high) */) {
         if (it == (long long*)end)
             break;
         Struct_140524080_guard* guard = (Struct_140524080_guard*)*it;  // src: GUESS (low)
-        if (guard && (guard->unk38 & 1)) {
+        if (guard && (guard->flags & 1)) {
             InitPointerHolder(scratch, &guard->unk30);
             if (!begin)
                 sub_140cd4a20(scratch, 0x64);

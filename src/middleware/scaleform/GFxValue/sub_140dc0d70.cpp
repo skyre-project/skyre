@@ -11,7 +11,7 @@ namespace {
 // Struct_140dc0d70_state_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dc0d70_state_h {
     unsigned char _pad_0[0x9C8];
-    unsigned char unk9C8[0x8];  // 9C8
+    unsigned char mouseStates[0x8];  // 9C8  src: GUESS (medium)
 };
 }
 
@@ -33,8 +33,8 @@ struct Struct_140dc0d70_state_el {
 namespace {
 // Struct_140dc0d70_posPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc0d70_posPtr {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc0d70_posPtr) == 0x8, "Struct_140dc0d70_posPtr layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_140dc0d70_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc0d70_sub {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* namePath;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc0d70_sub) == 0x20, "Struct_140dc0d70_sub layout");
 }
@@ -89,9 +89,9 @@ extern "C" int sub_140dc0d70(int* mouseState /* src: GUESS (low) */, GASEnvironm
     if (((Struct_GASEnvironment_StringContext_pContext*)(*(int64_t*)&environment->StringContext_pContext))->unk558 == 1) {
         uint64_t ticks = GTimer_GetTicks() / 1000ULL;
         char* state = call_get_state((char*)environment);
-        Struct_140dc0d70_posPtr* posPtr = (Struct_140dc0d70_posPtr*)((mouseIndex < 4) ? ((char*)&((Struct_140dc0d70_state_el*)((Struct_140dc0d70_state_h*)state)->unk9C8)[idx]) : (char*)0x20);
-        int x = posPtr->unk00 / kFloat_20;
-        int y = posPtr->unk04 / kFloat_20;
+        Struct_140dc0d70_posPtr* posPtr = (Struct_140dc0d70_posPtr*)((mouseIndex < 4) ? ((char*)&((Struct_140dc0d70_state_el*)((Struct_140dc0d70_state_h*)state)->mouseStates)[idx]) : (char*)0x20);
+        int x = posPtr->x / kFloat_20;
+        int y = posPtr->y / kFloat_20;
         if ((uint32_t)ticks <= (uint32_t)(mouseState[6] + 300) && mouseState[4] == x && mouseState[5] == y) {
             isDbl = true;
         }
@@ -106,7 +106,7 @@ extern "C" int sub_140dc0d70(int* mouseState /* src: GUESS (low) */, GASEnvironm
         if (!sub) {
             sub = (Struct_140dc0d70_sub*)GFxASCharacter_CreateCharacterHandle(targetCharacter);
         }
-        Obj* obj = (Obj*)sub->unk18;
+        Obj* obj = (Obj*)sub->namePath;
         ev.vtbl = GASMouseCtorFunction_LocalInvokeCallback_vftable;
         Obj* held = obj;
         ev.objPtr = &held;

@@ -9,7 +9,7 @@ namespace {
 // Struct_1407c8250_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407c8250_refObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1407c8250_refObj) == 0x10, "Struct_1407c8250_refObj layout");
@@ -18,9 +18,9 @@ static_assert(sizeof(Struct_1407c8250_refObj) == 0x10, "Struct_1407c8250_refObj 
 namespace {
 // Struct_1407c8250_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407c8250_self {
-    void* unk00;  // 00
+    void* _refCount;  // 00  src: GUESS (low) (field of BSResponse)
     unsigned char _pad_8[0x10];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char entryArray[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407c8250_self) == 0x20, "Struct_1407c8250_self layout");
 }
@@ -56,13 +56,13 @@ void** BSResponse::Destruct() {
 BSResponse* BSResponse::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1407c8250);
     Struct_1407c8250_self* self = (Struct_1407c8250_self*)this;  // src: GUESS (high)
-    self->unk00 = BSResponse_BSFixedStringCI_Actor_BSFixedStringCI_DoNothingUnhandledPolicy_vftable;
+    self->_refCount = BSResponse_BSFixedStringCI_Actor_BSFixedStringCI_DoNothingUnhandledPolicy_vftable;
     // refcounted object at +0x40; drop our reference, destroy it when the count hits zero
     Struct_1407c8250_refObj* refObj = (Struct_1407c8250_refObj*)this->backupResponse;  // src: GUESS (medium)
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
+    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
-    BSResource_ClearEntryArray_c8140(&self->unk18);
-    self->unk00 = DoNothingUnhandledPolicy_BSFixedStringCI_vftable;
+    BSResource_ClearEntryArray_c8140(&self->entryArray);
+    self->_refCount = DoNothingUnhandledPolicy_BSFixedStringCI_vftable;
     // bit 0 requests freeing the 0x48-byte block
     if ((freeFlag & 1) != 0)
         operator_delete_sized(self, 0x48);

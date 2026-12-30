@@ -13,7 +13,7 @@ struct Struct_1400b0250_DAT_1431ed948 {
     unsigned char _pad_0[0x4];
     unsigned char unk04[0x8];           // 04  src: SHAPE (embedded object: address only)
     unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
+    void* entries;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x600];
     unsigned long long unk618;          // 618
 };
@@ -46,7 +46,7 @@ extern "C" void sub_1400b0250() {
         memset(ResolveIdKeyedRef_static_data_2, 0, 0x620);
         *(unsigned long long*)((Struct_1400b0250_DAT_1431ed948*)ResolveIdKeyedRef_static_data_2)->unk04 = 0;
         ((Struct_1400b0250_DAT_1431ed948*)ResolveIdKeyedRef_static_data_2)->unk0C = 0;
-        *(const void**)&((Struct_1400b0250_DAT_1431ed948*)ResolveIdKeyedRef_static_data_2)->unk10 = ResolveIdKeyedRef_static_data;
+        *(const void**)&((Struct_1400b0250_DAT_1431ed948*)ResolveIdKeyedRef_static_data_2)->entries = ResolveIdKeyedRef_static_data;
         ((Struct_1400b0250_DAT_1431ed948*)ResolveIdKeyedRef_static_data_2)->unk618 = 0;
         crt_atexit(dtor_14178dd10);
         _Init_thread_footer(&ResolveIdKeyedRef_guard);

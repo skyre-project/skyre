@@ -5,9 +5,9 @@ namespace {
 // Struct_1401f27b0_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f27b0_base {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* buffer;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1401f27b0_base) == 0x20, "Struct_1401f27b0_base layout");
@@ -20,11 +20,11 @@ extern "C" void sub_1401f27b0(Struct_1401f27b0_base* self /* src: GUESS (high) *
     try {
         Struct_1401f27b0_base* base = self;  // src: GUESS (medium)
         // Release the array only when its pointer at +0x8 is set.
-        if (base->unk08) {
+        if (base->buffer) {
             BSScrapArrayAllocator_Deallocate(self);
-            base->unk18 = 0;
+            base->count = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&base->unk18);
+        BSTArrayBase_dtor_e0ca0(&base->count);
     } catch (...) {
         throw;
     }

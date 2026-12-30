@@ -24,14 +24,14 @@ namespace {
 // Struct_140ce7470_link: the fields this code uses; src: SHAPE (class not known)
 struct Struct_140ce7470_link {
     unsigned char _pad_0[0x100];
-    unsigned long long unk100;  // 100
+    unsigned long long next;  // 100  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140ce7470_chunk: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ce7470_chunk {
     unsigned char _pad_0[0x100];
-    unsigned char unk100[0x8];  // 100  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 100  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ce7470_chunk) == 0x108, "Struct_140ce7470_chunk layout");
 }
@@ -115,7 +115,7 @@ void CompactingStore__BatchDeallocateOperation::Reset(unsigned char releaseChunk
     ull nextChunk;  // src: GUESS (medium)
     if (chunk) {
         do {
-            nextChunk = *(ull*)((Struct_140ce7470_chunk*)chunk)->unk100;
+            nextChunk = *(ull*)((Struct_140ce7470_chunk*)chunk)->next;
             ull nextPending;  // src: GUESS (low)
             if (chunk == (ull)pool->tailBlock) {
                 pool->tailCursor = 0;
@@ -123,13 +123,13 @@ void CompactingStore__BatchDeallocateOperation::Reset(unsigned char releaseChunk
                 pool->tailLink = headLink;
                 pool->tailBlock = 0;
             } else {
-                nextPending = *(ull*)((Struct_140ce7470_chunk*)chunk)->unk100;
+                nextPending = *(ull*)((Struct_140ce7470_chunk*)chunk)->next;
             }
             *(ull*)&pool->headCursor = nextPending;
             if (releaseChunks) {
                 DeallocateFromScrapHeap((char*)pool, *headLink);
             } else {
-                ((Struct_140ce7470_link*)*headLink)->unk100 = pool->freeBlocks;
+                ((Struct_140ce7470_link*)*headLink)->next = pool->freeBlocks;
                 pool->freeBlocks = *headLink;
             }
             *headLink = nextChunk;
@@ -144,7 +144,7 @@ void CompactingStore__BatchDeallocateOperation::Reset(unsigned char releaseChunk
         ull nextFree;  // src: GUESS (medium)
         do {
             ull freeChunk = pool->freeBlocks;  // src: GUESS (medium)
-            nextFree = *(ull*)((Struct_140ce7470_chunk*)freeChunk)->unk100;
+            nextFree = *(ull*)((Struct_140ce7470_chunk*)freeChunk)->next;
             DeallocateFromScrapHeap((char*)pool, freeChunk);
             pool->freeBlocks = nextFree;
         } while (nextFree);

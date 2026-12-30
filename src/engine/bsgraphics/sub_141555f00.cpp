@@ -8,18 +8,18 @@ namespace {
 // Struct_141555f00_ring: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141555f00_ring {
     unsigned char _pad_0[0x20000];
-    int unk20000;                       // 20000
-    int unk20004;                       // 20004
-    int unk20008;                       // 20008
+    int readIndex;                       // 20000  src: GUESS (medium)
+    int reclaimIndex;                       // 20004  src: GUESS (medium)
+    int writeIndex;                       // 20008  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141555f00_ring) == 0x2000C, "Struct_141555f00_ring layout");
 }
 
 // body: MUDCRAB (bscore/LockFreeRing_78bc10.cpp)
 extern "C" void* sub_141555f00(Struct_141555f00_ring* ring /* src: GUESS (medium) */) {
-    volatile long* readClaim = (volatile long*)&ring->unk20000;  // src: GUESS (high)
-    volatile long* readComplete = (volatile long*)&ring->unk20004;  // src: GUESS (high)
-    volatile long* writeComplete = (volatile long*)&ring->unk20008;  // src: GUESS (high)
+    volatile long* readClaim = (volatile long*)&ring->readIndex;  // src: GUESS (high)
+    volatile long* readComplete = (volatile long*)&ring->reclaimIndex;  // src: GUESS (high)
+    volatile long* writeComplete = (volatile long*)&ring->writeIndex;  // src: GUESS (high)
     void** slots = (void**)ring;  // src: GUESS (medium)
 
     long read = *readClaim;  // src: GUESS (medium)

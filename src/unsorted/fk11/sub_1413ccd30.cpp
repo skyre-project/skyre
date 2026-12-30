@@ -29,7 +29,7 @@ namespace {
 // Struct_1413ccd30_a1: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1413ccd30_a1 {
     unsigned char _pad_0[0x23028];
-    long long unk23028;  // 23028
+    long long callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413ccd30_a1) == 0x23030, "Struct_1413ccd30_a1 layout");
 }
@@ -348,8 +348,8 @@ extern "C" __int64* sub_1413ccd30(Struct_1413ccd30_a1* service /* src: GUESS (lo
         }
     }
 
-    ((Struct_1413ccd30_unk23028*)service->unk23028)->status = status;
-    Struct_1413ccd30_target* target = (Struct_1413ccd30_target*)service->unk23028;
+    ((Struct_1413ccd30_unk23028*)service->callback)->status = status;
+    Struct_1413ccd30_target* target = (Struct_1413ccd30_target*)service->callback;
     void (*old_del)(void*) = *(void (**)(void*))((unsigned long long)&target->itemsDeleter[0]);
     *(void* (**)(void*))((unsigned long long)&target->itemsDeleter[0]) = Delete_cbcf0;
     uvec.deleter = (void* (*)(void*))old_del;
@@ -362,8 +362,8 @@ extern "C" __int64* sub_1413ccd30(Struct_1413ccd30_a1* service /* src: GUESS (lo
     }
 
     target->hasValue = 1;
-    __int64 res_ptr = service->unk23028;
-    service->unk23028 = 0;
+    __int64 res_ptr = service->callback;
+    service->callback = 0;
     outBox[0] = res_ptr;
     ((Struct_1413ccd30_a2_b*)outBox)->deleter = (__int64)bnet_DeleteObject_09e30;
 

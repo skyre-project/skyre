@@ -50,7 +50,7 @@ namespace {
 // Struct_140fee8a0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fee8a0_entry {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fee8a0_entry) == 0x18, "Struct_140fee8a0_entry layout");
 }
@@ -348,9 +348,9 @@ long long BSCullingProcess::ClearSharedMap() {
             do {
                 --remaining;
                 // release only records whose slot at +0x10 is live
-                if (entry->unk10) {
+                if (entry->next) {
                     callResult = ((long long (*)(char*, char*))EmptyFunction_ef030)((char*)entry, (char*)((Struct_140fee8a0_entry_2*)entry)->unk08);
-                    entry->unk10 = 0;
+                    entry->next = 0;
                 }
                 ++entry;
             } while (remaining);

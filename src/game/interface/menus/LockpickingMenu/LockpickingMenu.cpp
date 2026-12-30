@@ -70,7 +70,7 @@ namespace {
 // Struct_14094ce20_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14094ce20_self {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* eventSinkTable;  // 40  src: GUESS (low)
     unsigned char _pad_48[0xAE];
     unsigned char unkF6;  // F6
     unsigned char _pad_F7[0x1];
@@ -82,7 +82,7 @@ namespace {
 // Struct_14094ce20_cat: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14094ce20_cat {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char outputModel[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14094ce20_cat) == 0x28, "Struct_14094ce20_cat layout");
 }
@@ -447,7 +447,7 @@ LockpickingMenu* LockpickingMenu::Construct() {
     *(uint16_t*)&self->registered = 0;
     (*(void**)self) = vtbl_141979a10;
     *(void**)(&static_cast<MenuEventHandler&>(*self)) = vtbl_141979a60;
-    ((Struct_14094ce20_self*)self)->unk40 = vtbl_141979aa8;
+    ((Struct_14094ce20_self*)self)->eventSinkTable = vtbl_141979aa8;
     self->lockModel.entry = 0;
     self->pickModel.entry = 0;
 
@@ -529,7 +529,7 @@ LockpickingMenu* LockpickingMenu::Construct() {
             BSAudioManager* mgr = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium)
             mgr->GetSoundHandle((int*)&self->pickTensionSoundHandle, sndObj, 0);
             TESForm* cat = BGSDefaultObjectManager_GetDefaultObject(0x97);  // src: GUESS (medium)
-            BSISoundOutputModel* catObj = (BSISoundOutputModel*)(cat ? ((char*)((Struct_14094ce20_cat*)cat)->unk20) : nullptr);  // src: GUESS (medium)
+            BSISoundOutputModel* catObj = (BSISoundOutputModel*)(cat ? ((char*)((Struct_14094ce20_cat*)cat)->outputModel) : nullptr);  // src: GUESS (medium)
             BSSoundHandle_SetOutputModel((int*)&self->pickTensionSoundHandle, catObj);
         }
 

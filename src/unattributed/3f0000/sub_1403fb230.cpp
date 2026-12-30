@@ -14,17 +14,17 @@ namespace {
 // Struct_1403fb230_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403fb230_obj {
     unsigned char _pad_0[0xE0];
-    void* unkE0;  // E0
+    void* entries;  // E0  src: GUESS (low)
     unsigned char _pad_E8[0x4];
-    unsigned short unkEC;  // EC
+    unsigned short count;  // EC  src: GUESS (medium)
     unsigned char _pad_EE[0x2];
 };
 static_assert(sizeof(Struct_1403fb230_obj) == 0xF0, "Struct_1403fb230_obj layout");
 }
 extern "C" long long sub_1403fb230(Struct_1403fb230_obj* self) {
     Struct_1403fb230_obj* obj = self;  // src: GUESS (medium)
-    if (obj->unkEC) {
-        void* owner = *(void**)(obj->unkE0);  // src: GUESS (low)
+    if (obj->count) {
+        void* owner = *(void**)(obj->entries);  // src: GUESS (low)
         if (owner) {
             // Virtual slot 0x138 returns a result object whose qword at +0x430 is the answer.
             Struct_1403fb230_result* result = (Struct_1403fb230_result*)(*(void* (**)(void*))(*(char**)owner + 0x138))(owner);  // src: GUESS (low)

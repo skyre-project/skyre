@@ -7,8 +7,8 @@ namespace {
 // Struct_14140f520_v3: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14140f520_v3 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long entriesEnd;                    // 08  src: GUESS (medium)
+    long long capacityEnd;                    // 10  src: GUESS (medium)
     unsigned char _pad_18[0x28];
 };
 static_assert(sizeof(Struct_14140f520_v3) == 0x40, "Struct_14140f520_v3 layout");
@@ -26,12 +26,12 @@ extern "C" void sub_14140f520(void* a1, void* last /* src: GUESS (high) */) {
                             ((void (*)(long long))g_bnet_ModDetails_dtor_ptr)(*(long long*)cursor);
                     }
                     *(long long*)cursor = 0;
-                    cursor->unk08 = 0;
-                    cursor->unk10 = 0;
+                    cursor->entriesEnd = 0;
+                    cursor->capacityEnd = 0;
                 } else {
                     *(long long*)cursor = 0;
-                    cursor->unk08 = 0;
-                    cursor->unk10 = 0;
+                    cursor->entriesEnd = 0;
+                    cursor->capacityEnd = 0;
                 }
                 ++cursor;
             } while ((char*)cursor != (char*)last);

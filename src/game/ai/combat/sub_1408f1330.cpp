@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1408f1330_unk00) == 0x120, "Struct_1408f1330_unk00 l
 namespace {
 // Struct_1408f1330_pathOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f1330_pathOwner {
-    Struct_1408f1330_unk00* unk00;  // 00
+    Struct_1408f1330_unk00* request;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f1330_pathOwner) == 0x8, "Struct_1408f1330_pathOwner layout");
 }
@@ -62,8 +62,8 @@ extern "C" unsigned int sub_1408f1330(Struct_1408f1330_pathOwner* pathOwner /* s
     hg.p = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &hg.p);
 
-    Counted obj(pathOwner->unk00->unk118);  // src: GUESS (medium) (path object, counted)
-    BSPathingRequest_CopyTo((BSPathingRequest*)pathOwner->unk00, (BSPathingRequest*)obj.p);
+    Counted obj(pathOwner->request->unk118);  // src: GUESS (medium) (path object, counted)
+    BSPathingRequest_CopyTo((BSPathingRequest*)pathOwner->request, (BSPathingRequest*)obj.p);
 
     bool result = false;  // src: GUESS (high) (return value, set only if handle resolved)
     if (hg.p) {

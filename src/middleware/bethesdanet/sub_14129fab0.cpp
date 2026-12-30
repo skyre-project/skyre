@@ -18,7 +18,7 @@ namespace {
 // Struct_14129fab0_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14129fab0_a4 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14129fab0_a4) == 0x40, "Struct_14129fab0_a4 layout");
 }
@@ -94,7 +94,7 @@ struct Vec96 {
 }  // namespace
 
 extern "C" void sub_14129fab0(void* sourceName /* src: GUESS (low) */, void*** listRef /* src: GUESS (low) */, void* key /* src: GUESS (medium) */, Struct_14129fab0_a4* callback /* src: GUESS (low) */) {
-    if (!callback->unk38)
+    if (!callback->callbackImpl)
         return;
 
     Vec96 vec;
@@ -107,7 +107,7 @@ extern "C" void sub_14129fab0(void* sourceName /* src: GUESS (low) */, void*** l
         p_str = str_Empty_19;
         span.m128i_i64[0] = (int64_t)sourceName;
         status = err;
-        void* fn = callback->unk38;
+        void* fn = callback->callbackImpl;
         if (!fn) {
             std_Xbad_function_call();
         }
@@ -157,7 +157,7 @@ extern "C" void sub_14129fab0(void* sourceName /* src: GUESS (low) */, void*** l
         p_str = sourceName;
         status = 0;
 
-        void* fn = callback->unk38;
+        void* fn = callback->callbackImpl;
         if (!fn) {
             std_Xbad_function_call();
         }

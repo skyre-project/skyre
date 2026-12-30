@@ -8,7 +8,7 @@ namespace {
 // Struct_140afc410_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140afc410_a2 {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* attacheeContext;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140afc410_a2) == 0x60, "Struct_140afc410_a2 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140afc410_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140afc410_v6 {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* attacherContext;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140afc410_v6) == 0x30, "Struct_140afc410_v6 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140afc410_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140afc410_v2 {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* attacheeContext;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140afc410_v2) == 0x60, "Struct_140afc410_v2 layout");
 }
@@ -41,11 +41,11 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrD* d, int elemSize);  
 extern "C" char DAT_1420bce08[];
 extern "C" void* sub_140afc410(ArrD* self, Struct_140afc410_a2* attachment) {
     Struct_140afc410_v2* curAttachment = (Struct_140afc410_v2*)attachment;
-    if (attachment->unk58) {
+    if (attachment->attacheeContext) {
         int n = self->count;
         for (int i = 0; i < n; ++i) {
             Struct_140afc410_v6* candidate = (Struct_140afc410_v6*)self->data[i];
-            if (curAttachment->unk58 == candidate->unk28) {
+            if (curAttachment->attacheeContext == candidate->attacherContext) {
                 self->data[i] = curAttachment;
                 curAttachment = (Struct_140afc410_v2*)candidate;
             }

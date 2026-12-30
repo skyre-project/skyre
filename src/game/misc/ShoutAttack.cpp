@@ -11,7 +11,7 @@ namespace {
 // Struct_14076f240_threadCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14076f240_threadCtx {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_14076f240_threadCtx) == 0x2A10, "Struct_14076f240_threadCtx layout");
@@ -47,7 +47,7 @@ long long* ShoutAttack::GetEventSource() {
         ModuleTlsBlock** tlsTable = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) thread-local table
         Struct_14076f240_threadCtx* threadCtx = (Struct_14076f240_threadCtx*)tlsTable[tlsIndex];  // src: GUESS (low) per-thread context block
         // Fast path: already initialised for this thread's context.
-        if (ShoutAttack_GetEventSource_guard <= threadCtx->unk2A08)
+        if (ShoutAttack_GetEventSource_guard <= threadCtx->initThreadEpoch)
             return (long long*)ShoutAttack_GetEventSource_static_data;
         crt_Init_thread_header(&ShoutAttack_GetEventSource_guard);
         if (ShoutAttack_GetEventSource_guard != -1)

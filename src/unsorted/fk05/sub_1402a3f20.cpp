@@ -31,7 +31,7 @@ namespace {
 // Struct_1402a3f20_sub2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a3f20_sub2 {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* sourceForm;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a3f20_sub2) == 0x30, "Struct_1402a3f20_sub2 layout");
 }
@@ -101,7 +101,7 @@ extern "C" void sub_1402a3f20(const char** searchName /* src: GUESS (medium) */)
             Opaque_1402a3f20_sub* sub = (Opaque_1402a3f20_sub*)(*(char* (**)(RefObj*))((Struct_1402a3f20_vtbl*)item->vtbl)->unk138)(item);
             if (sub) {
                 Struct_1402a3f20_sub2* sub2 = (Struct_1402a3f20_sub2*)(*(char* (**)(RefObj*))((Struct_1402a3f20_vtbl*)item->vtbl)->unk138)(item);
-                if (sub2->unk28 == found) {
+                if (sub2->sourceForm == found) {
                     RefPtr guard(item);
                     LNode* next = cur->next;
                     if (next || cur->item) {

@@ -5,10 +5,10 @@ namespace {
 // Struct_141446ed0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141446ed0_p {
     unsigned char _pad_0[0x68];
-    void* unk68;  // 68
+    void* requestHandle;  // 68  src: GUESS (medium)
     unsigned char _pad_70[0x4];
     int err;                          // 74  src: GUESS (low)
-    unsigned char unk78[0x8];           // 78  src: SHAPE (embedded object: address only)
+    unsigned char responseHeaders[0x8];           // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141446ed0_p) == 0x80, "Struct_141446ed0_p layout");
 }
@@ -18,7 +18,7 @@ extern "C" __declspec(dllimport) int WinHttpQueryDataAvailable(void*, unsigned l
 extern "C" __declspec(dllimport) unsigned long GetLastError(void);
 
 extern "C" void sub_141446ed0(Struct_141446ed0_p* p) {
-    int err = bnet_WinHttp_ReadHeaders(p->unk68, &p->unk78);
+    int err = bnet_WinHttp_ReadHeaders(p->requestHandle, &p->responseHeaders);
     if (err) {
         if (p->err)
             return;
@@ -26,7 +26,7 @@ extern "C" void sub_141446ed0(Struct_141446ed0_p* p) {
         bnet_WinHttpDownloadRequest_CloseRequestHandle((char*)p);
         return;
     }
-    if (!WinHttpQueryDataAvailable(p->unk68, nullptr)) {
+    if (!WinHttpQueryDataAvailable(p->requestHandle, nullptr)) {
         err = GetLastError();
         if (!p->err) {
             if (err) {

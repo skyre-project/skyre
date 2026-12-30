@@ -5,7 +5,7 @@ namespace {
 // Struct_140dce290_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dce290_p {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long count;           // 08  src: GUESS (medium)
     unsigned long long capacity;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dce290_p) == 0x18, "Struct_140dce290_p layout");
@@ -15,16 +15,16 @@ extern "C" void GArrayDataBase_Reserve_ce1f0(void* self, void* self2, unsigned l
 extern "C" void sub_140dce290(Struct_140dce290_p* self, unsigned long long n) {
     Struct_140dce290_p* p = self;
     unsigned long long cap = p->capacity;
-    if (n >= p->unk08) {
+    if (n >= p->count) {
         if (n >= cap) {
             GArrayDataBase_Reserve_ce1f0(self, self, n + (n >> 2));
-            p->unk08 = n;
+            p->count = n;
             return;
         }
     } else if (n < (cap >> 1)) {
         GArrayDataBase_Reserve_ce1f0(self, self, n);
-        p->unk08 = n;
+        p->count = n;
         return;
     }
-    p->unk08 = n;
+    p->count = n;
 }

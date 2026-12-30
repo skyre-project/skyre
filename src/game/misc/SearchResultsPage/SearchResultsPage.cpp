@@ -339,7 +339,7 @@ namespace {
 // Struct_141614ee0_unk78: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141614ee0_unk78 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char items[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141614ee0_unk78) == 0x28, "Struct_141614ee0_unk78 layout");
 }
@@ -347,7 +347,7 @@ namespace {
 // Struct_141614ee0_s: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141614ee0_s {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141614ee0_s) == 0x20, "Struct_141614ee0_s layout");
 }
@@ -952,12 +952,12 @@ unsigned char* SearchResultsPage::SetSortCriteria(unsigned sortCriteria /* src: 
     resultsPage->unkC8 = sortCriteria;
     resultsPage->sortDirection = sortOrder;
     if (((char*)resultsPage)[0x71]) {
-        SortContentList(sortCriteria, sortOrder, ((*(Struct_141614ee0_unk78**)&resultsPage->category))->unk20);
+        SortContentList(sortCriteria, sortOrder, ((*(Struct_141614ee0_unk78**)&resultsPage->category))->items);
         Struct_141614ee0_s* s = (Struct_141614ee0_s*)((*(char**)&resultsPage->titleText) + 0x58);
         void* d = s;
-        if (s->unk18 >= 0x10)
+        if (s->capacity >= 0x10)
             d = *(void**)s;
-        SearchResultsPage_SetItems((SearchResultsPage*)resultsPage, (const char*)d, ((*(Struct_141614ee0_unk78**)&resultsPage->category))->unk20);
+        SearchResultsPage_SetItems((SearchResultsPage*)resultsPage, (const char*)d, ((*(Struct_141614ee0_unk78**)&resultsPage->category))->items);
     } else {
         VecTmp v = {};
         GetSortedSearchResults(sortCriteria, sortOrder, &v);
@@ -965,7 +965,7 @@ unsigned char* SearchResultsPage::SetSortCriteria(unsigned sortCriteria /* src: 
         {
             Struct_141614ee0_s* s = (Struct_141614ee0_s*)((*(char**)&resultsPage->titleText) + 0x58);
             void* d = s;
-            if (s->unk18 >= 0x10)
+            if (s->capacity >= 0x10)
                 d = *(void**)s;
             SearchResultsPage_SetItems((SearchResultsPage*)resultsPage, (const char*)d, &v);
         }

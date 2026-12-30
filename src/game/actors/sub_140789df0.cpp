@@ -10,7 +10,7 @@ namespace {
 // Struct_140789df0_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140789df0_elem {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140789df0_elem) == 0x10, "Struct_140789df0_elem layout");
 }
@@ -21,7 +21,7 @@ struct Opaque_140789df0_elem;
 namespace {
 // Struct_140789df0_dstElem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140789df0_dstElem {
-    void* unk00;  // 00
+    void* element;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140789df0_dstElem) == 0x8, "Struct_140789df0_dstElem layout");
 }
@@ -68,11 +68,11 @@ extern "C" char sub_140789df0(clib::BSTArray<void>* src /* src: GUESS (low) */, 
                                                           dst->capacity, 8);  // src: GUESS (medium) (allocated index)
             if (slot != 0xFFFFFFFF) {
                 Struct_140789df0_dstElem* dstElem = (Struct_140789df0_dstElem*)(*(char**)dst + 8 * (size_t)slot);  // src: GUESS (medium) (destination slot)
-                dstElem->unk00 = *it;
+                dstElem->element = *it;
                 Opaque_140789df0_elem* elem = (Opaque_140789df0_elem*)*it;  // src: GUESS (medium) (element pointer)
                 if (elem)
-                    _InterlockedIncrement((volatile long*)((Struct_140789df0_elem*)elem)->unk08);  // addref the element
-                dstElem->unk00 = elem;
+                    _InterlockedIncrement((volatile long*)((Struct_140789df0_elem*)elem)->refCount);  // addref the element
+                dstElem->element = elem;
             }
         }
     }

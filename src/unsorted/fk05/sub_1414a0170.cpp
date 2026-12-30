@@ -31,7 +31,7 @@ namespace {
 // Struct_1414a0170_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414a0170_p {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a0170_p) == 0x10, "Struct_1414a0170_p layout");
 }
@@ -211,7 +211,7 @@ extern "C" void sub_1414a0170(Struct_14149e920* stack /* src: GUESS (low) */, St
             }
 
             if (ti.p) {
-                strcat_s(msg, 0x400, ((Struct_1414a0170_p*)ti.p)->unk08);
+                strcat_s(msg, 0x400, ((Struct_1414a0170_p*)ti.p)->name);
                 strcat_s(msg, 0x400, ".");
             } else {
                 strcat_s(msg, 0x400, "<unknown object>.");

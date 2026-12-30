@@ -72,7 +72,7 @@ namespace {
 // Struct_1405d3ec0_effect: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405d3ec0_effect {
     unsigned char _pad_0[0x30];
-    Struct_1405d3ec0_unk30* unk30;  // 30
+    Struct_1405d3ec0_unk30* nameComponent;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405d3ec0_effect) == 0x38, "Struct_1405d3ec0_effect layout");
 }
@@ -198,7 +198,7 @@ long long ActiveEffectFactory::ReportAddTargetFailure(void* object) {
                     if (target) {
                         Struct_1405d3ec0_effect* effect = (Struct_1405d3ec0_effect*)arArgs->spell;  // src: GUESS (low)
                         if (effect) {
-                            result = (*(int (**)(void*))(effect->unk30)->unk20)(&effect->unk30);
+                            result = (*(int (**)(void*))(effect->nameComponent)->unk20)(&effect->nameComponent);
                             if ((int)result) {
                                 char* fmt = sMagicEffectResisted;  // src: GUESS (medium) format string
                                 long long arg = (*(long long (**)(void*))(((Struct_1405d3ec0_unk20*)arArgs->spell)->unk30 + 0x28))((char*)(arArgs->spell + 0x30));  // src: GUESS (low)

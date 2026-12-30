@@ -282,7 +282,7 @@ namespace {
 struct Struct_1408983c0_oldSlot2 {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408983c0_oldSlot2) == 0xC, "Struct_1408983c0_oldSlot2 layout");
 }
@@ -583,7 +583,7 @@ __int64 CombatBehaviorChase::LoadGame(BGSLoadGameBuffer* source /* src: GUESS (l
         slots[2] = (volatile signed __int32*)result;
         // Last release returns the destructor's result, as in the original.
         if (oldSlot2) {
-            if (_InterlockedExchangeAdd((volatile long*)&oldSlot2->unk08, -1L) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&oldSlot2->refCount, -1L) == 1)
                 return ((long long (*)(volatile int*))(*(const NiRefObject_vtbl**)&oldSlot2->unk00)->DeleteThis)(&oldSlot2->unk00);
         }
     }

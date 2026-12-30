@@ -27,7 +27,7 @@ namespace {
 // Struct_140801310_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140801310_b {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -58,7 +58,7 @@ namespace {
 // Struct_140801310_fx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140801310_fx {
     unsigned char _pad_0[0x38];
-    unsigned char unk38;  // 38
+    unsigned char flags;  // 38  src: GUESS (low)
     unsigned char _pad_39[0x7];
 };
 static_assert(sizeof(Struct_140801310_fx) == 0x40, "Struct_140801310_fx layout");
@@ -151,7 +151,7 @@ bool Projectile::CheckTriggerBox(TESObjectREFR* target /* src: GUESS (high) */, 
     if (!target) return false;
     Projectile* targetActor = (Projectile*)(char*)target->AsProjectile();  // src: GUESS (low) actor from target vfunc
     Struct_140801310_fx* fx;
-    if (targetActor && (fx = (Struct_140801310_fx*)(((Struct_Projectile_data_objectReference*)targetActor->data.objectReference)->unk100)) != 0 && (fx->unk38 & 1)) {
+    if (targetActor && (fx = (Struct_140801310_fx*)(((Struct_Projectile_data_objectReference*)targetActor->data.objectReference)->unk100)) != 0 && (fx->flags & 1)) {
         targetActor->OnTriggerEnter();
     } else if (hitKind != 0xc && (unsigned)(hitKind - 0x17) > 1) {
         return false;
@@ -173,7 +173,7 @@ bool Projectile::CheckTriggerBox(TESObjectREFR* target /* src: GUESS (high) */, 
     _InterlockedIncrement((volatile long*)&target->_refCount);
     hitEvent.a = (char*)target;
     hitEvent.b = ref.p;
-    if (hitEvent.b) _InterlockedIncrement((volatile long*)&((Struct_140801310_b*)hitEvent.b)->unk28[0]);
+    if (hitEvent.b) _InterlockedIncrement((volatile long*)&((Struct_140801310_b*)hitEvent.b)->refCount[0]);
     hitEvent.x = id;
     hitEvent.y = projectileFormId;
     hitEvent.fl &= 0xF0;

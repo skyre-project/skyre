@@ -15,7 +15,7 @@ namespace {
 // Struct_141074d10_unk50: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141074d10_unk50 {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* skeleton;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141074d10_unk50) == 0x48, "Struct_141074d10_unk50 layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_141074d10_unk358: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141074d10_unk358 {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long mapper;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141074d10_unk358) == 0x28, "Struct_141074d10_unk358 layout");
 }
@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_141074d10_unk358) == 0x28, "Struct_141074d10_unk358 
 namespace {
 // Struct_141074d10_animCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141074d10_animCtx {
-    void* unk00;  // 00
+    void* poseTransforms;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141074d10_animCtx) == 0x8, "Struct_141074d10_animCtx layout");
 }
@@ -155,7 +155,7 @@ struct hkArrayTransform {
 extern "C" void sub_141074d10(Struct_141075be0* self /* src: GUESS (high) */, float deltaTime /* src: GUESS (low) */, int updateCache /* src: GUESS (low) */, float blendWeight /* src: GUESS (medium) */) {
     TagScope tag(0x36);
 
-    Struct_141079490* skel = (Struct_141079490*)((Struct_141074d10_unk50*)self->ragdollInstance)->unk40;  // src: GUESS (medium)
+    Struct_141079490* skel = (Struct_141079490*)((Struct_141074d10_unk50*)self->ragdollInstance)->skeleton;  // src: GUESS (medium)
     int numBones = skel->boneCount;  // src: GUESS (medium)
     int rawBytes = numBones * 0x30;  // src: GUESS (medium)
     int alignedBytes = (rawBytes + 0x7F) & ~0x7F;  // src: GUESS (medium)
@@ -192,7 +192,7 @@ extern "C" void sub_141074d10(Struct_141075be0* self /* src: GUESS (high) */, fl
     hkaSkeletonUtils_transformLocalPoseToModelPose(numBones, (long long)skel->parentIndices, skel->referencePose, (__int64)arr1.m_data);
     __int64 refPose = skel->referencePose;  // src: GUESS (medium)
     Struct_141074d10_animCtx* animCtx = (Struct_141074d10_animCtx*)hkaPose_getSyncedPoseModelSpace(self->unk78);  // src: GUESS (low)
-    hkaSkeletonMapper_mapPose_ecaa0(((Struct_141074d10_unk358*)self->unk358)->unk20, (long long)animCtx->unk00, refPose, arr1.m_data, 2);
+    hkaSkeletonMapper_mapPose_ecaa0(((Struct_141074d10_unk358*)self->unk358)->mapper, (long long)animCtx->poseTransforms, refPose, arr1.m_data, 2);
     hkaSkeletonUtils_transformModelPoseToLocalPose(numBones, (long long)skel->parentIndices, (long long)arr1.m_data, (long long)arr3.m_data);
 
     Transform* finalPose = arr3.m_data;  // src: GUESS (medium)

@@ -101,7 +101,7 @@ struct Struct_14151e940_node;
 namespace {
 // Struct_14151e940_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14151e940_list {
-    Struct_14151e940_node* unk00;  // 00
+    Struct_14151e940_node* head;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14151e940_list) == 0x8, "Struct_14151e940_list layout");
 }
@@ -193,9 +193,9 @@ namespace {
 // Struct_14151eba0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14151eba0_node {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int technique;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0xC];
-    Struct_14151eba0_node* unk28;  // 28
+    Struct_14151eba0_node* next;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14151eba0_node) == 0x30, "Struct_14151eba0_node layout");
 }
@@ -203,7 +203,7 @@ static_assert(sizeof(Struct_14151eba0_node) == 0x30, "Struct_14151eba0_node layo
 namespace {
 // Struct_14151eba0_nodeList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14151eba0_nodeList {
-    Struct_14151eba0_node* unk00;  // 00
+    Struct_14151eba0_node* head;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14151eba0_nodeList) == 0x8, "Struct_14151eba0_nodeList layout");
 }
@@ -212,10 +212,10 @@ namespace {
 // Struct_14151ec10_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14151ec10_node {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;                 // 18
+    unsigned int technique;                 // 18  src: GUESS (low)
     unsigned char nodeType;                // 1C  src: GUESS (low)
     unsigned char _pad_1D[0xB];
-    Struct_14151ec10_node* unk28;  // 28
+    Struct_14151ec10_node* next;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14151ec10_node) == 0x30, "Struct_14151ec10_node layout");
 }
@@ -223,7 +223,7 @@ static_assert(sizeof(Struct_14151ec10_node) == 0x30, "Struct_14151ec10_node layo
 namespace {
 // Struct_14151ec10_renderPasses: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14151ec10_renderPasses {
-    Struct_14151ec10_node* unk00;  // 00
+    Struct_14151ec10_node* head;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14151ec10_renderPasses) == 0x8, "Struct_14151ec10_renderPasses layout");
 }
@@ -232,9 +232,9 @@ namespace {
 // Struct_14151e940_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14151e940_node {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int passEnum;  // 18  src: GUESS (low) (field of BSRenderPass)
     unsigned char _pad_1C[0xC];
-    void* unk28;  // 28
+    void* next;  // 28  src: GUESS (low) (field of BSRenderPass)
 };
 static_assert(sizeof(Struct_14151e940_node) == 0x30, "Struct_14151e940_node layout");
 }
@@ -734,9 +734,9 @@ char BSShaderAccumulator::FinishAccumulatingAppendLitPassesUngrouped_1e940(void*
     Struct_14151e940_list* list = (Struct_14151e940_list*)((BSShaderProperty*)target)->GetRenderPasses((BSGeometry*)key, this->renderMode, this);  // src: GUESS (low)
     target[0x20] = g_BSGraphics_Renderer_End_count;
     if (list) {
-        for (Struct_14151e940_node* node = list->unk00; node; node = (Struct_14151e940_node*)node->unk28) {  // src: GUESS (low)
-            if (node->unk18)
-                this->batchRenderer->RegisterPassUnsorted(node, node->unk18);  // retail r8d = [rbx+0x18] (loaded before test, still live at call)
+        for (Struct_14151e940_node* node = list->head; node; node = (Struct_14151e940_node*)node->next) {  // src: GUESS (low)
+            if (node->passEnum)
+                this->batchRenderer->RegisterPassUnsorted(node, node->passEnum);  // retail r8d = [rbx+0x18] (loaded before test, still live at call)
         }
     }
     return 1;
@@ -803,8 +803,8 @@ char BSShaderAccumulator::FinishAccumulatingAppendWaterFogPasses_1eba0(void* unu
     if (!nodeList)
         return 1;
     // Each node is handed to the vfunc of the object at +0x130, keyed by its +0x18 value.
-    for (node = nodeList->unk00; node; node = node->unk28)
-        this->batchRenderer->RegisterPass((char*)node, node->unk18);
+    for (node = nodeList->head; node; node = node->next)
+        this->batchRenderer->RegisterPass((char*)node, node->technique);
     return 1;
 }
 
@@ -820,7 +820,7 @@ char BSShaderAccumulator::FinishAccumulatingAppendPasses_1ec10(BSGeometry* geome
         renderPasses = (Struct_14151ec10_renderPasses*)shaderProp->GetRenderPasses_ShadowMapOrMask(geometry, this->renderMode, this);
         shaderProp->lastAccumulatedFrameCount = g_BSGraphics_Renderer_End_count;
         if (renderPasses) {
-            for (node = renderPasses->unk00; node; node = node->unk28) {
+            for (node = renderPasses->head; node; node = node->next) {
                 unsigned char nodeType = node->nodeType;  // src: GUESS (medium)
                 BSBatchRenderer* batchRenderer = this->batchRenderer;  // src: GUESS (medium)
                 if (nodeType == 0xB) {
@@ -832,7 +832,7 @@ char BSShaderAccumulator::FinishAccumulatingAppendPasses_1ec10(BSGeometry* geome
                 } else if (nodeType == 8) {
                     BSBatchRenderer_RegisterPassGeometryGroup(batchRenderer, node, 0xF, 0);
                 } else {
-                    batchRenderer->RegisterPassUnsorted(node, node->unk18);
+                    batchRenderer->RegisterPassUnsorted(node, node->technique);
                 }
             }
         }

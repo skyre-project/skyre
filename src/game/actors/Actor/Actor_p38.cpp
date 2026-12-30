@@ -143,7 +143,7 @@ namespace {
 // Struct_1406738f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406738f0_self {
     unsigned char _pad_0[0x1F8];
-    long long unk1F8;  // 1F8
+    long long race;  // 1F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_1406738f0_self) == 0x200, "Struct_1406738f0_self layout");
 }
@@ -151,9 +151,9 @@ namespace {
 // Struct_1406738f0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406738f0_record {
     unsigned char _pad_0[0x108];
-    unsigned int unk108;  // 108
+    unsigned int decalFlags;  // 108  src: GUESS (low)
     unsigned char _pad_10C[0x1DC];
-    long long unk2E8;  // 2E8
+    long long materialType;  // 2E8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406738f0_record) == 0x2F0, "Struct_1406738f0_record layout");
 }
@@ -514,7 +514,7 @@ namespace {
 // Struct_1406c17f0_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406c17f0_a1_3 {
     unsigned char _pad_0[0x50];
-    unsigned char unk50;  // 50
+    unsigned char isIterating;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406c17f0_a1_3) == 0x51, "Struct_1406c17f0_a1_3 layout");
 }
@@ -522,9 +522,9 @@ namespace {
 // Struct_1406c17f0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406c17f0_a1_2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char pendingAdds[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pendingRemovals[0x18];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406c17f0_a1_2) == 0x50, "Struct_1406c17f0_a1_2 layout");
 }
@@ -720,7 +720,7 @@ namespace {
 // Struct_1406cb820_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406cb820_self {
     unsigned char _pad_0[0xF8];
-    char* unkF8;  // F8
+    char* currentProcess;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406cb820_self) == 0x100, "Struct_1406cb820_self layout");
 }
@@ -739,7 +739,7 @@ namespace {
 // Struct_1406cb820_second: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406cb820_second {
     unsigned char _pad_0[0x190];
-    void* unk190;  // 190
+    void* lastHitData;  // 190  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406cb820_second) == 0x198, "Struct_1406cb820_second layout");
 }
@@ -982,9 +982,9 @@ BGSTextureSet* Actor::GetBloodDecalTexture(BGSImpactDataSet* key /* src: GUESS (
     SKD_FN(1406738f0);
     Struct_1406738f0_self* self /* src: GUESS (high) */ = (Struct_1406738f0_self*)this;
     if (key) {
-        Struct_1406738f0_record* record = (Struct_1406738f0_record*)self->unk1F8;  // src: GUESS (medium)
-        if ((record->unk108 & 0x4000) == 0) {  // src: GUESS (low)
-            BGSMaterialType* target = (BGSMaterialType*)record->unk2E8;  // src: GUESS (medium)
+        Struct_1406738f0_record* record = (Struct_1406738f0_record*)self->race;  // src: GUESS (medium)
+        if ((record->decalFlags & 0x4000) == 0) {  // src: GUESS (low)
+            BGSMaterialType* target = (BGSMaterialType*)record->materialType;  // src: GUESS (medium)
             if (target) {
                 BGSImpactData* result = key->GetImpactData(target);  // src: GUESS (medium)
                 if (result)
@@ -1288,15 +1288,15 @@ void Actor::RegisterHandle(unsigned long long newHandle /* src: GUESS (medium) *
     if (!newHandle)
         return;
 
-    LockGuard_1406c17f0 guard((volatile unsigned long*)owner->unk48);
+    LockGuard_1406c17f0 guard((volatile unsigned long*)owner->lock);
 
-    if ((((Struct_1406c17f0_a1_3*)owner)->unk50)) {
-        AddUnique((Arr*)owner->unk18, &newHandle);
+    if ((((Struct_1406c17f0_a1_3*)owner)->isIterating)) {
+        AddUnique((Arr*)owner->pendingAdds, &newHandle);
     } else {
         AddUnique((Arr*)owner, &newHandle);
     }
 
-    Arr* rem = (Arr*)owner->unk30;
+    Arr* rem = (Arr*)owner->pendingRemovals;
     unsigned int idx = 0xFFFFFFFF;
     unsigned int n = rem->size;
     unsigned int i = 0;
@@ -1420,11 +1420,11 @@ void Actor::AdjustArrowsInQuiver(char** root3D /* src: GUESS (medium) */, NiNode
 void* Actor::GetLastHitData() {
     SKD_FN(1406cb820);
     Struct_1406cb820_self* self /* src: GUESS (medium) */ = (Struct_1406cb820_self*)this;
-    Struct_1406cb820_first* first = (Struct_1406cb820_first*)self->unkF8;  // src: GUESS (low)
+    Struct_1406cb820_first* first = (Struct_1406cb820_first*)self->currentProcess;  // src: GUESS (low)
     if (!first) return 0;
     Struct_1406cb820_second* second = first->unk08;  // src: GUESS (low)
     if (!second) return 0;
-    return second->unk190;
+    return second->lastHitData;
 }
 
 // sub_1406cf3e0  name: Actor::GetMiddleHighProcessFloat  // src: GUESS (confidence: low) (walks currentProcess->middleHigh and returns a raw float at +0x2b4, else 0; caller is GetRegenRate)

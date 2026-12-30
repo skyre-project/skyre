@@ -10,7 +10,7 @@ namespace {
 // Struct_140429b70_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140429b70_node {
     unsigned char _pad_0[0x18];
-    Struct_140429b70_node* unk18;  // 18
+    Struct_140429b70_node* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140429b70_node) == 0x20, "Struct_140429b70_node layout");
 }
@@ -52,16 +52,16 @@ extern "C" void** sub_140429b70(void* a1, void*** listHead /* src: GUESS (low) *
             leftRemaining = width;
             stepsLeft = width;
             do {
-                right = right->unk18;
+                right = right->next;
                 ++leftLen;
                 --stepsLeft;
             } while (stepsLeft && right);
             while (leftLen) {
                 if (leftRemaining && right && keyOf(left) >= keyOf((void**)right)) {
                 LABEL_10:
-                    nextSlot = (void**)&right->unk18;
+                    nextSlot = (void**)&right->next;
                     node = (void**)right;
-                    right = right->unk18;
+                    right = right->next;
                     --leftRemaining;
                     *tail = node;
                     tail = (void***)nextSlot;

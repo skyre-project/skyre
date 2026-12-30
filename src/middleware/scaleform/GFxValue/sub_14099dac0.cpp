@@ -31,10 +31,10 @@ namespace {
 // Struct_14099dac0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099dac0_a1 {
     unsigned char _pad_0[0x30585];
-    unsigned char unk30585;             // 30585
-    unsigned char unk30586;             // 30586
+    unsigned char isShowingMarkers;             // 30585  src: GUESS (low)
+    unsigned char showAllMarkers;             // 30586  src: GUESS (low)
     unsigned char _pad_30587[0x8];
-    unsigned char unk3058F;  // 3058F
+    unsigned char showLocalMapButton;  // 3058F  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14099dac0_a1) == 0x30590, "Struct_14099dac0_a1 layout");
 }
@@ -226,7 +226,7 @@ extern "C" void sub_14099dac0(MapMenu* menu /* src: GUESS (medium) */) {
                     screenY = one - screenY;
 
                     bool visible = false;
-                    if (((Struct_14099dac0_a1*)menu)->unk30585 && IsMarkerOfActiveQuest((char*)entry, (char*)&menu->mapMarkers) && (entry->type == 1 || (screenX >= 0.0f && screenX <= one && screenY >= 0.0f && screenY <= one && screenZ >= 0.0f)) && (entry->door != 0 || ((Struct_14099dac0_a1*)menu)->unk30586 != 0) && (!cell || !TESWorldSpace_GetHideMapMarkers(cell))) {
+                    if (((Struct_14099dac0_a1*)menu)->isShowingMarkers && IsMarkerOfActiveQuest((char*)entry, (char*)&menu->mapMarkers) && (entry->type == 1 || (screenX >= 0.0f && screenX <= one && screenY >= 0.0f && screenY <= one && screenZ >= 0.0f)) && (entry->door != 0 || ((Struct_14099dac0_a1*)menu)->showAllMarkers != 0) && (!cell || !TESWorldSpace_GetHideMapMarkers(cell))) {
                         visible = true;
                         if (unkFlag && entry->type == 0) {
                             unsigned h2 = entry->ref;
@@ -238,9 +238,9 @@ extern "C" void sub_14099dac0(MapMenu* menu /* src: GUESS (medium) */) {
                     if (MapMenuMarker_GetFrame((char*)entry) == 0x42) {
                         void* testCell = cell ? cell : ((Struct_14099dac0_DAT_143230778*)g_pPlayer)->worldSpace;
                         if (testCell)
-                            ((Struct_14099dac0_a1*)menu)->unk3058F = !TESWorldSpace_GetHideMapMarkers(testCell);
+                            ((Struct_14099dac0_a1*)menu)->showLocalMapButton = !TESWorldSpace_GetHideMapMarkers(testCell);
                         else
-                            ((Struct_14099dac0_a1*)menu)->unk3058F = 1;
+                            ((Struct_14099dac0_a1*)menu)->showLocalMapButton = 1;
                     }
 
                     float curY = screenY;

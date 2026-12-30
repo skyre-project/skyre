@@ -44,9 +44,9 @@ namespace {
 // Struct_14038a560_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14038a560_node {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14038a560_node) == 0x128, "Struct_14038a560_node layout");
@@ -81,11 +81,11 @@ extern "C" void sub_14038a560(unsigned int key /* src: GUESS (medium) (value is 
         return;
     }
     unsigned int index = 0;  // src: GUESS (medium) (child loop index)
-    if ((unsigned short)index < node->unk122) {
+    if ((unsigned short)index < node->childCount) {
         do {
-            NiAVObject* child = (NiAVObject*)((void**)node->unk118)[index];  // src: GUESS (medium) (child array at +0x118)
+            NiAVObject* child = (NiAVObject*)((void**)node->children)[index];  // src: GUESS (medium) (child array at +0x118)
             sub_14038a560(key, child);
             ++index;
-        } while ((unsigned short)index < node->unk122);
+        } while ((unsigned short)index < node->childCount);
     }
 }

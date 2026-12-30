@@ -11,9 +11,9 @@ struct PngReadContext;
 namespace {
 // Struct_1411a8a50_palEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411a8a50_palEntry {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
+    unsigned char red;                // 00  src: GUESS (medium)
+    unsigned char backgroundGreen;                // 01  src: GUESS (medium)
+    unsigned char backgroundBlue;                // 02  src: GUESS (medium)
     unsigned char _pad_3[0x5];
 };
 static_assert(sizeof(Struct_1411a8a50_palEntry) == 0x8, "Struct_1411a8a50_palEntry layout");
@@ -66,9 +66,9 @@ extern "C" void sub_1411a8a50(Struct_141196a30* self /* src: GUESS (high) */, Pn
                     }
                     // resolve the palette entry for the indexed background colour
                     Struct_1411a8a50_palEntry* palEntry = (Struct_1411a8a50_palEntry*)((unsigned long long)bkgd[0] * 3 + (self->palette));  // src: GUESS (medium)
-                    self->unk26A = palEntry->unk00;
-                    self->backgroundGreen = palEntry->unk01;
-                    self->backgroundBlue = palEntry->unk02;
+                    self->unk26A = palEntry->red;
+                    self->backgroundGreen = palEntry->backgroundGreen;
+                    self->backgroundBlue = palEntry->backgroundBlue;
                 }
             } else {
                 short value;  // src: GUESS (medium) 16-bit gray value

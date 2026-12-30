@@ -23,7 +23,7 @@ namespace {
 // Struct_140faf220_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140faf220_item {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140faf220_item) == 0x18, "Struct_140faf220_item layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_140faf220_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140faf220_ctx {
     unsigned char _pad_0[0x168];
-    Struct_140faf220_cur* unk168;  // 168
+    Struct_140faf220_cur* modifierListHead;  // 168  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140faf220_ctx) == 0x170, "Struct_140faf220_ctx layout");
 }
@@ -46,7 +46,7 @@ namespace {
 struct Struct_140faf220_cur {
     Struct_140faf220_cur* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* modifier;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140faf220_cur) == 0x18, "Struct_140faf220_cur layout");
 }
@@ -130,14 +130,14 @@ bool NiPSysEmitterPlanarAngleVarCtlr::InterpTargetIsCorrectType(NiObjectNET* ctx
     Struct_140faf220_chain* chain;  // src: GUESS (medium)
     if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)ctx))
         goto L6;
-    cur = ctx->unk168;
+    cur = ctx->modifierListHead;
     if (!cur)
         goto L6;
     for (;;) {
-        item = (Struct_140faf220_item*)cur->unk10;
+        item = (Struct_140faf220_item*)cur->modifier;
         cur = cur->next;
         if (item) {
-            if (item->unk10 == (char*)(*(void**)&this->modifierName))
+            if (item->name == (char*)(*(void**)&this->modifierName))
                 break;
         }
         if (!cur)

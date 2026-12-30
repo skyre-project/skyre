@@ -8,8 +8,8 @@ namespace {
 // Struct_141105fe0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141105fe0_a1 {
     unsigned char _pad_0[0x30];
-    char* unk30;                        // 30
-    int unk38;                          // 38
+    char* listeners;                        // 30  src: GUESS (medium)
+    int listenerCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_141105fe0_a1) == 0x40, "Struct_141105fe0_a1 layout");
@@ -26,11 +26,11 @@ extern "C" void** sub_141105fe0(Struct_141105fe0_a1* client /* src: GUESS (mediu
     void** result = hkbBehaviorClient_getCharacterStateById((char*)client, request->characterId);
     if (result) {
         int i = 0;
-        if (client->unk38 > 0) {
+        if (client->listenerCount > 0) {
             long long off = 0;
             do {
                 bool f = request->unk20 != 0;
-                void* obj = *(void**)(client->unk30 + off);
+                void* obj = *(void**)(client->listeners + off);
                 result = (*(VFn*)(*(char**)obj + 0x50))(
                     obj,
                     (char*)client,
@@ -40,7 +40,7 @@ extern "C" void** sub_141105fe0(Struct_141105fe0_a1* client /* src: GUESS (mediu
                     request->unk24);
                 ++i;
                 off += 8;
-            } while (i < client->unk38);
+            } while (i < client->listenerCount);
         }
     } else {
         char errStream[32];

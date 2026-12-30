@@ -242,9 +242,9 @@ namespace {
 // Struct_14063fa50_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14063fa50_obj_2 {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* effects;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
-    unsigned int unk68;  // 68
+    unsigned int effectCount;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_14063fa50_obj_2) == 0x70, "Struct_14063fa50_obj_2 layout");
@@ -394,9 +394,9 @@ namespace {
 // Struct_14063fcd0_form_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14063fcd0_form_2 {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* effects;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
-    unsigned int unk68;  // 68
+    unsigned int effectCount;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_14063fcd0_form_2) == 0x70, "Struct_14063fcd0_form_2 layout");
@@ -868,15 +868,15 @@ void BGSCreatedObjectManager::LoadCreatedObject(BGSLoadGameBuffer* buf /* src: G
 
     TESForm* obj = TESForm_GetFormByNumericID(key);  // src: GUESS (medium) looked-up form
     if (obj) {
-        if (obj->formType == 0x15 && arr.sz.size == ((((Struct_14063fa50_obj_2*)obj)->unk68))) {
+        if (obj->formType == 0x15 && arr.sz.size == ((((Struct_14063fa50_obj_2*)obj)->effectCount))) {
             bool ok = true;  // src: GUESS (medium) all entries match
             unsigned idx = 0;  // src: GUESS (medium) validation index
             if (arr.sz.size) {
                 do {
                     if (!ok)
                         goto mismatch;
-                    Effect* elem = (Effect*)((idx < ((((Struct_14063fa50_obj_2*)obj)->unk68)))  // src: GUESS (low) matching element
-                                                 ? *(char**)((((Struct_14063fa50_obj_2*)obj)->unk58) + 8ull * idx)
+                    Effect* elem = (Effect*)((idx < ((((Struct_14063fa50_obj_2*)obj)->effectCount)))  // src: GUESS (low) matching element
+                                                 ? *(char**)((((Struct_14063fa50_obj_2*)obj)->effects) + 8ull * idx)
                                                  : nullptr);
                     ok = !EffectItem_Compare(arr.alloc.data + 0x28ull * idx, elem);
                     ++idx;
@@ -1096,7 +1096,7 @@ void BGSCreatedObjectManager::LoadPotion(BGSLoadGameBuffer* loadBuffer /* src: G
     unsigned long long formHolder;
 
     if (form) {
-        if (form->formType == 0x2E && arr.sz.size == ((((Struct_14063fcd0_form_2*)form)->unk68))) {
+        if (form->formType == 0x2E && arr.sz.size == ((((Struct_14063fcd0_form_2*)form)->effectCount))) {
             bool match = true;
             unsigned i = 0;
             if (arr.sz.size) {
@@ -1104,8 +1104,8 @@ void BGSCreatedObjectManager::LoadPotion(BGSLoadGameBuffer* loadBuffer /* src: G
                     if (!match)
                         goto MISMATCH;
                     Effect* other;  // src: GUESS (confidence: low) (read off the code: other -> Effect)
-                    if (i < ((((Struct_14063fcd0_form_2*)form)->unk68)))
-                        other = (Effect*)*(char**)((((Struct_14063fcd0_form_2*)form)->unk58) + 8ULL * i);
+                    if (i < ((((Struct_14063fcd0_form_2*)form)->effectCount)))
+                        other = (Effect*)*(char**)((((Struct_14063fcd0_form_2*)form)->effects) + 8ULL * i);
                     else
                         other = nullptr;
                     match = !EffectItem_Compare(arr.data + 0x28ULL * i, other);

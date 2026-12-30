@@ -5,9 +5,9 @@ namespace {
 // Struct_1404c0c10_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404c0c10_self {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int capacity;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c0c10_self) == 0x1C, "Struct_1404c0c10_self layout");
 }
@@ -19,12 +19,12 @@ extern "C" bool BSScrapArrayAllocator_Reallocate(void* arr /* src: GUESS (medium
 extern "C" char sub_1404c0c10(ScrapArr* self /* src: GUESS (high) */, unsigned count /* src: GUESS (high) */) {
     char ok = 1;  // success flag; 1 unless growth fails (src: GUESS (low))
     if (count != 0) {
-        unsigned curCount = ((Struct_1404c0c10_self*)self)->unk18;  // src: GUESS (high)
+        unsigned curCount = ((Struct_1404c0c10_self*)self)->count;  // src: GUESS (high)
         if (count == curCount) {
-            ((Struct_1404c0c10_self*)self)->unk18 = count;
+            ((Struct_1404c0c10_self*)self)->count = count;
             return ok;  // src: GUESS (low)
         }
-        unsigned capacity = ((Struct_1404c0c10_self*)self)->unk10;  // src: GUESS (high)
+        unsigned capacity = ((Struct_1404c0c10_self*)self)->capacity;  // src: GUESS (high)
         if (count > capacity) {
             // Grow only when the array already has storage; otherwise allocate fresh.
             if (capacity)
@@ -35,6 +35,6 @@ extern "C" char sub_1404c0c10(ScrapArr* self /* src: GUESS (high) */, unsigned c
                 return ok;  // src: GUESS (low)
         }
     }
-    ((Struct_1404c0c10_self*)self)->unk18 = count;
+    ((Struct_1404c0c10_self*)self)->count = count;
     return ok;  // src: GUESS (low)
 }

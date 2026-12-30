@@ -7,7 +7,7 @@ namespace {
 // Struct_14129bb70_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14129bb70_a3 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14129bb70_a3) == 0x40, "Struct_14129bb70_a3 layout");
 }
@@ -26,15 +26,15 @@ extern "C" long long sub_14129bb70(void* object /* src: GUESS (low) */, long lon
     if (listId) {
         Holder h;
         h.ret = 0;
-        char* o = callback->unk38;
+        char* o = callback->callbackImpl;
         if (o)
             h.ret = (*(long long (**)(void*, void*))(*(char**)o))(o, h.buf);
         result = BSPlatform_Mods_GetCuratedList_9c170(object, listId, h.buf);
     }
-    char* unk38 = callback->unk38;
+    char* unk38 = callback->callbackImpl;
     if (unk38) {
         (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != (char*)callback);
-        callback->unk38 = 0;
+        callback->callbackImpl = 0;
     }
     return result;
 }

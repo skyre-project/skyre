@@ -21,7 +21,7 @@ namespace {
 // Struct_140cfb460_newRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfb460_newRec {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cfb460_newRec) == 0x18, "Struct_140cfb460_newRec layout");
 }
@@ -35,7 +35,7 @@ struct Struct_140cfb460_rec {
     unsigned char _pad_0[0x2B0];
     int unk2B0;  // 2B0
     unsigned char _pad_2B4[0xC];
-    unsigned char unk2C0[0x10];         // 2C0  src: SHAPE (embedded object: address only)
+    unsigned char userEvent[0x10];         // 2C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int valueA;                         // 2D0  src: GUESS (low)
     int valueB;                         // 2D4  src: GUESS (low)
 };
@@ -53,7 +53,7 @@ extern "C" __int64 sub_140cfb460(Struct_140cfb460* self /* src: GUESS (high) */,
         rec->valueA = valueA;
         rec->valueB = valueB;
         Opaque_140cfb460_subObj* subObj = (Opaque_140cfb460_subObj*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
-        BSFixedString_assign_b11e0(&rec->unk2C0, subObj);
+        BSFixedString_assign_b11e0(&rec->userEvent, subObj);
         newRec = (Struct_140cfb460_newRec*)&((Struct_140cfb460_unk2A8_el*)(&self->unk2A8))[(__int64)self->mouseMoveEventCount];
         // append to the singly linked list: set head if empty, else link old tail to new record
         if ((void*)self->eventHead == 0)
@@ -62,7 +62,7 @@ extern "C" __int64 sub_140cfb460(Struct_140cfb460* self /* src: GUESS (high) */,
         if (tail)
             *(long long*)&tail->unk10 = (__int64)newRec;
         *(__int64*)&self->eventTail = (__int64)newRec;
-        newRec->unk10 = 0;
+        newRec->next = 0;
         ++*(int*)&self->mouseMoveEventCount;
     }
     return (__int64)newRec;  // src: GUESS (low)

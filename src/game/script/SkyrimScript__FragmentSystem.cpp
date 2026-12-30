@@ -125,7 +125,7 @@ namespace {
 // Struct_1409b54d0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409b54d0_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entryFragments[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b54d0_p) == 0x10, "Struct_1409b54d0_p layout");
 }
@@ -133,8 +133,8 @@ namespace {
 // Struct_1409b54d0_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409b54d0_p_2 {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* scriptName;                        // 08  src: GUESS (low)
+    char* functionName;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b54d0_p_2) == 0x18, "Struct_1409b54d0_p_2 layout");
 }
@@ -303,9 +303,9 @@ bool SkyrimScript__FragmentSystem::GetPerkEntryFragment(int key /* src: GUESS (m
     bool found;  // src: GUESS (high)
     char** nameText;  // src: GUESS (medium) name string copied for outName
     // BSTHashMap::Lookup keyed by 'id' in the inner table; falls back to the empty string singleton
-    if (hasOuter && ((bool (*)(void* a1, void* a2, void* a3))BSTHashMap_Lookup_b7600)(((Struct_1409b54d0_p*)outer.p)->unk08, &id, &inner.p) && inner.p) {
+    if (hasOuter && ((bool (*)(void* a1, void* a2, void* a3))BSTHashMap_Lookup_b7600)(((Struct_1409b54d0_p*)outer.p)->entryFragments, &id, &inner.p) && inner.p) {
         found = true;
-        nameText = &((Struct_1409b54d0_p_2*)inner.p)->unk08;
+        nameText = &((Struct_1409b54d0_p_2*)inner.p)->scriptName;
     } else {
         found = false;
         nameText = (char**)GetEmptyUserEvent();
@@ -313,7 +313,7 @@ bool SkyrimScript__FragmentSystem::GetPerkEntryFragment(int key /* src: GUESS (m
     ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(outName, nameText);
     char** valueText;  // src: GUESS (medium) value string copied for outValue
     if (found)
-        valueText = &((Struct_1409b54d0_p_2*)inner.p)->unk10;
+        valueText = &((Struct_1409b54d0_p_2*)inner.p)->functionName;
     else
         valueText = (char**)GetEmptyUserEvent();
     ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(outValue, valueText);

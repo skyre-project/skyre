@@ -6,7 +6,7 @@ namespace {
 struct Struct_140630430_self {
     unsigned char _pad_0[0x100];
     char* buffer;                       // 100  src: GUESS (low)
-    unsigned short unk108;              // 108
+    unsigned short length;              // 108  src: GUESS (medium)
     unsigned short capacity;              // 10A  src: GUESS (low)
     unsigned char _pad_10C[0x4];
 };
@@ -43,16 +43,16 @@ extern "C" bool sub_140630430(Struct_140630430_self* self /* src: GUESS (high) *
     if (!src) {
         if (bufSize) {
             *buf = 0;
-            self->unk108 = 0;
+            self->length = 0;
             return cnt != 0;
         }
         self->buffer = 0;
-        *(unsigned int*)&self->unk108 = 0;
+        *(unsigned int*)&self->length = 0;
         return cnt != 0;
     }
     unsigned short capw = cap;  // src: GUESS (medium)
     if (capw == 0) {
-        self->unk108 = 0;
+        self->length = 0;
         return cnt != 0;
     }
     if (buf <= src || buf > src + (size_t)cnt) {
@@ -63,6 +63,6 @@ extern "C" bool sub_140630430(Struct_140630430_self* self /* src: GUESS (high) *
     *(char*)(self->buffer + cnt) = 0;
     unsigned short w = 0xFFFF;  // src: GUESS (medium)
     if (cnt <= 0xFFFF) w = cnt;
-    self->unk108 = w;
+    self->length = w;
     return cnt != 0;
 }

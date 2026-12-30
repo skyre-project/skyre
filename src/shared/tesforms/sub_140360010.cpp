@@ -26,7 +26,7 @@ namespace {
 // Struct_140360010_perk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140360010_perk {
     unsigned char _pad_0[0x20];
-    Struct_140360010_unk20* unk20;  // 20
+    Struct_140360010_unk20* fullName;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140360010_perk) == 0x28, "Struct_140360010_perk layout");
 }
@@ -61,7 +61,7 @@ extern "C" char sub_140360010(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
                         ConsoleLog* logSink = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium)
                         int rank = hasPerk;  // src: GUESS (medium)
                         const char* targetName = ((char* (*)(char*))TESObjectREFR_GetBaseFullName)((char*)perkTarget);  // src: GUESS (medium)
-                        const char* perkName = (*(char* (**)(char*))(perk->unk20)->unk28)((char*)&perk->unk20);  // src: GUESS (medium)
+                        const char* perkName = (*(char* (**)(char*))(perk->fullName)->unk28)((char*)&perk->fullName);  // src: GUESS (medium)
                         ConsoleLog_PrintLine(logSink, str_AddedPerkSToSWithRankI, perkName, targetName, rank);
                     }
                 }

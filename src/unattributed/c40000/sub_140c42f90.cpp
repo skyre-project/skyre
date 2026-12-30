@@ -6,7 +6,7 @@ namespace {
 // Struct_140c42f90_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c42f90_data {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char elements[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c42f90_data) == 0x10, "Struct_140c42f90_data layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_140c42f90_elem: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140c42f90_elem {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
 };
 static_assert(sizeof(Struct_140c42f90_elem) == 0x20, "Struct_140c42f90_elem layout");
@@ -37,14 +37,14 @@ extern "C" bool sub_140c42f90(clib::BSTArray<void>* arr /* src: GUESS (medium) *
         if (arr->data) {
             unsigned n = arr->size;  // src: GUESS (medium)
             if (n) {
-                Struct_140c42f90_elem* elem = (Struct_140c42f90_elem*)((Struct_140c42f90_data*)arr->data)->unk08;  // src: GUESS (medium)
+                Struct_140c42f90_elem* elem = (Struct_140c42f90_elem*)((Struct_140c42f90_data*)arr->data)->elements;  // src: GUESS (medium)
                 unsigned remaining = n;  // src: GUESS (medium)
                 do {
                     if (*(void**)elem) {
                         BSTArrayHeapAllocator_Deallocate((void**)elem);
-                        elem->unk10 = 0;
+                        elem->count = 0;
                     }
-                    BSTArrayBase_dtor_e0ca0(&elem->unk10);
+                    BSTArrayBase_dtor_e0ca0(&elem->count);
                     BSTArrayHeapAllocator_dtor(elem);
                     ++elem;
                     --remaining;

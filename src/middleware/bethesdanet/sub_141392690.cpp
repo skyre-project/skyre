@@ -7,8 +7,8 @@ namespace {
 struct Struct_141392690_p {
     void* unk00;  // 00
     unsigned char _pad_8[0x20];
-    void* unk28;                        // 28
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    void* resource;                        // 28  src: GUESS (medium)
+    unsigned char deleter[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141392690_p) == 0x38, "Struct_141392690_p layout");
 }
@@ -19,10 +19,10 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void* sub_141392690(Struct_141392690_p* p, char flags /* src: GUESS (medium) */) {
     try {
         *(void**)p = bnet_BaseCallbackJob_Job_vftable;
-        void (*fn)(void*) = *(void (**)(void*))(&p->unk30);
+        void (*fn)(void*) = *(void (**)(void*))(&p->deleter);
         if (fn)
-            fn(p->unk28);
-        p->unk28 = nullptr;
+            fn(p->resource);
+        p->resource = nullptr;
         *(void**)p = bnet_Job_vftable;
         if (flags & 1)
             ((void (*)(void*, unsigned))operator_delete_sized)(p, 0x40);

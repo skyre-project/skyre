@@ -44,10 +44,10 @@ static_assert(sizeof(Struct_141415180_result) == 0xCB0, "Struct_141415180_result
 struct Struct_141415180_request {
     void** vtbl;  // 00
     unsigned char _pad_8[0x23028 - 0x8];
-    Struct_141415180_result* result;    // 23028  // src: GUESS (confidence: medium) (handed out to the caller)
-    void* resultDeleter;                // 23030  // src: GUESS (confidence: low)
+    Struct_141415180_result* callback;    // 23028  // src: GUESS (confidence: medium) (handed out to the caller)
+    void* callbackDeleter;                // 23030  // src: GUESS (confidence: low)
 };
-static_assert(offsetof(Struct_141415180_request, result) == 0x23028, "result");
+static_assert(offsetof(Struct_141415180_request, callback) == 0x23028, "result");
 static_assert(sizeof(Struct_141415180_request) == 0x23038, "Struct_141415180_request layout");
 
 // Struct_141415180_response: the HTTP response; src: SHAPE (unk<offset>)
@@ -100,8 +100,8 @@ static __forceinline void FreeToken(Struct_141415180_fixedString& token) {
 }
 
 static __forceinline void HandOverResult(Struct_141415180_request* self, Struct_141415180_out* out) {
-    Struct_141415180_result* result = self->result;
-    self->result = nullptr;
+    Struct_141415180_result* result = self->callback;
+    self->callback = nullptr;
     out->object = result;
     out->deleter = (void*)&bnet_DeleteObject_09e30;
 }
@@ -116,7 +116,7 @@ extern "C" Struct_141415180_out* sub_141415180(Struct_141415180_request* self /*
     const long long code = bnet_ResultFromCoreError(response->status, response->code, response->context);
 
     if (bnet_HttpResponse_HasError(response)) {
-        self->result->code = code;
+        self->callback->code = code;
         HandOverResult(self, out);
         return out;
     }
@@ -125,7 +125,7 @@ extern "C" Struct_141415180_out* sub_141415180(Struct_141415180_request* self /*
     message.length = 0;
     message.text[0] = 0;
     if (FindJsonMemberDefault(bnet_HttpResponse_GetJson(response), str_platform, &platform)) {
-        Struct_141415180_result* result = self->result;
+        Struct_141415180_result* result = self->callback;
         if (result->errorText.length == 0) {
             result->errorText.length = 0;
             result->errorText.text[0] = 0;
@@ -137,7 +137,7 @@ extern "C" Struct_141415180_out* sub_141415180(Struct_141415180_request* self /*
             if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
                 bnet_ReportLog_bdk_internal(1, str_JSONResponseErrorInSessionUpgradeRequest);
         }
-        self->result->code = 0x1000000010001LL;
+        self->callback->code = 0x1000000010001LL;
         HandOverResult(self, out);
         return out;
     }
@@ -153,14 +153,14 @@ extern "C" Struct_141415180_out* sub_141415180(Struct_141415180_request* self /*
 
     if (error) {
         ((void (*)(Struct_141415180_request*, char*))self->vtbl[0x30 / 8])(self, message.text);
-        self->result->code = error;
+        self->callback->code = error;
         HandOverResult(self, out);
         FreeToken(token);
         return out;
     }
 
     // Move the token into the result.
-    Struct_141415180_result* result = self->result;
+    Struct_141415180_result* result = self->callback;
     Struct_141415180_fixedString* dst = &result->token;
     dst->length = 0;
     dst->text[0] = 0;
@@ -189,11 +189,11 @@ extern "C" Struct_141415180_out* sub_141415180(Struct_141415180_request* self /*
     token.end = token.heap;
     result->hasToken = 1;
 
-    self->result->code = code;
-    out->object = self->result;
-    out->deleter = self->resultDeleter;
-    self->result = nullptr;
-    self->resultDeleter = nullptr;
+    self->callback->code = code;
+    out->object = self->callback;
+    out->deleter = self->callbackDeleter;
+    self->callback = nullptr;
+    self->callbackDeleter = nullptr;
     FreeToken(token);
     return out;
 }

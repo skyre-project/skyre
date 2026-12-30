@@ -8,7 +8,7 @@ namespace {
 // Struct_140b8e250_v16: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b8e250_v16 {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float radius;  // 0C  src: GUESS (low)
 };
 }
 
@@ -16,8 +16,8 @@ namespace {
 // Struct_140b8e250_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b8e250_a1 {
     unsigned char _pad_0[0x1C];
-    float unk1C;                        // 1C
-    unsigned long long unk20;           // 20
+    float scale;                        // 1C  src: GUESS (medium)
+    unsigned long long codeData;           // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b8e250_a1) == 0x28, "Struct_140b8e250_a1 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140b8e250_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b8e250_a2 {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float radius;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b8e250_a2) == 0x10, "Struct_140b8e250_a2 layout");
 }
@@ -44,9 +44,9 @@ extern "C" long long sub_140b8e250(__m128* moppCode /* src: GUESS (medium) */, _
         char pad1[0x18];
         __m128 v16;
     } f;
-    float inv = 1.0f / ((Struct_140b8e250_a1*)moppCode)->unk1C;
+    float inv = 1.0f / ((Struct_140b8e250_a1*)moppCode)->scale;
     f.v13[0] = query;
-    unsigned long long unk20 = ((Struct_140b8e250_a1*)moppCode)->unk20;
+    unsigned long long unk20 = ((Struct_140b8e250_a1*)moppCode)->codeData;
     f.v10 = 0;
     f.v14 = *(int*)&inv;
     f.v15 = queryCtx;
@@ -57,6 +57,6 @@ extern "C" long long sub_140b8e250(__m128* moppCode /* src: GUESS (medium) */, _
     __m128 offset = _mm_sub_ps(*queryPt, moppCode[1]);
     __m128 scaledOffset = _mm_add_ps(offset, offset);
     f.v16 = _mm_shuffle_ps(scaledOffset, _mm_unpackhi_ps(scaledOffset, f.v16), 0xC4);
-    ((Struct_140b8e250_v16*)(&f.v16))->unk0C = ((Struct_140b8e250_a2*)queryPt)->unk0C * 2.0f;
+    ((Struct_140b8e250_v16*)(&f.v16))->radius = ((Struct_140b8e250_a2*)queryPt)->radius * 2.0f;
     return hkpMoppUsingFloatAabbVirtualMachine_queryMoppTree(f.v13, &f.v10, unk20, f.v12);
 }

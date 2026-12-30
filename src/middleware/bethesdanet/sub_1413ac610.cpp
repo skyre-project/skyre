@@ -8,11 +8,11 @@
 namespace {
 // Struct_1413ac610_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413ac610_a2 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long bufferStart;                    // 00  src: GUESS (medium)
+    long long bufferEnd;                    // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    long long unk18;                    // 18
-    char unk20;                         // 20
+    long long length;                    // 18  src: GUESS (medium)
+    char inlineBuffer;                         // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_1413ac610_a2) == 0x28, "Struct_1413ac610_a2 layout");
@@ -160,9 +160,9 @@ extern "C" __int64 sub_1413ac610(const char* Buf, Struct_1413ac610_a2* out /* sr
     if (!acct.p || JsonValue_ReadText_29aa0((__int64**)&acct, "external_username", &user.p))
         return 0x1000000000001LL;
 
-    out->unk18 = 0;
-    out->unk20 = 0;
-    out->unk08 = out->unk00;
+    out->length = 0;
+    out->inlineBuffer = 0;
+    out->bufferEnd = out->bufferStart;
     unsigned long long ulen = sub_14142c2c0(&user);
     long long uptr = sub_14142b890(&user);
     FixedString_Append_70a00((long long*)out, uptr, ulen);

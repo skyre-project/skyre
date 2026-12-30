@@ -20,7 +20,7 @@ namespace {
 // Struct_1412ba520_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ba520_a2 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ba520_a2) == 0x40, "Struct_1412ba520_a2 layout");
 }
@@ -90,11 +90,11 @@ extern "C" long long sub_1412ba520(Struct_1412ba520_a1* self /* src: GUESS (medi
         }
         std_shared_ptr_dtor_84e80(tmp);
     }
-    void* o = object->unk38;
+    void* o = object->callbackImpl;
     if (o) {
         unsigned char dl = (o != (void*)object);
         (*(void (**)(void*, unsigned char))(*(char**)o + 0x20))(o, dl);
-        object->unk38 = 0;
+        object->callbackImpl = 0;
     }
     return ret;
 }

@@ -8,7 +8,7 @@ namespace {
 struct Struct_141435330_a1 {
     char* unk00;  // 00
     unsigned char _pad_8[0x21FB0];
-    unsigned char unk21FB8[0x8];  // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned char jsonWriter[0x8];  // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141435330_a1) == 0x21FC0, "Struct_141435330_a1 layout");
 }
@@ -54,18 +54,18 @@ extern "C" void* sub_141435330(Struct_141435330_a1* self, Struct_141435330_a2* o
     SessionTokenRequest_ctor(self, str_externalLogin, true, (void**)callback, 0x10);
     self->unk00 = DAT_141b161c8;
     bnet_Request_AddMaskedField_d4330((long long)self, str_token);
-    JsonWriter_BeginObject((char*)&self->unk21FB8);
+    JsonWriter_BeginObject((char*)&self->jsonWriter);
     void* platformName = GetPlatformName_18980(object->platform);
-    JsonWriter_WriteTextMember(&self->unk21FB8, str_scheme, platformName);
+    JsonWriter_WriteTextMember(&self->jsonWriter, str_scheme, platformName);
     void* unk10 = object->token;
     if (object->tokenOwner == unk10)
         unk10 = &object->inlineToken;
-    JsonWriter_WriteTextMember(&self->unk21FB8, str_token, unk10);
+    JsonWriter_WriteTextMember(&self->jsonWriter, str_token, unk10);
     if (*((char*)rec->hasLanguage)) {
         void* languageName = ((void* (*)(unsigned int))bnet_GetLanguageTag_Thunk)(*(unsigned*)rec);
-        JsonWriter_WriteTextMember(&self->unk21FB8, str_language, languageName);
+        JsonWriter_WriteTextMember(&self->jsonWriter, str_language, languageName);
     }
-    JsonWriter_EndObject((Q*)&self->unk21FB8);
+    JsonWriter_EndObject((Q*)&self->jsonWriter);
     if (*((char*)rec->hasLanguage))
         *((char*)rec->hasLanguage) = 0;
     return self;

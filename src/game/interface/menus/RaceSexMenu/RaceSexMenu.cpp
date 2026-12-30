@@ -72,7 +72,7 @@ namespace {
 // Struct_140968830_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140968830_p {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140968830_p) == 0x10, "Struct_140968830_p layout");
 }
@@ -81,7 +81,7 @@ namespace {
 // Struct_140968830_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140968830_DAT_143230778 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char graphManagerHolder[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140968830_DAT_143230778) == 0x40, "Struct_140968830_DAT_143230778 layout");
 }
@@ -834,18 +834,18 @@ static_assert(sizeof(Struct_14096a1e0_picker) == 0x30, "Struct_14096a1e0_picker 
 // Struct_14096a1e0_entry: a record only this function uses (0x138-byte slider entries); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_14096a1e0_entry {
     unsigned char _pad_0[0x124];
-    int unk124;  // 124
+    int tintType;  // 124  src: GUESS (medium)
     unsigned char _pad_128[0x8];
-    float unk130;  // 130
+    float currentValue;  // 130  src: GUESS (medium)
     unsigned char _pad_134[0x4];
 };
 static_assert(sizeof(Struct_14096a1e0_entry) == 0x138, "Struct_14096a1e0_entry layout");
 // Struct_14096a1e0_group: a record only this function uses (0x28-byte elements of RaceSexMenu::racesBySex[page]); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_14096a1e0_group {
     unsigned char _pad_0[0x8];
-    Struct_14096a1e0_entry* unk08;  // 08
+    Struct_14096a1e0_entry* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x11];
-    uint8_t unk21;  // 21
+    uint8_t isDirty;  // 21  src: GUESS (medium)
     unsigned char _pad_22[0x6];
 };
 static_assert(sizeof(Struct_14096a1e0_group) == 0x28, "Struct_14096a1e0_group layout");
@@ -1099,10 +1099,10 @@ namespace {
 // Struct_140969430_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140969430_self {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* menu;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
-    int unk30;                          // 30
+    void* args;                        // 28  src: GUESS (medium)
+    int argCount;                          // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140969430_self) == 0x38, "Struct_140969430_self layout");
@@ -1179,9 +1179,9 @@ namespace {
 // Struct_140969b80_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140969b80_owner {
     unsigned char _pad_0[0x188];
-    unsigned int unk188;  // 188
+    unsigned int raceIndex;  // 188  src: GUESS (low) (field of RaceSexMenu)
     unsigned char _pad_18C[0xC];
-    unsigned int unk198;  // 198
+    unsigned int sex;  // 198  src: GUESS (low) (field of RaceSexMenu)
     unsigned char _pad_19C[0x4];
 };
 static_assert(sizeof(Struct_140969b80_owner) == 0x1A0, "Struct_140969b80_owner layout");
@@ -1239,9 +1239,9 @@ namespace {
 // Struct_140969ca0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140969ca0_owner {
     unsigned char _pad_0[0x188];
-    unsigned int unk188;  // 188
+    unsigned int raceIndex;  // 188  src: GUESS (low) (field of RaceSexMenu)
     unsigned char _pad_18C[0xC];
-    unsigned int unk198;  // 198
+    unsigned int sex;  // 198  src: GUESS (low) (field of RaceSexMenu)
 };
 static_assert(sizeof(Struct_140969ca0_owner) == 0x19C, "Struct_140969ca0_owner layout");
 }
@@ -1320,9 +1320,9 @@ namespace {
 // Struct_14096a320_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14096a320_child {
     unsigned char _pad_0[0x188];
-    unsigned int unk188;  // 188
+    unsigned int raceIndex;  // 188  src: GUESS (low) (field of RaceSexMenu)
     unsigned char _pad_18C[0xC];
-    unsigned int unk198;  // 198
+    unsigned int sex;  // 198  src: GUESS (low) (field of RaceSexMenu)
     unsigned char _pad_19C[0x4];
 };
 static_assert(sizeof(Struct_14096a320_child) == 0x1A0, "Struct_14096a320_child layout");
@@ -1331,9 +1331,9 @@ namespace {
 // Struct_14096a320_data: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14096a320_data {
     unsigned char _pad_0[0x10];
-    double unk10;  // 10
+    double presetValue;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
-    double unk28;  // 28
+    double sliderIndex;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14096a320_data) == 0x30, "Struct_14096a320_data layout");
 }
@@ -1776,7 +1776,7 @@ void RaceSexMenu::AdvanceMovie(double interval /* src: GUESS (medium) */, unsign
         for (; i < meshCount; ++i) {
             Struct_140968830_p* p = (Struct_140968830_p*)g_QueueSlotMeshesForPreload_BSTArrayHeapAllocator[i];
             if (p) {
-                if ((((p->unk0C & 0x70000000u) + 0xF0000000u) & 0xEFFFFFFFu) == 0) {
+                if ((((p->flags & 0x70000000u) + 0xF0000000u) & 0xEFFFFFFFu) == 0) {
                     IMenu_AdvanceMovie((char*)this, interval, currentTime);
                     return;
                 }
@@ -1789,7 +1789,7 @@ void RaceSexMenu::AdvanceMovie(double interval /* src: GUESS (medium) */, unsign
         for (; j < textureCount; ++j) {
             Struct_140968830_p* p = (Struct_140968830_p*)g_PreloadTextureStreams_BSTArrayHeapAllocator[j];
             if (p) {
-                if ((((p->unk0C & 0x70000000u) + 0xF0000000u) & 0xEFFFFFFFu) == 0) {
+                if ((((p->flags & 0x70000000u) + 0xF0000000u) & 0xEFFFFFFFu) == 0) {
                     IMenu_AdvanceMovie((char*)this, interval, currentTime);
                     return;
                 }
@@ -1802,7 +1802,7 @@ void RaceSexMenu::AdvanceMovie(double interval /* src: GUESS (medium) */, unsign
         for (; k < headPartCount; ++k) {
             Struct_140968830_p* p = (Struct_140968830_p*)g_RaceSexMenu_PrecacheHeadPartData_BSTArrayHeapAllocator[k];
             if (p) {
-                if ((((p->unk0C & 0x70000000u) + 0xF0000000u) & 0xEFFFFFFFu) == 0) {
+                if ((((p->flags & 0x70000000u) + 0xF0000000u) & 0xEFFFFFFFu) == 0) {
                     IMenu_AdvanceMovie((char*)this, interval, currentTime);
                     return;
                 }
@@ -1817,7 +1817,7 @@ void RaceSexMenu::AdvanceMovie(double interval /* src: GUESS (medium) */, unsign
         {
             const char* s = sPosePlayerRaceSexMenu_Interface;
             FixedStr fs(s);
-            IAnimationGraphManagerHolder* obj = (IAnimationGraphManagerHolder*)((Struct_140968830_DAT_143230778*)g_pPlayer)->unk38;
+            IAnimationGraphManagerHolder* obj = (IAnimationGraphManagerHolder*)((Struct_140968830_DAT_143230778*)g_pPlayer)->graphManagerHolder;
             obj->NotifyAnimationGraph(&fs.data);
         }
 
@@ -2327,10 +2327,10 @@ void RaceSexMenu::ChangeTintingMask(FxDelegateArgs* self /* src: GUESS (medium) 
 
         // Page array holds per-page group tables; each entry is 0x138 bytes
         Struct_14096a1e0_group* pageArr = (Struct_14096a1e0_group*)owner->racesBySex[pageIdx].data;  // src: GUESS (low)
-        Struct_14096a1e0_entry* entry = pageArr[groupIdx].unk08;  // src: GUESS (low)
-        int key = entry[(uint32_t)yIdx].unk124;  // src: GUESS (low)
+        Struct_14096a1e0_entry* entry = pageArr[groupIdx].entries;  // src: GUESS (low)
+        int key = entry[(uint32_t)yIdx].tintType;  // src: GUESS (low)
 
-        if ((float)(unsigned int)xIdx != entry[(uint32_t)yIdx].unk130) {
+        if ((float)(unsigned int)xIdx != entry[(uint32_t)yIdx].currentValue) {
             ::sub_14096c340(owner, xIdx, yIdx);
             if (key == 6) {
                 // Skin is re-derived from the tint mask when the key is 6
@@ -2348,7 +2348,7 @@ void RaceSexMenu::ChangeTintingMask(FxDelegateArgs* self /* src: GUESS (medium) 
         }
         // Mark the entry dirty so the menu redraws it
         Struct_14096a1e0_group* pageArr2 = (Struct_14096a1e0_group*)owner->racesBySex[pageIdx].data;  // src: GUESS (low)
-        pageArr2[groupIdx].unk21 = 1;
+        pageArr2[groupIdx].isDirty = 1;
     }
 }
 
@@ -2631,13 +2631,13 @@ struct NameValue_140969430 {
 long long RaceSexMenu::ChangeName_140969430() {
     SKD_FN(140969430);
     Struct_140969430_self* self = (Struct_140969430_self*)this;
-    RaceSexMenu* target = (RaceSexMenu*)self->unk18;  // src: GUESS (low)
-    if (target && self->unk30 == 1) {
-        NameValue_140969430* entry = (NameValue_140969430*)self->unk28;  // src: GUESS (low)
+    RaceSexMenu* target = (RaceSexMenu*)self->menu;  // src: GUESS (low)
+    if (target && self->argCount == 1) {
+        NameValue_140969430* entry = (NameValue_140969430*)self->args;  // src: GUESS (low)
         // IsValidName check before the rename
         if (BSScaleformManager_pInstance->IsValidName((char*)entry->GetText())) {
             // the entry is read again after the check, as the original does
-            NameValue_140969430* entry2 = (NameValue_140969430*)self->unk28;  // src: GUESS (low)
+            NameValue_140969430* entry2 = (NameValue_140969430*)self->args;  // src: GUESS (low)
             target->ChangeName(entry2->GetText());
         }
     }
@@ -2698,12 +2698,12 @@ __int64 RaceSexMenu::ChangeMorph() {
     // forward the value only when the index is in range and the mode equals 2
     if (owner && self->_numArgs == 2 &&
         (unsigned int)(long long)*(double*)((char*)self->_args + 0x28) <
-            *(unsigned int*)(*(char**)((char*)owner + 0x18 * (size_t)owner->unk198 + 0x140) + 0x28 * (size_t)owner->unk188 + 0x18)) {
+            *(unsigned int*)(*(char**)((char*)owner + 0x18 * (size_t)owner->sex + 0x140) + 0x28 * (size_t)owner->raceIndex + 0x18)) {
         RaceSexMenu_SetSliderValue_6c470(owner, *(double*)((char*)self->_args + 0x10),
                                          (unsigned int)(long long)*(double*)((char*)self->_args + 0x28));
     }
-    char* slotBase = *(char**)((char*)owner + 0x18 * (size_t)owner->unk198 + 0x140);  // src: GUESS (medium)
-    *(char*)(slotBase + 0x28 * (size_t)owner->unk188 + 0x21) = 1;  // selected slot flag
+    char* slotBase = *(char**)((char*)owner + 0x18 * (size_t)owner->sex + 0x140);  // src: GUESS (medium)
+    *(char*)(slotBase + 0x28 * (size_t)owner->raceIndex + 0x21) = 1;  // selected slot flag
     return (__int64)slotBase;
 }
 
@@ -2740,7 +2740,7 @@ void RaceSexMenu::ChangeHeadPart() {
         Struct_140969ca0_slotEntry* slotEntry = (Struct_140969ca0_slotEntry*)*(char**)&self->_args;  // src: GUESS (low)
         unsigned int index = slotEntry->index;  // src: GUESS (low)
         int cellId = (int)(long long)slotEntry->cellId;  // src: GUESS (low)
-        if ((float)(unsigned int)cellId == *(float*)(*(char**)(*(char**)((char*)owner + 0x18 * owner->unk198 + 0x140) + 0x28 * owner->unk188 + 8) + 0x138 * (unsigned long long)index + 0x130)) {
+        if ((float)(unsigned int)cellId == *(float*)(*(char**)(*(char**)((char*)owner + 0x18 * owner->sex + 0x140) + 0x28 * owner->raceIndex + 8) + 0x138 * (unsigned long long)index + 0x130)) {
             long long out2 = 0;  // src: GUESS (low)
             long long out1 = 0;  // src: GUESS (low)
             RaceSexMenu_ApplyHeadPartSelection(owner, cellId, index, &out2, &out1);
@@ -2748,8 +2748,8 @@ void RaceSexMenu::ChangeHeadPart() {
                 BSFaceGenUtils_ReplaceHeadPartOnActor((Actor*)g_pPlayer, (const BGSHeadPart*)out2, (const BGSHeadPart*)out1);
         }
         // Mark the selected entry dirty so it is rebuilt on the next refresh.
-        char* entryList = *(char**)((char*)owner + 0x18 * owner->unk198 + 0x140);  // src: GUESS (low)
-        *(entryList + 0x28 * owner->unk188 + 0x21) = 1;
+        char* entryList = *(char**)((char*)owner + 0x18 * owner->sex + 0x140);  // src: GUESS (low)
+        *(entryList + 0x28 * owner->raceIndex + 0x21) = 1;
     }
 }
 
@@ -2789,13 +2789,13 @@ void RaceSexMenu::ChangeMask() {
     if (child) {
         if (base->_numArgs == 2) {
             Struct_14096a320_data* data = (Struct_14096a320_data*)base->_args;  // src: GUESS (low)
-            float x = data->unk10;  // src: GUESS (medium)
-            int y = (int)(long long)data->unk28;  // src: GUESS (medium)
+            float x = data->presetValue;  // src: GUESS (medium)
+            int y = (int)(long long)data->sliderIndex;  // src: GUESS (medium)
             RaceSexMenu_SetSliderValue((RaceSexMenu*)child, x, y);  // RaceSexMenu::ChangePreset on the child
             RaceSexMenu_OnTintingDataChanged(child);  // RaceSexMenu::RefreshPlayerFaceTintTexture on the child
-            unsigned long long idx198 = child->unk198;  // src: GUESS (low)
+            unsigned long long idx198 = child->sex;  // src: GUESS (low)
             char* table = *(char**)((char*)child + idx198 * 3 * 8 + 0x140);  // src: GUESS (low)
-            unsigned long long idx188 = child->unk188;  // src: GUESS (low)
+            unsigned long long idx188 = child->raceIndex;  // src: GUESS (low)
             *(char*)(table + idx188 * 5 * 8 + 0x21) = 1;  // set the flag byte of the indexed entry
         }
     }

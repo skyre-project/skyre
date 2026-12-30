@@ -7,7 +7,7 @@ namespace {
 // Struct_1413d00b0_root: the root object; only the field the function reads is named; src: SHAPE (a view, class not known)
 struct Struct_1413d00b0_root {
     unsigned char _pad_0[0x23028];
-    unsigned char* unk23028;  // 23028  // src: GUESS (confidence: low) (loaded sub-object; null when absent)
+    unsigned char* callback;  // 23028  // src: GUESS (confidence: low) (loaded sub-object; null when absent); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413d00b0_root) == 0x23030, "Struct_1413d00b0_root layout");
 
@@ -23,7 +23,7 @@ static_assert(offsetof(Struct_1413d00b0_entry, name) == 0x2C0, "Struct_1413d00b0
 extern "C" const char* bnet_Request_GetDefaultErrorMessage(void);  // 1413d67b0
 
 extern "C" const char* sub_1413d00b0(Struct_1413d00b0_root* root /* src: GUESS (high) */) {
-    Struct_1413d00b0_entry* entry = reinterpret_cast<Struct_1413d00b0_entry*>(root->unk23028);
+    Struct_1413d00b0_entry* entry = reinterpret_cast<Struct_1413d00b0_entry*>(root->callback);
     if (entry)
         return entry->name;
     return bnet_Request_GetDefaultErrorMessage();

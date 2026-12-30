@@ -12,7 +12,7 @@ namespace {
 // Struct_1403574b0_taggedRecord: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403574b0_taggedRecord {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
     unsigned int count;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
@@ -32,9 +32,9 @@ extern "C" char sub_1403574b0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             unsigned count = taggedRecord->count;  // src: GUESS (medium) byte size of pointer array
             char** it = 0;  // src: GUESS (medium) current array entry
             if (count)
-                it = (char**)taggedRecord->unk20;
+                it = (char**)taggedRecord->entries;
             for (;;) {
-                char** end = count ? ((char**)taggedRecord->unk20 + count) : 0;  // src: GUESS (medium) array end
+                char** end = count ? ((char**)taggedRecord->entries + count) : 0;  // src: GUESS (medium) array end
                 if (it == end)
                     break;
                 char* entry = *it;  // src: GUESS (medium) pointer-array element
@@ -51,7 +51,7 @@ extern "C" char sub_1403574b0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
                 } else {
                     count = taggedRecord->count;
                     if (count)
-                        it = (char**)taggedRecord->unk20 + count;
+                        it = (char**)taggedRecord->entries + count;
                     else
                         it = 0;
                 }

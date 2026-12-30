@@ -17,8 +17,8 @@ namespace {
 // Struct_1410e01e0_pt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410e01e0_pt {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0xC];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk1C[0x4];           // 1C  src: SHAPE (embedded object: address only)
+    unsigned char normal[0xC];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char distance[0x4];           // 1C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e01e0_pt) == 0x20, "Struct_1410e01e0_pt layout");
 }
@@ -27,8 +27,8 @@ namespace {
 // Struct_1410e01e0_ev: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410e01e0_ev {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* collidableA;                        // 18  src: GUESS (medium)
+    void* collidableB;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e01e0_ev) == 0x28, "Struct_1410e01e0_ev layout");
 }
@@ -70,8 +70,8 @@ __forceinline float dot3(__m128 a) {
 
 extern "C" void sub_1410e01e0(hkpCharacterRigidBodyListener* a1, hkpWorld* world /* src: GUESS (medium) */, hkpCharacterRigidBody* charBody /* src: GUESS (medium) */, char** entryRef /* src: GUESS (medium) */, void** contactMgr /* src: GUESS (medium) */, U16Array* pointIds /* src: GUESS (medium) */) {
     Struct_1410e01e0_ev* ev = (Struct_1410e01e0_ev*)*entryRef;
-    char* cA = (char*)ev->unk18;
-    char* cB = (char*)ev->unk20;
+    char* cA = (char*)ev->collidableA;
+    char* cB = (char*)ev->collidableB;
     char* bodyA = cA[0x28] == 1 ? cA + (signed char)cA[0x20] : 0;
     float sign;
     if (bodyA == (char*)charBody->character)
@@ -86,7 +86,7 @@ extern "C" void sub_1410e01e0(hkpCharacterRigidBodyListener* a1, hkpWorld* world
             continue;
         Struct_1410e01e0_pt* pt = (Struct_1410e01e0_pt*)(*(char* (**)(void*, unsigned int))(*(char**)contactMgr + 0x58))(contactMgr, ids[i]);
         __m128 vel = *(__m128*)&charBody->up;
-        __m128 nrm = *(__m128*)&pt->unk10;
+        __m128 nrm = *(__m128*)&pt->normal;
         float d = dot3(_mm_mul_ps(vel, nrm));
         float sd = d * sign;
         if (sd > 0.01f && !(sd >= charBody->maxSlopeCosine)) {
@@ -108,7 +108,7 @@ extern "C" void sub_1410e01e0(hkpCharacterRigidBodyListener* a1, hkpWorld* world
             y = _mm_andnot_ps(mask, y);
             y = _mm_shuffle_ps(y, y, 0);
             sp.nrm = _mm_mul_ps(nrm, y);
-            sp.nrm.m128_f32[3] = _mm_cvtss_f32(_mm_min_ss(_mm_load_ss((float*)&pt->unk1C), zero));
+            sp.nrm.m128_f32[3] = _mm_cvtss_f32(_mm_min_ss(_mm_load_ss((float*)&pt->distance), zero));
             Collector col;
             col.shape = charBody->character->simulationIsland;
             *(unsigned*)&col.maxDist = 0x7f7fffeeu;

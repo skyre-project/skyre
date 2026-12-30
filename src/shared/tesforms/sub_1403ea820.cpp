@@ -10,7 +10,7 @@ namespace {
 struct Struct_1403ea820_cursor {
     unsigned char _pad_0[0x8];
     char* probeObj;                        // 08  src: GUESS (low)
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403ea820_cursor) == 0x18, "Struct_1403ea820_cursor layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_1403ea820_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403ea820_self {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     void* records;  // 20  src: GUESS (low)
 };
@@ -49,17 +49,17 @@ extern "C" int sub_1403ea820(Struct_1403ea820_self* self /* src: GUESS (high) */
     int outMax;  // src: GUESS (low)
     if (records) {
         cursor = (Struct_1403ea820_cursor*)records;
-        recordLimit = records + 0x18ull * self->unk04;
+        recordLimit = records + 0x18ull * self->capacity;
         unsigned char found = 0;  // src: GUESS (medium)
         do {
             if ((char*)cursor >= recordLimit)
                 break;
-            if (cursor->unk10)
+            if (cursor->next)
                 found = 1;
             else
                 ++cursor;
         } while (!found);
-        loopEnd = records + 0x18ull * self->unk04;
+        loopEnd = records + 0x18ull * self->capacity;
     }
     while ((char*)cursor != loopEnd) {
         Opaque_1403ea820_probeObj* probeObj = (Opaque_1403ea820_probeObj*)cursor->probeObj;  // src: GUESS (medium)
@@ -92,7 +92,7 @@ extern "C" int sub_1403ea820(Struct_1403ea820_self* self /* src: GUESS (high) */
         }
         do
             ++cursor;
-        while ((char*)cursor < recordLimit && !cursor->unk10);
+        while ((char*)cursor < recordLimit && !cursor->next);
     }
     return 1;
 }

@@ -39,7 +39,7 @@ namespace {
 // Struct_140739c10_xF8: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140739c10_xF8 {
     unsigned char _pad_0[0x28];
-    char* unk28;                        // 28
+    char* interruptData;                        // 28  src: GUESS (low)
 };
 }
 
@@ -47,7 +47,7 @@ namespace {
 // Struct_140739c10_subPackage: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140739c10_subPackage {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char dataList[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140739c10_subPackage) == 0x10, "Struct_140739c10_subPackage layout");
 }
@@ -83,7 +83,7 @@ namespace {
 // Struct_140739c10_newPackage: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140739c10_newPackage {
     unsigned char _pad_0[0x24];
-    unsigned char unk24;                // 24
+    unsigned char packType;                // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140739c10_newPackage) == 0x25, "Struct_140739c10_newPackage layout");
 }
@@ -429,12 +429,12 @@ void Character::InitiateSpectator(Actor* target /* src: GUESS (medium) */) {
                                 this->EndInterruptPackage(0);
                                 TESPackage_InitializeChosenPackage((long long)newPackage, (long long)this, nullptr, nullptr);
                                 AIProcess_SetCurrentPackage(*(char**)&this->currentProcess, newPackage, ((char*)this));
-                                if (newPackage->unk24 == 0x12) {
-                                    Struct_140739c10_subPackage* subPackage = (Struct_140739c10_subPackage*)((Struct_140739c10_xF8*)(*(char**)&this->currentProcess))->unk28;  // src: GUESS (low)
+                                if (newPackage->packType == 0x12) {
+                                    Struct_140739c10_subPackage* subPackage = (Struct_140739c10_subPackage*)((Struct_140739c10_xF8*)(*(char**)&this->currentProcess))->interruptData;  // src: GUESS (low)
                                     if (subPackage) {
                                         unsigned targetHandleTmp;  // src: GUESS (low)
                                         unsigned* targetHandle = target->GetHandle(&targetHandleTmp);  // src: GUESS (low)
-                                        BGSPackageDataList_RemapInterruptData((char*)&subPackage->unk08, 0, 0, targetHandle);
+                                        BGSPackageDataList_RemapInterruptData((char*)&subPackage->dataList, 0, 0, targetHandle);
                                     }
                                 }
                             } else {

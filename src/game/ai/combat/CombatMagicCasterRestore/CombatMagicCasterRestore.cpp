@@ -84,8 +84,8 @@ namespace {
 // Struct_140835240_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140835240_refObj {
     unsigned char _pad_0[0x20];
-    Struct_140835240_vt* unk20;         // 20
-    int unk28;                          // 28
+    Struct_140835240_vt* handleRefObject;         // 20  src: GUESS (low)
+    int refCount;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140835240_refObj) == 0x30, "Struct_140835240_refObj layout");
@@ -376,10 +376,10 @@ bool CombatMagicCasterRestore::CheckRestoreTarget(CombatController* owner /* src
     else
         bonus = 0.0f;
     if (refObj) {
-        long old = _InterlockedExchangeAdd((volatile long*)&refObj->unk28, -1);
+        long old = _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);
         if (((old - 1) & 0x3FF) == 0) {
-            void** vt = (void**)refObj->unk20;
-            ((NiRefObject*)&refObj->unk20)->DeleteThis();
+            void** vt = (void**)refObj->handleRefObject;
+            ((NiRefObject*)&refObj->handleRefObject)->DeleteThis();
         }
     }
     return restorable + bonus > baseValue;

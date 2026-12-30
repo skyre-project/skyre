@@ -7,7 +7,7 @@ namespace {
 // Struct_1413b5bf0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413b5bf0_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* sharedState;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413b5bf0_a1) == 0x10, "Struct_1413b5bf0_a1 layout");
 }
@@ -16,8 +16,8 @@ namespace {
 // Struct_1413b5bf0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413b5bf0_p {
     unsigned char _pad_0[0x160];
-    unsigned char unk160[0x4];          // 160  src: SHAPE (embedded object: address only)
-    float unk164;                       // 164
+    unsigned char pendingCount[0x4];          // 160  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float progress;                       // 164  src: GUESS (medium)
     int waiterCount;                         // 168  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413b5bf0_p) == 0x16C, "Struct_1413b5bf0_p layout");
@@ -46,12 +46,12 @@ extern "C" long long sub_1413b5bf0(Struct_1413b5bf0_a1* self /* src: GUESS (medi
     copiedText[0x43] = source[0x44];
     bnet_DownloadParams_DownloadParams_Move(copiedParams, (char*)(source + 0x45));
     copiedCount = source[0xCA];
-    Struct_1413b5bf0_p* p = (Struct_1413b5bf0_p*)self->unk08;
-    unsigned int result = _InterlockedExchangeAdd((volatile long*)&p->unk160, -1);
+    Struct_1413b5bf0_p* p = (Struct_1413b5bf0_p*)self->sharedState;
+    unsigned int result = _InterlockedExchangeAdd((volatile long*)&p->pendingCount, -1);
     int waiterCount = p->waiterCount;
     if (waiterCount > 0) {
         float f = 1.0f / (float)waiterCount;
-        p->unk164 = f + p->unk164;
+        p->progress = f + p->progress;
     }
     if (copiedText[0] && g_bnet_ModDetails_dtor_pItem) {
         hook_fn_t fn = (hook_fn_t)g_bnet_ModDetails_dtor_ptr;

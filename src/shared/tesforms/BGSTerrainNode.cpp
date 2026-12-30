@@ -42,7 +42,7 @@
 namespace {
 // Struct_140518ad0_childBase_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140518ad0_childBase_el {
-    unsigned char unk00[0x50];  // 00
+    unsigned char childNode[0x50];  // 00  src: GUESS (medium)
 };
 }
 
@@ -50,7 +50,7 @@ namespace {
 // Struct_140517da0_unk08: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140517da0_unk08 {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* terrainChunk;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140517da0_unk08) == 0x30, "Struct_140517da0_unk08 layout");
 }
@@ -168,7 +168,7 @@ namespace {
 // Struct_140517da0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140517da0_unk00 {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int waterLODLevel;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140517da0_unk00) == 0x24, "Struct_140517da0_unk00 layout");
 }
@@ -180,7 +180,7 @@ namespace {
 // Struct_140517da0_childSibling: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140517da0_childSibling {
     unsigned char _pad_0[0xF4];
-    unsigned char unkF4;  // F4
+    unsigned char flags;  // F4  src: GUESS (medium)
     unsigned char _pad_F5[0x3];
 };
 static_assert(sizeof(Struct_140517da0_childSibling) == 0xF8, "Struct_140517da0_childSibling layout");
@@ -290,7 +290,7 @@ namespace {
 // Struct_140518ad0_cachedSlot8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140518ad0_cachedSlot8 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int handleState;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140518ad0_cachedSlot8) == 0x10, "Struct_140518ad0_cachedSlot8 layout");
 }
@@ -332,7 +332,7 @@ namespace {
 // Struct_140518bb0_vtable: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140518bb0_vtable {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int treeLODLevel;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140518bb0_vtable) == 0x30, "Struct_140518bb0_vtable layout");
 }
@@ -340,7 +340,7 @@ namespace {
 // Struct_140518bb0_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140518bb0_unk18 {
     unsigned char _pad_0[0x28];
-    long long unk28;  // 28
+    long long treeBlock;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140518bb0_unk18) == 0x30, "Struct_140518bb0_unk18 layout");
 }
@@ -626,7 +626,7 @@ namespace {
 // Struct_140518d40_segmentData_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140518d40_segmentData_el {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int primitiveCount;  // 04  src: GUESS (low)
     unsigned char _pad_8[0xC];
 };
 static_assert(sizeof(Struct_140518d40_segmentData_el) == 0x14, "Struct_140518d40_segmentData_el layout");
@@ -642,7 +642,7 @@ static_assert(sizeof(Struct_140518d40_unk00) == 0x5D9, "Struct_140518d40_unk00 l
 namespace {
 // Struct_140518d40_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140518d40_tlsSlot {
-    Struct_140518d40_unk00* unk00;  // 00
+    Struct_140518d40_unk00* tlsBlock;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140518d40_tlsSlot) == 0x8, "Struct_140518d40_tlsSlot layout");
 }
@@ -661,7 +661,7 @@ static_assert(sizeof(Struct_140518d40_cacheRoot) == 0x88, "Struct_140518d40_cach
 namespace {
 // Struct_140518d40_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140518d40_entry {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* cacheEntry;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
@@ -688,16 +688,16 @@ static_assert(sizeof(Struct_140519e30_v12_unk00) == 0x5D9, "Struct_140519e30_v12
 namespace {
 // Struct_140519e30_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140519e30_v12 {
-    Struct_140519e30_v12_unk00* unk00;  // 00
+    Struct_140519e30_v12_unk00* tlsBlock;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140519e30_v12) == 0x8, "Struct_140519e30_v12 layout");
 }
 namespace {
 // Struct_140519e30_v19: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140519e30_v19 {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* cell;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140519e30_v19) == 0x18, "Struct_140519e30_v19 layout");
@@ -961,18 +961,18 @@ bool BGSTerrainNode::UpdateTerrain(float* aViewPosition /* name src: FO4_PDB */,
     }
 
     if ((unsigned char)(nodeFlags >> 2) & 1) {
-        BGSTerrainChunk* childBlock = (BGSTerrainChunk*)((Struct_140517da0_unk08*)self->chunkHandle)->unk28;  // src: GUESS (low)
+        BGSTerrainChunk* childBlock = (BGSTerrainChunk*)((Struct_140517da0_unk08*)self->chunkHandle)->terrainChunk;  // src: GUESS (low)
         NiNode* childHead = (NiNode*)childBlock->waterNode;  // src: GUESS (low)
-        if (childHead && lodLevel == ((Struct_140517da0_unk00*)self->manager)->unk20) {
+        if (childHead && lodLevel == ((Struct_140517da0_unk00*)self->manager)->waterLODLevel) {
             BGSTerrainNode_UpdateWaterVisibility(self, childHead);
         }
         Struct_140517da0_childSibling* childSibling = (Struct_140517da0_childSibling*)childBlock->landMesh;  // src: GUESS (low)
         if (abNodeVisibleStrict) {
-            if (!childSibling || (childSibling->unkF4 & 1) != 0) {
+            if (!childSibling || (childSibling->flags & 1) != 0) {
                 BGSTerrainChunk_Show((char*)childBlock);
             }
         } else {
-            if (childSibling && (childSibling->unkF4 & 1) == 0) {
+            if (childSibling && (childSibling->flags & 1) == 0) {
                 BGSTerrainChunk_Hide((char*)childBlock);
             }
         }
@@ -1241,7 +1241,7 @@ void BGSTerrainNode::UnloadData(unsigned char aeDataToUnload /* name src: FO4_PD
         if ((self->nodeState & 0x7F800000u) <= 0x4000000u) {
             Struct_1405186a0_holder* holder = (Struct_1405186a0_holder*)*(char**)&self->chunkHandle;  // src: GUESS (low)
             if (holder && (((holder->stateRefCount & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
-                ((BGSTerrainChunk*)((Struct_140517da0_unk08*)self->chunkHandle)->unk28)->Detach();
+                ((BGSTerrainChunk*)((Struct_140517da0_unk08*)self->chunkHandle)->terrainChunk)->Detach();
             }
         }
         char* holder = (char*)self->chunkHandle;  // src: GUESS (low)
@@ -1271,7 +1271,7 @@ void BGSTerrainNode::UnloadData(unsigned char aeDataToUnload /* name src: FO4_PD
         if ((self->nodeState & 0x7F800000u) <= 0x4000000u) {
             Struct_1405186a0_holder* holder = (Struct_1405186a0_holder*)*(char**)&self->mapChunkHandle;  // src: GUESS (low)
             if (holder && (((holder->stateRefCount & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
-                BGSTerrainChunk* chunk = (BGSTerrainChunk*)((Struct_140517da0_unk08*)self->mapChunkHandle)->unk28;  // src: GUESS (low)
+                BGSTerrainChunk* chunk = (BGSTerrainChunk*)((Struct_140517da0_unk08*)self->mapChunkHandle)->terrainChunk;  // src: GUESS (low)
                 if (*(char*)&chunk->attached != 0) {
                     chunk->Detach();
                 }
@@ -1285,7 +1285,7 @@ void BGSTerrainNode::UnloadData(unsigned char aeDataToUnload /* name src: FO4_PD
 
         Struct_1405186a0_holder3* holder3 = (Struct_1405186a0_holder3*)*(char**)&self->mapBlockHandle;  // src: GUESS (low)
         if (holder3 && (((holder3->stateRefCount & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
-            BGSDistantObjectBlock* block = (BGSDistantObjectBlock*)((Struct_140517da0_unk08*)self->mapBlockHandle)->unk28;  // src: GUESS (low)
+            BGSDistantObjectBlock* block = (BGSDistantObjectBlock*)((Struct_140517da0_unk08*)self->mapBlockHandle)->terrainChunk;  // src: GUESS (low)
             if (*(char*)&block->attached != 0) {
                 block->Detach();
             }
@@ -1362,14 +1362,14 @@ long long BGSTerrainNode::GetChunkForPoint(float* aPoint /* name src: FO4_PDB */
         cachedSlot8 = (Struct_140518ad0_cachedSlot8*)self->chunkHandle;
         if (cachedSlot8) {
             // type-tag test on the slot's word at +0xc
-            if (((((cachedSlot8->unk0C) & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0)
+            if (((((cachedSlot8->handleState) & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0)
                 return self->chunkHandle->unk28;
         }
     }
     if (abMapChunk) {
         slot20 = (Struct_140518ad0_cachedSlot8*)self->mapChunkHandle;
         if (slot20) {
-            if (((((slot20->unk0C) & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0)
+            if (((((slot20->handleState) & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0)
                 return self->mapChunkHandle->unk28;
         }
     }
@@ -1402,19 +1402,19 @@ long long BGSTerrainNode::GetTreeBlockForPoint(float* aPoint /* name src: FO4_PD
         unsigned flags = self->nodeState;  // src: GUESS (medium)
         Struct_140518bb0_vtable* vtable = (Struct_140518bb0_vtable*)self->manager;  // src: GUESS (medium)
         // Compare a 9-bit field of flags against a per-class value at vtable +0x2c.
-        if (((flags >> 0x15) & 0x3fc) == vtable->unk2C) {
+        if (((flags >> 0x15) & 0x3fc) == vtable->treeLODLevel) {
             Struct_1405183c0* cached = (Struct_1405183c0*)self->treeHandle;  // src: GUESS (medium)
             if (cached) {
                 unsigned cachedFlags = cached->unk0C;  // src: GUESS (medium)
                 if (((((cachedFlags & 0x70000000u) + 0xd0000000u)) & 0xefffffffu) == 0)
-                    return ((Struct_140518bb0_unk18*)self->treeHandle)->unk28;
+                    return ((Struct_140518bb0_unk18*)self->treeHandle)->treeBlock;
             }
         }
     }
     {
         unsigned flags2 = self->nodeState;  // src: GUESS (medium)
         Struct_140518bb0_vtable* vtable2 = (Struct_140518bb0_vtable*)self->manager;  // src: GUESS (medium)
-        if (((flags2 >> 0x15) & 0x3fc) <= vtable2->unk2C || !self->children)
+        if (((flags2 >> 0x15) & 0x3fc) <= vtable2->treeLODLevel || !self->children)
             return 0;
     }
     long long result = 0;  // src: GUESS (medium)
@@ -1991,7 +1991,7 @@ unsigned long long BGSTerrainNode::UpdateWaterVisibility(NiNode* node /* src: GU
                                     Struct_140518d40_entry* entry = &((Struct_140518d40_entry*)bucketArr)[(hashOut & (cacheRoot->cellMap.capacity - 1))];  // src: GUESS (low)
                                     bool atEnd = entry->next == nullptr;  // src: GUESS (low)
                                     while (!atEnd) {
-                                        if (entry->unk00 == cellKey) {
+                                        if (entry->key == cellKey) {
                                             cacheEntry = (TESObjectCELL*)entry->cacheEntry;
                                             break;
                                         }
@@ -2000,9 +2000,9 @@ unsigned long long BGSTerrainNode::UpdateWaterVisibility(NiNode* node /* src: GU
                                     }
                                 }
                                 BSReadWriteLock_UnlockForRead(((char*)CellMapLock));
-                                if (cacheEntry && (cacheEntry->formFlags & 8) == 0 && !tlsSlot->unk00->unk5D8)
+                                if (cacheEntry && (cacheEntry->formFlags & 8) == 0 && !tlsSlot->tlsBlock->unk5D8)
                                     cacheEntry = 0;
-                                if (((Struct_140518d40_segmentData_el*)target->segmentData)[(unsigned long long)cellIdx].unk04 && TES_IsCellLoaded((*(long long*)&g_tes), cacheEntry, 1))
+                                if (((Struct_140518d40_segmentData_el*)target->segmentData)[(unsigned long long)cellIdx].primitiveCount && TES_IsCellLoaded((*(long long*)&g_tes), cacheEntry, 1))
                                     sub_140ff6830((char*)target, (char*)(unsigned long long)cellIdx);
                                 else
                                     target->UpdateSegmentActiveFlag(cellIdx);
@@ -2153,15 +2153,15 @@ char BGSTerrainNode::CheckNodeVisible(TESObjectCELL* cell /* src: GUESS (medium)
                     if (entries) {
                         unk10 = &((Struct_140519e30_v19*)entries)[(unsigned long long)((unsigned)hash & (unsigned)((int)worldSpace->cellMap.capacity - 1))];
                         for (i = unk10->next == nullptr; !i; i = ((char*)unk10 == (char*)worldSpace->cellMap.sentinel)) {
-                            if (unk10->unk00 == cellMapKey) {
-                                unk08 = (TESObjectCELL*)unk10->unk08;
+                            if (unk10->key == cellMapKey) {
+                                unk08 = (TESObjectCELL*)unk10->cell;
                                 break;
                             }
                             unk10 = (Struct_140519e30_v19*)unk10->next;
                         }
                     }
                     BSReadWriteLock_UnlockForRead(((char*)CellMapLock));
-                    if (!unk08 || ((unk08->formFlags & 8) == 0 && !tlsBlock->unk00->unk5D8))
+                    if (!unk08 || ((unk08->formFlags & 8) == 0 && !tlsBlock->tlsBlock->unk5D8))
                         break;
                     landData = (Struct_14051cfc0*)TESObjectCELL_GetVisibilityData(unk08);
                     if (!landData)

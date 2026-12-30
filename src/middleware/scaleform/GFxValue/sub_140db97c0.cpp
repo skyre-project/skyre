@@ -9,7 +9,7 @@ namespace {
 // Struct_140db97c0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140db97c0_p {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db97c0_p) == 0x14, "Struct_140db97c0_p layout");
 }
@@ -51,9 +51,9 @@ extern "C" void sub_140db97c0(GASAsBroadcaster* self, void* environment, void* p
     if ((resultFlags & 2) == 0) {
         Struct_140db97c0_p* p = (Struct_140db97c0_p*)f.lo;
         if (p) {
-            int r = p->unk10;
+            int r = p->refCount;
             if ((r & 0x3ffffff) != 0) {
-                p->unk10 = r - 1;
+                p->refCount = r - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)p);
                 resultFlags = f.v17;
             }
@@ -63,9 +63,9 @@ extern "C" void sub_140db97c0(GASAsBroadcaster* self, void* environment, void* p
     if ((resultFlags & 1) == 0) {
         Struct_140db97c0_p* p = (Struct_140db97c0_p*)f.hi;
         if (p) {
-            int r = p->unk10;
+            int r = p->refCount;
             if ((r & 0x3ffffff) != 0) {
-                p->unk10 = r - 1;
+                p->refCount = r - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)p);
             }
         }

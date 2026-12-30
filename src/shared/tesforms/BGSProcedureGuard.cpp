@@ -37,7 +37,7 @@ namespace {
 // Struct_140473420_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140473420_found {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* baseObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140473420_found) == 0x48, "Struct_140473420_found layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_140473420_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140473420_holder {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* guardLocation;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140473420_holder) == 0x10, "Struct_140473420_holder layout");
 }
@@ -206,11 +206,11 @@ void BGSProcedureGuard::Process(void** arContext /* name src: FO4_PDB */) {
 bool BGSProcedureGuard::CheckGuardWarnTargets(Struct_140473420* arContext /* name src: FO4_PDB */, char* arFormList /* name src: FO4_PDB */) {
     SKD_FN(140473420);
     Struct_140473420_holder* holder = (Struct_140473420_holder*)arContext->unk08;  // src: GUESS (low)
-    char* inner = (char*)holder->unk08;  // src: GUESS (low)
+    char* inner = (char*)holder->guardLocation;  // src: GUESS (low)
     // Ensure the inner object is ready before resolving the handle.
     if (!inner || !(*(unsigned char (**)(char*))(*(char**)inner + 0x90))(inner))
         ((void (*)(char*, char*))(*(const BGSProcedureGuard_vtbl**)(this))->InitExecState)((char*)this, (char*)arContext);
-    char* cur = (char*)holder->unk08;  // src: GUESS (low)
+    char* cur = (char*)holder->guardLocation;  // src: GUESS (low)
     if (!cur)
         return false;
     char buf[16];
@@ -227,7 +227,7 @@ bool BGSProcedureGuard::CheckGuardWarnTargets(Struct_140473420* arContext /* nam
         if ((int)BGSListForm_GetItemIndex(arFormList, (char*)found) >= 0)
             result = true;
         else
-            result = (int)BGSListForm_GetItemIndex(arFormList, found->unk40) >= 0;
+            result = (int)BGSListForm_GetItemIndex(arFormList, found->baseObject) >= 0;
     } else {
         TESForm* altRef = (TESForm*)((*(char* (**)(char*))(*(char**)cur + 0x40))(cur));  // src: GUESS (low)
         result = (int)BGSListForm_GetItemIndex(arFormList, (char*)altRef) >= 0;

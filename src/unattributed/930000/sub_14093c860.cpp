@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_14093c860_cursor) == 0xC, "Struct_14093c860_cursor l
 namespace {
 // Struct_14093c860_arrayBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14093c860_arrayBase {
-    Struct_14093c860_unk00_el* unk00;  // 00
+    Struct_14093c860_unk00_el* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14093c860_arrayBase) == 0x8, "Struct_14093c860_arrayBase layout");
 }
@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_14093c860_arrayBase) == 0x8, "Struct_14093c860_array
 // returns the pointer after the last cleared entry (or the start pointer when count == 0).
 
 extern "C" char* sub_14093c860(Struct_14093c860_arrayBase* arrayBase /* src: GUESS (medium) */, unsigned start /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
-    Struct_14093c860_cursor* cursor = (Struct_14093c860_cursor*)(arrayBase->unk00)[start].unk00;  // src: GUESS (medium)
+    Struct_14093c860_cursor* cursor = (Struct_14093c860_cursor*)(arrayBase->entries)[start].unk00;  // src: GUESS (medium)
     if (count) {
         u64 remaining = count;  // src: GUESS (medium)
         do {

@@ -11,7 +11,7 @@ namespace {
 // Struct_1412304c0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412304c0_found {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412304c0_found) == 0xC, "Struct_1412304c0_found layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_1412304c0_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412304c0_oldRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1412304c0_oldRef) == 0x10, "Struct_1412304c0_oldRef layout");
@@ -30,7 +30,7 @@ namespace {
 // Struct_1412304c0_prevRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412304c0_prevRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1412304c0_prevRef) == 0x10, "Struct_1412304c0_prevRef layout");
@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_1412304c0_outRef) == 0x8, "Struct_1412304c0_outRef l
 namespace {
 // Struct_1412304c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412304c0_node {
-    int unk00;  // 00
+    int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* entryObj;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
@@ -96,7 +96,7 @@ extern "C" char sub_1412304c0(PathingStreamLoadGame* self /* src: GUESS (high) *
             Struct_1412304c0_node* node = (Struct_1412304c0_node*)(ResolveIdKeyedRef_static_ptr_2 + 0x18 * bucket);  // src: GUESS (medium)
             if (node->next) {
                 do {
-                    if (node->unk00 == lookupId) {
+                    if (node->key == lookupId) {
                         char* entryObj = (char*)node->entryObj;  // src: GUESS (medium)
                         if (entryObj)
                             found = (Struct_1412304c0_found*)(*(char* (**)(void*, void*))(*(char**)entryObj + 8))(entryObj, ResolveIdKeyedRef_static_ptr);
@@ -111,10 +111,10 @@ extern "C" char sub_1412304c0(PathingStreamLoadGame* self /* src: GUESS (high) *
         if ((char*)found != (char*)oldRef) {
             // take a reference on the new object, drop the reference on the old one
             if (found)
-                _InterlockedIncrement((volatile long*)&found->unk08);
+                _InterlockedIncrement((volatile long*)&found->refCount);
             outRef->ref = found;
             if (oldRef) {
-                if (_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
                     ((PolymorphicObject*)oldRef)->DeletingDtor(1);
             }
         }
@@ -126,7 +126,7 @@ extern "C" char sub_1412304c0(PathingStreamLoadGame* self /* src: GUESS (high) *
         Struct_1412304c0_prevRef* prevRef = (Struct_1412304c0_prevRef*)outRef->ref;  // src: GUESS (medium)
         if (prevRef) {
             outRef->ref = 0;
-            if (_InterlockedDecrement((volatile long*)&prevRef->unk08) == 0)
+            if (_InterlockedDecrement((volatile long*)&prevRef->refCount) == 0)
                 ((PolymorphicObject*)prevRef)->DeletingDtor(1);
         }
         return 1;

@@ -234,17 +234,17 @@ namespace {
 // Struct_1411dfcc0_bounds: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411dfcc0_bounds {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char boundsMax[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411dfcc0_bounds) == 0x10, "Struct_1411dfcc0_bounds layout");
 }
 namespace {
 // Struct_1411dfcc0_args: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411dfcc0_args {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* navmesh;                        // 00  src: GUESS (low)
+    unsigned short flags;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
-    unsigned int unk10;  // 10
+    unsigned int key;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1411dfcc0_args) == 0x18, "Struct_1411dfcc0_args layout");
@@ -290,8 +290,8 @@ namespace {
 // Struct_1411e0920_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411e0920_entry {
     unsigned char _pad_0[0x6];
-    unsigned char unk06[0x6];           // 06  src: SHAPE (embedded object: address only)
-    unsigned char unk0C;                // 0C
+    unsigned char edgeExtraIndices[0x6];           // 06  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char edgeFlags;                // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411e0920_entry) == 0xD, "Struct_1411e0920_entry layout");
 }
@@ -551,7 +551,7 @@ struct Struct_1411e71f0_gridData {
     float columnSectionLen;                        // 04
     float rowSectionLen;                        // 08
     float gridMinX;                        // 0C  src: GUESS (low)
-    float unk10;                        // 10
+    float gridMinY;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411e71f0_gridData) == 0x14, "Struct_1411e71f0_gridData layout");
 }
@@ -1032,7 +1032,7 @@ bool BSNavmesh::GetMatchingTri_1411dfcc0(void* args__p, void* bounds__p) {
     SKD_FN(1411dfcc0);
     Struct_1411dfcc0_args* args /* src: GUESS (low) */ = (Struct_1411dfcc0_args*)args__p;
     Struct_1411dfcc0_bounds* bounds /* src: GUESS (low) */ = (Struct_1411dfcc0_bounds*)bounds__p;
-    return BSNavmesh_GetMatchingTri_dfa20(args->unk00, args->unk08, args->unk10, bounds, &bounds->unk08);
+    return BSNavmesh_GetMatchingTri_dfa20(args->navmesh, args->flags, args->key, bounds, &bounds->boundsMax);
 }
 
 // sub_1411e02f0  name: BSNavmesh::Write  // src: FO4_PDB (?Write@BSNavmesh@@QEAAXAEAVBSPathingStreamWrite@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.8, gap 10.8)
@@ -1125,7 +1125,7 @@ namespace {
 // Struct_1411e0920_table_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411e0920_table_el {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
+    unsigned int portalKey;                 // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];          // 08
 };
 static_assert(sizeof(Struct_1411e0920_table_el) == 0xC, "Struct_1411e0920_table_el layout");
@@ -1150,17 +1150,17 @@ bool BSNavmesh::FindPortalTriangles(unsigned* key /* src: GUESS (medium) */, cli
 
     for (unsigned i = 0 /* src: GUESS (high) */; i < this->triangles.size; ++i) {
         Struct_1411e0920_entry* entry = (Struct_1411e0920_entry*)&((Struct_1411e0920_triangles_data_el*)this->triangles.data)[(uint16_t)i];  // src: GUESS (medium)
-        if ((entry->unk0C & 7) != 0) {
+        if ((entry->edgeFlags & 7) != 0) {
             bool found = false;  // src: GUESS (medium)
             int step = 0;  // src: GUESS (high)
             unsigned mask = 1;  // src: GUESS (high)
-            uint16_t* idxPtr = (uint16_t*)&entry->unk06;  // src: GUESS (medium)
+            uint16_t* idxPtr = (uint16_t*)&entry->edgeExtraIndices;  // src: GUESS (medium)
             do {
                 if (found)
                     break;
-                if ((*(unsigned*)&entry->unk0C & mask) != 0) {
+                if ((*(unsigned*)&entry->edgeFlags & mask) != 0) {
                     char* table = (char*)(this->extraEdgeInfo.data);  // src: GUESS (medium)
-                    if (((Struct_1411e0920_table_el*)table)[(*idxPtr)].unk04 == *key) {
+                    if (((Struct_1411e0920_table_el*)table)[(*idxPtr)].portalKey == *key) {
                         unsigned pos;  // src: GUESS (medium)
                         {
                             ScrapAllocFunctor fn(((char*)scrap));
@@ -1643,13 +1643,13 @@ unsigned BSNavmesh::GetGridIndicesForTriangle(uint16_t triIdx /* src: GUESS (med
     int maxCell = gridData->gridSize - 1;  // src: GUESS (medium)
 
     size_t firstIndex = triIndices[0];  // src: GUESS (medium)
-    float firstY = (vertices[firstIndex * 3 + 1] - gridData->unk10) * invCellY;  // src: GUESS (low)
+    float firstY = (vertices[firstIndex * 3 + 1] - gridData->gridMinY) * invCellY;  // src: GUESS (low)
     float firstX = (vertices[firstIndex * 3 + 0] - gridMinX) * invCellX;  // src: GUESS (low)
     unsigned firstCellX = clamp_cell(firstX, maxCell);  // src: GUESS (low)
     unsigned firstCellY = clamp_cell(firstY, maxCell);  // src: GUESS (low)
 
     size_t secondIndex = triIndices[1];  // src: GUESS (medium)
-    float secondY = (vertices[secondIndex * 3 + 1] - gridData->unk10) * invCellY;  // src: GUESS (low)
+    float secondY = (vertices[secondIndex * 3 + 1] - gridData->gridMinY) * invCellY;  // src: GUESS (low)
     float secondX = (vertices[secondIndex * 3 + 0] - gridMinX) * invCellX;  // src: GUESS (low)
     unsigned secondCellX = clamp_cell(secondX, maxCell);  // src: GUESS (low)
     unsigned secondCellY = clamp_cell(secondY, maxCell);  // src: GUESS (low)
@@ -1661,7 +1661,7 @@ unsigned BSNavmesh::GetGridIndicesForTriangle(uint16_t triIdx /* src: GUESS (med
 
     size_t thirdIndex = triIndices[2];  // src: GUESS (medium)
     float thirdX = (vertices[thirdIndex * 3 + 0] - gridMinX) * invCellX;  // src: GUESS (low)
-    float thirdY = (vertices[thirdIndex * 3 + 1] - gridData->unk10) * invCellY;  // src: GUESS (low)
+    float thirdY = (vertices[thirdIndex * 3 + 1] - gridData->gridMinY) * invCellY;  // src: GUESS (low)
     unsigned thirdCellX = clamp_cell(thirdX, maxCell);  // src: GUESS (low)
     unsigned thirdCellY = clamp_cell(thirdY, maxCell);  // src: GUESS (low)
 

@@ -9,7 +9,7 @@ namespace {
 // Struct_1401c0470_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401c0470_self {
     unsigned char _pad_0[0xDC0];
-    unsigned char unkDC0[0x8];  // DC0  src: SHAPE (embedded object: address only)
+    unsigned char entryList[0x8];  // DC0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401c0470_self) == 0xDC8, "Struct_1401c0470_self layout");
 }
@@ -20,7 +20,7 @@ struct Struct_1401c0470_entries {
     unsigned char _pad_0[0x8];
     void* items;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1401c0470_entries) == 0x20, "Struct_1401c0470_entries layout");
@@ -42,13 +42,13 @@ struct AllocArr {
 
 extern "C" void sub_1401c0470(Struct_1401c0470_self* self /* src: GUESS (high) */, Struct_1401c0470_entries* entries /* src: GUESS (low) */) {
     try {
-        clib::BSTArray<void>* holder = (clib::BSTArray<void>*)&self->unkDC0;  // src: GUESS (medium)
+        clib::BSTArray<void>* holder = (clib::BSTArray<void>*)&self->entryList;  // src: GUESS (medium)
         unsigned index = 0;  // src: GUESS (medium)
         if (holder->data) {
             BSTArrayHeapAllocator_Deallocate(holder);
             holder->size = 0;
         }
-        if (entries->unk18) {
+        if (entries->count) {
             do {
                 // array of pointers from the source entries
                 char* items = (char*)entries->items;  // src: GUESS (medium)
@@ -60,7 +60,7 @@ extern "C" void sub_1401c0470(Struct_1401c0470_self* self /* src: GUESS (high) *
                 if (slot != 0xFFFFFFFFu)
                     ((void**)holder->data)[(size_t)slot] = *(void**)(items + 8 * (size_t)index);
                 index = index + 1;
-            } while (index < entries->unk18);
+            } while (index < entries->count);
         }
     } catch (...) {
         throw;

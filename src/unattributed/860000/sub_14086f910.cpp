@@ -47,7 +47,7 @@ struct Struct_14086f910_threadSlot {
     unsigned char _pad_0[0x6A0];
     void* threadState;  // 6A0  src: GUESS (low)
     unsigned char _pad_6A8[0x2360];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_14086f910_threadSlot) == 0x2A10, "Struct_14086f910_threadSlot layout");
@@ -77,7 +77,7 @@ extern "C" void sub_14086f910(unsigned int* index /* src: GUESS (medium) */, BGS
     } else {
         // Lazy one-time init of the shared string, guarded by DAT_14219e548.
         strRef = &PathFollowerStatePlayIdle_LoadGame_static_BSFixedString;
-        if (PathFollowerStatePlayIdle_LoadGame_guard > threadSlot->unk2A08) {
+        if (PathFollowerStatePlayIdle_LoadGame_guard > threadSlot->initThreadEpoch) {
             crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
             if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
                 BSFixedString_ctor_b0f90(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);

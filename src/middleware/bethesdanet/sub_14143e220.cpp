@@ -12,11 +12,11 @@
 namespace {
 // Struct_14143e220_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14143e220_v5 {
-    char* unk00;  // 00
+    char* bufferStart;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long bufferEnd;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14143e220_v5) == 0x28, "Struct_14143e220_v5 layout");
 }
@@ -60,9 +60,9 @@ extern "C" void* sub_14143e220(void* unusedArg /* src: GUESS (low) */, void* url
     f.flag = 0;
     f.v[1] = 0;
     Struct_14143e220_v5* numberText = (Struct_14143e220_v5*)FixedString_FixedString_Format_9deb0(f.v, str_FormatLlu, catalogId);
-    char* unk00 = numberText->unk00;
-    if (numberText->unk10 == (unsigned long long)numberText->unk00)
-        unk00 = (char*)&numberText->unk20;
+    char* unk00 = numberText->bufferStart;
+    if (numberText->bufferEnd == (unsigned long long)numberText->bufferStart)
+        unk00 = (char*)&numberText->inlineBuffer;
     bnet_Url_AppendParameter(urlOut, str_catalogId, unk00);
     return urlOut;
 }

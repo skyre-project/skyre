@@ -8,9 +8,9 @@
 namespace {
 // Struct_1409b0ae0_ov: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b0ae0_ov {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x14];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b0ae0_ov) == 0x20, "Struct_1409b0ae0_ov layout");
 }
@@ -55,11 +55,11 @@ retry:
             if (cur->key == *pk) {
                 volatile long* nv = *pv;  // src: GUESS (medium)
                 volatile Struct_1409b0ae0_ov* ov = (Struct_1409b0ae0_ov*)cur->val;  // src: GUESS (medium)
-                if (nv != &ov->unk00) {
+                if (nv != &ov->refCount) {
                     if (nv) _InterlockedIncrement(nv);
                     cur->val = nv;
-                    if (ov && _InterlockedExchangeAdd(&ov->unk00, -1) == 1) {
-                        BSFixedString_Release((clib::BSFixedString*)&ov->unk18);
+                    if (ov && _InterlockedExchangeAdd(&ov->refCount, -1) == 1) {
+                        BSFixedString_Release((clib::BSFixedString*)&ov->name);
                         ((void (*)(void*, unsigned))operator_delete_sized)((void*)ov, 0x20);
                     }
                 }

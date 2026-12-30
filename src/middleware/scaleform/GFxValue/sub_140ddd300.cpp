@@ -9,8 +9,8 @@ namespace {
 // Struct_140ddd300_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ddd300_p {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    char* next;                        // 08  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* pPrev;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ddd300_p) == 0x20, "Struct_140ddd300_p layout");
@@ -20,7 +20,7 @@ namespace {
 // Struct_140ddd300_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ddd300_s {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ddd300_s) == 0x10, "Struct_140ddd300_s layout");
 }
@@ -36,12 +36,12 @@ extern "C" char sub_140ddd300(Struct_140ddd240* objectBase /* src: GUESS (medium
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&objectBase->unk128, (char*)collector);
     Struct_140ddd300_s* s = (Struct_140ddd300_s*)objectBase->unk140;
     if (s) {
-        unsigned long long n = s->unk08;
+        unsigned long long n = s->count;
         for (unsigned long long i = 0; i < n; ++i) {
             char** arr = *(char***)(objectBase->unk140);
             Struct_140ddd300_p* p = (Struct_140ddd300_p*)arr[i];
             if (p) {
-                unsigned* rc = (unsigned*)&p->unk10;
+                unsigned* rc = (unsigned*)&p->refCount;
                 unsigned v = --*rc;
                 if (v & 0x3ffffff) {
                     GRefCountBaseGC_323_ReleaseInternal((char*)p);
@@ -53,7 +53,7 @@ extern "C" char sub_140ddd300(Struct_140ddd240* objectBase /* src: GUESS (medium
                         GRefCountBaseGC_323* head = collector->pLastPtr;
                         GRefCountBaseGC_323* sn = head->pNext;
                         p->pPrev = (char*)(Struct_140d87100*)sn->pPrev;
-                        p->unk08 = (char*)sn;
+                        p->next = (char*)sn;
                         *(char**)(Struct_140d87100**)&sn->pPrev = (char*)p;
                         *(void**)(Struct_140d87100**)&head->pNext = p;
                         collector->pLastPtr = (GRefCountBaseGC_323*)p;

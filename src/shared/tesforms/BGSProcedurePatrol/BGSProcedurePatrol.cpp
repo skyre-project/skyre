@@ -185,8 +185,8 @@ namespace {
 // Struct_14047b250_st: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14047b250_st {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int patrolState;                 // 08  src: GUESS (low)
+    unsigned int waitedTime;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14047b250_st) == 0x10, "Struct_14047b250_st layout");
 }
@@ -289,10 +289,10 @@ namespace {
 // Struct_140479480_refObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140479480_refObj {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0xC];
-    Struct_140479480_unk20* unk20;      // 20
-    long unk28;                         // 28
+    Struct_140479480_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    long refCount;                         // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140479480_refObj) == 0x30, "Struct_140479480_refObj layout");
 }
@@ -587,9 +587,9 @@ namespace {
 // Struct_14047a480_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14047a480_found {
     unsigned char _pad_0[0x20];
-    Struct_14047a480_unk20* unk20;      // 20
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
-    long long unk40;                    // 40
+    Struct_14047a480_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    unsigned char refCount[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long baseObject;                    // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14047a480_found) == 0x48, "Struct_14047a480_found layout");
 }
@@ -631,8 +631,8 @@ namespace {
 struct Struct_140479880_DAT_1431eae18 {
     unsigned char _pad_0[0x4];
     unsigned char unk04[0x8];           // 04  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
-    char* unk10;                        // 10
+    int freeCount;                          // 0C  src: GUESS (low)
+    char* sentinel;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140479880_DAT_1431eae18) == 0x18, "Struct_140479880_DAT_1431eae18 layout");
 }
@@ -1022,16 +1022,16 @@ int BGSProcedurePatrol::InitActorLocation(Struct_140479480* ctx /* src: GUESS (l
     if (refObj) {
         copy = handle;
         out->SetInitialRef((unsigned*)&copy);
-        result = refObj->unk10 >> 0xD;
-        if (refObj->unk10 & 0x2000)
+        result = refObj->formFlags >> 0xD;
+        if (refObj->formFlags & 0x2000)
             out->allowMovingToSafePos = 0;
     }
     if (refObj) {
         // Drop the reference taken by GetAndInvalidate; release the object when the count reaches zero.
-        long refCount = _InterlockedExchangeAdd(&refObj->unk28, -1) - 1;  // src: GUESS (medium)
+        long refCount = _InterlockedExchangeAdd(&refObj->refCount, -1) - 1;  // src: GUESS (medium)
         result = (result & ~0xFFFF) | (refCount & 0xFFFF);
         if ((refCount & 0x3FF) == 0)
-            ((NiRefObject*)&refObj->unk20)->DeleteThis();
+            ((NiRefObject*)&refObj->handleRefObject)->DeleteThis();
     }
     return (char)result;
 }
@@ -1409,8 +1409,8 @@ float BGSProcedurePatrol::TravelingToNextRefLow(char** context /* src: GUESS (lo
                 } else {
                     result = timeBudget - dist / speed;
                     Struct_14047b250_st* st = (Struct_14047b250_st*)*(char**)&moveData->patrolData;
-                    st->unk0C = 0;
-                    st->unk08 = 3;
+                    st->waitedTime = 0;
+                    st->patrolState = 3;
                     Actor_ClearPath(actor);
                     Actor_WarpActorAndFollowers_846b0(actor, (char*)target, 1, 0, 0);
                     if ((actor->formFlags >> 5) & 1) result = 0.0f;
@@ -1420,8 +1420,8 @@ float BGSProcedurePatrol::TravelingToNextRefLow(char** context /* src: GUESS (lo
                     result = 0.0f;
                 } else {
                     Struct_14047b250_st* st = (Struct_14047b250_st*)*(char**)&moveData->patrolData;
-                    st->unk0C = 0;
-                    st->unk08 = 3;
+                    st->waitedTime = 0;
+                    st->patrolState = 3;
                 }
             }
         }
@@ -1821,13 +1821,13 @@ __int64 BGSProcedurePatrol::StartAtRefBehavior(Struct_1404797c0* args /* src: GU
             BSPointerHandleManagerInterface_GetSmartPointer(&queryHandle, (char**)&found);
             Struct_14047a480_found* queryResult = found;  // src: GUESS (low)
             // reset the sub-object when the lookup fails or the result is not type 0x2f
-            if (!found || (slot = found->unk40, ((TESForm*)slot)->formType != 0x2f))
+            if (!found || (slot = found->baseObject, ((TESForm*)slot)->formType != 0x2f))
                 AIProcess_SetIdleTimer((char*)subObj, 0.0f);
             if (queryResult) {
                 // drop the reference taken by the query; free when the count reaches zero
-                long prevRefCount = _InterlockedExchangeAdd((volatile long*)&queryResult->unk28, -1);  // src: GUESS (medium)
+                long prevRefCount = _InterlockedExchangeAdd((volatile long*)&queryResult->refCount, -1);  // src: GUESS (medium)
                 if (((prevRefCount - 1) & 0x3ff) == 0)
-                    ((NiRefObject*)&queryResult->unk20)->DeleteThis();
+                    ((NiRefObject*)&queryResult->handleRefObject)->DeleteThis();
             }
         }
         return slot;  // src: GUESS (low)
@@ -1928,8 +1928,8 @@ void BGSProcedurePatrol::InitSDM() {
                 if (BGSProcedurePatrol_InitSDM_guard == -1) {
                     crt_memset(BGSProcedurePatrol_InitSDM_static_data_2, 0, 0x1820);
                     *(long long*)((Struct_140479880_DAT_1431eae18*)BGSProcedurePatrol_InitSDM_static_data_2)->unk04 = 0;
-                    ((Struct_140479880_DAT_1431eae18*)BGSProcedurePatrol_InitSDM_static_data_2)->unk0C = 0;
-                    ((Struct_140479880_DAT_1431eae18*)BGSProcedurePatrol_InitSDM_static_data_2)->unk10 = BGSProcedurePatrol_InitSDM_static_data;
+                    ((Struct_140479880_DAT_1431eae18*)BGSProcedurePatrol_InitSDM_static_data_2)->freeCount = 0;
+                    ((Struct_140479880_DAT_1431eae18*)BGSProcedurePatrol_InitSDM_static_data_2)->sentinel = BGSProcedurePatrol_InitSDM_static_data;
                     *(long long*)BGSProcedurePatrol_InitSDM_static_qword_2 = 0;
                     ((int (*)(void (*func /* src: GUESS (low) */)(void)))crt_atexit)(AtExit_ProcedureFactoryList);
                     ((void (*)(void* guard /* src: GUESS (low) */))crt_Init_thread_footer)(&BGSProcedurePatrol_InitSDM_guard);

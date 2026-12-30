@@ -9,7 +9,7 @@ namespace {
 // Struct_1409c1b00_global: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c1b00_global {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c1b00_global) == 0xC, "Struct_1409c1b00_global layout");
 }
@@ -17,9 +17,9 @@ static_assert(sizeof(Struct_1409c1b00_global) == 0xC, "Struct_1409c1b00_global l
 namespace {
 // Struct_1409c1b00_lookup: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c1b00_lookup {
-    unsigned int unk00;  // 00
+    unsigned int handleId;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* ownerRef;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409c1b00_lookup) == 0x10, "Struct_1409c1b00_lookup layout");
 }
@@ -45,9 +45,9 @@ extern "C" bool sub_1409c1b00(Struct_1409c1b00_lookup* lookup /* src: GUESS (low
     Struct_1409c1b00_global* global = (Struct_1409c1b00_global*)*(char**)(*(char**)GameVM_pInstance + 0x210);  // src: GUESS (medium) global object at +0x210
     if (global) {
         cached = (char*)global;
-        _InterlockedIncrement((volatile long*)&global->unk08);
+        _InterlockedIncrement((volatile long*)&global->refCount);
         guard.obj = (char*)global;
     }
-    bool matched = (char*)lookup->unk08 == cached && BSStream_WriteUInt32(target, lookup->unk00) == 0;  // src: GUESS (medium)
+    bool matched = (char*)lookup->ownerRef == cached && BSStream_WriteUInt32(target, lookup->handleId) == 0;  // src: GUESS (medium)
     return matched;  // src: GUESS (low)
 }

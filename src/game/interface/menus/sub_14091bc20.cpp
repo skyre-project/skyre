@@ -6,7 +6,7 @@ namespace {
 // Struct_14091bc20_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14091bc20_entry {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char nextValue[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14091bc20_entry) == 0x20, "Struct_14091bc20_entry layout");
 }
@@ -15,9 +15,9 @@ namespace {
 // Struct_14091bc20_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14091bc20_arr {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* values;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char valueCount[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14091bc20_arr) == 0x20, "Struct_14091bc20_arr layout");
 }
@@ -40,8 +40,8 @@ struct Guard {
 
 extern "C" void* sub_14091bc20(Struct_14091bc20_arr* arr /* src: GUESS (medium) */) {
     // entries array at +0x8, count at +0x18
-    GFxValue* entry = (GFxValue*)arr->unk08;  // src: GUESS (medium) [retyped entry -> GFxValue: GUESS (confidence: medium), read off the code]
-    unsigned* count = (unsigned*)&arr->unk18;  // src: GUESS (medium)
+    GFxValue* entry = (GFxValue*)arr->values;  // src: GUESS (medium) [retyped entry -> GFxValue: GUESS (confidence: medium), read off the code]
+    unsigned* count = (unsigned*)&arr->valueCount;  // src: GUESS (medium)
     if (entry) {
         Guard guard = {(char*)arr, count};  // src: GUESS (low)
         if (*count) {
@@ -52,10 +52,10 @@ extern "C" void* sub_14091bc20(Struct_14091bc20_arr* arr /* src: GUESS (medium) 
                     GFxValue_ObjectInterface_ObjectRelease(*(void**)entry, entry, (*(int**)&entry->Value));
                     *(void**)entry = 0;
                 }
-                entry = (GFxValue*)((Struct_14091bc20_entry*)entry)->unk18;
+                entry = (GFxValue*)((Struct_14091bc20_entry*)entry)->nextValue;
                 --remaining;
             } while (remaining);
         }
     }
-    return reinterpret_cast<void* (*)(void*)>(BSTArrayBase_dtor_e0ca0)(&arr->unk18);
+    return reinterpret_cast<void* (*)(void*)>(BSTArrayBase_dtor_e0ca0)(&arr->valueCount);
 }

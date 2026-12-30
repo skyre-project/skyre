@@ -14,14 +14,14 @@ namespace {
 // Struct_140b7d190_p_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b7d190_p_h {
     unsigned char _pad_0[0x26E0];
-    unsigned char unk26E0[0x8];  // 26E0
+    unsigned char qualityPairTable[0x8];  // 26E0  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140b7d190_p_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b7d190_p_el {
-    signed char unk00;                  // 00
+    signed char qualityInfoIndex;                  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x1];          // 01
 };
 }
@@ -29,7 +29,7 @@ struct Struct_140b7d190_p_el {
 namespace {
 // Struct_140b7d190_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b7d190_base_el {
-    unsigned short unk00;               // 00
+    unsigned short constraintPriority;               // 00  src: GUESS (medium)
     unsigned char _pad_2[0x3E];         // 02
 };
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_140b7d190_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7d190_t {
     unsigned char _pad_0[0x18];
-    short unk18;  // 18
+    short rollingFrictionMultiplier;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7d190_t) == 0x1A, "Struct_140b7d190_t layout");
 }
@@ -66,8 +66,8 @@ extern "C" hkpSimpleConstraintContactMgr* sub_140b7d190(hkpSimpleConstraintConta
     long long x = (long long)(signed char)bodyA->collidable.broadPhaseHandle.objectQualityType;
     long long y = (long long)(signed char)bodyB->collidable.broadPhaseHandle.objectQualityType;
     char* p = base + y;
-    long long v = ((Struct_140b7d190_p_el*)((Struct_140b7d190_p_h*)p)->unk26E0)[(x + x * 4)].unk00;
-    unsigned short w = ((Struct_140b7d190_base_el*)&((hkpCollisionDispatcher*)base)->collisionQualityInfo[0].constraintPriority)[v].unk00;
+    long long v = ((Struct_140b7d190_p_el*)((Struct_140b7d190_p_h*)p)->qualityPairTable)[(x + x * 4)].qualityInfoIndex;
+    unsigned short w = ((Struct_140b7d190_base_el*)&((hkpCollisionDispatcher*)base)->collisionQualityInfo[0].constraintPriority)[v].constraintPriority;
     sub_140b641a0((char*)&self->constraint, (char*)(uintptr_t)w);
     union {
         int i;
@@ -77,6 +77,6 @@ extern "C" hkpSimpleConstraintContactMgr* sub_140b7d190(hkpSimpleConstraintConta
     u1.i = (int)(*(clib::hkpMaterial*)&bodyA->material).rollingFrictionMultiplier._value << 16;
     u2.f = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(u0.f), _mm_set_ss(u1.f)));
     Struct_140b7d190_t* t = (Struct_140b7d190_t*)*(char**)&self->contactConstraintData.atom;
-    t->unk18 = u2.i >> 16;
+    t->rollingFrictionMultiplier = u2.i >> 16;
     return self;
 }

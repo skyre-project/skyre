@@ -5,9 +5,9 @@ namespace {
 // Struct_141054be0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141054be0_self {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141054be0_self) == 0x20, "Struct_141054be0_self layout");
@@ -19,11 +19,11 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void sub_141054be0(ScrapArray* self /* src: GUESS (medium) */) {
     try {
         // Clear the slot at +0x18 only when the +8 field is non-zero.
-        if (((Struct_141054be0_self*)self)->unk08) {
+        if (((Struct_141054be0_self*)self)->entries) {
             BSScrapArrayAllocator_Deallocate(self);
-            ((Struct_141054be0_self*)self)->unk18 = 0;
+            ((Struct_141054be0_self*)self)->count = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&((Struct_141054be0_self*)self)->unk18);
+        BSTArrayBase_dtor_e0ca0(&((Struct_141054be0_self*)self)->count);
     } catch (...) {
         throw;
     }

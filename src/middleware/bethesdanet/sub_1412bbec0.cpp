@@ -5,19 +5,19 @@ namespace {
 // Struct_1412bbec0_a: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bbec0_a {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    void* resource;                        // 08  src: GUESS (medium)
+    unsigned char deleter[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412bbec0_a) == 0x18, "Struct_1412bbec0_a layout");
 }
 extern "C" void sub_1412bbec0(Struct_1412bbec0_a* a) {
     try {
-        void (*fn)(void*) = *(void (**)(void*))(&a->unk10);
+        void (*fn)(void*) = *(void (**)(void*))(&a->deleter);
         if (fn) {
-            fn(a->unk08);
-            a->unk08 = nullptr;
+            fn(a->resource);
+            a->resource = nullptr;
         } else {
-            a->unk08 = nullptr;
+            a->resource = nullptr;
         }
     } catch (...) {
         throw;

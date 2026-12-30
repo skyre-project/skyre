@@ -9,7 +9,7 @@ namespace {
 struct Struct_141258a30_self {
     unsigned char _pad_0[0x8];
     unsigned long long used;           // 08  src: GUESS (low)
-    char unk10;                         // 10
+    char text;                         // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_141258a30_self) == 0x18, "Struct_141258a30_self layout");
@@ -19,8 +19,8 @@ namespace {
 // Struct_141258a30_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141258a30_src {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned long long length;           // 08  src: GUESS (medium)
+    unsigned char text[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141258a30_src) == 0x18, "Struct_141258a30_src layout");
 }
@@ -41,9 +41,9 @@ extern "C" char DAT_141acd380[];
 extern "C" void* sub_141258a30(void* dest /* src: GUESS (medium) */, Struct_141258a30_src* src) {
     Struct_141258a30_self* self = (Struct_141258a30_self*)dest;
     self->used = 0;
-    self->unk10 = 0;
-    char* p = (char*)&src->unk10;
-    unsigned long long n = src->unk08;
+    self->text = 0;
+    char* p = (char*)&src->text;
+    unsigned long long n = src->length;
     if (p == 0) {
         if (n && !bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
             if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_bnet_LogCategory_BdkMemory) <= 3)
@@ -61,7 +61,7 @@ extern "C" void* sub_141258a30(void* dest /* src: GUESS (medium) */, Struct_1412
     unsigned long long rem = 0x7ffULL - self->used;
     if (n >= rem)
         n = rem;
-    crt_memcpy_s_5ab80((char*)&self->unk10 + self->used, n, p, n);
+    crt_memcpy_s_5ab80((char*)&self->text + self->used, n, p, n);
     self->used += n;
     ((char*)self)[0x10 + self->used] = 0;
     return dest;

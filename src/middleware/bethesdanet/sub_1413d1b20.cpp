@@ -7,7 +7,7 @@ namespace {
 // Struct_1413d1b20_self: the argument, only the field this function reads (unk<offset>); src: SHAPE (a view, class not known)
 struct Struct_1413d1b20_self {
     unsigned char _pad_0[0x23028];
-    unsigned char* unk23028;  // 23028  // src: GUESS (confidence: low) (holds a sub-object whose text is returned)
+    unsigned char* callback;  // 23028  // src: GUESS (confidence: low) (holds a sub-object whose text is returned); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413d1b20_self) == 0x23030, "Struct_1413d1b20_self layout");
 }
@@ -17,7 +17,7 @@ extern "C" const char* bnet_Request_GetDefaultErrorMessage(void* self /* src: GU
 
 extern "C" const char* sub_1413d1b20(void* self /* src: GUESS (high) */) {
     Struct_1413d1b20_self* owner = static_cast<Struct_1413d1b20_self*>(self);
-    unsigned char* holder = owner->unk23028;
+    unsigned char* holder = owner->callback;
     if (holder)
         return reinterpret_cast<const char*>(holder) + 0xAA8;
     return bnet_Request_GetDefaultErrorMessage(self);

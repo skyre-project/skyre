@@ -5,9 +5,9 @@ namespace {
 // Struct_1411ef800_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411ef800_self {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int capacity;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411ef800_self) == 0x1C, "Struct_1411ef800_self layout");
 }
@@ -19,12 +19,12 @@ extern "C" bool BSScrapArrayAllocator_Reallocate(void* a, unsigned int minCap, u
 extern "C" bool sub_1411ef800(ScrapArr* self /* src: GUESS (high) */, unsigned count /* src: GUESS (medium) */) {
     bool ok = true;  // src: GUESS (high)
     if (count) {
-        unsigned curCount = ((Struct_1411ef800_self*)self)->unk18;  // src: GUESS (medium)
+        unsigned curCount = ((Struct_1411ef800_self*)self)->count;  // src: GUESS (medium)
         if (count == curCount) {
-            ((Struct_1411ef800_self*)self)->unk18 = count;
+            ((Struct_1411ef800_self*)self)->count = count;
             return ok;  // src: GUESS (low)
         }
-        unsigned capacity = ((Struct_1411ef800_self*)self)->unk10;  // src: GUESS (medium)
+        unsigned capacity = ((Struct_1411ef800_self*)self)->capacity;  // src: GUESS (medium)
         if (count > capacity) {
             // grow: reallocate if already allocated, otherwise allocate fresh
             if (capacity)
@@ -35,6 +35,6 @@ extern "C" bool sub_1411ef800(ScrapArr* self /* src: GUESS (high) */, unsigned c
                 return ok;  // src: GUESS (low)
         }
     }
-    ((Struct_1411ef800_self*)self)->unk18 = count;
+    ((Struct_1411ef800_self*)self)->count = count;
     return ok;  // src: GUESS (low)
 }

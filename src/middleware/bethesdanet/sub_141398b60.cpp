@@ -6,11 +6,11 @@ namespace {
 // Struct_141398b60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141398b60_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* connection;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned char unk18;                // 18
+    unsigned char isClosed;                // 18  src: GUESS (low)
     unsigned char unk19[0x13A7];        // 19  src: SHAPE (embedded object: address only)
-    unsigned char unk13C0[0x8];         // 13C0  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];         // 13C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141398b60_self) == 0x13C8, "Struct_141398b60_self layout");
 }
@@ -33,9 +33,9 @@ struct CSGuard {
 }
 
 extern "C" void** sub_141398b60(Struct_141398b60_self* self, void** proxyOut /* src: GUESS (medium) */, void** a3, void* a4) {
-    CSGuard g((char*)&self->unk13C0);
-    if (self->unk08) {
-        if (!self->unk18) {
+    CSGuard g((char*)&self->lock);
+    if (self->connection) {
+        if (!self->isClosed) {
             _InterlockedExchange8((char*)&self->unk19, 0);
             sub_141395090((void**)self, proxyOut, a3, a4);
             return proxyOut;

@@ -54,7 +54,7 @@ struct Struct_1415bd0a0_src {
     unsigned char unkD8;                // D8
     unsigned char unkD9;                // D9
     unsigned char unkDA;                // DA
-    unsigned char unkDB;                // DB
+    unsigned char isOwned;                // DB  src: GUESS (medium)
     unsigned char unkDC;                // DC
     unsigned char unkDD;                // DD
     unsigned char unkDE;                // DE
@@ -144,7 +144,7 @@ extern "C" MarketplaceContentEntry* sub_1415bd0a0(MarketplaceContentEntry* self 
     self->unkD8 = src->unkD8;
     self->unkD9 = src->unkD9;
     self->unkDA = src->unkDA;
-    self->isOwned = src->unkDB;
+    self->isOwned = src->isOwned;
     self->unkDC = src->unkDC;
     self->unkDD = src->unkDD;
     self->unkDE = src->unkDE;

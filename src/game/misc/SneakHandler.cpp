@@ -27,8 +27,8 @@ namespace {
 // Struct_1407b3a80_fetched: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407b3a80_fetched {
     unsigned char _pad_0[0x20];
-    Struct_1407b3a80_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1407b3a80_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b3a80_fetched) == 0x30, "Struct_1407b3a80_fetched layout");
 }
@@ -67,9 +67,9 @@ long long SneakHandler::ProcessButton(ButtonEvent* event /* src: GUESS (medium) 
                 sub_14075dc50(g_pPlayer, fetched);
                 if (held) {
                     // Drop one reference; release the owned object when the low bits hit zero.
-                    remainingRefs = (unsigned)(_InterlockedExchangeAdd((volatile long*)&held->unk28, -1) - 1);
+                    remainingRefs = (unsigned)(_InterlockedExchangeAdd((volatile long*)&held->refCount, -1) - 1);
                     if ((remainingRefs & 0x3ff) == 0)
-                        return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&held->unk20)->DeleteThis)(&held->unk20);
+                        return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&held->handleRefObject)->DeleteThis)(&held->handleRefObject);
                 }
             } else {
                 g_pPlayer->ResetAIProcessFlags();

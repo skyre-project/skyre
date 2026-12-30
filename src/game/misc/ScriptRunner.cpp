@@ -66,14 +66,14 @@ struct StackGuard {
 namespace {
 // Struct_140386af0_appRefObject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140386af0_appRefObject {
-    void* unk00;  // 00
+    void* reference;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140386af0_appRefObject) == 0x8, "Struct_140386af0_appRefObject layout");
 }
 namespace {
 // Struct_140386c70_outRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140386c70_outRef {
-    void* unk00;  // 00
+    void* reference;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140386c70_outRef) == 0x8, "Struct_140386c70_outRef layout");
 }
@@ -513,14 +513,14 @@ bool ScriptRunner::GetNextLine(Script* apScript /* name src: FO4_PDB */, int* ae
                 TESForm* refForm = (TESForm*)refEntry->data;  // src: GUESS (medium)
                 hasRefCount = refEntry->index > 0;
                 if (refForm) {
-                    appRefObject->unk00 = RTDynamicCast_a97da(refForm, 0, desc_1420db9f8, desc_1420de278, 0);
+                    appRefObject->reference = RTDynamicCast_a97da(refForm, 0, desc_1420db9f8, desc_1420de278, 0);
                 }
             }
         }
         *aeNextExp = *(int16_t*)((char*)apScript->data + *auiDataOffset);
         unsigned int nextCursor = *auiDataOffset + 2;  // src: GUESS (medium)
         *auiDataOffset = nextCursor;
-        if (!abSkip && !appRefObject->unk00 && !hasRefCount) {
+        if (!abSkip && !appRefObject->reference && !hasRefCount) {
             ScriptCommandDefinition* funcName = ScriptCompiler::GetFunctionDef((unsigned)*aeNextExp);  // src: GUESS (medium)
             const char* scriptEditorID = apScript->GetFormEditorID();  // src: GUESS (medium)
             if (funcName) {
@@ -531,7 +531,7 @@ bool ScriptRunner::GetNextLine(Script* apScript /* name src: FO4_PDB */, int* ae
             return false;
         }
     } else {
-        appRefObject->unk00 = nullptr;
+        appRefObject->reference = nullptr;
     }
     *aiLineSize = *(int16_t*)((char*)apScript->data + *auiDataOffset);
     *auiDataOffset += 2;
@@ -556,7 +556,7 @@ char ScriptRunner::EndianNextLine(Script* vm /* src: GUESS (low) */, int* opcode
     *offset = nextOffset;
     if (*opcode != 0x1C) {
         // Not a reference operand: no ref object, argument follows at the current offset.
-        outRef->unk00 = 0;
+        outRef->reference = 0;
         goto L13;
     }
     refId = *(short*)((char*)vm->data + nextOffset);
@@ -565,11 +565,11 @@ char ScriptRunner::EndianNextLine(Script* vm /* src: GUESS (low) */, int* opcode
     if (refHolder) {
         TESForm* refObj = (TESForm*)refHolder->data;  // src: GUESS (medium)
         if (refObj)
-            outRef->unk00 = ((void* (*)(void* obj /* src: GUESS (medium) */, long zero /* src: GUESS (low) */, void* from /* src: GUESS (low) */, void* to /* src: GUESS (low) */, int flag /* src: GUESS (low) */))RTDynamicCast_a97da)(refObj, 0, desc_1420db9f8, desc_1420de278, 0);
+            outRef->reference = ((void* (*)(void* obj /* src: GUESS (medium) */, long zero /* src: GUESS (low) */, void* from /* src: GUESS (low) */, void* to /* src: GUESS (low) */, int flag /* src: GUESS (low) */))RTDynamicCast_a97da)(refObj, 0, desc_1420db9f8, desc_1420de278, 0);
     }
     *opcode = *(short*)((char*)vm->data + *offset);
     *offset += 2;
-    if (outRef->unk00 || (refHolder && refHolder->index))
+    if (outRef->reference || (refHolder && refHolder->index))
         goto L13;
     funcEntry = ScriptCompiler::GetFunctionDef(*opcode);
     scriptName = ((const char* (*)(void*))(*(const Script_vtbl**)vm)->GetFormEditorID)(vm);  // class: GUESS (confidence: medium) (read, not recorded)

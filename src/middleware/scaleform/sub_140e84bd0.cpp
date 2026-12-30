@@ -7,9 +7,9 @@ namespace {
 // Struct_140e84bd0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e84bd0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long pageCount;           // 08  src: GUESS (medium)
     unsigned long long capacity;           // 10  src: GUESS (low)
-    void* unk18;                        // 18
+    void* pages;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e84bd0_a1) == 0x20, "Struct_140e84bd0_a1 layout");
 }
@@ -22,19 +22,19 @@ extern "C" void* sub_140e84bd0(Struct_140e84bd0_a1* container /* src: GUESS (med
     void* result;
     int statId;
     if (page >= cap) {
-        void* data = container->unk18;
+        void* data = container->pages;
         if (data) {
             v = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, data, 8 * cap + 0x80);
         } else {
             statId = 2;
             v = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, container, 0x80, &statId);
         }
-        container->unk18 = v;
+        container->pages = v;
         container->capacity += 0x10;
     }
     statId = 2;
     result = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, container, 0x80, &statId);
-    ((void**)(container->unk18))[page] = result;
-    ++container->unk08;
+    ((void**)(container->pages))[page] = result;
+    ++container->pageCount;
     return result;
 }

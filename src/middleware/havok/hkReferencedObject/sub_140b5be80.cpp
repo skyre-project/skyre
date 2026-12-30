@@ -12,8 +12,8 @@ namespace {
 // Struct_140b5be80_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b5be80_e {
     unsigned char _pad_0[0x60];
-    void* unk60;                        // 60
-    int unk68;                          // 68
+    void* entities;                        // 60  src: GUESS (medium)
+    int entityCount;                          // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_140b5be80_e) == 0x70, "Struct_140b5be80_e layout");
@@ -49,7 +49,7 @@ extern "C" long long sub_140b5be80(hkpWorld* self) {
         long long activeOffset = 0;
         do {
             Struct_140b5be80_e* e = (Struct_140b5be80_e*)*(char**)((char*)self->activeSimulationIslands.data + activeOffset);
-            hkArrayUtil_AppendElements8(&s, hkContainerTempAllocator_s_alloc, e->unk60, e->unk68);
+            hkArrayUtil_AppendElements8(&s, hkContainerTempAllocator_s_alloc, e->entities, e->entityCount);
             ++index;
             activeOffset += 8;
         } while (index < self->activeSimulationIslands.size);
@@ -59,7 +59,7 @@ extern "C" long long sub_140b5be80(hkpWorld* self) {
         long long inactiveOffset = 0;
         do {
             Struct_140b5be80_e* e = (Struct_140b5be80_e*)*(char**)((char*)self->inactiveSimulationIslands.data + inactiveOffset);
-            hkArrayUtil_AppendElements8(&s, hkContainerTempAllocator_s_alloc, e->unk60, e->unk68);
+            hkArrayUtil_AppendElements8(&s, hkContainerTempAllocator_s_alloc, e->entities, e->entityCount);
             ++innerIndex;
             inactiveOffset += 8;
         } while (innerIndex < self->inactiveSimulationIslands.size);

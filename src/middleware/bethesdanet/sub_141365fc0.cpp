@@ -75,7 +75,7 @@ extern "C" void* sub_141365fc0(Struct_14134b2f0* rbx, unsigned long long* shared
     rbx->unk00 = bnet_Mods_ContentRequest_Base_vftable;
     JsonWriter_ctor_ffec0((char*)&rbx->jsonWriter);
     rbx->callback = callbackRef[0];
-    rbx->callbackControl = callbackRef[1];
+    rbx->callbackDeleter = callbackRef[1];
     callbackRef[0] = 0;
     callbackRef[1] = 0;
     rbx->unk23038 = 0;

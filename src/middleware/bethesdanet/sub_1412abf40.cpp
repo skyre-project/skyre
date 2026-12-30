@@ -5,7 +5,7 @@ namespace {
 // Struct_1412abf40_rbx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412abf40_rbx {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412abf40_rbx) == 0x40, "Struct_1412abf40_rbx layout");
 }
@@ -14,16 +14,16 @@ namespace {
 // Struct_1412abf40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412abf40_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x38];          // 08  src: SHAPE (embedded object: address only)
-    char* unk40;                        // 40
+    unsigned char callbackStorage[0x38];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* callbackImpl;                        // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412abf40_a1) == 0x48, "Struct_1412abf40_a1 layout");
 }
 extern "C" void sub_1412abf40(Struct_1412abf40_a1* self) {
-    Struct_1412abf40_rbx* rbx = (Struct_1412abf40_rbx*)&self->unk08;
-    char* unk40 = self->unk40;
+    Struct_1412abf40_rbx* rbx = (Struct_1412abf40_rbx*)&self->callbackStorage;
+    char* unk40 = self->callbackImpl;
     if (unk40) {
         (*(void (**)(void*, bool))(*(char**)unk40 + 0x20))(unk40, unk40 != (char*)rbx);
-        rbx->unk38 = 0;
+        rbx->callbackImpl = 0;
     }
 }

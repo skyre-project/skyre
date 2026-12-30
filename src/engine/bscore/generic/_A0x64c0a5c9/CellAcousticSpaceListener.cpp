@@ -11,7 +11,7 @@ namespace {
 // Struct_1405e7fb0_record: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1405e7fb0_record {
     unsigned char _pad_0[0x40];
-    signed char unk40;  // 40
+    signed char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_1405e7fb0_record) == 0x41, "Struct_1405e7fb0_record layout");
 }
@@ -36,9 +36,9 @@ BSEventNotifyControl CellAcousticSpaceListener::ProcessEvent(BGSActorCellEvent* 
         BGSAcousticSpace* savedHandle = spaceHandle;  // src: GUESS (low)
         if ((args->type) == 0) {
             if (g_CellAcousticSpaceListener_ProcessEvent_int == 1) {
-                if (record->unk40 & 1)
+                if (record->cellFlags & 1)
                     goto L11;
-            } else if (g_CellAcousticSpaceListener_ProcessEvent_int != 2 || (record->unk40 & 1) == 0) {
+            } else if (g_CellAcousticSpaceListener_ProcessEvent_int != 2 || (record->cellFlags & 1) == 0) {
                 goto L11;
             }
             TESAudio_ClearAcousticSpace(0);
@@ -51,7 +51,7 @@ BSEventNotifyControl CellAcousticSpaceListener::ProcessEvent(BGSActorCellEvent* 
             pCurrentCellSpace = 0;
             TESAudio_ClearAcousticSpace(spaceHandle);
         }
-        g_CellAcousticSpaceListener_ProcessEvent_int = ((record->unk40 & 1) == 0) + 1;
+        g_CellAcousticSpaceListener_ProcessEvent_int = ((record->cellFlags & 1) == 0) + 1;
     }
     return BSEventNotifyControl::kContinue;
 }

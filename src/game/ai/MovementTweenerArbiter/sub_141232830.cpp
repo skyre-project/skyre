@@ -5,11 +5,11 @@ namespace {
 // Struct_141232830_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141232830_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* movementState;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    unsigned char unk28[0x34];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk5C[0x34];          // 5C  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
+    unsigned char startTransform[0x34];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char endTransform[0x34];          // 5C  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char currentTransform[0x8];           // 90  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141232830_a1) == 0x98, "Struct_141232830_a1 layout");
 }
@@ -17,7 +17,7 @@ extern "C" float NiTransform_MakeIdentity(void* a);  // 140ef5b60
 extern "C" long long IMovementState_GetTransform(void* a, void* b);  // 1411d66f0
 
 extern "C" long long sub_141232830(Struct_141232830_a1* transformBlock /* src: GUESS (medium) */) {
-    NiTransform_MakeIdentity(&transformBlock->unk28);
-    NiTransform_MakeIdentity(&transformBlock->unk5C);
-    return IMovementState_GetTransform(transformBlock->unk10, &transformBlock->unk90);
+    NiTransform_MakeIdentity(&transformBlock->startTransform);
+    NiTransform_MakeIdentity(&transformBlock->endTransform);
+    return IMovementState_GetTransform(transformBlock->movementState, &transformBlock->currentTransform);
 }

@@ -9,10 +9,10 @@ namespace {
 // Struct_140e82d90_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e82d90_a1 {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    int unk08;                          // 08
+    float halfWidth;                        // 04  src: GUESS (medium)
+    int joinStyle;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x8];
-    float unk14;  // 14
+    float miterLimit;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e82d90_a1) == 0x18, "Struct_140e82d90_a1 layout");
 }
@@ -44,7 +44,7 @@ extern "C" long long sub_140e82d90(Struct_140e82d90_a1* self, GCompoundShape* ds
     float vertexX = joinVertex[0];
     float vertexY = joinVertex[1];
     float nextDeltaY = nextVertex[1] - vertexY;
-    float unk04 = self->unk04;
+    float unk04 = self->halfWidth;
     float previousX = previousVertex[0];
     float epsilon = (len1 + len2) * 0.01f;
     float previousDeltaY = vertexY - previousVertex[1];
@@ -60,12 +60,12 @@ extern "C" long long sub_140e82d90(Struct_140e82d90_a1* self, GCompoundShape* ds
     float hx = (secondOffsetY + firstOffsetY) * 0.5f;
     float hy = (secondOffsetX + firstOffsetX) * 0.5f;
     float dbevel = crt_sqrt((hx * hx) + (hy * hy));
-    int mode = self->unk08;
+    int mode = self->joinStyle;
     bool cut = (unsigned)(mode - 3) <= 1 && ((*(float*)dstShape * 0.25f) * 0.5f) > (unk04 - dbevel);
     if (!cut) {
         if (mode >= 0) {
             if (mode <= 2)
-                return GStroker_calcMiter(self, dstShape, previousVertex, joinVertex, nextVertex, firstOffsetX, firstOffsetY, secondOffsetX, secondOffsetY, mode, self->unk14, epsilon, dbevel);
+                return GStroker_calcMiter(self, dstShape, previousVertex, joinVertex, nextVertex, firstOffsetX, firstOffsetY, secondOffsetX, secondOffsetY, mode, self->miterLimit, epsilon, dbevel);
             if (mode == 3) {
                 GStroker_calcArc(self, dstShape, vertexX, vertexY, firstOffsetX, firstOffsetY, secondOffsetX, secondOffsetY);
                 return 0;

@@ -156,7 +156,7 @@ namespace {
 // Struct_14104e760_live: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104e760_live {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long world;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104e760_live) == 0x18, "Struct_14104e760_live layout");
 }
@@ -174,7 +174,7 @@ namespace {
 // Struct_14104e760_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104e760_slot {
     unsigned char _pad_0[0x20];
-    Struct_14104e760_live* unk20;  // 20
+    Struct_14104e760_live* pendingAction;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104e760_slot) == 0x28, "Struct_14104e760_slot layout");
 }
@@ -608,7 +608,7 @@ namespace {
 // Struct_14104a040_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104a040_v11 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104a040_v11) == 0xC, "Struct_14104a040_v11 layout");
 }
@@ -624,7 +624,7 @@ namespace {
 // Struct_14104a040_arr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14104a040_arr_2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104a040_arr_2) == 0x14, "Struct_14104a040_arr_2 layout");
 }
@@ -632,7 +632,7 @@ namespace {
 // Struct_14104a040_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104a040_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104a040_arr) == 0xC, "Struct_14104a040_arr layout");
 }
@@ -692,7 +692,7 @@ namespace {
 // Struct_14104a6e0_entityBody: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14104a6e0_entityBody {
     unsigned char _pad_0[0x28];
-    signed char unk28;  // 28
+    signed char flags;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104a6e0_entityBody) == 0x29, "Struct_14104a6e0_entityBody layout");
 }
@@ -700,9 +700,9 @@ namespace {
 // Struct_14104a6e0_phantomArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104a6e0_phantomArray {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104a6e0_phantomArray) == 0x18, "Struct_14104a6e0_phantomArray layout");
 }
@@ -766,8 +766,8 @@ namespace {
 // Struct_14104b490_island: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104b490_island {
     unsigned char _pad_0[0x60];
-    void* unk60;                        // 60
-    int unk68;                          // 68
+    void* entities;                        // 60  src: GUESS (medium)
+    int entityCount;                          // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_14104b490_island) == 0x70, "Struct_14104b490_island layout");
@@ -1137,11 +1137,11 @@ __int64 bhkWorld::Teardown() {
             if (count) {
                 do {
                     Struct_14104e760_slot* slot = (Struct_14104e760_slot*)(&((unsigned long long*)self)[(unsigned long long)i]);  // src: GUESS (medium)
-                    Struct_14104e760_live* obj = slot->unk20;  // src: GUESS (medium)
+                    Struct_14104e760_live* obj = slot->pendingAction;  // src: GUESS (medium)
                     Struct_14104e760_live* live = obj;  // src: GUESS (low)
-                    if (obj && obj->unk10) {
+                    if (obj && obj->world) {
                         hkpWorld_removeAction((char*)ctx, obj);
-                        live = slot->unk20;
+                        live = slot->pendingAction;
                     }
                     if (live)
                         hkReferencedObject_RemoveReference(live);
@@ -1589,10 +1589,10 @@ void bhkWorld::AddAction(void* a2__p) {
             if (actionUpdater) {
                 Struct_14104a040_arr* arr = (Struct_14104a040_arr*)&self_->updatingActions;  // src: GUESS (confidence: low) (read off the code: member bhkWorld)
                 AllocFunctor fn(((char*)arr));
-                unsigned idx = BSTArrayBase_AddUninitialized(&((Struct_14104a040_arr_2*)arr)->unk10, &fn, arr->unk08, 8);
+                unsigned idx = BSTArrayBase_AddUninitialized(&((Struct_14104a040_arr_2*)arr)->count, &fn, arr->capacity, 8);
                 if (idx != 0xFFFFFFFFu) {
                     *(char**)(*(char**)arr + (uintptr_t)idx * 8) = (char*)actionUpdater;
-                    _InterlockedIncrement((volatile long*)&actionUpdater->unk08);
+                    _InterlockedIncrement((volatile long*)&actionUpdater->refCount);
                 }
             }
         }
@@ -1630,18 +1630,18 @@ char bhkWorld::RemovePhantom(hkpWorldObject* entity /* src: GUESS (medium) */) {
         }
     }
     Struct_14104a6e0_entityBody* entityBody = (Struct_14104a6e0_entityBody*)entity->userData;  // src: GUESS (medium)
-    if (entityBody && !(entityBody->unk28 & 0x30) &&
+    if (entityBody && !(entityBody->flags & 0x30) &&
         ((bhkSerializable*)entityBody)->GetWorld1()) {
         if (self_->removeBatchDepth) {
-            entityBody->unk28 |= 0x20;
+            entityBody->flags |= 0x20;
             entity->AddReference();
             Struct_14104a6e0_phantomArray* phantomArray = (Struct_14104a6e0_phantomArray*)&static_cast<bhkWorld*>(serializable)->pendingRemovePhantoms;  // src: GUESS (medium)
             Struct_14104a6e0_fn functor;
             functor.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             functor.owner = phantomArray;
-            unsigned slot = BSTArrayBase_AddUninitialized(&phantomArray->unk10,  // src: GUESS (low)
+            unsigned slot = BSTArrayBase_AddUninitialized(&phantomArray->count,  // src: GUESS (low)
                                                           &functor,
-                                                          phantomArray->unk08, 8u);
+                                                          phantomArray->capacity, 8u);
             if (slot != 0xFFFFFFFFu)
                 ((char**)(*(char**)phantomArray))[(unsigned long long)slot] = (char*)entity;
         } else {
@@ -1758,13 +1758,13 @@ void bhkWorld::ProcessActiveIslandSleep() {
             Struct_14104b490_island* island = (Struct_14104b490_island*)*(char**)(islandArray + 8 * i);  // src: GUESS (medium)
             char moving = 0;  // src: GUESS (medium)
             s64 j = 0;  // src: GUESS (medium)
-            if (island->unk68 <= 0) {
+            if (island->entityCount <= 0) {
                 hkpWorldOperationUtil_markIslandInactive(world, (hkpSimulationIsland*)*(char**)(islandArray + 8 * i));
                 center = *(__m128*)kVec4_Zero_copy2;
                 absMask = *(__m128*)kMask_AllA_copy2;
             } else {
                 while (!moving) {
-                    __m128* entry = ((__m128**)island->unk60)[j];  // src: GUESS (low)
+                    __m128* entry = ((__m128**)island->entities)[j];  // src: GUESS (low)
                     if ((_mm_movemask_ps(_mm_cmple_ps(_mm_and_ps(_mm_sub_ps(entry[0x23], center), absMask),
                                                       *(__m128*)kVec4_0p001)) &
                          7) != 7 ||
@@ -1773,7 +1773,7 @@ void bhkWorld::ProcessActiveIslandSleep() {
                          7) != 7) {
                         moving = 1;
                     }
-                    if (++j >= island->unk68) {
+                    if (++j >= island->entityCount) {
                         if (moving) break;
                         hkpWorldOperationUtil_markIslandInactive(world, (hkpSimulationIsland*)*(char**)(islandArray + 8 * i));
                         center = *(__m128*)kVec4_Zero_copy2;

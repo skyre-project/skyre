@@ -63,13 +63,13 @@ namespace {
 // Struct_14040f6f0_transformBlock: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14040f6f0_transformBlock {
     unsigned char _pad_0[0xED0];
-    float unkED0;  // ED0
+    float maskRowX;  // ED0  src: GUESS (medium)
     unsigned char _pad_ED4[0xC];
-    float unkEE0;  // EE0
+    float maskRowY;  // EE0  src: GUESS (medium)
     unsigned char _pad_EE4[0xC];
-    float unkEF0;  // EF0
+    float maskRowZ;  // EF0  src: GUESS (medium)
     unsigned char _pad_EF4[0xC];
-    float unkF00;  // F00
+    float maskRowW;  // F00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040f6f0_transformBlock) == 0xF04, "Struct_14040f6f0_transformBlock layout");
 }
@@ -246,10 +246,10 @@ __int64 Precipitation::RenderMask(void* transformBlock /* src: GUESS (medium) wr
     __m128 unitZ = *(__m128*)kVec4_0_0_1_0_copy2;
     Mat4HVA rows = {unitX, unitY, unitZ, offsetRow};
     Mat4HVA r = DirectX_XMMatrixMultiplyTranspose(rows, g_BSGraphics_UpdatePerFrameConstants_vector_4);  // all four result rows are stored (retail xmm0-3)
-    _mm_storeu_ps(&((Struct_14040f6f0_transformBlock*)transformBlock)->unkED0, r.r0);
-    _mm_storeu_ps(&((Struct_14040f6f0_transformBlock*)transformBlock)->unkEE0, r.r1);
-    _mm_storeu_ps(&((Struct_14040f6f0_transformBlock*)transformBlock)->unkEF0, r.r2);
-    _mm_storeu_ps(&((Struct_14040f6f0_transformBlock*)transformBlock)->unkF00, r.r3);
+    _mm_storeu_ps(&((Struct_14040f6f0_transformBlock*)transformBlock)->maskRowX, r.r0);
+    _mm_storeu_ps(&((Struct_14040f6f0_transformBlock*)transformBlock)->maskRowY, r.r1);
+    _mm_storeu_ps(&((Struct_14040f6f0_transformBlock*)transformBlock)->maskRowZ, r.r2);
+    _mm_storeu_ps(&((Struct_14040f6f0_transformBlock*)transformBlock)->maskRowW, r.r3);
     BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, 10, 0, 0, 0);  // BSGraphics::RenderTargetManager::SetCurrentDepthStencilTarget
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, -1, 3, 1);  // BSGraphics::Renderer::SetRenderTarget
     BSGraphics_Renderer_SubmitAccumulator(*(void**)((__int64)this + 0x50), *(void**)((__int64)this + 0x58), 0);  // BSGraphics::Renderer::SubmitAccumulator

@@ -14,7 +14,7 @@ namespace {
 // Struct_1410c7730_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410c7730_v5 {
     unsigned char _pad_0[0x170];
-    unsigned char unk170[0x8];  // 170  src: SHAPE (embedded object: address only)
+    unsigned char transform[0x8];  // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410c7730_v5) == 0x178, "Struct_1410c7730_v5 layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_1410c7730_unk28: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410c7730_unk28 {
     unsigned char _pad_0[0x1A0];
-    unsigned char unk1A0[0x8];  // 1A0  src: SHAPE (embedded object: address only)
+    unsigned char position[0x8];  // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410c7730_unk28) == 0x1A8, "Struct_1410c7730_unk28 layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_1410c7730_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410c7730_a1 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410c7730_a1) == 0xC, "Struct_1410c7730_a1 layout");
 }
@@ -50,15 +50,15 @@ extern "C" char DAT_141a92380[];
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" __int64 sub_1410c7730(Struct_1410c7730_a1* constraints /* src: GUESS (medium) */) {
-    int n = constraints->unk08;
+    int n = constraints->count;
     for (int i = 0; i < n; ++i) {
         Struct_1410c74b0* object = (Struct_1410c74b0*)((char**)(*(char**)constraints))[i];
         if (CheckConstraintType(object, 1)) {
             Struct_1410c7730_v5* unk30 = (Struct_1410c7730_v5*)object->unk30;
-            __m128 inputPos = *(__m128*)((Struct_1410c7730_unk28*)object->unk28)->unk1A0;
+            __m128 inputPos = *(__m128*)((Struct_1410c7730_unk28*)object->unk28)->position;
             *(__m128*)crt_accessConstraintPivotA(object) = _mm_setzero_ps();
             char* pivotB = (char*)crt_accessConstraintPivotB(object);
-            hkVector4_setTransformedInversePos((__m128*)pivotB, (const __m128*)&unk30->unk170, &inputPos);
+            hkVector4_setTransformedInversePos((__m128*)pivotB, (const __m128*)&unk30->transform, &inputPos);
         }
         void* obj = object->unk18;
         if ((*(unsigned (**)(void*))(*(char**)obj + 0x58))(obj) == 8) {

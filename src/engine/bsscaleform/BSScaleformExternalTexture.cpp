@@ -23,7 +23,7 @@ namespace {
 struct Struct_14116f430_refObj {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14116f430_refObj) == 0xC, "Struct_14116f430_refObj layout");
 }
@@ -49,7 +49,7 @@ long long BSScaleformExternalTexture::ReleaseRefs() {
         result = ((long long (*)(void*))BSFixedString_Release)(&this->filePath);
         volatile Struct_14116f430_refObj* refObj = (Struct_14116f430_refObj*)((void**)this)[0];  // src: GUESS (medium)
         if (refObj) {
-            result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1);
+            result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);
             // Last reference dropped: call the object's release slot (+8).
             if ((int)result == 1)
                 return ((long long (*)(volatile int*))(*(const NiRefObject_vtbl**)&refObj->unk00)->DeleteThis)(&refObj->unk00);

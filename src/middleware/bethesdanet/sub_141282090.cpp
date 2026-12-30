@@ -5,7 +5,7 @@ namespace {
 // Struct_141282090_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141282090_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char contentId[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
     unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
 };
@@ -18,5 +18,5 @@ extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" void sub_141282090(Struct_141282090_a1* self /* src: GUESS (high) */) {
     FreeBlockAndNull_Member08((char*)&self->unk38);
     ((void (*)(char*))BSFixedString_Release)((char*)&self->unk30);
-    BSPlatform_ContentId_dtor((char*)&self->unk08);
+    BSPlatform_ContentId_dtor((char*)&self->contentId);
 }

@@ -14,7 +14,7 @@
 namespace {
 // Struct_1404d0ad0_a0_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1404d0ad0_a0_el {
-    unsigned char unk00[0x18];  // 00
+    unsigned char navmeshKey[0x18];  // 00  src: GUESS (medium)
 };
 }
 
@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_1404d0ad0_got_unk00) == 0x30, "Struct_1404d0ad0_got_
 namespace {
 // Struct_1404d0ad0_got: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d0ad0_got {
-    Struct_1404d0ad0_got_unk00* unk00;  // 00
+    Struct_1404d0ad0_got_unk00* navmesh;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d0ad0_got) == 0x8, "Struct_1404d0ad0_got layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_1404d0ad0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d0ad0_list {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404d0ad0_list) == 0x18, "Struct_1404d0ad0_list layout");
@@ -347,14 +347,14 @@ BSEventNotifyControl NavMeshObstacleManager::ProcessEvent(char* evt__p /* src: G
                 BSTArrayBase_InitialReserve(&arr.size, (void***)&fg.f, 0x20, 0x18);
             }
             unsigned listIdx = 0;  // src: GUESS (high)
-            if (list->unk10 > 0) {
+            if (list->count > 0) {
                 unsigned* countPtr = &this->pendingEdgeUpdates.size;  // src: GUESS (medium)
                 do {
                     uint64_t key;  // src: GUESS (medium)
                     {
                         RefPtr ref;
                         Struct_1404d0ad0_got* got = (Struct_1404d0ad0_got*)NavMeshArray_GetNavMeshByIndex((char*)list, &ref.p, listIdx);
-                        key = BSNavmesh_QNavmeshInfo((char*)&got->unk00->unk28);
+                        key = BSNavmesh_QNavmeshInfo((char*)&got->navmesh->unk28);
                     }
                     unsigned j = 0;  // src: GUESS (high)
                     unsigned cnt = *countPtr;  // src: GUESS (medium)
@@ -391,7 +391,7 @@ BSEventNotifyControl NavMeshObstacleManager::ProcessEvent(char* evt__p /* src: G
                         } while (j < cnt);
                     }
                     ++listIdx;
-                } while (listIdx < list->unk10);
+                } while (listIdx < list->count);
             }
             unsigned k = 0;  // src: GUESS (high)
             unsigned n = arr.size;

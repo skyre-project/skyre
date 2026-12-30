@@ -44,7 +44,7 @@ namespace {
 // Struct_140279fa0_g_FormRegistry_Shutdown_ptr_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140279fa0_g_FormRegistry_Shutdown_ptr_el {
     unsigned char unk00[0x10];          // 00
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 }
 
@@ -392,9 +392,9 @@ struct Struct_140279fa0_entry;
 namespace {
 // Struct_140279fa0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140279fa0_entry {
-    unsigned int unk00;  // 00
+    unsigned int formID;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* keyword;                        // 08  src: GUESS (low)
     Struct_140279fa0_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140279fa0_entry) == 0x18, "Struct_140279fa0_entry layout");
@@ -1016,12 +1016,12 @@ BGSKeyword* TESBoundObject::LookupByID() {
     if (g_FormRegistry_Shutdown_ptr) {
         u64 bucketIdx = (g_FormRegistry_Shutdown_qword - 1u) & hash;  // src: GUESS (medium) (masked hash = bucket index) [retyped bucketIdx -> u64: GUESS (confidence: low), read off the code]
         Struct_140279fa0_entry* entry = (Struct_140279fa0_entry*)&((Struct_140279fa0_g_FormRegistry_Shutdown_ptr_el*)g_FormRegistry_Shutdown_ptr)[bucketIdx];  // src: GUESS (medium) (16-byte slot stride 0x18)
-        if (((Struct_140279fa0_g_FormRegistry_Shutdown_ptr_el*)g_FormRegistry_Shutdown_ptr)[bucketIdx].unk10 != 0) {
-            while (entry->unk00 != id) {
+        if (((Struct_140279fa0_g_FormRegistry_Shutdown_ptr_el*)g_FormRegistry_Shutdown_ptr)[bucketIdx].next != 0) {
+            while (entry->formID != id) {
                 entry = entry->next;
                 if ((char*)entry == g_TESObjectACTI_ptr_3) return nullptr;  // sentinel marks end of chain: not found
             }
-            result = (BGSKeyword*)entry->unk08;
+            result = (BGSKeyword*)entry->keyword;
         }
     }
     return result;

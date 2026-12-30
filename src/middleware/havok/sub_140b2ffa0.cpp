@@ -14,11 +14,11 @@ namespace {
 // Struct_140b2ffa0_a1: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140b2ffa0_a1 {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // 02
+    unsigned short itemsOffset;  // 02  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int arraySize;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int homogeneousCount;  // 10  src: GUESS (medium)
 };
 }
 
@@ -187,7 +187,7 @@ extern "C" int sub_140b2ffa0(const ObjectCopier* self, const void* dataIn /* src
                 const unsigned long long noClass = 0;
                 hkOArchive_writeArrayGeneric(out, &noClass, pointerBytes, 1);
                 if (*(const void* const*)source) {
-                    size = ((Struct_140b2ffa0_a1*)source)->unk10;
+                    size = ((Struct_140b2ffa0_a1*)source)->homogeneousCount;
                 } else {
                     ErrorText error;
                     const char* const memberName = memberIn->name;
@@ -197,7 +197,7 @@ extern "C" int sub_140b2ffa0(const ObjectCopier* self, const void* dataIn /* src
                     size = 0;
                 }
             } else {
-                size = memberOut->subtype != kTypeVoid ? ((Struct_140b2ffa0_a1*)source)->unk08 : 0;
+                size = memberOut->subtype != kTypeVoid ? ((Struct_140b2ffa0_a1*)source)->arraySize : 0;
             }
             const unsigned long long noItems = 0;
             hkOArchive_writeArrayGeneric(out, &noItems, pointerBytes, 1);
@@ -208,11 +208,11 @@ extern "C" int sub_140b2ffa0(const ObjectCopier* self, const void* dataIn /* src
         case kTypeRelArray: {
             const uint16_t count = *(const uint16_t*)source;
             hkOArchive_write16u(out, count);
-            hkOArchive_write16u(out, *(const uint16_t*)&((Struct_140b2ffa0_a1*)source)->unk02);
+            hkOArchive_write16u(out, *(const uint16_t*)&((Struct_140b2ffa0_a1*)source)->itemsOffset);
             RelArray relArray;
             relArray.memberIn = memberIn;
             relArray.memberOut = memberOut;
-            relArray.items = source + *(const uint16_t*)&((Struct_140b2ffa0_a1*)source)->unk02;
+            relArray.items = source + *(const uint16_t*)&((Struct_140b2ffa0_a1*)source)->itemsOffset;
             relArray.count = count;
             if (relArrays.size == (relArrays.capacityAndFlags & kArrayCapacityMask))
                 hkArrayUtil_reserveMore(hkContainerTempAllocator_s_alloc, &relArrays, sizeof(RelArray));

@@ -10,7 +10,7 @@
 namespace {
 // Struct_140a257e0_entry_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140a257e0_entry_el {
-    long long unk00;                    // 00
+    long long word;                    // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];         // 08
 };
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140a257e0_word: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a257e0_word {
     unsigned char _pad_0[0x12];
-    unsigned char unk12[0x6];  // 12  src: SHAPE (embedded object: address only)
+    unsigned char knownFlags[0x6];  // 12  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a257e0_word) == 0x18, "Struct_140a257e0_word layout");
 }
@@ -37,7 +37,7 @@ extern "C" long long sub_140a257e0(BSScript__Internal__VirtualMachine* self /* s
     // A None word is reported through the object's error vtable slot and the function returns early.
     if (!word)
         return ((long long (*)(void*, const char*, unsigned int, int))(*(BSScript__Internal__VirtualMachine_vtbl**)self)->PostErrorToLogger_2)(self, "Cannot unlock a None word of power", reportId, 2);
-    bool shouldNotify = (*((unsigned char*)((Struct_140a257e0_word*)word)->unk12) & 1) == 0;  // src: GUESS (medium)
+    bool shouldNotify = (*((unsigned char*)((Struct_140a257e0_word*)word)->knownFlags) & 1) == 0;  // src: GUESS (medium)
     g_pPlayer->UnlockWord(word);
     word->SetPlayerKnows(true);
     TESDataHandler* activeWords = g_pTESDataHandler;  // src: GUESS (medium)
@@ -52,12 +52,12 @@ extern "C" long long sub_140a257e0(BSScript__Internal__VirtualMachine* self /* s
             break;
         TESShout* entry = (TESShout*)(*it);  // src: GUESS (medium)
         long long slot = (long long)TESShout_GetLowestVariation(entry) + 4;  // src: GUESS (low)
-        if (((Struct_140a257e0_entry_el*)entry)[slot].unk00 == (long long)word) {
+        if (((Struct_140a257e0_entry_el*)entry)[slot].word == (long long)word) {
             foundInFirst = true;
             goto LABEL_13;
         }
         slot = (long long)TESShout_GetHighestVariation(entry) + 4;
-        if (((Struct_140a257e0_entry_el*)entry)[slot].unk00 == (long long)word) {
+        if (((Struct_140a257e0_entry_el*)entry)[slot].word == (long long)word) {
             foundInSecond = true;
             goto LABEL_13;
         }

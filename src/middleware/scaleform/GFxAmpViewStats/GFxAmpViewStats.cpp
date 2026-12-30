@@ -69,8 +69,8 @@ namespace {
 // Struct_140de86b0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140de86b0_self {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x88];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char unkF8[0x8];           // F8  src: SHAPE (embedded object: address only)
+    unsigned char ViewLock_cs[0x88];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxAmpViewStats)
+    unsigned char markers[0x8];           // F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de86b0_self) == 0x100, "Struct_140de86b0_self layout");
 }
@@ -193,9 +193,9 @@ void GFxAmpViewStats::ClearMarkers() {
     SKD_FN(140de86b0);
     Opaque_140de86b0_self* self = (Opaque_140de86b0_self*)this;
     // Lock at +0x70 guards the state at +0xF8 passed to sub_140de83d0.
-    EnterCriticalSection((LPCRITICAL_SECTION)((Struct_140de86b0_self*)self)->unk70);
-    GHashSetBase_Clear_e83d0(((Struct_140de86b0_self*)self)->unkF8);
-    LeaveCriticalSection((LPCRITICAL_SECTION)((Struct_140de86b0_self*)self)->unk70);
+    EnterCriticalSection((LPCRITICAL_SECTION)((Struct_140de86b0_self*)self)->ViewLock_cs);
+    GHashSetBase_Clear_e83d0(((Struct_140de86b0_self*)self)->markers);
+    LeaveCriticalSection((LPCRITICAL_SECTION)((Struct_140de86b0_self*)self)->ViewLock_cs);
 }
 
 // sub_140de9a10  name: GFxAmpViewStats::CollectTimingStats  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.667, 1 matched callees agree; declared void GFxAmpViewStats::CollectTimingStats(GFxAmpProfileFrame *))

@@ -15,7 +15,7 @@ struct TESDataHandler;
 namespace {
 // Struct_1401cbaf0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401cbaf0_entry {
-    long long unk00;                    // 00
+    long long item;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401cbaf0_entry) == 0x10, "Struct_1401cbaf0_entry layout");
@@ -56,17 +56,17 @@ bool TESFile::GenIndexTable(Struct_1401cbaf0* loaded__p) {
         ok = true;
         if (((char*)this) != (char*)0xFFFFFFFFFFFFFBC0ull) {
             do {
-                if (!masterName->unk00) break;
+                if (!masterName->item) break;
                 Struct_1401cbaf0_entry* entry = loaded;  // src: GUESS (medium) loaded-file list node
                 while (entry) {
-                    long long loadedFile = entry->unk00;  // src: GUESS (medium) TESFile* of this node
+                    long long loadedFile = entry->item;  // src: GUESS (medium) TESFile* of this node
                     if (!loadedFile) break;
-                    if (!_stricmp((const char*)masterName->unk00, (const char*)(loadedFile + 0x58))) {
+                    if (!_stricmp((const char*)masterName->item, (const char*)(loadedFile + 0x58))) {
                         resolved[i] = loadedFile;
                         break;
                     }
                     entry = (Struct_1401cbaf0_entry*)entry->next;
-                    if (!entry || !entry->unk00) {
+                    if (!entry || !entry->item) {
                         resolved[i] = 0;
                         ok = false;
                     }
@@ -90,11 +90,11 @@ __int64 TESFile::MastersChanged() {
     Struct_1401cbaf0_entry* sizeNode = (Struct_1401cbaf0_entry*)&this->mastersData;  // src: GUESS (medium)
     if (!pathNode) return 0;
     for (;;) {
-        if (!pathNode->unk00 || !sizeNode || !sizeNode->unk00) return mismatch;
+        if (!pathNode->item || !sizeNode || !sizeNode->item) return mismatch;
         char path[0x110];  // src: GUESS (high)
         WIN32_FIND_DATAA findData;  // src: GUESS (high)
-        crt_sprintf_s_18990(path, 0x104u, "%s", (const char*)pathNode->unk00);
-        unsigned* expected = (unsigned*)sizeNode->unk00;  // src: GUESS (medium)
+        crt_sprintf_s_18990(path, 0x104u, "%s", (const char*)pathNode->item);
+        unsigned* expected = (unsigned*)sizeNode->item;  // src: GUESS (medium)
         HANDLE findHandle = FindFirstFileA(path, &findData);  // src: GUESS (high)
         bool sizeMatches;  // src: GUESS (medium)
         if (findHandle == INVALID_HANDLE_VALUE) {

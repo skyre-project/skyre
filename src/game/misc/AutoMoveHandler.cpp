@@ -14,8 +14,8 @@ namespace {
 // Struct_1407b3130_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b3130_a2 {
     unsigned char _pad_0[0x28];
-    float unk28;                        // 28
-    float unk2C;                        // 2C
+    float pressedValue;                        // 28  src: GUESS (medium)
+    float heldDuration;                        // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b3130_a2) == 0x30, "Struct_1407b3130_a2 layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_1407b3130_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407b3130_a3 {
     unsigned char _pad_0[0x24];
-    bool unk24;  // 24
+    bool isAutoMoving;  // 24  src: GUESS (medium)
     unsigned char _pad_25[0x3];
 };
 static_assert(sizeof(Struct_1407b3130_a3) == 0x28, "Struct_1407b3130_a3 layout");
@@ -60,7 +60,7 @@ void AutoMoveHandler::ProcessButton_1407b3130(void* buttonEvent__p, void* a3__p)
     const Struct_1407b3130_a2* buttonEvent /* src: GUESS (medium) */ = (const Struct_1407b3130_a2*)buttonEvent__p;
     Struct_1407b3130_a3* moveState = (Struct_1407b3130_a3*)a3__p;
     (void)unusedArg;
-    if (buttonEvent->unk28 != 0.0f && buttonEvent->unk2C == 0.0f) {
-        moveState->unk24 = (moveState->unk24 == false);
+    if (buttonEvent->pressedValue != 0.0f && buttonEvent->heldDuration == 0.0f) {
+        moveState->isAutoMoving = (moveState->isAutoMoving == false);
     }
 }

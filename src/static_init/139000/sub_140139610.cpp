@@ -10,7 +10,7 @@ namespace {
 struct Struct_140139610_self {
     void* unk00;                        // 00
     unsigned char _pad_8[0x68];
-    char* unk70;                        // 70
+    char* textBuffer;                        // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140139610_self) == 0x78, "Struct_140139610_self layout");
 }
@@ -36,7 +36,7 @@ extern "C" char* sub_140139610(UI_MarkdownText* markdown /* src: GUESS (medium) 
 
     unsigned long long cap = markdown->textCapacity;
     if (cap >= 0x10) {
-        char* p = self->unk70;
+        char* p = self->textBuffer;
         if (cap + 1 >= 0x1000) {
             unsigned long long d = (unsigned long long)(p - *(char**)(p - 8) - 8);
             if (d > 0x1f)
@@ -48,7 +48,7 @@ extern "C" char* sub_140139610(UI_MarkdownText* markdown /* src: GUESS (medium) 
 
     markdown->textCapacity = 0xf;
     markdown->unk80 = 0;
-    *((char*)&self->unk70) = 0;
+    *((char*)&self->textBuffer) = 0;
 
     {
         char* first = *(char**)&markdown->recordsBegin;

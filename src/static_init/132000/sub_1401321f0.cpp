@@ -6,7 +6,7 @@ namespace {
 // Struct_1401321f0_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401321f0_out {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
+    void* impl;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401321f0_out) == 0x40, "Struct_1401321f0_out layout");
 }
@@ -15,22 +15,22 @@ namespace {
 // Struct_1401321f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401321f0_a1 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char impl[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401321f0_a1) == 0x40, "Struct_1401321f0_a1 layout");
 }
 extern "C" void* sub_1401321f0(Struct_1401321f0_a1* srcBegin /* src: GUESS (medium) */, void* srcEnd /* src: GUESS (medium) */, void* dest /* src: GUESS (medium) */) {
     Struct_1401321f0_out* out = (Struct_1401321f0_out*)dest;
     if (srcBegin != srcEnd) {
-        for (char* i = (char*)&srcBegin->unk38; i - 0x38 != (char*)srcEnd; i += 0x40) {
-            out->unk38 = 0;
+        for (char* i = (char*)&srcBegin->impl; i - 0x38 != (char*)srcEnd; i += 0x40) {
+            out->impl = 0;
             void* unk38 = *(void**)i;
             if (unk38) {
                 if (unk38 != (void*)(i - 0x38)) {
-                    out->unk38 = unk38;
+                    out->impl = unk38;
                     goto clear;
                 }
-                out->unk38 = (*(void* (**)(void*, void*))(*(char**)unk38 + 8))(unk38, out);
+                out->impl = (*(void* (**)(void*, void*))(*(char**)unk38 + 8))(unk38, out);
                 {
                     void* target = *(void**)i;
                     if (target) {

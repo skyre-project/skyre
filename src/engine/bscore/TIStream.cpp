@@ -11,9 +11,9 @@ namespace {
 // Struct_140fe4b50_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fe4b50_a1 {
     unsigned char _pad_0[0x8];
-    signed char unk08;  // 08
+    signed char isValid;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
-    unsigned char unk10[0x8];  // 10
+    unsigned char fileName[0x8];  // 10  src: GUESS (medium)
 };
 }
 
@@ -21,7 +21,7 @@ namespace {
 // Struct_140fe4b50_buffer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe4b50_buffer {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140fe4b50_buffer) == 0x18, "Struct_140fe4b50_buffer layout");
@@ -41,15 +41,15 @@ TIStream* TIStream::Construct(char* src /* src: GUESS (medium) */) {
     buffer = (Struct_140fe4b50_buffer*)*(char**)src;
     if (buffer) {
         // take a reference on the shared buffer (+0x10 refcount, CAS loop)
-        long observed = buffer->unk10;  // src: GUESS (medium)
+        long observed = buffer->refCount;  // src: GUESS (medium)
         long expected;  // src: GUESS (medium)
         do {
             expected = observed;
-            observed = _InterlockedCompareExchange((long*)&buffer->unk10, expected + 0x1000, expected);
+            observed = _InterlockedCompareExchange((long*)&buffer->refCount, expected + 0x1000, expected);
         } while (observed != expected);
     }
-    this->valid = ((Struct_140fe4b50_a1*)src)->unk08;
-    TRYC(BSFixedString_ctor_b1040((char*)&this->fileName, (char*)&((Struct_140fe4b50_a1*)src)->unk10[0]));
+    this->valid = ((Struct_140fe4b50_a1*)src)->isValid;
+    TRYC(BSFixedString_ctor_b1040((char*)&this->fileName, (char*)&((Struct_140fe4b50_a1*)src)->fileName[0]));
     (*(void**)this) = vtbl_141a6d7e0;
     return this;
 }

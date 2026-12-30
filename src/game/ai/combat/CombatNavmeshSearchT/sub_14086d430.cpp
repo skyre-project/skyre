@@ -23,9 +23,9 @@ struct Struct_14086d430_query {
     float originY;                        // 04  src: GUESS (low)
     float originZ;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    Struct_14086d430_query_unk10* unk10;  // 10
+    Struct_14086d430_query_unk10* navmeshInfo;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
-    unsigned short unk28;  // 28
+    unsigned short triangleIndex;  // 28  src: GUESS (medium)
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_14086d430_query) == 0x30, "Struct_14086d430_query layout");
@@ -50,7 +50,7 @@ struct Buf {
 extern "C" char sub_14086d430(Struct_14086d430_query* query /* src: GUESS (low) */, s64 ctxArg /* src: GUESS (low) */, Rec* outRec /* src: GUESS (medium) */, Opaque_14086d430_hitFilter* hitFilter /* src: GUESS (low) */) {
     char hitFound;  // src: GUESS (medium)
     if (BSPathingLocation_ResolveNavMeshInfo_b70b0((char*)query) && BSPathingLocation_HasNavMeshData(query)) {
-        unsigned short flags16 = query->unk28;  // src: GUESS (low)
+        unsigned short flags16 = query->triangleIndex;  // src: GUESS (low)
         // splitlocal_fix: retail stack record rsp+0x68..0x72 {v19 +0x0, v20 +0x8} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v19[0x8 + 0x10];
         using slf_v19_t0 = long long;
@@ -59,7 +59,7 @@ extern "C" char sub_14086d430(Struct_14086d430_query* query /* src: GUESS (low) 
         using slf_v19_t1 = unsigned short;
         slf_v19_t1& ctxU16 = *reinterpret_cast<slf_v19_t1*>(slf_v19 + 0x8 + 0x8);  // src: GUESS (low)
         static_assert(sizeof(slf_v19_t1) <= 0x2, "splitlocal_fix: v20 overruns its retail slot");
-        ctxHandle = query->unk10->unk28;
+        ctxHandle = query->navmeshInfo->unk28;
         ctxU16 = flags16;
         unsigned int edgeInit = 0xFFFFFFFFu;  // src: GUESS (low)
         float originX = query->originX;  // src: GUESS (low)

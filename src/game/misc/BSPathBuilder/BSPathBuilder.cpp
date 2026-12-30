@@ -122,7 +122,7 @@ namespace {
 // Struct_141205d20_seg: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141205d20_seg {
     unsigned char _pad_0[0x2B];
-    unsigned char unk2B;  // 2B
+    unsigned char flags;  // 2B  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141205d20_seg) == 0x2C, "Struct_141205d20_seg layout");
 }
@@ -131,7 +131,7 @@ namespace {
 // Struct_141205d20_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141205d20_data {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short handleFlags;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141205d20_data) == 0xA, "Struct_141205d20_data layout");
 }
@@ -777,7 +777,7 @@ namespace {
 // Struct_141207b30_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141207b30_old {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141207b30_old) == 0xC, "Struct_141207b30_old layout");
 }
@@ -785,10 +785,10 @@ namespace {
 // Struct_141207b30_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141207b30_out {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    char* locations;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18
+    unsigned char count[0x8];  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141207b30_out) == 0x20, "Struct_141207b30_out layout");
 }
@@ -1730,7 +1730,7 @@ unsigned char BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned startNode 
                     if (((unsigned char(__fastcall*)(char**, char**))((const BSPathingCell_vtbl*)vt)->IsInSameSpace)(goalCell, nextCell)) {  // class: GUESS (confidence: medium) (read, not recorded)
                         BSTArray_Add_f9830((char*)this->solution, NodeBase(this) + next, &NiPoint3_ZERO);
                         Struct_141205d20_seg* seg = (Struct_141205d20_seg*)LastSeg(this->solution);
-                        seg->unk2B |= 4;
+                        seg->flags |= 4;
                         ret = 1;
                         FreeElems(E.arr);
                         goto done;
@@ -1762,7 +1762,7 @@ unsigned char BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned startNode 
             }
             if (!this->CheckClosestEdgeToGoal(goalNode, (char*)&C, (char*)&D))
                 priorFlag = 1;
-            BSPathingLocation_ctor_b6900(E.elem, (unsigned*)(C.data + 0x18), *(char**)C.data, ((Struct_141205d20_data*)C.data)->unk08);
+            BSPathingLocation_ctor_b6900(E.elem, (unsigned*)(C.data + 0x18), *(char**)C.data, ((Struct_141205d20_data*)C.data)->handleFlags);
             AllocFunctor_141205d20 f;
             f.vtbl = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
             f.array = &D;
@@ -1801,7 +1801,7 @@ unsigned char BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned startNode 
                 if (((unsigned char(__fastcall*)(char**, char**))((const BSPathingCell_vtbl*)vt)->IsInSameSpace)(goalCell, nextCell)) {  // class: GUESS (confidence: medium) (read, not recorded)
                     BSTArray_Add_f9830((char*)this->solution, NodeBase(this) + next, &NiPoint3_ZERO);
                     Struct_141205d20_seg* seg = (Struct_141205d20_seg*)LastSeg(this->solution);
-                    seg->unk2B |= 4;
+                    seg->flags |= 4;
                 }
             }
             this->solution->isIncomplete = priorFlag;
@@ -2180,7 +2180,7 @@ unsigned BSPathBuilder::BuildPathToValidNavMeshTriangle(char* req /* src: GUESS 
                 if (np)
                     _InterlockedIncrement((volatile long*)&np->_refCount);
                 q.ptr = (char*)np;
-                if (old && _InterlockedExchangeAdd((volatile long*)&old->unk08, -1) == 1)
+                if (old && _InterlockedExchangeAdd((volatile long*)&old->refCount, -1) == 1)
                     ((PolymorphicObject*)old)->DeletingDtor(1);
             }
             BSTArray_CopyAssign_e2eb0(aux, q.arr.d);
@@ -2214,10 +2214,10 @@ unsigned BSPathBuilder::BuildPathToValidNavMeshTriangle(char* req /* src: GUESS 
             Functor f;
             f.vtbl = vtbl_1417efb40;
             f.arr = out;
-            unsigned idx = ((unsigned (*)(void* size, void* functor, unsigned cap, unsigned elemSize))BSTArrayBase_AddUninitialized)((char*)&((Struct_141207b30_out*)out)->unk18[0], &f, ((Struct_141207b30_out*)out)->unk10, 0x30);  // src: GUESS (medium)
+            unsigned idx = ((unsigned (*)(void* size, void* functor, unsigned cap, unsigned elemSize))BSTArrayBase_AddUninitialized)((char*)&((Struct_141207b30_out*)out)->count[0], &f, ((Struct_141207b30_out*)out)->capacity, 0x30);  // src: GUESS (medium)
             f.vtbl = vtbl_1417e1408;
             if (idx != 0xFFFFFFFFu)
-                ((Struct_1411b6600 * (*)(void* dst, const void* src)) BSPathingLocation_ctor_b6600)(((Struct_141207b30_out*)out)->unk08 + (unsigned long long)idx * 0x30, found.d);
+                ((Struct_1411b6600 * (*)(void* dst, const void* src)) BSPathingLocation_ctor_b6600)(((Struct_141207b30_out*)out)->locations + (unsigned long long)idx * 0x30, found.d);
             result = 1;
         } else {
             result = 2;

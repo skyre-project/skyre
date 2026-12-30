@@ -9,8 +9,8 @@ namespace {
 // Struct_14084d910_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14084d910_a1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    bool unk10;                         // 10
+    unsigned long long spell;           // 08  src: GUESS (medium)
+    bool isFound;                         // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_14084d910_a1) == 0x18, "Struct_14084d910_a1 layout");
@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_14084d910_a1) == 0x18, "Struct_14084d910_a1 layout")
 
 extern "C" int sub_14084d910(Struct_14084d910_a1* visitor /* src: GUESS (medium) */, ActiveEffect* activeEffect) {
     uint64_t effectSpell = (uint64_t)activeEffect->spell;
-    visitor->unk10 = (effectSpell == visitor->unk08);
+    visitor->isFound = (effectSpell == visitor->spell);
     _ReadWriteBarrier();
-    return effectSpell != visitor->unk08;
+    return effectSpell != visitor->spell;
 }

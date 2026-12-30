@@ -18,7 +18,7 @@ namespace {
 // Struct_1401aa880_cell: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401aa880_cell {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_1401aa880_cell) == 0x14, "Struct_1401aa880_cell layout");
 }
@@ -47,7 +47,7 @@ struct TESDataHandler;
 namespace {
 // Struct_1401aa880_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401aa880_e {
-    unsigned int unk00;  // 00
+    unsigned int cellKey;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     char* cell;                        // 08  src: GUESS (low)
     unsigned long long next;           // 10  src: GUESS (medium)
@@ -230,17 +230,17 @@ bool TES::AllCellsInGridLoaded(TESWorldSpace* world, int cx, int cy) {
                                     Struct_1401aa880_e* e = &((Struct_1401aa880_e*)world->cellMap.entries)[(u64)((world->cellMap.capacity - 1) & h[0])];
                                     bool end = (u64)e->next == 0;
                                     while (!end) {
-                                        if (e->unk00 == key) {
+                                        if (e->cellKey == key) {
                                             cell = e->cell;
                                             break;
                                         }
                                         e = (Struct_1401aa880_e*)e->next;
-                                        end = &e->unk00 == (unsigned*)world->cellMap.sentinel;
+                                        end = &e->cellKey == (unsigned*)world->cellMap.sentinel;
                                     }
                                 }
                             }
                             if (cell == 0) return false;
-                            if (((((Struct_1401aa880_cell*)cell)->unk10 >> 3) & 1) == 0 && h10_tlsFlag5d8 == 0) cell = 0;
+                            if (((((Struct_1401aa880_cell*)cell)->formFlags >> 3) & 1) == 0 && h10_tlsFlag5d8 == 0) cell = 0;
                             if (cell == 0) return false;
                         }
                         if (g_TES_index == 0) return false;

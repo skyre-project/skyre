@@ -12,9 +12,9 @@ struct Struct_141220d00_DAT_143350e90 {
     unsigned char _pad_0[0xC];
     unsigned char unk0C[0x8];           // 0C  src: SHAPE (embedded object: address only)
     int unk14;                          // 14
-    void* unk18;                        // 18
+    void* sentinel;                        // 18  src: GUESS (low)
     unsigned char _pad_20[0xC0];
-    long long unkE0;  // E0
+    long long buckets;  // E0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141220d00_DAT_143350e90) == 0xE8, "Struct_141220d00_DAT_143350e90 layout");
 }
@@ -42,8 +42,8 @@ extern "C" void* sub_141220d00() {
     crt_memset(g_GetLazySingleton_data + 8, 0, 0xe0u);
     *(long long*)((Struct_141220d00_DAT_143350e90*)g_GetLazySingleton_data)->unk0C = 0;
     ((Struct_141220d00_DAT_143350e90*)g_GetLazySingleton_data)->unk14 = 0;
-    ((Struct_141220d00_DAT_143350e90*)g_GetLazySingleton_data)->unk18 = GetLazySingleton_static_data;
-    ((Struct_141220d00_DAT_143350e90*)g_GetLazySingleton_data)->unkE0 = 0;
+    ((Struct_141220d00_DAT_143350e90*)g_GetLazySingleton_data)->sentinel = GetLazySingleton_static_data;
+    ((Struct_141220d00_DAT_143350e90*)g_GetLazySingleton_data)->buckets = 0;
     crt_atexit(sub_1417b71b0);
     crt_Init_thread_footer(&GetLazySingleton_guard);
     return g_GetLazySingleton_data;

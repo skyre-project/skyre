@@ -114,8 +114,8 @@ namespace {
 // Struct_140bb56a0_arrObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb56a0_arrObj {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int childCount;                 // 08  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb56a0_arrObj) == 0x10, "Struct_140bb56a0_arrObj layout");
 }
@@ -212,13 +212,13 @@ void BSiStateTaggingGenerator::getChildren(Opaque_140bb56a0_context* context /* 
     if (this->defaultGenerator) {
         // arrSlot holds a pointer to the array object; grow it when empty
         Struct_140bb56a0_arrObj* arrObj = (Struct_140bb56a0_arrObj*)arrSlot->childArray;  // src: GUESS (medium)
-        unsigned elemCount = arrObj->unk0C & 0x3fffffff;  // src: GUESS (medium)
+        unsigned elemCount = arrObj->capacityAndFlags & 0x3fffffff;  // src: GUESS (medium)
         if (elemCount < 1) {
             unsigned doubled = elemCount + elemCount;  // src: GUESS (medium)
             unsigned newCapacity = doubled > 1 ? doubled : 1;  // src: GUESS (medium)
             hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)arrObj, newCapacity, 0x10);
         }
-        arrObj->unk08 = 1;
+        arrObj->childCount = 1;
         *(void**)(*(char**)(arrSlot->childArray)) = this->defaultGenerator;
         ((Struct_140bb56a0_unk00*)(*(char**)(arrSlot->childArray)))->unk0A = 1;
         arrSlot->unk0A = 1;
